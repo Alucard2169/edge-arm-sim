@@ -84,6 +84,18 @@ class GraspConfig:
     lift_height: float = 0.25         # fingertip Z above bin floor for LIFT
     drop_height: float = 0.10         # fingertip Z above bin B floor at OPEN
 
+    # W28: the ee target is the fingertip target raised by the fingertip
+    # offset, which is only right if the tool axis is vertical. Position-
+    # only IK leaves the wrist tilted, so the tip landed 16-70 mm off.
+    # Fix: after each IK solve, compute where the fingertip lands (FK)
+    # and shift the ee target by the error, up to this many times or
+    # until the error is below ik_tip_tol_m. Forcing a vertical tool
+    # (tool_down) also fixes the error but cannot reach objects close
+    # to the base, so it is off by default.
+    ik_tip_correction_iters: int = 6
+    ik_tip_tol_m: float = 0.002
+    tool_down: bool = False
+
     # Joint-space convergence tolerance (radians). Arm considered "at
     # target" when max abs joint error is below this. ~1 degree.
     joint_tol: float = 0.02
@@ -351,10 +363,7 @@ class GraspCycle:
         if new_state in motion_targets:
             fingertip_target = motion_targets[new_state]
             self._ik_target_pos = fingertip_target
-            ee_target = fingertip_target + np.array([
-                0.0, 0.0, GRIPPER_FINGERTIP_Z_OFFSET,
-            ])
-            q = self.robot.arm.solve_ik(target_pos=ee_target)
+            q, ee_target = self.solve_tip_ik(fingertip_target)
             self._q_target = q
             self.robot.arm.set_joint_positions(q)
 
@@ -363,6 +372,43 @@ class GraspCycle:
             self._log_ik_prediction(fingertip_target, ee_target, q)
         else:
             self._ik_target_pos = None
+
+    def solve_tip_ik(self, fingertip_target: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
+        """Joint angles that put the fingertip at fingertip_target (W28).
+
+        Starts from the ee target one fingertip offset above, then shifts
+        the ee target by the FK fingertip error until it is below
+        cfg.ik_tip_tol_m or cfg.ik_tip_correction_iters is used up."""
+        fingertip_target = np.asarray(fingertip_target, dtype=float)
+        ee_target = fingertip_target + np.array([0.0, 0.0, GRIPPER_FINGERTIP_Z_OFFSET])
+        orn = p.getQuaternionFromEuler([np.pi, 0.0, 0.0]) if self.cfg.tool_down else None
+        q = self.robot.arm.solve_ik(target_pos=ee_target, target_orn=orn, max_iterations=200)
+        for _ in range(self.cfg.ik_tip_correction_iters):
+            err = fingertip_target - self._tip_for(q)
+            if np.linalg.norm(err) < self.cfg.ik_tip_tol_m:
+                break
+            ee_target = ee_target + err
+            q = self.robot.arm.solve_ik(target_pos=ee_target, target_orn=orn, max_iterations=200)
+        return q, ee_target
+
+    def _tip_for(self, q: np.ndarray) -> np.ndarray:
+        """Fingertip position the arm would have at joint angles q (FK),
+        leaving the current joint state unchanged."""
+        cid = self.world.client_id
+        arm = self.robot.arm
+        current_q = arm.get_joint_positions().copy()
+        for idx, val in zip(arm.joint_indices, q):
+            p.resetJointState(arm.body_id, idx, float(val), targetVelocity=0.0, physicsClientId=cid)
+        if arm.gripper is not None:
+            arm.gripper.teleport_to_arm_ee()
+            tip, _ = arm.gripper.get_fingertip_pose()
+        else:
+            tip, _ = arm.get_ee_pose()
+        for idx, val in zip(arm.joint_indices, current_q):
+            p.resetJointState(arm.body_id, idx, float(val), targetVelocity=0.0, physicsClientId=cid)
+        if arm.gripper is not None:
+            arm.gripper.teleport_to_arm_ee()
+        return np.asarray(tip, dtype=float)
 
     def _log_ik_prediction(
         self,
