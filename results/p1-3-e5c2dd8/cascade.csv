@@ -1,0 +1,81 @@
+scenario_id,auc,cascade,best_table,gain_pct,gain_ci_pct,escalation_share,cascade_over_cap
+industrial/end-ap/adversarial/T8h/s0=1,0.5,"cascade(auc=0.5,tau=1.5,net=reading@10Mbps)",HHHO bat=soc@0.3 net=reading@10Mbps,-0.7462433431701773,0.2716960083781205,0.9327358490566038,0.01610062893081761
+industrial/end-ap/adversarial/T8h/s0=1,0.554,"cascade(auc=0.554,tau=1.5,net=reading@10Mbps)",HHHO bat=soc@0.3 net=reading@10Mbps,-0.5393304162002646,0.27184561988820893,0.923604556038009,0.015323138883644831
+industrial/end-ap/adversarial/T8h/s0=1,0.7,"cascade(auc=0.7,tau=1,net=reading@10Mbps)",HHHO bat=soc@0.3 net=reading@10Mbps,0.013568060784912316,0.27631131271477954,0.7620217288615966,0.012407494882695639
+industrial/end-ap/adversarial/T8h/s0=1,0.8,"cascade(auc=0.8,tau=0.5,net=reading@10Mbps)",HHHO bat=soc@0.3 net=reading@10Mbps,0.7055391608154404,0.3077170281526887,0.5297418276959934,0.010307978438357028
+industrial/end-ap/adversarial/T8h/s0=1,0.9,"cascade(auc=0.9,tau=0.5,net=reading@10Mbps)",HHHO bat=soc@0.3 net=reading@10Mbps,2.164105695193514,0.30852495438652827,0.43622674933569533,0.007433885866126787
+industrial/end-ap/adversarial/T4.5h/s0=1,0.5,"cascade(auc=0.5,tau=1.5,net=reading@10Mbps)",HHHO bat=soc@0.3 net=reading@10Mbps,-0.5533938607868569,0.2826683864237062,0.9338836351979484,0.016068280173104663
+industrial/end-ap/adversarial/T4.5h/s0=1,0.554,"cascade(auc=0.554,tau=1.5,net=reading@10Mbps)",HHHO bat=soc@0.3 net=reading@10Mbps,-0.3761348897535668,0.3021463391387686,0.9243141344456923,0.016123856890742822
+industrial/end-ap/adversarial/T4.5h/s0=1,0.7,"cascade(auc=0.7,tau=1,net=reading@10Mbps)",HHHO bat=soc@0.3 net=reading@10Mbps,0.0,0.2941846192656288,0.7692276798264991,0.013896140407245272
+industrial/end-ap/adversarial/T4.5h/s0=1,0.8,"cascade(auc=0.8,tau=0.5,net=reading@10Mbps)",HHHO bat=soc@0.3 net=reading@10Mbps,0.7090358841331603,0.32988650173833184,0.5337870489690721,0.010470360824742267
+industrial/end-ap/adversarial/T4.5h/s0=1,0.9,"cascade(auc=0.9,tau=0.5,net=reading@10Mbps)",HHHO bat=soc@0.3 net=reading@10Mbps,1.7769130998702982,0.2900730446165373,0.4408571660050231,0.009114477841691646
+industrial/mid-ap/adversarial/T8h/s0=1,0.5,"cascade(auc=0.5,tau=1.5,net=reading@10Mbps)",HHHO bat=soc@0.5 net=reading@0.42Mbps,-0.727580372250423,0.26019447113127026,0.9321996605268121,0.005029232413402905
+industrial/mid-ap/adversarial/T8h/s0=1,0.554,"cascade(auc=0.554,tau=1.5,net=reading@10Mbps)",HHHO bat=soc@0.5 net=reading@0.42Mbps,-0.47377326565143824,0.2761331164340138,0.9230720845389357,0.004969178513020506
+industrial/mid-ap/adversarial/T8h/s0=1,0.7,"cascade(auc=0.7,tau=1.5,net=reading@10Mbps)",HHHO bat=soc@0.5 net=reading@0.42Mbps,0.06429780033840947,0.27417903312099084,0.8870170356141953,0.003999118304625752
+industrial/mid-ap/adversarial/T8h/s0=1,0.8,"cascade(auc=0.8,tau=0.5,net=reading@10Mbps)",HHHO bat=soc@0.5 net=reading@0.42Mbps,0.6666666666666666,0.31239891227531724,0.5297065590821698,0.0023639171683424213
+industrial/mid-ap/adversarial/T8h/s0=1,0.9,"cascade(auc=0.9,tau=0.5,net=reading@10Mbps)",HHHO bat=soc@0.5 net=reading@0.42Mbps,2.159052453468697,0.3116445130450518,0.4358155130962926,0.0023408832089080096
+industrial/mid-ap/adversarial/T4.5h/s0=1,0.5,"cascade(auc=0.5,tau=1.5,net=reading@10Mbps)",HOLL bat=soc@0.2 net=reading@10Mbps,-0.5394441567408942,0.11000868095082318,0.9343632434163132,0.004362442968062115
+industrial/mid-ap/adversarial/T4.5h/s0=1,0.554,"cascade(auc=0.554,tau=1.5,net=reading@10Mbps)",HOLL bat=soc@0.2 net=reading@10Mbps,-0.29777317452097357,0.11436666235357594,0.92481263276021,0.0044487194902007934
+industrial/mid-ap/adversarial/T4.5h/s0=1,0.7,"cascade(auc=0.7,tau=1.5,net=reading@10Mbps)",HOLL bat=soc@0.2 net=reading@10Mbps,0.09062661833247022,0.11365981588935843,0.889080759808843,0.004457652303120356
+industrial/mid-ap/adversarial/T4.5h/s0=1,0.8,"cascade(auc=0.8,tau=0.5,net=reading@10Mbps)",HOLL bat=soc@0.2 net=reading@10Mbps,0.8113240117383048,0.18525801708273182,0.5339133236668278,0.0023763492830675046
+industrial/mid-ap/adversarial/T4.5h/s0=1,0.9,"cascade(auc=0.9,tau=0.5,net=reading@10Mbps)",HOLL bat=soc@0.2 net=reading@10Mbps,1.8600034524426032,0.16769965130554707,0.44105015800988573,0.0021878291872619725
+light/end-ap/adversarial/T8h/s0=1,0.5,"cascade(auc=0.5,tau=-1.5,net=reading@0.42Mbps)",LOLO net=reading@10Mbps,-4.095912271369532,0.3813206768272009,0.06677214051993816,0.018302110675631943
+light/end-ap/adversarial/T8h/s0=1,0.554,"cascade(auc=0.554,tau=-1.5,net=reading@0.42Mbps)",LOLO net=reading@10Mbps,-3.8217603011579855,0.3830741315278269,0.0595259504370032,0.01654497716073805
+light/end-ap/adversarial/T8h/s0=1,0.7,"cascade(auc=0.7,tau=-1,net=reading@0.42Mbps)",LOLO net=reading@10Mbps,-2.4018986046892263,0.37368223115047544,0.11530735235034151,0.03089959457978743
+light/end-ap/adversarial/T8h/s0=1,0.8,"cascade(auc=0.8,tau=-1,net=reading@0.42Mbps)",LOLO net=reading@10Mbps,-1.4198616964687591,0.39918029503262703,0.10436439591044011,0.027740115064678075
+light/end-ap/adversarial/T8h/s0=1,0.9,"cascade(auc=0.9,tau=-0.5,net=reading@0.42Mbps)",LOLO net=reading@10Mbps,0.8961086787511764,0.3040861640179465,0.17385272945410918,0.045478404319136176
+light/end-ap/adversarial/T4.5h/s0=1,0.5,"cascade(auc=0.5,tau=-1,net=reading@0.42Mbps)",HHLO bat=soc@0.5 net=reading@0.42Mbps,-4.895165860250207,0.3768631113505953,0.16073523660539696,0.04337113805240516
+light/end-ap/adversarial/T4.5h/s0=1,0.554,"cascade(auc=0.554,tau=-1,net=reading@0.42Mbps)",HHLO bat=soc@0.5 net=reading@0.42Mbps,-4.515932173837234,0.3689364650088453,0.14645989974937343,0.04076597744360902
+light/end-ap/adversarial/T4.5h/s0=1,0.7,"cascade(auc=0.7,tau=-1,net=reading@0.42Mbps)",HHLO bat=soc@0.5 net=reading@0.42Mbps,-3.291050956802232,0.39275983582229124,0.11661027618223306,0.03233928711936423
+light/end-ap/adversarial/T4.5h/s0=1,0.8,"cascade(auc=0.8,tau=-1,net=reading@0.42Mbps)",HHLO bat=soc@0.5 net=reading@0.42Mbps,-2.353864260494311,0.37780371351649766,0.10239703036764997,0.027326935987047347
+light/end-ap/adversarial/T4.5h/s0=1,0.9,"cascade(auc=0.9,tau=-0.5,net=reading@0.42Mbps)",HHLO bat=soc@0.5 net=reading@0.42Mbps,0.2876945207270825,0.2925330934659295,0.17467160931581915,0.04750584253364493
+light/mid-ap/adversarial/T8h/s0=1,0.5,"cascade(auc=0.5,tau=1.5,net=reading@0.42Mbps)",OOOO,-1.1818254411882139,0.23128469663750617,0.9321105021809641,0.028147485367035752
+light/mid-ap/adversarial/T8h/s0=1,0.554,"cascade(auc=0.554,tau=1.5,net=reading@0.42Mbps)",OOOO,-1.002156032899465,0.2309115803332505,0.9232462686567164,0.02832089552238806
+light/mid-ap/adversarial/T8h/s0=1,0.7,"cascade(auc=0.7,tau=1,net=reading@0.42Mbps)",OOOO,-0.527030264313663,0.21961704334542292,0.7616576442038454,0.024603322755273473
+light/mid-ap/adversarial/T8h/s0=1,0.8,"cascade(auc=0.8,tau=0.5,net=reading@0.42Mbps)",OOOO,0.09183103090313822,0.25073323307598205,0.5288472310392471,0.01934351544120393
+light/mid-ap/adversarial/T8h/s0=1,0.9,"cascade(auc=0.9,tau=0.5,net=reading@0.42Mbps)",OOOO,1.4014213846522399,0.2665920415880193,0.4346878990460452,0.015098024487343199
+light/mid-ap/adversarial/T4.5h/s0=1,0.5,"cascade(auc=0.5,tau=1.5,net=reading@0.42Mbps)",OOHH bat=soc@0.5,-0.6444915437518924,0.31077696161089974,0.9345599164423734,0.02980757642710802
+light/mid-ap/adversarial/T4.5h/s0=1,0.554,"cascade(auc=0.554,tau=1.5,net=reading@0.42Mbps)",OOHH bat=soc@0.5,-0.4584973398503395,0.2704523309540505,0.9247376673501387,0.028424395931331163
+light/mid-ap/adversarial/T4.5h/s0=1,0.7,"cascade(auc=0.7,tau=1,net=reading@0.42Mbps)",OOHH bat=soc@0.5,0.004325446602361694,0.30392829954622763,0.7687786812655986,0.024595443201030513
+light/mid-ap/adversarial/T4.5h/s0=1,0.8,"cascade(auc=0.8,tau=0.5,net=reading@0.42Mbps)",OOHH bat=soc@0.5,0.7872312816298283,0.3356861931547605,0.534022116393575,0.01852449753813867
+light/mid-ap/adversarial/T4.5h/s0=1,0.9,"cascade(auc=0.9,tau=0.5,net=reading@0.42Mbps)",OOHH bat=soc@0.5,1.833989359401358,0.28841545752805275,0.44075156237318397,0.016394773151529908
+industrial/end-ap/measured/T8h/s0=1,0.5,"cascade(auc=0.5,tau=1.5,net=reading@10Mbps)",HHHH,-2.149940499801666,0.564116783103098,0.9321792384186273,0.013370118845500848
+industrial/end-ap/measured/T8h/s0=1,0.554,"cascade(auc=0.554,tau=1.5,net=reading@10Mbps)",HHHH,-1.71360571201904,0.619859957793253,0.9283070388349515,0.013197815533980582
+industrial/end-ap/measured/T8h/s0=1,0.7,"cascade(auc=0.7,tau=0.5,net=reading@10Mbps)",HHHH,1.1662038873462912,0.6113213511938023,0.6385079539221065,0.008411044066556957
+industrial/end-ap/measured/T8h/s0=1,0.8,"cascade(auc=0.8,tau=0.5,net=reading@10Mbps)",HHHH,4.260214200714001,0.63460120628583,0.6007785201986146,0.009072518849996936
+industrial/end-ap/measured/T8h/s0=1,0.9,"cascade(auc=0.9,tau=0.5,net=reading@10Mbps)",HHHH,7.6596588655295506,0.6248795473352478,0.5424251774143782,0.008083924714594262
+industrial/end-ap/measured/T4.5h/s0=1,0.5,"cascade(auc=0.5,tau=1.5,net=reading@10Mbps)",HHHH,-1.7567103390745376,0.6280634129596889,0.9343857549004938,0.013018105641179112
+industrial/end-ap/measured/T4.5h/s0=1,0.554,"cascade(auc=0.554,tau=1.5,net=reading@10Mbps)",HHHH,-1.3052652240051035,0.6173209643332244,0.929756865095718,0.013411755891057581
+industrial/end-ap/measured/T4.5h/s0=1,0.7,"cascade(auc=0.7,tau=0.5,net=reading@10Mbps)",HHHH,1.2120319937190245,0.7551758777686404,0.646894257305962,0.010358776605799402
+industrial/end-ap/measured/T4.5h/s0=1,0.8,"cascade(auc=0.8,tau=0.5,net=reading@10Mbps)",HHHH,3.5428627508709947,0.6951523048807525,0.6055617097673708,0.00920585201879369
+industrial/end-ap/measured/T4.5h/s0=1,0.9,"cascade(auc=0.9,tau=0,net=reading@10Mbps)",HHHH,6.649001423033514,0.6215849066753609,0.4060819437458893,0.006538476418926761
+industrial/mid-ap/measured/T8h/s0=1,0.5,"cascade(auc=0.5,tau=1.5,net=reading@10Mbps)",HHHH,-2.518841729472432,0.7887881881048615,0.9322295538470852,0.003299231188328591
+industrial/mid-ap/measured/T8h/s0=1,0.554,"cascade(auc=0.554,tau=1.5,net=reading@10Mbps)",HHHH,-2.138040460134867,0.7723370609726171,0.9280954688635813,0.0034831596801550764
+industrial/mid-ap/measured/T8h/s0=1,0.7,"cascade(auc=0.7,tau=0.5,net=reading@10Mbps)",HHHH,0.8290360967869892,0.6002032931206516,0.6396262023621089,0.0026482405941799588
+industrial/mid-ap/measured/T8h/s0=1,0.8,"cascade(auc=0.8,tau=0.5,net=reading@10Mbps)",HHHH,3.9468464894882977,0.6763262565685261,0.6011328842620943,0.0024800979791794243
+industrial/mid-ap/measured/T8h/s0=1,0.9,"cascade(auc=0.9,tau=0,net=reading@10Mbps)",HHHH,7.528758429194764,0.7080824320046092,0.4019293595512544,0.0017567650866054368
+industrial/mid-ap/measured/T4.5h/s0=1,0.5,"cascade(auc=0.5,tau=1.5,net=reading@10Mbps)",HHLH bat=soc@0.2 net=reading@10Mbps,-2.031503017812454,0.624647709222373,0.9347826086956522,0.0037661272279812066
+industrial/mid-ap/measured/T4.5h/s0=1,0.554,"cascade(auc=0.554,tau=1.5,net=reading@10Mbps)",HHLH bat=soc@0.2 net=reading@10Mbps,-1.413219490652142,0.7199894113726841,0.9294605809128631,0.004411050054203581
+industrial/mid-ap/measured/T4.5h/s0=1,0.7,"cascade(auc=0.7,tau=0.5,net=reading@10Mbps)",HHLH bat=soc@0.2 net=reading@10Mbps,1.0304725452671868,0.6676382770178347,0.6470388532629197,0.0025650697849867975
+industrial/mid-ap/measured/T4.5h/s0=1,0.8,"cascade(auc=0.8,tau=0.5,net=reading@10Mbps)",HHLH bat=soc@0.2 net=reading@10Mbps,3.4692575690661958,0.7134596558170373,0.6055000381417347,0.002326645815851705
+industrial/mid-ap/measured/T4.5h/s0=1,0.9,"cascade(auc=0.9,tau=0,net=reading@10Mbps)",HHLH bat=soc@0.2 net=reading@10Mbps,6.756955689680554,0.6116604479037392,0.40689895200897175,0.001662863993193859
+light/end-ap/measured/T8h/s0=1,0.5,"cascade(auc=0.5,tau=-1.5,net=reading@0.42Mbps)",LOLO net=reading@10Mbps,-5.970149253731343,0.557771529528604,0.0659797966238212,0.018357552773769173
+light/end-ap/measured/T8h/s0=1,0.554,"cascade(auc=0.554,tau=-1,net=reading@0.42Mbps)",LOLO net=reading@10Mbps,-4.563444757045444,0.6032663765141535,0.1529283425376696,0.039987727551646556
+light/end-ap/measured/T8h/s0=1,0.7,"cascade(auc=0.7,tau=-1,net=reading@0.42Mbps)",LOLO net=reading@10Mbps,-1.6260550283725146,0.6049168883461363,0.14822726802880473,0.04020948902594494
+light/end-ap/measured/T8h/s0=1,0.8,"cascade(auc=0.8,tau=-1,net=reading@0.42Mbps)",LOLO net=reading@10Mbps,0.8917075962042822,0.5812255000890373,0.1573326840128009,0.04108111868651732
+light/end-ap/measured/T8h/s0=1,0.9,"cascade(auc=0.9,tau=-1,net=reading@0.42Mbps)",LOLO net=reading@10Mbps,3.8863192027085027,0.5510541211948786,0.17913344153553032,0.04618587255662974
+light/end-ap/measured/T4.5h/s0=1,0.5,"cascade(auc=0.5,tau=-1,net=reading@0.42Mbps)",LOHH bat=soc@0.5 net=reading@0.42Mbps,-7.571880174619901,0.7345505232541162,0.16022038969568708,0.0421075676859082
+light/end-ap/measured/T4.5h/s0=1,0.554,"cascade(auc=0.554,tau=-1,net=reading@0.42Mbps)",LOHH bat=soc@0.5 net=reading@0.42Mbps,-6.38767625068995,0.6384594743572164,0.15587459712862584,0.04021388807500732
+light/end-ap/measured/T4.5h/s0=1,0.7,"cascade(auc=0.7,tau=-1,net=reading@0.42Mbps)",LOHH bat=soc@0.5 net=reading@0.42Mbps,-3.286667670229314,0.6917634398410383,0.15191232552112258,0.03902402902736125
+light/end-ap/measured/T4.5h/s0=1,0.8,"cascade(auc=0.8,tau=-1,net=reading@0.42Mbps)",LOHH bat=soc@0.5 net=reading@0.42Mbps,-1.068794219479151,0.6616997844200231,0.1574779620499029,0.0404900642462274
+light/end-ap/measured/T4.5h/s0=1,0.9,"cascade(auc=0.9,tau=-1,net=reading@0.42Mbps)",LOHH bat=soc@0.5 net=reading@0.42Mbps,1.9368759094786494,0.6629143737965065,0.18121923513820523,0.04831503218477849
+light/mid-ap/measured/T8h/s0=1,0.5,"cascade(auc=0.5,tau=1.5,net=reading@0.42Mbps)",OOLO bat=soc@0.2 net=reading@0.42Mbps,-1.4462048636698601,0.3077028192626231,0.9311577851067523,0.028467279986113522
+light/mid-ap/measured/T8h/s0=1,0.554,"cascade(auc=0.554,tau=1.5,net=reading@0.42Mbps)",OOLO bat=soc@0.2 net=reading@0.42Mbps,-1.0731392778187177,0.34721371487401137,0.9273018191937111,0.02800097394691989
+light/mid-ap/measured/T8h/s0=1,0.7,"cascade(auc=0.7,tau=0.5,net=reading@0.42Mbps)",OOLO bat=soc@0.2 net=reading@0.42Mbps,1.6212232866617537,0.4749884359504084,0.6399593965487066,0.019916692918898107
+light/mid-ap/measured/T8h/s0=1,0.8,"cascade(auc=0.8,tau=0.5,net=reading@0.42Mbps)",OOLO bat=soc@0.2 net=reading@0.42Mbps,4.228076639646279,0.48543795392457145,0.6011530027587183,0.019346395982174434
+light/mid-ap/measured/T8h/s0=1,0.9,"cascade(auc=0.9,tau=0,net=reading@0.42Mbps)",OOLO bat=soc@0.2 net=reading@0.42Mbps,7.4567059690493736,0.5979374420422942,0.40105210420841686,0.01395648439736616
+light/mid-ap/measured/T4.5h/s0=1,0.5,"cascade(auc=0.5,tau=1.5,net=reading@0.42Mbps)",HOHH bat=soc@0.5 net=reading@0.42Mbps,-1.5505027988309308,0.5720099903253256,0.9348574421911248,0.028586395270523087
+light/mid-ap/measured/T4.5h/s0=1,0.554,"cascade(auc=0.554,tau=1.5,net=reading@0.42Mbps)",HOHH bat=soc@0.5 net=reading@0.42Mbps,-1.005597661861594,0.5442328185134793,0.930019865812062,0.027437310244012143
+light/mid-ap/measured/T4.5h/s0=1,0.7,"cascade(auc=0.7,tau=0.5,net=reading@0.42Mbps)",HOHH bat=soc@0.5 net=reading@0.42Mbps,1.6099469955912225,0.5932245237071495,0.6474678760393046,0.020256991685563115
+light/mid-ap/measured/T4.5h/s0=1,0.8,"cascade(auc=0.8,tau=0.5,net=reading@0.42Mbps)",HOHH bat=soc@0.5 net=reading@0.42Mbps,4.136325357903601,0.5460637708691871,0.6053667673254081,0.019456442796529184
+light/mid-ap/measured/T4.5h/s0=1,0.9,"cascade(auc=0.9,tau=0,net=reading@0.42Mbps)",HOHH bat=soc@0.5 net=reading@0.42Mbps,7.415663545846337,0.5236835175684967,0.4068570544075536,0.0129633929262441

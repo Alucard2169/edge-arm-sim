@@ -1,0 +1,193 @@
+{
+  "schema": 1,
+  "started_at_utc": "2026-11-28T13:26:32+00:00",
+  "finished_at_utc": "2026-11-28T13:30:41+00:00",
+  "argv": [
+    "/home/gin/edge-arm-sim/scripts/p13_cascade.py",
+    "--p04",
+    "results/p0-4-e5c2dd8",
+    "--out",
+    "results/p1-3-e5c2dd8"
+  ],
+  "args": {
+    "p04": "results/p0-4-e5c2dd8",
+    "out": "results/p1-3-e5c2dd8"
+  },
+  "git": {
+    "commit": "016174e176b7a0ba2a42c6aff8c56b1df83dcb90",
+    "branch": "main",
+    "dirty": false,
+    "dirty_files": []
+  },
+  "git_at_end": {
+    "commit": "016174e176b7a0ba2a42c6aff8c56b1df83dcb90",
+    "branch": "main",
+    "dirty": false,
+    "dirty_files": []
+  },
+  "python": "3.11.8",
+  "platform": "Linux-7.2.14-arch1-1-x86_64-with-glibc2.44",
+  "packages": {
+    "numpy": "2.4.6",
+    "pybullet": "3.2.7",
+    "pandas": "3.1.1",
+    "PyYAML": "6.0.4",
+    "pytest": "9.2.0"
+  },
+  "csv_fields": [
+    "run_id",
+    "cycle_index",
+    "path",
+    "battery_low",
+    "network_good",
+    "soc_at_decision",
+    "data_rate_mbps",
+    "latency_s",
+    "compute_latency_s",
+    "tx_latency_s",
+    "energy_j",
+    "predicted_success",
+    "physical_delivery",
+    "started_at_s",
+    "finished_at_s",
+    "final_state",
+    "decision_variant",
+    "initial_soc",
+    "basestation_x",
+    "basestation_y",
+    "seed"
+  ],
+  "outputs": [
+    {
+      "path": "results/p1-3-e5c2dd8/cascade.csv",
+      "sha256": "f1880d21167d63a0e3df5d4d3dbf9cdcb1abd34d0e9ef7e21cd7b0d020996eef",
+      "lines": 81
+    },
+    {
+      "path": "results/p1-3-e5c2dd8/fig_cascade.png",
+      "sha256": "c3638f45975ff695083bc5d78c0b1e8f6140427f251c0fda0c7538743551bd9b",
+      "lines": 541
+    },
+    {
+      "path": "results/p1-3-e5c2dd8/fig_cascade.pdf",
+      "sha256": "9c806e2bece4f24d75aea5ca106d1b7bbcefb2c0709fe4e1f7700d6f9e9cf389",
+      "lines": 711
+    }
+  ],
+  "extra": {
+    "aucs": [
+      0.5,
+      0.554,
+      0.7,
+      0.8,
+      0.9
+    ],
+    "taus": [
+      -1.5,
+      -1.0,
+      -0.5,
+      0.0,
+      0.5,
+      1.0,
+      1.5
+    ],
+    "scenarios": [
+      [
+        "industrial",
+        "end-ap",
+        "adversarial",
+        8.0
+      ],
+      [
+        "industrial",
+        "end-ap",
+        "adversarial",
+        4.5
+      ],
+      [
+        "industrial",
+        "mid-ap",
+        "adversarial",
+        8.0
+      ],
+      [
+        "industrial",
+        "mid-ap",
+        "adversarial",
+        4.5
+      ],
+      [
+        "light",
+        "end-ap",
+        "adversarial",
+        8.0
+      ],
+      [
+        "light",
+        "end-ap",
+        "adversarial",
+        4.5
+      ],
+      [
+        "light",
+        "mid-ap",
+        "adversarial",
+        8.0
+      ],
+      [
+        "light",
+        "mid-ap",
+        "adversarial",
+        4.5
+      ],
+      [
+        "industrial",
+        "end-ap",
+        "measured",
+        8.0
+      ],
+      [
+        "industrial",
+        "end-ap",
+        "measured",
+        4.5
+      ],
+      [
+        "industrial",
+        "mid-ap",
+        "measured",
+        8.0
+      ],
+      [
+        "industrial",
+        "mid-ap",
+        "measured",
+        4.5
+      ],
+      [
+        "light",
+        "end-ap",
+        "measured",
+        8.0
+      ],
+      [
+        "light",
+        "end-ap",
+        "measured",
+        4.5
+      ],
+      [
+        "light",
+        "mid-ap",
+        "measured",
+        8.0
+      ],
+      [
+        "light",
+        "mid-ap",
+        "measured",
+        4.5
+      ]
+    ]
+  }
+}
