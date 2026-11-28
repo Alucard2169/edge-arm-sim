@@ -5,3 +5,4 @@ pytest>=7.4
 pandas>=2.0
 scipy>=1.10
 matplotlib>=3.7
+# Optional, P1-2 grasp networks (CPU build is enough): torch>=2.0, opencv-python-headless, scikit-image
