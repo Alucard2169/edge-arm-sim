@@ -71,6 +71,10 @@ Selected policies on evaluation seeds 30-59. `scenario_summary.csv` (per scenari
 
 Hand-placed grasps with a friction-only hold (no weld), 9 objects x 20 placements x finger friction {0.5, 1.0} x force {10, 20 N}. With friction 1.0 and 20 N, 174/180 delivered (96.7%, Wilson 92.9-98.5%); with the PyBullet default 0.5, 82-86%. `calibration_trials.csv`, `calibration_summary.csv`; protocol and the simulator changes it needed in the folder's `README.md`.
 
+## p1-2-7f879c5 (P1-2 step 4.4, measured grasp success, 2026-11-28)
+
+1,260 friction-hold trials: 9 objects x 20 placements x {oracle, GG-CNN2, GR-ConvNet, GR-ConvNet on png16/jpeg90/50/20 depth}. GG-CNN2 74.4% (YCB 65.0%), GR-ConvNet 57.2% (YCB 45.0%), paired McNemar p = 0.0002; oracle 96.7%. Compression has no detectable effect (jpeg20 = 21 kbit per frame). AUC of predicted quality for success: GG-CNN2 0.47 (0.38-0.57), GR-ConvNet 0.33. `trials.csv`, `success.csv`, `auc.csv`, `paired.csv`, `codec_sizes.csv`, `timing.csv`; protocol, diagnosis and limits in the folder's `README.md`.
+
 ## p1-3-a8db1db (P1-3 modelled cascade, 2026-11-28)
 
 `cascade.csv`, `fig_cascade`: cascade vs best table on adversarial objects, as a function of the assumed AUC of the light model's confidence: <= 0 at AUC <= 0.7, +0.3% to +2.2% at AUC 0.9. Conditional on an unmeasured AUC.

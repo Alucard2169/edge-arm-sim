@@ -1,0 +1,3 @@
+model,input,reps,median_ms,p95_ms,mean_ms,torch_threads,torch,cpu,params,label
+ggcnn2,1x1x300x300,100,32.74512851203326,34.285131326760165,32.81466782937059,6,2.15.0+cpu,x86_64,66676,observed on the development laptop CPU; not a Jetson latency
+grconvnet,1x1x224x224,100,67.08841999352444,70.25814054213697,67.29657813935773,6,2.15.0+cpu,x86_64,1893124,observed on the development laptop CPU; not a Jetson latency
