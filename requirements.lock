@@ -1,0 +1,14 @@
+# Exact versions from a working environment (W16).
+# Python 3.13.18 on Linux x86_64, 2026-11-28.
+# Install with: pip install -r requirements.lock
+iniconfig==2.3.1
+numpy==2.5.5
+packaging==26.4
+pandas==3.1.1
+pluggy==1.7.0
+pybullet==3.2.7
+Pygments==2.21.0
+pytest==9.2.0
+python-dateutil==4.0.0
+PyYAML==6.0.4
+tzdata==2026.6

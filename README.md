@@ -34,8 +34,12 @@ defined in `sim/world.py` without touching physics code.
 ```bash
 python3 -m venv .venv
 source .venv/bin/activate
-pip install -r requirements.txt
+pip install -r requirements.txt      # or requirements.lock for exact versions
+pytest -q
 ```
+
+Tested with Python 3.13.18 on Linux (pybullet 3.2.7 built from source).
+`requirements.lock` holds the exact package versions of that environment.
 
 ## Run a checkpoint
 
