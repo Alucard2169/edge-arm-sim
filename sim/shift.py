@@ -32,7 +32,7 @@ attempt during which the battery empties delivers nothing.
 from __future__ import annotations
 
 import math
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 
 import numpy as np
 import pandas as pd
@@ -75,8 +75,12 @@ class Scenario:
 
 def make_scenario(profile="industrial", env="mid-ap", objects="household",
                   shift_h=8.0, soc0=1.0, task=None, radio=None) -> Scenario:
-    return Scenario(PROFILES[profile], OBJECT_SETS[objects], ENVIRONMENTS[env],
-                    shift_h * 3600.0, soc0, task or TaskParams(), radio or RadioParams())
+    ob = OBJECT_SETS[objects]
+    task = task or TaskParams()
+    if ob.frame_bits is not None:      # P1-2 measured set: offload success holds for its codec's frame size
+        task = replace(task, frame_bits=ob.frame_bits)
+    return Scenario(PROFILES[profile], ob, ENVIRONMENTS[env],
+                    shift_h * 3600.0, soc0, task, radio or RadioParams())
 
 
 def make_world(scn: Scenario, seeds, tag: str = "") -> World:

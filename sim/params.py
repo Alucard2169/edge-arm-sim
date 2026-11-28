@@ -24,7 +24,7 @@ class P:
 
     value: Any
     unit: str
-    label: str          # cited | calc | code | choice
+    label: str          # cited | calc | code | choice | observed
     source: str
 
 
@@ -163,6 +163,9 @@ class ObjectSet:
     p_light: P
     p_heavy: P
     offload_penalty: P            # success lost by compressing the upload
+    # Frame size of the offload upload when it is tied to this set's offload
+    # success (P1-2 measured set: jpeg20). None = TaskParams.frame_bits.
+    frame_bits: P | None = None
 
 
 HOUSEHOLD = ObjectSet(
@@ -178,7 +181,25 @@ ADVERSARIAL = ObjectSet(
     _p(0.93, "", "cited", "grconvnet"),
     _p(0.0, "", "choice", "as household"),
 )
-OBJECT_SETS = {"household": HOUSEHOLD, "adversarial": ADVERSARIAL}
+# P1-2 (session 3): measured in this simulator, six YCB objects that fit the
+# 6 cm gripper, 120 trials per condition, camera 0.40 m; rules fixed in
+# docs/p1-2_scale_study.md before the run.
+_P12 = "results/p1-2-final-ceffbec/success.csv"
+MEASURED = ObjectSet(
+    "measured",
+    _p(0.658, "", "observed", f"GG-CNN2, YCB 79/120 (Wilson 0.570-0.737), {_P12}"),
+    _p(0.767, "", "observed", f"GR-ConvNet (centre crop), YCB 92/120 (Wilson 0.683-0.833), {_P12}"),
+    _p(0.767 - 0.750, "", "observed",
+       f"GR-ConvNet 0.767 - GR-ConvNet on jpeg20 depth 0.750 (90/120); not significant, exact McNemar "
+       f"p = 0.75, results/p1-2-final-ceffbec/paired.csv"),
+    _p(21_736.0, "bit", "observed", "mean jpeg20 frame, results/p1-2-final-ceffbec/codec_sizes.csv"),
+)
+OBJECT_SETS = {"household": HOUSEHOLD, "adversarial": ADVERSARIAL, "measured": MEASURED}
+
+# AUC of the light model's predicted quality for grasp success (P1-3 cascade).
+MEASURED_LIGHT_AUC = _p(0.554, "", "observed",
+                        "GG-CNN2 quality vs success, YCB, bootstrap 95% 0.445-0.659, "
+                        "results/p1-2-final-ceffbec/auc.csv")
 
 
 # ------------------------------------------------------------------- task

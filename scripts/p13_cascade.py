@@ -27,9 +27,12 @@ from sim.metrics import git_state, write_manifest
 from sim.policies import Policy
 from sim.shift import make_scenario, make_world, simulate
 
-AUCS = (0.5, 0.7, 0.8, 0.9)
+from sim.params import MEASURED_LIGHT_AUC
+
+AUCS = (0.5, MEASURED_LIGHT_AUC.value, 0.7, 0.8, 0.9)   # 0.554 measured in P1-2 (results/p1-2-final-ceffbec/auc.csv)
 TAUS = (-1.5, -1.0, -0.5, 0.0, 0.5, 1.0, 1.5)
-SCENARIOS = [(p, e, "adversarial", T) for p in ("industrial", "light") for e in ("end-ap", "mid-ap") for T in (8.0, 4.5)]
+SCENARIOS = [(p, e, o, T) for o in ("adversarial", "measured") for p in ("industrial", "light")
+             for e in ("end-ap", "mid-ap") for T in (8.0, 4.5)]
 
 
 def main() -> None:

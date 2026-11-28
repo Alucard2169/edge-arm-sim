@@ -22,7 +22,7 @@ EVAL_SEEDS = list(range(30, 60))
 
 PROFILES = ("industrial", "light")
 ENVS = ("end-ap", "mid-ap", "two-ap")
-OBJECTS = ("household", "adversarial")
+OBJECTS = ("household", "adversarial", "measured")   # measured: P1-2, sim/params.py MEASURED
 BUDGETS = ((8.0, 1.0), (6.0, 1.0), (4.5, 1.0), (4.0, 1.0), (2.0, 0.5))
 
 THETAS = (0.2, 0.3, 0.5)

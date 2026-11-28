@@ -35,7 +35,10 @@ from sim.policies import RULE_CODE
 from sim.shift import make_scenario, make_world, simulate
 
 SEEDS = list(range(20))
-BASES = {"industrial": ("industrial", "mid-ap", "adversarial", 8.0), "light": ("light", "end-ap", "adversarial", 4.5)}
+BASES = {"industrial": ("industrial", "mid-ap", "adversarial", 8.0), "light": ("light", "end-ap", "adversarial", 4.5),
+         # P1-2 measured grasp success (sim/params.py MEASURED), same robots and environments
+         "industrial-measured": ("industrial", "mid-ap", "measured", 8.0),
+         "light-measured": ("light", "end-ap", "measured", 4.5)}
 
 # (group, field, low, high); profile factors are multipliers of the base value.
 SWEEP = [

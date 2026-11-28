@@ -193,3 +193,14 @@ def test_wilson_ci_known_values():
     assert lo == 0.0 and hi == pytest.approx(0.1611, abs=1e-4)
     lo, hi = wilson_ci(20, 20)
     assert hi == 1.0 and lo == pytest.approx(0.8389, abs=1e-4)
+
+
+def test_measured_object_set_and_frame_bits_override():
+    """P1-2 measured set: observed values, its own frame size; cited sets keep 400 kbit."""
+    from sim.params import MEASURED, MEASURED_LIGHT_AUC
+    from sim.shift import make_scenario
+    assert MEASURED.p_light.label == MEASURED.p_heavy.label == "observed"
+    assert MEASURED.p_heavy.value - MEASURED.offload_penalty.value == pytest.approx(0.750)
+    assert make_scenario(objects="measured").task.frame_bits.value == 21_736.0
+    assert make_scenario(objects="household").task.frame_bits.value == 400_000.0
+    assert 0.5 < MEASURED_LIGHT_AUC.value < 0.6
