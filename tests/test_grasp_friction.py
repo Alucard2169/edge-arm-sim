@@ -86,3 +86,34 @@ def test_oracle_prefers_symmetric_band_near_com():
     w, d = t.oracle_band_width_m, t.oracle_com_dist_m
     t.close()
     assert 0.04 < w < 0.055 and d < 0.03
+
+
+def test_grasp_planner_runs_infer_first_and_uses_its_grasp():
+    """W19 wiring: with a planner, INFER picks the path before the arm moves,
+    and the grasp the planner returns for that path is executed."""
+    from sim.battery import Battery, BatteryConfig
+    from sim.decision import AlwaysLocalLight
+    from sim.network import NetworkChannel, NetworkConfig
+    from sim.paths import LightLocal, LightLocalConfig
+    t = Trial("box_3x3x3", 0)
+    asked, states = [], []
+    good = t.oracle_grasp()
+
+    def planner(path):
+        asked.append(path)
+        return good
+
+    c = GraspCycle(t.world, t.robot, t.scene, GraspConfig(hold_mode="friction"),
+                   battery=Battery(BatteryConfig(capacity_j=15.0, soc_initial=0.5)),
+                   network=NetworkChannel(NetworkConfig(seed=42)), decision=AlwaysLocalLight(),
+                   paths={"light-local": LightLocal(LightLocalConfig(seed=1))}, grasp_planner=planner)
+    t.world.register_callback(rate_hz=30.0, fn=c.tick)
+    t.world.register_callback(rate_hz=30.0, fn=lambda now: states.append(c.state.value))
+    c.start(t.object_id)
+    t.world.run_for(60.0, should_stop=c.is_done)
+    seq = [s for i, s in enumerate(states) if i == 0 or s != states[i - 1]]
+    delivered = c.object_in_bin_b()
+    t.close()
+    assert asked == ["light-local"]
+    assert seq.index("infer") < seq.index("approach") < seq.index("descend")
+    assert delivered

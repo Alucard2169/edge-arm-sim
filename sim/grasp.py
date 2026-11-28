@@ -163,6 +163,11 @@ class GraspCycle:
         network: Optional[NetworkChannel] = None,
         decision: Optional[Decision] = None,
         paths: Optional[dict[str, Path]] = None,
+        # P1-2, W19: path name -> GraspTarget. When given (with the phase-5
+        # modules), the cycle perceives first (fixed camera): INFER picks the
+        # path, the planner turns that path's network output into the grasp,
+        # then APPROACH and DESCEND go to it.
+        grasp_planner=None,
     ) -> None:
         self.world = world
         self.robot = robot
@@ -184,6 +189,7 @@ class GraspCycle:
                 "offload":     Offload(),
             }
         self.paths = paths or {}
+        self.grasp_planner = grasp_planner
 
         self.state: GraspState = GraspState.IDLE
         self._target_object_id: int = -1
@@ -262,7 +268,10 @@ class GraspCycle:
         self._infer_battery_soc = 0.0
         self._infer_data_rate_bps = 0.0
 
-        self._enter_state(GraspState.APPROACH, self.world.sim_time)
+        if self.grasp_planner is not None and self._phase5_active():
+            self._enter_state(GraspState.INFER, self.world.sim_time)
+        else:
+            self._enter_state(GraspState.APPROACH, self.world.sim_time)
 
     def tick(self, sim_time_s: float) -> None:
         """Advance the FSM. Register as a World callback at 30 Hz.
@@ -627,7 +636,7 @@ class GraspCycle:
     def _check_transition(self, now: float) -> None:
         # APPROACH's next state depends on whether phase-5 D(t) is wired
         # in. Without it, we skip straight to DESCEND (phase-4 behavior).
-        approach_next = (GraspState.INFER if self._phase5_active()
+        approach_next = (GraspState.INFER if self._phase5_active() and self.grasp_planner is None
                          else GraspState.DESCEND)
 
         # States that wait for the arm to reach its joint target.
@@ -663,7 +672,12 @@ class GraspCycle:
         if self.state == GraspState.INFER:
             if now >= self._infer_wait_until_s:
                 self._drain_infer_energy()
-                self._enter_state(GraspState.DESCEND, now)
+                if self.grasp_planner is not None:
+                    self._grasp = self.grasp_planner(self._infer_result.path_name)
+                    self._pick_xy = tuple(self._grasp.xy)
+                    self._enter_state(GraspState.APPROACH, now)
+                else:
+                    self._enter_state(GraspState.DESCEND, now)
             return
 
         if self.state == GraspState.CLOSE:
