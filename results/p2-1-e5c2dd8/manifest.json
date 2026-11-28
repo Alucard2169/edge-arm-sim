@@ -1,0 +1,251 @@
+{
+  "schema": 1,
+  "started_at_utc": "2026-11-28T13:26:40+00:00",
+  "finished_at_utc": "2026-11-28T13:32:28+00:00",
+  "argv": [
+    "/home/gin/edge-arm-sim/scripts/p21_sensitivity.py",
+    "--out",
+    "results/p2-1-e5c2dd8",
+    "--workers",
+    "8"
+  ],
+  "args": {
+    "out": "results/p2-1-e5c2dd8",
+    "workers": 8
+  },
+  "git": {
+    "commit": "016174e176b7a0ba2a42c6aff8c56b1df83dcb90",
+    "branch": "main",
+    "dirty": false,
+    "dirty_files": []
+  },
+  "git_at_end": {
+    "commit": "9bb2c470f07b0497e752cc2dd7ce61b9510a7039",
+    "branch": "main",
+    "dirty": false,
+    "dirty_files": []
+  },
+  "python": "3.11.8",
+  "platform": "Linux-7.2.14-arch1-1-x86_64-with-glibc2.44",
+  "packages": {
+    "numpy": "2.4.6",
+    "pybullet": "3.2.7",
+    "pandas": "3.1.1",
+    "PyYAML": "6.0.4",
+    "pytest": "9.2.0"
+  },
+  "csv_fields": [
+    "run_id",
+    "cycle_index",
+    "path",
+    "battery_low",
+    "network_good",
+    "soc_at_decision",
+    "data_rate_mbps",
+    "latency_s",
+    "compute_latency_s",
+    "tx_latency_s",
+    "energy_j",
+    "predicted_success",
+    "physical_delivery",
+    "started_at_s",
+    "finished_at_s",
+    "final_state",
+    "decision_variant",
+    "initial_soc",
+    "basestation_x",
+    "basestation_y",
+    "seed"
+  ],
+  "outputs": [
+    {
+      "path": "results/p2-1-e5c2dd8/sensitivity.csv",
+      "sha256": "5cfe594ef0b63e97a30b86a8143aa1749f7ecb75e80b22707745f6867466a5c0",
+      "lines": 137
+    },
+    {
+      "path": "results/p2-1-e5c2dd8/tornado_battery_value.png",
+      "sha256": "53b30725b9c55991d15577b4b5a01ae214a19054a31f6e16243202281162a293",
+      "lines": 507
+    },
+    {
+      "path": "results/p2-1-e5c2dd8/tornado_battery_value.pdf",
+      "sha256": "ac7c0081412bc7552be9fc5b9c73df73fc268bb20b26d21dbb1d124bb7931696",
+      "lines": 505
+    },
+    {
+      "path": "results/p2-1-e5c2dd8/tornado_rule_gap.png",
+      "sha256": "8b2a74ba7e26b6d53ca63d6a04a3d7c94ecc8f8096018ff6802d5e28d6f6eb70",
+      "lines": 407
+    },
+    {
+      "path": "results/p2-1-e5c2dd8/tornado_rule_gap.pdf",
+      "sha256": "94ef6b99d0854a362e074a2408067f8219821d81efe8bec02ab49504dc0b3ee4",
+      "lines": 516
+    },
+    {
+      "path": "results/p2-1-e5c2dd8/tornado_network_value.png",
+      "sha256": "818d7c8e05e3814b34b4f3f9aa9ca76889f834ac402c38bb4490fe04204c123b",
+      "lines": 459
+    },
+    {
+      "path": "results/p2-1-e5c2dd8/tornado_network_value.pdf",
+      "sha256": "7651038b7ab67f6ab9dd3381dac1e4496226ac340d45df7e798ca48bc121f5cb",
+      "lines": 515
+    }
+  ],
+  "extra": {
+    "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19
+    ],
+    "bases": {
+      "industrial": [
+        "industrial",
+        "mid-ap",
+        "adversarial",
+        8.0
+      ],
+      "light": [
+        "light",
+        "end-ap",
+        "adversarial",
+        4.5
+      ],
+      "industrial-measured": [
+        "industrial",
+        "mid-ap",
+        "measured",
+        8.0
+      ],
+      "light-measured": [
+        "light",
+        "end-ap",
+        "measured",
+        4.5
+      ]
+    },
+    "sweep": [
+      [
+        "profile",
+        "p_base_w",
+        0.8,
+        1.2
+      ],
+      [
+        "profile",
+        "p_heavy_inc_w",
+        0.5,
+        2.0
+      ],
+      [
+        "profile",
+        "lat_heavy_s",
+        0.3,
+        4.0
+      ],
+      [
+        "profile",
+        "capacity_j",
+        0.8,
+        1.2
+      ],
+      [
+        "profile",
+        "p_gpu_idle_w",
+        0.5,
+        2.0
+      ],
+      [
+        "profile",
+        "p_arm_move_w",
+        0.5,
+        1.5
+      ],
+      [
+        "objects",
+        "p_light",
+        -0.04,
+        0.08
+      ],
+      [
+        "objects",
+        "offload_penalty",
+        0.0,
+        0.05
+      ],
+      [
+        "task",
+        "frame_bits",
+        0.5,
+        3.75
+      ],
+      [
+        "task",
+        "motion_s",
+        0.8333333333333334,
+        1.1666666666666667
+      ],
+      [
+        "task",
+        "max_attempts",
+        1,
+        5
+      ],
+      [
+        "radio",
+        "mac_efficiency",
+        0.5,
+        0.8
+      ],
+      [
+        "radio",
+        "tx_dbm",
+        14.0,
+        20.0
+      ],
+      [
+        "radio",
+        "temporal_share",
+        0.0,
+        0.7
+      ],
+      [
+        "radio",
+        "meas_noise_db",
+        0.0,
+        6.0
+      ],
+      [
+        "radio",
+        "staleness_s",
+        0.1,
+        5.0
+      ],
+      [
+        "radio",
+        "sigma_db",
+        5.7,
+        9.0
+      ]
+    ]
+  }
+}
