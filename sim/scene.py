@@ -15,6 +15,7 @@ covers the bin interior when the AGV is parked beside it.
 
 from __future__ import annotations
 
+import os
 import random
 from dataclasses import dataclass, field
 from typing import Sequence
@@ -41,10 +42,33 @@ class BinSpec:
 class ObjectSpec:
     """A single object to spawn in bin A."""
 
-    shape: str                          # 'box' | 'cylinder' | 'sphere'
-    size: tuple[float, ...]             # box: (hx, hy, hz); cyl: (r, h); sph: (r,)
+    shape: str                          # 'box' | 'cylinder' | 'sphere' | 'ycb'
+    size: tuple[float, ...]             # box: (hx, hy, hz); cyl: (r, h); sph: (r,); ycb: ()
     mass: float
     rgba: tuple[float, float, float, float]
+    ycb_name: str = ""                  # e.g. 'YcbTennisBall' when shape == 'ycb'
+
+
+# ------------------------------------------------------------------ YCB (W15)
+#
+# YCB meshes come from github.com/eleramp/pybullet-object-models (LGPL-2.1,
+# commit 57cc4007). They are 4-13 MB per object, so they are not vendored:
+# run scripts/fetch_ycb.sh, or set EDGE_ARM_YCB_ROOT to the folder holding
+# the Ycb* directories. Primitive shapes stay the default.
+
+YCB_DEFAULT = ("YcbTennisBall", "YcbGelatinBox", "YcbFoamBrick", "YcbStrawberry", "YcbPottedMeatCan")
+
+
+def ycb_root() -> str:
+    return os.environ.get(
+        "EDGE_ARM_YCB_ROOT",
+        os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
+                     "ext", "pybullet-object-models", "pybullet_object_models", "ycb_objects"),
+    )
+
+
+def ycb_objects(names=YCB_DEFAULT) -> tuple["ObjectSpec", ...]:
+    return tuple(ObjectSpec(shape="ycb", size=(), mass=0.0, rgba=(1, 1, 1, 1), ycb_name=n) for n in names)
 
 
 @dataclass
@@ -242,6 +266,13 @@ class Scene:
         loader later (load model.urdf from pybullet_object_models) — the
         caller doesn't care."""
         cid = self.world.client_id
+        if obj.shape == "ycb":
+            urdf = os.path.join(ycb_root(), obj.ycb_name, "model.urdf")
+            if not os.path.exists(urdf):
+                raise FileNotFoundError(f"{urdf} not found; run scripts/fetch_ycb.sh or set EDGE_ARM_YCB_ROOT")
+            return p.loadURDF(urdf, basePosition=list(pos),
+                              baseOrientation=p.getQuaternionFromEuler([0.0, 0.0, yaw]),
+                              physicsClientId=cid)
         if obj.shape == "box":
             col = p.createCollisionShape(p.GEOM_BOX, halfExtents=list(obj.size),
                                          physicsClientId=cid)

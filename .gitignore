@@ -30,3 +30,6 @@ logs/
 # Local data
 data/
 outputs/
+
+# External assets fetched by scripts (not vendored)
+ext/
