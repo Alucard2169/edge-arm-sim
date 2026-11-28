@@ -148,6 +148,10 @@ def simulate(scn: Scenario, policies: list[Policy], seeds: list[int],
     rx_thr = np.array([_rx_required(p.rate_thr_mbps) for p in policies])[pol_i]
     is_or = np.array([p.kind == "oracle" for p in policies])[pol_i]
     mu = np.array([p.mu for p in policies])[pol_i]
+    is_cas = np.array([p.kind == "cascade" for p in policies])[pol_i]
+    tau_c = np.array([p.tau for p in policies])[pol_i]
+    from scipy.stats import norm as _norm
+    dprime = np.array([math.sqrt(2.0) * _norm.ppf(min(max(p.auc, 1e-6), 1 - 1e-6)) for p in policies])[pol_i]
     nu = np.array([p.nu for p in policies])[pol_i]
 
     # ------------------------------------------------------- constants
@@ -188,6 +192,7 @@ def simulate(scn: Scenario, policies: list[Policy], seeds: list[int],
     fallback = np.zeros(B, dtype=np.int64)
     n_low = np.zeros(B, dtype=np.int64)
     n_good = np.zeros(B, dtype=np.int64)
+    n_escal = np.zeros(B, dtype=np.int64)
     comp = np.zeros((B, len(ENERGY_COMPONENTS)))
     hist = np.zeros((B, len(LAT_BINS) + 1), dtype=np.int64)
     last_use_end = np.full(B, -1e18)
@@ -285,13 +290,29 @@ def simulate(scn: Scenario, policies: list[Policy], seeds: list[int],
         rows = np.arange(idx.size)
         lat = lat3[rows, path]
         succ = succ3[rows, path]
+        einf_sel = einf3[rows, path]
+        erad_sel = erad3[rows, path]
+        cas = is_cas[idx]
+        escal = np.zeros(idx.size, dtype=bool)
+        if cas.any():
+            c = np.nonzero(cas)[0]
+            ok_l = succ3[c, 0]
+            score = np.where(ok_l, 0.5, -0.5) * dprime[idx][c] + world.z_conf[si[c], it[c], at[c]]
+            esc = score < tau_c[idx][c]
+            second = np.where(good[c], 2, 1)
+            escal[c] = esc
+            path[c] = np.where(esc, second, 0)
+            lat[c] = np.where(esc, lat_l[c] + lat3[c, second], lat_l[c])
+            succ[c] = np.where(esc, succ3[c, second], ok_l)
+            einf_sel[c] = np.where(esc, inc_l * lat_l[c] + einf3[c, second], einf3[c, 0])
+            erad_sel[c] = np.where(esc, erad3[c, second], 0.0)
         dt = lat + motion
         heavy = path == 1
         if gating:
-            last_use_end[idx] = np.where(heavy, tt + wake + lat_h, last_use_end[idx])
+            last_use_end[idx] = np.where(heavy, tt + wake + lat_h + np.where(escal, lat_l, 0.0), last_use_end[idx])
         e_gpu = gpu_energy(idx, tt, dt)
         e_parts = np.stack([P_bg * dt, np.full(idx.size, P_mv * motion),
-                            einf3[rows, path], erad3[rows, path], e_gpu], axis=1)
+                            einf_sel, erad_sel, e_gpu], axis=1)
         e_step = e_parts.sum(axis=1)
 
         if log_mask[idx].any():
@@ -321,6 +342,7 @@ def simulate(scn: Scenario, policies: list[Policy], seeds: list[int],
         n_path[idx, path] += 1
         n_low[idx] += low
         n_good[idx] += good
+        n_escal[idx] += escal
         off = path == 2
         mispred[idx] += off & (rate_up < th)
         fallback[idx] += off & ~off_ok
@@ -352,6 +374,7 @@ def simulate(scn: Scenario, policies: list[Policy], seeds: list[int],
         "n_switches": switches, "n_over_cap": over_cap,
         "n_light": n_path[:, 0], "n_heavy": n_path[:, 1], "n_offload": n_path[:, 2],
         "n_mispredict": mispred, "n_fallback": fallback, "n_low": n_low, "n_good": n_good,
+        "n_escalated": n_escal,
         **{f"energy_{c}_j": comp[:, k] for k, c in enumerate(ENERGY_COMPONENTS)},
     }
     logs = pd.concat(log_rows, ignore_index=True) if log_rows else None

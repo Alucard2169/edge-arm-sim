@@ -158,3 +158,27 @@ def test_attempt_log_selects_by_seed_value():
     seeds = [30, 31]
     res = simulate(scn, [Policy()], seeds, make_world(scn, seeds), log_policies={0}, log_seeds={31})
     assert set(res.attempts_log.seed) == {31}
+
+
+def test_cascade_never_escalating_equals_always_light():
+    scn = make_scenario("light", "mid-ap", "adversarial", 1.0, 1.0)
+    seeds = [0, 1]
+    w = make_world(scn, seeds)
+    res = simulate(scn, [Policy(kind="cascade", tau=-1e9, auc=0.8), constant("L")], seeds, w)
+    for k in ("n_delivered", "n_attempts", "energy_total_j"):
+        np.testing.assert_allclose(res.runs[k][:2], res.runs[k][2:])
+    assert res.runs["n_escalated"].sum() == 0
+
+
+def test_cascade_escalation_share_follows_auc():
+    """With tau = 0, an uninformative score escalates about half of
+    attempts; an informative one escalates about the failure share."""
+    scn = make_scenario("industrial", "mid-ap", "adversarial", 2.0, 1.0)
+    seeds = list(range(4))
+    w = make_world(scn, seeds)
+    res = simulate(scn, [Policy(kind="cascade", tau=0.0, auc=0.5, network="none"),
+                         Policy(kind="cascade", tau=0.0, auc=0.999, network="none")], seeds, w)
+    r = res.runs
+    share = [r["n_escalated"][k * 4:(k + 1) * 4].sum() / r["n_attempts"][k * 4:(k + 1) * 4].sum() for k in (0, 1)]
+    assert abs(share[0] - 0.5) < 0.05
+    assert share[1] < 0.2 + 0.05

@@ -86,6 +86,7 @@ class World:
         self.u_succ = np.empty((n_seed, n_items, max_attempts, N_PATHS), dtype=np.float32)
         self.u_jit = np.empty((n_seed, n_items, max_attempts, N_PATHS), dtype=np.float32)
         self.z_meas = np.empty((n_seed, n_items, max_attempts), dtype=np.float32)
+        self.z_conf = np.empty((n_seed, n_items, max_attempts), dtype=np.float32)
         for i, s in enumerate(seeds):
             # Separate streams so changing one component (e.g. tau) leaves the others fixed.
             r_space = np.random.default_rng(seed_int("space", env.name, s, tag))
@@ -96,6 +97,7 @@ class World:
             self.u_succ[i] = r_draw.random((n_items, max_attempts, N_PATHS))
             self.u_jit[i] = r_draw.random((n_items, max_attempts, N_PATHS))
             self.z_meas[i] = r_draw.standard_normal((n_items, max_attempts))
+            self.z_conf[i] = r_draw.standard_normal((n_items, max_attempts))   # cascade confidence noise
 
         # Station x for each item: ping-pong along the aisle.
         n_st = int(env.route_len_m // env.station_spacing_m)

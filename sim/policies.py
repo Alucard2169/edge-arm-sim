@@ -23,6 +23,15 @@ Network signals:
             (path loss + spatial shadowing, no live measurement) >= threshold
     none    always Bad
 
+Cascade (P1-3, W11, modelled): `kind="cascade"` runs light-local first.
+Its confidence score is (d'/2 if the light grasp would succeed else
+-d'/2) + N(0,1), with d' = sqrt(2) * Phi^-1(auc), so `auc` is the
+probability that a successful grasp scores above a failed one. If the
+score is below `tau`, the attempt escalates to offload when the network
+bit is Good, else heavy-local, and the escalated model's grasp is used.
+The AUC of GG-CNN's quality output on this task is not known; P1-2 is
+meant to measure it. Results with this policy are conditional on auc.
+
 Oracle: `kind="oracle"` ignores the table and, per attempt, picks the
 path maximising p - mu*e/e_ref - nu*t/t_ref using the realised upload
 rate and GPU state (docs/objective.md, O2, Lagrangian form). It is a
@@ -48,9 +57,11 @@ class Policy:
     network: str = "reading"       # reading | map | none
     rate_thr_mbps: float = 2.0
     hysteresis: float = 0.0        # dB band around the received power the threshold needs
-    kind: str = "table"            # table | oracle
+    kind: str = "table"            # table | oracle | cascade
     mu: float = 0.0                # oracle energy weight
     nu: float = 0.0                # oracle time weight
+    tau: float = 0.0               # cascade escalation threshold
+    auc: float = 0.8               # cascade: assumed AUC of the light model's confidence
 
     @property
     def table(self) -> tuple[int, int, int, int]:
@@ -68,6 +79,8 @@ class Policy:
     def policy_id(self) -> str:
         if self.kind == "oracle":
             return f"oracle(mu={self.mu:g},nu={self.nu:g})"
+        if self.kind == "cascade":
+            return f"cascade(auc={self.auc:g},tau={self.tau:g},net={self.network}@{self.rate_thr_mbps:g}Mbps)"
         parts = [self.code]
         if self.code[:2] != self.code[2:]:
             parts.append(f"bat={self.battery}" + (f"@{self.theta:g}" if self.battery == "soc" else ""))
