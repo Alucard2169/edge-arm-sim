@@ -120,7 +120,7 @@ FogROS2 (2023), Tanwani et al. (2019) & cloud/fog platforms for robots; placemen
 % ------------------------------------------------------------------------- 4
 \begin{frame}{Research gap (narrowed)}
 \begin{block}{}
-It is not known whether conditioning perception placement on battery state changes how many items a battery-powered mobile manipulator delivers per shift, once arm motion, base power, retries and the wireless channel are charged at measured or cited values.
+It is not known whether conditioning perception placement on battery state changes how many items a battery-powered mobile manipulator delivers per shift, once arm motion, base power, retries, grasp success and the wireless channel are charged at measured or cited values, nor whether the value of such conditioning can be predicted from platform parameters before a placement policy is designed.
 \end{block}
 \vspace{2mm}
 \small The earlier claim (``no existing work uses battery and network together with a simple rule'') does not hold against Mao et al. 2016.
@@ -135,7 +135,7 @@ It is not known whether conditioning perception placement on battery state chang
 \vspace{2mm}
 \begin{itemize}
 \item \textbf{RQ1} Does a live link reading beat a radio map of the aisle?
-\item \textbf{RQ2} When does a battery bit increase items per shift?
+\item \textbf{RQ2} When does a battery bit increase items per shift, and can the fluid bound predict it in advance?
 \item \textbf{RQ3} How much of the oracle's gain does a 2-bit table capture?
 \end{itemize}
 
@@ -277,6 +277,24 @@ The rule loses on the light robot because heavy-local at High battery keeps a 7 
 \src{results/p0-2-549393a, p0-5-f31f3cf (cited); p0-2-e5c2dd8, p0-5-e5c2dd8 (measured)}
 \end{frame}
 
+% ------------------------------------------------------------------------ P2-2b
+\begin{frame}{Result: the battery bit's value can be predicted in advance (RQ2, H2c)}
+\begin{columns}[T]
+\column{0.62\textwidth}
+\includegraphics[width=\linewidth]{p2-2b-c6d0eff/fig_part2.pdf}
+\column{0.36\textwidth}
+\scriptsize
+Bound = best two-path mix over the best single path, from each path's speed, power and grasp success. No battery-aware policy is simulated.
+
+\vspace{1mm}
+Tested out of sample: 0 failures in 136 parameter variants and 56 battery sizes on fresh seeds; Spearman 0.92 / 0.87.
+
+\vspace{1mm}
+Pays only if the battery covers 88--100\% of what the fastest path needs for the shift \emph{and} the fastest path is not also the cheapest per item. Industrial robot: never.
+\end{columns}
+\src{results/p2-2b-c6d0eff/, docs/p22\_bound\_validation.md}
+\end{frame}
+
 % ------------------------------------------------------------------------ 12
 \begin{frame}{Result: live link reading vs radio map (RQ1)}
 \begin{columns}[T]
@@ -307,6 +325,7 @@ Every rate above the outage edge uploads a frame in $<$ 0.1 s, so only ``is the 
 \begin{enumerate}
 \item Inference energy is $\le$ 0.12\% of energy per item; baseline power and arm motion dominate.
 \item A battery bit adds nothing on the industrial robot and at most about 1.6\% (cited success) or 2.2\% (measured) on the light robot, only in a narrow band of energy budgets (not significant after correction).
+\item A cheap fluid bound predicts that value before any rule is designed (validated out of sample in simulation).
 \item The thesis rule is near-best on the industrial robot and up to 8\% worse on the light robot.
 \item A live link reading adds nothing over a radio map; network awareness matters only with poor coverage (up to 3.9\%).
 \item Grasp accuracy is the lever. Measured in one simulated cell, the heavy model is 11 points better (76.7\% vs 65.8\%); with measured success the industrial robot should always run it.

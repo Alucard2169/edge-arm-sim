@@ -1,0 +1,153 @@
+{
+  "schema": 1,
+  "started_at_utc": "2026-11-28T14:16:47+00:00",
+  "finished_at_utc": "2026-11-28T14:20:23+00:00",
+  "argv": [
+    "/home/gin/edge-arm-sim/scripts/p22_bound_validation.py",
+    "--out",
+    "results/p2-2b-c6d0eff",
+    "--workers",
+    "10"
+  ],
+  "args": {
+    "out": "results/p2-2b-c6d0eff",
+    "workers": 10
+  },
+  "git": {
+    "commit": "c6d0eff10f777a71b9e1979123dfafb3fcf607e7",
+    "branch": "main",
+    "dirty": false,
+    "dirty_files": []
+  },
+  "git_at_end": {
+    "commit": "c6d0eff10f777a71b9e1979123dfafb3fcf607e7",
+    "branch": "main",
+    "dirty": false,
+    "dirty_files": []
+  },
+  "python": "3.11.8",
+  "platform": "Linux-7.2.14-arch1-1-x86_64-with-glibc2.44",
+  "packages": {
+    "numpy": "2.4.6",
+    "pybullet": "3.2.7",
+    "pandas": "3.1.1",
+    "PyYAML": "6.0.4",
+    "pytest": "9.2.0"
+  },
+  "csv_fields": [
+    "run_id",
+    "cycle_index",
+    "path",
+    "battery_low",
+    "network_good",
+    "soc_at_decision",
+    "data_rate_mbps",
+    "latency_s",
+    "compute_latency_s",
+    "tx_latency_s",
+    "energy_j",
+    "predicted_success",
+    "physical_delivery",
+    "started_at_s",
+    "finished_at_s",
+    "final_state",
+    "decision_variant",
+    "initial_soc",
+    "basestation_x",
+    "basestation_y",
+    "seed"
+  ],
+  "outputs": [
+    {
+      "path": "results/p2-2b-c6d0eff/part1_variants.csv",
+      "sha256": "f40e9a06d8cb571295a200bd1e08449df671c145e5f6f53362cb92f6cabc3133",
+      "lines": 137
+    },
+    {
+      "path": "results/p2-2b-c6d0eff/part2_sweep.csv",
+      "sha256": "d804d96cc3e2efc261c41f89d80b8ce6ffa18abd43db6f4584b10d1bbf5b5b68",
+      "lines": 57
+    },
+    {
+      "path": "results/p2-2b-c6d0eff/part3_map.csv",
+      "sha256": "2b87048edcf5b7b7a4525896c7b8befe17af24ca02f30f1324b898a0cf322ba4",
+      "lines": 1341
+    },
+    {
+      "path": "results/p2-2b-c6d0eff/h2c.json",
+      "sha256": "e20cca1938d32fdf00052b784c782ca46dcd554da19dc09f117cbd2d2bb7b14e",
+      "lines": 22
+    },
+    {
+      "path": "results/p2-2b-c6d0eff/fig_part1.png",
+      "sha256": "1db4ae35101ab807bd628b903dbcd9c1b1d36b514d1d2d3ce0dad34dfb8c98c2",
+      "lines": 246
+    },
+    {
+      "path": "results/p2-2b-c6d0eff/fig_part1.pdf",
+      "sha256": "baf3ce8ee5b35aab713ffacd772c85c1fda0d136e9474ecf59ac8e4e776e7215",
+      "lines": 467
+    },
+    {
+      "path": "results/p2-2b-c6d0eff/fig_part2.png",
+      "sha256": "1ca15e0b81abf43a61d48bd73f5823619e4bf54336fe1a057562fc9efc525777",
+      "lines": 525
+    },
+    {
+      "path": "results/p2-2b-c6d0eff/fig_part2.pdf",
+      "sha256": "35b34dc0547a88e0ca3318c634374a801e0a9e668d48cfc8d55dcff1bb7cd2d2",
+      "lines": 630
+    },
+    {
+      "path": "results/p2-2b-c6d0eff/fig_part3.png",
+      "sha256": "325441860225817125e45783ebfe520450eb5c944d317c8400f1abb7c78c9ba5",
+      "lines": 266
+    },
+    {
+      "path": "results/p2-2b-c6d0eff/fig_part3.pdf",
+      "sha256": "389ed59b5cff6b3b736b44ae17086605a84404142bc75aa659c4e415b44e4c53",
+      "lines": 456
+    }
+  ],
+  "extra": {
+    "protocol": "docs/p22_bound_validation.md",
+    "rhos": [
+      0.3,
+      0.4,
+      0.5,
+      0.6,
+      0.7,
+      0.8,
+      0.9,
+      1.0,
+      1.1,
+      1.2
+    ],
+    "sweep_cells": [
+      [
+        "light",
+        "measured"
+      ],
+      [
+        "light",
+        "adversarial"
+      ],
+      [
+        "industrial",
+        "measured"
+      ],
+      [
+        "industrial",
+        "adversarial"
+      ]
+    ],
+    "map_factors": [
+      0.25,
+      0.5,
+      1.0,
+      2.0,
+      4.0
+    ],
+    "p21_source": "results/p2-1-e5c2dd8/sensitivity.csv"
+  }
+}

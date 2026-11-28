@@ -1,0 +1,23 @@
+{
+  "part1": {
+    "n": 136,
+    "fail_i": 0,
+    "fail_ii": 0,
+    "h2c_holds": true,
+    "fail_i_rows": [],
+    "fail_ii_rows": []
+  },
+  "part2": {
+    "n": 56,
+    "fail_i": 0,
+    "fail_ii": 0,
+    "h2c_holds": true,
+    "fail_i_rows": [],
+    "fail_ii_rows": []
+  },
+  "part1_spearman": 0.923788408600354,
+  "part2_spearman": 0.8688462380212837,
+  "part2_max_gain_pct": 2.9489232040489597,
+  "part2_max_bound_pct": 2.9170764198129286,
+  "h2c_holds": true
+}

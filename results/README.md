@@ -101,6 +101,10 @@ Code at `e5c2dd8` (`sim/params.py` MEASURED, from `p1-2-final-ceffbec`). Every c
 - `p1-3-e5c2dd8`: cascade including the measured AUC 0.554: loses -1.0% to -6.4% (measured) and -0.3% to -4.5% (adversarial).
 - `p2-1-e5c2dd8`: sensitivity with two measured bases: industrial battery value 0.00%; light 2.87% at base, 0.00% when base power or capacity moves 20%.
 
+## p2-2b-c6d0eff (H2c: the fluid bound predicts the battery bit's value, 2026-11-28)
+
+Protocol `docs/p22_bound_validation.md`, fixed before running. H2c holds: 0 failures in 136 P2-1 variants (Spearman 0.92) and in a 56-scenario sweep through the balanced zone on fresh seeds (Spearman 0.87; peak bound 2.92%, observed 2.95%). Industrial robot: bound 0 at every battery size and compute power. Figures `fig_part1` to `fig_part3`; folder `README.md`.
+
 ## p1-3-a8db1db (P1-3 modelled cascade, 2026-11-28)
 
 `cascade.csv`, `fig_cascade`: cascade vs best table on adversarial objects, as a function of the assumed AUC of the light model's confidence: <= 0 at AUC <= 0.7, +0.3% to +2.2% at AUC 0.9. Conditional on an unmeasured AUC.
