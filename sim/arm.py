@@ -70,6 +70,11 @@ class ArmConfig:
     # Max joint velocity when advancing kinematically (rad/s). At 30 Hz
     # control this means ~4° per tick, so a 60° motion takes ~0.5 s.
     max_joint_velocity_rps: float = 2.0
+    # Rate at which control_step is called; sets the per-call joint step.
+    # 30 Hz everywhere up to P1-1. P1-2 friction trials call it at the
+    # physics rate (240 Hz) so the gripper's drive target moves in small
+    # steps (a 30 Hz jump flings a friction-held object).
+    control_hz: float = 30.0
     # Force used to lock joint velocity to zero between kinematic
     # advances. Needs to be higher than any gravity torque the arm
     # experiences — 500 Nm is well above xArm 6's rated joint torques
@@ -84,6 +89,8 @@ class ArmConfig:
     # Whether to attach a parallel-jaw gripper to the arm's ee link.
     # When True, Arm.reset() also creates a Gripper (see sim/gripper.py).
     with_gripper: bool = True
+    # GripperConfig for the attached gripper; None = GripperConfig().
+    gripper: object = None
 
     def __post_init__(self) -> None:
         if len(self.home_pose_rad) != XARM6_NUM_JOINTS:
@@ -185,7 +192,7 @@ class Arm:
         # at the correct ee pose from the start.
         if self.cfg.with_gripper:
             from sim.gripper import Gripper, GripperConfig  # local import to avoid cycle
-            self.gripper = Gripper(self.world, self, GripperConfig())
+            self.gripper = Gripper(self.world, self, self.cfg.gripper or GripperConfig())
             self.gripper.reset()
 
     def _enable_kinematic_lock(self) -> None:
@@ -282,7 +289,7 @@ class Arm:
         # Estimate control tick rate from the world. Callback runs at
         # whatever rate the caller registered; we approximate 30 Hz here
         # for the step-size calculation. Slightly conservative is fine.
-        max_step = self.cfg.max_joint_velocity_rps / 30.0
+        max_step = self.cfg.max_joint_velocity_rps / self.cfg.control_hz
 
         q_actual = self.get_joint_positions()
         q_delta = self._target_q - q_actual

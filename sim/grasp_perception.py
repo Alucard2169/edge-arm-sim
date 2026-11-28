@@ -79,6 +79,14 @@ class OverheadCamera:
         depth = self.far * self.near / (self.far - (self.far - self.near) * d)
         return rgb, depth.astype(np.float64)
 
+    def segmentation(self, client_id: int) -> np.ndarray:
+        """Body unique id seen at each pixel (-1 = nothing)."""
+        proj = p.computeProjectionMatrixFOV(fov=self.fov_deg, aspect=1.0, nearVal=self.near, farVal=self.far)
+        _, _, _, _, seg = p.getCameraImage(self.size, self.size, self.view_matrix(), proj,
+                                           renderer=p.ER_TINY_RENDERER, physicsClientId=client_id)
+        seg = np.reshape(seg, (self.size, self.size)).astype(np.int64)
+        return np.where(seg >= 0, seg & ((1 << 24) - 1), -1)
+
     def pixel_to_world(self, row: float, col: float, depth_m: float) -> np.ndarray:
         """World point seen at pixel (row, col) with optical-axis depth depth_m."""
         f = self.focal_px

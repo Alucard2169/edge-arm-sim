@@ -182,3 +182,14 @@ def test_cascade_escalation_share_follows_auc():
     share = [r["n_escalated"][k * 4:(k + 1) * 4].sum() / r["n_attempts"][k * 4:(k + 1) * 4].sum() for k in (0, 1)]
     assert abs(share[0] - 0.5) < 0.05
     assert share[1] < 0.2 + 0.05
+
+
+def test_wilson_ci_known_values():
+    """Wilson 95% intervals (P1-2); reference values from the closed form."""
+    from sim.experiment import wilson_ci
+    lo, hi = wilson_ci(8, 10)
+    assert lo == pytest.approx(0.4902, abs=1e-4) and hi == pytest.approx(0.9433, abs=1e-4)
+    lo, hi = wilson_ci(0, 20)
+    assert lo == 0.0 and hi == pytest.approx(0.1611, abs=1e-4)
+    lo, hi = wilson_ci(20, 20)
+    assert hi == 1.0 and lo == pytest.approx(0.8389, abs=1e-4)

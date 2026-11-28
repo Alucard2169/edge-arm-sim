@@ -106,7 +106,7 @@ class Robot:
         self._teleport_arm_to_agv()
         self.arm.control_step(sim_time_s)
         if self.arm.gripper is not None:
-            self.arm.gripper.teleport_to_arm_ee()
+            self.arm.gripper.follow_arm_ee()   # teleport by default (P1-2: or drive constraint)
             self.arm.gripper.control_step(sim_time_s)
 
     # -------------------------------------------------------------- mount

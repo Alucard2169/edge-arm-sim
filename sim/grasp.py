@@ -115,6 +115,23 @@ class GraspConfig:
     pick_wp_index: int = 0
     drop_wp_index: int = 1
 
+    # P1-2, W19. "constraint" (default): weld the object to the gripper
+    # on CLOSE, so every grasp that reaches CLOSE is delivered.
+    # "friction": no weld; the object is held only by finger contact.
+    # Needs GripperConfig(drive="constraint"), and uses a vertical tool
+    # with a commanded yaw for every arm move.
+    hold_mode: str = "constraint"
+
+
+@dataclass
+class GraspTarget:
+    """Where and how to grasp (P1-2). World frame."""
+
+    xy: tuple[float, float]       # grasp centre
+    yaw: float                    # world yaw of the finger-closing axis (rad)
+    tip_z: float                  # fingertip height at CLOSE (m)
+    opening_m: float              # total finger opening before CLOSE (m)
+
 
 # CycleOutcome now lives in sim.outcome so pure-Python consumers
 # (metrics logger, headless sweep) don't need to import pybullet.
@@ -188,6 +205,11 @@ class GraspCycle:
         # the object to the gripper during the hold phase. Standard
         # PyBullet pick-and-place pattern.
         self._grasp_constraint: Optional[int] = None
+        self._grasp: Optional[GraspTarget] = None
+        self._q_queue: list = []
+        self.timeout_state: Optional[str] = None   # state that timed out, if any
+        self._lifted: bool = False
+        self._pick_agv_yaw: float = 0.0
 
         # State bookkeeping.
         self._state_entry_time: float = 0.0
@@ -210,9 +232,15 @@ class GraspCycle:
 
     # ------------------------------------------------------------------ API
 
-    def start(self, target_object_id: int, cycle_index: int = 0) -> None:
-        """Kick off a cycle targeting the given object."""
+    def start(self, target_object_id: int, cycle_index: int = 0,
+              grasp: Optional[GraspTarget] = None) -> None:
+        """Kick off a cycle targeting the given object. `grasp` (P1-2)
+        replaces the default target (object origin, no yaw)."""
         cid = self.world.client_id
+        self._grasp = grasp
+        self._lifted = False
+        if self.cfg.hold_mode == "friction" and self.robot.arm.gripper.cfg.drive != "constraint":
+            raise ValueError('hold_mode="friction" needs GripperConfig(drive="constraint")')
         if target_object_id not in self.scene.object_ids:
             raise ValueError(
                 f"Target object {target_object_id} not in scene.object_ids"
@@ -223,8 +251,9 @@ class GraspCycle:
         obj_pos, _ = p.getBasePositionAndOrientation(
             target_object_id, physicsClientId=cid,
         )
-        self._pick_xy = (obj_pos[0], obj_pos[1])
+        self._pick_xy = (obj_pos[0], obj_pos[1]) if grasp is None else tuple(grasp.xy)
         self._drop_xy = self.scene.cfg.bin_b.center_xy
+        self._pick_agv_yaw = self._agv_yaw()
 
         # Reset per-cycle INFER state.
         self._infer_result = None
@@ -263,6 +292,7 @@ class GraspCycle:
         if sim_time_s - self._state_entry_time > timeout:
             print(f"[grasp] TIMEOUT in state {self.state.value} "
                   f"after {timeout:.1f}s")
+            self.timeout_state = self.state.value
             self._enter_state(GraspState.FAILED, sim_time_s)
             return
 
@@ -300,6 +330,9 @@ class GraspCycle:
             # only *record* here what will be drained later.
             self._run_infer(now)
 
+        elif new_state == GraspState.DESCEND and self._grasp is not None:
+            motion_targets[new_state] = np.array([pick[0], pick[1], self._grasp.tip_z])
+
         elif new_state == GraspState.DESCEND:
             obj_pos, _ = p.getBasePositionAndOrientation(
                 self._target_object_id,
@@ -316,7 +349,8 @@ class GraspCycle:
             # gripper before physics-based finger closure can push it
             # around. Visually the fingers still close on the object,
             # but no jitter from contact resolution.
-            self._create_grasp_constraint()
+            if self.cfg.hold_mode == "constraint":
+                self._create_grasp_constraint()
             self.robot.arm.gripper.close()
 
         elif new_state == GraspState.LIFT:
@@ -344,6 +378,7 @@ class GraspCycle:
         elif new_state == GraspState.OPEN:
             # Release the constraint BEFORE opening the gripper so the
             # object falls naturally under gravity as the fingers open.
+            # (No-op in friction mode: there is no constraint.)
             self._release_grasp_constraint()
             self.robot.arm.gripper.open()
 
@@ -360,10 +395,24 @@ class GraspCycle:
         # Solve IK once (if this state moves the arm) and commit the
         # joint target. Kinematic control_step advances the arm to the
         # target smoothly at bounded velocity — no snap needed.
-        if new_state in motion_targets:
+        if new_state == GraspState.APPROACH and self._grasp is not None:
+            self.robot.arm.gripper.set_opening(self._grasp.opening_m / 2.0)
+        if prev == GraspState.LIFT and new_state == GraspState.TRANSIT:
+            self._lifted = self._object_lifted()
+
+        self._q_queue = []
+        if new_state in motion_targets and self._cartesian(new_state):
             fingertip_target = motion_targets[new_state]
             self._ik_target_pos = fingertip_target
-            q, ee_target = self.solve_tip_ik(fingertip_target)
+            self._q_queue = self._line_ik(fingertip_target, self._tool_yaw(new_state))
+            q = self._q_queue.pop(0)
+            ee_target = fingertip_target + np.array([0.0, 0.0, GRIPPER_FINGERTIP_Z_OFFSET])
+            self._q_target = q
+            self.robot.arm.set_joint_positions(q)
+        elif new_state in motion_targets:
+            fingertip_target = motion_targets[new_state]
+            self._ik_target_pos = fingertip_target
+            q, ee_target = self.solve_tip_ik(fingertip_target, yaw=self._tool_yaw(new_state))
             self._q_target = q
             self.robot.arm.set_joint_positions(q)
 
@@ -373,15 +422,21 @@ class GraspCycle:
         else:
             self._ik_target_pos = None
 
-    def solve_tip_ik(self, fingertip_target: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
+    def solve_tip_ik(self, fingertip_target: np.ndarray,
+                     yaw: Optional[float] = None) -> tuple[np.ndarray, np.ndarray]:
         """Joint angles that put the fingertip at fingertip_target (W28).
 
         Starts from the ee target one fingertip offset above, then shifts
         the ee target by the FK fingertip error until it is below
-        cfg.ik_tip_tol_m or cfg.ik_tip_correction_iters is used up."""
+        cfg.ik_tip_tol_m or cfg.ik_tip_correction_iters is used up.
+        With `yaw` (P1-2) the tool points straight down and the
+        finger-closing axis (gripper local x) has that world yaw."""
         fingertip_target = np.asarray(fingertip_target, dtype=float)
         ee_target = fingertip_target + np.array([0.0, 0.0, GRIPPER_FINGERTIP_Z_OFFSET])
-        orn = p.getQuaternionFromEuler([np.pi, 0.0, 0.0]) if self.cfg.tool_down else None
+        if yaw is not None:
+            orn = p.getQuaternionFromEuler([np.pi, 0.0, float(yaw)])
+        else:
+            orn = p.getQuaternionFromEuler([np.pi, 0.0, 0.0]) if self.cfg.tool_down else None
         q = self.robot.arm.solve_ik(target_pos=ee_target, target_orn=orn, max_iterations=200)
         for _ in range(self.cfg.ik_tip_correction_iters):
             err = fingertip_target - self._tip_for(q)
@@ -399,6 +454,12 @@ class GraspCycle:
         current_q = arm.get_joint_positions().copy()
         for idx, val in zip(arm.joint_indices, q):
             p.resetJointState(arm.body_id, idx, float(val), targetVelocity=0.0, physicsClientId=cid)
+        if arm.gripper is not None and arm.gripper.cfg.drive != "teleport":
+            # Do not move a physically driven gripper (it may hold an object).
+            tip = arm.gripper.fingertip_for_ee(*arm.get_ee_pose())
+            for idx, val in zip(arm.joint_indices, current_q):
+                p.resetJointState(arm.body_id, idx, float(val), targetVelocity=0.0, physicsClientId=cid)
+            return tip
         if arm.gripper is not None:
             arm.gripper.teleport_to_arm_ee()
             tip, _ = arm.gripper.get_fingertip_pose()
@@ -421,6 +482,11 @@ class GraspCycle:
         solution places the fingertip to the requested target."""
         cid = self.world.client_id
         arm = self.robot.arm
+        if arm.gripper is not None and arm.gripper.cfg.drive != "teleport":
+            tip_pos = self._tip_for(q_ik)
+            print(f"           IK: ee_tgt={np.round(ee_target, 3)}  predicted tip={np.round(tip_pos, 3)}  "
+                  f"tip_err={float(np.linalg.norm(tip_pos - fingertip_target)) * 1000.0:5.1f}mm")
+            return
         current_q = arm.get_joint_positions().copy()
 
         for idx, val in zip(arm.joint_indices, q_ik):
@@ -574,8 +640,17 @@ class GraspCycle:
             GraspState.LIFT_AWAY: GraspState.RETURN_HOME,
         }
 
+        if self.state in joint_convergence_states and self._q_queue:
+            # Cartesian line (friction mode): step to the next waypoint
+            # once the arm is near the current one.
+            q_actual = self.robot.arm.get_joint_positions()
+            if float(np.max(np.abs(q_actual - self._q_target))) < 3 * self.cfg.joint_tol:
+                self._q_target = self._q_queue.pop(0)
+                self.robot.arm.set_joint_positions(self._q_target)
+            return
+
         if self.state in joint_convergence_states:
-            if self._is_arm_at_joint_target():
+            if self._is_arm_at_joint_target() and self._yaw_settled():
                 self._stability_counter += 1
                 if self._stability_counter >= self.cfg.stability_ticks:
                     self._enter_state(joint_convergence_states[self.state], now)
@@ -644,6 +719,65 @@ class GraspCycle:
             finished_at_s=self.world.sim_time,
             physically_delivered=self.object_in_bin_b(),
         )
+
+    # ------------------------------------------------ P1-2 helpers
+
+    def _agv_yaw(self) -> float:
+        _, orn = self.robot.agv.pose()
+        return float(p.getEulerFromQuaternion(list(orn))[2])
+
+    def _tool_yaw(self, state: "GraspState") -> Optional[float]:
+        """Commanded tool yaw in friction mode; None (old behaviour) otherwise.
+        Pick-side moves use the grasp yaw; drop-side moves keep the same yaw
+        relative to the AGV, so the wrist does not spin while carrying."""
+        if self.cfg.hold_mode != "friction":
+            return None
+        yaw = self._grasp.yaw if self._grasp is not None else 0.0
+        if state in (GraspState.APPROACH_DROP, GraspState.DESCEND_DROP, GraspState.LIFT_AWAY):
+            yaw += self._agv_yaw() - self._pick_agv_yaw
+        return yaw
+
+    _CARTESIAN_STATES = ("descend", "lift", "descend_drop", "lift_away")
+
+    def _cartesian(self, state: "GraspState") -> bool:
+        return self.cfg.hold_mode == "friction" and state.value in self._CARTESIAN_STATES
+
+    def _line_ik(self, tip_end: np.ndarray, yaw: Optional[float], step_m: float = 0.01) -> list:
+        """Joint targets along the straight fingertip line from the current
+        tip to tip_end, IK solved every step_m and seeded by the previous
+        solution (P1-2: a single joint-space move swings the tool by up to
+        4 cm and 44 degrees and hits the bin wall)."""
+        arm = self.robot.arm
+        start = np.asarray(arm.gripper.fingertip_for_ee(*arm.get_ee_pose()))
+        n = max(1, int(np.ceil(np.linalg.norm(tip_end - start) / step_m)))
+        saved = arm._target_q.copy()
+        qs = []
+        for k in range(1, n + 1):
+            q, _ = self.solve_tip_ik(start + (tip_end - start) * k / n, yaw=yaw)
+            arm._target_q = q          # seed the next solve (solve_ik's rest pose)
+            qs.append(q)
+        arm._target_q = saved
+        return qs
+
+    def _yaw_settled(self, tol_deg: float = 2.0) -> bool:
+        """Friction mode: the wrist has reached the commanded tool yaw."""
+        if self.cfg.hold_mode != "friction" or self.state != GraspState.APPROACH:
+            return True
+        want = self._tool_yaw(self.state)
+        _, orn = p.getBasePositionAndOrientation(self.robot.arm.gripper.body_id,
+                                                 physicsClientId=self.world.client_id)
+        R = np.array(p.getMatrixFromQuaternion(orn)).reshape(3, 3)
+        err = (np.degrees(np.arctan2(R[1, 0], R[0, 0]) - want) + 90) % 180 - 90
+        return abs(err) < tol_deg
+
+    def _object_lifted(self, min_rise_m: float = 0.05) -> bool:
+        pos, _ = p.getBasePositionAndOrientation(self._target_object_id, physicsClientId=self.world.client_id)
+        return pos[2] > self.scene.cfg.bin_a.wall_thickness + min_rise_m
+
+    @property
+    def lifted(self) -> bool:
+        """Object was above bin A's floor + 5 cm when LIFT ended (diagnostic)."""
+        return self._lifted
 
     def object_in_bin_b(self) -> bool:
         if self._target_object_id < 0:

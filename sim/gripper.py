@@ -74,6 +74,20 @@ class GripperConfig:
     # Initial opening (per-finger travel, 0 = closed, 0.03 = fully open).
     initial_opening: float = GRIPPER_MAX_OPENING
 
+    # How the base follows the arm's ee link (P1-2, W19).
+    # "teleport" (default, all results up to P1-1): zero-mass base reset
+    #   to the ee pose every tick. The solver never sees the gripper move,
+    #   so finger friction cannot carry an object; GraspCycle welds it.
+    # "constraint": the base keeps mass and a fixed constraint to the
+    #   world frame is moved to the ee pose every tick, so the gripper
+    #   moves under physics and contacts see its velocity. Needed for
+    #   GraspConfig.hold_mode == "friction".
+    drive: str = "teleport"
+    drive_max_force: float = 2000.0       # N, constraint force limit [choice]
+    base_mass_kg: float = 0.2             # [choice] for "constraint"
+    # Finger pad friction. None keeps the URDF / PyBullet default (0.5).
+    finger_lateral_friction: float | None = None
+
 
 # ----------------------------------------------------------------- gripper
 
@@ -129,10 +143,31 @@ class Gripper:
         # Zero mass on the base link would be ideal but URDF specifies
         # nonzero. Instead, we disable gravity for this body so it
         # doesn't fall between teleports.
-        p.changeDynamics(
-            self.body_id, -1, mass=0.0,   # kinematic base
-            physicsClientId=self.world.client_id,
-        )
+        cid = self.world.client_id
+        self._drive_cid: int | None = None
+        if self.cfg.drive == "teleport":
+            p.changeDynamics(
+                self.body_id, -1, mass=0.0,   # kinematic base
+                physicsClientId=cid,
+            )
+        elif self.cfg.drive == "constraint":
+            p.changeDynamics(self.body_id, -1, mass=self.cfg.base_mass_kg,
+                             localInertiaDiagonal=[1e-4, 1e-4, 1e-4], physicsClientId=cid)
+            self._drive_cid = p.createConstraint(
+                self.body_id, -1, -1, -1, p.JOINT_FIXED, [0, 0, 0], [0, 0, 0],
+                base_pos.tolist(), childFrameOrientation=base_orn, physicsClientId=cid)
+            p.changeConstraint(self._drive_cid, maxForce=self.cfg.drive_max_force, physicsClientId=cid)
+            # The palm overlaps link6; arm links are kinematic, so contacts
+            # between them would only fight the drive constraint.
+            for gl in range(-1, p.getNumJoints(self.body_id, physicsClientId=cid)):
+                for al in range(-1, p.getNumJoints(self.arm.body_id, physicsClientId=cid)):
+                    p.setCollisionFilterPair(self.body_id, self.arm.body_id, gl, al, 0, physicsClientId=cid)
+        else:
+            raise ValueError(f"unknown gripper drive {self.cfg.drive!r}")
+        if self.cfg.finger_lateral_friction is not None:
+            for j in range(p.getNumJoints(self.body_id, physicsClientId=cid)):
+                p.changeDynamics(self.body_id, j, lateralFriction=self.cfg.finger_lateral_friction,
+                                 physicsClientId=cid)
 
         # Apply initial opening.
         self._target_opening = self.cfg.initial_opening
@@ -202,6 +237,24 @@ class Gripper:
             self.body_id, base_pos.tolist(), base_orn,
             physicsClientId=self.world.client_id,
         )
+
+    def follow_arm_ee(self) -> None:
+        """Per-tick mount update: teleport, or move the drive constraint."""
+        if self.cfg.drive == "teleport":
+            self.teleport_to_arm_ee()
+            return
+        ee_pos, ee_orn = self.arm.get_ee_pose()
+        base_pos, base_orn = self._compute_mount_pose(ee_pos, ee_orn)
+        p.changeConstraint(self._drive_cid, jointChildPivot=base_pos.tolist(),
+                           jointChildFrameOrientation=base_orn, maxForce=self.cfg.drive_max_force,
+                           physicsClientId=self.world.client_id)
+
+    def fingertip_for_ee(self, ee_pos, ee_orn) -> np.ndarray:
+        """Fingertip midpoint for a given ee pose, without moving the gripper."""
+        base_pos, base_orn = self._compute_mount_pose(np.asarray(ee_pos), np.asarray(ee_orn))
+        tip, _ = p.multiplyTransforms(base_pos.tolist(), base_orn,
+                                      [0.0, 0.0, GRIPPER_FINGERTIP_Z_OFFSET], [0, 0, 0, 1])
+        return np.array(tip)
 
     def _compute_mount_pose(
         self, ee_pos: np.ndarray, ee_orn: np.ndarray,

@@ -68,6 +68,15 @@ class AGVConfig:
     # Starting waypoint index (AGV begins here, at rest).
     start_wp: int = 0
 
+    # Turn rate limit (rad/s). None (default, all results up to P1-1):
+    # heading snaps instantly, at the start of each segment and to face_xy
+    # on arrival. Harmless while GraspCycle welds the object to the
+    # gripper, but a 180 degree snap moves the gripper about 1 m in one
+    # tick and flings a friction-held object (P1-2, W19). When set, the
+    # AGV turns in place at this rate before driving, and before it
+    # counts as arrived (is_at_waypoint) at a waypoint with face_xy.
+    max_yaw_rate_rps: float | None = None
+
     def __post_init__(self) -> None:
         if len(self.waypoints) < 2:
             raise ValueError(
@@ -111,6 +120,8 @@ class AGV:
         # Wall/sim time of the last control_step call — used to advance
         # the patrol by dt without needing the physics timestep.
         self._last_step_time: float | None = None
+        # Heading still to be reached on arrival (max_yaw_rate_rps only).
+        self._pending_face_yaw: float | None = None
 
     # ------------------------------------------------------------- lifecycle
 
@@ -180,6 +191,18 @@ class AGV:
         if dt <= 0:
             return
 
+        if self.cfg.max_yaw_rate_rps is not None:
+            if self._pending_face_yaw is not None:
+                if self._turn_toward(self._pending_face_yaw, dt):
+                    self._pending_face_yaw = None
+                return
+            if self._dwell_remaining <= 0:
+                nxt = np.array(self.cfg.waypoints[(self._current_wp + 1) % len(self.cfg.waypoints)].xy)
+                cur = np.array(self._get_xy())
+                if np.linalg.norm(nxt - cur) > 1e-6 and not self._turn_toward(
+                        math.atan2(nxt[1] - cur[1], nxt[0] - cur[0]), dt):
+                    return
+
         # If we're dwelling at a waypoint, count down and don't move.
         if self._dwell_remaining > 0:
             self._dwell_remaining = max(0.0, self._dwell_remaining - dt)
@@ -219,7 +242,12 @@ class AGV:
                 )
             else:
                 arrival_yaw = self._yaw_toward(target_xy, cur_xy)
-            self._set_pose(target_xy, arrival_yaw)
+            if self.cfg.max_yaw_rate_rps is not None:
+                _, orn = self.pose()
+                self._set_pose(target_xy, p.getEulerFromQuaternion(orn.tolist())[2])
+                self._pending_face_yaw = arrival_yaw
+            else:
+                self._set_pose(target_xy, arrival_yaw)
             self._current_wp = (self._current_wp + 1) % n
             self._dwell_remaining = next_wp.dwell_s
             return
@@ -262,7 +290,19 @@ class AGV:
         """True if the AGV has arrived at waypoint `idx` and is currently
         dwelling there. If waypoint dwell was set to a large value, this
         stays true until resume() is called."""
-        return self._current_wp == idx and self.is_dwelling()
+        return self._current_wp == idx and self.is_dwelling() and self._pending_face_yaw is None
+
+    def _turn_toward(self, yaw_target: float, dt: float) -> bool:
+        """Rotate in place by at most max_yaw_rate_rps * dt; True once aligned."""
+        _, orn = self.pose()
+        yaw = p.getEulerFromQuaternion(orn.tolist())[2]
+        err = (yaw_target - yaw + math.pi) % (2 * math.pi) - math.pi
+        step = self.cfg.max_yaw_rate_rps * dt
+        if abs(err) <= max(step, 1e-4):
+            self._set_pose(self._get_xy(), yaw_target)
+            return True
+        self._set_pose(self._get_xy(), yaw + math.copysign(step, err))
+        return False
 
     # ---------------------------------------------------------------- private
 

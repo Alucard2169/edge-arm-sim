@@ -78,6 +78,17 @@ def t_ci(x) -> tuple[float, float]:
     return float(x.mean()), float(stats.t.ppf(0.975, n - 1) * x.std(ddof=1) / np.sqrt(n))
 
 
+def wilson_ci(successes: int, n: int, z: float = 1.959964) -> tuple[float, float]:
+    """Wilson score 95% interval for a binomial proportion (P1-2)."""
+    if n == 0:
+        return float("nan"), float("nan")
+    ph = successes / n
+    den = 1 + z * z / n
+    centre = (ph + z * z / (2 * n)) / den
+    half = z * np.sqrt(ph * (1 - ph) / n + z * z / (4 * n * n)) / den
+    return float(max(0.0, centre - half)), float(min(1.0, centre + half))
+
+
 def paired(a, b) -> dict:
     """Paired comparison of per-seed values a - b."""
     d = np.asarray(a, dtype=float) - np.asarray(b, dtype=float)
