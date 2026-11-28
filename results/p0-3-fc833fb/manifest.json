@@ -1,0 +1,86 @@
+{
+  "schema": 1,
+  "started_at_utc": "2026-11-28T08:02:28+00:00",
+  "finished_at_utc": "2026-11-28T08:02:31+00:00",
+  "argv": [
+    "/home/claude/alucard2169/edge-arm-sim/scripts/p03_channel.py",
+    "--out",
+    "results/p0-3-fc833fb",
+    "--seeds",
+    "30"
+  ],
+  "args": {
+    "out": "results/p0-3-fc833fb",
+    "seeds": 30
+  },
+  "git": {
+    "commit": "fc833fb333f5467ae09eaa9a7440f877fa8b9665",
+    "branch": "main",
+    "dirty": false
+  },
+  "python": "3.13.18",
+  "platform": "Linux-6.18.44-fc-v880-x86_64-with-glibc2.39",
+  "packages": {
+    "numpy": "2.5.5",
+    "pybullet": "3.2.7",
+    "pandas": "3.1.1",
+    "PyYAML": "6.0.4",
+    "pytest": "9.2.0"
+  },
+  "csv_fields": [
+    "run_id",
+    "cycle_index",
+    "path",
+    "battery_low",
+    "network_good",
+    "soc_at_decision",
+    "data_rate_mbps",
+    "latency_s",
+    "compute_latency_s",
+    "tx_latency_s",
+    "energy_j",
+    "predicted_success",
+    "physical_delivery",
+    "started_at_s",
+    "finished_at_s",
+    "final_state",
+    "decision_variant",
+    "initial_soc",
+    "basestation_x",
+    "basestation_y",
+    "seed"
+  ],
+  "outputs": [
+    {
+      "path": "results/p0-3-fc833fb/rate_vs_distance.csv",
+      "sha256": "ad07758ab9762f1c2786984d298628a1ded5af7d7d3406a2523afc72375eebc4",
+      "lines": 101
+    },
+    {
+      "path": "results/p0-3-fc833fb/rate_vs_distance.png",
+      "sha256": "9eb4a91610fe8b460f139aecece16db1be1b79eaeac4d94bfd252ab0ae483fed",
+      "lines": 262
+    },
+    {
+      "path": "results/p0-3-fc833fb/rate_vs_distance.pdf",
+      "sha256": "4f238c3ccbb94f6160be72edcbae0befb6ebce7eb9f59cc0b9a694be50e1eeed",
+      "lines": 570
+    },
+    {
+      "path": "results/p0-3-fc833fb/reading_correlation.csv",
+      "sha256": "bd37bfbd582a7fa11730e9b3bbc0f8ae748ba91374c56390a7fa1d5e8bfeaa09",
+      "lines": 37
+    },
+    {
+      "path": "results/p0-3-fc833fb/misprediction_switches.csv",
+      "sha256": "f476eb756df5232d5b7cc41b64a0ac1f96ad4bf62d31ec41448d4f20ded54c06",
+      "lines": 13
+    },
+    {
+      "path": "results/p0-3-fc833fb/summary.txt",
+      "sha256": "53fb08bc72b502c232027c394b4cf11dea6360b2fa45390d8a3c0a632669ea68",
+      "lines": 15
+    }
+  ],
+  "extra": {}
+}
