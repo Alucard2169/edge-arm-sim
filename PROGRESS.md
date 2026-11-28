@@ -4,7 +4,7 @@ Companion to HANDOVER.md. Update this file after every task. A task is Validated
 
 Status values: Not started, In progress, Implemented (not validated), Validated, Blocked, Deferred.
 
-Last updated: 2026-11-28 (session 2 complete: all tasks done or blocked with reasons; commits in a git bundle, not pushed).
+Last updated: 2026-11-28 (session 3: P1-2, P1-3, W7, W11, W19 done on the owner's machine; slides updated).
 
 ## Repository state
 
@@ -15,8 +15,8 @@ Last updated: 2026-11-28 (session 2 complete: all tasks done or blocked with rea
 | GitHub HEAD at session 2 start | `5ac0ea1` |
 | Session 2 commits | `ef02619` .. HEAD of the bundle `edge-arm-sim-session2.bundle` (the session had read-only access, so nothing is pushed) |
 | Uncommitted changes | none in the session-2 clone; the owner's local clone was not inspected |
-| Python / package versions | Python 3.13.18, Linux x86_64; `requirements.lock`; matplotlib 3.11.2 and scipy 1.18.1 for the P0/P2 scripts |
-| Tests passing | 81 passed, 1 xfailed (strict; legacy W27 in `s9_sweep.py`) |
+| Python / package versions | Session 2: Python 3.13.18, `requirements.lock`. Session 3 (owner's machine): Python 3.11.8, PyTorch 2.15.0+cpu, OpenCV, scikit-image (optional deps in `requirements.txt`); cited-set results reproduce to 9.4e-15 |
+| Tests passing | 118 passed, 1 xfailed (strict; legacy W27 in `s9_sweep.py`) |
 | Observed results | `results/` (index in `results/README.md`, summary in `docs/findings.md`) |
 
 ## Tasks (in execution order)
@@ -31,8 +31,8 @@ Last updated: 2026-11-28 (session 2 complete: all tasks done or blocked with rea
 | P0-5 Main evaluation, results README | W6 | P0 | Validated 2026-11-28 | P0-4 | `results/p0-5-f31f3cf/`, `results/README.md`, `docs/findings.md` |
 | P1-0 IK tool-centre-point offset | W28 | P1 | Validated 2026-11-28 | P0-0 | `results/p1-0-706f58b/` (median 0.7 mm, max 1.9 mm, 5/5 delivered); `tests/test_ik.py` |
 | P1-1 YCB objects in scene | W15 | P1 | Validated 2026-11-28 | P0-0 | `results/p1-1-706f58b/` (render); `tests/test_scene_ycb.py` (skips without `scripts/fetch_ycb.sh`) |
-| P1-2 Measured grasp success (light, heavy, compression) | W7, W19 | P1 | In progress (session 3, Path A: steps 4.1-4.4 done; 4.5 next) | P1-0, P1-1 | plan: `docs/HANDOVER_P1-2.md`; networks: `sim/grasp_nets.py`; camera and preprocessing: `sim/grasp_perception.py`; friction trials `sim/grasp_trial.py`; calibration `results/p1-2-calib-9c37c08/`; main run `results/p1-2-7f879c5/`, post-hoc `results/p1-2-posthoc-a91519c/`, scale study `docs/p1-2_scale_study.md`, `results/p1-2-scale-d60df91/`, measured values `results/p1-2-final-ceffbec/`; tests `test_grasp_nets.py`, `test_grasp_perception.py` |
-| P1-3 Confidence cascade baseline | W11 | P1 | Implemented, modelled (AUC assumed); not validated | P1-2 | `results/p1-3-a8db1db/` |
+| P1-2 Measured grasp success (light, heavy, compression) | W7, W19 | P1 | Validated 2026-11-28 (session 3, Path A) | P1-0, P1-1 | `results/p1-2-final-ceffbec/` (success, AUC, codec sizes; protocol `docs/p1-2_scale_study.md`); calibration `results/p1-2-calib-9c37c08/`; main and post-hoc runs `p1-2-7f879c5`, `p1-2-posthoc-a91519c`; W19 `p1-2-w19-24eb308`; wired into `sim/params.py` MEASURED; dependent reruns `*-e5c2dd8` |
+| P1-3 Confidence cascade baseline | W11 | P1 | Validated 2026-11-28: not useful at the measured AUC (0.554); loses 1.0-6.4% to the best table | P1-2 | `results/p1-3-e5c2dd8/` |
 | P1-4 Literature and gap revision, citation check | W9, W12 | P1 | Validated 2026-11-28 (two 2026 papers listed as not read in full) | none | `docs/literature_gap.md` |
 | P2-1 Sensitivity and cell-flip ablations | W14 | P2 | Validated 2026-11-28 (cell flips covered by the 81-table search) | P0-5 | `results/p2-1-a8db1db/` |
 | P2-2 Closed-form validator | supports W1, W4 | P2 | Validated 2026-11-28 (local paths; offload by simulation only) | P0-2 | `scripts/closed_form.py`; `results/p0-2-549393a/closed_form_check.csv` |
@@ -51,11 +51,11 @@ Last updated: 2026-11-28 (session 2 complete: all tasks done or blocked with rea
 | W4 | Light-local worse per delivered item; no retries | P0 | Resolved: retries; break-even computed (true for the industrial robot, false for the light robot) | P0-2 |
 | W5 | No objective, oracle or RQs | P0 | Partly resolved: objective, RQs, O1 and O3 done; O2 is a Lagrangian reference, not a bound | P0-1, P0-4 |
 | W6 | Deck sweep not in code; no results shown | P0 | Resolved: new deck shows only committed results | P0-5, P3-2 |
-| W7 | Grasp success assumed | P1 | Improved: cited per model and object set; measurement blocked | P1-2 |
+| W7 | Grasp success assumed | P1 | Resolved: measured in the simulator (GG-CNN2 65.8%, GR-ConvNet 76.7%, YCB) and used as the `measured` set; cited sets kept | P1-2 |
 | W8 | Radio parameters inconsistent | P0 | Resolved: 3GPP InF, 802.11 MCS, sources in docs/parameters.md | P0-3 |
 | W9 | Gap overstated | P1 | Resolved: narrowed gap in docs/literature_gap.md | P1-4 |
 | W10 | Interpretability argument weak | P1 | Answered by data: on the industrial robot every 2-bit table is within about 1% | P0-4, P0-5 |
-| W11 | No confidence cascade | P1 | Modelled (AUC assumed); prior work (Chinchali et al.) | P1-3 |
+| W11 | No confidence cascade | P1 | Resolved: cascade evaluated at the measured AUC 0.554 and found not useful; prior work (Chinchali et al.) | P1-3 |
 | W12 | Misattached citations | P1 | Resolved for every number used; see checklist | P1-4 |
 | W13 | Title and objectives overclaim | P3 | Resolved in the new deck title; final title open | P3-2 |
 | W14 | No sensitivity analysis | P2 | Resolved | P2-1 |
@@ -138,3 +138,4 @@ Implement in P0-2 (energy, retries, runs file) and P0-3 (upload rate). Mark each
 | 2026-11-28 | Session 3, P1-2 step 4.3 (code `9c37c08`). Friction hold (`GraspConfig.hold_mode="friction"`, `GraspTarget`), constraint-driven gripper, AGV turn-rate limit, robot stepped at 240 Hz, straight-line vertical moves, arm mounted 0.10 m forward (an AGV parked closer would overlap bin A's wall), camera-clear arm pose, wall clearance 4 cm; all opt-in, defaults unchanged (s8 motion and IK identical to `results/p1-0-706f58b`; its path draws differ between runs because `sim/paths.py` is unseeded, legacy). Calibration [observed, `results/p1-2-calib-9c37c08/`]: hand-placed grasps 174/180 delivered (96.7%, Wilson 92.9-98.5%) with finger friction 1.0 and 20 N; 82-86% with the default 0.5. Pear dropped from the object set (6.4-6.5 cm body). W19 not yet resolved: needs network grasps in s8 (step 4.4). 108 passed, 1 xfailed. |
 | 2026-11-28 | Session 3, P1-2 step 4.4. Main protocol (`results/p1-2-7f879c5/`, seeds 100-119): GG-CNN2 YCB 65.0%, GR-ConvNet 45.0% (p = 0.0015), compression no effect, GG-CNN2 AUC 0.47. Post-hoc (owner agreed; `results/p1-2-posthoc-a91519c/`): GR-ConvNet on its repository's centre crop 84.2% YCB, so the main ranking reflected input scale; a gripper-fit filter is harmful. Owner chose a scale study fixed in advance (`docs/p1-2_scale_study.md`, committed before running): both networks select camera 0.40 m on seeds 200-219 (`results/p1-2-scale-d60df91/`); evaluation on seeds 300-319 (`results/p1-2-final-ceffbec/`): YCB GG-CNN2 65.8%, GR-ConvNet 76.7% (p = 0.041), GR-ConvNet on jpeg20 75.0% at 21.7 kbit per frame, oracle 97.5%, GG-CNN2 AUC 0.55 (0.45-0.66). These are the values for step 4.5. Inference on the laptop CPU (not Jetson): GG-CNN2 about 33 ms, GR-ConvNet about 67 ms. W19 s8 demo still to do. |
 | 2026-11-28 | Session 3, W19 check (`results/p1-2-w19-24eb308/`): `GraspCycle(grasp_planner=...)` lets the chosen path's network supply the grasp. s8 modules, 4 decisions x 20 cycles: weld 79/80 delivered whatever the path, friction 67/80 (heavy 90%, light 80%, offload 80%); 13 cycles delivered only because of the weld (p = 0.002); under friction the stub's success draw no longer decides delivery. Path differences not significant at n = 20; the 120-trial comparison is p = 0.041. W19 resolved. |
+| 2026-11-28 | Session 3, P1-2 step 4.5. `sim/params.py` MEASURED (observed: light 0.658, heavy 0.767, offload penalty 0.017, jpeg20 frame 21,736 bit; AUC 0.554), `docs/parameters.md` regenerated; P0-2, P0-4, P0-5, P1-3, P2-1 rerun at `e5c2dd8` (cited sets reproduce the session-2 folders). Measured set: about 15% fewer items per shift; industrial battery bit 0.00-0.05%, HHHH best; light best battery-aware +2.17% (unadjusted p = 0.001, not Holm-significant), fragile to 20% changes in base power or capacity; cascade loses at the measured AUC. `docs/findings.md` F2, F3, F5, F6 updated, F7 added. `lat_light_s` / `lat_heavy_s` unchanged (laptop CPU timings are not Jetson latencies). P0-2 was rerun because P0-5 needs its regimes for the new scenarios. |

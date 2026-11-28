@@ -91,6 +91,16 @@ Fresh seeds 300-319, camera 0.40 m for both networks (selected in stage 1). YCB:
 
 s8's modules with network grasps per path, weld vs friction hold, 4 decisions x 20 cycles. Weld 79/80 delivered whatever the path (13 cycles delivered only because of the weld, p = 0.002); friction 67/80, heavy 90%, light 80%, offload 80% (not significant at n = 20; see p1-2-final). Folder `README.md`.
 
+## Session-3 reruns with the measured object set (P1-2 step 4.5, 2026-11-28)
+
+Code at `e5c2dd8` (`sim/params.py` MEASURED, from `p1-2-final-ceffbec`). Every cited-set number reproduces the session-2 folders (P0-2 within 9.4e-15, P0-4 selections identical and scores within 7e-18, P2-1 exactly), so those folders stay the reference for the cited sets.
+
+- `p0-2-e5c2dd8`: energy model and regimes, 90 scenarios. Measured set: bound on the battery bit's value 0.00% industrial, at most 2.59% light (end-AP 4.5 h).
+- `p0-4-e5c2dd8`: policy search on tuning seeds, 90 scenarios.
+- `p0-5-e5c2dd8`: main evaluation on seeds 30-59. Measured set: about 15% fewer items per shift; industrial HHHH best fixed path everywhere, battery bit at most +0.05%, rule HHLO -0.59%; light best battery-aware +2.17% (end-AP 4.5 h, unadjusted p = 0.001, not Holm-significant).
+- `p1-3-e5c2dd8`: cascade including the measured AUC 0.554: loses -1.0% to -6.4% (measured) and -0.3% to -4.5% (adversarial).
+- `p2-1-e5c2dd8`: sensitivity with two measured bases: industrial battery value 0.00%; light 2.87% at base, 0.00% when base power or capacity moves 20%.
+
 ## p1-3-a8db1db (P1-3 modelled cascade, 2026-11-28)
 
 `cascade.csv`, `fig_cascade`: cascade vs best table on adversarial objects, as a function of the assumed AUC of the light model's confidence: <= 0 at AUC <= 0.7, +0.3% to +2.2% at AUC 0.9. Conditional on an unmeasured AUC.
