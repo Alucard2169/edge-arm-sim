@@ -1,0 +1,109 @@
+hypothesis,unit,estimate_pct,ci_pct,p,test,battery_policy,holm_significant
+H1,industrial/end-ap/share=0.0/stale=0.5/noise=2.0,-0.09301398531707804,0.1164263084150573,1.0,reading beats radio map by >= 1%,,False
+H1,industrial/end-ap/share=0.0/stale=0.5/noise=6.0,-0.12291133774042456,0.1458319835396373,0.9999999999999996,reading beats radio map by >= 1%,,False
+H1,industrial/end-ap/share=0.0/stale=30.0/noise=2.0,-0.10297976945819355,0.11583007240750576,1.0,reading beats radio map by >= 1%,,False
+H1,industrial/end-ap/share=0.0/stale=30.0/noise=6.0,-0.13619904992857854,0.14609370270666114,0.9999999999999997,reading beats radio map by >= 1%,,False
+H1,industrial/end-ap/share=0.3/stale=0.5/noise=2.0,-0.006642973394891553,0.2625425925345095,0.9999999940127192,reading beats radio map by >= 1%,,False
+H1,industrial/end-ap/share=0.3/stale=0.5/noise=6.0,-0.00996446009233733,0.2694374733705524,0.9999999906157699,reading beats radio map by >= 1%,,False
+H1,industrial/end-ap/share=0.3/stale=30.0/noise=2.0,-0.27236190919055364,0.16950650522934876,0.9999999999999991,reading beats radio map by >= 1%,,False
+H1,industrial/end-ap/share=0.3/stale=30.0/noise=6.0,-0.22253960872886705,0.1803543684581461,0.9999999999999875,reading beats radio map by >= 1%,,False
+H1,industrial/end-ap/share=0.7/stale=0.5/noise=2.0,-0.02989338027701199,0.2561397595827884,0.9999999977168729,reading beats radio map by >= 1%,,False
+H1,industrial/end-ap/share=0.7/stale=0.5/noise=6.0,0.0431793270667951,0.2661095631916561,0.9999999789060972,reading beats radio map by >= 1%,,False
+H1,industrial/end-ap/share=0.7/stale=30.0/noise=2.0,-0.17603879496462616,0.15253311362155236,0.9999999999999996,reading beats radio map by >= 1%,,False
+H1,industrial/end-ap/share=0.7/stale=30.0/noise=6.0,-0.1992892018467466,0.14092332761964038,1.0,reading beats radio map by >= 1%,,False
+H1,industrial/mid-ap/share=0.0/stale=0.5/noise=2.0,-0.0696240302367217,0.05082103272864267,1.0,reading beats radio map by >= 1%,,False
+H1,industrial/mid-ap/share=0.0/stale=0.5/noise=6.0,-0.01657715005636231,0.08280870629642016,1.0,reading beats radio map by >= 1%,,False
+H1,industrial/mid-ap/share=0.0/stale=30.0/noise=2.0,-0.08951661030435648,0.05373260757002076,1.0,reading beats radio map by >= 1%,,False
+H1,industrial/mid-ap/share=0.0/stale=30.0/noise=6.0,-0.03646973012399708,0.08640667413934493,1.0,reading beats radio map by >= 1%,,False
+H1,industrial/mid-ap/share=0.3/stale=0.5/noise=2.0,-0.07958087406326679,0.07518122370295592,1.0,reading beats radio map by >= 1%,,False
+H1,industrial/mid-ap/share=0.3/stale=0.5/noise=6.0,-0.06631739505272231,0.08466613993543241,1.0,reading beats radio map by >= 1%,,False
+H1,industrial/mid-ap/share=0.3/stale=30.0/noise=2.0,-0.006631739505272233,0.08387572968431894,1.0,reading beats radio map by >= 1%,,False
+H1,industrial/mid-ap/share=0.3/stale=30.0/noise=6.0,0.0033158697526361166,0.09971022070625223,1.0,reading beats radio map by >= 1%,,False
+H1,industrial/mid-ap/share=0.7/stale=0.5/noise=2.0,0.009955201592832254,0.09532522907407831,1.0,reading beats radio map by >= 1%,,False
+H1,industrial/mid-ap/share=0.7/stale=0.5/noise=6.0,0.06968641114982578,0.09522520257320971,1.0,reading beats radio map by >= 1%,,False
+H1,industrial/mid-ap/share=0.7/stale=30.0/noise=2.0,0.0,0.06250855179828337,1.0,reading beats radio map by >= 1%,,False
+H1,industrial/mid-ap/share=0.7/stale=30.0/noise=6.0,0.016592002654720422,0.07691924667826415,1.0,reading beats radio map by >= 1%,,False
+H1,light/end-ap/share=0.0/stale=0.5/noise=2.0,-0.25142408171282654,0.12106396380984978,1.0,reading beats radio map by >= 1%,,False
+H1,light/end-ap/share=0.0/stale=0.5/noise=6.0,-0.3535651149086623,0.11024687790915381,1.0,reading beats radio map by >= 1%,,False
+H1,light/end-ap/share=0.0/stale=30.0/noise=2.0,-0.24749558043606365,0.12412361133795438,1.0,reading beats radio map by >= 1%,,False
+H1,light/end-ap/share=0.0/stale=30.0/noise=6.0,-0.369279120015714,0.11483585362887619,1.0,reading beats radio map by >= 1%,,False
+H1,light/end-ap/share=0.3/stale=0.5/noise=2.0,-0.10623229461756373,0.10113838712830513,1.0,reading beats radio map by >= 1%,,False
+H1,light/end-ap/share=0.3/stale=0.5/noise=6.0,-0.10623229461756373,0.1380989061442139,0.9999999999999998,reading beats radio map by >= 1%,,False
+H1,light/end-ap/share=0.3/stale=30.0/noise=2.0,-0.14951211835064523,0.07495337552577105,1.0,reading beats radio map by >= 1%,,False
+H1,light/end-ap/share=0.3/stale=30.0/noise=6.0,-0.48394711992445694,0.23927832343184544,0.9999999999998835,reading beats radio map by >= 1%,,False
+H1,light/end-ap/share=0.7/stale=0.5/noise=2.0,0.1378169790518192,0.10236053773564505,1.0,reading beats radio map by >= 1%,,False
+H1,light/end-ap/share=0.7/stale=0.5/noise=6.0,-0.06300204756654591,0.13395940846250212,0.9999999999999998,reading beats radio map by >= 1%,,False
+H1,light/end-ap/share=0.7/stale=30.0/noise=2.0,-0.4055756812096393,0.24591733015666603,0.9999999999991463,reading beats radio map by >= 1%,,False
+H1,light/end-ap/share=0.7/stale=30.0/noise=6.0,-0.4055756812096393,0.24591733015666603,0.9999999999991463,reading beats radio map by >= 1%,,False
+H1,light/mid-ap/share=0.0/stale=0.5/noise=2.0,-0.08621703178273307,0.05756775092786841,1.0,reading beats radio map by >= 1%,,False
+H1,light/mid-ap/share=0.0/stale=0.5/noise=6.0,-0.05878433985186346,0.0788278894200812,1.0,reading beats radio map by >= 1%,,False
+H1,light/mid-ap/share=0.0/stale=30.0/noise=2.0,-0.0901359877728573,0.059553752519509444,1.0,reading beats radio map by >= 1%,,False
+H1,light/mid-ap/share=0.0/stale=30.0/noise=6.0,-0.07054120782223615,0.07612588169836304,1.0,reading beats radio map by >= 1%,,False
+H1,light/mid-ap/share=0.3/stale=0.5/noise=2.0,-0.08231420507996237,0.07306627604018943,1.0,reading beats radio map by >= 1%,,False
+H1,light/mid-ap/share=0.3/stale=0.5/noise=6.0,-0.12151144559423017,0.09817327456533537,1.0,reading beats radio map by >= 1%,,False
+H1,light/mid-ap/share=0.3/stale=30.0/noise=2.0,-0.10583254938852305,0.07850531629792838,1.0,reading beats radio map by >= 1%,,False
+H1,light/mid-ap/share=0.3/stale=30.0/noise=6.0,-0.10191282533709628,0.07176565205123309,1.0,reading beats radio map by >= 1%,,False
+H1,light/mid-ap/share=0.7/stale=0.5/noise=2.0,-0.007846522029110597,0.05989781228219096,1.0,reading beats radio map by >= 1%,,False
+H1,light/mid-ap/share=0.7/stale=0.5/noise=6.0,-0.027462827101887088,0.08612485823178574,1.0,reading beats radio map by >= 1%,,False
+H1,light/mid-ap/share=0.7/stale=30.0/noise=2.0,-0.003923261014555299,0.07159822382577219,1.0,reading beats radio map by >= 1%,,False
+H1,light/mid-ap/share=0.7/stale=30.0/noise=6.0,-0.06669543724744006,0.0596191730958579,1.0,reading beats radio map by >= 1%,,False
+H2a,industrial/end-ap/household/T8h/s0=1,0.0,0.0,1.0,battery-conditioned beats best battery-blind by >= 1% (significant = H2a violated),LLHH bat=pacing,False
+H2a,industrial/end-ap/household/T6h/s0=1,0.0,0.0,1.0,battery-conditioned beats best battery-blind by >= 1% (significant = H2a violated),LLHH bat=pacing,False
+H2a,industrial/end-ap/household/T4.5h/s0=1,0.0,0.0,1.0,battery-conditioned beats best battery-blind by >= 1% (significant = H2a violated),HHLL bat=pacing,False
+H2a,industrial/end-ap/household/T4h/s0=1,0.04780800305971219,0.0585545102321198,1.0,battery-conditioned beats best battery-blind by >= 1% (significant = H2a violated),HHLH bat=soc@0.5 net=reading@0.42Mbps,False
+H2a,industrial/end-ap/household/T2h/s0=0.5,0.06681301899398683,0.07259025498096724,1.0,battery-conditioned beats best battery-blind by >= 1% (significant = H2a violated),HHLH bat=soc@0.2 net=reading@0.42Mbps,False
+H2a,industrial/end-ap/adversarial/T8h/s0=1,0.01017708121310808,0.13876910215638463,0.9999999999999966,battery-conditioned beats best battery-blind by >= 1% (significant = H2a violated),HHHO bat=soc@0.3 net=reading@10Mbps,False
+H2a,industrial/end-ap/adversarial/T6h/s0=1,0.01017708121310808,0.13876910215638463,0.9999999999999966,battery-conditioned beats best battery-blind by >= 1% (significant = H2a violated),HHHO bat=soc@0.3 net=reading@10Mbps,False
+H2a,industrial/end-ap/adversarial/T4.5h/s0=1,0.0,0.0,1.0,battery-conditioned beats best battery-blind by >= 1% (significant = H2a violated),HHLL bat=pacing,False
+H2a,industrial/end-ap/adversarial/T4h/s0=1,0.0,0.0,1.0,battery-conditioned beats best battery-blind by >= 1% (significant = H2a violated),HHLL bat=soc@0.2,False
+H2a,industrial/end-ap/adversarial/T2h/s0=0.5,0.0,0.0,1.0,battery-conditioned beats best battery-blind by >= 1% (significant = H2a violated),HHLL bat=pacing,False
+H2a,industrial/mid-ap/household/T8h/s0=1,0.06968872370080308,0.2279396772387955,0.9999999983235393,battery-conditioned beats best battery-blind by >= 1% (significant = H2a violated),HHHO bat=soc@0.2 net=reading@10Mbps,False
+H2a,industrial/mid-ap/household/T6h/s0=1,0.06968872370080308,0.2279396772387955,0.9999999983235393,battery-conditioned beats best battery-blind by >= 1% (significant = H2a violated),HHHO bat=soc@0.2 net=reading@10Mbps,False
+H2a,industrial/mid-ap/household/T4.5h/s0=1,0.03820196103399975,0.08574379494037658,1.0,battery-conditioned beats best battery-blind by >= 1% (significant = H2a violated),HOLH bat=soc@0.3 net=reading@10Mbps,False
+H2a,industrial/mid-ap/household/T4h/s0=1,0.0,0.0,1.0,battery-conditioned beats best battery-blind by >= 1% (significant = H2a violated),HOLL bat=soc@0.2 net=reading@10Mbps,False
+H2a,industrial/mid-ap/household/T2h/s0=0.5,0.0,0.0,1.0,battery-conditioned beats best battery-blind by >= 1% (significant = H2a violated),HOLL bat=pacing net=reading@10Mbps,False
+H2a,industrial/mid-ap/adversarial/T8h/s0=1,0.054174849326200314,0.25988723149557885,0.9999999832940728,battery-conditioned beats best battery-blind by >= 1% (significant = H2a violated),HHHO bat=soc@0.5 net=reading@0.42Mbps,False
+H2a,industrial/mid-ap/adversarial/T6h/s0=1,0.054174849326200314,0.25988723149557885,0.9999999832940728,battery-conditioned beats best battery-blind by >= 1% (significant = H2a violated),HHHO bat=soc@0.5 net=reading@0.42Mbps,False
+H2a,industrial/mid-ap/adversarial/T4.5h/s0=1,0.0,0.0,1.0,battery-conditioned beats best battery-blind by >= 1% (significant = H2a violated),HOLL bat=soc@0.2 net=reading@10Mbps,False
+H2a,industrial/mid-ap/adversarial/T4h/s0=1,0.0,0.0,1.0,battery-conditioned beats best battery-blind by >= 1% (significant = H2a violated),HOLL bat=soc@0.2 net=reading@10Mbps,False
+H2a,industrial/mid-ap/adversarial/T2h/s0=0.5,0.009703085581214826,0.04498275759071395,1.0,battery-conditioned beats best battery-blind by >= 1% (significant = H2a violated),HHHO bat=soc@0.5 net=reading@10Mbps,False
+H2a,industrial/two-ap/household/T8h/s0=1,0.029857678399628437,0.22891422959668586,0.9999999992387066,battery-conditioned beats best battery-blind by >= 1% (significant = H2a violated),HHHO bat=soc@0.2 net=reading@0.42Mbps,False
+H2a,industrial/two-ap/household/T6h/s0=1,0.029857678399628437,0.22891422959668586,0.9999999992387066,battery-conditioned beats best battery-blind by >= 1% (significant = H2a violated),HHHO bat=soc@0.2 net=reading@0.42Mbps,False
+H2a,industrial/two-ap/household/T4.5h/s0=1,0.0,0.0,1.0,battery-conditioned beats best battery-blind by >= 1% (significant = H2a violated),LOLL bat=pacing net=reading@0.42Mbps,False
+H2a,industrial/two-ap/household/T4h/s0=1,0.0,0.0,1.0,battery-conditioned beats best battery-blind by >= 1% (significant = H2a violated),HOLL bat=pacing net=reading@0.42Mbps,False
+H2a,industrial/two-ap/household/T2h/s0=0.5,0.0,0.0,1.0,battery-conditioned beats best battery-blind by >= 1% (significant = H2a violated),LOLL bat=pacing net=reading@0.42Mbps,False
+H2a,industrial/two-ap/adversarial/T8h/s0=1,0.18972760536658081,0.26327276748741707,0.9999996439114779,battery-conditioned beats best battery-blind by >= 1% (significant = H2a violated),HHOO bat=soc@0.5,False
+H2a,industrial/two-ap/adversarial/T6h/s0=1,0.18972760536658081,0.26327276748741707,0.9999996439114779,battery-conditioned beats best battery-blind by >= 1% (significant = H2a violated),HHOO bat=soc@0.5,False
+H2a,industrial/two-ap/adversarial/T4.5h/s0=1,0.0,0.0,1.0,battery-conditioned beats best battery-blind by >= 1% (significant = H2a violated),OOLL bat=pacing,False
+H2a,industrial/two-ap/adversarial/T4h/s0=1,0.0,0.0,1.0,battery-conditioned beats best battery-blind by >= 1% (significant = H2a violated),HOLL bat=pacing net=reading@0.42Mbps,False
+H2a,industrial/two-ap/adversarial/T2h/s0=0.5,0.02912621359223301,0.059569795401923385,1.0,battery-conditioned beats best battery-blind by >= 1% (significant = H2a violated),HOOO bat=soc@0.3 net=reading@10Mbps,False
+H2a,light/end-ap/household/T8h/s0=1,0.0,0.0,1.0,battery-conditioned beats best battery-blind by >= 1% (significant = H2a violated),LLLO bat=pacing net=reading@10Mbps,False
+H2a,light/end-ap/household/T6h/s0=1,0.0,0.0,1.0,battery-conditioned beats best battery-blind by >= 1% (significant = H2a violated),LLLO bat=pacing net=reading@10Mbps,False
+H2b,light/end-ap/household/T4.5h/s0=1,0.32823223496312715,0.2036341206408918,0.9999998950188191,battery-conditioned beats best battery-blind by >= 1%,HHLO bat=soc@0.5 net=reading@10Mbps,False
+H2a,light/end-ap/household/T4h/s0=1,0.0,0.0,1.0,battery-conditioned beats best battery-blind by >= 1% (significant = H2a violated),HHLL bat=pacing,False
+H2a,light/end-ap/household/T2h/s0=0.5,0.0,0.0,1.0,battery-conditioned beats best battery-blind by >= 1% (significant = H2a violated),LHHH bat=soc@0.5 net=reading@0.42Mbps,False
+H2a,light/end-ap/adversarial/T8h/s0=1,0.0,0.0,1.0,battery-conditioned beats best battery-blind by >= 1% (significant = H2a violated),LLLO bat=pacing net=reading@10Mbps,False
+H2a,light/end-ap/adversarial/T6h/s0=1,0.0,0.0,1.0,battery-conditioned beats best battery-blind by >= 1% (significant = H2a violated),LLLO bat=pacing net=reading@10Mbps,False
+H2b,light/end-ap/adversarial/T4.5h/s0=1,1.6116178163464092,0.36089808655017347,0.0008332126040279408,battery-conditioned beats best battery-blind by >= 1%,HHLO bat=soc@0.5 net=reading@0.42Mbps,False
+H2a,light/end-ap/adversarial/T4h/s0=1,0.0,0.0,1.0,battery-conditioned beats best battery-blind by >= 1% (significant = H2a violated),HHLL bat=pacing,False
+H2a,light/end-ap/adversarial/T2h/s0=0.5,0.0,0.0,1.0,battery-conditioned beats best battery-blind by >= 1% (significant = H2a violated),LHHH bat=soc@0.5 net=reading@0.42Mbps,False
+H2a,light/mid-ap/household/T8h/s0=1,0.0,0.0,1.0,battery-conditioned beats best battery-blind by >= 1% (significant = H2a violated),LLLO bat=pacing net=reading@0.42Mbps,False
+H2a,light/mid-ap/household/T6h/s0=1,0.0,0.0,1.0,battery-conditioned beats best battery-blind by >= 1% (significant = H2a violated),LLLO bat=pacing net=reading@0.42Mbps,False
+H2b,light/mid-ap/household/T4.5h/s0=1,0.033984706881903144,0.16529074305576313,0.9999999999995017,battery-conditioned beats best battery-blind by >= 1%,LOHH bat=soc@0.5 net=reading@10Mbps,False
+H2a,light/mid-ap/household/T4h/s0=1,0.06200810875268304,0.1212650596491348,0.9999999999999996,battery-conditioned beats best battery-blind by >= 1% (significant = H2a violated),HHLO bat=soc@0.2 net=reading@10Mbps,False
+H2a,light/mid-ap/household/T2h/s0=0.5,0.0,0.0,1.0,battery-conditioned beats best battery-blind by >= 1% (significant = H2a violated),LHHH bat=soc@0.5 net=reading@0.42Mbps,False
+H2a,light/mid-ap/adversarial/T8h/s0=1,0.0039926535175277495,0.024870289649401956,1.0,battery-conditioned beats best battery-blind by >= 1% (significant = H2a violated),OOLO bat=soc@0.2 net=reading@0.42Mbps,False
+H2a,light/mid-ap/adversarial/T6h/s0=1,0.0039926535175277495,0.024870289649401956,1.0,battery-conditioned beats best battery-blind by >= 1% (significant = H2a violated),OOLO bat=soc@0.2 net=reading@0.42Mbps,False
+H2b,light/mid-ap/adversarial/T4.5h/s0=1,0.0,0.0,1.0,battery-conditioned beats best battery-blind by >= 1%,OOLL bat=pacing,False
+H2a,light/mid-ap/adversarial/T4h/s0=1,0.04851542790607412,0.1478651674395851,0.9999999999999535,battery-conditioned beats best battery-blind by >= 1% (significant = H2a violated),HHOO bat=soc@0.2,False
+H2a,light/mid-ap/adversarial/T2h/s0=0.5,0.0,0.0,1.0,battery-conditioned beats best battery-blind by >= 1% (significant = H2a violated),HHLL bat=pacing,False
+H2a,light/two-ap/household/T8h/s0=1,0.0039201850327335456,0.008017678631591606,1.0,battery-conditioned beats best battery-blind by >= 1% (significant = H2a violated),LOOO bat=soc@0.2 net=reading@0.42Mbps,False
+H2a,light/two-ap/household/T6h/s0=1,0.0039201850327335456,0.008017678631591606,1.0,battery-conditioned beats best battery-blind by >= 1% (significant = H2a violated),LOOO bat=soc@0.2 net=reading@0.42Mbps,False
+H2b,light/two-ap/household/T4.5h/s0=1,0.08912277723549633,0.16617232631950024,0.9999999999976794,battery-conditioned beats best battery-blind by >= 1%,HHLO bat=soc@0.5 net=reading@0.42Mbps,False
+H2a,light/two-ap/household/T4h/s0=1,0.12401621750536608,0.14360392192426982,0.9999999999998249,battery-conditioned beats best battery-blind by >= 1% (significant = H2a violated),HHLO bat=soc@0.3 net=reading@10Mbps,False
+H2a,light/two-ap/household/T2h/s0=0.5,0.0,0.0,1.0,battery-conditioned beats best battery-blind by >= 1% (significant = H2a violated),HHLL bat=pacing,False
+H2a,light/two-ap/adversarial/T8h/s0=1,0.027911798716057257,0.022512773445729994,1.0,battery-conditioned beats best battery-blind by >= 1% (significant = H2a violated),LOOO bat=soc@0.2 net=reading@0.42Mbps,False
+H2a,light/two-ap/adversarial/T6h/s0=1,0.027911798716057257,0.022512773445729994,1.0,battery-conditioned beats best battery-blind by >= 1% (significant = H2a violated),LOOO bat=soc@0.2 net=reading@0.42Mbps,False
+H2a,light/two-ap/adversarial/T4.5h/s0=1,0.0,0.0,1.0,battery-conditioned beats best battery-blind by >= 1% (significant = H2a violated),OOLL bat=pacing,False
+H2a,light/two-ap/adversarial/T4h/s0=1,0.20376479720551133,0.17974224526170424,0.9999999997051668,battery-conditioned beats best battery-blind by >= 1% (significant = H2a violated),HHOO bat=soc@0.3,False
+H2a,light/two-ap/adversarial/T2h/s0=0.5,0.26223776223776224,0.290472759992862,0.999992615949024,battery-conditioned beats best battery-blind by >= 1% (significant = H2a violated),HHOO bat=soc@0.3,False

@@ -1,0 +1,61 @@
+scenario_id,rule_rank,n_tables,best_default_table,rule_gap_pct,rule_gap_ci_pct,rule_tied_with_best,n_tied_with_best
+industrial/end-ap/household/T8h/s0=1,6,81,HHHO bat=soc@0.3 net=reading@2Mbps,-0.19587663092194815,0.08199597530808225,False,4
+industrial/end-ap/household/T6h/s0=1,6,81,HHHO bat=soc@0.3 net=reading@2Mbps,-0.19587663092194815,0.08199597530808225,False,4
+industrial/end-ap/household/T4.5h/s0=1,8,81,HHHH,-0.14444727674398844,0.08452118445856768,False,3
+industrial/end-ap/household/T4h/s0=1,4,81,HHHO bat=soc@0.3 net=reading@2Mbps,0.0,0.0,True,18
+industrial/end-ap/household/T2h/s0=0.5,4,81,HHLH bat=soc@0.3 net=reading@2Mbps,-0.14307516215185045,0.26285440229700624,True,7
+industrial/end-ap/adversarial/T8h/s0=1,7,81,HHHH,-0.6547255580432866,0.16266826924113764,False,1
+industrial/end-ap/adversarial/T6h/s0=1,7,81,HHHH,-0.6547255580432866,0.16266826924113764,False,1
+industrial/end-ap/adversarial/T4.5h/s0=1,4,81,HHHH,-0.18581738040706972,0.14023361557881192,False,2
+industrial/end-ap/adversarial/T4h/s0=1,4,81,HHHO bat=soc@0.3 net=reading@2Mbps,0.0,0.0,True,9
+industrial/end-ap/adversarial/T2h/s0=0.5,7,81,HHHH,-0.7952671903792067,0.40241271786260463,False,2
+industrial/mid-ap/household/T8h/s0=1,10,81,OOHO bat=soc@0.3 net=reading@2Mbps,-0.026542800265428004,0.22763985157138442,True,32
+industrial/mid-ap/household/T6h/s0=1,10,81,OOHO bat=soc@0.3 net=reading@2Mbps,-0.026542800265428004,0.22763985157138442,True,32
+industrial/mid-ap/household/T4.5h/s0=1,28,81,HOLH bat=soc@0.3 net=reading@2Mbps,-0.11886568177958905,0.2332858453302696,True,37
+industrial/mid-ap/household/T4h/s0=1,31,81,HOHL bat=soc@0.3 net=reading@2Mbps,-0.08120760485334862,0.25165448769733634,True,45
+industrial/mid-ap/household/T2h/s0=0.5,4,81,LHHO bat=soc@0.3 net=reading@2Mbps,-0.009536524890329964,0.08171318097949659,True,43
+industrial/mid-ap/adversarial/T8h/s0=1,6,81,HHHO bat=soc@0.3 net=reading@2Mbps,-0.10840475625868085,0.055428155212106194,False,16
+industrial/mid-ap/adversarial/T6h/s0=1,6,81,HHHO bat=soc@0.3 net=reading@2Mbps,-0.10840475625868085,0.055428155212106194,False,16
+industrial/mid-ap/adversarial/T4.5h/s0=1,15,81,HOHH bat=soc@0.3 net=reading@2Mbps,-0.09933488814027815,0.2896423551568551,True,27
+industrial/mid-ap/adversarial/T4h/s0=1,12,81,HOHL bat=soc@0.3 net=reading@2Mbps,-0.03887835933323614,0.33374005584955674,True,45
+industrial/mid-ap/adversarial/T2h/s0=0.5,4,81,HHHO bat=soc@0.3 net=reading@2Mbps,-0.04846839860411011,0.06429566103242526,True,31
+industrial/two-ap/household/T8h/s0=1,16,81,LOOO bat=soc@0.3 net=reading@2Mbps,-0.033165295834438835,0.21204443447374574,True,32
+industrial/two-ap/household/T6h/s0=1,16,81,LOOO bat=soc@0.3 net=reading@2Mbps,-0.033165295834438835,0.21204443447374574,True,32
+industrial/two-ap/household/T4.5h/s0=1,44,81,LOLH bat=soc@0.3 net=reading@2Mbps,-0.18668590097161525,0.23935585064004744,True,36
+industrial/two-ap/household/T4h/s0=1,31,81,LOLL bat=soc@0.3 net=reading@2Mbps,-0.15275192133276053,0.2562324017698685,True,54
+industrial/two-ap/household/T2h/s0=0.5,2,81,HHOO bat=soc@0.3,0.0,0.028054908158860848,True,36
+industrial/two-ap/adversarial/T8h/s0=1,14,81,OOOO,-0.06097147889709369,0.3139496940996032,True,30
+industrial/two-ap/adversarial/T6h/s0=1,14,81,OOOO,-0.06097147889709369,0.3139496940996032,True,30
+industrial/two-ap/adversarial/T4.5h/s0=1,30,81,HOOO bat=soc@0.3 net=reading@2Mbps,-0.13380524861878454,0.30855599026405417,True,36
+industrial/two-ap/adversarial/T4h/s0=1,31,81,HOHL bat=soc@0.3 net=reading@2Mbps,-0.09228676899164562,0.34367660586928944,True,54
+industrial/two-ap/adversarial/T2h/s0=0.5,6,81,OHHO bat=soc@0.3 net=reading@2Mbps,-0.03874467260751647,0.04711042342518239,True,36
+light/end-ap/household/T8h/s0=1,57,81,LOLO net=reading@2Mbps,-7.823276711464944,0.2666913475173467,False,2
+light/end-ap/household/T6h/s0=1,57,81,LOLO net=reading@2Mbps,-7.823276711464944,0.2666913475173467,False,2
+light/end-ap/household/T4.5h/s0=1,7,81,LOHH bat=soc@0.3 net=reading@2Mbps,-0.31965221838639557,0.30059008696244716,False,5
+light/end-ap/household/T4h/s0=1,1,81,HHLO bat=soc@0.3 net=reading@2Mbps,0.0,0.0,True,3
+light/end-ap/household/T2h/s0=0.5,2,81,HHHH,-0.40940683614205464,0.325059054215754,False,1
+light/end-ap/adversarial/T8h/s0=1,50,81,LOLO net=reading@2Mbps,-6.784011734506784,0.39804263315612687,False,1
+light/end-ap/adversarial/T6h/s0=1,50,81,LOLO net=reading@2Mbps,-6.784011734506784,0.39804263315612687,False,1
+light/end-ap/adversarial/T4.5h/s0=1,1,81,HHLO bat=soc@0.3 net=reading@2Mbps,0.0,0.0,True,3
+light/end-ap/adversarial/T4h/s0=1,2,81,HHHH,-0.446341936735882,0.21357870224555958,False,1
+light/end-ap/adversarial/T2h/s0=0.5,2,81,HHHH,-1.1125084647383188,0.39749738163965764,False,1
+light/mid-ap/household/T8h/s0=1,56,81,LOLO net=reading@2Mbps,-8.104821309481776,0.21766776233514862,False,4
+light/mid-ap/household/T6h/s0=1,56,81,LOLO net=reading@2Mbps,-8.104821309481776,0.21766776233514862,False,4
+light/mid-ap/household/T4.5h/s0=1,36,81,LOLO net=reading@2Mbps,-0.4885301614273578,0.22288595528885205,False,10
+light/mid-ap/household/T4h/s0=1,2,81,HHOO bat=soc@0.3,-0.00476462740613684,0.026160447397258237,True,3
+light/mid-ap/household/T2h/s0=0.5,2,81,HHHH,-0.11425307055127105,0.35825890064299765,True,12
+light/mid-ap/adversarial/T8h/s0=1,53,81,OOOO,-8.029226223748303,0.28226046702359114,False,4
+light/mid-ap/adversarial/T6h/s0=1,53,81,OOOO,-8.029226223748303,0.28226046702359114,False,4
+light/mid-ap/adversarial/T4.5h/s0=1,20,81,OOOO,-0.40641618747027536,0.27182738225503106,False,9
+light/mid-ap/adversarial/T4h/s0=1,2,81,HHOO bat=soc@0.3,-0.03391965886514513,0.03951363447433634,True,3
+light/mid-ap/adversarial/T2h/s0=0.5,6,81,HHHH,-0.3289155460965464,0.4256861643616319,True,5
+light/two-ap/household/T8h/s0=1,56,81,LOOO bat=soc@0.3 net=reading@2Mbps,-8.153665229321835,0.20445769722857324,False,4
+light/two-ap/household/T6h/s0=1,56,81,LOOO bat=soc@0.3 net=reading@2Mbps,-8.153665229321835,0.20445769722857324,False,4
+light/two-ap/household/T4.5h/s0=1,42,81,LOLO net=reading@2Mbps,-0.5644442558248102,0.2172112803107367,False,11
+light/two-ap/household/T4h/s0=1,2,81,HHOO bat=soc@0.3,0.0,0.0,True,5
+light/two-ap/household/T2h/s0=0.5,11,81,HHHH,-0.11425307055127105,0.3402894759337357,True,20
+light/two-ap/adversarial/T8h/s0=1,56,81,OOOO,-8.117478281660956,0.25478905667937196,False,4
+light/two-ap/adversarial/T6h/s0=1,56,81,OOOO,-8.117478281660956,0.25478905667937196,False,4
+light/two-ap/adversarial/T4.5h/s0=1,20,81,OOLO bat=soc@0.3 net=reading@2Mbps,-0.47910911602209943,0.24887460224995936,False,13
+light/two-ap/adversarial/T4h/s0=1,2,81,HHOO bat=soc@0.3,0.0,0.014243428244108399,True,2
+light/two-ap/adversarial/T2h/s0=0.5,12,81,HHHH,-0.22250169294766375,0.39195731583319426,True,16

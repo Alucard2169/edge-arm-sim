@@ -1,0 +1,247 @@
+{
+  "schema": 1,
+  "started_at_utc": "2026-11-28T08:32:45+00:00",
+  "finished_at_utc": "2026-11-28T08:35:09+00:00",
+  "argv": [
+    "/home/claude/alucard2169/edge-arm-sim/scripts/p05_main_eval.py",
+    "--p04",
+    "results/p0-4-0c8e4f9",
+    "--p02",
+    "results/p0-2-549393a",
+    "--out",
+    "results/p0-5-f31f3cf",
+    "--workers",
+    "2"
+  ],
+  "args": {
+    "p04": "results/p0-4-0c8e4f9",
+    "p02": "results/p0-2-549393a",
+    "out": "results/p0-5-f31f3cf",
+    "workers": 2
+  },
+  "git": {
+    "commit": "f31f3cfd7bfda93c9bd21199e9548adf14d3afa1",
+    "branch": "main",
+    "dirty": false,
+    "dirty_files": []
+  },
+  "git_at_end": {
+    "commit": "f31f3cfd7bfda93c9bd21199e9548adf14d3afa1",
+    "branch": "main",
+    "dirty": true,
+    "dirty_files": [
+      "im/policies.py",
+      "sim/radio.py",
+      "sim/shift.py",
+      "tests/test_shift.py"
+    ]
+  },
+  "python": "3.13.18",
+  "platform": "Linux-6.18.44-fc-v880-x86_64-with-glibc2.39",
+  "packages": {
+    "numpy": "2.5.5",
+    "pybullet": "3.2.7",
+    "pandas": "3.1.1",
+    "PyYAML": "6.0.4",
+    "pytest": "9.2.0"
+  },
+  "csv_fields": [
+    "run_id",
+    "cycle_index",
+    "path",
+    "battery_low",
+    "network_good",
+    "soc_at_decision",
+    "data_rate_mbps",
+    "latency_s",
+    "compute_latency_s",
+    "tx_latency_s",
+    "energy_j",
+    "predicted_success",
+    "physical_delivery",
+    "started_at_s",
+    "finished_at_s",
+    "final_state",
+    "decision_variant",
+    "initial_soc",
+    "basestation_x",
+    "basestation_y",
+    "seed"
+  ],
+  "outputs": [
+    {
+      "path": "results/p0-5-f31f3cf/eval_runs.csv.gz",
+      "sha256": "560e155bba72b8ac2c2b636f4f2b7dc812c64dfd84ff1d8a492b4b4bc45ae5fb",
+      "lines": 35716
+    },
+    {
+      "path": "results/p0-5-f31f3cf/attempts_seed30.csv.gz",
+      "sha256": "b59b8f5c5c9c477d03572f8c2f75f351bb085321730218b4bbb92cd5f1db4eda",
+      "lines": 21498
+    },
+    {
+      "path": "results/p0-5-f31f3cf/scenario_summary.csv",
+      "sha256": "2d2dc1d366d0113172751329a9b50c380eac1d7bc78821c405f262162ed13f82",
+      "lines": 61
+    },
+    {
+      "path": "results/p0-5-f31f3cf/rule_rank.csv",
+      "sha256": "96df11ab4c7673dfe0717766d5a89be473273d4a3d149f346c17783e5e900465",
+      "lines": 61
+    },
+    {
+      "path": "results/p0-5-f31f3cf/rq1.csv",
+      "sha256": "6de4ae0eae7b068ad15b07edfa00e9a15e626da5f21151e317982acf3db1ce8f",
+      "lines": 49
+    },
+    {
+      "path": "results/p0-5-f31f3cf/hypotheses.csv",
+      "sha256": "4006779b464dcf30856cef933b91e30086c4c0b0e2134b81d12ad600ad832ff9",
+      "lines": 109
+    },
+    {
+      "path": "results/p0-5-f31f3cf/h3_capture.csv",
+      "sha256": "71414e77896ef13f4071874b5fc927fee3d3af964d434cc13ffffcb9b8357e87",
+      "lines": 61
+    },
+    {
+      "path": "results/p0-5-f31f3cf/fig_policies_vs_blind.png",
+      "sha256": "bfefa872ea242eedc93bc46336d8f90a6b43a98d19aaa88eafd4ffd0cef5a808",
+      "lines": 1322
+    },
+    {
+      "path": "results/p0-5-f31f3cf/fig_policies_vs_blind.pdf",
+      "sha256": "01ccfb5244e37440e4b37461f3636a100845550c5d22c1ec25fba638df59a269",
+      "lines": 641
+    },
+    {
+      "path": "results/p0-5-f31f3cf/fig_rq1.png",
+      "sha256": "fcea6da64a3986568e6cc1198147abade30adf4dff6b2bedaccbcc897340ff58",
+      "lines": 300
+    },
+    {
+      "path": "results/p0-5-f31f3cf/fig_rq1.pdf",
+      "sha256": "03603aa5f605b6426ed832b18eea3fa21afb937fcf5b5b5e7ac883cc44309206",
+      "lines": 531
+    },
+    {
+      "path": "results/p0-5-f31f3cf/summary.txt",
+      "sha256": "5c9c02d2beedcaa0f5013fb9da8aaa3bffccae28e5a28ccd4be841ccad7cec3c",
+      "lines": 13
+    }
+  ],
+  "extra": {
+    "eval_seeds": [
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43,
+      44,
+      45,
+      46,
+      47,
+      48,
+      49,
+      50,
+      51,
+      52,
+      53,
+      54,
+      55,
+      56,
+      57,
+      58,
+      59
+    ],
+    "rq1_grid": [
+      [
+        0.0,
+        0.5,
+        2.0
+      ],
+      [
+        0.0,
+        0.5,
+        6.0
+      ],
+      [
+        0.0,
+        30.0,
+        2.0
+      ],
+      [
+        0.0,
+        30.0,
+        6.0
+      ],
+      [
+        0.3,
+        0.5,
+        2.0
+      ],
+      [
+        0.3,
+        0.5,
+        6.0
+      ],
+      [
+        0.3,
+        30.0,
+        2.0
+      ],
+      [
+        0.3,
+        30.0,
+        6.0
+      ],
+      [
+        0.7,
+        0.5,
+        2.0
+      ],
+      [
+        0.7,
+        0.5,
+        6.0
+      ],
+      [
+        0.7,
+        30.0,
+        2.0
+      ],
+      [
+        0.7,
+        30.0,
+        6.0
+      ]
+    ],
+    "rq1_scenarios": [
+      [
+        "industrial",
+        "end-ap"
+      ],
+      [
+        "industrial",
+        "mid-ap"
+      ],
+      [
+        "light",
+        "end-ap"
+      ],
+      [
+        "light",
+        "mid-ap"
+      ]
+    ]
+  }
+}
