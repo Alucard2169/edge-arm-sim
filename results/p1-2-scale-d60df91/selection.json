@@ -1,0 +1,22 @@
+{
+  "ggcnn2": {
+    "selected_height": 0.4,
+    "ycb_successes_by_height": {
+      "0.4": 89,
+      "0.48": 82,
+      "0.6": 70,
+      "0.8": 65
+    },
+    "ycb_trials_per_height": 120
+  },
+  "grconvnet": {
+    "selected_height": 0.4,
+    "ycb_successes_by_height": {
+      "0.4": 100,
+      "0.48": 98,
+      "0.6": 98,
+      "0.8": 51
+    },
+    "ycb_trials_per_height": 120
+  }
+}
