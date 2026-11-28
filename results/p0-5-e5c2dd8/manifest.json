@@ -1,0 +1,242 @@
+{
+  "schema": 1,
+  "started_at_utc": "2026-11-28T13:24:30+00:00",
+  "finished_at_utc": "2026-11-28T13:25:50+00:00",
+  "argv": [
+    "/home/gin/edge-arm-sim/scripts/p05_main_eval.py",
+    "--p04",
+    "results/p0-4-e5c2dd8",
+    "--p02",
+    "results/p0-2-e5c2dd8",
+    "--out",
+    "results/p0-5-e5c2dd8",
+    "--workers",
+    "10"
+  ],
+  "args": {
+    "p04": "results/p0-4-e5c2dd8",
+    "p02": "results/p0-2-e5c2dd8",
+    "out": "results/p0-5-e5c2dd8",
+    "workers": 10
+  },
+  "git": {
+    "commit": "19e6f57bfd2f5ef48de4bd0b82eaf622411c21a4",
+    "branch": "main",
+    "dirty": false,
+    "dirty_files": []
+  },
+  "git_at_end": {
+    "commit": "19e6f57bfd2f5ef48de4bd0b82eaf622411c21a4",
+    "branch": "main",
+    "dirty": false,
+    "dirty_files": []
+  },
+  "python": "3.11.8",
+  "platform": "Linux-7.2.14-arch1-1-x86_64-with-glibc2.44",
+  "packages": {
+    "numpy": "2.4.6",
+    "pybullet": "3.2.7",
+    "pandas": "3.1.1",
+    "PyYAML": "6.0.4",
+    "pytest": "9.2.0"
+  },
+  "csv_fields": [
+    "run_id",
+    "cycle_index",
+    "path",
+    "battery_low",
+    "network_good",
+    "soc_at_decision",
+    "data_rate_mbps",
+    "latency_s",
+    "compute_latency_s",
+    "tx_latency_s",
+    "energy_j",
+    "predicted_success",
+    "physical_delivery",
+    "started_at_s",
+    "finished_at_s",
+    "final_state",
+    "decision_variant",
+    "initial_soc",
+    "basestation_x",
+    "basestation_y",
+    "seed"
+  ],
+  "outputs": [
+    {
+      "path": "results/p0-5-e5c2dd8/eval_runs.csv.gz",
+      "sha256": "1fc901ef8b9310726ee30a191cdc6a9387bd76cdcc7d7722eee934c74e5ed242",
+      "lines": 53899
+    },
+    {
+      "path": "results/p0-5-e5c2dd8/attempts_seed30.csv.gz",
+      "sha256": "26ef0b5468ad1224b619dd05528880aaacf51d8ebb247316711cdaaf2a4378c3",
+      "lines": 33860
+    },
+    {
+      "path": "results/p0-5-e5c2dd8/scenario_summary.csv",
+      "sha256": "fd8332348b0aa35518509f1eeeb40b5ebfe18694afec9bd70fe6d212ed36a462",
+      "lines": 91
+    },
+    {
+      "path": "results/p0-5-e5c2dd8/rule_rank.csv",
+      "sha256": "ad93cec2a425f023857b58068cb4ee2ac6132b53dc6833f9fea1b539d4d05731",
+      "lines": 91
+    },
+    {
+      "path": "results/p0-5-e5c2dd8/rq1.csv",
+      "sha256": "6de4ae0eae7b068ad15b07edfa00e9a15e626da5f21151e317982acf3db1ce8f",
+      "lines": 49
+    },
+    {
+      "path": "results/p0-5-e5c2dd8/hypotheses.csv",
+      "sha256": "5e0f5f51299e17f43980d1a90058c290a639b3e8937a14db4040b104758d2add",
+      "lines": 139
+    },
+    {
+      "path": "results/p0-5-e5c2dd8/h3_capture.csv",
+      "sha256": "f324f91858edf8bccc7d1c5c0ebe25064905ed48c2957801cd08e2f007170946",
+      "lines": 91
+    },
+    {
+      "path": "results/p0-5-e5c2dd8/fig_policies_vs_blind.png",
+      "sha256": "66281ea37e58c66a3911c2b1cb0f8c48ecd607784fb990eda2639d0407ed5e1c",
+      "lines": 1684
+    },
+    {
+      "path": "results/p0-5-e5c2dd8/fig_policies_vs_blind.pdf",
+      "sha256": "2d12ba9827e8722c0075d16bd99f969e58d8073ab2af792c9b10c4100573c2f5",
+      "lines": 682
+    },
+    {
+      "path": "results/p0-5-e5c2dd8/fig_rq1.png",
+      "sha256": "79e9c2eb95139fe1ef9b59aaebf4d5ce8f306644bbfcd88a39f579159c4d2b05",
+      "lines": 321
+    },
+    {
+      "path": "results/p0-5-e5c2dd8/fig_rq1.pdf",
+      "sha256": "3904a99b3b09fe2cc56f260ad67faaad5a160a2143808d49aa12f2b58487d943",
+      "lines": 530
+    },
+    {
+      "path": "results/p0-5-e5c2dd8/summary.txt",
+      "sha256": "944bf00014a492c99df160b41883faa9de1ad43c5b1aa8fe14f0c5f5e0b61b4f",
+      "lines": 13
+    }
+  ],
+  "extra": {
+    "eval_seeds": [
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43,
+      44,
+      45,
+      46,
+      47,
+      48,
+      49,
+      50,
+      51,
+      52,
+      53,
+      54,
+      55,
+      56,
+      57,
+      58,
+      59
+    ],
+    "rq1_grid": [
+      [
+        0.0,
+        0.5,
+        2.0
+      ],
+      [
+        0.0,
+        0.5,
+        6.0
+      ],
+      [
+        0.0,
+        30.0,
+        2.0
+      ],
+      [
+        0.0,
+        30.0,
+        6.0
+      ],
+      [
+        0.3,
+        0.5,
+        2.0
+      ],
+      [
+        0.3,
+        0.5,
+        6.0
+      ],
+      [
+        0.3,
+        30.0,
+        2.0
+      ],
+      [
+        0.3,
+        30.0,
+        6.0
+      ],
+      [
+        0.7,
+        0.5,
+        2.0
+      ],
+      [
+        0.7,
+        0.5,
+        6.0
+      ],
+      [
+        0.7,
+        30.0,
+        2.0
+      ],
+      [
+        0.7,
+        30.0,
+        6.0
+      ]
+    ],
+    "rq1_scenarios": [
+      [
+        "industrial",
+        "end-ap"
+      ],
+      [
+        "industrial",
+        "mid-ap"
+      ],
+      [
+        "light",
+        "end-ap"
+      ],
+      [
+        "light",
+        "mid-ap"
+      ]
+    ]
+  }
+}

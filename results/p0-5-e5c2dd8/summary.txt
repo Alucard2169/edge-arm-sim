@@ -1,0 +1,13 @@
+[industrial] rule HHLO vs best battery-blind: mean -0.28% (range -1.71 to +0.19); rule rank among 81 default tables: median 7, tied with best in 28/45 scenarios; rule gap to best default table: mean -0.30%
+[industrial] best battery-aware (SoC) vs best battery-blind: mean -0.03%, max +0.19%; pacing: mean +0.00%, max +0.00%
+[industrial] oracle vs best battery-blind: mean -0.01%, max +0.10%; best fixed path: mean -0.02%
+[industrial] rule over-cap share: max 2.91% of attempts; best fixed over-cap max 2.34%
+[light] rule HHLO vs best battery-blind: mean -3.05% (range -8.15 to +2.33); rule rank among 81 default tables: median 17, tied with best in 14/45 scenarios; rule gap to best default table: mean -3.23%
+[light] best battery-aware (SoC) vs best battery-blind: mean +0.06%, max +2.17%; pacing: mean -0.01%, max +0.00%
+[light] oracle vs best battery-blind: mean -0.24%, max +1.62%; best fixed path: mean -0.48%
+[light] rule over-cap share: max 3.99% of attempts; best fixed over-cap max 2.34%
+H1: 0/48 Holm-significant (gain >= 1%); estimate range -0.48% to +0.14%
+H2a: 0/82 Holm-significant (gain >= 1%); estimate range +0.00% to +0.26%
+H2b: 0/8 Holm-significant (gain >= 1%); estimate range +0.00% to +2.17%
+H3: scenarios with oracle gain over best fixed >= 1%: 5; best tuned table captures >= 90% in 1; rule captures >= 90% in 1
+RQ1 Spearman(gain, temporal information) per scenario: industrial/end-ap +0.48, industrial/mid-ap +0.47, light/end-ap +0.60, light/mid-ap +0.32
