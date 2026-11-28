@@ -34,3 +34,15 @@ def test_paired_mcnemar_counts():
     r = t[(t.a == "ggcnn2/main/none") & (t.b == "grconvnet/main/none") & (t.object_class == "ALL")].iloc[0]
     assert (r.only_a, r.only_b, r.pairs) == (0, 3, 10)
     assert r.mcnemar_exact_p == pytest.approx(0.25)
+
+
+def test_select_heights_rule_and_tie_break():
+    from scripts.p12_grasp_eval import select_heights
+    rows = []
+    for h, k in ((0.8, 5), (0.6, 7), (0.48, 7), (0.4, 3)):
+        for i in range(10):
+            rows.append({"model": "ggcnn2", "object_class": "ycb", "camera_height": h, "success": i < k})
+            rows.append({"model": "ggcnn2", "object_class": "primitive", "camera_height": h, "success": True})
+    sel = select_heights(pd.DataFrame(rows))
+    assert sel["ggcnn2"]["selected_height"] == 0.6          # tie 7 vs 7 -> larger height
+    assert sel["ggcnn2"]["ycb_trials_per_height"] == 10

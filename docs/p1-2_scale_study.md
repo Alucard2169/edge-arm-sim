@@ -6,7 +6,7 @@ This file is committed before any trial of the study runs. Results go to `result
 
 ## Factor
 
-Camera height above the ground, with the camera otherwise as in step 4.2 (fixed over bin A, 300x300, vertical FOV 40 degrees): h = 0.80, 0.60, 0.48, 0.40 m. Pixel size at the bin floor = 2 (h - 0.01) tan 20 deg / 300 = 1.95, 1.46, 1.17, 0.97 mm [calc]. This is an optical change (a closer camera), not a digital zoom, so both networks see real detail at each scale.
+Camera height above the ground, with the camera otherwise as in step 4.2 (fixed over bin A, 300x300, vertical FOV 40 degrees): h = 0.80, 0.60, 0.48, 0.40 m. Pixel size at the bin floor = 2 (h - 0.01) tan 20 deg / 300 = 1.92, 1.43, 1.14, 0.95 mm [calc]. This is an optical change (a closer camera), not a digital zoom, so both networks see real detail at each scale.
 
 ## Inputs (each repository's deployment, native resolution)
 
@@ -34,3 +34,7 @@ All from stage 2, YCB class (120 trials each):
 - P1-3 cascade AUC = GG-CNN2's quality AUC for success, YCB class.
 
 The main run (`p1-2-7f879c5`) and the post-hoc run stay in the record unchanged.
+
+## Change log
+
+- 2026-11-28, before any stage-1 trial ran: corrected the derived pixel sizes in "Factor" (they were 1.95, 1.46, 1.17, 0.97 mm, an arithmetic slip; the formula and the heights are unchanged). The 1.95 and 1.46 mm quoted in "Why" for the earlier runs are likewise 1.92 and 1.43 mm at the floor.

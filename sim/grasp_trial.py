@@ -48,6 +48,7 @@ class TrialConfig:
     parallel_tol_m: float = 0.005    # oracle: max width difference between the finger's edges [choice]
     min_tip_above_floor_m: float = 0.005
     settle_s: float = 2.0
+    camera_height: float = 0.6        # overhead camera height (m); scale study varies it
     # Spawn objects at least half their largest size plus this far from the
     # walls [choice]: the xArm wrist (about 7.5 cm across) is inside the bin
     # at grasp height and cannot grasp closer (calibration run 4).
@@ -113,7 +114,7 @@ class Trial:
             p.changeDynamics(self.object_id, -1, lateralFriction=self.cfg.object_friction,
                              physicsClientId=self.world.client_id)
         self.world.register_callback(rate_hz=self.cfg.robot_hz, fn=self.robot.step_callback)
-        self.camera = OverheadCamera(sc.bin_a.center_xy)
+        self.camera = OverheadCamera(sc.bin_a.center_xy, height=self.cfg.camera_height)
         self._clear_camera_view()
         self.world.run_for(self.cfg.settle_s)
         self._check_view_clear()

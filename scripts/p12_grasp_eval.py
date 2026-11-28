@@ -23,6 +23,7 @@ import argparse
 import contextlib
 import datetime
 import io
+import json
 import os
 import platform
 from multiprocessing import Pool
@@ -41,6 +42,7 @@ CONDITIONS = (("oracle", None), ("ggcnn2", None), ("grconvnet", None), ("grconvn
 # Post-hoc sensitivity (decided after seeing results/p1-2-7f879c5, owner
 # agreed): (model, codec, variant). "crop" = GR-ConvNet on the central
 # 224 crop; "fit" = best grasp that fits the 6 cm gripper.
+SCALE_HEIGHTS = (0.80, 0.60, 0.48, 0.40)    # docs/p1-2_scale_study.md
 POSTHOC = (("ggcnn2", None, "fit"), ("grconvnet", None, "crop"), ("grconvnet", None, "fit"),
            ("grconvnet", None, "crop+fit"), ("grconvnet", "jpeg20", "crop+fit"))
 
@@ -58,11 +60,13 @@ def _init_worker():
 def run_one(job) -> dict:
     obj, seed, model, codec = job[:4]
     variant = job[4] if len(job) > 4 else "main"
-    from sim.grasp_trial import Trial
+    height = job[5] if len(job) > 5 else 0.6
+    from sim.grasp_trial import Trial, TrialConfig
     row = {"model": model, "object": obj, "object_class": "ycb" if obj.startswith("Ycb") else "primitive",
-           "compression": codec or "none", "variant": variant, "placement_seed": seed, "noise_seed": seed}
+           "compression": codec or "none", "variant": variant, "camera_height": height,
+           "placement_seed": seed, "noise_seed": seed}
     with contextlib.redirect_stdout(io.StringIO()):
-        t = Trial(obj, seed)
+        t = Trial(obj, seed, TrialConfig(camera_height=height))
         try:
             com = t.com_xy()
             if model == "oracle":
@@ -97,13 +101,16 @@ def auc_table(df: pd.DataFrame, reps: int = 2000) -> pd.DataFrame:
     rng = np.random.default_rng(0)
     out = []
     nets = df[df.model != "oracle"]
-    for (model, variant, comp), g0 in nets.groupby(["model", "variant", "compression"]):
+    hk = ["camera_height"] if "camera_height" in df else []
+    for kk, g0 in nets.groupby(["model", "variant", "compression"] + hk):
+        model, variant, comp = kk[:3]
+        extra = {"camera_height": kk[3]} if hk else {}
         for cls in ("ALL", "ycb", "primitive"):
             g = g0 if cls == "ALL" else g0[g0.object_class == cls]
             q, y = g.quality.to_numpy(), g.success.to_numpy(bool)
             boot = [auc(q[i], y[i]) for i in (rng.integers(0, len(g), len(g)) for _ in range(reps))]
             boot = np.array([b for b in boot if np.isfinite(b)])
-            out.append({"model": model, "variant": variant, "compression": comp, "object_class": cls, "trials": len(g),
+            out.append({"model": model, "variant": variant, "compression": comp, **extra, "object_class": cls, "trials": len(g),
                         "successes": int(y.sum()), "auc": auc(q, y),
                         "boot_low": float(np.percentile(boot, 2.5)) if len(boot) else np.nan,
                         "boot_high": float(np.percentile(boot, 97.5)) if len(boot) else np.nan,
@@ -115,7 +122,7 @@ def auc_table(df: pd.DataFrame, reps: int = 2000) -> pd.DataFrame:
 
 def success_table(df: pd.DataFrame) -> pd.DataFrame:
     rows = []
-    keys = ["model", "variant", "compression"]
+    keys = ["model", "variant", "compression"] + (["camera_height"] if "camera_height" in df else [])
     for k, g0 in df.groupby(keys):
         for obj, g in [("ALL", g0), ("CLASS:ycb", g0[g0.object_class == "ycb"]),
                        ("CLASS:primitive", g0[g0.object_class == "primitive"])] + list(g0.groupby("object")):
@@ -162,6 +169,19 @@ def paired_table(df: pd.DataFrame, pairs=None) -> pd.DataFrame:
     return pd.DataFrame(out)
 
 
+def select_heights(df: pd.DataFrame) -> dict:
+    """docs/p1-2_scale_study.md stage-1 rule: per network, the camera height
+    with the most YCB successes; ties go to the larger height."""
+    out = {}
+    for m, g in df[df.object_class == "ycb"].groupby("model"):
+        counts = g.groupby("camera_height").success.sum()
+        best = max(counts.index, key=lambda h: (counts[h], h))
+        out[m] = {"selected_height": float(best),
+                  "ycb_successes_by_height": {str(h): int(c) for h, c in counts.items()},
+                  "ycb_trials_per_height": int(len(g) / len(counts))}
+    return out
+
+
 def timing(reps: int = 100) -> pd.DataFrame:
     """Forward-pass wall time on this machine's CPU, single process, after
     warm-up. Not a Jetson latency."""
@@ -194,6 +214,10 @@ def main() -> None:
     ap.add_argument("--seeds", default=f"{SEEDS[0]}-{SEEDS[-1]}")
     ap.add_argument("--workers", type=int, default=max(1, (os.cpu_count() or 2) - 2))
     ap.add_argument("--posthoc", action="store_true", help="run the post-hoc variants instead of the main protocol")
+    ap.add_argument("--study", choices=("select", "final"), default=None,
+                    help="docs/p1-2_scale_study.md: stage 1 (select) or stage 2 (final)")
+    ap.add_argument("--gg-height", type=float, default=0.6)
+    ap.add_argument("--gr-height", type=float, default=0.6)
     ap.add_argument("--main", default="results/p1-2-7f879c5/trials.csv",
                     help="main-protocol trials, the comparator for --posthoc paired tests")
     args = ap.parse_args()
@@ -201,24 +225,48 @@ def main() -> None:
     started = datetime.datetime.now(datetime.timezone.utc)
     os.makedirs(args.out, exist_ok=True)
     a, b = (int(v) for v in args.seeds.split("-"))
-    if args.posthoc:
+    objs = args.objects.split(",")
+    if args.study == "select":
+        jobs = [(o, s, m, None, "crop" if m == "grconvnet" else "main", h) for o in objs for s in range(a, b + 1)
+                for m in ("ggcnn2", "grconvnet") for h in SCALE_HEIGHTS]
+    elif args.study == "final":
+        hs = {"oracle": 0.6, "ggcnn2": args.gg_height, "grconvnet": args.gr_height}
+        jobs = [(o, s, m, c, "crop" if m == "grconvnet" else "main", hs[m]) for o in objs for s in range(a, b + 1)
+                for m, c in CONDITIONS]
+    elif args.posthoc:
         jobs = [(o, s, m, c, v) for o in args.objects.split(",") for s in range(a, b + 1) for m, c, v in POSTHOC]
     else:
         jobs = [(o, s, m, c) for o in args.objects.split(",") for s in range(a, b + 1) for m, c in CONDITIONS]
     with Pool(args.workers, initializer=_init_worker) as pool:
         rows = pool.map(run_one, jobs, chunksize=1)
     df = pd.DataFrame(rows)
-    names = ("trials", "success", "auc", "paired") + (() if args.posthoc else ("codec_sizes", "timing"))
+    if args.study == "select":
+        names = ("trials", "success", "auc")
+    elif args.posthoc:
+        names = ("trials", "success", "auc", "paired")
+    else:
+        names = ("trials", "success", "auc", "paired", "codec_sizes", "timing")
     out = {n: f"{args.out}/{n}.csv" for n in names}
     df.to_csv(out["trials"], index=False)
     success_table(df).to_csv(out["success"], index=False)
     auc_table(df).to_csv(out["auc"], index=False)
+    if args.study == "select":
+        out["selection"] = f"{args.out}/selection.json"
+        with open(out["selection"], "w") as fh:
+            json.dump(select_heights(df), fh, indent=2)
+        _finish(args, df, out, started, git0, df)
+        print(json.dumps(select_heights(df), indent=2))
+        return
     if args.posthoc:
         both = pd.concat([pd.read_csv(args.main).assign(variant="main"), df], ignore_index=True)
         paired_table(both, POSTHOC_PAIRS).to_csv(out["paired"], index=False)
         _finish(args, df, out, started, git0, both)
         return
-    paired_table(df).to_csv(out["paired"], index=False)
+    pairs = None
+    if args.study == "final":   # GR-ConvNet runs with its deployment crop here
+        sub = lambda side: (side[0], "crop", side[2]) if side[0] == "grconvnet" else side
+        pairs = [(sub(a), sub(b)) for a, b in MAIN_PAIRS]
+    paired_table(df, pairs).to_csv(out["paired"], index=False)
     nets = df[df.model == "grconvnet"]
     nets.groupby("compression").agg(trials=("encoded_bytes", "size"), mean_bytes=("encoded_bytes", "mean"),
                                     median_bytes=("encoded_bytes", "median"), max_bytes=("encoded_bytes", "max"),
@@ -235,6 +283,8 @@ def _finish(args, df, out, started, git0, paired_src) -> None:
                    git_at_start=git0,
                    extra={"trial_config": config_record(TrialConfig()),
                           "conditions": POSTHOC if args.posthoc else CONDITIONS,
+                          "study": args.study, "scale_heights": SCALE_HEIGHTS,
+                          "protocol": "docs/p1-2_scale_study.md" if args.study else None,
                           "posthoc": bool(args.posthoc),
                           "grasp_model_hashes": hashes,
                           "ggcnn": "github.com/dougsm/ggcnn @ 0c50aa76, GG-CNN2 Cornell epoch_50 state dict",
