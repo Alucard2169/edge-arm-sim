@@ -1,0 +1,119 @@
+# xvfb-run -a python -m scripts.s8_adaptive_grasp at 706f58b (pybullet startup noise removed)
+[runner t=  0.50s] starting cycle 0 on object id=14
+[grasp t=  0.50s]           idle -> approach
+           IK: ee_tgt=[ 1.564 -0.107  0.271]  predicted tip=[ 1.531 -0.105  0.21 ]  tip_err=  0.6mm
+[grasp t=  1.40s]       approach -> infer
+           INFER: bat_low=False net_good=True -> heavy-local (latency=393ms, energy=1962.7mJ, success=True)
+[grasp t=  1.80s]          infer -> descend
+           IK: ee_tgt=[ 1.552 -0.106  0.106]  predicted tip=[ 1.532 -0.105  0.04 ]  tip_err=  1.2mm
+[grasp t=  2.13s]        descend -> close
+[grasp t=  2.73s]          close -> lift
+           IK: ee_tgt=[ 1.562 -0.107  0.323]  predicted tip=[ 1.531 -0.105  0.26 ]  tip_err=  0.6mm
+[grasp t=  3.10s]           lift -> transit
+[grasp t=  7.13s]        transit -> approach_drop
+           IK: ee_tgt=[-1.539 -0.003  0.268]  predicted tip=[-1.501 -0.     0.21 ]  tip_err=  0.6mm
+[grasp t=  7.30s]  approach_drop -> descend_drop
+           IK: ee_tgt=[-1.536 -0.002  0.17 ]  predicted tip=[-1.501 -0.     0.11 ]  tip_err=  1.0mm
+[grasp t=  7.53s]   descend_drop -> open
+[grasp t=  8.17s]           open -> lift_away
+           IK: ee_tgt=[-1.539 -0.003  0.318]  predicted tip=[-1.5  -0.    0.26]  tip_err=  0.5mm
+[grasp t=  8.43s]      lift_away -> return_home
+[grasp t= 12.43s]    return_home -> done
+[runner] cycle 0: path= heavy-local  delivered=OK  predicted_success=OK  soc_at_decision= 50.0%
+[runner t= 12.93s] starting cycle 1 on object id=15
+[grasp t= 12.93s]           done -> approach
+           IK: ee_tgt=[1.487 0.059 0.26 ]  predicted tip=[1.439 0.052 0.21 ]  tip_err=  0.5mm
+[grasp t= 13.07s]       approach -> infer
+           INFER: bat_low=False net_good=False -> heavy-local (latency=463ms, energy=2314.0mJ, success=True)
+[grasp t= 13.53s]          infer -> descend
+           IK: ee_tgt=[1.48  0.058 0.091]  predicted tip=[1.44  0.052 0.034]  tip_err=  1.2mm
+[grasp t= 13.87s]        descend -> close
+[grasp t= 14.50s]          close -> lift
+           IK: ee_tgt=[1.487 0.059 0.311]  predicted tip=[1.439 0.052 0.26 ]  tip_err=  0.4mm
+[grasp t= 14.87s]           lift -> transit
+[grasp t= 18.87s]        transit -> approach_drop
+           IK: ee_tgt=[-1.54  -0.003  0.267]  predicted tip=[-1.5  -0.    0.21]  tip_err=  0.6mm
+[grasp t= 19.03s]  approach_drop -> descend_drop
+           IK: ee_tgt=[-1.536 -0.002  0.17 ]  predicted tip=[-1.501 -0.     0.11 ]  tip_err=  1.0mm
+[grasp t= 19.27s]   descend_drop -> open
+[grasp t= 19.87s]           open -> lift_away
+           IK: ee_tgt=[-1.539 -0.003  0.318]  predicted tip=[-1.5  -0.    0.26]  tip_err=  0.5mm
+[grasp t= 20.13s]      lift_away -> return_home
+[grasp t= 24.13s]    return_home -> done
+[runner] cycle 1: path= heavy-local  delivered=OK  predicted_success=OK  soc_at_decision= 36.9%
+[runner t= 24.63s] starting cycle 2 on object id=16
+[grasp t= 24.63s]           done -> approach
+           IK: ee_tgt=[ 1.616 -0.089  0.277]  predicted tip=[ 1.597 -0.089  0.21 ]  tip_err=  0.7mm
+[grasp t= 24.87s]       approach -> infer
+           INFER: bat_low=True net_good=True -> offload (latency=75ms, energy=2.9mJ, success=True)
+[grasp t= 24.97s]          infer -> descend
+           IK: ee_tgt=[ 1.601 -0.088  0.11 ]  predicted tip=[ 1.596 -0.089  0.045]  tip_err=  0.4mm
+[grasp t= 25.33s]        descend -> close
+[grasp t= 25.93s]          close -> lift
+           IK: ee_tgt=[ 1.616 -0.089  0.328]  predicted tip=[ 1.597 -0.089  0.26 ]  tip_err=  0.7mm
+[grasp t= 26.33s]           lift -> transit
+[grasp t= 30.33s]        transit -> approach_drop
+           IK: ee_tgt=[-1.54  -0.003  0.267]  predicted tip=[-1.501 -0.     0.21 ]  tip_err=  0.7mm
+[grasp t= 30.53s]  approach_drop -> descend_drop
+           IK: ee_tgt=[-1.537 -0.003  0.169]  predicted tip=[-1.501 -0.     0.109]  tip_err=  1.1mm
+[grasp t= 30.73s]   descend_drop -> open
+[grasp t= 31.37s]           open -> lift_away
+           IK: ee_tgt=[-1.541 -0.003  0.317]  predicted tip=[-1.5  -0.    0.26]  tip_err=  0.5mm
+[grasp t= 31.63s]      lift_away -> return_home
+[grasp t= 35.63s]    return_home -> done
+[runner] cycle 2: path=     offload  delivered=OK  predicted_success=OK  soc_at_decision= 21.5%
+[runner t= 36.13s] starting cycle 3 on object id=17
+[grasp t= 36.13s]           done -> approach
+           IK: ee_tgt=[ 1.455 -0.024  0.253]  predicted tip=[ 1.4   -0.024  0.21 ]  tip_err=  0.4mm
+[grasp t= 36.30s]       approach -> infer
+           INFER: bat_low=True net_good=False -> light-local (latency=78ms, energy=31.3mJ, success=False)
+[grasp t= 36.40s]          infer -> descend
+           IK: ee_tgt=[ 1.449 -0.024  0.089]  predicted tip=[ 1.401 -0.024  0.039]  tip_err=  1.2mm
+[grasp t= 36.73s]        descend -> close
+[grasp t= 37.33s]          close -> lift
+           IK: ee_tgt=[ 1.454 -0.024  0.304]  predicted tip=[ 1.399 -0.024  0.262]  tip_err=  1.9mm
+[grasp t= 37.70s]           lift -> transit
+[grasp t= 41.70s]        transit -> approach_drop
+           IK: ee_tgt=[-1.541 -0.003  0.266]  predicted tip=[-1.501 -0.     0.21 ]  tip_err=  0.7mm
+[grasp t= 41.93s]  approach_drop -> descend_drop
+           IK: ee_tgt=[-1.537 -0.002  0.169]  predicted tip=[-1.501 -0.     0.109]  tip_err=  1.1mm
+[grasp t= 42.13s]   descend_drop -> open
+[grasp t= 42.73s]           open -> lift_away
+           IK: ee_tgt=[-1.541 -0.003  0.317]  predicted tip=[-1.5  -0.    0.26]  tip_err=  0.5mm
+[grasp t= 43.00s]      lift_away -> return_home
+[grasp t= 47.00s]    return_home -> done
+[runner] cycle 3: path= light-local  delivered=OK  predicted_success=no  soc_at_decision= 21.5%
+[runner t= 47.50s] starting cycle 4 on object id=18
+[grasp t= 47.50s]           done -> approach
+           IK: ee_tgt=[ 1.495 -0.135  0.262]  predicted tip=[ 1.45  -0.128  0.21 ]  tip_err=  0.6mm
+[grasp t= 47.70s]       approach -> infer
+           INFER: bat_low=True net_good=False -> light-local (latency=64ms, energy=25.7mJ, success=False)
+[grasp t= 47.77s]          infer -> descend
+           IK: ee_tgt=[ 1.487 -0.134  0.095]  predicted tip=[ 1.45  -0.128  0.036]  tip_err=  1.5mm
+[grasp t= 48.10s]        descend -> close
+[grasp t= 48.70s]          close -> lift
+           IK: ee_tgt=[ 1.495 -0.135  0.312]  predicted tip=[ 1.449 -0.128  0.26 ]  tip_err=  0.4mm
+[grasp t= 49.07s]           lift -> transit
+[grasp t= 53.07s]        transit -> approach_drop
+           IK: ee_tgt=[-1.541 -0.003  0.266]  predicted tip=[-1.501  0.     0.21 ]  tip_err=  0.7mm
+[grasp t= 53.27s]  approach_drop -> descend_drop
+           IK: ee_tgt=[-1.537 -0.002  0.169]  predicted tip=[-1.501 -0.     0.109]  tip_err=  1.1mm
+[grasp t= 53.47s]   descend_drop -> open
+[grasp t= 54.10s]           open -> lift_away
+           IK: ee_tgt=[-1.541 -0.002  0.317]  predicted tip=[-1.5  -0.    0.26]  tip_err=  0.5mm
+[grasp t= 54.37s]      lift_away -> return_home
+[grasp t= 58.37s]    return_home -> done
+[runner] cycle 4: path= light-local  delivered=OK  predicted_success=no  soc_at_decision= 21.3%
+[runner] stopping: reached max_cycles=5
+==================================================================
+==================================================================
+  cycles run:        5
+  final SoC:          21.1%
+  total energy used:   4.337 J of 15.0 J capacity
+  path selections:
+     light-local:   2
+     heavy-local:   2
+         offload:   1
+  physical delivery: 5/5 (100%)
+  predicted success: 3/5 (60%)
+==================================================================

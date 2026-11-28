@@ -1,0 +1,82 @@
+{
+  "schema": 1,
+  "started_at_utc": "2026-11-28T08:25:36+00:00",
+  "finished_at_utc": "2026-11-28T08:25:41+00:00",
+  "argv": [
+    "/home/claude/alucard2169/edge-arm-sim/scripts/p11_ycb_scene.py",
+    "--out",
+    "results/p1-1-706f58b"
+  ],
+  "args": {
+    "out": "results/p1-1-706f58b"
+  },
+  "git": {
+    "commit": "706f58b11f60529cbe4e19da931c28f5def59c97",
+    "branch": "main",
+    "dirty": false,
+    "dirty_files": []
+  },
+  "git_at_end": {
+    "commit": "706f58b11f60529cbe4e19da931c28f5def59c97",
+    "branch": "main",
+    "dirty": false,
+    "dirty_files": []
+  },
+  "python": "3.13.18",
+  "platform": "Linux-6.18.44-fc-v880-x86_64-with-glibc2.39",
+  "packages": {
+    "numpy": "2.5.5",
+    "pybullet": "3.2.7",
+    "pandas": "3.1.1",
+    "PyYAML": "6.0.4",
+    "pytest": "9.2.0"
+  },
+  "csv_fields": [
+    "run_id",
+    "cycle_index",
+    "path",
+    "battery_low",
+    "network_good",
+    "soc_at_decision",
+    "data_rate_mbps",
+    "latency_s",
+    "compute_latency_s",
+    "tx_latency_s",
+    "energy_j",
+    "predicted_success",
+    "physical_delivery",
+    "started_at_s",
+    "finished_at_s",
+    "final_state",
+    "decision_variant",
+    "initial_soc",
+    "basestation_x",
+    "basestation_y",
+    "seed"
+  ],
+  "outputs": [
+    {
+      "path": "results/p1-1-706f58b/bin_a_rgb.png",
+      "sha256": "2ef15c8e292ec3adda658fa8adfc091992a11f8ffbecb471902fedf64d7a0e9f",
+      "lines": 126
+    },
+    {
+      "path": "results/p1-1-706f58b/bin_a_depth.png",
+      "sha256": "5bdc4ba6901de576230d81d6a0d474d790fb4bb3802849c5e781481f102b7273",
+      "lines": 70
+    },
+    {
+      "path": "results/p1-1-706f58b/bin_a_depth_m.npy",
+      "sha256": "8011772355e037690fe080397c1a72532f30e556fade7bc18c4bfa264c49b5ef",
+      "lines": 35022
+    },
+    {
+      "path": "results/p1-1-706f58b/object_positions.csv",
+      "sha256": "f70f1f9abd58a26ce3a153a1418d88ac46cdcbb79ff1fa310672e3fe35b7edf0",
+      "lines": 6
+    }
+  ],
+  "extra": {
+    "ycb_source": "github.com/eleramp/pybullet-object-models @ 57cc4007 (LGPL-2.1)"
+  }
+}

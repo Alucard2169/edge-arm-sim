@@ -200,8 +200,8 @@ def simulate(scn: Scenario, policies: list[Policy], seeds: list[int],
     log_mask = np.zeros(B, dtype=bool)
     if log_policies is not None:
         log_mask = np.isin(pol_i, list(log_policies))
-        if log_seeds is not None:
-            log_mask &= np.isin(seed_i, list(log_seeds))
+        if log_seeds is not None:                      # seed values, not indices
+            log_mask &= np.isin(np.asarray(seeds)[seed_i], list(log_seeds))
 
     def gpu_energy(idx, t0, dt):
         if not gating:

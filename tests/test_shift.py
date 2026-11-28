@@ -151,3 +151,10 @@ def test_energy_per_delivered_matches_closed_form(profile, path):
     sim_epi = res.runs["energy_total_j"].sum() / res.runs["n_delivered"].sum()
     cf = expected_constant_policy(scn, path)
     assert sim_epi == pytest.approx(cf["energy_per_delivered_j"], rel=0.01)
+
+
+def test_attempt_log_selects_by_seed_value():
+    scn = make_scenario("industrial", "mid-ap", "household", 0.2, 1.0)
+    seeds = [30, 31]
+    res = simulate(scn, [Policy()], seeds, make_world(scn, seeds), log_policies={0}, log_seeds={31})
+    assert set(res.attempts_log.seed) == {31}
