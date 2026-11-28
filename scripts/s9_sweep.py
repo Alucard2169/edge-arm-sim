@@ -43,6 +43,8 @@ completes in about 1-2 seconds. --seeds 30 scales linearly (~30-60s).
 from __future__ import annotations
 
 import argparse
+import dataclasses
+import datetime
 import hashlib
 import itertools
 import os
@@ -56,7 +58,7 @@ from sim.decision import (
     AlwaysOffload,
     Decision,
 )
-from sim.metrics import summarize, write_cycles_csv
+from sim.metrics import summarize, write_cycles_csv, write_manifest
 from sim.network import NetworkChannel, NetworkConfig
 from sim.outcome import CycleOutcome
 from sim.paths import (
@@ -78,6 +80,13 @@ DECISION_AGV_XY: tuple[float, float] = (1.0, 0.0)
 # at ~12s. Constant across all paths, so cycle_duration - fixed = the
 # D(t)-influenced portion.
 FIXED_MOTION_TIME_S: float = 12.0
+
+# Battery used by every sweep run. 15 J is 24,000x smaller than the
+# 360 kJ BatteryConfig default, chosen so 10 cycles cross the Low
+# threshold. Known artefact, tracked as W1/W26 in HANDOVER.md; P0-2
+# replaces it. Named here so the run manifest records it.
+SWEEP_BATTERY_CAPACITY_J: float = 15.0
+SWEEP_SOC_LOW_THRESHOLD: float = 0.30
 
 
 DECISION_FACTORIES: dict[str, Callable[[], Decision]] = {
@@ -160,9 +169,9 @@ def run_one(
     seed = _stable_seed(f"{initial_soc}|{basestation_xy}|{seed_idx}")
 
     battery = Battery(BatteryConfig(
-        capacity_j=15.0,
+        capacity_j=SWEEP_BATTERY_CAPACITY_J,
         soc_initial=initial_soc,
-        soc_low_threshold=0.30,
+        soc_low_threshold=SWEEP_SOC_LOW_THRESHOLD,
     ))
     network = NetworkChannel(NetworkConfig(
         basestation_xy=basestation_xy,
@@ -207,7 +216,11 @@ def main() -> None:
                              "(default 1 preserves single-seed behavior)")
     parser.add_argument("--quick", action="store_true",
                         help="tiny sweep for a smoke test (8 runs per seed)")
+    parser.add_argument("--manifest", default=None,
+                        help="run manifest path (default: <output stem>.manifest.json)")
     args = parser.parse_args()
+    started_at = datetime.datetime.now(datetime.timezone.utc)
+    manifest_path = args.manifest or os.path.splitext(args.output)[0] + ".manifest.json"
 
     if args.quick:
         soc_values = [0.5, 0.2]
@@ -271,6 +284,49 @@ def main() -> None:
     print("=" * 78)
     print(f"Sweep complete: {len(combos)} runs in {t1 - t0:.2f}s wall-clock")
     print(f"Output: {args.output}")
+
+    write_manifest(
+        manifest_path,
+        args=vars(args),
+        started_at=started_at,
+        outputs=[args.output],
+        extra=_manifest_extra(decisions, soc_values, bs_positions),
+    )
+    print(f"Manifest: {manifest_path}")
+
+
+def _manifest_extra(
+    decisions: list[str],
+    soc_values: list[float],
+    bs_positions: list[tuple[float, float]],
+) -> dict:
+    """Model constants and grid recorded in the run manifest (W18, W22)."""
+    def table(variant: str) -> dict[str, str]:
+        rt = DECISION_FACTORIES[variant]().cfg.rule_table
+        return {f"battery_low={k[0]},network_good={k[1]}": v for k, v in rt.items()}
+
+    return {
+        "grid": {
+            "decision_variants": decisions,
+            "initial_soc": soc_values,
+            "basestation_xy": bs_positions,
+        },
+        "rule_tables": {v: table(v) for v in decisions},
+        "sweep_constants": {
+            "DECISION_AGV_XY": DECISION_AGV_XY,
+            "FIXED_MOTION_TIME_S": FIXED_MOTION_TIME_S,
+            "SWEEP_BATTERY_CAPACITY_J": SWEEP_BATTERY_CAPACITY_J,
+            "SWEEP_SOC_LOW_THRESHOLD": SWEEP_SOC_LOW_THRESHOLD,
+        },
+        "path_configs": {
+            "light-local": dataclasses.asdict(LightLocalConfig()),
+            "heavy-local": dataclasses.asdict(HeavyLocalConfig()),
+            "offload": dataclasses.asdict(OffloadConfig()),
+        },
+        "network_config": dataclasses.asdict(NetworkConfig()),
+        "seeding": "seed = md5(f'{initial_soc}|{basestation_xy}|{seed_idx}')[:8]; "
+                   "network uses seed, paths use seed+1/+2/+3",
+    }
 
 
 if __name__ == "__main__":

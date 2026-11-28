@@ -33,8 +33,15 @@ downstream analysis can filter/group without a separate metadata table.
 from __future__ import annotations
 
 import csv
+import datetime as _dt
+import hashlib
+import json
 import os
+import platform
+import subprocess
+import sys
 from collections import Counter
+from importlib import metadata as _metadata
 from typing import Any, Iterable
 
 from sim.outcome import CycleOutcome
@@ -124,6 +131,93 @@ def write_cycles_csv(
             writer.writerow(_outcome_to_row(outcome, run_id, run_params))
             n_written += 1
     return n_written
+
+
+# ------------------------------------------------------------ run manifest
+#
+# W18 (HANDOVER.md): every result file must trace to a commit, its
+# arguments and its environment. write_manifest() records those next
+# to the output. It never raises on missing git; it records None.
+
+_MANIFEST_PACKAGES = ("numpy", "pybullet", "pandas", "PyYAML", "pytest")
+
+
+def _git(*args: str) -> str | None:
+    try:
+        out = subprocess.run(
+            ["git", *args],
+            cwd=os.path.dirname(os.path.abspath(__file__)),
+            capture_output=True, text=True, timeout=10, check=True,
+        )
+    except (OSError, subprocess.SubprocessError):
+        return None
+    return out.stdout.strip()
+
+
+def git_state() -> dict[str, Any]:
+    """Commit hash, branch and whether tracked files differ from HEAD."""
+    status = _git("status", "--porcelain", "--untracked-files=no")
+    return {
+        "commit": _git("rev-parse", "HEAD"),
+        "branch": _git("rev-parse", "--abbrev-ref", "HEAD"),
+        "dirty": None if status is None else bool(status),
+    }
+
+
+def _package_versions() -> dict[str, str | None]:
+    versions: dict[str, str | None] = {}
+    for name in _MANIFEST_PACKAGES:
+        try:
+            versions[name] = _metadata.version(name)
+        except _metadata.PackageNotFoundError:
+            versions[name] = None
+    return versions
+
+
+def file_digest(filepath: str) -> dict[str, Any]:
+    """sha256 and line count of an output file (for rerun checks)."""
+    h = hashlib.sha256()
+    n_lines = 0
+    with open(filepath, "rb") as f:
+        for chunk in iter(lambda: f.read(1 << 16), b""):
+            h.update(chunk)
+            n_lines += chunk.count(b"\n")
+    return {"path": filepath, "sha256": h.hexdigest(), "lines": n_lines}
+
+
+def write_manifest(
+    filepath: str,
+    *,
+    args: dict[str, Any],
+    started_at: _dt.datetime,
+    outputs: list[str] | None = None,
+    extra: dict[str, Any] | None = None,
+) -> dict[str, Any]:
+    """Write a JSON run manifest and return it as a dict.
+
+    `args` is the parsed CLI arguments, `outputs` the files the run
+    wrote (hashed here), `extra` any model constants worth recording.
+    """
+    finished_at = _dt.datetime.now(_dt.timezone.utc)
+    manifest = {
+        "schema": 1,
+        "started_at_utc": started_at.isoformat(timespec="seconds"),
+        "finished_at_utc": finished_at.isoformat(timespec="seconds"),
+        "argv": sys.argv,
+        "args": args,
+        "git": git_state(),
+        "python": sys.version.split()[0],
+        "platform": platform.platform(),
+        "packages": _package_versions(),
+        "csv_fields": list(_CSV_FIELDS),
+        "outputs": [file_digest(p) for p in (outputs or [])],
+        "extra": extra or {},
+    }
+    os.makedirs(os.path.dirname(filepath) or ".", exist_ok=True)
+    with open(filepath, "w") as f:
+        json.dump(manifest, f, indent=2, sort_keys=False, default=str)
+        f.write("\n")
+    return manifest
 
 
 def summarize(outcomes: list[CycleOutcome]) -> dict[str, Any]:
