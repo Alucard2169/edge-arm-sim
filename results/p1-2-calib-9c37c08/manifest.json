@@ -1,0 +1,101 @@
+{
+  "schema": 1,
+  "started_at_utc": "2026-11-28T12:11:16+00:00",
+  "finished_at_utc": "2026-11-28T12:14:24+00:00",
+  "argv": [
+    "/home/gin/edge-arm-sim/scripts/p12_gripper_calibration.py",
+    "--out",
+    "results/p1-2-calib-9c37c08",
+    "--seeds",
+    "20",
+    "--frictions",
+    "default,1.0",
+    "--forces",
+    "10,20"
+  ],
+  "args": {
+    "out": "results/p1-2-calib-9c37c08",
+    "seeds": 20,
+    "frictions": "default,1.0",
+    "forces": "10,20",
+    "objects": "box_3x3x3,box_5x2.5x4,cyl_3x6,YcbMediumClamp,YcbScissors,YcbBanana,YcbGelatinBox,YcbStrawberry,YcbFoamBrick",
+    "workers": 10
+  },
+  "git": {
+    "commit": "9c37c0814a7ee55e052d51778023ce44cdbf7f25",
+    "branch": "main",
+    "dirty": false,
+    "dirty_files": []
+  },
+  "git_at_end": {
+    "commit": "9c37c0814a7ee55e052d51778023ce44cdbf7f25",
+    "branch": "main",
+    "dirty": false,
+    "dirty_files": []
+  },
+  "python": "3.11.8",
+  "platform": "Linux-7.2.14-arch1-1-x86_64-with-glibc2.44",
+  "packages": {
+    "numpy": "2.4.6",
+    "pybullet": "3.2.7",
+    "pandas": "3.1.1",
+    "PyYAML": "6.0.4",
+    "pytest": "9.2.0"
+  },
+  "csv_fields": [
+    "run_id",
+    "cycle_index",
+    "path",
+    "battery_low",
+    "network_good",
+    "soc_at_decision",
+    "data_rate_mbps",
+    "latency_s",
+    "compute_latency_s",
+    "tx_latency_s",
+    "energy_j",
+    "predicted_success",
+    "physical_delivery",
+    "started_at_s",
+    "finished_at_s",
+    "final_state",
+    "decision_variant",
+    "initial_soc",
+    "basestation_x",
+    "basestation_y",
+    "seed"
+  ],
+  "outputs": [
+    {
+      "path": "results/p1-2-calib-9c37c08/calibration_trials.csv",
+      "sha256": "3906f793374edc5786c02e27bf6dd0bed8f35adaa584daa34cab985250690f31",
+      "lines": 721
+    },
+    {
+      "path": "results/p1-2-calib-9c37c08/calibration_summary.csv",
+      "sha256": "9bfeee3f289a35a814a523f4980cb10e43869b5cb75e53d2fa4e37eb53ea1621",
+      "lines": 41
+    }
+  ],
+  "extra": {
+    "trial_config_defaults": {
+      "park_x": 1.0,
+      "arm_mount_forward_m": 0.1,
+      "robot_hz": 240.0,
+      "agv_yaw_rate_rps": 1.5707963267948966,
+      "grasp_depth_m": 0.02,
+      "opening_clearance_m": 0.005,
+      "com_radius_m": 0.025,
+      "parallel_tol_m": 0.005,
+      "min_tip_above_floor_m": 0.005,
+      "settle_s": 2.0,
+      "wall_clearance_m": 0.04,
+      "timeout_s": 60.0,
+      "finger_friction": 1.0,
+      "finger_force_n": 20.0,
+      "object_friction": null,
+      "gui": false
+    },
+    "ycb_source": "github.com/eleramp/pybullet-object-models @ 57cc4007 (LGPL-2.1)"
+  }
+}

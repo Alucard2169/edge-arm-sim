@@ -67,6 +67,10 @@ Selected policies on evaluation seeds 30-59. `scenario_summary.csv` (per scenari
 
 `p1-0`: s8 headless after the IK fix: 30 moves, tip error 0.4-1.9 mm (median 0.7 mm, was 48 mm), 5/5 delivered. `p1-1`: five YCB objects settled in bin A, overhead RGB and depth render.
 
+## p1-2-calib-9c37c08 (P1-2 step 4.3, gripper calibration, 2026-11-28)
+
+Hand-placed grasps with a friction-only hold (no weld), 9 objects x 20 placements x finger friction {0.5, 1.0} x force {10, 20 N}. With friction 1.0 and 20 N, 174/180 delivered (96.7%, Wilson 92.9-98.5%); with the PyBullet default 0.5, 82-86%. `calibration_trials.csv`, `calibration_summary.csv`; protocol and the simulator changes it needed in the folder's `README.md`.
+
 ## p1-3-a8db1db (P1-3 modelled cascade, 2026-11-28)
 
 `cascade.csv`, `fig_cascade`: cascade vs best table on adversarial objects, as a function of the assumed AUC of the light model's confidence: <= 0 at AUC <= 0.7, +0.3% to +2.2% at AUC 0.9. Conditional on an unmeasured AUC.
