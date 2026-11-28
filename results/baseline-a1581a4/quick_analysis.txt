@@ -1,0 +1,67 @@
+Loaded 52 cycle rows from results/baseline-a1581a4/quick.csv
+  variants:  ['always-heavy', 'rule-based']
+  seeds:     [0] (n=1)
+  SoCs:      [0.2, 0.5]
+  BS pos y:  [5.0, 20.0]
+
+==============================================================================
+1. OVERALL STATS PER VARIANT (mean ± 95% CI across seeds)
+==============================================================================
+variant          cycles           energy (J)         mean lat (s)       deliv %       
+------------------------------------------------------------------------------
+rule-based       40.0 ± 0.0       8.42 ± 0.00        0.193 ± 0.000      90.0 ± 0.0%   
+always-heavy     12.0 ± 0.0       24.32 ± 0.00       0.405 ± 0.000      100.0 ± 0.0%  
+
+==============================================================================
+2. SUSTAINABILITY: total cycles completed per seed, per variant
+==============================================================================
+Theoretical max per seed: 4 scenarios × 10 cycles = 40 cycles
+
+variant          cycles (mean ± CI)       as % of max     
+--------------------------------------------------------
+rule-based       40.0 ± 0.0               100.0 ± 0.0%    
+always-heavy     12.0 ± 0.0               30.0 ± 0.0%     
+
+==============================================================================
+3. RULE-BASED PATH ADHERENCE (should be 100% by construction)
+==============================================================================
+Overall: 40/40 = 100.0% adherence
+
+battery_low    network_good   expected       n cycles   adhered   
+------------------------------------------------------------------
+False          False          heavy-local    3          3/3 (100%)
+False          True           heavy-local    1          1/1 (100%)
+True           False          light-local    21         21/21 (100%)
+True           True           offload        15         15/15 (100%)
+
+==============================================================================
+4. PATH MIX vs INITIAL SoC (rule-based only)
+==============================================================================
+ initial_soc  n_seeds light-local heavy-local     offload
+         0.2        1 55.0 ± 0.0%  0.0 ± 0.0% 45.0 ± 0.0%
+         0.5        1 50.0 ± 0.0% 20.0 ± 0.0% 30.0 ± 0.0%
+
+==============================================================================
+5. PATH MIX vs BASESTATION DISTANCE (rule-based only)
+==============================================================================
+ basestation_y  n_seeds light-local heavy-local     offload
+           5.0        1 15.0 ± 0.0% 10.0 ± 0.0% 75.0 ± 0.0%
+          20.0        1 90.0 ± 0.0% 10.0 ± 0.0%  0.0 ± 0.0%
+
+==============================================================================
+6. LATENCY DISTRIBUTION per variant (mean ± CI of per-seed stats)
+==============================================================================
+variant          p50 (s)            p95 (s)            max (s)           
+----------------------------------------------------------------------
+rule-based       0.094 ± 0.000      0.530 ± 0.000      0.935 ± 0.000     
+always-heavy     0.420 ± 0.000      0.459 ± 0.000      0.465 ± 0.000     
+
+==============================================================================
+7. OFFLOAD CHERRY-PICKING: mean data rate when offload was chosen
+==============================================================================
+variant          mean rate on offload (Mbps)      mean n offload cycles   
+------------------------------------------------------------------------
+rule-based       12.59 ± 0.00                     15.0 ± 0.0              
+
+(Rule-based should have HIGHER mean rate than always-offload — it only picks offload when C(t) is good.)
+

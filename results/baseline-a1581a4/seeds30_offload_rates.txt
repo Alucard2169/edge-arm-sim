@@ -1,0 +1,16 @@
+Offload cycles: decision-time rate vs upload rate
+(upload rate = 0.4 Mbit / tx_latency_s)
+
+       variant  bs_y    n  decision_median_mbps  upload_median_mbps  upload_share_below_2mbps  corr_log_rates
+always-offload   2.0 1200                40.855              40.274                     0.001          -0.002
+always-offload   5.0 1200                 4.467               4.059                     0.294          -0.007
+always-offload  10.0 1171                 0.431               0.427                     0.878          -0.030
+always-offload  20.0  575                 0.040               0.040                     0.998          -0.068
+    rule-based   2.0  931                41.615              41.161                     0.003           0.010
+    rule-based   5.0  687                 6.581               3.855                     0.298          -0.044
+    rule-based  10.0  121                 3.485               0.394                     0.901          -0.165
+    rule-based  20.0    2                 4.397               0.017                     1.000             NaN
+
+Pooled over distances (mean of per-seed means):
+  always-offload  decision   15.50 Mbps   upload   15.18 Mbps
+  rule-based      decision   28.39 Mbps   upload   26.82 Mbps

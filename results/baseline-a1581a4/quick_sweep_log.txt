@@ -1,0 +1,15 @@
+Sweeping 8 combinations (1 seed(s) × 2 variants × 2 SoCs × 2 BS positions), up to 10 cycles each
+Output: results/baseline-a1581a4/quick.csv
+==============================================================================
+[   1/8] rule-based_soc0.50_bs0,5_seed0                           cyc=10  L= 2 H= 2 O= 6  E= 3.949J  deliv=100%
+[   2/8] rule-based_soc0.50_bs0,20_seed0                          cyc=10  L= 8 H= 2 O= 0  E= 3.878J  deliv= 90%
+[   3/8] rule-based_soc0.20_bs0,5_seed0                           cyc=10  L= 1 H= 0 O= 9  E= 0.272J  deliv= 90%
+[   4/8] rule-based_soc0.20_bs0,20_seed0                          cyc=10  L=10 H= 0 O= 0  E= 0.322J  deliv= 80%
+[   5/8] always-heavy_soc0.50_bs0,5_seed0                         cyc= 4  L= 0 H= 4 O= 0  E= 7.555J  deliv=100%
+[   6/8] always-heavy_soc0.50_bs0,20_seed0                        cyc= 4  L= 0 H= 4 O= 0  E= 8.007J  deliv=100%
+[   7/8] always-heavy_soc0.20_bs0,5_seed0                         cyc= 2  L= 0 H= 2 O= 0  E= 4.398J  deliv=100%
+[   8/8] always-heavy_soc0.20_bs0,20_seed0                        cyc= 2  L= 0 H= 2 O= 0  E= 4.362J  deliv=100%
+==============================================================================
+Sweep complete: 8 runs in 0.01s wall-clock
+Output: results/baseline-a1581a4/quick.csv
+Manifest: results/baseline-a1581a4/quick.manifest.json

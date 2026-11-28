@@ -1,0 +1,147 @@
+{
+  "schema": 1,
+  "started_at_utc": "2026-11-28T07:04:34+00:00",
+  "finished_at_utc": "2026-11-28T07:04:34+00:00",
+  "argv": [
+    "/home/claude/alucard2169/edge-arm-sim/scripts/s9_sweep.py",
+    "--quick",
+    "--output",
+    "results/baseline-a1581a4/quick.csv"
+  ],
+  "args": {
+    "output": "results/baseline-a1581a4/quick.csv",
+    "cycles": 10,
+    "seeds": 1,
+    "quick": true,
+    "manifest": null
+  },
+  "git": {
+    "commit": "a1581a42ee9934bb6fb7abe071ec032e04cfb1f5",
+    "branch": "main",
+    "dirty": false
+  },
+  "python": "3.13.18",
+  "platform": "Linux-6.18.44-fc-v880-x86_64-with-glibc2.39",
+  "packages": {
+    "numpy": "2.5.5",
+    "pybullet": "3.2.7",
+    "pandas": "3.1.1",
+    "PyYAML": "6.0.4",
+    "pytest": "9.2.0"
+  },
+  "csv_fields": [
+    "run_id",
+    "cycle_index",
+    "path",
+    "battery_low",
+    "network_good",
+    "soc_at_decision",
+    "data_rate_mbps",
+    "latency_s",
+    "compute_latency_s",
+    "tx_latency_s",
+    "energy_j",
+    "predicted_success",
+    "physical_delivery",
+    "started_at_s",
+    "finished_at_s",
+    "final_state",
+    "decision_variant",
+    "initial_soc",
+    "basestation_x",
+    "basestation_y",
+    "seed"
+  ],
+  "outputs": [
+    {
+      "path": "results/baseline-a1581a4/quick.csv",
+      "sha256": "49eb9a6eab01603a9826f1f07faf6d4fa8a51ae7f653d0f087903c0b54302040",
+      "lines": 53
+    }
+  ],
+  "extra": {
+    "grid": {
+      "decision_variants": [
+        "rule-based",
+        "always-heavy"
+      ],
+      "initial_soc": [
+        0.5,
+        0.2
+      ],
+      "basestation_xy": [
+        [
+          0.0,
+          5.0
+        ],
+        [
+          0.0,
+          20.0
+        ]
+      ]
+    },
+    "rule_tables": {
+      "rule-based": {
+        "battery_low=True,network_good=False": "light-local",
+        "battery_low=True,network_good=True": "offload",
+        "battery_low=False,network_good=False": "heavy-local",
+        "battery_low=False,network_good=True": "heavy-local"
+      },
+      "always-heavy": {
+        "battery_low=False,network_good=False": "heavy-local",
+        "battery_low=False,network_good=True": "heavy-local",
+        "battery_low=True,network_good=False": "heavy-local",
+        "battery_low=True,network_good=True": "heavy-local"
+      }
+    },
+    "sweep_constants": {
+      "DECISION_AGV_XY": [
+        1.0,
+        0.0
+      ],
+      "FIXED_MOTION_TIME_S": 12.0,
+      "SWEEP_BATTERY_CAPACITY_J": 15.0,
+      "SWEEP_SOC_LOW_THRESHOLD": 0.3
+    },
+    "path_configs": {
+      "light-local": {
+        "latency_base_s": 0.08,
+        "latency_jitter_frac": 0.2,
+        "success_rate": 0.85,
+        "seed": null,
+        "compute_power_w": 0.4
+      },
+      "heavy-local": {
+        "latency_base_s": 0.4,
+        "latency_jitter_frac": 0.2,
+        "success_rate": 0.95,
+        "seed": null,
+        "compute_power_w": 5.0
+      },
+      "offload": {
+        "latency_base_s": 0.03,
+        "latency_jitter_frac": 0.2,
+        "success_rate": 0.95,
+        "seed": null,
+        "frame_size_bits": 400000,
+        "tx_power_w": 0.1,
+        "rtt_overhead_s": 0.01
+      }
+    },
+    "network_config": {
+      "basestation_xy": [
+        0.0,
+        5.0
+      ],
+      "g0": 5e-08,
+      "gamma": 3.5,
+      "shadow_sigma_db": 6.0,
+      "tx_power_w": 0.1,
+      "noise_w": 1e-10,
+      "bandwidth_hz": 20000000.0,
+      "good_threshold_bps": 2000000.0,
+      "seed": null
+    },
+    "seeding": "seed = md5(f'{initial_soc}|{basestation_xy}|{seed_idx}')[:8]; network uses seed, paths use seed+1/+2/+3"
+  }
+}
