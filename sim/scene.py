@@ -106,6 +106,12 @@ class SceneConfig:
     # Small drop lets them settle naturally without launching them.
     drop_height: float = 0.05
 
+    # Keep spawn points this far inside the walls. 4 cm suits the default
+    # primitives; a large object (YCB scissors, 20 cm) spawned with it can
+    # overlap a wall and come to rest on top of it, so single-object
+    # trials (P1-2) set it per object.
+    spawn_margin: float = 0.04
+
 
 # ------------------------------------------------------------------- scene
 
@@ -245,7 +251,7 @@ class Scene:
 
         # Keep objects inset from the walls by a margin so they don't
         # spawn intersecting a wall.
-        margin = 0.04
+        margin = self.cfg.spawn_margin
         x_range = (cx - L / 2 + margin, cx + L / 2 - margin)
         y_range = (cy - W / 2 + margin, cy + W / 2 - margin)
         # Objects rest on the bin's inner floor (top face of the floor slab).

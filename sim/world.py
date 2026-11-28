@@ -171,6 +171,12 @@ class World:
         """Run the tick loop. If `duration_s` is None, run until the GUI
         window is closed (or forever in headless mode -- don't do that).
 
+        `duration_s` is absolute: the loop runs until the sim time since
+        the last reset() reaches it, so a second call with the same value
+        does nothing. Every caller up to P1-1 calls run() once after
+        reset(), where the two readings agree. Use run_for() to advance by
+        a given amount.
+
         `should_stop`, if given, is polled each tick after step(); the
         loop exits as soon as it returns True. Used by headless sweeps
         so we don't waste sim time after the MultiCycleGraspRunner
@@ -207,6 +213,12 @@ class World:
                         time.sleep(lag)
         except KeyboardInterrupt:
             pass  # clean Ctrl-C exit
+
+    def run_for(self, seconds: float, should_stop: Callable[[], bool] | None = None) -> None:
+        """Advance the simulation by `seconds` from now (P1-2)."""
+        # +0.5 step: run() truncates duration_s * physics_hz with int().
+        self.run(duration_s=(self._step_count + round(seconds * self.cfg.physics_hz) + 0.5) / self.cfg.physics_hz,
+                 should_stop=should_stop)
 
     # ---------------------------------------------------------------- introspection
 
