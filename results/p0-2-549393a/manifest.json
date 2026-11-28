@@ -1,0 +1,124 @@
+{
+  "schema": 1,
+  "started_at_utc": "2026-11-28T08:00:30+00:00",
+  "finished_at_utc": "2026-11-28T08:00:58+00:00",
+  "argv": [
+    "/home/claude/alucard2169/edge-arm-sim/scripts/p02_energy_model.py",
+    "--out",
+    "results/p0-2-549393a",
+    "--seeds",
+    "30"
+  ],
+  "args": {
+    "out": "results/p0-2-549393a",
+    "seeds": 30
+  },
+  "git": {
+    "commit": "549393a8aa50bdd18a23c61f5d705145e3b0640d",
+    "branch": "main",
+    "dirty": false
+  },
+  "python": "3.13.18",
+  "platform": "Linux-6.18.44-fc-v880-x86_64-with-glibc2.39",
+  "packages": {
+    "numpy": "2.5.5",
+    "pybullet": "3.2.7",
+    "pandas": "3.1.1",
+    "PyYAML": "6.0.4",
+    "pytest": "9.2.0"
+  },
+  "csv_fields": [
+    "run_id",
+    "cycle_index",
+    "path",
+    "battery_low",
+    "network_good",
+    "soc_at_decision",
+    "data_rate_mbps",
+    "latency_s",
+    "compute_latency_s",
+    "tx_latency_s",
+    "energy_j",
+    "predicted_success",
+    "physical_delivery",
+    "started_at_s",
+    "finished_at_s",
+    "final_state",
+    "decision_variant",
+    "initial_soc",
+    "basestation_x",
+    "basestation_y",
+    "seed"
+  ],
+  "outputs": [
+    {
+      "path": "results/p0-2-549393a/energy_breakdown.csv",
+      "sha256": "868e9a743746fc4f8ba71709c0a2b6edd604b1e71413f0f9aa6101c3e931d20e",
+      "lines": 7
+    },
+    {
+      "path": "results/p0-2-549393a/energy_breakdown.png",
+      "sha256": "f93a28ff75e2c20c299f620364c9bcef879ee672feb656c6f813cfc189cf1822",
+      "lines": 280
+    },
+    {
+      "path": "results/p0-2-549393a/energy_breakdown.pdf",
+      "sha256": "ced18c4d4dfc2bb9094e280de0d3d81455f4f1119e0e90d30a5c46330e235c20",
+      "lines": 483
+    },
+    {
+      "path": "results/p0-2-549393a/closed_form_check.csv",
+      "sha256": "318e7d2d450fc0efb7053d61262a9fe2e4d04e08a3750cfa962b0de33adbe112",
+      "lines": 9
+    },
+    {
+      "path": "results/p0-2-549393a/break_even.csv",
+      "sha256": "c4c240056e721ef869ac08613c58205b8aaf1fc035f7874ece644516a6f71f49",
+      "lines": 5
+    },
+    {
+      "path": "results/p0-2-549393a/fast_lean_gap.csv",
+      "sha256": "eb40ae1b8e86c10395f5be587db870091f3695a23f6564b4157798466dc6a38a",
+      "lines": 61
+    },
+    {
+      "path": "results/p0-2-549393a/summary.txt",
+      "sha256": "0ea83655a2d994db3de6105cb5dcfc6fc3864186d22a05a7bc0861969191836e",
+      "lines": 13
+    }
+  ],
+  "extra": {
+    "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29
+    ]
+  }
+}

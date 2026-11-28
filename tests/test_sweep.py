@@ -73,9 +73,10 @@ def test_non_offloading_variants_stay_paired():
     assert [o.data_rate_bps for o in a[:n]] == [o.data_rate_bps for o in b[:n]]
 
 
-@pytest.mark.xfail(strict=True, reason="W27: Offload.execute() draws a second channel "
-                   "sample, so offloading variants fall out of step. P0-3 fixes this; "
-                   "remove the marker then.")
+@pytest.mark.xfail(strict=True, reason="W27 in the frozen legacy sweep (scripts/s9_sweep.py): "
+                   "Offload.execute() draws a second channel sample. s9_sweep is kept unchanged so "
+                   "results/baseline-a1581a4 stays reproducible; the evaluation uses sim/shift.py, "
+                   "where pairing holds (tests/test_shift.py::test_pairing_*).")
 def test_all_variants_paired_on_every_cycle():
     runs = {v: _run(v, soc=1.0, bs=(0.0, 5.0)) for v in VARIANTS}
     n = min(len(r) for r in runs.values())

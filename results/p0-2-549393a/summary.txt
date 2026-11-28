@@ -1,0 +1,13 @@
+industrial light-local    5309.6 J/item; inference+radio 0.001%; gpu 0.0%
+industrial heavy-local    5264.0 J/item; inference+radio 0.019%; gpu 0.0%
+industrial offload        5263.4 J/item; inference+radio 0.000%; gpu 0.0%
+light      light-local     921.6 J/item; inference+radio 0.069%; gpu 2.5%
+light      heavy-local    1037.4 J/item; inference+radio 0.116%; gpu 13.9%
+light      offload         915.9 J/item; inference+radio 0.003%; gpu 2.5%
+closed-form max |error| = 0.251%
+break-even industrial/household: closed form -80.0 W, simulator -74.6 W (profile uses 191.6 W)
+break-even industrial/adversarial: closed form -133.0 W, simulator -132.9 W (profile uses 191.6 W)
+break-even light/household: closed form 613.1 W, simulator 677.8 W (profile uses 0.0 W)
+break-even light/adversarial: closed form 45.1 W, simulator 49.5 W (profile uses 0.0 W)
+industrial: regimes {1: 18, 2: 12}; max fast-lean gap 0.00%; max mix gain (bound on battery-bit value) 0.00%; scenarios with mix gain >= 1%: 0
+light: regimes {1: 13, 2: 12, 3: 5}; max fast-lean gap 13.42%; max mix gain (bound on battery-bit value) 1.60%; scenarios with mix gain >= 1%: 1

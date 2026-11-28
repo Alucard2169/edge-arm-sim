@@ -138,6 +138,14 @@ def simulate(scn: Scenario, policies: list[Policy], seeds: list[int],
     nmode = np.array([{"none": 0, "reading": 1, "map": 2}[p.network] for p in policies])[pol_i]
     thr = np.array([p.rate_thr_mbps for p in policies])[pol_i]
     hyst = np.array([p.hysteresis for p in policies])[pol_i]
+    _sens = np.asarray(scn.radio.sens_dbm.value, dtype=float)
+    _rates = np.asarray(scn.radio.phy_mbps.value, dtype=float) * scn.radio.mac_efficiency.value
+
+    def _rx_required(thr_mbps):
+        ok = np.nonzero(_rates >= thr_mbps)[0]
+        return _sens[ok[0]] if ok.size else np.inf
+
+    rx_thr = np.array([_rx_required(p.rate_thr_mbps) for p in policies])[pol_i]
     is_or = np.array([p.kind == "oracle" for p in policies])[pol_i]
     mu = np.array([p.mu for p in policies])[pol_i]
     nu = np.array([p.nu for p in policies])[pol_i]
@@ -225,12 +233,16 @@ def simulate(scn: Scenario, policies: list[Policy], seeds: list[int],
         # ---------------------------------------------- network signal
         x_read = np.where(tt - arrival[idx] >= stale, x, prev_x[idx])
         rx_read = world.rx_dbm(si, x_read, tt - stale) + noise * world.z_meas[si, it, at]
-        rate_read = rate_mbps_from_rx(rx_read, rd)
-        rate_map = world.rate_mbps(si, x, tt, include_temporal=False)
+        rx_map = world.rx_dbm(si, x, tt, include_temporal=False)
         nm = nmode[idx]
-        rsig = np.where(nm == 2, rate_map, rate_read)
+        rx_sig = np.where(nm == 2, rx_map, rx_read)
+        rsig = rate_mbps_from_rx(rx_sig, rd)
         th, hy, pg = thr[idx], hyst[idx], prev_good[idx]
-        good = np.where(pg, rsig >= th * (1 - hy), rsig >= th * (1 + hy)) & (nm != 0)
+        # Hysteresis is a band in dB around the received power the rate threshold
+        # requires: rates are quantised by the MCS table, so a band in Mbps would
+        # never change a decision.
+        rx_req = rx_thr[idx]
+        good = np.where(pg, rx_sig >= rx_req - hy, rx_sig >= rx_req + hy) & (nm != 0)
         rate_up = world.rate_mbps(si, x, tt)
 
         # ---------------------------------------- candidate outcomes

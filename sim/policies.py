@@ -47,7 +47,7 @@ class Policy:
     theta: float = 0.30
     network: str = "reading"       # reading | map | none
     rate_thr_mbps: float = 2.0
-    hysteresis: float = 0.0        # fractional band around the rate threshold
+    hysteresis: float = 0.0        # dB band around the received power the threshold needs
     kind: str = "table"            # table | oracle
     mu: float = 0.0                # oracle energy weight
     nu: float = 0.0                # oracle time weight
@@ -74,7 +74,7 @@ class Policy:
         if not (self.code[0] == self.code[1] and self.code[2] == self.code[3]):
             parts.append(f"net={self.network}@{self.rate_thr_mbps:g}Mbps")
             if self.hysteresis:
-                parts.append(f"hyst={self.hysteresis:g}")
+                parts.append(f"hyst={self.hysteresis:g}dB")
         return " ".join(parts)
 
 
