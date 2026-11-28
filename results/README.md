@@ -75,6 +75,10 @@ Hand-placed grasps with a friction-only hold (no weld), 9 objects x 20 placement
 
 1,260 friction-hold trials: 9 objects x 20 placements x {oracle, GG-CNN2, GR-ConvNet, GR-ConvNet on png16/jpeg90/50/20 depth}. GG-CNN2 74.4% (YCB 65.0%), GR-ConvNet 57.2% (YCB 45.0%), paired McNemar p = 0.0002; oracle 96.7%. Compression has no detectable effect (jpeg20 = 21 kbit per frame). AUC of predicted quality for success: GG-CNN2 0.47 (0.38-0.57), GR-ConvNet 0.33. `trials.csv`, `success.csv`, `auc.csv`, `paired.csv`, `codec_sizes.csv`, `timing.csv`; protocol, diagnosis and limits in the folder's `README.md`.
 
+## p1-2-posthoc-a91519c (P1-2 post-hoc sensitivity, 2026-11-28)
+
+Post-hoc, chosen after seeing p1-2-7f879c5. GR-ConvNet on a centre crop instead of a resize: 89.4% (YCB 84.2%), against 57.2% (45.0%) in the main run, p < 0.0001; AUC 0.76. So the main run's network ranking reflects input scale. Restricting grasps to predicted widths that fit the gripper is harmful (GG-CNN2 8.9%): the width output is unreliable at this scale. See the folder's `README.md`.
+
 ## p1-3-a8db1db (P1-3 modelled cascade, 2026-11-28)
 
 `cascade.csv`, `fig_cascade`: cascade vs best table on adversarial objects, as a function of the assumed AUC of the light model's confidence: <= 0 at AUC <= 0.7, +0.3% to +2.2% at AUC 0.9. Conditional on an unmeasured AUC.

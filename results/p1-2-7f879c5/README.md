@@ -32,6 +32,10 @@ Success rate with Wilson 95% interval (`success.csv`):
 
 Inference time (`timing.csv`, single process, 6 threads, after warm-up), development laptop CPU, not a Jetson: GG-CNN2 32.8 ms median (66,676 parameters), GR-ConvNet 67.1 ms (1,893,124 parameters). Per-trial `infer_s` in `trials.csv` ran with 1 thread in 10 parallel workers and is not a benchmark.
 
+## Post-hoc finding (see `results/p1-2-posthoc-a91519c/`)
+
+With a centre crop instead of the resize, GR-ConvNet succeeds 89.4% (YCB 84.2%), so the ranking in finding 1 depends on GR-ConvNet's input scale, a preprocessing choice. Read findings 1 and 2 with that in mind.
+
 ## Limits
 
 20 placements per object; one camera height; one noise model; GR-ConvNet's Jacquard-depth checkpoint only (the RGB-D models are not tested); a 6 cm gripper that excludes larger objects. The adversarial object set of the cited papers is not available here, so there is no measured counterpart to the cited adversarial rates. Not tested before the run, and therefore not part of the primary result: input cropping instead of resizing for GR-ConvNet, and choosing the best grasp that fits the gripper.
