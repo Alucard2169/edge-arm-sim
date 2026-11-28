@@ -57,3 +57,21 @@ The thesis's results (`docs/findings.md`) change what can be claimed as new: the
 | Correlated shadowing model | Gudmundson 1991 | yes (bibliographic) | Electronics Letters 27(23):2145-2146 |
 | InF path loss and correlation distance | 3GPP TR 38.901 V16.1.0 | yes | Table 7.4.1-1; Table 7.5-6 Part-3 (10 m) |
 | Uncertainty-triggered offloading is prior work | Chinchali et al. 2019 | yes (abstract) | Supported |
+
+## 6. Novelty check for the fluid-bound criterion (F8), 2026-11-28
+
+Web search (general and arXiv/IEEE/MDPI results; mostly abstracts and search snippets, not full texts), session 3. Queries covered: bounds on the value of battery-state information in offloading; LP and time-sharing bounds under time and energy budgets; fluid relaxations for energy-constrained robot throughput; battery-aware offloading for robots; grasp-detection offloading.
+
+**The mathematics is classical; do not claim it as new.**
+
+| Prior result | What it says | Relation to F8 |
+| --- | --- | --- |
+| Ishihara and Yasuura, "Voltage scheduling problem for dynamically variable voltage processors", ISLPED 1998 | Under a deadline, the energy-optimal schedule uses at most two voltage levels, those bracketing the ideal voltage. | Same structure: two linear budgets (time, energy) make the optimum a mix of at most two modes. |
+| Altman, *Constrained Markov Decision Processes*, 1999; Piunovskiy et al. on extreme occupation measures (2024) | With J constraints, an optimal policy is a mixture of at most J+1 deterministic stationary policies (LP over occupation measures). | Explains why no battery-conditioned policy beats the best mixture of fixed paths in the fluid limit. |
+| Time-sharing between corner points (multiple-access information theory; operating-point time-sharing in wireless configuration) | Points on the boundary of an achievable region are reached by time-sharing two corner points. | Same convex-hull argument. |
+
+**Applied work found does not use it this way.** Battery- or energy-aware offloading exists for mobile and energy-harvesting devices (Mao et al. 2016, Lyapunov; deadline and battery-aware UAV offloading with an ILP upper bound on its own objective, arXiv:2201.10361; SoC-driven DRL offloading in renewable-powered MEC, MDPI 2026). Robot offloading work measures energy and latency (Pohland et al. 2026; vAccSOL, arXiv:2603.16685; OROS 5G robot orchestration with live battery status, arXiv:2503.19613) or learns policies (Chinchali et al. 2019). Grasp-detection offloading work compresses images for edge-cloud grasping (Wang et al., arXiv:2209.03511, dataset accuracy only, no battery). None found gives an a-priori bound on the value of battery-aware placement, includes task success and retries in such a bound, or validates one against a placement simulator.
+
+**Not checked (read before submission):** "Co-Management of Communication and Computational Energy in Wirelessly Connected Mobile Robots" (MDPI Electronics, 2026, doi:10.3390/electronics15163626) and "A Coordinated Approach to Control Mechanical and Computing Resources in Mobile Robots" (Politecnico di Milano): both returned HTTP 403; a robot person-detection study whose local/offload choice uses battery state (seen in a search snippet, not identified); no Scopus or IEEE Xplore search was run.
+
+**Wording for the thesis.** Not: "a new bound". Instead: "The value of battery-aware placement is bounded by the best time-sharing of fixed placements, an instance of the two-mode optimum known from voltage scheduling (Ishihara and Yasuura 1998) and of mixture results for constrained MDPs (Altman 1999). To our knowledge (search of 2026-11-28), it has not been used as an a-priori predictor of the value of battery-aware perception placement, with grasp success and retries, nor validated against a placement simulation; we do both (F8)."
