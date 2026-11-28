@@ -1,0 +1,187 @@
+{
+  "schema": 1,
+  "started_at_utc": "2026-11-28T12:47:10+00:00",
+  "finished_at_utc": "2026-11-28T12:53:53+00:00",
+  "argv": [
+    "/home/gin/edge-arm-sim/scripts/p12_grasp_eval.py",
+    "--study",
+    "final",
+    "--gg-height",
+    "0.4",
+    "--gr-height",
+    "0.4",
+    "--seeds",
+    "300-319",
+    "--out",
+    "results/p1-2-final-ceffbec"
+  ],
+  "args": {
+    "out": "results/p1-2-final-ceffbec",
+    "objects": "YcbMediumClamp,YcbScissors,YcbBanana,YcbGelatinBox,YcbStrawberry,YcbFoamBrick,box_3x3x3,box_5x2.5x4,cyl_3x6",
+    "seeds": "300-319",
+    "workers": 10,
+    "posthoc": false,
+    "study": "final",
+    "gg_height": 0.4,
+    "gr_height": 0.4,
+    "main": "results/p1-2-7f879c5/trials.csv"
+  },
+  "git": {
+    "commit": "ceffbecc5ebdc16cd92113947bf8c5143350c4e3",
+    "branch": "main",
+    "dirty": false,
+    "dirty_files": []
+  },
+  "git_at_end": {
+    "commit": "ceffbecc5ebdc16cd92113947bf8c5143350c4e3",
+    "branch": "main",
+    "dirty": false,
+    "dirty_files": []
+  },
+  "python": "3.11.8",
+  "platform": "Linux-7.2.14-arch1-1-x86_64-with-glibc2.44",
+  "packages": {
+    "numpy": "2.4.6",
+    "pybullet": "3.2.7",
+    "pandas": "3.1.1",
+    "PyYAML": "6.0.4",
+    "pytest": "9.2.0"
+  },
+  "csv_fields": [
+    "run_id",
+    "cycle_index",
+    "path",
+    "battery_low",
+    "network_good",
+    "soc_at_decision",
+    "data_rate_mbps",
+    "latency_s",
+    "compute_latency_s",
+    "tx_latency_s",
+    "energy_j",
+    "predicted_success",
+    "physical_delivery",
+    "started_at_s",
+    "finished_at_s",
+    "final_state",
+    "decision_variant",
+    "initial_soc",
+    "basestation_x",
+    "basestation_y",
+    "seed"
+  ],
+  "outputs": [
+    {
+      "path": "results/p1-2-final-ceffbec/trials.csv",
+      "sha256": "99cb50ee5822096d6e1b8d48343c34ca967de875e96224e54704de1f214e4a60",
+      "lines": 1261
+    },
+    {
+      "path": "results/p1-2-final-ceffbec/success.csv",
+      "sha256": "67cb779987b3e56f2afd739d0100f7ebb201a3294d9fcf2342089d09d45fb001",
+      "lines": 85
+    },
+    {
+      "path": "results/p1-2-final-ceffbec/auc.csv",
+      "sha256": "8e07d297b8007b24d438bb9f3ff0e0f233ccb7d825c2910f2e0c39a167b2af69",
+      "lines": 19
+    },
+    {
+      "path": "results/p1-2-final-ceffbec/paired.csv",
+      "sha256": "a2bef68557efa7558ba2aa14a69102e134dfc1a5e4a254f8bb6ea2b503c2fa0e",
+      "lines": 15
+    },
+    {
+      "path": "results/p1-2-final-ceffbec/codec_sizes.csv",
+      "sha256": "fdf20107dd8de39288fe567816abde3f461517a2372c082eff4a7bcf3db58939",
+      "lines": 6
+    },
+    {
+      "path": "results/p1-2-final-ceffbec/timing.csv",
+      "sha256": "51e50d89b9baa78ec1b3f48ab29313ff3a6a6937a52444077f3c66ef0bd966e9",
+      "lines": 3
+    }
+  ],
+  "extra": {
+    "trial_config": {
+      "park_x": 1.0,
+      "arm_mount_forward_m": 0.1,
+      "robot_hz": 240.0,
+      "agv_yaw_rate_rps": 1.5707963267948966,
+      "grasp_depth_m": 0.02,
+      "width_margin_m": 0.01,
+      "opening_clearance_m": 0.005,
+      "com_radius_m": 0.025,
+      "parallel_tol_m": 0.005,
+      "min_tip_above_floor_m": 0.005,
+      "settle_s": 2.0,
+      "camera_height": 0.6,
+      "wall_clearance_m": 0.04,
+      "timeout_s": 60.0,
+      "finger_friction": 1.0,
+      "finger_force_n": 20.0,
+      "object_friction": null,
+      "gui": false
+    },
+    "conditions": [
+      [
+        "oracle",
+        null
+      ],
+      [
+        "ggcnn2",
+        null
+      ],
+      [
+        "grconvnet",
+        null
+      ],
+      [
+        "grconvnet",
+        "png16"
+      ],
+      [
+        "grconvnet",
+        "jpeg90"
+      ],
+      [
+        "grconvnet",
+        "jpeg50"
+      ],
+      [
+        "grconvnet",
+        "jpeg20"
+      ]
+    ],
+    "study": "final",
+    "scale_heights": [
+      0.8,
+      0.6,
+      0.48,
+      0.4
+    ],
+    "protocol": "docs/p1-2_scale_study.md",
+    "posthoc": false,
+    "grasp_model_hashes": [
+      "f71e3575fe70bea6817239f9fad98264af5cfd95dd9bbe69ff4144696f34f972  ext/ggcnn_weights/ggcnn2_weights_cornell.zip",
+      "465ef506f1fad68cf1ce461fbda3bbe0686ab9ed221e25db8e87b803c9527514  ext/ggcnn_weights/ggcnn_weights_cornell.zip",
+      "b63f22c4b18a6ff868c10ca4220839932a80fc5b5888d12dcf873a7758ad5f29  ext/robotic-grasping/trained-models/cornell-randsplit-rgbd-grconvnet3-drop1-ch16/epoch_17_iou_0.96",
+      "7d7aec4e97dbcf566c096482ed0dce7856ab4a39b71b03cc75c8f13877339bf9  ext/robotic-grasping/trained-models/cornell-randsplit-rgbd-grconvnet3-drop1-ch16/epoch_20_iou_0.97",
+      "ea6a5d2acc274a2ffe4feba0a03ac6401edd7eb6209c41cdd95826aef1b38c93  ext/robotic-grasping/trained-models/cornell-randsplit-rgbd-grconvnet3-drop1-ch16/epoch_30_iou_0.97",
+      "60eb27c2613d8b23ee139c6ffff26252f452c1bb435bb9e97f8d2782e30146ff  ext/robotic-grasping/trained-models/cornell-randsplit-rgbd-grconvnet3-drop1-ch32/epoch_13_iou_0.96",
+      "f2a36527607d0c021688d26e50260832058f87a13b50d94b04d232870b59ddbf  ext/robotic-grasping/trained-models/cornell-randsplit-rgbd-grconvnet3-drop1-ch32/epoch_15_iou_0.97",
+      "e6c03afc0f8266d29ec92141088cc6a557215fabc2681d4ca5a162f451853d28  ext/robotic-grasping/trained-models/cornell-randsplit-rgbd-grconvnet3-drop1-ch32/epoch_19_iou_0.98",
+      "a7d4b0706cad0b388dde12ddda3e104dadeae859e952f4e889e388efb37b602f  ext/robotic-grasping/trained-models/jacquard-d-grconvnet3-drop0-ch32/epoch_44_iou_0.93",
+      "ebf8ebfb0ace9f0f8b63bbf88b781204e2dff2522c5e018923ee7965149f4093  ext/robotic-grasping/trained-models/jacquard-d-grconvnet3-drop0-ch32/epoch_48_iou_0.93",
+      "67d8d2a948bd24f68547bbfd851f6ae2b229f07cf7ed1b75ed8c6730c6626bc6  ext/robotic-grasping/trained-models/jacquard-d-grconvnet3-drop0-ch32/epoch_50_iou_0.94",
+      "c8250e16865882e84d55d130f1d865f6f5f5615250531160fdd3e085d80b998e  ext/robotic-grasping/trained-models/jacquard-rgbd-grconvnet3-drop0-ch32/epoch_35_iou_0.92",
+      "f1e608631de182ca6071e41741cd6bdfe3c3b921ea62d6e88fdebf60f62a2a28  ext/robotic-grasping/trained-models/jacquard-rgbd-grconvnet3-drop0-ch32/epoch_42_iou_0.93",
+      "adfb2cbbb8df2708a732e12ddc4db114f3ec399ffb5d403ca75c5b5b9e769171  ext/robotic-grasping/trained-models/jacquard-rgbd-grconvnet3-drop0-ch32/epoch_48_iou_0.93"
+    ],
+    "ggcnn": "github.com/dougsm/ggcnn @ 0c50aa76, GG-CNN2 Cornell epoch_50 state dict",
+    "grconvnet": "github.com/skumra/robotic-grasping @ 183c6f68, jacquard-d-grconvnet3-drop0-ch32/epoch_50_iou_0.94",
+    "ycb_source": "github.com/eleramp/pybullet-object-models @ 57cc4007 (LGPL-2.1)",
+    "postprocess_smoothing": "skimage.filters.gaussian",
+    "trial_torch_threads": 1
+  }
+}

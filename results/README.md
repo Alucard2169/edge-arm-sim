@@ -83,6 +83,10 @@ Post-hoc, chosen after seeing p1-2-7f879c5. GR-ConvNet on a centre crop instead 
 
 Protocol fixed in advance (`docs/p1-2_scale_study.md`). Both networks at camera heights 0.80/0.60/0.48/0.40 m on selection seeds 200-219; both select 0.40 m (YCB 89/120 GG-CNN2, 100/120 GR-ConvNet). GG-CNN2 still rising at the closest height tested. Folder `README.md`.
 
+## p1-2-final-ceffbec (P1-2 scale study, stage 2: the measured values, 2026-11-28)
+
+Fresh seeds 300-319, camera 0.40 m for both networks (selected in stage 1). YCB: GG-CNN2 65.8%, GR-ConvNet 76.7% (paired p = 0.041), GR-ConvNet on jpeg20 75.0% (no codec significantly worse), oracle 97.5%. jpeg20 frame 21.7 kbit. GG-CNN2 quality AUC 0.55 (0.45-0.66); GR-ConvNet's 0.82. These feed `sim/params.py`. Folder `README.md`.
+
 ## p1-3-a8db1db (P1-3 modelled cascade, 2026-11-28)
 
 `cascade.csv`, `fig_cascade`: cascade vs best table on adversarial objects, as a function of the assumed AUC of the light model's confidence: <= 0 at AUC <= 0.7, +0.3% to +2.2% at AUC 0.9. Conditional on an unmeasured AUC.
