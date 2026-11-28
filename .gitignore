@@ -33,3 +33,13 @@ outputs/
 
 # External assets fetched by scripts (not vendored)
 ext/
+
+# LaTeX build files
+presentation/*.aux
+presentation/*.log
+presentation/*.nav
+presentation/*.out
+presentation/*.snm
+presentation/*.toc
+presentation/*.fls
+presentation/*.fdb_latexmk

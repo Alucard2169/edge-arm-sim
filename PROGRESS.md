@@ -4,86 +4,86 @@ Companion to HANDOVER.md. Update this file after every task. A task is Validated
 
 Status values: Not started, In progress, Implemented (not validated), Validated, Blocked, Deferred.
 
-Last updated: 2026-11-28 (session 2: P0-0 and P0-1 validated; commits local, not yet pushed).
+Last updated: 2026-11-28 (session 2 complete: all tasks done or blocked with reasons; commits in a git bundle, not pushed).
 
-## Repository state at handover
+## Repository state
 
 | Item | Value |
 | --- | --- |
-| Remote | `origin` = https://github.com/Alucard2169/edge-arm-sim (checked with `git remote -v` on a fresh clone) |
+| Remote | `origin` = https://github.com/Alucard2169/edge-arm-sim |
 | Branch | main |
-| Last commit hash on GitHub at session 2 start | `5ac0ea1` (feat(analysis): seed-aware analyze_sweep with mean ± 95% CI) |
-| Session 2 commits | `ef02619`, `4d42962`, `ed30b9f`, `a1581a4`, plus the results/docs commit; delivered as a patch series because the session had no push access |
-| Uncommitted changes | none in the GitHub copy; the owner's local clone was not inspected |
-| Python / package versions | Python 3.13.18, Linux x86_64; see `requirements.lock` |
-| Tests passing | 56 passed, 1 xfailed (strict, W27) |
-| Observed results | baseline of the unchanged model, `results/baseline-a1581a4/` |
+| GitHub HEAD at session 2 start | `5ac0ea1` |
+| Session 2 commits | `ef02619` .. HEAD of the bundle `edge-arm-sim-session2.bundle` (the session had read-only access, so nothing is pushed) |
+| Uncommitted changes | none in the session-2 clone; the owner's local clone was not inspected |
+| Python / package versions | Python 3.13.18, Linux x86_64; `requirements.lock`; matplotlib 3.11.2 and scipy 1.18.1 for the P0/P2 scripts |
+| Tests passing | 81 passed, 1 xfailed (strict; legacy W27 in `s9_sweep.py`) |
+| Observed results | `results/` (index in `results/README.md`, summary in `docs/findings.md`) |
 
 ## Tasks (in execution order)
 
-| Task | Fixes | Priority | Status | Depends on | Evidence when done |
+| Task | Fixes | Priority | Status | Depends on | Evidence |
 | --- | --- | --- | --- | --- | --- |
-| P0-0 Baseline snapshot, tests, manifest, lock file | W16, W17, W18, W21 | P0 | Validated 2026-11-28 (push pending) | none | `results/baseline-a1581a4/` (pytest.txt, manifests, analyses) |
-| P0-1 Objective, RQs, oracle definitions | W5 | P0 | Validated 2026-11-28 (push pending) | P0-0 | `docs/objective.md`; `results/check-soc-independence-3b22bff/`; schema changes listed below |
-| P0-2 Power-state model, motion energy, retries, 8 h shifts | W1, W4, W25, W26 | P0 | Not started | P0-1 | energy breakdown figure; closed-form check within 1% |
-| P0-3 Correlated channel, AGV route, sample reuse, pairing, hysteresis | W3, W8, W23, W27 | P0 | Not started | P0-0 | correlation test; pairing test; rate-against-distance figure |
-| P0-4 Table policies (all 81), clairvoyant oracle, threshold sweep | W2, W5, W10, W22 | P0 | Not started | P0-2, P0-3 | ranked policy chart with CIs; oracle gap |
-| P0-5 Main evaluation, results README | W6 | P0 | Not started | P0-4 (P1-2 preferred) | committed summaries, figures, manifest |
-| P1-0 IK tool-centre-point offset | W28 | P1 | Not started | P0-0 | s8 log with median tip error < 5 mm |
-| P1-1 YCB objects in scene | W15 | P1 | Not started | P0-0 | scene test; screenshot |
-| P1-2 Measured grasp success (light, heavy, compression) | W7, W19 | P1 | Not started | P1-0, P1-1 | success table in `results/` |
-| P1-3 Confidence cascade baseline | W11 | P1 | Not started | P1-2 | cascade in P0-5 results |
-| P1-4 Literature and gap revision, citation check | W9, W12 | P1 | Not started | none | revised gap sentence; citation checklist below |
-| P2-1 Sensitivity and cell-flip ablations | W14 | P2 | Not started | P0-5 | tornado chart + CSV |
-| P2-2 Closed-form validator | supports W1, W4 | P2 | Not started | P0-2 | comparison table |
-| P2-3 Hardware or trace validation | W1, W8 | P2 | Not started (needs hardware decision) | P0-2, P0-3 | measured power per path; tc/netem runs |
-| P2-4 Multi-robot contention | limitation | P2 | Deferred (optional) | P0-5 | contention sweep |
-| P3-1 README rewrite, docs | W20 | P3 | Not started | P0-5 | README runs end to end for a new user |
-| P3-2 Presentation rebuild and compile | W6, W13, W24 | P3 | Not started | P0-5, P1-4, P2-1 | `presentation/main.pdf`; per-slide check |
+| P0-0 Baseline snapshot, tests, manifest, lock file | W16, W17, W18, W21 | P0 | Validated 2026-11-28 | none | `results/baseline-a1581a4/` |
+| P0-1 Objective, RQs, oracle definitions | W5 | P0 | Validated 2026-11-28 | P0-0 | `docs/objective.md`; `results/check-soc-independence-3b22bff/` |
+| P0-2 Power-state model, motion energy, retries, 8 h shifts | W1, W4, W25, W26 | P0 | Validated 2026-11-28 | P0-1 | `results/p0-2-549393a/` (breakdown figure; closed form within 0.25%; break-even within 0.1-5.4 W except light/household, see results/README.md); `tests/test_shift.py` |
+| P0-3 Correlated channel, route, sample reuse, pairing, hysteresis | W3, W8, W23, W27 | P0 | Validated 2026-11-28 | P0-0 | `results/p0-3-fc833fb/`; pairing and correlation tests in `tests/test_shift.py` |
+| P0-4 Table policies (all 81), oracle, threshold sweep | W2, W5, W10, W22 | P0 | Implemented; oracle criterion not met | P0-2, P0-3 | `results/p0-4-0c8e4f9/`; the Lagrangian oracle does not dominate the tables, so "oracle >= every table" fails; a DP oracle is not implemented |
+| P0-5 Main evaluation, results README | W6 | P0 | Validated 2026-11-28 | P0-4 | `results/p0-5-f31f3cf/`, `results/README.md`, `docs/findings.md` |
+| P1-0 IK tool-centre-point offset | W28 | P1 | Validated 2026-11-28 | P0-0 | `results/p1-0-706f58b/` (median 0.7 mm, max 1.9 mm, 5/5 delivered); `tests/test_ik.py` |
+| P1-1 YCB objects in scene | W15 | P1 | Validated 2026-11-28 | P0-0 | `results/p1-1-706f58b/` (render); `tests/test_scene_ycb.py` (skips without `scripts/fetch_ycb.sh`) |
+| P1-2 Measured grasp success (light, heavy, compression) | W7, W19 | P1 | Blocked (no PyTorch in the session environment) | P1-0, P1-1 | plan: `docs/p1-2_grasp_measurement_plan.md` |
+| P1-3 Confidence cascade baseline | W11 | P1 | Implemented, modelled (AUC assumed); not validated | P1-2 | `results/p1-3-a8db1db/` |
+| P1-4 Literature and gap revision, citation check | W9, W12 | P1 | Validated 2026-11-28 (two 2026 papers listed as not read in full) | none | `docs/literature_gap.md` |
+| P2-1 Sensitivity and cell-flip ablations | W14 | P2 | Validated 2026-11-28 (cell flips covered by the 81-table search) | P0-5 | `results/p2-1-a8db1db/` |
+| P2-2 Closed-form validator | supports W1, W4 | P2 | Validated 2026-11-28 (local paths; offload by simulation only) | P0-2 | `scripts/closed_form.py`; `results/p0-2-549393a/closed_form_check.csv` |
+| P2-3 Hardware or trace validation | W1, W8 | P2 | Blocked (no hardware in the session; owner's answer pending, published figures used as the default) | P0-2, P0-3 | limitation stated in `docs/findings.md` |
+| P2-4 Multi-robot contention | limitation | P2 | Deferred (optional) | P0-5 | none |
+| P3-1 README rewrite, docs | W20 | P3 | Validated 2026-11-28 | P0-5 | `README.md` |
+| P3-2 Presentation rebuild and compile | W6, W13, W24 | P3 | Validated 2026-11-28 (new deck; original main.tex not in repo) | P0-5, P1-4, P2-1 | `presentation/main.tex`, `presentation/main.pdf`, `results/p3-2-8633c3d/` |
 
 ## Weakness index
 
 | ID | Short description | Priority | Status | Resolved by |
 | --- | --- | --- | --- | --- |
-| W1 | Battery mechanism not modelled; sweep uses a 15 J battery | P0 | Not started | P0-2 |
-| W2 | High/Good cell dominated by offload | P0 | Not started | P0-4 |
-| W3 | Network reading uninformative (i.i.d. shadowing, resample, fixed AGV); confirmed [observed] | P0 | Not started | P0-3 |
-| W4 | Light-local worse per delivered item; no retries | P0 | Not started | P0-2 |
-| W5 | No objective, oracle or RQs | P0 | In progress (definitions done; oracles in P0-4) | P0-1, P0-4 |
-| W6 | Deck sweep not in code; no results shown | P0 | Not started | P0-5, P3-2 |
-| W7 | Grasp success assumed | P1 | Not started | P1-2 |
-| W8 | Radio parameters inconsistent | P0 | Not started | P0-3 |
-| W9 | Gap overstated (Mao 2016, Pohland 2026 missing) | P1 | Not started | P1-4 |
-| W10 | Interpretability argument weak | P1 | Not started | P0-4 |
-| W11 | No confidence cascade | P1 | Not started | P1-3 |
-| W12 | Misattached citations | P1 | Not started | P1-4 |
-| W13 | Title and objectives overclaim | P3 | Not started | P3-2 |
-| W14 | No sensitivity analysis | P2 | Not started | P2-1 |
-| W15 | Primitive objects, not YCB; README wrong | P1 | Not started | P1-1 |
-| W16 | pandas missing; nothing pinned | P1 | Validated 2026-11-28 | P0-0 |
-| W17 | No automated tests | P0 | Validated 2026-11-28 | P0-0 |
-| W18 | Results not versioned | P3 | In progress (manifest writer done; criterion needs thesis figures) | P0-0, P0-5 |
-| W19 | Predicted success never affects physics | P1 | Not started | P1-2 |
-| W20 | README outdated | P3 | Not started | P3-1 |
-| W21 | Possible `CycleOutcome` import error in `sim/multi_cycle.py` | P0 | Validated 2026-11-28 (not a bug) | P0-0 |
-| W22 | Rule table duplicated in `analyze_sweep.py` | P1 | Not started | P0-4 |
-| W23 | Analysis section 7 holds only through distance mix (description corrected) | P0 | Not started | P0-3 |
-| W24 | Presentation inconsistencies (25% vs 30%, delay dots, grip force, 7 vs 5, Today marker, subtitle) | P3 | Not started | P3-2 |
-| W25 | No motion energy, fixed AGV position | P0 | Not started | P0-2, P0-3 |
-| W26 | 10-cycle runs too short | P0 | Not started | P0-2 |
-| W27 | Seed pairing breaks after first offload (strict xfail test exists) | P0 | Not started | P0-3 |
-| W28 | IK tip error 16 to 70 mm, median 48 mm | P1 | Not started | P1-0 |
+| W1 | Battery mechanism not modelled; sweep uses a 15 J battery | P0 | Resolved: sourced power states, realistic capacity, 8 h shifts | P0-2 |
+| W2 | High/Good cell dominated by offload | P0 | Resolved: decided by search; the difference is within noise on the industrial robot, offload or light wins on the light robot (docs/findings.md F3) | P0-4 |
+| W3 | Network reading uninformative | P0 | Resolved in the model (correlated shadowing, no resample); finding: a radio map is as good as a live reading (F4) | P0-3 |
+| W4 | Light-local worse per delivered item; no retries | P0 | Resolved: retries; break-even computed (true for the industrial robot, false for the light robot) | P0-2 |
+| W5 | No objective, oracle or RQs | P0 | Partly resolved: objective, RQs, O1 and O3 done; O2 is a Lagrangian reference, not a bound | P0-1, P0-4 |
+| W6 | Deck sweep not in code; no results shown | P0 | Resolved: new deck shows only committed results | P0-5, P3-2 |
+| W7 | Grasp success assumed | P1 | Improved: cited per model and object set; measurement blocked | P1-2 |
+| W8 | Radio parameters inconsistent | P0 | Resolved: 3GPP InF, 802.11 MCS, sources in docs/parameters.md | P0-3 |
+| W9 | Gap overstated | P1 | Resolved: narrowed gap in docs/literature_gap.md | P1-4 |
+| W10 | Interpretability argument weak | P1 | Answered by data: on the industrial robot every 2-bit table is within about 1% | P0-4, P0-5 |
+| W11 | No confidence cascade | P1 | Modelled (AUC assumed); prior work (Chinchali et al.) | P1-3 |
+| W12 | Misattached citations | P1 | Resolved for every number used; see checklist | P1-4 |
+| W13 | Title and objectives overclaim | P3 | Resolved in the new deck title; final title open | P3-2 |
+| W14 | No sensitivity analysis | P2 | Resolved | P2-1 |
+| W15 | Primitive objects, not YCB; README wrong | P1 | Resolved (optional YCB scene) | P1-1 |
+| W16 | pandas missing; nothing pinned | P1 | Resolved | P0-0 |
+| W17 | No automated tests | P0 | Resolved (81 tests) | P0-0 |
+| W18 | Results not versioned | P3 | Resolved: every result folder has a manifest; git state captured at run start | P0-0 .. P0-5 |
+| W19 | Predicted success never affects physics | P1 | Open (needs P1-2) | P1-2 |
+| W20 | README outdated | P3 | Resolved | P3-1 |
+| W21 | `CycleOutcome` import | P0 | Not a bug | P0-0 |
+| W22 | Rule table duplicated in `analyze_sweep.py` | P1 | Resolved for the new pipeline (policy_id logged per run); legacy analyze_sweep unchanged | P0-4 |
+| W23 | Analysis section 7 expectation | P0 | Resolved: upload rate logged separately; legacy script unchanged | P0-3 |
+| W24 | Presentation inconsistencies | P3 | Resolved in the new deck (threshold, delay, grip force, policy count, timeline marker, subtitle) | P3-2 |
+| W25 | No motion energy, fixed AGV position | P0 | Resolved: arm motion energy, 25 stations along a 100 m aisle | P0-2, P0-3 |
+| W26 | 10-cycle runs too short | P0 | Resolved: 8 h shifts, end on time or depletion | P0-2 |
+| W27 | Seed pairing breaks after first offload | P0 | Resolved in the new simulator (shared World); legacy s9 keeps the defect (strict xfail) | P0-3 |
+| W28 | IK tip error 16-70 mm | P1 | Resolved (median 0.7 mm) | P1-0 |
 
 ## Open decisions (owner input needed)
 
 | Decision | Needed by | Status |
 | --- | --- | --- |
-| Objective function and P95 latency limit | P0-1 | Decided 2026-11-28: items per shift, P95 perception latency ≤ 1.0 s (13 s cycle) |
-| Keep the per-pick framing or reframe (GPU power-gating, accuracy against stall, fleet) | after P0-2 | Open; decide from the throughput-best vs energy-best gap (`docs/objective.md` Section 3) |
-| Canonical battery threshold (25% or 30%) | P0-4 (threshold sweep may settle it) | Open |
-| Heavy grasp model | P1-2 | Open |
-| Hardware availability (Jetson, router for tc/netem) | P2-3 | Open |
-| Final thesis title | P3-2 | Open |
+| Objective function and P95 latency limit | P0-1 | Decided 2026-11-28: items per shift, P95 perception latency <= 1.0 s |
+| Keep the per-pick framing or reframe | now | Open, with evidence: the battery bit adds nothing on the industrial robot and at most about 1.6% (not significant after correction) on the light robot; see `docs/findings.md`, "What the thesis can claim" |
+| Canonical battery threshold (25% or 30%) | P0-4 | Answered by search: on the industrial robot it does not matter; in the one light scenario where a battery bit helps, 50% wins |
+| Heavy grasp model | P1-2 | GR-ConvNet used for the cited figures |
+| Hardware availability (Jetson, router for tc/netem) | P2-3 | Open: owner did not say; published figures used as the default |
+| Final thesis title | P3-2 | Open; deck uses "Battery- and Network-Aware Placement of Grasp Detection for Mobile Manipulators" |
 
 ## Baseline record (fill in during P0-0)
 
@@ -103,25 +103,25 @@ Implement in P0-2 (energy, retries, runs file) and P0-3 (upload rate). Mark each
 
 | Change | Task | Done |
 | --- | --- | --- |
-| Per-attempt rows with `item_index`, `attempt_index` | P0-2 | no |
-| `latency_s` renamed `perception_latency_s`; new `attempt_duration_s` | P0-2 | no |
-| Energy breakdown columns; `energy_j` becomes the attempt total | P0-2 | no |
-| `soc_after`, `policy_id`, `scenario_id` | P0-2 | no |
-| `runs.csv` per-run summary (delivered, attempts, skipped, energy, end reason, end time, switches) | P0-2 | no |
-| `upload_rate_mbps` separate from decision-time `data_rate_mbps` | P0-3 | no |
+| Per-attempt rows with `item_index`, `attempt_index` | P0-2 | done in `sim/shift.py` (attempt log) and `ShiftResult.runs_frame()` |
+| `latency_s` renamed `perception_latency_s`; new `attempt_duration_s` | P0-2 | done in `sim/shift.py` (attempt log) and `ShiftResult.runs_frame()` |
+| Energy breakdown columns; `energy_j` becomes the attempt total | P0-2 | done in `sim/shift.py` (attempt log) and `ShiftResult.runs_frame()` |
+| `soc_after`, `policy_id`, `scenario_id` | P0-2 | done in `sim/shift.py` (attempt log) and `ShiftResult.runs_frame()` |
+| `runs.csv` per-run summary (delivered, attempts, skipped, energy, end reason, end time, switches) | P0-2 | done in `sim/shift.py` (attempt log) and `ShiftResult.runs_frame()` |
+| `upload_rate_mbps` separate from decision-time `data_rate_mbps` | P0-3 | done (`upload_rate_mbps` in the attempt log) |
 
 ## Citation checklist (P1-4)
 
 | Claim | Where used | Source to check | Checked |
 | --- | --- | --- | --- |
-| Battery level used in online offloading | gap slide | Mao, Zhang, Letaief, IEEE JSAC 34(12), 2016 | no |
-| Onboard GPU shortens mobile manipulator runtime by hours | motivation | Pohland et al., arXiv:2603.18284 | no |
-| Robot power: inference 13.35 W, comms 4.25 W, standby 4.04 W | power model | RRTO, arXiv:2507.21739 | no |
-| 400 ms grasp-network latency on Jetson | `sim/paths.py` | DVFO (Zhang et al. 2024): confirm the table exists | no |
-| 0.85 light-model success | `sim/paths.py` | TinyML survey (Schizas et al. 2022): likely does not support it | no |
-| "5 h to 2 h" runtime | slide 12 | no source given | no |
-| GR-ConvNet as heavy model | plan | Kumra et al., IROS 2020 | no |
-| Correlated shadowing model | plan | Gudmundson (cited from memory) | no |
+| Battery level used in online offloading | gap slide | Mao, Zhang, Letaief, IEEE JSAC 34(12), 2016 | yes |
+| Onboard GPU shortens mobile manipulator runtime by hours | motivation | Pohland et al., arXiv:2603.18284 | yes |
+| Robot power: inference 13.35 W, comms 4.25 W, standby 4.04 W | power model | RRTO, arXiv:2507.21739 | yes (Table II) |
+| 400 ms grasp-network latency on Jetson | `sim/paths.py` | DVFO (Zhang et al. 2024) | abstract only: not supported; removed |
+| 0.85 light-model success | `sim/paths.py` | TinyML survey (Schizas et al. 2022) | not supported; replaced by GG-CNN figures |
+| "5 h to 2 h" runtime | slide 12 | Hello Robot Stretch 3 page | yes |
+| GR-ConvNet as heavy model | plan | Kumra et al., IROS 2020 | yes |
+| Correlated shadowing model | plan | Gudmundson, Electronics Letters 27(23), 1991; 3GPP TR 38.901 | yes |
 
 ## Change log
 
@@ -130,3 +130,4 @@ Implement in P0-2 (energy, retries, runs file) and P0-3 (upload rate). Mark each
 | 2026-11-28 | Handover created from the synced repository copy and the critical review. Two review errors were corrected: the sweep battery is 15 J, not 360 kJ, and the scene has primitive shapes, not YCB objects. |
 | 2026-11-28 | Session 2: cloned the public repository and ran the code. P0-0 validated: pandas added, `requirements.lock`, 56 tests + 1 strict xfail (W27), run manifest writer, baseline in `results/baseline-a1581a4/`, `scripts/diag_offload_rates.py`. HANDOVER corrections: W21 is not a bug; W23's expectation does hold in aggregate, through distance mix; W3 confirmed [observed]; unknowns in Section 0 settled; added W28 (IK tip error) and task P1-0. Next task: P0-1, which needs the owner's decision on the objective. |
 | 2026-11-28 | Session 2, P0-1: owner chose the objective and the 13 s cap. `docs/objective.md` written with items per shift as the primary metric instead of items per charge, because under items per charge the best table provably ignores the battery bit (Proposition 1, checked in `results/check-soc-independence-3b22bff/`). Next task: P0-2 (energy model), then P0-3; both are now unblocked. |
+| 2026-11-28 | Session 2, P0-2 .. P3-2: sourced power model and shift simulator, 3GPP channel model, 81-table search, evaluation on fresh seeds, sensitivity, IK fix, YCB scene, modelled cascade, literature revision, README, new deck. Main finding: the battery bit adds nothing on the industrial robot and at most about 1.6% (not significant after Holm) on the light robot; see docs/findings.md. P1-2 blocked (no PyTorch), P2-3 blocked (no hardware), P2-4 deferred. Corrections: break-even motion power for light/household differs between simulator and closed form (ill-conditioned); a full pytest run had collected a third-party test file under ext/ (it tried to open a GUI and exited), fixed by pytest.ini. |

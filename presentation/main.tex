@@ -1,0 +1,334 @@
+% Results deck, session 2 (2026-11-28). Every number traces to a file in ../results/ (named in the
+% footer of each slide). The original deck (main.tex with the SimpleDarkBlue theme, logo.png) was not
+% in the repository; this file follows HANDOVER.md Section 5 with plain Beamer and similar colours.
+\documentclass[aspectratio=169,10pt]{beamer}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta}
+\graphicspath{{../results/}}
+
+\definecolor{navy}{RGB}{23,45,84}
+\definecolor{lightblue}{RGB}{37,125,224}
+\definecolor{muted}{RGB}{102,102,102}
+\definecolor{warnred}{RGB}{236,70,71}
+\definecolor{donegreen}{RGB}{0,138,23}
+\setbeamercolor{frametitle}{fg=white,bg=navy}
+\setbeamercolor{title}{fg=navy}
+\setbeamercolor{structure}{fg=navy}
+\setbeamercolor{footline}{fg=muted}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{itemize items}[circle]
+\setbeamertemplate{frametitle}{\nointerlineskip\begin{beamercolorbox}[wd=\paperwidth,ht=2.4ex,dp=1.2ex,leftskip=1em]{frametitle}\usebeamerfont{frametitle}\insertframetitle\end{beamercolorbox}}
+\setbeamertemplate{footline}{\hfill\scriptsize\color{muted}\insertframenumber/\inserttotalframenumber\hspace{1em}\vspace{0.5em}}
+\newcommand{\gbar}[4]{\fill[#4] (#1-0.45,-#3-0.3) rectangle (#2+0.45,-#3+0.3);}
+\newcommand{\src}[1]{\par\vfill\hfill{\tiny\color{muted}Source: \texttt{#1}}}
+
+\title{Battery- and Network-Aware Placement of Grasp Detection\\for Mobile Manipulators}
+\subtitle{M.Tech 3rd Semester: results after the methodology revision}
+\author{Deepanshu (2522203)\\[2pt]\small Supervisor: Shri Umakanta Majhi}
+\institute{Department of Computer Science \& Engineering, National Institute of Technology Silchar}
+\date{28 November 2026}
+
+\begin{document}
+
+\begin{frame}
+\titlepage
+\end{frame}
+
+% ------------------------------------------------------------------------- 1
+\begin{frame}{Setting: one decision before every pick}
+\begin{columns}[T]
+\column{0.52\textwidth}
+\begin{tikzpicture}[node distance=6mm, box/.style={draw=navy, rounded corners=2pt, align=center, font=\footnotesize, minimum width=26mm, minimum height=8mm}]
+\node[box, fill=navy!8] (robot) {Mobile manipulator\\camera + battery};
+\node[box, right=14mm of robot] (ap) {Wi-Fi AP};
+\node[box, below=10mm of ap] (edge) {Edge GPU server};
+\node[box, below=10mm of robot, fill=lightblue!10] (local) {Onboard CPU / GPU};
+\draw[-{Latex}] (robot) -- node[above, font=\scriptsize]{image up} (ap);
+\draw[-{Latex}] (ap) -- node[right, font=\scriptsize]{wired} (edge);
+\draw[-{Latex}] (robot) -- (local);
+\end{tikzpicture}
+\column{0.46\textwidth}
+\footnotesize
+\begin{tabular}{@{}lll@{}}
+\toprule
+Path & Model & Runs on\\
+\midrule
+light-local & GG-CNN & robot CPU\\
+heavy-local & GR-ConvNet & robot GPU\\
+offload & GR-ConvNet & edge server\\
+\bottomrule
+\end{tabular}
+
+\vspace{2mm}
+Before each pick the robot reads its battery state and link quality and picks one path. A failed grasp costs a full arm cycle and a retry.
+\end{columns}
+\end{frame}
+
+% ------------------------------------------------------------------------- 2
+\begin{frame}{What each path costs (cited or chosen inputs)}
+\scriptsize
+\begin{tabular}{@{}llll@{}}
+\toprule
+ & Grasp success & Latency & Source\\
+\midrule
+light-local (GG-CNN) & 94\% household / 84\% adversarial & 30 ms & Morrison et al. 2020; latency: choice\\
+heavy-local (GR-ConvNet) & 95.4\% / 93\% & 50--100 ms & Kumra et al. 2020; latency: choice\\
+offload & as heavy & 20 ms + upload + 10 ms & Kumra et al. 2020; RTT: choice\\
+\bottomrule
+\end{tabular}
+
+\vspace{3mm}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Robot profile & Battery & Power figures\\
+\midrule
+industrial: MiR250 + xArm 6 + Xavier NX & 1.47 kWh usable & base 125 W; arm 200 W moving; compute: RRTO\\
+light: Stretch 3-class + AGX Orin & 216 Wh & 43.2 W average; GPU idle 7 W, sleep 1.1 W\\
+\bottomrule
+\end{tabular}
+
+\vspace{2mm}
+The two success figures come from different papers and robots: they bracket the gap, they are not a controlled comparison.
+\src{docs/parameters.md}
+\end{frame}
+
+% ------------------------------------------------------------------------- 3
+\begin{frame}{Related work}
+\scriptsize
+\begin{tabularx}{\textwidth}{@{}lXccc@{}}
+\toprule
+Work & What it does & Battery & Network & No training\\
+\midrule
+Mao, Zhang, Letaief (JSAC 2016) & online offloading for energy-harvesting devices; decision uses battery level and channel & yes & yes & yes\\
+Chinchali et al. (RSS 2019) & robot offloads a frame when uncertain; deep RL & no & yes & no\\
+Pohland et al. (arXiv 2026) & measures onboard / edge / cloud inference for mobile manipulation & measured & yes & no rule\\
+MAUI (2010), DeepDecision (2018) & phone offloading within energy budgets & budget & yes & yes\\
+FogROS2 (2023), Tanwani et al. (2019) & cloud/fog platforms for robots; placement fixed by developer & no & no & --\\
+\bottomrule
+\end{tabularx}
+
+\vspace{3mm}
+\small Battery- and channel-aware offloading without training is not new (Mao et al.). Uncertainty-triggered offloading is not new (Chinchali et al.).
+\src{docs/literature\_gap.md}
+\end{frame}
+
+% ------------------------------------------------------------------------- 4
+\begin{frame}{Research gap (narrowed)}
+\begin{block}{}
+It is not known whether conditioning perception placement on battery state changes how many items a battery-powered mobile manipulator delivers per shift, once arm motion, base power, retries and the wireless channel are charged at measured or cited values.
+\end{block}
+\vspace{2mm}
+\small The earlier claim (``no existing work uses battery and network together with a simple rule'') does not hold against Mao et al. 2016.
+\src{docs/literature\_gap.md}
+\end{frame}
+
+% ------------------------------------------------------------------------- 5
+\begin{frame}{Objective and research questions}
+\small
+\textbf{Objective:} maximise items delivered per 8 h shift, with 95th-percentile perception latency at most 1.0 s (13 s cycle).
+
+\vspace{2mm}
+\begin{itemize}
+\item \textbf{RQ1} Does a live link reading beat a radio map of the aisle?
+\item \textbf{RQ2} When does a battery bit increase items per shift?
+\item \textbf{RQ3} How much of the oracle's gain does a 2-bit table capture?
+\end{itemize}
+
+\vspace{2mm}
+\textbf{Bound (Prop. 1--2):} under items per charge the best table ignores the battery; under items per shift a battery bit can only help when time and energy both bind.
+\src{docs/objective.md}
+\end{frame}
+
+% ------------------------------------------------------------------------- 6
+\begin{frame}{Shift simulator}
+\centering
+\begin{tikzpicture}[node distance=3.5mm, box/.style={draw=navy, rounded corners=2pt, align=center, font=\scriptsize, minimum width=20mm, minimum height=9mm}]
+\node[box, fill=navy!8] (s) {Sense\\SoC or pacing;\\link reading or map};
+\node[box, right=of s] (d) {Decide\\81 tables, cascade,\\oracle};
+\node[box, right=of d] (p) {Perceive\\light / heavy (GPU wake)\\/ offload (timeout 1 s)};
+\node[box, right=of p] (a) {Act\\12 s arm cycle;\\success from World};
+\node[box, right=of a] (r) {Retry $\le 3$,\\travel 8 s};
+\foreach \x/\y in {s/d,d/p,p/a,a/r} \draw[-{Latex}] (\x) -- (\y);
+\node[box, below=9mm of d, minimum width=56mm, fill=lightblue!10] (w) {World per seed: 3GPP InF path loss, Gudmundson shadowing\\(10 m), temporal AR(1), 802.11ac MCS table, success draws};
+\node[box, below=9mm of a, minimum width=48mm, fill=lightblue!10] (e) {Energy by power state: base, arm, inference,\\radio, add-on GPU idle/sleep};
+\draw[-{Latex}] (w) -- (s); \draw[-{Latex}] (w) -- (p); \draw[-{Latex}] (p) -- (e);
+\end{tikzpicture}
+
+\vspace{3mm}
+\small Same World for every policy (paired seeds). Runs end at shift end or empty battery.
+\src{sim/shift.py, sim/radio.py}
+\end{frame}
+
+% ------------------------------------------------------------------------- 7
+\begin{frame}{Power and channel model}
+\begin{columns}[T]
+\column{0.5\textwidth}
+\includegraphics[width=\linewidth]{p0-2-549393a/energy_breakdown.pdf}
+\scriptsize Inference + radio $\le$ 0.12\% of energy per item.
+\column{0.5\textwidth}
+\includegraphics[width=\linewidth]{p0-3-fc833fb/rate_vs_distance.pdf}
+\scriptsize Legacy model: below 1 Mbps within about 10 m.
+\end{columns}
+\src{results/p0-2-549393a, results/p0-3-fc833fb}
+\end{frame}
+
+% ------------------------------------------------------------------------- 8
+\begin{frame}{Decision layer and search}
+\begin{columns}[T]
+\column{0.42\textwidth}
+\centering
+\footnotesize
+\begin{tabular}{@{}lcc@{}}
+\toprule
+ & Network Bad & Network Good\\
+\midrule
+Battery High & H & H\\
+Battery Low & L & O\\
+\bottomrule
+\end{tabular}
+
+\vspace{1mm}
+thesis rule HHLO ($\theta$ = 30\%, 2 Mbps)
+\column{0.56\textwidth}
+\small
+\begin{itemize}
+\item all $3^4 = 81$ tables $\times$ $\theta \in \{20, 30, 50\}\%$ $\times$ threshold $\in \{0.42, 2, 10\}$ Mbps
+\item pacing battery bit; radio-map network bit; 3 dB hysteresis
+\item Lagrangian oracle using the true upload rate (reference, not a bound)
+\item selected on seeds 0--29, reported on seeds 30--59
+\end{itemize}
+\end{columns}
+\src{sim/policies.py, results/p0-4-0c8e4f9}
+\end{frame}
+
+% ------------------------------------------------------------------------- 9
+\begin{frame}{Simulation setup}
+\small
+\begin{itemize}
+\item 2 robot profiles $\times$ 3 AP layouts (end, middle, both ends of a 100 m aisle) $\times$ 2 object sets $\times$ 5 budgets (8, 6, 4.5, 4 h at full charge; 2 h at 50\%) = 60 scenarios
+\item 1,474 policies on 30 tuning seeds; selected policies + all 81 default tables on 30 evaluation seeds
+\item paired t-intervals; Holm correction over 108 confirmatory tests; gains count only if $\ge$ 1\%
+\item code at commit \texttt{f31f3cf} (evaluation), \texttt{0c8e4f9} (search); 81 tests pass
+\end{itemize}
+\src{docs/objective.md, results/p0-5-f31f3cf/manifest.json}
+\end{frame}
+
+% ------------------------------------------------------------------------ 10
+\begin{frame}{Result: items per shift against the best battery-blind table}
+\centering
+\includegraphics[width=0.95\textwidth]{p3-2-8633c3d/fig_roles_strip.pdf}
+\src{results/p0-5-f31f3cf/scenario\_summary.csv, results/p3-2-8633c3d/fig\_roles\_strip.csv}
+\end{frame}
+
+% ------------------------------------------------------------------------ 11
+\begin{frame}{Result: battery bit and the thesis rule}
+\footnotesize
+\begin{tabular}{@{}lrr@{}}
+\toprule
+ & industrial & light\\
+\midrule
+Fluid bound on battery-bit value (max over 30 scenarios) & 0.00\% & 1.60\%\\
+Best battery-aware table vs best battery-blind (mean / max) & +0.00\% / +0.19\% & +0.03\% / +1.61\%\\
+Battery gain $\ge$ 1\% after Holm & 0 of 30 & 0 of 30\\
+Rule HHLO vs best battery-blind (mean) & $-$0.13\% & $-$3.20\%\\
+Rule HHLO worst scenario & $-$0.80\% & $-$8.15\%\\
+Rule tied with best default table & 21 of 30 & 10 of 30\\
+\bottomrule
+\end{tabular}
+
+\vspace{2mm}
+The rule loses on the light robot because heavy-local at High battery keeps a 7 W GPU awake in battery-limited shifts.
+\src{results/p0-2-549393a/fast\_lean\_gap.csv, results/p0-5-f31f3cf/summary.txt}
+\end{frame}
+
+% ------------------------------------------------------------------------ 12
+\begin{frame}{Result: live link reading vs radio map (RQ1)}
+\begin{columns}[T]
+\column{0.6\textwidth}
+\includegraphics[width=\linewidth]{p0-5-f31f3cf/fig_rq1.pdf}
+\column{0.38\textwidth}
+\small
+Gain $-$0.48\% to +0.14\% over 48 configurations; none reaches 1\%.
+
+\vspace{2mm}
+Every rate above the outage edge uploads a frame in $<$ 0.1 s, so only ``is the link up'' matters, and a map predicts that.
+\end{columns}
+\src{results/p0-5-f31f3cf/rq1.csv}
+\end{frame}
+
+% ------------------------------------------------------------------------ 13
+\begin{frame}{Sensitivity}
+\centering
+\includegraphics[height=0.74\textheight]{p2-1-a8db1db/tornado_battery_value.pdf}
+
+\small Light robot: 1.43\% falls to 0.00\% if base power or capacity moves 20\%.
+\src{results/p2-1-a8db1db/sensitivity.csv}
+\end{frame}
+
+% ------------------------------------------------------------------------ 14
+\begin{frame}{Key findings}
+\small
+\begin{enumerate}
+\item Inference energy is $\le$ 0.12\% of energy per item; baseline power and arm motion dominate.
+\item A battery bit adds nothing on the industrial robot and at most about 1.6\% on the light robot, only in a narrow band of energy budgets (not significant after correction).
+\item The thesis rule is near-best on the industrial robot and up to 8\% worse on the light robot.
+\item A live link reading adds nothing over a radio map; network awareness matters only with poor coverage (up to 3.9\%).
+\item Grasp accuracy is the lever: a confidence cascade could add up to 2.2\% if its AUC is 0.9 (modelled, AUC not measured).
+\end{enumerate}
+\src{docs/findings.md}
+\end{frame}
+
+% ------------------------------------------------------------------------ 15
+\begin{frame}{Limitations and next steps}
+\small
+\textbf{Limitations:} simulation only; one robot per AP; success rates from two papers; cascade AUC assumed; Lagrangian oracle is not a bound.
+
+\vspace{2mm}
+\textbf{Next:}
+\begin{itemize}
+\item measure grasp success and confidence AUC with GG-CNN and GR-ConvNet on YCB objects (plan written; needs PyTorch)
+\item decide the framing: quantified negative result for battery-aware placement, plus GPU power-gating and accuracy-gated escalation
+\item multi-robot contention on one AP; hardware power measurement if a Jetson is available
+\end{itemize}
+\src{docs/p1-2\_grasp\_measurement\_plan.md}
+\end{frame}
+
+% ------------------------------------------------------------------------ 16
+\begin{frame}{Timeline}
+\centering
+\begin{tikzpicture}[x=1.15cm, y=0.55cm, font=\scriptsize]
+\foreach \m [count=\i] in {Aug,Sep,Oct,Nov,Dec,Jan,Feb,Mar,Apr,May} \node at (\i,0) {\m};
+\node[anchor=east] at (0.4,-1) {Literature \& gap}; \gbar{1}{4}{1}{donegreen!70}
+\node[anchor=east] at (0.4,-2) {Problem \& objective}; \gbar{2}{4}{2}{donegreen!70}
+\node[anchor=east] at (0.4,-3) {Simulator \& models}; \gbar{3}{4}{3}{donegreen!70}
+\node[anchor=east] at (0.4,-4) {Evaluation}; \gbar{4}{5}{4}{lightblue!70}
+\node[anchor=east] at (0.4,-5) {Grasp measurement}; \gbar{5}{7}{5}{lightblue!30}
+\node[anchor=east] at (0.4,-6) {Thesis writing \& defence}; \gbar{7}{10}{6}{lightblue!30}
+\draw[warnred, thick] (4.9,0.5) -- (4.9,-6.5) node[below]{28 Nov};
+\end{tikzpicture}
+\end{frame}
+
+% ------------------------------------------------------------------------ 17
+\begin{frame}{References}
+\tiny
+\begin{enumerate}
+\item Y. Mao, J. Zhang, K. B. Letaief, ``Dynamic Computation Offloading for Mobile-Edge Computing with Energy Harvesting Devices,'' IEEE JSAC 34(12):3590--3605, 2016.
+\item S. Chinchali et al., ``Network Offloading Policies for Cloud Robotics: a Learning-based Approach,'' RSS 2019; Autonomous Robots 45(7):997--1012, 2021.
+\item S. Pohland et al., ``Offload or Overload: A Platform Measurement Study of Mobile Robotic Manipulation Workloads,'' arXiv:2603.18284, 2026.
+\item Z. Sun et al., ``RRTO: A High-Performance Transparent Offloading System for Model Inference in Mobile Edge Computing,'' arXiv:2507.21739, 2025.
+\item D. Morrison, P. Corke, J. Leitner, ``Learning Robust, Real-Time, Reactive Robotic Grasping,'' IJRR 39(2--3):183--201, 2020.
+\item S. Kumra, S. Joshi, F. Sahin, ``Antipodal Robotic Grasping using Generative Residual Convolutional Neural Network,'' IROS 2020.
+\item 3GPP TR 38.901 V16.1.0, ``Study on channel model for frequencies from 0.5 to 100 GHz,'' 2020.
+\item M. Gudmundson, ``Correlation model for shadow fading in mobile radio systems,'' Electronics Letters 27(23):2145--2146, 1991.
+\item IEEE Std 802.11-2020, Table 21-25 (VHT minimum input sensitivity).
+\item UFactory xArm 6, MiR250 / MiR MC250, Hello Robot Stretch 3 specifications (see docs/parameters.md).
+\item E. Cuervo et al., ``MAUI,'' MobiSys 2010; X. Ran et al., ``DeepDecision,'' INFOCOM 2018; J. Ichnowski et al., ``FogROS2,'' ICRA 2023; A. K. Tanwani et al., ICRA 2019.
+\end{enumerate}
+\end{frame}
+
+\end{document}

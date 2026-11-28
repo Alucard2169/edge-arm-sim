@@ -1,0 +1,82 @@
+{
+  "schema": 1,
+  "started_at_utc": "2026-11-28T08:46:24+00:00",
+  "finished_at_utc": "2026-11-28T08:46:25+00:00",
+  "argv": [
+    "/home/claude/alucard2169/edge-arm-sim/scripts/p32_slide_figures.py",
+    "--p05",
+    "results/p0-5-f31f3cf",
+    "--out",
+    "results/p3-2-8633c3d"
+  ],
+  "args": {
+    "p05": "results/p0-5-f31f3cf",
+    "out": "results/p3-2-8633c3d"
+  },
+  "git": {
+    "commit": "8633c3dd604cc14a6499cf853821b3742b9bf8a7",
+    "branch": "main",
+    "dirty": true,
+    "dirty_files": [
+      "esults/README.md"
+    ]
+  },
+  "git_at_end": {
+    "commit": "8633c3dd604cc14a6499cf853821b3742b9bf8a7",
+    "branch": "main",
+    "dirty": true,
+    "dirty_files": [
+      "esults/README.md"
+    ]
+  },
+  "python": "3.13.18",
+  "platform": "Linux-6.18.44-fc-v880-x86_64-with-glibc2.39",
+  "packages": {
+    "numpy": "2.5.5",
+    "pybullet": "3.2.7",
+    "pandas": "3.1.1",
+    "PyYAML": "6.0.4",
+    "pytest": "9.2.0"
+  },
+  "csv_fields": [
+    "run_id",
+    "cycle_index",
+    "path",
+    "battery_low",
+    "network_good",
+    "soc_at_decision",
+    "data_rate_mbps",
+    "latency_s",
+    "compute_latency_s",
+    "tx_latency_s",
+    "energy_j",
+    "predicted_success",
+    "physical_delivery",
+    "started_at_s",
+    "finished_at_s",
+    "final_state",
+    "decision_variant",
+    "initial_soc",
+    "basestation_x",
+    "basestation_y",
+    "seed"
+  ],
+  "outputs": [
+    {
+      "path": "results/p3-2-8633c3d/fig_roles_strip.png",
+      "sha256": "f566bffe0c68f6b6858f9c01ff5746da4032c1e743b7afcb9b180b2fe28d7b3b",
+      "lines": 375
+    },
+    {
+      "path": "results/p3-2-8633c3d/fig_roles_strip.pdf",
+      "sha256": "918ff6b804238fa5452c1f032ce403a74e8ab39d2c7596e3cead26f82a580a41",
+      "lines": 604
+    },
+    {
+      "path": "results/p3-2-8633c3d/fig_roles_strip.csv",
+      "sha256": "9d2c0b4fc3f9e393c67d5ca1df29a053afec725c46d92354ac0f9a390a3b5444",
+      "lines": 11
+    }
+  ],
+  "extra": {}
+}

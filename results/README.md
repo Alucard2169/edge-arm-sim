@@ -35,3 +35,42 @@ Numerical check of Proposition 1 in `docs/objective.md`. All 81 rule tables run 
 | `report.txt`, `report.manifest.json` | In every base-station position the table with the highest mean items per charge has identical High and Low rows, so it ignores the battery bit; the thesis rule HHLO ranks 31st to 46th of 81. The rankings reflect the flawed energy model (W1) and are not results about the rule. |
 
 Command, at `3b22bff`: `python -m scripts.check_soc_independence --seeds 30 --output results/check-soc-independence-3b22bff/report.txt` (28 s for 10 seeds).
+
+## p0-2-549393a (P0-2 energy model, 2026-11-28)
+
+Shift simulator with sourced power states (`docs/parameters.md`), 30 tuning seeds.
+
+| File | What it shows |
+| --- | --- |
+| `energy_breakdown.csv/.png/.pdf` | Inference + radio <= 0.12% of energy per delivered item on both robots; add-on GPU idle is 14% for always-heavy on the light robot. |
+| `closed_form_check.csv` | Simulator vs closed form for local fixed policies: max error 0.25%. |
+| `break_even.csv` | Arm-motion power at which light and heavy tie: negative for the industrial robot (heavy always cheaper per item); 45-613 W (closed form) for the light robot. Simulator agrees within 0.1-5.4 W except light/household (613 vs 678 W, an ill-conditioned ratio of small differences). |
+| `fast_lean_gap.csv` | Regime of each of the 60 scenarios and the fluid bound on what a battery bit can add: 0.00% (industrial), <= 1.60% (light). |
+
+## p0-3-fc833fb (P0-3 channel, 2026-11-28)
+
+| File | What it shows |
+| --- | --- |
+| `rate_vs_distance.csv/.png/.pdf` | 3GPP InF-DL + 802.11ac goodput vs distance, against the legacy model, which fell below 1 Mbps within about 10 m. |
+| `reading_correlation.csv` | Measured correlation of decision-time reading and upload matches the configured value within 0.031 over 36 configurations. |
+| `misprediction_switches.csv` | Offload mispredictions 0.2-8% depending on AP layout; a 3 dB hysteresis halves path switches per hour. |
+
+## p0-4-0c8e4f9 (P0-4 policy search, 2026-11-28)
+
+1,474 policies (81 tables x thresholds, pacing, radio map, oracle grid) x 60 scenarios x tuning seeds 0-29. `policy_scores.csv.gz` has one row per scenario and policy; `selections.json` holds the policies chosen for evaluation. See `manifest_note.json` about the dirty flag.
+
+## p0-5-f31f3cf (P0-5 main evaluation, 2026-11-28)
+
+Selected policies on evaluation seeds 30-59. `scenario_summary.csv` (per scenario, per role, mean, CI and paired difference to the best battery-blind table), `rule_rank.csv`, `hypotheses.csv` (Holm-corrected), `rq1.csv`, `h3_capture.csv`, `eval_runs.csv.gz` (per-run rows), `attempts_seed30.csv.gz` (per-attempt rows for the rule and the best table, seed 30), figures `fig_policies_vs_blind`, `fig_rq1`. One-line results are in `summary.txt` and `docs/findings.md`.
+
+## p1-0-706f58b, p1-1-706f58b (physics fixes, 2026-11-28)
+
+`p1-0`: s8 headless after the IK fix: 30 moves, tip error 0.4-1.9 mm (median 0.7 mm, was 48 mm), 5/5 delivered. `p1-1`: five YCB objects settled in bin A, overhead RGB and depth render.
+
+## p1-3-a8db1db (P1-3 modelled cascade, 2026-11-28)
+
+`cascade.csv`, `fig_cascade`: cascade vs best table on adversarial objects, as a function of the assumed AUC of the light model's confidence: <= 0 at AUC <= 0.7, +0.3% to +2.2% at AUC 0.9. Conditional on an unmeasured AUC.
+
+## p2-1-a8db1db (P2-1 sensitivity, 2026-11-28)
+
+`sensitivity.csv`, `tornado_battery_value`, `tornado_rule_gap`, `tornado_network_value`: 17 parameters one at a time, two base scenarios, 20 seeds (policies picked and scored on the same seeds). The light robot's battery-bit value (1.43% at base) falls to 0.00% when base power or capacity moves 20%.

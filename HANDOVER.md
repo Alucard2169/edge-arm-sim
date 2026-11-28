@@ -41,6 +41,16 @@ Number labels used in this file:
 
 ---
 
+## Status after session 2 (2026-11-28)
+
+Session 2 cloned the public repository, ran the code and worked through the whole roadmap. Status per task and weakness is in `PROGRESS.md`. The commits are in a git bundle; nothing was pushed (read-only access).
+
+- Done and validated: P0-0 to P0-3, P0-5, P1-0, P1-1, P1-4, P2-1, P2-2, P3-1, P3-2. P0-4 is implemented, but its oracle criterion is not met: the Lagrangian oracle is a reference, not a bound.
+- Blocked: P1-2 (no PyTorch in the session environment; plan in `docs/p1-2_grasp_measurement_plan.md`), P2-3 (no hardware). P1-3 is modelled with an assumed AUC. P2-4 is deferred.
+- Main finding (`docs/findings.md`): inference is at most 0.12% of energy per item on both robot classes. A battery bit adds nothing on the industrial robot, and at most about 1.6% on the light robot, in a narrow band of energy budgets; that gain is not significant after Holm correction. The thesis rule HHLO is near-best on the industrial robot and up to 8% worse on the light robot. A live link reading adds nothing over a radio map. The reframing decision (Section B, open decision 2) is now due; `docs/findings.md` ends with a proposal.
+- New code paths: the evaluation uses `sim/params.py`, `sim/radio.py`, `sim/policies.py`, `sim/shift.py`, `sim/experiment.py` and `scripts/p02_*` to `scripts/p32_*`. `scripts/s9_sweep.py` and `sim/battery.py`, `sim/network.py`, `sim/paths.py`, `sim/decision.py` are legacy, kept for the baseline.
+- Sections A to F below describe the state at handover and are kept for history. Where they conflict with this section or with `PROGRESS.md`, those win.
+
 ## A. Research overview
 
 ### Title

@@ -21,7 +21,6 @@ Two robot profiles (`sim/params.py`): "industrial" (MiR250-class base, xArm 6, J
 python3 -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt      # or requirements.lock for exact versions
-pip install matplotlib scipy         # figures and statistics for the P0/P2 scripts
 pytest -q                            # 81 passed, 1 xfailed (legacy W27) at the time of writing
 ```
 
