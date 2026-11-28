@@ -1,0 +1,3 @@
+{
+ "note": "The run started at clean commit 0c8e4f9. While it ran, sim/grasp.py, sim/scene.py and .gitignore were edited for P1-0/P1-1; the policy search imports none of them (it uses sim/shift.py, sim/radio.py, sim/params.py, sim/policies.py, sim/experiment.py, unchanged since 0c8e4f9). The manifest's dirty flag reflects those unrelated edits; it was read at the end of the run. write_manifest now records git state at start (git_at_start) to avoid this."
+}

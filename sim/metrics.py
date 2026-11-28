@@ -161,6 +161,7 @@ def git_state() -> dict[str, Any]:
         "commit": _git("rev-parse", "HEAD"),
         "branch": _git("rev-parse", "--abbrev-ref", "HEAD"),
         "dirty": None if status is None else bool(status),
+        "dirty_files": [] if not status else [ln[3:] for ln in status.splitlines()],
     }
 
 
@@ -192,6 +193,7 @@ def write_manifest(
     started_at: _dt.datetime,
     outputs: list[str] | None = None,
     extra: dict[str, Any] | None = None,
+    git_at_start: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
     """Write a JSON run manifest and return it as a dict.
 
@@ -205,7 +207,8 @@ def write_manifest(
         "finished_at_utc": finished_at.isoformat(timespec="seconds"),
         "argv": sys.argv,
         "args": args,
-        "git": git_state(),
+        "git": git_at_start if git_at_start is not None else git_state(),
+        "git_at_end": git_state(),
         "python": sys.version.split()[0],
         "platform": platform.platform(),
         "packages": _package_versions(),

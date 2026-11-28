@@ -100,7 +100,8 @@ def test_manifest_roundtrip(tmp_path):
     assert loaded["args"] == {"seeds": 3}
     assert loaded["outputs"][0]["lines"] == 2
     assert len(loaded["outputs"][0]["sha256"]) == 64
-    assert set(loaded["git"]) == {"commit", "branch", "dirty"}
+    assert set(loaded["git"]) == {"commit", "branch", "dirty", "dirty_files"}
+    assert "git_at_end" in loaded
     assert loaded["extra"]["rule_tables"]["rule-based"]["battery_low=False,network_good=True"] == "heavy-local"
     assert loaded["extra"]["sweep_constants"]["SWEEP_BATTERY_CAPACITY_J"] == 15.0
     assert m["python"] == loaded["python"]
