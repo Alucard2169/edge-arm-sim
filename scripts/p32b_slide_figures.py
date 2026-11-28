@@ -48,7 +48,7 @@ def main() -> None:
         ax.set_xlabel("battery size, % of what the fastest option needs for the shift")
         ax.set_ylabel("extra items per shift (%)")
     axes[1].set_ylim(-1, 3.5)
-    axes[0].legend(fontsize=7.5, loc="upper left")
+    axes[1].legend(fontsize=7.5, loc="upper right")
     fig.tight_layout()
     files = plotting.save(fig, f"{args.out}/fig_battery_value_plain")
     write_manifest(f"{args.out}/manifest.json", args=vars(args), started_at=started, outputs=files,
