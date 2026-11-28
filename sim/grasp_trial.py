@@ -42,6 +42,7 @@ class TrialConfig:
     robot_hz: float = 240.0          # robot control rate = physics rate [choice]
     agv_yaw_rate_rps: float = np.radians(90.0)   # [choice]; None snaps (s8 default)
     grasp_depth_m: float = 0.02
+    width_margin_m: float = 0.01      # network grasps: opening = predicted width + this, max 6 cm [choice]
     opening_clearance_m: float = 0.005   # oracle: band must be this much narrower than the opening
     com_radius_m: float = 0.025         # oracle: band centre this close to the CoM [choice]
     parallel_tol_m: float = 0.005    # oracle: max width difference between the finger's edges [choice]
@@ -197,6 +198,34 @@ class Trial:
         self.oracle_com_dist_m = dist
         return GraspTarget(xy=(float(centre[0]), float(centre[1])), yaw=float(th),
                            tip_z=self.tip_z(top), opening_m=2 * GRIPPER_MAX_OPENING)
+
+    def com_xy(self) -> np.ndarray:
+        import pybullet as p
+        return np.array(p.getBasePositionAndOrientation(self.object_id, physicsClientId=self.world.client_id)[0][:2])
+
+    def sensed_depth(self, noise_seed: int) -> np.ndarray:
+        """What the robot's camera delivers: masked render, sensor noise
+        (sim.grasp_perception.noisy_depth), then GG-CNN inpainting."""
+        from sim.grasp_perception import inpaint, noisy_depth
+        return inpaint(noisy_depth(self.render_depth(), np.random.default_rng(noise_seed)))
+
+    def network_grasp(self, model: str, net, depth_m: np.ndarray, codec: str | None = None):
+        """Grasp from a network on `depth_m`, optionally sent through a depth
+        codec first (the offload path). Returns (GraspTarget, info). The pose
+        uses the depth the network saw, as the edge would."""
+        from sim.depth_codec import roundtrip
+        from sim.grasp_perception import network_input, predict, to_world
+        d, nbytes = roundtrip(depth_m, codec)
+        pg, _ = predict(net, network_input(d, model))
+        wg = to_world(pg, d, self.camera)
+        opening = float(np.clip(wg.width_m + self.cfg.width_margin_m, 0.01, 2 * GRIPPER_MAX_OPENING))
+        g = GraspTarget(xy=(float(wg.position[0]), float(wg.position[1])), yaw=wg.yaw,
+                        tip_z=self.tip_z(float(wg.position[2])), opening_m=opening)
+        info = {"quality": pg.quality, "angle_rad": pg.angle, "width_px": pg.width_px, "width_m": wg.width_m,
+                "pixel_row": pg.row, "pixel_col": pg.col, "surface_z": float(wg.position[2]),
+                "infer_s": pg.infer_s, "encoded_bytes": nbytes,
+                "depth_err_mm": float(np.abs(d - depth_m).mean() * 1000.0)}
+        return g, info
 
     def run(self, grasp: GraspTarget) -> dict:
         cycle = GraspCycle(self.world, self.robot, self.scene, GraspConfig(hold_mode="friction"))
