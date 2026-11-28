@@ -1,0 +1,57 @@
+# Literature revision and research gap (P1-4, W9, W12)
+
+Written 2026-11-28. Every claim below was checked against the source named, in this session, unless marked "not checked". Slide numbers refer to `Deepanshu_2522203__Mtech_1stPresentation_-1.pdf` (22 slides).
+
+## 1. Work missing from the slides
+
+| Work | What it does | Why it matters for the gap |
+| --- | --- | --- |
+| Mao, Zhang, Letaief, "Dynamic Computation Offloading for Mobile-Edge Computing with Energy Harvesting Devices", IEEE JSAC 34(12):3590-3605, 2016, doi:10.1109/JSAC.2016.2611964 | Online, training-free (Lyapunov) offloading for battery-powered, energy-harvesting devices. Decisions depend only on the current system state. | Its Remark 2 states that the optimal offloading transmit power depends on both the battery energy level and the channel state. Battery-plus-channel offloading without training exists; the slide-10 claim "no existing work" is false as worded. |
+| Pohland et al., "Offload or Overload: A Platform Measurement Study of Mobile Robotic Manipulation Workloads", arXiv:2603.18284, 2026 | First measurement study of mobile-manipulation workloads on onboard, edge and cloud GPUs (Stretch 3, TurtleBot 4; Jetson Orin AGX, Thor, Orin Nano). | Shows that larger onboard GPUs shorten robot battery life by hours and that added network latency and compression reduce task accuracy. It measures; it proposes no per-pick placement rule. |
+| Sun et al., "RRTO: A High-Performance Transparent Offloading System for Model Inference in Mobile Edge Computing", arXiv:2507.21739, 2025 | Transparent CUDA offloading for a Jetson Xavier NX robot. | Table II gives the robot power states this simulator uses (inference 13.35 W, communication 4.25 W, standby 4.04 W, excluding motors). |
+| Chinchali et al., "Network Offloading Policies for Cloud Robotics: a Learning-based Approach", RSS 2019; extended in Autonomous Robots 45(7):997-1012, 2021 | Already on slide 9. | The paper offloads "if they are uncertain locally": a confidence-based offloading rule. The cascade baseline (P1-3) is therefore prior work, not a contribution of this thesis. |
+| vAccSOL, arXiv:2603.16685, 2026 (not read in full) | Hardware-optimised inference with edge offloading for mobile robots. | Reports up to 80% lower robot-side power with edge offloading. Read before the thesis cites it. |
+| COHORT, Anwar et al., arXiv:2603.10436, 2026 (not read in full) | Collaborative DNN inference across multiple robots with hybrid RL; logs state of charge, RTT and RSSI. | Multi-robot and learned; relevant to P2-4 (fleet contention). |
+
+## 2. Corrections to citations on the slides and in code
+
+| Claim | Where | Previous source | Finding | Replacement |
+| --- | --- | --- | --- | --- |
+| "Battery runs out mid-shift" for always-heavy | slide 11 | DVFO [5] | DVFO (IEEE TMC 23(10):9042-9060, 2024) co-optimises DVFS and offloading with deep RL for six general DNN models on three edge devices (abstract). The abstract makes no claim about robots or shifts; full text not read. | Pohland et al. 2026 (onboard GPUs drain batteries hours faster) and the Hello Robot Stretch 3 specification (5 h runtime at light CPU load, 2 h at high CPU load). |
+| "Onboard compute can cut a light robot's runtime from about 5 h to 2 h" | slide 12 | none | Verified: Hello Robot's Stretch 3 product page lists "5 hour runtime (light CPU), 2 hour runtime (high CPU)". | Cite hello-robot.com (Stretch 3 specification). |
+| Light model accuracy 0.85 | slide 11, `sim/paths.py` | TinyML survey [6] | The survey covers microcontroller ML; it does not give a grasp success rate. | Morrison, Corke, Leitner, IJRR 39(2-3) 2020: GG-CNN 84% (adversarial objects), 94% (household). |
+| Heavy model latency 400 ms, success 0.95 | `sim/paths.py` | DVFO "baseline", "typical" | No source found for either figure. | Kumra, Joshi, Sahin, IROS 2020: GR-ConvNet about 20 ms on a GPU, 95.4% household, 93% adversarial. Embedded latency is a modelling choice (`docs/parameters.md`). |
+| Channel model "path loss gamma 3.5, sigma 6 dB" | slide 16 | Rappaport [1] | The code values came from an LDROA reproduction; g0 = 5e-8 puts the link below 1 Mbps within about 10 m (`results/p0-3-fc833fb/rate_vs_distance.png`). | 3GPP TR 38.901 InF path loss and shadow-fading correlation distance; Gudmundson 1991 for the correlation model; IEEE 802.11-2020 Table 21-25 for MCS sensitivity. |
+| Robot power states | new | none | Verified in RRTO Table II. | RRTO. |
+| AGV battery and runtime | new | none | MiR250 1.63 kWh; MC250 mobile cobot up to 4.5 h (100% to 10%); MiR250 13 h (reseller page). | MiR / Konica Minolta specification pages (`sim/params.py`). |
+| xArm 6 power | new | none | UFactory specification: min 8.4 W, typical 200 W, max 400 W. | UFactory xArm 6 specification. |
+
+## 3. Narrowed gap statement
+
+Old (slide 10): "No existing work lets a mobile, battery-powered robot choose where to run its vision before every pick using remaining battery and network together, with a simple, explainable rule."
+
+Proposed: "Battery- and channel-aware offloading without training exists for mobile and energy-harvesting devices (Mao et al. 2016), and robot offloading work either learns opaque policies (Chinchali et al. 2019) or measures workloads without a placement policy (Pohland et al. 2026). It is not known whether conditioning perception placement on battery state changes how many items a battery-powered mobile manipulator delivers per shift, once arm motion, base power, retries and the wireless channel are charged at measured or cited values. This thesis answers that question for two robot classes and bounds the value of a battery bit analytically."
+
+The thesis's results (`docs/findings.md`) change what can be claimed as new: the contribution becomes the quantified answer (when a battery bit can matter, and how much), not a rule that beats the alternatives.
+
+## 4. Changes to the gap table (slide 10)
+
+- Add rows for Mao et al. 2016 (Battery yes, Network yes, No training yes, Robot no) and Pohland et al. 2026 (Battery measured, Network yes, no decision rule, Robot yes).
+- Add a "Task success modelled" column (this work: yes, retries and cited per-model success; most offloading papers: no).
+- Add a "Real hardware" column (this work: no, simulation only).
+- Remove the "Robot" tick for this work unless the column is renamed "Robot (simulated)".
+
+## 5. Citation checklist
+
+| Claim | Source | Checked | Result |
+| --- | --- | --- | --- |
+| Battery level used in online offloading | Mao et al. 2016 | yes | Supported (Remark 2: battery energy level and channel state) |
+| Onboard GPU shortens mobile manipulator runtime by hours | Pohland et al. 2026 | yes | Supported (abstract, Sec. 5.3) |
+| Robot power: inference 13.35 W, comms 4.25 W, standby 4.04 W | RRTO Table II | yes | Supported (excludes motor power) |
+| 400 ms grasp-network latency on Jetson | DVFO | abstract only | The abstract covers six general DNN models, no grasp network; figure not supported, removed |
+| 0.85 light-model success | TinyML survey | yes | Not supported; replaced with GG-CNN figures |
+| "5 h to 2 h" runtime | Hello Robot Stretch 3 page | yes | Supported |
+| GR-ConvNet as heavy model | Kumra et al. IROS 2020 | yes | 95.4% household, 93% adversarial, about 20 ms |
+| Correlated shadowing model | Gudmundson 1991 | yes (bibliographic) | Electronics Letters 27(23):2145-2146 |
+| InF path loss and correlation distance | 3GPP TR 38.901 V16.1.0 | yes | Table 7.4.1-1; Table 7.5-6 Part-3 (10 m) |
+| Uncertainty-triggered offloading is prior work | Chinchali et al. 2019 | yes (abstract) | Supported |
