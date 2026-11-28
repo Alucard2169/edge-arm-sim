@@ -1,0 +1,109 @@
+{
+  "schema": 1,
+  "started_at_utc": "2026-11-28T13:10:55+00:00",
+  "finished_at_utc": "2026-11-28T13:23:55+00:00",
+  "argv": [
+    "/home/gin/edge-arm-sim/scripts/p04_policy_search.py",
+    "--out",
+    "results/p0-4-e5c2dd8",
+    "--workers",
+    "10"
+  ],
+  "args": {
+    "out": "results/p0-4-e5c2dd8",
+    "workers": 10,
+    "seeds": 30
+  },
+  "git": {
+    "commit": "1f244fba38685ece485f2a732e144871a0506b9d",
+    "branch": "main",
+    "dirty": false,
+    "dirty_files": []
+  },
+  "git_at_end": {
+    "commit": "1f244fba38685ece485f2a732e144871a0506b9d",
+    "branch": "main",
+    "dirty": false,
+    "dirty_files": []
+  },
+  "python": "3.11.8",
+  "platform": "Linux-7.2.14-arch1-1-x86_64-with-glibc2.44",
+  "packages": {
+    "numpy": "2.4.6",
+    "pybullet": "3.2.7",
+    "pandas": "3.1.1",
+    "PyYAML": "6.0.4",
+    "pytest": "9.2.0"
+  },
+  "csv_fields": [
+    "run_id",
+    "cycle_index",
+    "path",
+    "battery_low",
+    "network_good",
+    "soc_at_decision",
+    "data_rate_mbps",
+    "latency_s",
+    "compute_latency_s",
+    "tx_latency_s",
+    "energy_j",
+    "predicted_success",
+    "physical_delivery",
+    "started_at_s",
+    "finished_at_s",
+    "final_state",
+    "decision_variant",
+    "initial_soc",
+    "basestation_x",
+    "basestation_y",
+    "seed"
+  ],
+  "outputs": [
+    {
+      "path": "results/p0-4-e5c2dd8/selections.json",
+      "sha256": "594aec55d80bd8c8f4fdd3e3194af195da548e8cf78cedec5c16682786738294",
+      "lines": 1363
+    },
+    {
+      "path": "results/p0-4-e5c2dd8/policies.json",
+      "sha256": "1fa2925c2e168e3c611945916ba0dbdb2227daf50a50811a652294c4c9f6b4ba",
+      "lines": 19176
+    }
+  ],
+  "extra": {
+    "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29
+    ],
+    "n_policies": 1475,
+    "n_scenarios": 90
+  }
+}
