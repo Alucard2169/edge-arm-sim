@@ -24,7 +24,7 @@ The session-2 commits were delivered as a git bundle (`edge-arm-sim-session2.bun
 
 - If the owner has pushed: `git clone https://github.com/Alucard2169/edge-arm-sim` and check that `git log --oneline -1` shows the handover commit (message starts `docs: P1-2 handover`).
 - If not, ask the owner to attach the latest bundle, then: clone, `git pull --ff-only <bundle> main`.
-- Then: `python3 -m venv .venv && . .venv/bin/activate && pip install -r requirements.lock && pytest -q`. Expect 82 passed and 1 xfailed; the YCB test skips until step 4.1.
+- Then: `python3 -m venv .venv && . .venv/bin/activate && pip install -r requirements.lock && pytest -q`. Expect 82 passed and 1 xfailed; the YCB scene test skips until `bash scripts/fetch_ycb.sh` has been run.
 
 Do not edit `scripts/s9_sweep.py` or the legacy modules (`sim/battery.py`, `network.py`, `paths.py`, `decision.py`); `results/baseline-a1581a4/` depends on them.
 
