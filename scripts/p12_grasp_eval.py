@@ -295,7 +295,8 @@ def _finish(args, df, out, started, git0, paired_src) -> None:
     s = success_table(df)
     print(s[s.object.isin(["ALL", "CLASS:ycb", "CLASS:primitive"])].round(3).to_string(index=False))
     print(auc_table(df).round(3).to_string(index=False))
-    print(pd.read_csv(out["paired"]).round(4).to_string(index=False))
+    if "paired" in out:
+        print(pd.read_csv(out["paired"]).round(4).to_string(index=False))
     if "timing" in out:
         print(pd.read_csv(out["timing"]).round(2).to_string(index=False))
 
