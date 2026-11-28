@@ -150,3 +150,28 @@ def test_networks_grasp_rendered_box(empty_bin, yaw_deg, xy):
         if name == "grconvnet":
             rel = (np.degrees(wg.yaw) - yaw_deg) % 180
             assert abs(rel - 90) < 15, rel
+
+
+def test_crop_input_and_width_mask_mapping():
+    """Post-hoc variants (P1-2): crop keeps camera pixels; the width mask
+    restricts the argmax."""
+    pytest.importorskip("torch")
+    import torch
+    from sim.grasp_perception import CROP_OFFSET, predict
+
+    class Fake(torch.nn.Module):
+        def forward(self, x):
+            n = x.shape[-1]
+            q = torch.zeros(1, 1, n, n)
+            q[0, 0, 10, 20] = 5.0          # best, but too wide
+            q[0, 0, 100, 120] = 3.0        # second, fits
+            w = torch.full((1, 1, n, n), 0.1)
+            w[0, 0, 5:16, 15:26] = 1.0     # 150 px wide around the best
+            return q, torch.ones_like(q), torch.zeros_like(q), w
+
+    x = np.zeros((224, 224), np.float32)
+    g, _ = predict(Fake(), x, crop_offset=CROP_OFFSET)
+    assert (round(g.row), round(g.col)) == (10 + CROP_OFFSET, 20 + CROP_OFFSET)
+    g, _ = predict(Fake(), x, crop_offset=CROP_OFFSET, width_ok=lambda w, r, c: w < 100)
+    assert (round(g.row), round(g.col)) == (100 + CROP_OFFSET, 120 + CROP_OFFSET)
+    assert network_input(np.full((300, 300), 0.59), "grconvnet", "crop").shape == (224, 224)

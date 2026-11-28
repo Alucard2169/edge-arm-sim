@@ -150,8 +150,17 @@ def normalise(depth: np.ndarray) -> np.ndarray:
     return np.clip(depth - depth.mean(), -1.0, 1.0)
 
 
-def network_input(depth_inpainted: np.ndarray, model: str) -> np.ndarray:
-    """(H, W) float32 array the network sees, for model 'ggcnn2' or 'grconvnet'."""
+CROP_OFFSET = (GGCNN_SIZE - GRCONVNET_SIZE) // 2      # 38 px
+
+
+def network_input(depth_inpainted: np.ndarray, model: str, input_mode: str = "resize") -> np.ndarray:
+    """(H, W) float32 array the network sees, for model 'ggcnn2' or 'grconvnet'.
+    input_mode "crop" (GR-ConvNet only, P1-2 post-hoc): normalise the central
+    224x224 crop instead of resizing the whole frame, as the repository's
+    camera wrapper (utils/data/camera_data.py) does."""
+    if model == "grconvnet" and input_mode == "crop":
+        o = CROP_OFFSET
+        return normalise(depth_inpainted[o:o + GRCONVNET_SIZE, o:o + GRCONVNET_SIZE]).astype(np.float32)
     x = normalise(depth_inpainted)
     if model == "ggcnn2":
         assert x.shape == (GGCNN_SIZE, GGCNN_SIZE), x.shape
@@ -179,9 +188,14 @@ def post_process(q, cos, sin, width):
             gaussian(width * WIDTH_SCALE_PX, 1.0, preserve_range=True))
 
 
-def predict(net, x: np.ndarray, image_size: int = GGCNN_SIZE) -> tuple[PixelGrasp, tuple]:
+def predict(net, x: np.ndarray, image_size: int = GGCNN_SIZE, crop_offset: int | None = None,
+            width_ok=None) -> tuple[PixelGrasp, tuple]:
     """Run the network on its input x and return the best grasp, mapped back
-    to the image_size camera frame, plus the smoothed (q, angle, width) maps."""
+    to the image_size camera frame, plus the smoothed (q, angle, width) maps.
+    crop_offset: x is a crop starting at this pixel (no rescaling).
+    width_ok (P1-2 post-hoc): callable (width_px map in camera pixels, rows,
+    cols) -> bool mask; the argmax is taken over allowed pixels only, or
+    over all pixels if none is allowed."""
     import torch
     t = torch.from_numpy(x)[None, None]
     with torch.no_grad():
@@ -189,10 +203,20 @@ def predict(net, x: np.ndarray, image_size: int = GGCNN_SIZE) -> tuple[PixelGras
         outs = net(t)
         dt = time.perf_counter() - t0
     q, ang, w = post_process(*(o[0, 0].numpy().astype(np.float64) for o in outs))
-    i, j = np.unravel_index(int(np.argmax(q)), q.shape)
-    s = image_size / q.shape[0]
-    # Pixel centres scale about the image centre: (i + 0.5) * s - 0.5.
-    g = PixelGrasp(row=(i + 0.5) * s - 0.5, col=(j + 0.5) * s - 0.5, angle=float(ang[i, j]),
+    rr, cc = np.indices(q.shape, dtype=np.float64)
+    if crop_offset is not None:
+        s, rows, cols = 1.0, rr + crop_offset, cc + crop_offset
+    else:
+        # Pixel centres scale about the image centre: (i + 0.5) * s - 0.5.
+        s = image_size / q.shape[0]
+        rows, cols = (rr + 0.5) * s - 0.5, (cc + 0.5) * s - 0.5
+    score = q
+    if width_ok is not None:
+        ok = width_ok(w * s, rows, cols)
+        if ok.any():
+            score = np.where(ok, q, -np.inf)
+    i, j = np.unravel_index(int(np.argmax(score)), q.shape)
+    g = PixelGrasp(row=float(rows[i, j]), col=float(cols[i, j]), angle=float(ang[i, j]),
                    width_px=float(w[i, j]) * s, quality=float(q[i, j]), infer_s=dt)
     return g, (q, ang, w)
 

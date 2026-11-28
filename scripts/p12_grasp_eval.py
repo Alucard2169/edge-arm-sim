@@ -38,6 +38,11 @@ from scripts.p12_gripper_calibration import PRIMITIVES, YCB_FIT
 SEEDS = tuple(range(100, 120))
 CONDITIONS = (("oracle", None), ("ggcnn2", None), ("grconvnet", None), ("grconvnet", "png16"),
               ("grconvnet", "jpeg90"), ("grconvnet", "jpeg50"), ("grconvnet", "jpeg20"))
+# Post-hoc sensitivity (decided after seeing results/p1-2-7f879c5, owner
+# agreed): (model, codec, variant). "crop" = GR-ConvNet on the central
+# 224 crop; "fit" = best grasp that fits the 6 cm gripper.
+POSTHOC = (("ggcnn2", None, "fit"), ("grconvnet", None, "crop"), ("grconvnet", None, "fit"),
+           ("grconvnet", None, "crop+fit"), ("grconvnet", "jpeg20", "crop+fit"))
 
 _NETS = {}
 
@@ -51,10 +56,11 @@ def _init_worker():
 
 
 def run_one(job) -> dict:
-    obj, seed, model, codec = job
+    obj, seed, model, codec = job[:4]
+    variant = job[4] if len(job) > 4 else "main"
     from sim.grasp_trial import Trial
     row = {"model": model, "object": obj, "object_class": "ycb" if obj.startswith("Ycb") else "primitive",
-           "compression": codec or "none", "placement_seed": seed, "noise_seed": seed}
+           "compression": codec or "none", "variant": variant, "placement_seed": seed, "noise_seed": seed}
     with contextlib.redirect_stdout(io.StringIO()):
         t = Trial(obj, seed)
         try:
@@ -63,7 +69,9 @@ def run_one(job) -> dict:
                 g = t.oracle_grasp()
                 row.update(band_width_m=t.oracle_band_width_m)
             else:
-                g, info = t.network_grasp(model, _NETS[model], t.sensed_depth(seed), codec)
+                g, info = t.network_grasp(model, _NETS[model], t.sensed_depth(seed), codec,
+                                          input_mode="crop" if "crop" in variant else "resize",
+                                          fit_gripper="fit" in variant)
                 row.update(info)
             row.update(grasp_x=g.xy[0], grasp_y=g.xy[1], yaw_deg=float(np.degrees(g.yaw)), tip_z=g.tip_z,
                        opening_m=g.opening_m, com_dist_m=float(np.linalg.norm(np.array(g.xy) - com)))
@@ -89,13 +97,13 @@ def auc_table(df: pd.DataFrame, reps: int = 2000) -> pd.DataFrame:
     rng = np.random.default_rng(0)
     out = []
     nets = df[df.model != "oracle"]
-    for (model, comp), g0 in nets.groupby(["model", "compression"]):
+    for (model, variant, comp), g0 in nets.groupby(["model", "variant", "compression"]):
         for cls in ("ALL", "ycb", "primitive"):
             g = g0 if cls == "ALL" else g0[g0.object_class == cls]
             q, y = g.quality.to_numpy(), g.success.to_numpy(bool)
             boot = [auc(q[i], y[i]) for i in (rng.integers(0, len(g), len(g)) for _ in range(reps))]
             boot = np.array([b for b in boot if np.isfinite(b)])
-            out.append({"model": model, "compression": comp, "object_class": cls, "trials": len(g),
+            out.append({"model": model, "variant": variant, "compression": comp, "object_class": cls, "trials": len(g),
                         "successes": int(y.sum()), "auc": auc(q, y),
                         "boot_low": float(np.percentile(boot, 2.5)) if len(boot) else np.nan,
                         "boot_high": float(np.percentile(boot, 97.5)) if len(boot) else np.nan,
@@ -107,7 +115,7 @@ def auc_table(df: pd.DataFrame, reps: int = 2000) -> pd.DataFrame:
 
 def success_table(df: pd.DataFrame) -> pd.DataFrame:
     rows = []
-    keys = ["model", "compression"]
+    keys = ["model", "variant", "compression"]
     for k, g0 in df.groupby(keys):
         for obj, g in [("ALL", g0), ("CLASS:ycb", g0[g0.object_class == "ycb"]),
                        ("CLASS:primitive", g0[g0.object_class == "primitive"])] + list(g0.groupby("object")):
@@ -119,12 +127,24 @@ def success_table(df: pd.DataFrame) -> pd.DataFrame:
     return pd.DataFrame(rows)
 
 
-def paired_table(df: pd.DataFrame) -> pd.DataFrame:
-    """Exact McNemar test on the paired outcomes (same object and seed)."""
-    key = lambda m, c: (df.model == m) & (df.compression == c)
-    pairs = [(("ggcnn2", "none"), ("grconvnet", "none"))] + \
-            [(("grconvnet", "none"), ("grconvnet", c)) for c in ("png16", "jpeg90", "jpeg50", "jpeg20")] + \
-            [(("oracle", "none"), ("ggcnn2", "none")), (("oracle", "none"), ("grconvnet", "none"))]
+MAIN_PAIRS = [(("ggcnn2", "main", "none"), ("grconvnet", "main", "none"))] + \
+             [(("grconvnet", "main", "none"), ("grconvnet", "main", c)) for c in ("png16", "jpeg90", "jpeg50", "jpeg20")] + \
+             [(("oracle", "main", "none"), ("ggcnn2", "main", "none")), (("oracle", "main", "none"), ("grconvnet", "main", "none"))]
+POSTHOC_PAIRS = [(("ggcnn2", "main", "none"), ("ggcnn2", "fit", "none")),
+                 (("grconvnet", "main", "none"), ("grconvnet", "crop", "none")),
+                 (("grconvnet", "main", "none"), ("grconvnet", "fit", "none")),
+                 (("grconvnet", "main", "none"), ("grconvnet", "crop+fit", "none")),
+                 (("ggcnn2", "fit", "none"), ("grconvnet", "crop+fit", "none")),
+                 (("grconvnet", "crop+fit", "none"), ("grconvnet", "crop+fit", "jpeg20"))]
+
+
+def paired_table(df: pd.DataFrame, pairs=None) -> pd.DataFrame:
+    """Exact McNemar test on the paired outcomes (same object and seed).
+    Each side is (model, variant, compression)."""
+    if "variant" not in df:
+        df = df.assign(variant="main")
+    key = lambda m, v, c: (df.model == m) & (df.variant == v) & (df.compression == c)
+    pairs = pairs or MAIN_PAIRS
     out = []
     for a, b in pairs:
         for cls in ("ALL", "ycb"):
@@ -173,19 +193,31 @@ def main() -> None:
     ap.add_argument("--objects", default=",".join(YCB_FIT + PRIMITIVES))
     ap.add_argument("--seeds", default=f"{SEEDS[0]}-{SEEDS[-1]}")
     ap.add_argument("--workers", type=int, default=max(1, (os.cpu_count() or 2) - 2))
+    ap.add_argument("--posthoc", action="store_true", help="run the post-hoc variants instead of the main protocol")
+    ap.add_argument("--main", default="results/p1-2-7f879c5/trials.csv",
+                    help="main-protocol trials, the comparator for --posthoc paired tests")
     args = ap.parse_args()
     git0 = git_state()
     started = datetime.datetime.now(datetime.timezone.utc)
     os.makedirs(args.out, exist_ok=True)
     a, b = (int(v) for v in args.seeds.split("-"))
-    jobs = [(o, s, m, c) for o in args.objects.split(",") for s in range(a, b + 1) for m, c in CONDITIONS]
+    if args.posthoc:
+        jobs = [(o, s, m, c, v) for o in args.objects.split(",") for s in range(a, b + 1) for m, c, v in POSTHOC]
+    else:
+        jobs = [(o, s, m, c) for o in args.objects.split(",") for s in range(a, b + 1) for m, c in CONDITIONS]
     with Pool(args.workers, initializer=_init_worker) as pool:
         rows = pool.map(run_one, jobs, chunksize=1)
     df = pd.DataFrame(rows)
-    out = {n: f"{args.out}/{n}.csv" for n in ("trials", "success", "auc", "paired", "codec_sizes", "timing")}
+    names = ("trials", "success", "auc", "paired") + (() if args.posthoc else ("codec_sizes", "timing"))
+    out = {n: f"{args.out}/{n}.csv" for n in names}
     df.to_csv(out["trials"], index=False)
     success_table(df).to_csv(out["success"], index=False)
     auc_table(df).to_csv(out["auc"], index=False)
+    if args.posthoc:
+        both = pd.concat([pd.read_csv(args.main).assign(variant="main"), df], ignore_index=True)
+        paired_table(both, POSTHOC_PAIRS).to_csv(out["paired"], index=False)
+        _finish(args, df, out, started, git0, both)
+        return
     paired_table(df).to_csv(out["paired"], index=False)
     nets = df[df.model == "grconvnet"]
     nets.groupby("compression").agg(trials=("encoded_bytes", "size"), mean_bytes=("encoded_bytes", "mean"),
@@ -193,12 +225,17 @@ def main() -> None:
                                     mean_abs_depth_err_mm=("depth_err_mm", "mean")) \
         .assign(mean_frame_bits=lambda t: t.mean_bytes * 8).reset_index().to_csv(out["codec_sizes"], index=False)
     timing().to_csv(out["timing"], index=False)
+    _finish(args, df, out, started, git0, df)
 
+
+def _finish(args, df, out, started, git0, paired_src) -> None:
     from sim.grasp_trial import TrialConfig, config_record
     hashes = open("ext/grasp_model_hashes.txt").read().splitlines()
     write_manifest(f"{args.out}/manifest.json", args=vars(args), started_at=started, outputs=list(out.values()),
                    git_at_start=git0,
-                   extra={"trial_config": config_record(TrialConfig()), "conditions": CONDITIONS,
+                   extra={"trial_config": config_record(TrialConfig()),
+                          "conditions": POSTHOC if args.posthoc else CONDITIONS,
+                          "posthoc": bool(args.posthoc),
                           "grasp_model_hashes": hashes,
                           "ggcnn": "github.com/dougsm/ggcnn @ 0c50aa76, GG-CNN2 Cornell epoch_50 state dict",
                           "grconvnet": "github.com/skumra/robotic-grasping @ 183c6f68, jacquard-d-grconvnet3-drop0-ch32/epoch_50_iou_0.94",
@@ -208,8 +245,9 @@ def main() -> None:
     s = success_table(df)
     print(s[s.object.isin(["ALL", "CLASS:ycb", "CLASS:primitive"])].round(3).to_string(index=False))
     print(auc_table(df).round(3).to_string(index=False))
-    print(paired_table(df).round(4).to_string(index=False))
-    print(pd.read_csv(out["timing"]).round(2).to_string(index=False))
+    print(pd.read_csv(out["paired"]).round(4).to_string(index=False))
+    if "timing" in out:
+        print(pd.read_csv(out["timing"]).round(2).to_string(index=False))
 
 
 if __name__ == "__main__":

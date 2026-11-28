@@ -209,14 +209,28 @@ class Trial:
         from sim.grasp_perception import inpaint, noisy_depth
         return inpaint(noisy_depth(self.render_depth(), np.random.default_rng(noise_seed)))
 
-    def network_grasp(self, model: str, net, depth_m: np.ndarray, codec: str | None = None):
+    def network_grasp(self, model: str, net, depth_m: np.ndarray, codec: str | None = None,
+                      input_mode: str = "resize", fit_gripper: bool = False):
         """Grasp from a network on `depth_m`, optionally sent through a depth
         codec first (the offload path). Returns (GraspTarget, info). The pose
-        uses the depth the network saw, as the edge would."""
+        uses the depth the network saw, as the edge would.
+        Post-hoc variants (P1-2, decided after seeing results/p1-2-7f879c5):
+        input_mode="crop" for GR-ConvNet; fit_gripper=True takes the best
+        grasp whose predicted width plus the margin fits the opening."""
         from sim.depth_codec import roundtrip
-        from sim.grasp_perception import network_input, predict, to_world
+        from sim.grasp_perception import CROP_OFFSET, network_input, predict, to_world
         d, nbytes = roundtrip(depth_m, codec)
-        pg, _ = predict(net, network_input(d, model))
+        width_ok = None
+        if fit_gripper:
+            f = self.camera.focal_px
+            max_w = 2 * GRIPPER_MAX_OPENING - self.cfg.width_margin_m
+
+            def width_ok(w_px, rows, cols):
+                z = d[np.clip(np.round(rows).astype(int), 0, d.shape[0] - 1),
+                      np.clip(np.round(cols).astype(int), 0, d.shape[1] - 1)]
+                return w_px * z / f <= max_w
+        crop = CROP_OFFSET if (model == "grconvnet" and input_mode == "crop") else None
+        pg, _ = predict(net, network_input(d, model, input_mode), crop_offset=crop, width_ok=width_ok)
         wg = to_world(pg, d, self.camera)
         opening = float(np.clip(wg.width_m + self.cfg.width_margin_m, 0.01, 2 * GRIPPER_MAX_OPENING))
         g = GraspTarget(xy=(float(wg.position[0]), float(wg.position[1])), yaw=wg.yaw,
