@@ -1,0 +1,1315 @@
+\documentclass[aspectratio=169,xcolor={dvipsnames,table}]{beamer}
+\usetheme{SimpleDarkBlue}
+
+% ---- Packages ----
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{colortbl}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{array}
+\usepackage{amsmath}
+\usepackage{ragged2e}
+\usepackage{pifont}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,calc,shapes.geometric,shapes.arrows,decorations.pathmorphing}
+
+% Result figures: results/ on Overleaf, ../../results/ in the repository.
+\graphicspath{{results/}{../../results/}}
+
+\setbeamertemplate{bibliography item}[text]
+
+% ---- Custom Colors ----
+\definecolor{lightblue}{RGB}{220,235,250}
+\definecolor{rowalt}{RGB}{245,245,245}
+\definecolor{lshead}{RGB}{120,170,210}
+\definecolor{lsheadtext}{RGB}{255,255,255}
+\definecolor{navy}{RGB}{30,60,110}
+\definecolor{pathheavy}{RGB}{200,90,80}
+\definecolor{pathedge}{RGB}{70,140,90}
+\definecolor{pathlight}{RGB}{210,150,50}
+\definecolor{donegreen}{RGB}{70,140,90}
+\definecolor{nowblue}{RGB}{60,110,180}
+\definecolor{nextgrey}{RGB}{170,170,170}
+\definecolor{warnred}{RGB}{185,60,55}
+
+% ---- TikZ styles and small icons ----
+\tikzset{
+    box/.style={draw=navy, very thick, rounded corners=4pt, fill=lightblue,
+                align=center, minimum height=1.35cm, text width=2.15cm},
+    path/.style={draw=#1, very thick, rounded corners=4pt, fill=#1!15,
+                 align=center, minimum height=0.75cm, text width=2.3cm},
+    arr/.style={-{Stealth[length=2.6mm]}, very thick, navy},
+    thinarr/.style={-{Stealth[length=1.8mm]}, thick, navy},
+    bar/.style={rounded corners=2pt, minimum height=0.42cm, inner sep=0pt},
+    card/.style={draw=#1, very thick, rounded corners=4pt, fill=#1!8,
+                 align=center, inner sep=4pt},
+    chip/.style={draw=#1, thick, rounded corners=3pt, fill=#1!15,
+                 align=left, inner sep=3pt, font=\scriptsize},
+    lbl/.style={font=\scriptsize, align=left, text=navy},
+    lead/.style={draw=navy!70, thin},
+    % battery icon: {colour}{fill fraction 0..1}
+    pics/battery/.style 2 args={code={
+        \draw[#1, thick, rounded corners=1pt] (0,0) rectangle (0.8,0.4);
+        \fill[#1] (0.8,0.12) rectangle (0.87,0.28);
+        \fill[#1] (0.06,0.06) rectangle ({0.06+0.68*#2},0.34);
+    }},
+    % Wi-Fi icon: {colour}
+    pics/wifi/.style={code={
+        \fill[#1] (0,0) circle (0.055);
+        \foreach \r in {0.16,0.30,0.44}
+            \draw[#1, thick] (45:\r) arc (45:135:\r);
+    }},
+    % target icon (accuracy): {colour}
+    pics/target/.style={code={
+        \draw[#1, thick] (0,0) circle (0.22);
+        \draw[#1, thick] (0,0) circle (0.12);
+        \fill[#1] (0,0) circle (0.04);
+    }},
+    % server rack: {colour}
+    pics/server/.style={code={
+        \foreach \k in {0,1,2} {
+            \draw[#1, thick, fill=#1!12, rounded corners=1pt] (0,{\k*0.32}) rectangle (0.9,{\k*0.32+0.27});
+            \fill[#1] (0.12,{\k*0.32+0.135}) circle (0.035);
+            \draw[#1] (0.3,{\k*0.32+0.135}) -- (0.75,{\k*0.32+0.135});
+        }
+    }},
+}
+
+% text rating meter: 3 dots, first #1 filled
+\newcommand{\rate}[1]{%
+  \ifnum#1>0 \textcolor{navy}{\ding{108}}\else\textcolor{nextgrey!50}{\ding{108}}\fi
+  \ifnum#1>1 \textcolor{navy}{\ding{108}}\else\textcolor{nextgrey!50}{\ding{108}}\fi
+  \ifnum#1>2 \textcolor{navy}{\ding{108}}\else\textcolor{nextgrey!50}{\ding{108}}\fi}
+
+% source line under a result figure
+\newcommand{\src}[1]{\par\vfill\hfill{\tiny\color{nextgrey!70!black}Source: \texttt{#1}}}
+
+% ---- Global Formatting ----
+\linespread{1.05}
+\setbeamerfont{frametitle}{size=\Large}
+\setbeamersize{text margin left=12pt, text margin right=12pt}
+\setbeamercovered{transparent}
+\setbeamertemplate{navigation symbols}{}
+
+% ---- Footer ----
+\setbeamertemplate{footline}{
+  \leavevmode%
+  \hbox{%
+    \begin{beamercolorbox}[wd=.33\paperwidth,ht=3ex,dp=1ex,leftskip=1em]{author in head/foot}%
+      \usebeamerfont{author in head/foot}Deepanshu
+    \end{beamercolorbox}%
+    \begin{beamercolorbox}[wd=.33\paperwidth,ht=3ex,dp=1ex,center]{date in head/foot}%
+      \usebeamerfont{date in head/foot}\today
+    \end{beamercolorbox}%
+    \begin{beamercolorbox}[wd=.34\paperwidth,ht=3ex,dp=1ex,rightskip=1em plus1fil]{page number in head/foot}%
+      \usebeamerfont{page number in head/foot}\hfill\insertframenumber/\inserttotalframenumber
+    \end{beamercolorbox}%
+  }%
+  \vskip0pt%
+}
+
+% ---- Title ----
+\title[Rule-Based Adaptive Offloading]{Rule-Based Adaptive Offloading for \\ Energy and Network-Aware \\ Robotic Arm Manipulation at the Edge}
+\subtitle{M.Tech $3^{rd}$ End-Semester Presentation}
+\author{Deepanshu}
+\institute{National Institute of Technology Silchar, Assam}
+
+\date{}
+
+\begin{document}
+
+% ---- Title Page ----
+% Drawn manually instead of \titlepage so the layout is fixed and
+% cannot drift down or overflow, whatever the logo size or fonts.
+\begin{frame}[plain]
+\centering
+\begin{beamercolorbox}[sep=10pt,center,rounded=true,shadow=true]{title}
+    {\usebeamerfont{title}\inserttitle\par}
+    \vskip4pt
+    {\usebeamerfont{subtitle}\insertsubtitle\par}
+\end{beamercolorbox}
+
+\vskip0.45cm
+{\normalsize Presented by}\\[1pt]
+{\large\textbf{Deepanshu (2522203)}}\\[5pt]
+{\scriptsize\textbf{Under the supervision of}}\\[1pt]
+{\large\textbf{Shri Umakanta Majhi}}\\[8pt]
+\includegraphics[height=1.1cm]{logo.png}\\[3pt]
+{\scriptsize Department of Computer Science \& Engineering, National Institute of Technology Silchar, Assam}
+\end{frame}
+
+% ---- Contents ----
+\begin{frame}{Contents}
+    \tableofcontents
+\end{frame}
+
+% ==============================================================
+\section{Introduction}
+
+% ---------- Intro 1: the setting ----------
+\begin{frame}
+\frametitle{Introduction -- The Setting}
+\centering
+\begin{tikzpicture}[font=\scriptsize]
+    % floor
+    \draw[nextgrey, thick] (-0.6,0) -- (13.6,0);
+
+    % ---- storage rack + bin ----
+    \draw[nextgrey!80!black, thick] (-0.4,0) rectangle (1.0,3.0);
+    \foreach \y in {1.0,2.0} \draw[nextgrey!80!black, thick] (-0.4,\y) -- (1.0,\y);
+    \draw[navy, thick, fill=pathlight!25] (-0.25,1.0) rectangle (0.9,1.55);
+    \fill[pathheavy!70] (0.05,1.55) circle (0.11);
+    \fill[pathedge!70] (0.35,1.55) rectangle (0.55,1.72);
+    \fill[nowblue!70] (0.72,1.55) circle (0.09);
+    \node[lbl, anchor=north] at (0.3,-0.08) {Storage bin};
+
+    % ---- AGV base ----
+    \draw[navy, very thick, fill=lightblue, rounded corners=3pt] (1.6,0.25) rectangle (5.0,1.0);
+    \foreach \x in {2.0,4.6} \draw[navy, very thick, fill=white] (\x,0.18) circle (0.18);
+    \pic at (1.85,0.43) {battery={donegreen}{0.6}};
+    \draw[navy, thick, fill=white, rounded corners=1pt] (3.15,0.38) rectangle (3.95,0.85);
+    \node[font=\tiny, text=navy] at (3.55,0.615) {CPU/GPU};
+
+    % ---- robotic arm (wireframe) ----
+    \coordinate (j1) at (2.9,1.45);
+    \coordinate (j2) at (2.45,2.55);
+    \coordinate (j3) at (1.55,2.25);
+    \coordinate (j4) at (1.2,1.85);
+    \draw[navy, thick, fill=navy!20] (2.65,1.0) rectangle (3.15,1.25);
+    \draw[navy, line width=3.2pt, line cap=round] (2.9,1.25) -- (j1) -- (j2) -- (j3) -- (j4);
+    \foreach \p in {j1,j2,j3} \draw[navy, thick, fill=white] (\p) circle (0.1);
+    \draw[navy, very thick] ($(j4)+(-0.12,0)$) -- ++(0,-0.22);
+    \draw[navy, very thick] ($(j4)+(0.12,0)$) -- ++(0,-0.22);
+    \draw[navy, very thick] ($(j4)+(-0.12,0)$) -- ($(j4)+(0.12,0)$);
+    \draw[navy, thick, fill=pathheavy!40] (1.52,2.35) rectangle (1.82,2.55);
+    \draw[pathheavy!70, dashed] (1.55,2.38) -- (0.05,1.65);
+    \draw[pathheavy!70, dashed] (1.6,2.36) -- (0.85,1.6);
+
+    % ---- labels for the robot ----
+    \draw[lead] (2.52,2.62) -- (3.05,2.95) node[lbl, anchor=west, inner sep=1pt] {Robotic arm (xArm 6)};
+    \draw[lead] (1.67,2.55) -- (1.67,3.2) node[lbl, anchor=south, inner sep=1pt] {Camera};
+    \draw[lead] (2.2,0.43) -- (1.9,-0.3) node[lbl, anchor=north, inner sep=1pt] {Battery};
+    \draw[lead] (3.55,0.38) -- (3.9,-0.3) node[lbl, anchor=north, inner sep=1pt] {Onboard computer};
+    \node[lbl, anchor=west] at (5.1,0.62) {AGV (mobile base)};
+
+    % ---- Wi-Fi access point ----
+    \draw[navy, thick, fill=lightblue, rounded corners=2pt] (7.4,3.1) rectangle (8.4,3.4);
+    \pic at (7.9,3.42) {wifi=navy};
+    \node[lbl, anchor=east] at (7.3,3.6) {Wi-Fi access point};
+    \draw[navy, thick, dashed, decorate, decoration={snake, amplitude=0.6mm, segment length=3mm}]
+        (5.05,1.3) -- (7.35,3.1);
+    \node[lbl, rotate=38, anchor=north] at (6.45,2.05) {image up, grasp down};
+
+    % ---- edge server ----
+    \pic at (11.0,0.25) {server=pathedge};
+    \draw[navy, thick] (7.9,3.1) -- (7.9,0.6) -- (11.0,0.6);
+    \node[lbl, anchor=south] at (9.45,0.6) {wired link};
+    \node[lbl, anchor=west, align=left] at (12.0,0.65) {Edge server\\(GPU)};
+
+    % ---- what changes ----
+    \node[draw=warnred, thick, rounded corners=3pt, fill=warnred!6, minimum width=4.4cm, minimum height=1.55cm, anchor=north east] at (13.5,3.5) {};
+    \node[font=\scriptsize\bfseries, text=warnred, anchor=north west] at (9.2,3.45) {Changes during a shift};
+    \pic[scale=0.6] at (9.3,2.72) {battery={warnred}{0.25}};
+    \node[font=\scriptsize, anchor=west] at (9.95,2.84) {Battery drains};
+    \pic[scale=0.6] at (9.55,2.12) {wifi=warnred};
+    \node[font=\scriptsize, anchor=west] at (9.95,2.25) {Wi-Fi quality varies \cite{rappaport2002wireless}};
+\end{tikzpicture}
+
+\vspace{8pt}
+\begin{tikzpicture}[font=\scriptsize, node distance=0.45cm,
+    vstep/.style={draw=navy, thick, rounded corners=3pt, fill=lightblue, align=center, minimum height=0.85cm, text width=2.35cm}]
+    \node[vstep] (s1) {Camera image\\of the bin};
+    \node[vstep, right=of s1, fill=navy, text=white] (s2) {\textbf{Grasp-detection}\\\textbf{CNN} \cite{morrison2020ggcnn}};
+    \node[vstep, right=of s2] (s3) {Grasp point +\\grip width};
+    \node[vstep, right=of s3] (s4) {Arm moves\\and picks};
+    \draw[thinarr] (s1) -- (s2);
+    \draw[thinarr] (s2) -- (s3);
+    \draw[thinarr] (s3) -- (s4);
+    \node[font=\scriptsize\itshape, text=navy, anchor=west, align=left] at ($(s4.east)+(0.3,0)$) {repeated before\\every pick};
+\end{tikzpicture}
+\end{frame}
+
+% ---------- Intro 2: the decision ----------
+\begin{frame}
+\frametitle{Introduction -- The Problem}
+\centering
+\begin{tikzpicture}[font=\scriptsize]
+    % ---- three options ----
+    \foreach \x/\c/\t/\m/\w/\rb/\rd/\ra in {
+        0.0/pathheavy/Heavy local/Large CNN/Robot GPU/3/1/3,
+        5.1/pathlight/Light local/Small CNN/Robot CPU/1/1/2,
+        10.2/pathedge/Offload to edge/Large CNN/Edge server/1/2/3} {
+        \node[card=\c, minimum width=4.4cm, minimum height=2.1cm, anchor=north west] at (\x,0) {};
+        \node[font=\small\bfseries, text=\c!80!black, anchor=north] at ({\x+2.2},-0.06) {\t};
+        \node[anchor=north west, align=left, text=navy!70] at ({\x+0.15},-0.5) {Model\\Runs on};
+        \node[anchor=north west, align=left] at ({\x+1.4},-0.5) {\m\\\w};
+        \node[anchor=north, align=center] at ({\x+0.85},-1.25) {Battery use\\[-1pt]\rate{\rb}};
+        \node[anchor=north, align=center] at ({\x+2.2},-1.25) {Delay\\[-1pt]\rate{\rd}};
+        \node[anchor=north, align=center] at ({\x+3.6},-1.25) {Accuracy\\[-1pt]\rate{\ra}};
+    }
+    \node[font=\tiny\itshape, text=warnred, anchor=north] at (12.6,-2.15) {delay rises when Wi-Fi is weak};
+
+    % ---- battery over a shift ----
+    \begin{scope}[shift={(0.5,-4.85)}]
+        \fill[warnred!10] (0,0) rectangle (5.4,0.45);
+        \draw[thinarr] (0,0) -- (5.6,0) node[below left, font=\tiny] {time in shift};
+        \draw[thinarr] (0,0) -- (0,1.95);
+        \node[font=\tiny, rotate=90, anchor=south] at (0,0.95) {battery level};
+        \draw[donegreen, very thick] (0,1.75) -- (2.0,1.0) -- (4.8,0.1);
+        \draw[warnred, dashed, thick] (0,0.45) -- (5.4,0.45);
+        \node[font=\tiny, text=warnred, anchor=south east] at (5.4,0.45) {Low below 30\%};
+        \node[font=\tiny, text=donegreen!70!black, anchor=south west] at (0.15,1.5) {High};
+    \end{scope}
+
+    % ---- Wi-Fi along the route ----
+    \begin{scope}[shift={(7.9,-4.85)}]
+        \fill[warnred!10] (0,0) rectangle (5.8,0.7);
+        \draw[thinarr] (0,0) -- (6.0,0) node[below left, font=\tiny] {position along aisle};
+        \draw[thinarr] (0,0) -- (0,1.95);
+        \node[font=\tiny, rotate=90, anchor=south] at (0,0.95) {Wi-Fi quality};
+        \draw[nowblue, very thick, smooth] plot coordinates
+            {(0,1.5) (0.6,1.35) (1.1,1.45) (1.5,0.45) (1.9,1.25) (2.6,1.4) (3.2,1.1) (3.7,0.3) (4.1,0.5) (4.6,1.3) (5.6,1.45)};
+        \draw[warnred, dashed, thick] (0,0.7) -- (5.8,0.7);
+        \node[font=\tiny, text=warnred, anchor=north east] at (5.8,0.68) {Bad};
+        \node[font=\tiny, text=nowblue!80!black, anchor=south] at (5.2,1.45) {Good};
+        \node[font=\tiny, text=warnred] at (2.6,1.95) {dips near racks, metal stock, other robots};
+        \draw[warnred, thin] (2.1,1.85) -- (1.55,0.55);
+        \draw[warnred, thin] (3.1,1.85) -- (3.68,0.4);
+    \end{scope}
+
+    % ---- the question ----
+    \node[draw=navy, very thick, fill=navy, text=white, rounded corners=4pt, font=\small, inner sep=5pt]
+        at (7.3,-5.5) {Before each pick, which option should the robot use, given its battery and Wi-Fi \textbf{right now}?};
+\end{tikzpicture}
+\end{frame}
+
+% ==============================================================
+\section{Literature Review}
+
+\begin{frame}
+\frametitle{Literature Review -- Edge Computing Foundations}
+\centering
+\renewcommand{\arraystretch}{1.12}
+\setlength{\tabcolsep}{3.5pt}
+\scriptsize
+\begin{tabularx}{\linewidth}{|>{\raggedright\arraybackslash}p{4.3cm}|>{\raggedright\arraybackslash}p{1.65cm}|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}X|}
+\hline
+\rowcolor{lshead}
+\textcolor{lsheadtext}{\textbf{Paper title + author}} &
+\textcolor{lsheadtext}{\textbf{Published in}} &
+\textcolor{lsheadtext}{\textbf{Problem}} &
+\textcolor{lsheadtext}{\textbf{Methodology}} &
+\textcolor{lsheadtext}{\textbf{Limitation for our problem}} \\
+\hline
+\textit{Edge Computing: Vision and Challenges} \newline Shi et al.\ (2016) \cite{shi2016edge} &
+IEEE Internet of Things Journal &
+Cloud alone is too slow for data produced at the network edge. &
+Position paper: defines edge computing, with case studies. &
+Explains \textit{why} to offload, not \textit{when}. \\
+\hline
+\textit{Offloading Decision and Resource Allocation in Mobile Edge Computing for Cost and Latency Efficiencies in Real-Time IoT} \newline Eang et al.\ (2024) \cite{eang2024offloading} &
+Electronics (MDPI) &
+Should each IoT task run locally or on an edge server? &
+Lagrangian-duality optimisation (LDROA) of latency + energy cost. &
+Ignores battery \textit{left}; devices are static. \\
+\hline
+\textit{DVFO: Learning-Based DVFS for Energy-Efficient Edge-Cloud Collaborative Inference} \newline Zhang et al.\ (2024) \cite{zhang2024dvfo} &
+IEEE Trans.\ Mobile Computing &
+Energy and latency of neural-network inference on edge devices. &
+Deep RL tunes processor speed and how much of the network to offload. &
+Needs training and hardware control; hard to explain. \\
+\hline
+\textit{TinyML for Ultra-Low Power AI and Large Scale IoT Deployments: A Systematic Review} \newline Schizas et al.\ (2022) \cite{schizas2022tinyml} &
+Future Internet (MDPI) &
+Running ML models on ultra-low-power devices. &
+Systematic literature review. &
+On-device only, no offloading; gives no grasp success rate. \\
+\hline
+\end{tabularx}
+\end{frame}
+
+\begin{frame}
+\frametitle{Literature Review -- Offloading Neural-Network Inference}
+\centering
+\vspace*{-8pt}
+\renewcommand{\arraystretch}{1.0}
+\setlength{\tabcolsep}{3pt}
+\scriptsize
+\begin{tabularx}{\linewidth}{|>{\raggedright\arraybackslash}p{3.9cm}|>{\raggedright\arraybackslash}p{1.45cm}|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}X|}
+\hline
+\rowcolor{lshead}
+\textcolor{lsheadtext}{\textbf{Paper title + author}} &
+\textcolor{lsheadtext}{\textbf{Published in}} &
+\textcolor{lsheadtext}{\textbf{Problem}} &
+\textcolor{lsheadtext}{\textbf{Methodology}} &
+\textcolor{lsheadtext}{\textbf{Limitation for our problem}} \\
+\hline
+\textit{MAUI: Making Smartphones Last Longer with Code Offload} \newline Cuervo et al.\ (2010) \cite{cuervo2010maui} &
+ACM MobiSys &
+Smartphone batteries are too small for heavy apps. &
+Run-time optimiser offloads the code that saves most energy on the current link. &
+Minimises energy, ignores battery \textit{left}; phone, not robot. \\
+\hline
+\textit{Neurosurgeon: Collaborative Intelligence Between the Cloud and Mobile Edge} \newline Kang et al.\ (2017) \cite{kang2017neurosurgeon} &
+ACM ASPLOS &
+Whole network on phone or cloud is slow or power-hungry. &
+Layer-wise latency and energy models pick the split point from network speed and load. &
+Splits one model; battery level not used. \\
+\hline
+\textit{DeepDecision: A Mobile Deep Learning Framework for Edge Video Analytics} \newline Ran et al.\ (2018) \cite{ran2018deepdecision} &
+IEEE INFOCOM &
+Where to run object detection for mobile AR video. &
+Optimiser picks small local, big local or remote model within battery, delay and bandwidth limits. &
+Battery is a usage budget, not charge left; phone, not robot. \\
+\hline
+\textit{Edge AI: On-Demand Accelerating Deep Neural Network Inference via Edge Computing} \newline Li et al.\ (2020) \cite{li2020edgent} &
+IEEE Trans.\ Wireless Commun. &
+Low-latency neural-network inference on weak devices. &
+Device--edge split with early exit, retuned when bandwidth changes. &
+Optimises latency only; no energy or battery. \\
+\hline
+\end{tabularx}
+\end{frame}
+
+\begin{frame}
+\frametitle{Literature Review -- Edge and Fog Robotics}
+\centering
+\renewcommand{\arraystretch}{1.12}
+\setlength{\tabcolsep}{3.5pt}
+\scriptsize
+\begin{tabularx}{\linewidth}{|>{\raggedright\arraybackslash}p{4.3cm}|>{\raggedright\arraybackslash}p{1.65cm}|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}X|}
+\hline
+\rowcolor{lshead}
+\textcolor{lsheadtext}{\textbf{Paper title + author}} &
+\textcolor{lsheadtext}{\textbf{Published in}} &
+\textcolor{lsheadtext}{\textbf{Problem}} &
+\textcolor{lsheadtext}{\textbf{Methodology}} &
+\textcolor{lsheadtext}{\textbf{Limitation for our problem}} \\
+\hline
+\textit{A Fog Robotics Approach to Deep Robot Learning: Application to Object Recognition and Grasp Planning in Surface Decluttering} \newline Tanwani et al.\ (2019) \cite{tanwani2019fog} &
+IEEE ICRA &
+Cloud-only robot learning adds delay and privacy risk. &
+Models trained in the cloud, adapted and served at the edge; a mobile robot uses edge grasp planning. &
+Always offloads; no switching; battery not considered. \\
+\hline
+\textit{FogROS2: An Adaptive Platform for Cloud and Fog Robotics Using ROS~2} \newline Ichnowski et al.\ (2023) \cite{ichnowski2023fogros2} &
+IEEE ICRA &
+Robots lack onboard compute, and connecting them to the cloud is hard. &
+Open-source ROS~2 platform that moves chosen nodes to cloud machines; grasp planning fell from 14\,s to 1.2\,s. &
+Developer fixes what to offload; no run-time battery or network decision. \\
+\hline
+\textit{Edge Robotics: Are We Ready? An Experimental Evaluation of Current Vision and Future Directions} \newline Groshev et al.\ (2022) \cite{groshev2022edge} &
+Digital Commun.\ and Networks &
+Cloud computing does not meet real-time robot needs. &
+Experimental edge-robotics system with two delivery robots using live radio information. &
+Measurement study; no offloading policy. \\
+\hline
+\end{tabularx}
+\end{frame}
+
+\begin{frame}
+\frametitle{Literature Review -- Offloading Decisions for Robots}
+\centering
+\renewcommand{\arraystretch}{1.12}
+\setlength{\tabcolsep}{3.5pt}
+\scriptsize
+\begin{tabularx}{\linewidth}{|>{\raggedright\arraybackslash}p{4.3cm}|>{\raggedright\arraybackslash}p{1.65cm}|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}X|}
+\hline
+\rowcolor{lshead}
+\textcolor{lsheadtext}{\textbf{Paper title + author}} &
+\textcolor{lsheadtext}{\textbf{Published in}} &
+\textcolor{lsheadtext}{\textbf{Problem}} &
+\textcolor{lsheadtext}{\textbf{Methodology}} &
+\textcolor{lsheadtext}{\textbf{Limitation for our problem}} \\
+\hline
+\textit{Motion and Connectivity Aware Offloading in Cloud Robotics via Genetic Algorithm} \newline Rahman et al.\ (2017) \cite{rahman2017motion} &
+IEEE GLOBECOM &
+Robot task offloading when connectivity changes as the robot moves. &
+Genetic algorithm jointly chooses offloading per task, robot path and access point. &
+Search is slow to rerun; battery level not used; not perception. \\
+\hline
+\textit{Mobility-Aware Computation Offloading for Swarm Robotics using Deep Reinforcement Learning} \newline Wang and Guo (2021) \cite{wang2021swarm} &
+IEEE CCNC &
+Swarm robots have limited energy and compute. &
+Mobility-aware deep RL on the edge server schedules offloading and resources. &
+Trained black-box policy; swarm robots, not manipulation. \\
+\hline
+\textit{Hierarchical Deep Reinforcement Learning for Computation Offloading in Autonomous Multi-Robot Systems} \newline Gao et al.\ (2024) \cite{gao2024hrl} &
+IEEE Robotics and Automation Letters &
+Offloading when no edge or cloud server is reachable. &
+Hierarchical deep RL with LSTM state models shares idle compute between robots. &
+Needs training; robot-to-robot only; battery not considered. \\
+\hline
+\end{tabularx}
+\end{frame}
+
+\begin{frame}
+\frametitle{Literature Review -- Battery-Aware Offloading and Robot Measurements}
+\centering
+\renewcommand{\arraystretch}{1.12}
+\setlength{\tabcolsep}{3.5pt}
+\scriptsize
+\begin{tabularx}{\linewidth}{|>{\raggedright\arraybackslash}p{4.3cm}|>{\raggedright\arraybackslash}p{1.65cm}|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}X|}
+\hline
+\rowcolor{lshead}
+\textcolor{lsheadtext}{\textbf{Paper title + author}} &
+\textcolor{lsheadtext}{\textbf{Published in}} &
+\textcolor{lsheadtext}{\textbf{Problem}} &
+\textcolor{lsheadtext}{\textbf{Methodology}} &
+\textcolor{lsheadtext}{\textbf{Limitation for our problem}} \\
+\hline
+\textit{Dynamic Computation Offloading for Mobile-Edge Computing with Energy Harvesting Devices} \newline Mao et al.\ (2016) \cite{mao2016dynamic} &
+IEEE J.\ Sel.\ Areas Commun. &
+Offloading for battery-powered, energy-harvesting mobile devices. &
+Online Lyapunov algorithm, no training; decisions use the \textbf{battery level and the channel state}. &
+Not a robot; per-task energy and delay, no task success or retries. \\
+\hline
+\textit{Offload or Overload: A Platform Measurement Study of Mobile Robotic Manipulation Workloads} \newline Pohland et al.\ (2026) \cite{pohland2026offload} &
+arXiv &
+How onboard, edge and cloud GPUs affect mobile manipulation. &
+Measurements on Stretch 3 and TurtleBot 4 with Jetson boards: onboard GPUs shorten battery life by hours. &
+Measures workloads; proposes no placement rule. \\
+\hline
+\textit{RRTO: A High-Performance Transparent Offloading System for Model Inference in Mobile Edge Computing} \newline Sun et al.\ (2025) \cite{sun2025rrto} &
+arXiv &
+Offloading model inference from a Jetson-based robot. &
+Transparent offloading system; reports the robot's inference, radio and standby power. &
+Offloading system, no battery-aware rule; we use its power figures. \\
+\hline
+\end{tabularx}
+\end{frame}
+
+\begin{frame}
+\frametitle{Literature Review -- Closest Related Work}
+\textbf{\textit{Network Offloading Policies for Cloud Robotics: a Learning-based Approach}} -- Chinchali et al.\ (2019) \cite{chinchali2019offloading}\\[2pt]
+\small\textbf{Published in:} Robotics: Science and Systems (RSS) \quad
+\textbf{Methodology:} Markov decision process solved with deep reinforcement learning\\[8pt]
+\begin{columns}[T]
+\begin{column}{0.48\textwidth}
+\begin{block}{Problem and what they did}
+\small
+\begin{itemize}
+    \item A robot decides, for every camera frame, whether to run its vision model \textbf{locally} or in the \textbf{cloud}.
+    \item The decision is made by a \textbf{deep reinforcement learning} policy.
+    \item It beats always-local and always-cloud strategies.
+\end{itemize}
+\end{block}
+\end{column}
+\begin{column}{0.48\textwidth}
+\begin{alertblock}{Limitation for our problem}
+\small
+\begin{itemize}
+    \item They \textbf{ignore battery}; we make battery the main factor.
+    \item Their policy must be \textbf{trained} and is a black box; ours is a \textbf{simple rule table}, needs no training and is easy to explain.
+    \item We target a \textbf{mobile warehouse robot arm}.
+\end{itemize}
+\end{alertblock}
+\end{column}
+\end{columns}
+\end{frame}
+
+% ==============================================================
+\section{Research Gap}
+
+\begin{frame}
+\frametitle{Research Gap}
+\centering
+\newcommand{\yes}{\textcolor{donegreen}{\ding{51}}}
+\newcommand{\no}{\textcolor{pathheavy}{\ding{55}}}
+\newcommand{\half}{\textcolor{pathlight}{$\boldsymbol{\sim}$}}
+\scriptsize
+\renewcommand{\arraystretch}{1.0}
+\setlength{\tabcolsep}{3pt}
+\begin{minipage}[t]{0.495\linewidth}\centering
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+\rowcolor{lshead}
+\textcolor{lsheadtext}{\textbf{Work}} & \textcolor{lsheadtext}{\textbf{Battery}} & \textcolor{lsheadtext}{\textbf{Network}} & \textcolor{lsheadtext}{\textbf{No train.}} & \textcolor{lsheadtext}{\textbf{Robot}} \\
+\midrule
+Shi et al.~\cite{shi2016edge} & \no & \no & -- & \no \\
+\rowcolor{rowalt}
+LDROA~\cite{eang2024offloading} & \half & \yes & \yes & \no \\
+DVFO~\cite{zhang2024dvfo} & \half & \yes & \no & \no \\
+\rowcolor{rowalt}
+TinyML~\cite{schizas2022tinyml} & \no & \no & \yes & \no \\
+MAUI~\cite{cuervo2010maui} & \half & \yes & \yes & \no \\
+\rowcolor{rowalt}
+Neurosurgeon~\cite{kang2017neurosurgeon} & \half & \yes & \yes & \no \\
+DeepDecision~\cite{ran2018deepdecision} & \half & \yes & \yes & \no \\
+\rowcolor{rowalt}
+Edgent~\cite{li2020edgent} & \no & \yes & \yes & \no \\
+Mao et al.~\cite{mao2016dynamic} & \yes & \yes & \yes & \no \\
+\bottomrule
+\end{tabular}
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.495\linewidth}\centering
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+\rowcolor{lshead}
+\textcolor{lsheadtext}{\textbf{Work}} & \textcolor{lsheadtext}{\textbf{Battery}} & \textcolor{lsheadtext}{\textbf{Network}} & \textcolor{lsheadtext}{\textbf{No train.}} & \textcolor{lsheadtext}{\textbf{Robot}} \\
+\midrule
+Tanwani et al.~\cite{tanwani2019fog} & \no & \no & -- & \yes \\
+\rowcolor{rowalt}
+FogROS2~\cite{ichnowski2023fogros2} & \no & \no & -- & \yes \\
+Groshev et al.~\cite{groshev2022edge} & \no & \yes & -- & \yes \\
+\rowcolor{rowalt}
+Rahman et al.~\cite{rahman2017motion} & \half & \yes & \yes & \yes \\
+Wang and Guo~\cite{wang2021swarm} & \half & \yes & \no & \yes \\
+\rowcolor{rowalt}
+Gao et al.~\cite{gao2024hrl} & \no & \no & \no & \yes \\
+Chinchali et al.~\cite{chinchali2019offloading} & \no & \yes & \no & \yes \\
+\rowcolor{rowalt}
+Pohland et al.~\cite{pohland2026offload} & \half & \yes & -- & \yes \\
+\rowcolor{lightblue}
+\textbf{This work} & \yes & \yes & \yes & \yes\textsuperscript{\,sim} \\
+\bottomrule
+\end{tabular}
+\end{minipage}
+
+\vspace{2pt}
+{\tiny \yes\ uses it \quad \half\ minimises or measures energy but ignores battery \textit{left} \quad \no\ not considered \quad -- no offloading decision made \quad sim: simulated robot}
+
+\vspace{1pt}
+\begin{alertblock}{Gap}
+\scriptsize Battery- and channel-aware offloading without training exists for mobile devices \cite{mao2016dynamic}; robot work learns opaque policies \cite{chinchali2019offloading} or measures without a rule \cite{pohland2026offload}. It is \textbf{not known whether choosing the perception path from the battery level increases the items a mobile manipulator delivers per shift}, once motion, retries, grasp success and the wireless channel are counted, \textbf{nor whether that value can be predicted before a rule is designed}.
+\end{alertblock}
+\end{frame}
+
+% ==============================================================
+\section{Motivation}
+
+\begin{frame}
+\frametitle{Motivation -- Every Fixed Choice Fails Somewhere}
+\centering
+\begin{tikzpicture}[font=\scriptsize]
+    \foreach \x/\c/\t/\good/\gi/\bad/\bi/\rf in {
+        0.0/pathheavy/Always heavy local/Best accuracy/target/Battery runs out\\mid-shift; robot stops/battery/pohland2026offload,
+        5.1/pathedge/Always offload to edge/Saves battery/battery/Weak Wi-Fi: arm waits\\for the answer/wifi/kehoe2015cloud,
+        10.2/pathlight/Always light local/Saves battery/battery/Lower accuracy:\\more failed picks/target/morrison2020ggcnn} {
+        % header
+        \node[draw=\c, very thick, fill=\c, text=white, rounded corners=4pt, font=\small\bfseries,
+              minimum width=4.4cm, minimum height=0.7cm, anchor=north west] at (\x,0) {\t};
+        % good
+        \node[draw=donegreen, thick, fill=donegreen!8, rounded corners=3pt, minimum width=4.4cm,
+              minimum height=1.05cm, anchor=north west] (g) at (\x,-0.9) {};
+        \node[font=\tiny\bfseries, text=donegreen!70!black, anchor=north west] at ({\x+0.1},-0.95) {GOOD AT};
+        \node[anchor=west, font=\small] at ({\x+1.1},-1.5) {\good};
+        % bad
+        \node[draw=warnred, thick, fill=warnred!8, rounded corners=3pt, minimum width=4.4cm,
+              minimum height=1.25cm, anchor=north west] (b) at (\x,-2.2) {};
+        \node[font=\tiny\bfseries, text=warnred, anchor=north west] at ({\x+0.1},-2.25) {FAILS WHEN USED ALWAYS};
+        \node[anchor=west, align=left] at ({\x+1.1},-2.95) {\bad~\cite{\rf}};
+    }
+    % icons in GOOD row
+    \pic at (0.55,-1.5) {target=donegreen!70!black};
+    \pic at (5.25,-1.7) {battery={donegreen}{0.85}};
+    \pic at (10.35,-1.7) {battery={donegreen}{0.85}};
+    % icons in FAILS row
+    \pic at (0.15,-3.15) {battery={warnred}{0.1}};
+    \pic at (5.6,-3.15) {wifi=warnred};
+    \pic at (10.75,-2.95) {target=warnred};
+    \draw[warnred, thick] (10.55,-3.15) -- (10.95,-2.75);
+
+    % conclusion arrow
+    \draw[arr] (7.35,-3.6) -- (7.35,-4.1);
+    \node[draw=navy, very thick, fill=lightblue, rounded corners=4pt, align=center, font=\small, inner sep=5pt, text width=13.6cm]
+        at (7.35,-4.75) {Battery and Wi-Fi change during a shift \cite{rappaport2002wireless}, so the robot should
+        \textbf{switch between options per pick} \cite{chinchali2019offloading}\\
+        with a rule \textbf{simple enough to check and explain} \cite{rudin2019stop}.};
+\end{tikzpicture}
+\end{frame}
+
+% ==============================================================
+\section{Problem Statement}
+
+\begin{frame}
+\frametitle{Problem Statement}
+\begin{block}{}
+\small
+Battery-powered mobile manipulators must run grasp detection before every pick, as a large onboard model, a small onboard model, or a large model on an edge server. Where battery and Wi-Fi vary during a shift, each fixed choice has a failure mode: onboard compute can cut a light robot’s runtime from about 5 h to 2 h \cite{hellorobot2024stretch}, the small model misses more grasps, and offloading over a weak link stalls the arm. Existing methods minimize energy without regard to the charge left, or rely on trained policies that cannot be audited, so these robots lack a per-pick placement rule that is both lightweight and verifiable. \textbf{It is also not known whether conditioning placement on battery state increases the items delivered per shift once grasp success and retries are counted, or whether that value can be predicted before a rule is designed.}
+\end{block}
+\vspace{4pt}
+\centering
+\begin{tikzpicture}[font=\scriptsize]
+    \node[card=donegreen, text width=3.1cm, minimum height=0.95cm] (b) at (0.2,0.7) {\textbf{Battery level}\\$B(t)$, changes per pick};
+    \node[card=nowblue, text width=3.1cm, minimum height=0.95cm] (c) at (0.2,-0.7) {\textbf{Network quality}\\$C(t)$, changes per pick};
+    \node[draw=navy, very thick, fill=lightblue, rounded corners=4pt, align=center,
+          text width=3.2cm, minimum height=1.6cm] (d) at (4.6,0) {\textbf{Decision needed}\\[2pt]before pick $t$:\\[2pt]$D(t) = \;?$};
+    \node[path=pathheavy] (h) at (9.4,0.95) {\textbf{Heavy local}};
+    \node[path=pathlight] (l) at (9.4,0) {\textbf{Light local}};
+    \node[path=pathedge] (e) at (9.4,-0.95) {\textbf{Offload to edge}};
+    \draw[arr] (b.east) -- (d.west |- b.east);
+    \draw[arr] (c.east) -- (d.west |- c.east);
+    \draw[arr] (d.east) -- ++(0.5,0) |- (h.west);
+    \draw[arr] (d.east) -- (l.west);
+    \draw[arr] (d.east) -- ++(0.5,0) |- (e.west);
+    \node[font=\scriptsize\itshape, text=navy, anchor=west, align=left] at (10.85,0) {one path\\per pick};
+    \node[font=\tiny, text=navy, anchor=north] at (0.2,-1.25) {CHANGING STATE};
+    \node[font=\tiny, text=navy, anchor=north] at (9.4,-1.45) {CHOICES};
+\end{tikzpicture}
+\end{frame}
+
+
+% ==============================================================
+\section{Objectives}
+
+\begin{frame}
+\frametitle{Objectives}
+\centering
+\vspace{0.3cm}
+\begin{tikzpicture}[font=\small]
+    \foreach \x/\n/\t/\d/\c in {
+        0.0/1/Simulate/{AGV-mounted arm doing bin-picking, with a draining battery, a changing Wi-Fi link and measured grasp success \cite{coumans2016pybullet,gpp38901}}/nowblue,
+        5.0/2/Design/{Rule-based framework that picks heavy local, light local or edge before every grasp, from battery and network state only}/navy,
+        10.0/3/Evaluate/{Compare with fixed strategies, all 81 rule tables and an oracle on items delivered per shift; predict when battery-awareness pays}/donegreen} {
+        \node[draw=\c, very thick, fill=\c!8, rounded corners=5pt, minimum width=4.4cm, minimum height=4.3cm, anchor=north west] at (\x,0) {};
+        \node[circle, fill=\c, text=white, font=\Large\bfseries, minimum size=0.95cm] at ({\x+2.2},-0.75) {\n};
+        \node[font=\large\bfseries, text=\c] at ({\x+2.2},-1.65) {\t};
+        \node[text width=3.9cm, align=center, font=\footnotesize, execute at begin node={\hyphenpenalty=10000\exhyphenpenalty=10000}, anchor=north] at ({\x+2.2},-2.05) {\d};
+    }
+    \draw[arr] (4.45,-2.15) -- (4.95,-2.15);
+    \draw[arr] (9.45,-2.15) -- (9.95,-2.15);
+\end{tikzpicture}
+\end{frame}
+
+% ==============================================================
+\section{Methodology}
+
+\begin{frame}
+\frametitle{Methodology -- Block Diagram}
+\centering
+\begin{tikzpicture}[font=\footnotesize]
+    % Main flow
+    \node[box] (sense) {\textbf{1. Sense}\\Camera image,\\battery level,\\network signal};
+    \node[box, right=0.5cm of sense] (classify) {\textbf{2. Classify}\\Battery: High / Low\\Network: Good / Bad};
+    \node[box, right=0.5cm of classify, fill=navy, text=white] (decide) {\textbf{3. Decide}\\Rule table\\picks a path};
+
+    % Three paths
+    \node[path=pathedge, right=0.8cm of decide] (edge) {\textbf{Offload to edge}};
+    \node[path=pathheavy, above=0.25cm of edge] (heavy) {\textbf{Heavy local}};
+    \node[path=pathlight, below=0.25cm of edge] (light) {\textbf{Light local}};
+
+    \node[box, right=0.6cm of edge] (act) {\textbf{4. Act}\\Grasp point +\\grip force\\$\rightarrow$ pick};
+
+    \draw[arr] (sense) -- (classify);
+    \draw[arr] (classify) -- (decide);
+    \draw[arr] (decide.east) -- ++(0.35,0) |- (heavy.west);
+    \draw[arr] (decide.east) -- (edge.west);
+    \draw[arr] (decide.east) -- ++(0.35,0) |- (light.west);
+    \draw[arr] (heavy.east) -- ++(0.25,0) |- (act.west);
+    \draw[arr] (edge.east) -- (act.west);
+    \draw[arr] (light.east) -- ++(0.25,0) |- (act.west);
+
+    % Loop back
+    \draw[arr, dashed] (act.south) -- ++(0,-1.15) -| node[pos=0.25, below, font=\scriptsize\itshape] {repeat for every pick} (sense.south);
+
+\end{tikzpicture}
+
+\vspace{14pt}
+\textbf{\footnotesize Decision rule (Step 3)}\\[3pt]
+\scriptsize
+\renewcommand{\arraystretch}{1.4}
+\begin{tabular}{c|c|c}
+ & \cellcolor{lshead}\textcolor{lsheadtext}{\textbf{Network Good}} & \cellcolor{lshead}\textcolor{lsheadtext}{\textbf{Network Bad}} \\
+\hline
+\cellcolor{lshead}\textcolor{lsheadtext}{\textbf{Battery High}} & Heavy local & Heavy local \\
+\hline
+\cellcolor{lshead}\textcolor{lsheadtext}{\textbf{Battery Low}} & Offload to edge & Light local \\
+\end{tabular}
+\quad
+\begin{minipage}{4.2cm}\scriptsize\textit{Battery decides first; the network only matters when battery is low.}\end{minipage}
+\end{frame}
+
+% ---------- Methodology 2: classify + what each path runs ----------
+\begin{frame}
+\frametitle{Methodology -- Classify, Decide, Run}
+\centering
+\begin{tikzpicture}[font=\scriptsize]
+    % ---- Step 2a: battery gauge ----
+    \node[font=\small\bfseries, text=navy] at (1.0,2.15) {Battery $B(t)$};
+    \draw[navy, very thick, rounded corners=2pt] (0.55,-1.6) rectangle (1.45,1.75);
+    \fill[navy] (0.8,1.75) rectangle (1.2,1.88);
+    \fill[donegreen!70] (0.62,-0.76) rectangle (1.38,1.68);
+    \fill[warnred!70] (0.62,-1.53) rectangle (1.38,-0.8);
+    \draw[navy, dashed, thick] (0.25,-0.78) -- (1.75,-0.78);
+    \node[anchor=east, font=\tiny] at (0.25,-0.78) {30\%};
+    \node[anchor=west, text=donegreen!70!black, font=\footnotesize\bfseries] at (1.55,0.45) {High};
+    \node[anchor=west, text=warnred, font=\footnotesize\bfseries] at (1.55,-1.15) {Low};
+
+    % ---- Step 2b: network scale ----
+    \node[font=\small\bfseries, text=navy] at (4.6,2.15) {Network $C(t)$};
+    \begin{scope}[shift={(3.0,0.6)}]
+        \pic at (0.3,0.0) {wifi=warnred};
+        \pic at (2.9,0.0) {wifi=donegreen!70!black};
+        \shade[left color=warnred!70, right color=donegreen!70] (0,-0.75) rectangle (3.2,-0.4);
+        \draw[navy, thick] (0,-0.75) rectangle (3.2,-0.4);
+        \draw[navy, dashed, thick] (1.6,-1.0) -- (1.6,-0.15);
+        \node[text=warnred, font=\footnotesize\bfseries, anchor=north] at (0.75,-0.85) {Bad};
+        \node[text=donegreen!70!black, font=\footnotesize\bfseries, anchor=north] at (2.45,-0.85) {Good};
+        \node[align=center, font=\tiny, text=navy] at (1.6,-1.65) {measured link rate\\vs.\ a threshold (2 Mbps)};
+    \end{scope}
+
+    % ---- Step 3: coloured 2x2 grid ----
+    \node[font=\small\bfseries, text=navy] at (9.3,2.15) {Rule table $D(t)$};
+    \begin{scope}[shift={(8.0,-1.45)}]
+        \node[font=\tiny\bfseries, text=navy] at (0.8,3.25) {Good};
+        \node[font=\tiny\bfseries, text=navy] at (2.4,3.25) {Bad};
+        \node[font=\tiny\bfseries, text=navy, rotate=90] at (-0.3,2.275) {High};
+        \node[font=\tiny\bfseries, text=navy, rotate=90] at (-0.3,0.725) {Low};
+        \fill[pathheavy!80] (0,1.55) rectangle (1.55,3.0);
+        \fill[pathheavy!80] (1.65,1.55) rectangle (3.2,3.0);
+        \fill[pathedge!85] (0,0) rectangle (1.55,1.45);
+        \fill[pathlight!90] (1.65,0) rectangle (3.2,1.45);
+        \node[text=white, font=\scriptsize\bfseries, align=center] at (0.775,2.275) {Heavy\\local};
+        \node[text=white, font=\scriptsize\bfseries, align=center] at (2.425,2.275) {Heavy\\local};
+        \node[text=white, font=\scriptsize\bfseries, align=center] at (0.775,0.725) {Edge};
+        \node[text=white, font=\scriptsize\bfseries, align=center] at (2.425,0.725) {Light\\local};
+    \end{scope}
+    \node[font=\tiny, text=navy, align=center] at (9.6,-1.85) {O(1) lookup, no training};
+
+    \draw[arr] (2.2,0.3) -- (2.85,0.3);
+    \draw[arr] (6.6,0.3) -- (7.45,0.3);
+
+    % ---- Step 4: what each path runs ----
+    \node[chip=pathheavy, text width=4.25cm, anchor=north west] at (0,-2.45) {\textbf{Heavy local}\\GR-ConvNet \cite{kumra2020grconvnet}, robot GPU};
+    \node[chip=pathlight, text width=4.25cm, anchor=north west] at (4.65,-2.45) {\textbf{Light local}\\GG-CNN2 \cite{morrison2020ggcnn}, robot CPU};
+    \node[chip=pathedge, text width=4.25cm, anchor=north west] at (9.3,-2.45) {\textbf{Offload to edge}\\Depth image over Wi-Fi, GR-ConvNet};
+    \node[font=\scriptsize\itshape, text=navy] at (6.9,-3.65) {Same task on every path. Grip control during contact always stays on the robot.};
+\end{tikzpicture}
+\end{frame}
+
+% ---------- Methodology 3: system architecture (new) ----------
+\begin{frame}
+\frametitle{Methodology -- System Architecture}
+\centering
+\begin{tikzpicture}[font=\scriptsize]
+    % ================= the robot (left) =================
+    \node[font=\tiny\bfseries, text=navy] at (1.9,4.55) {MOBILE MANIPULATOR};
+    % bin A and the fixed camera above it
+    \draw[navy, thick, fill=pathlight!25] (2.85,0.0) rectangle (3.95,0.5);
+    \fill[pathheavy!70] (3.15,0.5) circle (0.1);
+    \fill[nowblue!70] (3.6,0.5) rectangle (3.78,0.66);
+    \node[lbl, anchor=north] at (3.4,-0.05) {Bin A};
+    \draw[navy, thick, fill=navy!20, rounded corners=1pt] (3.15,3.75) rectangle (3.65,4.05);
+    \draw[pathheavy!70, dashed] (3.25,3.75) -- (2.9,0.55);
+    \draw[pathheavy!70, dashed] (3.55,3.75) -- (3.9,0.55);
+    \node[lbl, anchor=west] at (3.7,3.95) {Depth camera};
+    % AGV
+    \draw[navy, very thick, fill=lightblue, rounded corners=3pt] (0.0,0.25) rectangle (2.6,0.95);
+    \foreach \x in {0.4,2.2} \draw[navy, very thick, fill=white] (\x,0.18) circle (0.18);
+    \pic at (0.2,0.42) {battery={donegreen}{0.55}};
+    \draw[navy, thick, fill=white, rounded corners=1pt] (1.45,0.38) rectangle (2.4,0.82);
+    \node[font=\tiny, text=navy] at (1.925,0.6) {CPU / GPU};
+    \pic[scale=0.55] at (2.35,1.05) {wifi=navy};
+    % arm
+    \coordinate (a0) at (1.0,1.2);
+    \coordinate (a1) at (1.0,2.3);
+    \coordinate (a2) at (2.1,2.95);
+    \coordinate (a3) at (3.1,2.2);
+    \draw[navy, thick, fill=navy!20] (0.75,0.95) rectangle (1.25,1.2);
+    \draw[navy, line width=3.2pt, line cap=round] (a0) -- (a1) -- (a2) -- (a3);
+    \foreach \p in {a1,a2} \draw[navy, thick, fill=white] (\p) circle (0.1);
+    \draw[navy, very thick] ($(a3)+(-0.13,0)$) -- ++(0,-0.25);
+    \draw[navy, very thick] ($(a3)+(0.13,0)$) -- ++(0,-0.25);
+    \draw[navy, very thick] ($(a3)+(-0.13,0)$) -- ($(a3)+(0.13,0)$);
+    \node[lbl, anchor=south] at (1.0,3.0) {xArm 6};
+
+    % ================= onboard software (middle) =================
+    \node[draw=navy, thick, dashed, rounded corners=4pt, minimum width=6.1cm, minimum height=4.35cm, anchor=south west] at (4.9,-0.05) {};
+    \node[font=\tiny\bfseries, text=navy, anchor=north west] at (5.0,4.25) {ONBOARD COMPUTER};
+    \node[chip=nowblue, text width=1.45cm] (in1) at (5.95,3.3) {Depth image};
+    \node[chip=donegreen, text width=1.45cm] (in2) at (5.95,2.3) {Battery $B(t)$};
+    \node[chip=nowblue, text width=1.45cm] (in3) at (5.95,1.3) {Link rate $C(t)$};
+    \node[draw=navy, very thick, fill=navy, text=white, rounded corners=4pt, align=center, text width=1.45cm, minimum height=1.2cm] (dec) at (8.0,2.3) {\textbf{Decide}\\$D(t)$\\rule table};
+    \node[chip=pathlight, text width=1.55cm] (pl) at (10.0,3.3) {\textbf{Light}\\GG-CNN2, CPU};
+    \node[chip=pathheavy, text width=1.55cm] (ph) at (10.0,2.3) {\textbf{Heavy}\\GR-ConvNet, GPU};
+    \node[chip=pathedge, text width=1.55cm] (po) at (10.0,1.3) {\textbf{Offload}\\JPEG depth};
+    \node[draw=navy, thick, fill=lightblue, rounded corners=3pt, align=center, text width=5.6cm] (ex) at (7.95,0.35) {Grasp pose $\rightarrow$ IK ($\le$ 2 mm) $\rightarrow$ friction grip $\rightarrow$ bin B};
+    \draw[thinarr] (in2) -- (dec);
+    \draw[thinarr] (in3.east) -- (dec);
+    \draw[thinarr] (in1.east) -- (dec);
+    \draw[thinarr] (dec) -- (pl.west);
+    \draw[thinarr] (dec) -- (ph.west);
+    \draw[thinarr] (dec) -- (po.west);
+    \draw[thinarr] (pl.east) -- ++(0.15,0) |- (ex.east);
+    \draw[thinarr] (ph.east) -- ++(0.15,0) |- (ex.east);
+
+    % robot -> software
+    \draw[thinarr, pathheavy] (3.65,3.9) -- (in1.west);
+    \draw[thinarr, donegreen!70!black] (1.0,0.62) .. controls (2.5,1.9) .. (in2.west);
+    \draw[thinarr, nowblue] (2.6,1.25) .. controls (3.8,1.3) .. (in3.west);
+    \draw[thinarr] (ex.west) -- (3.2,1.6);
+
+    % ================= edge (right) =================
+    \draw[navy, thick, fill=lightblue, rounded corners=2pt] (12.0,3.25) rectangle (12.9,3.5);
+    \pic at (12.45,3.52) {wifi=navy};
+    \node[lbl, anchor=south] at (12.45,3.95) {Wi-Fi AP};
+    \pic at (12.0,0.6) {server=pathedge};
+    \node[lbl, anchor=north, align=center] at (12.45,0.5) {Edge server\\GR-ConvNet};
+    \draw[navy, thick] (12.45,3.25) -- (12.45,1.6);
+    \draw[thinarr, pathedge, decorate, decoration={snake, amplitude=0.5mm, segment length=2.5mm}] (po.east) -- (12.0,3.3);
+    \node[font=\tiny, text=pathedge!70!black, anchor=south, rotate=33] at (11.45,2.4) {22 kbit frame};
+    \draw[thinarr, pathedge, dashed] (12.0,1.1) -| (11.3,0.35) -- (ex.east);
+    \node[font=\tiny, text=pathedge!70!black, anchor=north] at (11.65,1.05) {grasp pose};
+\end{tikzpicture}
+
+\vspace{2pt}
+{\scriptsize Fixed camera over the bin; the arm moves out of view before each image. The heavy GPU sleeps when unused. Offload sends compressed depth (no measurable loss in grasp success).}
+\end{frame}
+
+% ==============================================================
+\section{Simulation Setup}
+
+\begin{frame}
+\frametitle{Simulation Setup -- Shift Simulator}
+\centering
+\begin{tikzpicture}[font=\scriptsize]
+    % ---- scenarios ----
+    \node[font=\tiny\bfseries, text=navy] at (2.0,2.35) {SCENARIOS};
+    \node[card=nowblue, text width=3.8cm, minimum height=1.05cm, anchor=north] at (2.0,2.1) {\textbf{2 robot profiles}\\industrial (MiR250 + xArm 6 + Xavier NX) and light (Stretch 3-class + Orin) \cite{sun2025rrto,hellorobot2024stretch}};
+    \node[card=nowblue, text width=3.8cm, minimum height=1.05cm, anchor=north] at (2.0,0.5) {\textbf{3 Wi-Fi layouts $\times$ 5 budgets}\\100 m aisle, AP at end / middle / both ends; 2--8 h shifts};
+    \node[card=nowblue, text width=3.8cm, minimum height=1.05cm, anchor=north] at (2.0,-1.0) {\textbf{Wireless channel} \cite{gpp38901,gudmundson1991}\\3GPP indoor-factory path loss, correlated shadowing};
+
+    % ---- per-pick loop ----
+    \node[font=\tiny\bfseries, text=navy] at (7.0,2.35) {SIMULATED FOR EVERY PICK};
+    \begin{scope}[node distance=0.17cm,
+        st/.style={draw=navy, thick, fill=lightblue, rounded corners=3pt, text width=3.5cm, align=center, minimum height=0.5cm, inner sep=2pt}]
+        \node[st] (p1) at (7.0,1.85) {Battery drains, robot moves};
+        \node[st, below=of p1] (p2) {Read $B(t)$, estimate $C(t)$};
+        \node[st, below=of p2, fill=navy, text=white] (p3) {Policy picks a path};
+        \node[st, below=of p3] (p4) {Energy, delay, grasp success};
+        \node[st, below=of p4] (p5) {Retry if the grasp fails (max 3)};
+    \end{scope}
+    \foreach \a/\b in {p1/p2,p2/p3,p3/p4,p4/p5} \draw[thinarr] (\a) -- (\b);
+    \draw[thinarr, dashed] (p5.east) -- ++(0.3,0) |- (p1.east);
+
+    % ---- compared ----
+    \node[font=\tiny\bfseries, text=navy] at (12.1,2.35) {COMPARED};
+    \node[card=navy, text width=3.4cm, anchor=north, align=left] at (12.1,2.1) {\textbf{Policies}\\
+        \textcolor{navy}{\ding{108}} Proposed rule table\\
+        \textcolor{navy!60}{\ding{108}} All 81 rule tables\\
+        \textcolor{pathheavy}{\ding{108}} Always heavy local\\
+        \textcolor{pathlight}{\ding{108}} Always light local\\
+        \textcolor{pathedge}{\ding{108}} Always offload\\
+        \textcolor{nextgrey}{\ding{108}} Oracle (perfect info)};
+    \node[card=donegreen, text width=3.4cm, anchor=north, align=left] at (12.1,-0.75) {\textbf{Metrics}\\
+        Items delivered per shift\\
+        P95 perception latency $\le$ 1 s\\
+        Path switches per hour};
+
+    \draw[arr] (4.15,0.2) -- (5.1,0.2);
+    \draw[arr] (8.95,0.2) -- (10.25,0.2);
+
+    % ---- scale strip ----
+    \node[draw=navy, very thick, fill=navy, text=white, rounded corners=4pt, font=\small, inner sep=4pt]
+        at (7.0,-2.75) {90 scenarios $\times$ 1{,}474 policies on 30 tuning seeds; the best of each kind re-run on \textbf{30 fresh seeds}};
+\end{tikzpicture}
+\end{frame}
+
+% ---------- Setup 2: grasp measurement (new) ----------
+\begin{frame}
+\frametitle{Simulation Setup -- Measuring Grasp Success in PyBullet}
+\centering
+\begin{tikzpicture}[font=\scriptsize]
+    \foreach \x/\y/\c/\h/\t in {
+        0.0/0.0/nowblue/Physics cell/{xArm 6 on the AGV in PyBullet \cite{coumans2016pybullet}; 6 cm gripper that holds by \textbf{friction only} (no weld)},
+        4.75/0.0/navy/Calibration/{Hand-placed grasps delivered 96.7\% (174/180), so failures come from the networks, not the physics},
+        9.5/0.0/pathlight/Perception/{Fixed overhead depth camera, sensor noise and inpainting; camera height chosen by a rule fixed in advance},
+        0.0/-2.45/pathheavy/Networks/{GG-CNN2 \cite{morrison2020ggcnn} (light) and GR-ConvNet \cite{kumra2020grconvnet} (heavy), original weights; offload = GR-ConvNet on JPEG depth},
+        4.75/-2.45/pathedge/Objects/{6 YCB objects \cite{calli2015ycb} that fit the gripper, 20 placements each, paired across networks},
+        9.5/-2.45/donegreen/Protocol/{Scale chosen on seeds 200--219, rates reported on fresh seeds 300--319; 120 trials per condition}} {
+        \node[draw=\c, very thick, fill=\c!8, rounded corners=4pt, minimum width=4.45cm, minimum height=2.15cm, anchor=north west] at (\x,\y) {};
+        \node[font=\small\bfseries, text=\c!80!black, anchor=north west] at ({\x+0.15},{\y-0.1}) {\h};
+        \node[text width=4.1cm, align=left, anchor=north west] at ({\x+0.15},{\y-0.6}) {\t};
+    }
+\end{tikzpicture}
+
+\vspace{6pt}
+\begin{alertblock}{}
+\small The old simulator welded the object to the gripper on close, so a wrong grasp still delivered the item. With the friction hold, delivery now depends on the grasp the chosen path produces.
+\end{alertblock}
+\end{frame}
+
+% ==============================================================
+\section{Results}
+
+\begin{frame}
+\frametitle{Results -- Where the Energy Goes}
+\centering
+\includegraphics[width=0.97\linewidth,height=0.74\textheight,keepaspectratio]{p0-2-549393a/energy_breakdown.pdf}
+
+\vspace{2pt}
+\begin{alertblock}{}
+\small Inference and radio are at most \textbf{0.12\%} of the energy per delivered item. Base power and arm motion dominate; on the light robot, a GPU kept awake costs 14\%.
+\end{alertblock}
+\src{results/p0-2-549393a/energy\_breakdown.csv}
+\end{frame}
+
+\begin{frame}
+\frametitle{Results -- Measured Grasp Success}
+\centering
+\begin{tikzpicture}[font=\small]
+    \def\barscale{0.075}
+    \foreach \y/\lab/\v/\c in {
+        0.0/Hand-placed grasp/97.5/nextgrey,
+        -1.0/GR-ConvNet (heavy)/76.7/pathheavy,
+        -2.0/GR-ConvNet on JPEG depth (offload)/75.0/pathedge,
+        -3.0/GG-CNN2 (light)/65.8/pathlight} {
+        \node[anchor=east, font=\footnotesize] at (-0.15,\y) {\lab};
+        \fill[\c, rounded corners=2pt] (0,{\y-0.3}) rectangle ({\v*\barscale},{\y+0.3});
+        \node[anchor=west, font=\small\bfseries] at ({\v*\barscale+0.1},\y) {\v\%};
+    }
+    % cited values from the papers
+    \draw[navy, very thick, dashed] ({95.4*\barscale},-0.62) -- ({95.4*\barscale},-1.38);
+    \node[font=\scriptsize, text=navy, anchor=south] at ({95.4*\barscale},-0.62) {cited 95.4\%};
+    \draw[navy, very thick, dashed] ({94*\barscale},-2.62) -- ({94*\barscale},-3.38);
+    \node[font=\scriptsize, text=navy, anchor=north] at ({94*\barscale},-3.38) {cited 94\%};
+    \draw[nextgrey] (0,-3.7) -- ({100*\barscale},-3.7);
+    \foreach \t in {0,25,50,75,100} {
+        \draw[nextgrey] ({\t*\barscale},-3.7) -- ({\t*\barscale},-3.8);
+        \node[font=\tiny, text=nextgrey!70!black, anchor=north] at ({\t*\barscale},-3.8) {\t\%};
+    }
+\end{tikzpicture}
+
+\vspace{4pt}
+\begin{alertblock}{}
+\small Same objects, placements and camera for both networks (120 trials each). Heavy beats light by \textbf{10.8 points} (paired p = 0.041), a gap the cited papers hide. Compressing the offloaded depth to 22 kbit costs nothing measurable. GG-CNN2's confidence barely predicts success (AUC 0.55).
+\end{alertblock}
+\src{results/p1-2-final-ceffbec/}
+\end{frame}
+
+\begin{frame}
+\frametitle{Results -- Items per Shift against the Best Battery-Blind Table}
+\centering
+\includegraphics[width=0.97\linewidth,height=0.7\textheight,keepaspectratio]{p3-2-8633c3d/fig_roles_strip.pdf}
+
+\vspace{2pt}
+\begin{alertblock}{}
+\small On the industrial robot every reasonable policy delivers within about 1\% of the others. On the light robot the thesis rule loses up to 8\%: heavy-local at High battery keeps the GPU awake.
+\end{alertblock}
+\src{results/p0-5-f31f3cf/scenario\_summary.csv (cited grasp success)}
+\end{frame}
+
+\begin{frame}
+\frametitle{Results -- The Battery Bit and the Thesis Rule}
+\centering
+\scriptsize
+\renewcommand{\arraystretch}{1.35}
+\begin{tabular}{l|r r|r r}
+\rowcolor{lshead}
+ & \multicolumn{2}{c|}{\textcolor{lsheadtext}{\textbf{Cited grasp success}}} & \multicolumn{2}{c}{\textcolor{lsheadtext}{\textbf{Measured grasp success}}}\\
+\rowcolor{lshead}
+ & \textcolor{lsheadtext}{\textbf{industrial}} & \textcolor{lsheadtext}{\textbf{light}} & \textcolor{lsheadtext}{\textbf{industrial}} & \textcolor{lsheadtext}{\textbf{light}}\\
+\hline
+Upper bound on the battery bit's value & 0.00\% & 1.60\% & 0.00\% & 2.59\%\\
+\rowcolor{rowalt}
+Best battery-aware vs best battery-blind (max) & +0.19\% & +1.61\% & +0.05\% & +2.17\%\\
+Battery gain $\ge$ 1\% after correction & 0 of 30 & 0 of 30 & 0 of 15 & 0 of 15\\
+\rowcolor{rowalt}
+Thesis rule vs best battery-blind (mean) & $-$0.13\% & $-$3.20\% & $-$0.59\% & $-$2.74\%\\
+Thesis rule, worst scenario & $-$0.80\% & $-$8.15\% & $-$1.71\% & $-$7.23\%\\
+\rowcolor{rowalt}
+Thesis rule tied with the best table & 21 of 30 & 10 of 30 & 7 of 15 & 4 of 15\\
+\end{tabular}
+
+\vspace{8pt}
+\begin{alertblock}{}
+\small Choosing the path from the battery adds \textbf{nothing} on the industrial robot and at most \textbf{about 2\%} on the light robot, in a narrow band of budgets, never significant after correction. A confidence cascade loses 1--6\% at the measured AUC.
+\end{alertblock}
+\src{results/p0-5-f31f3cf (cited), results/p0-5-e5c2dd8 and p1-3-e5c2dd8 (measured)}
+\end{frame}
+
+\begin{frame}
+\frametitle{Results -- Live Link Reading vs Radio Map}
+\centering
+\includegraphics[width=0.85\linewidth,height=0.7\textheight,keepaspectratio]{p0-5-f31f3cf/fig_rq1.pdf}
+
+\vspace{2pt}
+\begin{alertblock}{}
+\small A live link reading gains $-$0.48\% to +0.14\% over a radio map (48 configurations). Above the outage edge every rate uploads a frame in under 0.1 s, so only ``is the link up'' matters.
+\end{alertblock}
+\src{results/p0-5-f31f3cf/rq1.csv}
+\end{frame}
+
+\begin{frame}
+\frametitle{Results -- Predicting the Battery Bit's Value in Advance}
+\begin{columns}[T]
+\begin{column}{0.63\textwidth}
+\centering
+\includegraphics[width=\linewidth,height=0.78\textheight,keepaspectratio]{p2-2b-c6d0eff/fig_part2.pdf}
+\end{column}
+\begin{column}{0.36\textwidth}
+\scriptsize
+\begin{block}{The bound}
+Best time-sharing of two fixed paths over the best single path, from each path's \textbf{speed, power and grasp success}. No rule is simulated. Same structure as the two-mode optimum in voltage scheduling \cite{ishihara1998voltage} and constrained MDPs \cite{altman1999cmdp}.
+\end{block}
+\begin{alertblock}{Validated out of sample}
+0 failures in 136 parameter variants and 56 battery sizes on fresh seeds; rank correlation 0.92 / 0.87.\\[2pt]
+Pays only if the battery covers \textbf{88--100\%} of what the fastest path needs \textbf{and} that path is not also the cheapest per item. Industrial robot: never.
+\end{alertblock}
+\end{column}
+\end{columns}
+\src{results/p2-2b-c6d0eff/}
+\end{frame}
+
+\begin{frame}
+\frametitle{Results -- Sensitivity}
+\centering
+\includegraphics[width=0.97\linewidth,height=0.72\textheight,keepaspectratio]{p2-1-a8db1db/tornado_battery_value.pdf}
+
+\vspace{2pt}
+\begin{alertblock}{}
+\small On the light robot the battery bit's value (1.43\% cited, 2.87\% measured) falls to \textbf{0.00\%} if base power or battery capacity moves by 20\%.
+\end{alertblock}
+\src{results/p2-1-a8db1db/, results/p2-1-e5c2dd8/sensitivity.csv}
+\end{frame}
+
+% ==============================================================
+\section{Conclusion}
+
+\begin{frame}
+\frametitle{Conclusion}
+\centering
+\begin{tikzpicture}[font=\footnotesize]
+    \foreach \y/\c/\h/\t in {
+        0.0/navy/Problem/{Before every pick, a battery-powered warehouse robot arm must choose where its vision runs: heavy local, light local or edge.},
+        -1.15/warnred/Gap/{Battery-aware offloading exists \cite{mao2016dynamic}, but not whether it raises items per shift for mobile manipulators, or when.},
+        -2.3/nowblue/Proposal/{A 2$\times$2 rule over battery and network state, tested against all 81 tables, fixed paths and an oracle.},
+        -3.45/donegreen/Findings/{Battery bit: 0\% industrial, $\le$ 2.2\% light (not significant). Accuracy is the lever (76.7\% vs 65.8\%). A cheap bound predicts when battery-awareness pays.}} {
+        \node[draw=\c, fill=\c, text=white, font=\small\bfseries, rounded corners=3pt, minimum width=2.3cm, minimum height=0.85cm, anchor=west] at (0,\y) {\h};
+        \node[draw=\c, thick, fill=\c!6, rounded corners=3pt, text width=11.4cm, minimum height=0.85cm, align=left, anchor=west] at (2.45,\y) {\t};
+    }
+\end{tikzpicture}
+\vspace{6pt}
+\begin{block}{Next}
+\small Supervisor review of the revised research question; read the two remaining related papers; thesis writing; check the grasp rates and power figures on hardware if a Jetson is available.
+\end{block}
+\end{frame}
+
+% ==============================================================
+\section{Timeline}
+
+\begin{frame}
+\frametitle{Timeline}
+\centering
+\begin{tikzpicture}[font=\scriptsize]
+    \def\mw{1.12}   % width of one month
+    \def\rh{0.62}   % row height
+    % Month header (Aug 2026 -- May 2027)
+    \foreach \m [count=\i from 0] in {Aug,Sep,Oct,Nov,Dec,Jan,Feb,Mar,Apr,May} {
+        \node[font=\scriptsize\bfseries, text=navy] at ({4.3+\i*\mw+\mw/2}, 0.45) {\m};
+        \draw[nextgrey!60] ({4.3+\i*\mw}, 0.2) -- ({4.3+\i*\mw}, {-6*\rh-0.2});
+    }
+    \draw[nextgrey!60] ({4.3+10*\mw}, 0.2) -- ({4.3+10*\mw}, {-6*\rh-0.2});
+    \node[font=\tiny, text=nextgrey] at ({4.3+2.5*\mw}, 0.85) {Semester 3 (2026)};
+    \node[font=\tiny, text=nextgrey] at ({4.3+7.5*\mw}, 0.85) {Semester 4 (2027)};
+    \draw[navy, thick] ({4.3+5*\mw}, 1.0) -- ({4.3+5*\mw}, {-6*\rh-0.2});
+
+    % Tasks: name, start month index, length, colour
+    \foreach \t/\s/\l/\c [count=\r from 0] in {
+        Literature review \& gap/0/2/donegreen,
+        Problem formulation/1/1.5/donegreen,
+        Simulation setup/1.5/1.15/donegreen,
+        Rule-table design \& testing/2.4/1.5/donegreen,
+        Grasp measurement \& evaluation/3.0/0.9/donegreen,
+        Thesis writing \& defence/3.9/6.1/nowblue} {
+        \node[anchor=east, align=right] at (4.15, {-\r*\rh-0.1}) {\t};
+        \node[bar, fill=\c, anchor=west, minimum width={\l*\mw cm}]
+            at ({4.3+\s*\mw}, {-\r*\rh-0.1}) {};
+    }
+
+    % Today marker (28 November)
+    \draw[red!70!black, thick, dashed] ({4.3+3.9*\mw}, 0.2) -- ({4.3+3.9*\mw}, {-6*\rh-0.2})
+        node[below, font=\tiny\bfseries, text=red!70!black] {Today};
+
+    % Legend
+    \begin{scope}[shift={(4.3, {-6*\rh-0.85})}]
+        \fill[donegreen, rounded corners=1pt] (0,0) rectangle (0.35,0.2); \node[anchor=west] at (0.4,0.1) {Completed};
+        \fill[nowblue, rounded corners=1pt] (2.4,0) rectangle (2.75,0.2); \node[anchor=west] at (2.8,0.1) {In progress};
+        \fill[nextgrey, rounded corners=1pt] (4.9,0) rectangle (5.25,0.2); \node[anchor=west] at (5.3,0.1) {Planned};
+    \end{scope}
+\end{tikzpicture}
+\end{frame}
+
+% ==============================================================
+% References (numbered in order of first citation)
+\section{References}
+
+\begin{frame}[allowframebreaks]
+\frametitle{References}
+\fontsize{9.5}{11.5}\selectfont
+\begin{thebibliography}{99}
+
+\bibitem{rappaport2002wireless}
+T.~S.~Rappaport,
+\textit{Wireless Communications: Principles and Practice}, 2nd~ed.
+Upper Saddle River, NJ, USA: Prentice Hall, 2002.
+
+\bibitem{morrison2020ggcnn}
+D.~Morrison, P.~Corke, and J.~Leitner,
+``Learning Robust, Real-Time, Reactive Robotic Grasping,''
+\textit{Int.\ J.\ Robotics Research}, vol.~39, no.~2--3, pp.~183--201, Mar.\ 2020.
+
+\bibitem{shi2016edge}
+W.~Shi, J.~Cao, Q.~Zhang, Y.~Li, and L.~Xu,
+``Edge Computing: Vision and Challenges,''
+\textit{IEEE Internet of Things Journal}, vol.~3, no.~5, pp.~637--646, Oct.\ 2016.
+
+\bibitem{eang2024offloading}
+C.~Eang, S.~Ros, S.~Kang, I.~Song, P.~Tam, S.~Math, and S.~Kim,
+``Offloading Decision and Resource Allocation in Mobile Edge Computing for Cost and Latency Efficiencies in Real-Time IoT,''
+\textit{Electronics}, vol.~13, no.~7, art.~1218, 2024.
+
+\bibitem{zhang2024dvfo}
+Z.~Zhang, Y.~Zhao, H.~Li, C.~Lin, and J.~Liu,
+``DVFO: Learning-Based DVFS for Energy-Efficient Edge-Cloud Collaborative Inference,''
+\textit{IEEE Trans.\ Mobile Comput.}, vol.~23, no.~10, pp.~9042--9060, Oct.\ 2024.
+
+\bibitem{schizas2022tinyml}
+N.~Schizas, A.~Karras, C.~Karras, and S.~Sioutas,
+``TinyML for Ultra-Low Power AI and Large Scale IoT Deployments: A Systematic Review,''
+\textit{Future Internet}, vol.~14, no.~12, art.~363, 2022.
+
+\bibitem{cuervo2010maui}
+E.~Cuervo, A.~Balasubramanian, D.~Cho, A.~Wolman, S.~Saroiu, R.~Chandra, and P.~Bahl,
+``MAUI: Making Smartphones Last Longer with Code Offload,''
+in \textit{Proc.\ ACM Int.\ Conf.\ Mobile Systems, Applications, and Services (MobiSys)}, 2010, doi: 10.1145/1814433.1814441.
+
+\bibitem{kang2017neurosurgeon}
+Y.~Kang, J.~Hauswald, C.~Gao, A.~Rovinski, T.~Mudge, J.~Mars, and L.~Tang,
+``Neurosurgeon: Collaborative Intelligence Between the Cloud and Mobile Edge,''
+in \textit{Proc.\ ACM Int.\ Conf.\ Architectural Support for Programming Languages and Operating Systems (ASPLOS)}, 2017.
+
+\bibitem{ran2018deepdecision}
+X.~Ran, H.~Chen, X.~Zhu, Z.~Liu, and J.~Chen,
+``DeepDecision: A Mobile Deep Learning Framework for Edge Video Analytics,''
+in \textit{Proc.\ IEEE Conf.\ Computer Communications (INFOCOM)}, 2018.
+
+\bibitem{li2020edgent}
+E.~Li, L.~Zeng, Z.~Zhou, and X.~Chen,
+``Edge AI: On-Demand Accelerating Deep Neural Network Inference via Edge Computing,''
+\textit{IEEE Trans.\ Wireless Commun.}, vol.~19, no.~1, pp.~447--457, 2020.
+
+\bibitem{tanwani2019fog}
+A.~K.~Tanwani, N.~Mor, J.~Kubiatowicz, J.~E.~Gonzalez, and K.~Goldberg,
+``A Fog Robotics Approach to Deep Robot Learning: Application to Object Recognition and Grasp Planning in Surface Decluttering,''
+in \textit{Proc.\ IEEE Int.\ Conf.\ Robotics and Automation (ICRA)}, 2019.
+
+\bibitem{ichnowski2023fogros2}
+J.~Ichnowski \textit{et al.},
+``FogROS2: An Adaptive Platform for Cloud and Fog Robotics Using ROS~2,''
+in \textit{Proc.\ IEEE Int.\ Conf.\ Robotics and Automation (ICRA)}, 2023, pp.~5493--5500.
+
+\bibitem{groshev2022edge}
+M.~Groshev, G.~Baldoni, L.~Cominardi, A.~de~la~Oliva, and R.~Gazda,
+``Edge Robotics: Are We Ready? An Experimental Evaluation of Current Vision and Future Directions,''
+\textit{Digital Communications and Networks}, 2022, doi: 10.1016/j.dcan.2022.04.032.
+
+\bibitem{rahman2017motion}
+A.~Rahman, J.~Jin, A.~Cricenti, A.~Rahman, and M.~Panda,
+``Motion and Connectivity Aware Offloading in Cloud Robotics via Genetic Algorithm,''
+in \textit{Proc.\ IEEE Global Communications Conf.\ (GLOBECOM)}, 2017.
+
+\bibitem{wang2021swarm}
+X.~Wang and H.~Guo,
+``Mobility-Aware Computation Offloading for Swarm Robotics using Deep Reinforcement Learning,''
+in \textit{Proc.\ IEEE Consumer Communications \& Networking Conf.\ (CCNC)}, 2021, doi: 10.1109/CCNC49032.2021.9369456.
+
+\bibitem{gao2024hrl}
+W.~Gao, Z.~Yu, L.~Wang, H.~Cui, B.~Guo, and H.~Xiong,
+``Hierarchical Deep Reinforcement Learning for Computation Offloading in Autonomous Multi-Robot Systems,''
+\textit{IEEE Robotics and Automation Letters}, 2024, doi: 10.1109/LRA.2024.3511408.
+
+\bibitem{mao2016dynamic}
+Y.~Mao, J.~Zhang, and K.~B.~Letaief,
+``Dynamic Computation Offloading for Mobile-Edge Computing with Energy Harvesting Devices,''
+\textit{IEEE J.\ Sel.\ Areas Commun.}, vol.~34, no.~12, pp.~3590--3605, Dec.\ 2016.
+
+\bibitem{pohland2026offload}
+S.~Pohland \textit{et al.},
+``Offload or Overload: A Platform Measurement Study of Mobile Robotic Manipulation Workloads,''
+arXiv:2603.18284, 2026.
+
+\bibitem{sun2025rrto}
+Z.~Sun \textit{et al.},
+``RRTO: A High-Performance Transparent Offloading System for Model Inference in Mobile Edge Computing,''
+arXiv:2507.21739, 2025.
+
+\bibitem{chinchali2019offloading}
+S.~Chinchali, A.~Sharma, J.~Harrison, A.~Elhafsi, D.~Kang, E.~Pergament, E.~Cidon, S.~Katti, and M.~Pavone,
+``Network Offloading Policies for Cloud Robotics: a Learning-based Approach,''
+in \textit{Proc.\ Robotics: Science and Systems (RSS)}, Freiburg im Breisgau, Germany, Jun.\ 2019.
+
+\bibitem{kehoe2015cloud}
+B.~Kehoe, S.~Patil, P.~Abbeel, and K.~Goldberg,
+``A Survey of Research on Cloud Robotics and Automation,''
+\textit{IEEE Trans.\ Autom.\ Sci.\ Eng.}, vol.~12, no.~2, pp.~398--409, Apr.\ 2015.
+
+\bibitem{rudin2019stop}
+C.~Rudin,
+``Stop Explaining Black Box Machine Learning Models for High Stakes Decisions and Use Interpretable Models Instead,''
+\textit{Nature Machine Intelligence}, vol.~1, no.~5, pp.~206--215, May 2019.
+
+\bibitem{hellorobot2024stretch}
+Hello Robot,
+``Stretch 3 specifications: 5 hour runtime (light CPU), 2 hour runtime (high CPU).''
+[Online]. Available: \url{https://hello-robot.com}
+
+\bibitem{coumans2016pybullet}
+E.~Coumans and Y.~Bai,
+``PyBullet, a Python Module for Physics Simulation for Games, Robotics and Machine Learning,''
+2016--2021. [Online]. Available: \url{http://pybullet.org}
+
+\bibitem{gpp38901}
+3GPP,
+``Study on channel model for frequencies from 0.5 to 100 GHz,''
+TR 38.901, V16.1.0, 2020.
+
+\bibitem{kumra2020grconvnet}
+S.~Kumra, S.~Joshi, and F.~Sahin,
+``Antipodal Robotic Grasping using Generative Residual Convolutional Neural Network,''
+in \textit{Proc.\ IEEE/RSJ Int.\ Conf.\ Intelligent Robots and Systems (IROS)}, 2020.
+
+\bibitem{gudmundson1991}
+M.~Gudmundson,
+``Correlation model for shadow fading in mobile radio systems,''
+\textit{Electronics Letters}, vol.~27, no.~23, pp.~2145--2146, 1991.
+
+\bibitem{calli2015ycb}
+B.~Calli, A.~Singh, A.~Walsman, S.~Srinivasa, P.~Abbeel, and A.~M.~Dollar,
+``The YCB Object and Model Set: Towards Common Benchmarks for Manipulation Research,''
+in \textit{Proc.\ Int.\ Conf.\ Advanced Robotics (ICAR)}, 2015.
+
+\bibitem{ishihara1998voltage}
+T.~Ishihara and H.~Yasuura,
+``Voltage Scheduling Problem for Dynamically Variable Voltage Processors,''
+in \textit{Proc.\ Int.\ Symp.\ Low Power Electronics and Design (ISLPED)}, 1998.
+
+\bibitem{altman1999cmdp}
+E.~Altman,
+\textit{Constrained Markov Decision Processes}.
+Boca Raton, FL, USA: Chapman \& Hall/CRC, 1999.
+
+\end{thebibliography}
+\end{frame}
+
+% ==============================================================
+
+\begin{frame}
+\centering
+\vspace{1cm}
+{\Huge \textbf{Thank You!}}\\[1cm]
+%{\Large Questions?}\\[0.5cm]
+\rule{0.4\linewidth}{0.4pt}\\[0.5cm]
+{\small  Deepanshu (2522203)}\\
+{\small \textbf{M.Tech CSE, NIT Silchar}}\\[0.2cm]
+\includegraphics[width=0.1\linewidth]{logo.png}
+\end{frame}
+
+\end{document}
