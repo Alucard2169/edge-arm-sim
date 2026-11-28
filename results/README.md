@@ -87,6 +87,10 @@ Protocol fixed in advance (`docs/p1-2_scale_study.md`). Both networks at camera 
 
 Fresh seeds 300-319, camera 0.40 m for both networks (selected in stage 1). YCB: GG-CNN2 65.8%, GR-ConvNet 76.7% (paired p = 0.041), GR-ConvNet on jpeg20 75.0% (no codec significantly worse), oracle 97.5%. jpeg20 frame 21.7 kbit. GG-CNN2 quality AUC 0.55 (0.45-0.66); GR-ConvNet's 0.82. These feed `sim/params.py`. Folder `README.md`.
 
+## p1-2-w19-24eb308 (W19 check, 2026-11-28)
+
+s8's modules with network grasps per path, weld vs friction hold, 4 decisions x 20 cycles. Weld 79/80 delivered whatever the path (13 cycles delivered only because of the weld, p = 0.002); friction 67/80, heavy 90%, light 80%, offload 80% (not significant at n = 20; see p1-2-final). Folder `README.md`.
+
 ## p1-3-a8db1db (P1-3 modelled cascade, 2026-11-28)
 
 `cascade.csv`, `fig_cascade`: cascade vs best table on adversarial objects, as a function of the assumed AUC of the light model's confidence: <= 0 at AUC <= 0.7, +0.3% to +2.2% at AUC 0.9. Conditional on an unmeasured AUC.

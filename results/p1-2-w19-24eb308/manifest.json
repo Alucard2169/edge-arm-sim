@@ -1,0 +1,123 @@
+{
+  "schema": 1,
+  "started_at_utc": "2026-11-28T12:58:55+00:00",
+  "finished_at_utc": "2026-11-28T13:00:03+00:00",
+  "argv": [
+    "/home/gin/edge-arm-sim/scripts/p12_w19_s8.py",
+    "--out",
+    "results/p1-2-w19-24eb308"
+  ],
+  "args": {
+    "out": "results/p1-2-w19-24eb308"
+  },
+  "git": {
+    "commit": "24eb308ff1f812f1d534aa148c5b2089ef446a8d",
+    "branch": "main",
+    "dirty": false,
+    "dirty_files": []
+  },
+  "git_at_end": {
+    "commit": "24eb308ff1f812f1d534aa148c5b2089ef446a8d",
+    "branch": "main",
+    "dirty": false,
+    "dirty_files": []
+  },
+  "python": "3.11.8",
+  "platform": "Linux-7.2.14-arch1-1-x86_64-with-glibc2.44",
+  "packages": {
+    "numpy": "2.4.6",
+    "pybullet": "3.2.7",
+    "pandas": "3.1.1",
+    "PyYAML": "6.0.4",
+    "pytest": "9.2.0"
+  },
+  "csv_fields": [
+    "run_id",
+    "cycle_index",
+    "path",
+    "battery_low",
+    "network_good",
+    "soc_at_decision",
+    "data_rate_mbps",
+    "latency_s",
+    "compute_latency_s",
+    "tx_latency_s",
+    "energy_j",
+    "predicted_success",
+    "physical_delivery",
+    "started_at_s",
+    "finished_at_s",
+    "final_state",
+    "decision_variant",
+    "initial_soc",
+    "basestation_x",
+    "basestation_y",
+    "seed"
+  ],
+  "outputs": [
+    {
+      "path": "results/p1-2-w19-24eb308/cycles.csv",
+      "sha256": "22ffe207dc05e6a55df5054658ae1aaaa7d4e5f73c016ac1e87aeb7cf0c5c2e9",
+      "lines": 161
+    },
+    {
+      "path": "results/p1-2-w19-24eb308/summary.csv",
+      "sha256": "abe022cd19120f3f896aaea22902e363f728a346c0ce3e893cfbd0db441aafc2",
+      "lines": 15
+    }
+  ],
+  "extra": {
+    "seeds": [
+      400,
+      401,
+      402,
+      403,
+      404,
+      405,
+      406,
+      407,
+      408,
+      409,
+      410,
+      411,
+      412,
+      413,
+      414,
+      415,
+      416,
+      417,
+      418,
+      419
+    ],
+    "objects": [
+      "YcbMediumClamp",
+      "YcbScissors",
+      "YcbBanana",
+      "YcbGelatinBox",
+      "YcbStrawberry",
+      "YcbFoamBrick"
+    ],
+    "camera_height": 0.4,
+    "path_networks": {
+      "light-local": [
+        "ggcnn2",
+        null
+      ],
+      "heavy-local": [
+        "grconvnet",
+        null
+      ],
+      "offload": [
+        "grconvnet",
+        "jpeg20"
+      ]
+    },
+    "battery": "BatteryConfig(capacity_j=15, soc_initial=0.5, soc_low_threshold=0.30) as s8",
+    "network": "NetworkConfig(seed=42) as s8",
+    "path_stub_seeds": {
+      "light-local": 1,
+      "heavy-local": 2,
+      "offload": 3
+    }
+  }
+}
