@@ -1,0 +1,171 @@
+{
+  "schema": 1,
+  "started_at_utc": "2026-11-28T07:38:21+00:00",
+  "finished_at_utc": "2026-11-28T07:39:41+00:00",
+  "argv": [
+    "/home/claude/alucard2169/edge-arm-sim/scripts/check_soc_independence.py",
+    "--seeds",
+    "30",
+    "--output",
+    "results/check-soc-independence-3b22bff/report.txt"
+  ],
+  "args": {
+    "seeds": 30,
+    "output": "results/check-soc-independence-3b22bff/report.txt"
+  },
+  "git": {
+    "commit": "3b22bffb9550c1272e8acb2cce46cbac0e78d763",
+    "branch": "main",
+    "dirty": false
+  },
+  "python": "3.13.18",
+  "platform": "Linux-6.18.44-fc-v880-x86_64-with-glibc2.39",
+  "packages": {
+    "numpy": "2.5.5",
+    "pybullet": "3.2.7",
+    "pandas": "3.1.1",
+    "PyYAML": "6.0.4",
+    "pytest": "9.2.0"
+  },
+  "csv_fields": [
+    "run_id",
+    "cycle_index",
+    "path",
+    "battery_low",
+    "network_good",
+    "soc_at_decision",
+    "data_rate_mbps",
+    "latency_s",
+    "compute_latency_s",
+    "tx_latency_s",
+    "energy_j",
+    "predicted_success",
+    "physical_delivery",
+    "started_at_s",
+    "finished_at_s",
+    "final_state",
+    "decision_variant",
+    "initial_soc",
+    "basestation_x",
+    "basestation_y",
+    "seed"
+  ],
+  "outputs": [
+    {
+      "path": "results/check-soc-independence-3b22bff/report.txt",
+      "sha256": "d8d60143e52d7dea1e8587b7298e46e889aa614d6c58e0ff7fd65e764d3f06bd",
+      "lines": 38
+    }
+  ],
+  "extra": {
+    "tables": [
+      "LLLL",
+      "LLLH",
+      "LLLO",
+      "LLHL",
+      "LLHH",
+      "LLHO",
+      "LLOL",
+      "LLOH",
+      "LLOO",
+      "LHLL",
+      "LHLH",
+      "LHLO",
+      "LHHL",
+      "LHHH",
+      "LHHO",
+      "LHOL",
+      "LHOH",
+      "LHOO",
+      "LOLL",
+      "LOLH",
+      "LOLO",
+      "LOHL",
+      "LOHH",
+      "LOHO",
+      "LOOL",
+      "LOOH",
+      "LOOO",
+      "HLLL",
+      "HLLH",
+      "HLLO",
+      "HLHL",
+      "HLHH",
+      "HLHO",
+      "HLOL",
+      "HLOH",
+      "HLOO",
+      "HHLL",
+      "HHLH",
+      "HHLO",
+      "HHHL",
+      "HHHH",
+      "HHHO",
+      "HHOL",
+      "HHOH",
+      "HHOO",
+      "HOLL",
+      "HOLH",
+      "HOLO",
+      "HOHL",
+      "HOHH",
+      "HOHO",
+      "HOOL",
+      "HOOH",
+      "HOOO",
+      "OLLL",
+      "OLLH",
+      "OLLO",
+      "OLHL",
+      "OLHH",
+      "OLHO",
+      "OLOL",
+      "OLOH",
+      "OLOO",
+      "OHLL",
+      "OHLH",
+      "OHLO",
+      "OHHL",
+      "OHHH",
+      "OHHO",
+      "OHOL",
+      "OHOH",
+      "OHOO",
+      "OOLL",
+      "OOLH",
+      "OOLO",
+      "OOHL",
+      "OOHH",
+      "OOHO",
+      "OOOL",
+      "OOOH",
+      "OOOO"
+    ],
+    "basestation_xy": [
+      [
+        0.0,
+        2.0
+      ],
+      [
+        0.0,
+        5.0
+      ],
+      [
+        0.0,
+        10.0
+      ],
+      [
+        0.0,
+        20.0
+      ]
+    ],
+    "sweep_constants": {
+      "SWEEP_BATTERY_CAPACITY_J": 15.0,
+      "SWEEP_SOC_LOW_THRESHOLD": 0.3,
+      "DECISION_AGV_XY": [
+        1.0,
+        0.0
+      ]
+    }
+  }
+}

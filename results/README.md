@@ -25,3 +25,13 @@ python -m scripts.analyze_sweep --input results/baseline-a1581a4/seeds30.csv
 python -m scripts.diag_offload_rates --input results/baseline-a1581a4/seeds30.csv
 xvfb-run -a python -m scripts.s8_adaptive_grasp
 ```
+
+## check-soc-independence-3b22bff (P0-1, 2026-11-28)
+
+Numerical check of Proposition 1 in `docs/objective.md`. All 81 rule tables run to battery depletion with no time limit, under the current model (15 J battery, inference-only energy), 30 seeds, SoC 1.0, four base-station positions.
+
+| File | What it shows |
+| --- | --- |
+| `report.txt`, `report.manifest.json` | In every base-station position the table with the highest mean items per charge has identical High and Low rows, so it ignores the battery bit; the thesis rule HHLO ranks 31st to 46th of 81. The rankings reflect the flawed energy model (W1) and are not results about the rule. |
+
+Command, at `3b22bff`: `python -m scripts.check_soc_independence --seeds 30 --output results/check-soc-independence-3b22bff/report.txt` (28 s for 10 seeds).

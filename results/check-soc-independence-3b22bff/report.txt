@@ -1,0 +1,38 @@
+Items delivered per 15 J charge, run to depletion, 30 seeds, SoC 1.0
+Table code order: (High,Bad) (High,Good) (Low,Bad) (Low,Good)
+
+Base station (0.0, 2.0):
+  OOOO    8225.7 ±   57.0  battery-blind
+  OOLO    8078.1 ±   54.6
+  LOOO    7888.7 ±   63.0
+  LOLO    7748.7 ±   64.6  battery-blind
+  OOHO    6298.8 ±  118.6
+  best table is battery-blind: True
+  rule HHLO: rank 31/81, 1744.9 ± 105.2
+
+Base station (0.0, 5.0):
+  OOOO     639.9 ±   20.4  battery-blind
+  OOLO     614.0 ±   18.1
+  OOOL     583.9 ±   17.7
+  LOOO     574.9 ±   15.4
+  OOLL     569.8 ±   17.1
+  best table is battery-blind: True
+  rule HHLO: rank 46/81, 136.0 ± 10.4
+
+Base station (0.0, 10.0):
+  LLLL     398.6 ±    2.8  battery-blind
+  LLLO     347.5 ±    7.6
+  LLOL     301.1 ±    3.7
+  LLOO     299.0 ±    3.5
+  LLLH     294.6 ±    3.7
+  best table is battery-blind: True
+  rule HHLO: rank 38/81, 57.9 ± 6.5
+
+Base station (0.0, 20.0):
+  LLLL     398.8 ±    2.5  battery-blind
+  LLLO     394.8 ±    3.9
+  LLLH     387.2 ±    9.2
+  LOLL     364.5 ±   20.4
+  LOLO     360.5 ±   19.8  battery-blind
+  best table is battery-blind: True
+  rule HHLO: rank 32/81, 89.7 ± 6.1

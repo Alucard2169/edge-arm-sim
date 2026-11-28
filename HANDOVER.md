@@ -92,6 +92,10 @@ Rule table [code] (`sim/decision.py::_default_rule_table`, keys are `(battery_lo
 
 Thresholds: battery Low below 30% [code] (`BatteryConfig.soc_low_threshold`); the slides say 25%. Network Good at or above 2 Mbps [code] (`NetworkConfig.good_threshold_bps`).
 
+### Objective (decided 2026-11-28, `docs/objective.md`)
+
+Maximise items delivered per 8 h shift, subject to a 95th-percentile perception latency of at most 1.0 s (13 s cycle time at the current 12 s motion time). Items per charge, the handover's first proposal, is a secondary metric only: Proposition 1 in `docs/objective.md` shows that under items per charge the best table never uses the battery bit, and `results/check-soc-independence-3b22bff/` confirms this numerically for all 81 tables. Proposition 2 shows a battery bit can only help when both time and energy are binding (the "marginal" regime). RQ1 to RQ3, hypotheses with falsification criteria, the oracles O1 to O3 and the statistical protocol are in that file.
+
 ### Expected contribution (as claimed)
 
 An interpretable, training-free per-pick placement rule for battery-powered mobile manipulators that beats fixed strategies. No experiment has shown this yet.
@@ -153,8 +157,8 @@ One robot, one access point and one edge server, in a warehouse. The arm stays p
 
 ### Decisions still open
 
-1. The objective function, and the definition of the oracle (W5). This blocks most other work.
-2. Whether the thesis keeps the per-pick framing or moves to GPU power management or the accuracy-versus-stall trade-off. That choice depends on the result of P0-2 (W1).
+1. Decided 2026-11-28: the objective and oracle definitions are in `docs/objective.md`. Oracle implementation is P0-4.
+2. Whether the thesis keeps the per-pick framing or moves to GPU power management or the accuracy-versus-stall trade-off. That choice depends on the result of P0-2 (W1). `docs/objective.md` Section 3 makes the test concrete: any battery effect is bounded by the gap in items per shift between the throughput-best and energy-best policies, which P0-2 must compute first.
 3. Which battery threshold is canonical (25% or 30%).
 4. Which heavy grasp model to use. GR-ConvNet (Kumra et al., IROS 2020) is a candidate; check the reference.
 5. The channel model: correlated shadowing parameters, an 802.11 rate table or traces.
@@ -215,7 +219,7 @@ W1 to W14 come from the critical review. W15 to W27 come from the code audit don
 | Dependencies | W1 |
 | Completion criteria | The sweep logs attempts per item, and the break-even motion power is computed by the simulator and matches the closed-form value. |
 
-### W5. No objective, no oracle, no research questions
+### W5. No objective, no oracle, no research questions (objective, RQs and oracle definitions done in P0-1; oracle implementation pending in P0-4)
 
 | Field | Value |
 | --- | --- |
@@ -948,10 +952,10 @@ Implementation phase (next conversations):
 3. The rule's High/Good cell is dominated under its own model.
 4. Network awareness is ineffective: independent shadowing, a second sample for the upload, a fixed AGV position.
 5. No retries, no motion energy, and success rates set by hand.
-6. No objective, no oracle, no RQs.
+6. Objective, RQs and oracle definitions now exist (`docs/objective.md`); the oracles are not implemented yet (P0-4).
 7. The gap misses Mao et al. 2016 and Pohland et al. 2026.
 8. Seed pairing breaks after the first offload (W27). Tests, pinned dependencies and run manifests now exist (P0-0).
 9. The scene uses primitive shapes, not YCB objects; the README says otherwise.
-10. Open decision: whether the per-pick framing survives P0-2, or the thesis needs reframing.
+10. Open decision: whether the per-pick framing survives P0-2, or the thesis needs reframing. Under the chosen objective a battery effect can exist only in the marginal regime (`docs/objective.md` Proposition 2).
 11. Unknown: the owner's local git state and result files, the location of the presentation source, and hardware availability.
 12. IK tip error of 16 to 70 mm on every arm move (W28). Harmless while grasps use a fixed constraint; it blocks P1-2.
