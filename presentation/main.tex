@@ -70,15 +70,15 @@ Before each pick the robot reads its battery state and link quality and picks on
 \end{frame}
 
 % ------------------------------------------------------------------------- 2
-\begin{frame}{What each path costs (cited or chosen inputs)}
+\begin{frame}{What each path costs (cited, measured or chosen inputs)}
 \scriptsize
-\begin{tabular}{@{}llll@{}}
+\begin{tabular}{@{}lllll@{}}
 \toprule
- & Grasp success & Latency & Source\\
+ & Success, cited & Success, measured (YCB) & Latency & Source\\
 \midrule
-light-local (GG-CNN) & 94\% household / 84\% adversarial & 30 ms & Morrison et al. 2020; latency: choice\\
-heavy-local (GR-ConvNet) & 95.4\% / 93\% & 50--100 ms & Kumra et al. 2020; latency: choice\\
-offload & as heavy & 20 ms + upload + 10 ms & Kumra et al. 2020; RTT: choice\\
+light-local (GG-CNN) & 94\% household / 84\% adversarial & 65.8\% & 30 ms & Morrison et al. 2020; latency: choice\\
+heavy-local (GR-ConvNet) & 95.4\% / 93\% & 76.7\% & 50--100 ms & Kumra et al. 2020; latency: choice\\
+offload & as heavy & 75.0\% (jpeg20, 22 kbit) & 20 ms + upload + 10 ms & Kumra et al. 2020; RTT: choice\\
 \bottomrule
 \end{tabular}
 
@@ -93,7 +93,7 @@ light: Stretch 3-class + AGX Orin & 216 Wh & 43.2 W average; GPU idle 7 W, sleep
 \end{tabular}
 
 \vspace{2mm}
-The two success figures come from different papers and robots: they bracket the gap, they are not a controlled comparison.
+The cited figures come from different papers and robots. The measured figures compare both networks in one simulated cell (next slide).
 \src{docs/parameters.md}
 \end{frame}
 
@@ -219,6 +219,36 @@ thesis rule HHLO ($\theta$ = 30\%, 2 Mbps)
 \end{frame}
 
 % ------------------------------------------------------------------------ 10
+\begin{frame}{Measured grasp success (P1-2)}
+\footnotesize
+\begin{columns}[T]
+\column{0.5\textwidth}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+YCB, 120 trials each & Success & Wilson 95\%\\
+\midrule
+hand-placed grasp & 97.5\% & 92.9--99.1\\
+GR-ConvNet & 76.7\% & 68.3--83.3\\
+GR-ConvNet, jpeg20 depth & 75.0\% & 66.6--81.9\\
+GG-CNN2 & 65.8\% & 57.0--73.7\\
+\bottomrule
+\end{tabular}
+
+\vspace{2mm}
+GR-ConvNet $-$ GG-CNN2: +10.8 points, paired p = 0.041.\\
+GG-CNN2 quality AUC for success: 0.55 (0.45--0.66).
+\column{0.48\textwidth}
+\begin{itemize}
+\item PyBullet cell: 6 cm gripper holding by friction only (calibrated: 96.7\% with hand-placed grasps), fixed overhead camera, six YCB objects that fit.
+\item Camera height chosen per network on separate seeds by a rule fixed in advance.
+\item Compression costs nothing detectable; a jpeg20 frame is 22 kbit.
+\item Input scale matters most: GR-ConvNet scored 45\% with a resized input.
+\end{itemize}
+\end{columns}
+\src{results/p1-2-final-ceffbec/, docs/p1-2\_scale\_study.md}
+\end{frame}
+
+% ------------------------------------------------------------------------ 10
 \begin{frame}{Result: items per shift against the best battery-blind table}
 \centering
 \includegraphics[width=0.95\textwidth]{p3-2-8633c3d/fig_roles_strip.pdf}
@@ -227,23 +257,24 @@ thesis rule HHLO ($\theta$ = 30\%, 2 Mbps)
 
 % ------------------------------------------------------------------------ 11
 \begin{frame}{Result: battery bit and the thesis rule}
-\footnotesize
-\begin{tabular}{@{}lrr@{}}
+\scriptsize
+\begin{tabular}{@{}lrrrr@{}}
 \toprule
- & industrial & light\\
+ & \multicolumn{2}{c}{cited success} & \multicolumn{2}{c}{measured success}\\
+ & industrial & light & industrial & light\\
 \midrule
-Fluid bound on battery-bit value (max over 30 scenarios) & 0.00\% & 1.60\%\\
-Best battery-aware table vs best battery-blind (mean / max) & +0.00\% / +0.19\% & +0.03\% / +1.61\%\\
-Battery gain $\ge$ 1\% after Holm & 0 of 30 & 0 of 30\\
-Rule HHLO vs best battery-blind (mean) & $-$0.13\% & $-$3.20\%\\
-Rule HHLO worst scenario & $-$0.80\% & $-$8.15\%\\
-Rule tied with best default table & 21 of 30 & 10 of 30\\
+Fluid bound on battery-bit value (max) & 0.00\% & 1.60\% & 0.00\% & 2.59\%\\
+Best battery-aware vs best battery-blind (mean / max) & +0.00 / +0.19\% & +0.03 / +1.61\% & $-$0.09 / +0.05\% & +0.13 / +2.17\%\\
+Battery gain $\ge$ 1\% after Holm & 0 of 30 & 0 of 30 & 0 of 15 & 0 of 15\\
+Rule HHLO vs best battery-blind (mean) & $-$0.13\% & $-$3.20\% & $-$0.59\% & $-$2.74\%\\
+Rule HHLO worst scenario & $-$0.80\% & $-$8.15\% & $-$1.71\% & $-$7.23\%\\
+Rule tied with best default table & 21 of 30 & 10 of 30 & 7 of 15 & 4 of 15\\
 \bottomrule
 \end{tabular}
 
 \vspace{2mm}
 The rule loses on the light robot because heavy-local at High battery keeps a 7 W GPU awake in battery-limited shifts.
-\src{results/p0-2-549393a/fast\_lean\_gap.csv, results/p0-5-f31f3cf/summary.txt}
+\src{results/p0-2-549393a, p0-5-f31f3cf (cited); p0-2-e5c2dd8, p0-5-e5c2dd8 (measured)}
 \end{frame}
 
 % ------------------------------------------------------------------------ 12
@@ -266,8 +297,8 @@ Every rate above the outage edge uploads a frame in $<$ 0.1 s, so only ``is the 
 \centering
 \includegraphics[height=0.74\textheight]{p2-1-a8db1db/tornado_battery_value.pdf}
 
-\small Light robot: 1.43\% falls to 0.00\% if base power or capacity moves 20\%.
-\src{results/p2-1-a8db1db/sensitivity.csv}
+\small Light robot: 1.43\% (cited) and 2.87\% (measured) fall to 0.00\% if base power or capacity moves 20\%.
+\src{results/p2-1-a8db1db/sensitivity.csv, results/p2-1-e5c2dd8/sensitivity.csv}
 \end{frame}
 
 % ------------------------------------------------------------------------ 14
@@ -275,10 +306,11 @@ Every rate above the outage edge uploads a frame in $<$ 0.1 s, so only ``is the 
 \small
 \begin{enumerate}
 \item Inference energy is $\le$ 0.12\% of energy per item; baseline power and arm motion dominate.
-\item A battery bit adds nothing on the industrial robot and at most about 1.6\% on the light robot, only in a narrow band of energy budgets (not significant after correction).
+\item A battery bit adds nothing on the industrial robot and at most about 1.6\% (cited success) or 2.2\% (measured) on the light robot, only in a narrow band of energy budgets (not significant after correction).
 \item The thesis rule is near-best on the industrial robot and up to 8\% worse on the light robot.
 \item A live link reading adds nothing over a radio map; network awareness matters only with poor coverage (up to 3.9\%).
-\item Grasp accuracy is the lever: a confidence cascade could add up to 2.2\% if its AUC is 0.9 (modelled, AUC not measured).
+\item Grasp accuracy is the lever. Measured in one simulated cell, the heavy model is 11 points better (76.7\% vs 65.8\%); with measured success the industrial robot should always run it.
+\item A confidence cascade does not pay: the light model's measured AUC is 0.55, and the cascade loses 1--6\%.
 \end{enumerate}
 \src{docs/findings.md}
 \end{frame}
@@ -286,16 +318,16 @@ Every rate above the outage edge uploads a frame in $<$ 0.1 s, so only ``is the 
 % ------------------------------------------------------------------------ 15
 \begin{frame}{Limitations and next steps}
 \small
-\textbf{Limitations:} simulation only; one robot per AP; success rates from two papers; cascade AUC assumed; Lagrangian oracle is not a bound.
+\textbf{Limitations:} simulation only; one robot per AP; measured success belongs to one simulated cell (6 cm gripper, synthetic depth); no measured adversarial set; Lagrangian oracle is not a bound.
 
 \vspace{2mm}
 \textbf{Next:}
 \begin{itemize}
-\item measure grasp success and confidence AUC with GG-CNN and GR-ConvNet on YCB objects (plan written; needs PyTorch)
+\item check the measured grasp rates on hardware or with real sensor depth; test GG-CNN2 at closer camera heights
 \item decide the framing: quantified negative result for battery-aware placement, plus GPU power-gating and accuracy-gated escalation
 \item multi-robot contention on one AP; hardware power measurement if a Jetson is available
 \end{itemize}
-\src{docs/p1-2\_grasp\_measurement\_plan.md}
+\src{docs/findings.md}
 \end{frame}
 
 % ------------------------------------------------------------------------ 16
@@ -307,7 +339,7 @@ Every rate above the outage edge uploads a frame in $<$ 0.1 s, so only ``is the 
 \node[anchor=east] at (0.4,-2) {Problem \& objective}; \gbar{2}{4}{2}{donegreen!70}
 \node[anchor=east] at (0.4,-3) {Simulator \& models}; \gbar{3}{4}{3}{donegreen!70}
 \node[anchor=east] at (0.4,-4) {Evaluation}; \gbar{4}{5}{4}{lightblue!70}
-\node[anchor=east] at (0.4,-5) {Grasp measurement}; \gbar{5}{7}{5}{lightblue!30}
+\node[anchor=east] at (0.4,-5) {Grasp measurement}; \gbar{4}{4}{5}{donegreen!70}
 \node[anchor=east] at (0.4,-6) {Thesis writing \& defence}; \gbar{7}{10}{6}{lightblue!30}
 \draw[warnred, thick] (4.9,0.5) -- (4.9,-6.5) node[below]{28 Nov};
 \end{tikzpicture}
