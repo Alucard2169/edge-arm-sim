@@ -169,7 +169,7 @@ def fig1(df: pd.DataFrame, stem: str):
     ax.plot(xs, xs + PRACTICAL_PT, color=plotting.TEXT2, linewidth=0.8, linestyle="--", label="bound + 1 point")
     ax.set_xlabel("fluid bound (%)")
     ax.set_ylabel("observed battery value (%)")
-    ax.set_title("P2-1 variants (140)", fontsize=9)
+    ax.set_title(f"P2-1 variants ({len(df)})", fontsize=9)
     ax.legend(fontsize=6.5, loc="upper left")
     fig.tight_layout()
     return plotting.save(fig, stem)
@@ -178,17 +178,18 @@ def fig1(df: pd.DataFrame, stem: str):
 def fig2(df: pd.DataFrame, stem: str):
     import matplotlib.pyplot as plt
     plotting.style()
-    fig, axes = plt.subplots(2, 2, figsize=(7.6, 5.0), sharex=True)
+    fig, axes = plt.subplots(2, 2, figsize=(7.6, 5.2))
     for ax, ((prof, obj), g) in zip(axes.ravel(), df.groupby(["profile", "objects"], sort=False)):
+        if prof == "light":            # the balanced zone is rho 0.88-1.0; points outside it are all 0
+            g = g[(g.rho >= 0.85) & (g.rho <= 1.02)]
         g = g.sort_values("rho")
         ax.plot(g.rho, g.bound_pct, color=plotting.SERIES[0], marker="o", ms=3, label="fluid bound")
         ax.errorbar(g.rho, g.gain_pct, yerr=[g.gain_pct - g.gain_lo_pct, g.gain_hi_pct - g.gain_pct],
                     color=plotting.SERIES[1], marker="s", ms=3, linewidth=1, capsize=2, label="observed gain (seeds 30-59)")
         ax.axhline(0, color=plotting.GRID, linewidth=0.8)
-        ax.set_title(f"{prof} / {obj}", fontsize=9)
+        ax.set_title(f"{prof} / {obj}" + (" (zoom: rho 0.85-1.02)" if prof == "light" else ""), fontsize=9)
         ax.set_ylabel("% items per shift")
-    for ax in axes[1]:
-        ax.set_xlabel("rho = battery energy / energy the fastest path needs for the shift")
+    fig.supxlabel("rho = battery energy / energy the fastest path needs for the shift", fontsize=8)
     axes[0, 0].legend(fontsize=6.5)
     fig.tight_layout()
     return plotting.save(fig, stem)
@@ -200,6 +201,8 @@ def fig3(df: pd.DataFrame, stem: str):
     fig, axes = plt.subplots(1, 2, figsize=(7.6, 3.2), sharey=True)
     grid = df[df.real != True]  # noqa: E712
     real = df[df.real == True]  # noqa: E712
+    # Against rho the bound does not depend on the shift length (both budgets scale with T),
+    # so one set of curves serves both shifts.
     for ax, (prof, g) in zip(axes, grid[grid.shift_h == 8.0].groupby("profile", sort=False)):
         for k, (fac, h) in enumerate(g.groupby("factor")):
             ax.plot(h.rho, h.bound_pct, color=plotting.SERIES[k], linewidth=1, label=f"compute x{fac:g}")
@@ -207,7 +210,7 @@ def fig3(df: pd.DataFrame, stem: str):
             rr = real[(real.profile == prof) & (real.factor == 1.0) & (real.shift_h == T_h)]
             ax.scatter(rr.rho, rr.bound_pct, color=plotting.TEXT, marker=mk, s=30, zorder=5,
                        label=f"sourced robot, {T_h:g} h shift")
-        ax.set_title(f"{prof} robot (measured success, 8 h curves)", fontsize=9)
+        ax.set_title(f"{prof} robot (measured success; any shift length)", fontsize=9)
         ax.set_xlabel("rho")
     axes[0].set_ylabel("fluid bound on battery value (%)")
     axes[0].legend(fontsize=6)
