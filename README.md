@@ -1,33 +1,19 @@
 # edge-arm-sim
 
-Simulation environment for the M.Tech thesis:
-**Rule-Based Adaptive Offloading for Energy- and Network-Aware Robotic Arm Manipulation at the Edge.**
+Simulation for the M.Tech thesis on where a battery-powered mobile manipulator should run grasp detection before each pick: a light model on the robot's CPU, a heavy model on its GPU, or the heavy model on an edge server over Wi-Fi. The thesis as first proposed is "Rule-Based Adaptive Offloading for Energy- and Network-Aware Robotic Arm Manipulation at the Edge"; `HANDOVER.md` Section A discusses the title.
 
-An AGV-mounted xArm 6 patrols between bins and performs vision-guided pick-and-place.
-A rule table `D(t) = f(B(t), C(t))` selects among light-local / heavy-local / edge-offload
-execution paths per grasp cycle, based on battery state `B(t)` and channel quality `C(t)`.
+Start with `HANDOVER.md` and `PROGRESS.md`. The objective, research questions and statistical protocol are fixed in `docs/objective.md`; every model parameter and its source is in `docs/parameters.md`; the results are summarised in `docs/findings.md` and indexed in `results/README.md`.
 
-## Phase 4 scope (this repo, current)
+## What is simulated
 
-Build the physical simulation only. No research logic yet.
+Two layers:
 
-Deliverable: **end-to-end grasp demo on a patrolling AGV.**
+1. A PyBullet physics demo (`sim/world.py` ... `sim/grasp.py`, scripts `s1` to `s8`): a kinematic AGV with a UFactory xArm 6 and a parallel-jaw gripper picks objects from bin A and places them in bin B. It shows the control loop with an INFER state; it is not used for the evaluation.
+2. A shift simulator (`sim/shift.py`), physics-free and vectorised, used for every result: 8 h shifts of pick attempts with retries, per-state energy accounting (base, arm motion, inference, radio, add-on GPU), a Wi-Fi uplink with 3GPP indoor-factory path loss, Gudmundson-correlated shadowing and an 802.11ac MCS table (`sim/radio.py`), and policies defined as data (`sim/policies.py`): the 81 two-bit rule tables, threshold variants, a pacing battery bit, a radio-map network bit, a modelled confidence cascade, and a Lagrangian oracle.
 
-Build order (one checkpoint per script under `scripts/`):
+Two robot profiles (`sim/params.py`): "industrial" (MiR250-class base, xArm 6, Jetson Xavier NX) and "light" (Stretch 3-class robot with a Jetson AGX Orin add-on GPU that can sleep).
 
-1. World: PyBullet client, ground, camera
-2. Arm + IK to world-frame target — `scripts/s2_ik_check.py`
-3. AGV patrol along waypoints — `scripts/s3_agv_patrol.py`
-4. Arm mounted on AGV, holds home pose while moving — `scripts/s4_mounted.py`
-5. Scene: two bins + YCB objects — `scripts/s5_scene.py`
-6. Static grasp cycle (AGV parked) — `scripts/s6_static_grasp.py`
-7. Patrol grasp cycle (AGV moves between bins) — `scripts/s7_patrol_grasp.py`
-
-## Out of scope for phase 4
-
-Battery model, network model, D(t) selector, offloading paths, perception model,
-grip-force estimation. All of that is phase 5 and plugs into the tick loop
-defined in `sim/world.py` without touching physics code.
+`scripts/s9_sweep.py` is the original per-cycle sweep with a 15 J battery. It is kept unchanged so `results/baseline-a1581a4/` stays reproducible; do not use it for results.
 
 ## Setup
 
@@ -35,25 +21,37 @@ defined in `sim/world.py` without touching physics code.
 python3 -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt      # or requirements.lock for exact versions
-pytest -q
+pip install matplotlib scipy         # figures and statistics for the P0/P2 scripts
+pytest -q                            # 81 passed, 1 xfailed (legacy W27) at the time of writing
 ```
 
-Tested with Python 3.13.18 on Linux (pybullet 3.2.7 built from source).
-`requirements.lock` holds the exact package versions of that environment.
+Tested with Python 3.13.18 on Linux (pybullet 3.2.7 built from source). `requirements.lock` holds the exact versions of the core packages. Optional YCB objects for the physics scene: `bash scripts/fetch_ycb.sh` (LGPL-2.1 models, about 150 MB, kept out of git).
 
-## Run a checkpoint
+## Reproducing the results
+
+Each script writes a folder with CSVs, figures (PNG and PDF) and a `manifest.json` recording the commit, arguments and package versions. Run from the repository root.
 
 ```bash
-python -m scripts.s2_ik_check
+python -m scripts.p02_energy_model  --out results/p0-2-<hash>            # energy model, closed form, regimes (~30 s)
+python -m scripts.p03_channel       --out results/p0-3-<hash>            # channel model evidence (~10 s)
+python -m scripts.p04_policy_search --out results/p0-4-<hash>            # all policies, tuning seeds (~20 min)
+python -m scripts.p05_main_eval --p04 results/p0-4-<h> --p02 results/p0-2-<h> --out results/p0-5-<hash>
+python -m scripts.p13_cascade   --p04 results/p0-4-<h> --out results/p1-3-<hash>
+python -m scripts.p21_sensitivity --out results/p2-1-<hash>              # one-at-a-time sensitivity (~20 min)
+python -m scripts.closed_form                                            # closed-form check (P2-2)
+python -m scripts.write_parameter_table                                  # regenerate docs/parameters.md
 ```
 
-Each `sX_*` script is self-contained and demonstrates that checkpoint works.
+Physics demos need a display; on a headless machine use `xvfb-run -a python -m scripts.s8_adaptive_grasp`.
 
 ## Layout
 
 ```
-sim/        core modules (one per block on the roadmap)
-configs/    YAML config per module
-scripts/    checkpoint demos, one per build step
-tests/      unit tests
+sim/        physics demo (world, arm, agv, robot, gripper, scene, grasp, multi_cycle)
+            shift simulator (params, radio, policies, shift, experiment, plotting)
+            legacy per-cycle models (battery, network, paths, decision, metrics, outcome)
+scripts/    s1-s8 physics demos; s9 legacy sweep; p02-p21 evaluation pipeline; closed_form
+tests/      pytest suite (pytest.ini limits collection to tests/)
+docs/       objective, parameters, findings, literature and gap, P1-2 plan
+results/    committed result folders with manifests; see results/README.md
 ```
