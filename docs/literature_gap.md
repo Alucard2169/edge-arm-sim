@@ -34,6 +34,8 @@ Proposed: "Battery- and channel-aware offloading without training exists for mob
 
 (Revised 2026-11-28 after the session-3 results: "grasp success" and the prediction clause added; see `docs/objective.md` change log.)
 
+Short version for slides (owner's choice, 2026-11-28; consistent with the full statement above, which stays the reference for the thesis): "A battery-powered mobile robot arm must decide, before every pick, whether to run grasp detection on a large onboard model, a small onboard model, or an edge server, while its battery and Wi-Fi change during the shift. It is not known whether using the battery level in this decision increases the items delivered per shift, or how to predict in advance when it would."
+
 The thesis's results (`docs/findings.md`) change what can be claimed as new: the contribution becomes the quantified answer (when a battery bit can matter, and how much), not a rule that beats the alternatives.
 
 ## 4. Changes to the gap table (slide 10)

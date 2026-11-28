@@ -535,8 +535,8 @@ Chinchali et al.~\cite{chinchali2019offloading} & \no & \yes & \no & \yes \\
 \begin{frame}
 \frametitle{Problem Statement}
 \begin{block}{}
-\small
-Battery-powered mobile manipulators must run grasp detection before every pick, as a large onboard model, a small onboard model, or a large model on an edge server. Where battery and Wi-Fi vary during a shift, each fixed choice has a failure mode: onboard compute can cut a light robot’s runtime from about 5 h to 2 h \cite{hellorobot2024stretch}, the small model misses more grasps, and offloading over a weak link stalls the arm. Existing methods minimize energy without regard to the charge left, or rely on trained policies that cannot be audited, so these robots lack a per-pick placement rule that is both lightweight and verifiable. \textbf{It is also not known whether conditioning placement on battery state increases the items delivered per shift once grasp success and retries are counted, or whether that value can be predicted before a rule is designed.}
+\normalsize
+A battery-powered mobile robot arm must decide, before every pick, whether to run grasp detection on a large onboard model, a small onboard model, or an edge server, while its battery and Wi-Fi change during the shift. It is not known whether using the battery level in this decision increases the items delivered per shift, or how to predict in advance when it would.
 \end{block}
 \vspace{4pt}
 \centering
@@ -1090,11 +1090,6 @@ B.~Kehoe, S.~Patil, P.~Abbeel, and K.~Goldberg,
 C.~Rudin,
 ``Stop Explaining Black Box Machine Learning Models for High Stakes Decisions and Use Interpretable Models Instead,''
 \textit{Nature Machine Intelligence}, vol.~1, no.~5, pp.~206--215, May 2019.
-
-\bibitem{hellorobot2024stretch}
-Hello Robot,
-``Stretch 3 specifications: 5 hour runtime (light CPU), 2 hour runtime (high CPU).''
-[Online]. Available: \url{https://hello-robot.com}
 
 \bibitem{coumans2016pybullet}
 E.~Coumans and Y.~Bai,
