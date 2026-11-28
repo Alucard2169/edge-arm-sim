@@ -67,12 +67,14 @@ RQ1 (network). Does choosing the path from the measured link state increase item
 - Against H1: no gain at any tested ρ, or a gain that does not increase with ρ.
 - Already observed [observed], `results/baseline-a1581a4/seeds30_offload_rates.txt` and the check in Section 3: with the current independent shadowing, the reading does not predict the upload at a fixed distance, and at base station (0,5) always-offload has the highest mean of all 81 tables, though the next table (OOLO) is within its confidence interval. This is the ρ = 0 end of H1.
 
-RQ2 (battery). In which regimes of Proposition 2 does conditioning on battery state increase items per shift over battery-blind policies, and by how much?
+RQ2 (battery). In which regimes of Proposition 2 does conditioning on battery state increase items per shift over battery-blind policies, by how much, and does the fluid mix bound, computed from fixed-path rates alone, predict that gain? (The last clause was added on 2026-11-28 after the P0-5 and P1-2 results; see the change log.)
 
 - Comparators: the best battery-blind table per scenario (O1 restricted to battery-blind tables), the best single battery-blind table across all scenarios, and the fluid mix O3.
 - H2a: in regimes 1 and 2, no battery-conditioned table beats the best battery-blind table for that scenario by more than the practical-significance threshold (Section 6).
 - H2b: in regime 3, the best battery-conditioned table beats the best battery-blind table for that scenario, and a pacing bit gets closer to O3 than a fixed SoC threshold does.
 - Against H2b: no significant gain in any regime-3 scenario, or a pacing bit that does no better than a fixed threshold.
+- H2c (added 2026-11-28, after the results): the fluid mix bound O3 predicts the battery bit's value. (i) No scenario's observed battery-aware gain exceeds its bound by more than the practical threshold (1 point); (ii) every scenario with a gain of at least 1% has a bound of at least 1%. Tested on scenarios the bound has not been compared with before, by the protocol in `docs/p22_bound_validation.md`; the check on the 90 P0-5 scenarios that motivated H2c is exploratory.
+- Against H2c: any tested scenario where (i) or (ii) fails.
 
 RQ3 (cost of interpretability). How much of the clairvoyant oracle's gain over the best fixed path does a 2-bit rule table capture, and how much more do richer policies capture?
 
@@ -148,4 +150,5 @@ Computation check:
 
 | Date | Change |
 | --- | --- |
+| 2026-11-28 | RQ2 extended and H2c added, after the P0-5 (session 3) and P1-2 results, at the owner's request: the thesis keeps its title and problem statement, and adds the question whether the value of battery-aware placement can be predicted before a policy is designed. An exploratory check on the 90 P0-5 scenarios motivated it (bound 0 in 82 scenarios with observed gains of at most 0.26%; both clear gains flagged; Spearman 0.90 where the bound is positive). H2c is tested on new scenarios (`docs/p22_bound_validation.md`); H1-H3 are unchanged. |
 | 2026-11-28 | First version. Owner chose the objective and the 13 s cycle-time cap; the cap is written as a 1.0 s perception-latency cap, equivalent at the current 12 s motion time. Primary metric changed from items per charge (as proposed in the handover) to items per shift, because of Proposition 1. |

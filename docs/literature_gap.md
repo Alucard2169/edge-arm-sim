@@ -30,7 +30,9 @@ Written 2026-11-28. Every claim below was checked against the source named, in t
 
 Old (slide 10): "No existing work lets a mobile, battery-powered robot choose where to run its vision before every pick using remaining battery and network together, with a simple, explainable rule."
 
-Proposed: "Battery- and channel-aware offloading without training exists for mobile and energy-harvesting devices (Mao et al. 2016), and robot offloading work either learns opaque policies (Chinchali et al. 2019) or measures workloads without a placement policy (Pohland et al. 2026). It is not known whether conditioning perception placement on battery state changes how many items a battery-powered mobile manipulator delivers per shift, once arm motion, base power, retries and the wireless channel are charged at measured or cited values. This thesis answers that question for two robot classes and bounds the value of a battery bit analytically."
+Proposed: "Battery- and channel-aware offloading without training exists for mobile and energy-harvesting devices (Mao et al. 2016), and robot offloading work either learns opaque policies (Chinchali et al. 2019) or measures workloads without a placement policy (Pohland et al. 2026). It is not known whether conditioning perception placement on battery state changes how many items a battery-powered mobile manipulator delivers per shift, once arm motion, base power, retries, grasp success and the wireless channel are charged at measured or cited values, nor whether the value of such conditioning can be predicted from platform parameters before a placement policy is designed. This thesis answers that question for two robot classes, bounds the value of a battery bit analytically, and tests whether the bound predicts it."
+
+(Revised 2026-11-28 after the session-3 results: "grasp success" and the prediction clause added; see `docs/objective.md` change log.)
 
 The thesis's results (`docs/findings.md`) change what can be claimed as new: the contribution becomes the quantified answer (when a battery bit can matter, and how much), not a rule that beats the alternatives.
 
