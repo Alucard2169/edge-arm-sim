@@ -1,0 +1,27 @@
+P3-3: design chart, fluid bound across robots (env mid-ap)
+
+                     label    compute   objects            fastest_path              leanest_path  peak_bound_pct  zone_lo_rho  zone_hi_rho  rho_real_8h  bound_real_8h_pct  rho_real_4h  bound_real_4h_pct
+     Hello Robot Stretch 3 integrated  measured                    HHHH                      HHHH           0.000          NaN          NaN        0.571                0.0        1.142                0.0
+     Hello Robot Stretch 3 integrated household HOHO net=reading@10Mbps   HOHO net=reading@10Mbps           0.000          NaN          NaN        0.571                0.0        1.143                0.0
+     Hello Robot Stretch 3     add-on  measured                    HHHH                      OOOO           1.564         0.92         0.99        0.537                0.0        1.074                0.0
+     Hello Robot Stretch 3     add-on household                    HHHH LOLO net=reading@0.42Mbps           0.067          NaN          NaN        0.537                0.0        1.074                0.0
+     Hello Robot Stretch 4 integrated  measured                    HHHH                      HHHH           0.000          NaN          NaN        0.940                0.0        1.880                0.0
+     Hello Robot Stretch 4 integrated household HOHO net=reading@10Mbps   HOHO net=reading@10Mbps           0.000          NaN          NaN        0.941                0.0        1.881                0.0
+     Hello Robot Stretch 4     add-on  measured                    HHHH                      OOOO           1.429         0.94         0.99        0.901                0.0        1.801                0.0
+     Hello Robot Stretch 4     add-on household                    HHHH LOLO net=reading@0.42Mbps           0.064          NaN          NaN        0.901                0.0        1.801                0.0
+     PAL TIAGo (1 battery) integrated  measured                    HHHH                      HHHH           0.000          NaN          NaN        0.548                0.0        1.097                0.0
+     PAL TIAGo (1 battery) integrated household HOHO net=reading@10Mbps   HOHO net=reading@10Mbps           0.000          NaN          NaN        0.549                0.0        1.097                0.0
+     PAL TIAGo (1 battery)     add-on  measured                    HHHH                      OOOO           0.806         0.98         0.98        0.539                0.0        1.077                0.0
+     PAL TIAGo (1 battery)     add-on household                    HHHH LOLO net=reading@0.42Mbps           0.053          NaN          NaN        0.539                0.0        1.077                0.0
+Boston Dynamics Spot + Arm integrated  measured                    HHHH                      HHHH           0.000          NaN          NaN        0.185                0.0        0.371                0.0
+Boston Dynamics Spot + Arm integrated household HOHO net=reading@10Mbps   HOHO net=reading@10Mbps           0.000          NaN          NaN        0.186                0.0        0.371                0.0
+Boston Dynamics Spot + Arm     add-on  measured                    HHHH                      HHHH           0.000          NaN          NaN        0.184                0.0        0.368                0.0
+Boston Dynamics Spot + Arm     add-on household                    HHHH LOLO net=reading@0.42Mbps           0.026          NaN          NaN        0.184                0.0        0.368                0.0
+  MiR250 + UFactory xArm 6 integrated  measured                    HHHH                      HHHH           0.000          NaN          NaN        0.696                0.0        1.393                0.0
+  MiR250 + UFactory xArm 6 integrated household HOHO net=reading@10Mbps   HOHO net=reading@10Mbps           0.000          NaN          NaN        0.720                0.0        1.440                0.0
+  MiR250 + UFactory xArm 6     add-on  measured                    HHHH HOHO net=reading@0.42Mbps           0.063          NaN          NaN        0.688                0.0        1.375                0.0
+  MiR250 + UFactory xArm 6     add-on household                    HHHH LOLO net=reading@0.42Mbps           0.041          NaN          NaN        0.712                0.0        1.423                0.0
+      MiR250 + Kinova Gen3 integrated  measured                    HHHH                      HHHH           0.000          NaN          NaN        1.198                0.0        2.396                0.0
+      MiR250 + Kinova Gen3 integrated household HOHO net=reading@10Mbps   HOHO net=reading@10Mbps           0.000          NaN          NaN        1.211                0.0        2.423                0.0
+      MiR250 + Kinova Gen3     add-on  measured                    HHHH                      OOOO           0.847         0.98         0.98        1.175                0.0        2.350                0.0
+      MiR250 + Kinova Gen3     add-on household                    HHHH LOLO net=reading@0.42Mbps           0.054          NaN          NaN        1.188                0.0        2.375                0.0

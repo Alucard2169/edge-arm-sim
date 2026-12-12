@@ -1,0 +1,18 @@
+P3-5: deployment rule v2 vs today's practice (measured success), seeds 60-89
+
+industrial robot; rule v2: HHHH
+  rule meets the 1 s cap (p95) in 75/75 scenarios
+  vs always offload             median  +2.41%  range  +1.58% ..  +5.04%  | baseline meets cap in 60/75
+  vs always heavy-local         median  +0.00%  range  +0.00% ..  +0.00%  | baseline meets cap in 75/75
+  vs always light-local         median +12.33%  range +11.70% .. +14.11%  | baseline meets cap in 75/75
+  vs battery-first rule HHLO    median  +0.64%  range  +0.02% ..  +1.83%  | baseline meets cap in 75/75
+  vs best table (tuned)         median  +0.00%  range  -0.01% ..  +0.26%  | baseline meets cap in 75/75
+
+light robot; rule v2: HHHH, LOLO net=map@0.42Mbps
+  rule meets the 1 s cap (p95) in 75/75 scenarios
+  vs always offload             median  +0.13%  range  -0.07% ..  +5.22%  | baseline meets cap in 60/75
+  vs always heavy-local         median  +2.87%  range  +0.00% .. +11.33%  | baseline meets cap in 75/75
+  vs always light-local         median  +9.86%  range  +7.27% .. +12.64%  | baseline meets cap in 75/75
+  vs battery-first rule HHLO    median  +0.95%  range  -1.95% ..  +7.59%  | baseline meets cap in 75/75
+  vs best table (tuned)         median  +0.00%  range  -1.95% ..  +0.89%  | baseline meets cap in 75/75
+

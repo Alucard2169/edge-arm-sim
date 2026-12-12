@@ -1,0 +1,901 @@
+channel,profile,env,shift_h,soc0,policy,policy_id,items,over_cap_share,meets_cap,rule_gain_pct,rule_gain_ci_pct
+3gpp-inf,industrial,end-ap,8.0,1.0,deployment rule,HHHH,840.3333333333334,0.0,True,0.0,0.0
+3gpp-inf,industrial,end-ap,8.0,1.0,always offload,OOOO,799.1666666666666,0.2366599890730286,False,5.151199165797705,0.9174221679641048
+3gpp-inf,industrial,end-ap,8.0,1.0,always heavy-local,HHHH,840.3333333333334,0.0,True,0.0,0.0
+3gpp-inf,industrial,end-ap,8.0,1.0,always light-local,LLLL,738.0,0.0,True,13.866305329719962,1.0635204720401865
+3gpp-inf,industrial,end-ap,8.0,1.0,battery-first rule HHLO,HHLO bat=soc@0.3 net=reading@2Mbps,826.8666666666667,0.017450153257867744,True,1.6286382326856406,0.4721065890954902
+3gpp-inf,industrial,end-ap,8.0,1.0,best table (tuned),HHHH,840.3333333333334,0.0,True,0.0,0.0
+3gpp-inf,industrial,end-ap,6.0,1.0,deployment rule,HHHH,840.3333333333334,0.0,True,0.0,0.0
+3gpp-inf,industrial,end-ap,6.0,1.0,always offload,OOOO,798.8333333333334,0.23815306153425822,False,5.19507615272272,0.9636704601647464
+3gpp-inf,industrial,end-ap,6.0,1.0,always heavy-local,HHHH,840.3333333333334,0.0,True,0.0,0.0
+3gpp-inf,industrial,end-ap,6.0,1.0,always light-local,LLLL,738.0,0.0,True,13.866305329719962,1.0635204720401865
+3gpp-inf,industrial,end-ap,6.0,1.0,battery-first rule HHLO,HHLO bat=soc@0.3 net=reading@2Mbps,826.2666666666667,0.017571545628357256,True,1.702436662901404,0.46344974345051704
+3gpp-inf,industrial,end-ap,6.0,1.0,best table (tuned),HHHH,840.3333333333334,0.0,True,0.0,0.0
+3gpp-inf,industrial,end-ap,4.5,1.0,deployment rule,HHHH,679.3,0.0,True,0.0,0.0
+3gpp-inf,industrial,end-ap,4.5,1.0,always offload,OOOO,649.5333333333333,0.2356250703274446,False,4.582777378630812,1.0400288443388814
+3gpp-inf,industrial,end-ap,4.5,1.0,always heavy-local,HHHH,679.3,0.0,True,0.0,0.0
+3gpp-inf,industrial,end-ap,4.5,1.0,always light-local,LLLL,609.1666666666666,0.0,True,11.512995896032834,0.9758301527326031
+3gpp-inf,industrial,end-ap,4.5,1.0,battery-first rule HHLO,HHLO bat=soc@0.3 net=reading@2Mbps,676.0,0.007743487576589107,True,0.4881656804733728,0.3308377476321751
+3gpp-inf,industrial,end-ap,4.5,1.0,best table (tuned),HHHH,679.3,0.0,True,0.0,0.0
+3gpp-inf,industrial,end-ap,4.0,1.0,deployment rule,HHHH,605.0333333333333,0.0,True,0.0,0.0
+3gpp-inf,industrial,end-ap,4.0,1.0,always offload,OOOO,576.8666666666667,0.23892498523331365,False,4.882699641742748,1.0660770138720803
+3gpp-inf,industrial,end-ap,4.0,1.0,always heavy-local,HHHH,605.0333333333333,0.0,True,0.0,0.0
+3gpp-inf,industrial,end-ap,4.0,1.0,always light-local,LLLL,541.6,0.0,True,11.712210733628753,0.9663643089784704
+3gpp-inf,industrial,end-ap,4.0,1.0,battery-first rule HHLO,HHLO bat=soc@0.3 net=reading@2Mbps,604.9,0.0005934718100890207,True,0.022042210833746627,0.1363408282360986
+3gpp-inf,industrial,end-ap,4.0,1.0,best table (tuned),HHLH bat=soc@0.3 net=reading@10Mbps,604.8,0.0,True,0.038580246913580245,0.052995507697831644
+3gpp-inf,industrial,end-ap,2.0,0.5,deployment rule,HHHH,303.6666666666667,0.0,True,0.0,0.0
+3gpp-inf,industrial,end-ap,2.0,0.5,always offload,OOOO,288.1333333333333,0.24064396493594067,False,5.391022674687645,1.3492529565497426
+3gpp-inf,industrial,end-ap,2.0,0.5,always heavy-local,HHHH,303.6666666666667,0.0,True,0.0,0.0
+3gpp-inf,industrial,end-ap,2.0,0.5,always light-local,LLLL,269.7,0.0,True,12.594240514151528,1.238613922438542
+3gpp-inf,industrial,end-ap,2.0,0.5,battery-first rule HHLO,HHLO bat=soc@0.3 net=reading@2Mbps,298.06666666666666,0.025854808826006402,True,1.87877432341758,0.9197638039922529
+3gpp-inf,industrial,end-ap,2.0,0.5,best table (tuned),HHHH,303.6666666666667,0.0,True,0.0,0.0
+3gpp-inf,industrial,mid-ap,8.0,1.0,deployment rule,HHHH,840.3333333333334,0.0,True,0.0,0.0
+3gpp-inf,industrial,mid-ap,8.0,1.0,always offload,OOOO,822.8666666666667,0.02313188809494974,True,2.1226606173539655,0.718462751132898
+3gpp-inf,industrial,mid-ap,8.0,1.0,always heavy-local,HHHH,840.3333333333334,0.0,True,0.0,0.0
+3gpp-inf,industrial,mid-ap,8.0,1.0,always light-local,LLLL,738.0,0.0,True,13.866305329719962,1.0635204720401865
+3gpp-inf,industrial,mid-ap,8.0,1.0,battery-first rule HHLO,HHLO bat=soc@0.3 net=reading@2Mbps,834.9,0.003099361896080219,True,0.6507765401046034,0.44719770068074405
+3gpp-inf,industrial,mid-ap,8.0,1.0,best table (tuned),HHHH,840.3333333333334,0.0,True,0.0,0.0
+3gpp-inf,industrial,mid-ap,6.0,1.0,deployment rule,HHHH,840.3333333333334,0.0,True,0.0,0.0
+3gpp-inf,industrial,mid-ap,6.0,1.0,always offload,OOOO,822.8666666666667,0.022950224052319244,True,2.1226606173539655,0.7254459526448348
+3gpp-inf,industrial,mid-ap,6.0,1.0,always heavy-local,HHHH,840.3333333333334,0.0,True,0.0,0.0
+3gpp-inf,industrial,mid-ap,6.0,1.0,always light-local,LLLL,738.0,0.0,True,13.866305329719962,1.0635204720401865
+3gpp-inf,industrial,mid-ap,6.0,1.0,battery-first rule HHLO,HHLO bat=soc@0.3 net=reading@2Mbps,835.2333333333333,0.0033426522426157775,True,0.6106078141836612,0.4472761184242605
+3gpp-inf,industrial,mid-ap,6.0,1.0,best table (tuned),HHHH,840.3333333333334,0.0,True,0.0,0.0
+3gpp-inf,industrial,mid-ap,4.5,1.0,deployment rule,HHHH,679.3,0.0,True,0.0,0.0
+3gpp-inf,industrial,mid-ap,4.5,1.0,always offload,OOOO,669.0333333333333,0.022648408641468602,True,1.5345523391958549,0.7282900479097405
+3gpp-inf,industrial,mid-ap,4.5,1.0,always heavy-local,HHHH,679.3,0.0,True,0.0,0.0
+3gpp-inf,industrial,mid-ap,4.5,1.0,always light-local,LLLL,609.1666666666666,0.0,True,11.512995896032834,0.9758301527326031
+3gpp-inf,industrial,mid-ap,4.5,1.0,battery-first rule HHLO,HHLO bat=soc@0.3 net=reading@2Mbps,678.7333333333333,0.0015051173991571343,True,0.08348885178273253,0.2917156643627959
+3gpp-inf,industrial,mid-ap,4.5,1.0,best table (tuned),HHHH,679.3,0.0,True,0.0,0.0
+3gpp-inf,industrial,mid-ap,4.0,1.0,deployment rule,HHHH,605.0333333333333,0.0,True,0.0,0.0
+3gpp-inf,industrial,mid-ap,4.0,1.0,always offload,OOOO,595.1333333333333,0.02279979845482029,True,1.663492774728352,0.7589083625904212
+3gpp-inf,industrial,mid-ap,4.0,1.0,always heavy-local,HHHH,605.0333333333333,0.0,True,0.0,0.0
+3gpp-inf,industrial,mid-ap,4.0,1.0,always light-local,LLLL,541.6,0.0,True,11.712210733628753,0.9663643089784704
+3gpp-inf,industrial,mid-ap,4.0,1.0,battery-first rule HHLO,HHLO bat=soc@0.3 net=reading@2Mbps,605.0333333333333,0.00046627951337374423,True,0.0,0.1365674883582202
+3gpp-inf,industrial,mid-ap,4.0,1.0,best table (tuned),HHHH,605.0333333333333,0.0,True,0.0,0.0
+3gpp-inf,industrial,mid-ap,2.0,0.5,deployment rule,HHHH,303.6666666666667,0.0,True,0.0,0.0
+3gpp-inf,industrial,mid-ap,2.0,0.5,always offload,OOOO,297.5,0.02432477772185875,True,2.0728291316526612,1.0782495358841238
+3gpp-inf,industrial,mid-ap,2.0,0.5,always heavy-local,HHHH,303.6666666666667,0.0,True,0.0,0.0
+3gpp-inf,industrial,mid-ap,2.0,0.5,always light-local,LLLL,269.7,0.0,True,12.594240514151528,1.238613922438542
+3gpp-inf,industrial,mid-ap,2.0,0.5,battery-first rule HHLO,HHLO bat=soc@0.3 net=reading@2Mbps,302.0,0.004394489985633398,True,0.5518763796909493,0.7313701074474741
+3gpp-inf,industrial,mid-ap,2.0,0.5,best table (tuned),HHHH,303.6666666666667,0.0,True,0.0,0.0
+3gpp-inf,industrial,two-ap,8.0,1.0,deployment rule,HHHH,840.3333333333334,0.0,True,0.0,0.0
+3gpp-inf,industrial,two-ap,8.0,1.0,always offload,OOOO,825.0,0.0048737664224738145,True,1.8585858585858588,0.7043354234191932
+3gpp-inf,industrial,two-ap,8.0,1.0,always heavy-local,HHHH,840.3333333333334,0.0,True,0.0,0.0
+3gpp-inf,industrial,two-ap,8.0,1.0,always light-local,LLLL,738.0,0.0,True,13.866305329719962,1.0635204720401865
+3gpp-inf,industrial,two-ap,8.0,1.0,battery-first rule HHLO,HHLO bat=soc@0.3 net=reading@2Mbps,836.0666666666667,0.0012157685176742347,True,0.5103261302926402,0.4743941686732014
+3gpp-inf,industrial,two-ap,8.0,1.0,best table (tuned),HHHH,840.3333333333334,0.0,True,0.0,0.0
+3gpp-inf,industrial,two-ap,6.0,1.0,deployment rule,HHHH,840.3333333333334,0.0,True,0.0,0.0
+3gpp-inf,industrial,two-ap,6.0,1.0,always offload,OOOO,824.8666666666667,0.004722550177095631,True,1.875050513214257,0.7056920314518825
+3gpp-inf,industrial,two-ap,6.0,1.0,always heavy-local,HHHH,840.3333333333334,0.0,True,0.0,0.0
+3gpp-inf,industrial,two-ap,6.0,1.0,always light-local,LLLL,738.0,0.0,True,13.866305329719962,1.0635204720401865
+3gpp-inf,industrial,two-ap,6.0,1.0,battery-first rule HHLO,HHLO bat=soc@0.3 net=reading@2Mbps,836.0,0.0011244491718583802,True,0.518341307814992,0.46482245198631406
+3gpp-inf,industrial,two-ap,6.0,1.0,best table (tuned),OHHH bat=soc@0.3 net=reading@10Mbps,840.1666666666666,0.0022218164110056004,True,0.0198373338623289,0.18822974948641252
+3gpp-inf,industrial,two-ap,4.5,1.0,deployment rule,HHHH,679.3,0.0,True,0.0,0.0
+3gpp-inf,industrial,two-ap,4.5,1.0,always offload,OOOO,670.7,0.004549522673031026,True,1.282242433278664,0.6858666689262862
+3gpp-inf,industrial,two-ap,4.5,1.0,always heavy-local,HHHH,679.3,0.0,True,0.0,0.0
+3gpp-inf,industrial,two-ap,4.5,1.0,always light-local,LLLL,609.1666666666666,0.0,True,11.512995896032834,0.9758301527326031
+3gpp-inf,industrial,two-ap,4.5,1.0,battery-first rule HHLO,HHLO bat=soc@0.3 net=reading@2Mbps,678.8333333333334,0.0004139228598306679,True,0.06874539651362631,0.2895364361335118
+3gpp-inf,industrial,two-ap,4.5,1.0,best table (tuned),HHOH bat=soc@0.3 net=reading@0.42Mbps,679.2333333333333,0.00022593764121102577,True,0.009814987485890955,0.03801451897103834
+3gpp-inf,industrial,two-ap,4.0,1.0,deployment rule,HHHH,605.0333333333333,0.0,True,0.0,0.0
+3gpp-inf,industrial,two-ap,4.0,1.0,always offload,OOOO,596.3666666666667,0.004825647266165918,True,1.453244648147113,0.7537573566534344
+3gpp-inf,industrial,two-ap,4.0,1.0,always heavy-local,HHHH,605.0333333333333,0.0,True,0.0,0.0
+3gpp-inf,industrial,two-ap,4.0,1.0,always light-local,LLLL,541.6,0.0,True,11.712210733628753,0.9663643089784704
+3gpp-inf,industrial,two-ap,4.0,1.0,battery-first rule HHLO,HHLO bat=soc@0.3 net=reading@2Mbps,605.0,8.477809334068077e-05,True,0.005509641873278237,0.13314974484114064
+3gpp-inf,industrial,two-ap,4.0,1.0,best table (tuned),OHOO bat=soc@0.3 net=reading@10Mbps,604.2666666666667,0.0038557688233549427,True,0.1268755516328332,0.16603803449373872
+3gpp-inf,industrial,two-ap,2.0,0.5,deployment rule,HHHH,303.6666666666667,0.0,True,0.0,0.0
+3gpp-inf,industrial,two-ap,2.0,0.5,always offload,OOOO,298.3666666666667,0.004863323830286768,True,1.7763378393475588,1.068600700745907
+3gpp-inf,industrial,two-ap,2.0,0.5,always heavy-local,HHHH,303.6666666666667,0.0,True,0.0,0.0
+3gpp-inf,industrial,two-ap,2.0,0.5,always light-local,LLLL,269.7,0.0,True,12.594240514151528,1.238613922438542
+3gpp-inf,industrial,two-ap,2.0,0.5,battery-first rule HHLO,HHLO bat=soc@0.3 net=reading@2Mbps,302.1666666666667,0.0014367816091954023,True,0.4964147821290678,0.7108179526849024
+3gpp-inf,industrial,two-ap,2.0,0.5,best table (tuned),OHHH bat=soc@0.3 net=reading@10Mbps,303.3666666666667,0.0019501441410886891,True,0.09889023184265465,0.2965218155003216
+3gpp-inf,light,end-ap,8.0,1.0,deployment rule,LOLO net=map@0.42Mbps,704.6666666666666,0.046453597675611004,True,0.0,0.0
+3gpp-inf,light,end-ap,8.0,1.0,always offload,OOOO,701.0,0.23657625242181013,False,0.5230622919638611,0.33407487103633415
+3gpp-inf,light,end-ap,8.0,1.0,always heavy-local,HHHH,650.6666666666666,0.0011804052724768838,True,8.299180327868854,1.016251895107896
+3gpp-inf,light,end-ap,8.0,1.0,always light-local,LLLL,659.1333333333333,0.0,True,6.908061090320623,0.7304639061680791
+3gpp-inf,light,end-ap,8.0,1.0,battery-first rule HHLO,HHLO bat=soc@0.3 net=reading@2Mbps,665.8333333333334,0.020814513700692563,True,5.832290362953692,0.791885191777898
+3gpp-inf,light,end-ap,8.0,1.0,best table (tuned),LOLO net=reading@10Mbps,699.0333333333333,0.014613423959218351,True,0.805874779457346,0.38147296029060734
+3gpp-inf,light,end-ap,6.0,1.0,deployment rule,LOLO net=map@0.42Mbps,704.7,0.04658873393491933,True,0.0,0.0
+3gpp-inf,light,end-ap,6.0,1.0,always offload,OOOO,701.1,0.23796671165092217,False,0.5134788189987163,0.27784080162596886
+3gpp-inf,light,end-ap,6.0,1.0,always heavy-local,HHHH,650.6666666666666,0.0011804517195246715,True,8.304303278688524,1.030068943066042
+3gpp-inf,light,end-ap,6.0,1.0,always light-local,LLLL,659.1333333333333,0.0,True,6.913118236067564,0.7681189033674714
+3gpp-inf,light,end-ap,6.0,1.0,battery-first rule HHLO,HHLO bat=soc@0.3 net=reading@2Mbps,664.9333333333333,0.020733772342427095,True,5.980549428514137,0.8516215540074866
+3gpp-inf,light,end-ap,6.0,1.0,best table (tuned),LOLO net=reading@10Mbps,697.8666666666667,0.015009508285791904,True,0.9791746274359953,0.4538209056561598
+3gpp-inf,light,end-ap,4.5,1.0,deployment rule,LOLO net=map@0.42Mbps,651.0666666666667,0.04679574987967865,True,0.0,0.0
+3gpp-inf,light,end-ap,4.5,1.0,always offload,OOOO,649.5333333333333,0.2356250703274446,False,0.23606691983988506,0.29651016849762724
+3gpp-inf,light,end-ap,4.5,1.0,always heavy-local,HHHH,650.6666666666666,0.0011804517195246715,True,0.06147540983606558,0.9591765897408788
+3gpp-inf,light,end-ap,4.5,1.0,always light-local,LLLL,609.1666666666666,0.0,True,6.8782489740082084,0.8042925700722308
+3gpp-inf,light,end-ap,4.5,1.0,battery-first rule HHLO,HHLO bat=soc@0.3 net=reading@2Mbps,665.8666666666667,0.02074001580908646,True,-2.222667200640769,0.7610239683404434
+3gpp-inf,light,end-ap,4.5,1.0,best table (tuned),HHLO bat=soc@0.3 net=reading@0.42Mbps,665.8666666666667,0.02074001580908646,True,-2.222667200640769,0.7610239683404434
+3gpp-inf,light,end-ap,4.0,1.0,deployment rule,LOLO net=map@0.42Mbps,579.2666666666667,0.0464980625807258,True,0.0,0.0
+3gpp-inf,light,end-ap,4.0,1.0,always offload,OOOO,576.8666666666667,0.23892498523331365,False,0.4160406795331099,0.33509920959432893
+3gpp-inf,light,end-ap,4.0,1.0,always heavy-local,HHHH,606.4666666666667,0.001268713524486171,True,-4.484995053314279,0.9871735596925868
+3gpp-inf,light,end-ap,4.0,1.0,always light-local,LLLL,541.6,0.0,True,6.954702117183653,0.893323620260945
+3gpp-inf,light,end-ap,4.0,1.0,battery-first rule HHLO,HHLO bat=soc@0.3 net=reading@2Mbps,599.5,0.015166835187057633,True,-3.3750347511815404,0.9024185117875176
+3gpp-inf,light,end-ap,4.0,1.0,best table (tuned),HHHH,606.4666666666667,0.001268713524486171,True,-4.484995053314279,0.9871735596925868
+3gpp-inf,light,end-ap,2.0,0.5,deployment rule,LOLO net=map@0.42Mbps,289.1333333333333,0.04333721510563966,True,0.0,0.0
+3gpp-inf,light,end-ap,2.0,0.5,always offload,OOOO,288.1333333333333,0.24064396493594067,False,0.34706154558074964,0.4140328539214829
+3gpp-inf,light,end-ap,2.0,0.5,always heavy-local,HHHH,304.3,0.002538500592316805,True,-4.984116551648592,1.3834643854578295
+3gpp-inf,light,end-ap,2.0,0.5,always light-local,LLLL,269.7,0.0,True,7.205537016438018,1.615716774434048
+3gpp-inf,light,end-ap,2.0,0.5,battery-first rule HHLO,HHLO bat=soc@0.3 net=reading@2Mbps,297.8333333333333,0.034485659012532595,True,-2.921096810296586,1.0057727806069485
+3gpp-inf,light,end-ap,2.0,0.5,best table (tuned),HHHH,304.3,0.002538500592316805,True,-4.984116551648592,1.3834643854578295
+3gpp-inf,light,mid-ap,8.0,1.0,deployment rule,LOLO net=map@0.42Mbps,724.2,0.015420094310398237,True,0.0,0.0
+3gpp-inf,light,mid-ap,8.0,1.0,always offload,OOOO,724.1,0.022898660514445095,True,0.013810247203424941,0.12214555892556953
+3gpp-inf,light,mid-ap,8.0,1.0,always heavy-local,HHHH,650.6666666666666,0.0011804052724768838,True,11.301229508196721,0.7339590334340347
+3gpp-inf,light,mid-ap,8.0,1.0,always light-local,LLLL,659.1333333333333,0.0,True,9.871548498027712,1.023070991375945
+3gpp-inf,light,mid-ap,8.0,1.0,battery-first rule HHLO,HHLO bat=soc@0.3 net=reading@2Mbps,672.3,0.004151256698618763,True,7.719767960731817,0.5809434308619518
+3gpp-inf,light,mid-ap,8.0,1.0,best table (tuned),OOLO bat=soc@0.3 net=reading@0.42Mbps,724.1666666666666,0.018900402795469413,True,0.0046029919447640975,0.13708361257789184
+3gpp-inf,light,mid-ap,6.0,1.0,deployment rule,LOLO net=map@0.42Mbps,724.4666666666667,0.015214098857221534,True,0.0,0.0
+3gpp-inf,light,mid-ap,6.0,1.0,always offload,OOOO,724.1333333333333,0.022313281223098377,True,0.04603203829865586,0.07334316027598566
+3gpp-inf,light,mid-ap,6.0,1.0,always heavy-local,HHHH,650.6666666666666,0.0011804517195246715,True,11.342213114754099,0.7346807543206274
+3gpp-inf,light,mid-ap,6.0,1.0,always light-local,LLLL,659.1333333333333,0.0,True,9.912005664003237,1.024951446127722
+3gpp-inf,light,mid-ap,6.0,1.0,battery-first rule HHLO,HHLO bat=soc@0.3 net=reading@2Mbps,672.3666666666667,0.004264311860824937,True,7.7487482028654995,0.5878020301499536
+3gpp-inf,light,mid-ap,6.0,1.0,best table (tuned),OOOO,724.1333333333333,0.022313281223098377,True,0.04603203829865586,0.07334316027598566
+3gpp-inf,light,mid-ap,4.5,1.0,deployment rule,LOLO net=map@0.42Mbps,669.3,0.015329528924695088,True,0.0,0.0
+3gpp-inf,light,mid-ap,4.5,1.0,always offload,OOOO,669.0333333333333,0.022648408641468602,True,0.03985850231677545,0.09027348266231182
+3gpp-inf,light,mid-ap,4.5,1.0,always heavy-local,HHHH,650.6666666666666,0.0011804517195246715,True,2.8637295081967213,0.7350027223384175
+3gpp-inf,light,mid-ap,4.5,1.0,always light-local,LLLL,609.1666666666666,0.0,True,9.87140902872777,1.0776663570699634
+3gpp-inf,light,mid-ap,4.5,1.0,battery-first rule HHLO,HHLO bat=soc@0.3 net=reading@2Mbps,672.2666666666667,0.004264311860824937,True,-0.4412931376437922,0.59885006805314
+3gpp-inf,light,mid-ap,4.5,1.0,best table (tuned),LOHH bat=soc@0.3 net=reading@0.42Mbps,671.0,0.00896023893970506,True,-0.2533532041728763,0.40661883232777
+3gpp-inf,light,mid-ap,4.0,1.0,deployment rule,LOLO net=map@0.42Mbps,595.3666666666667,0.015742412157340162,True,0.0,0.0
+3gpp-inf,light,mid-ap,4.0,1.0,always offload,OOOO,595.1333333333333,0.02279979845482029,True,0.039206900414472945,0.10114812352251462
+3gpp-inf,light,mid-ap,4.0,1.0,always heavy-local,HHHH,606.4666666666667,0.001268713524486171,True,-1.8302737166098713,0.7494506358895278
+3gpp-inf,light,mid-ap,4.0,1.0,always light-local,LLLL,541.6,0.0,True,9.9273756770064,1.181839287455627
+3gpp-inf,light,mid-ap,4.0,1.0,battery-first rule HHLO,HHLO bat=soc@0.3 net=reading@2Mbps,603.6333333333333,0.003967918953144787,True,-1.3694847865702138,0.6318793048703324
+3gpp-inf,light,mid-ap,4.0,1.0,best table (tuned),HHHH,606.4666666666667,0.001268713524486171,True,-1.8302737166098713,0.7494506358895278
+3gpp-inf,light,mid-ap,2.0,0.5,deployment rule,LOLO net=map@0.42Mbps,297.76666666666665,0.01677289500167729,True,0.0,0.0
+3gpp-inf,light,mid-ap,2.0,0.5,always offload,OOOO,297.5,0.02432477772185875,True,0.0896358543417367,0.13958571978911402
+3gpp-inf,light,mid-ap,2.0,0.5,always heavy-local,HHHH,304.3,0.002538500592316805,True,-2.1470040530178554,1.0773693074185389
+3gpp-inf,light,mid-ap,2.0,0.5,always light-local,LLLL,269.7,0.0,True,10.406624644666914,1.7011114623437336
+3gpp-inf,light,mid-ap,2.0,0.5,battery-first rule HHLO,HHLO bat=soc@0.3 net=reading@2Mbps,300.7,0.00808489135927236,True,-0.975501607360603,0.7001370816171748
+3gpp-inf,light,mid-ap,2.0,0.5,best table (tuned),HHHH,304.3,0.002538500592316805,True,-2.1470040530178554,1.0773693074185389
+3gpp-inf,light,two-ap,8.0,1.0,deployment rule,LOLO net=map@0.42Mbps,726.1,0.003992702991085258,True,0.0,0.0
+3gpp-inf,light,two-ap,8.0,1.0,always offload,OOOO,726.0,0.0047155199118851755,True,0.013774104683195593,0.028171207191910512
+3gpp-inf,light,two-ap,8.0,1.0,always heavy-local,HHHH,650.6666666666666,0.0011804052724768838,True,11.593237704918034,0.7019999283959587
+3gpp-inf,light,two-ap,8.0,1.0,always light-local,LLLL,659.1333333333333,0.0,True,10.159805805603318,1.0231304839343747
+3gpp-inf,light,two-ap,8.0,1.0,battery-first rule HHLO,HHLO bat=soc@0.3 net=reading@2Mbps,673.5333333333333,0.0021899188219747026,True,7.804612491339207,0.5698005307095958
+3gpp-inf,light,two-ap,8.0,1.0,best table (tuned),OOOO,726.0,0.0047155199118851755,True,0.013774104683195593,0.028171207191910512
+3gpp-inf,light,two-ap,6.0,1.0,deployment rule,LOLO net=map@0.42Mbps,726.0666666666667,0.004130524576621231,True,0.0,0.0
+3gpp-inf,light,two-ap,6.0,1.0,always offload,OOOO,726.0,0.004646840148698885,True,0.009182736455463728,0.018780804794607003
+3gpp-inf,light,two-ap,6.0,1.0,always heavy-local,HHHH,650.6666666666666,0.0011804517195246715,True,11.588114754098363,0.7044089349024274
+3gpp-inf,light,two-ap,6.0,1.0,always light-local,LLLL,659.1333333333333,0.0,True,10.154748659856379,1.007264020681137
+3gpp-inf,light,two-ap,6.0,1.0,battery-first rule HHLO,HHLO bat=soc@0.3 net=reading@2Mbps,673.2666666666667,0.0020008305334289706,True,7.842360629765324,0.5747916122920546
+3gpp-inf,light,two-ap,6.0,1.0,best table (tuned),OOLO bat=soc@0.3 net=reading@0.42Mbps,726.0666666666667,0.004095821573621533,True,0.0,0.030199931171870645
+3gpp-inf,light,two-ap,4.5,1.0,deployment rule,LOLO net=map@0.42Mbps,670.6666666666666,0.00402729611813402,True,0.0,0.0
+3gpp-inf,light,two-ap,4.5,1.0,always offload,OOOO,670.7,0.004549522673031026,True,-0.0049699319119328065,0.010164652065666229
+3gpp-inf,light,two-ap,4.5,1.0,always heavy-local,HHHH,650.6666666666666,0.0011804517195246715,True,3.0737704918032787,0.6773522473991938
+3gpp-inf,light,two-ap,4.5,1.0,always light-local,LLLL,609.1666666666666,0.0,True,10.09575923392613,1.0384828126791397
+3gpp-inf,light,two-ap,4.5,1.0,battery-first rule HHLO,HHLO bat=soc@0.3 net=reading@2Mbps,673.7,0.0016613804561244525,True,-0.4502498639354806,0.5472380020522268
+3gpp-inf,light,two-ap,4.5,1.0,best table (tuned),OOHH bat=soc@0.3,672.5,0.0044821275165278455,True,-0.2726146220570012,0.39101621978133133
+3gpp-inf,light,two-ap,4.0,1.0,deployment rule,LOLO net=map@0.42Mbps,596.4333333333333,0.004154252863916747,True,0.0,0.0
+3gpp-inf,light,two-ap,4.0,1.0,always offload,OOOO,596.3666666666667,0.004825647266165918,True,0.011178804985747024,0.02286322332047066
+3gpp-inf,light,two-ap,4.0,1.0,always heavy-local,HHHH,606.4666666666667,0.001268713524486171,True,-1.6543915576563701,0.7435199869138476
+3gpp-inf,light,two-ap,4.0,1.0,always light-local,LLLL,541.6,0.0,True,10.124322993599213,1.1673824488211124
+3gpp-inf,light,two-ap,4.0,1.0,battery-first rule HHLO,HHLO bat=soc@0.3 net=reading@2Mbps,604.3333333333334,0.0019846296765475887,True,-1.3072255929398786,0.6211429852029767
+3gpp-inf,light,two-ap,4.0,1.0,best table (tuned),HHHH,606.4666666666667,0.001268713524486171,True,-1.6543915576563701,0.7435199869138476
+3gpp-inf,light,two-ap,2.0,0.5,deployment rule,LOLO net=map@0.42Mbps,298.4,0.0037729521254296974,True,0.0,0.0
+3gpp-inf,light,two-ap,2.0,0.5,always offload,OOOO,298.3666666666667,0.004863323830286768,True,0.011171936096525528,0.02284917486462633
+3gpp-inf,light,two-ap,2.0,0.5,always heavy-local,HHHH,304.3,0.002538500592316805,True,-1.938876109102859,1.0423990020977199
+3gpp-inf,light,two-ap,2.0,0.5,always light-local,LLLL,269.7,0.0,True,10.64145346681498,1.665065226067937
+3gpp-inf,light,two-ap,2.0,0.5,battery-first rule HHLO,HHLO bat=soc@0.3 net=reading@2Mbps,301.1333333333333,0.0041277061747114815,True,-0.9076820898826654,0.6577081380210499
+3gpp-inf,light,two-ap,2.0,0.5,best table (tuned),HHHH,304.3,0.002538500592316805,True,-1.938876109102859,1.0423990020977199
+nist-shop,industrial,end-ap,8.0,1.0,deployment rule,HHHH,840.3333333333334,0.0,True,0.0,0.0
+nist-shop,industrial,end-ap,8.0,1.0,always offload,OOOO,824.8333333333334,0.005085361423901199,True,1.8791675085875934,0.7325499572861525
+nist-shop,industrial,end-ap,8.0,1.0,always heavy-local,HHHH,840.3333333333334,0.0,True,0.0,0.0
+nist-shop,industrial,end-ap,8.0,1.0,always light-local,LLLL,738.0,0.0,True,13.866305329719962,1.0635204720401865
+nist-shop,industrial,end-ap,8.0,1.0,battery-first rule HHLO,HHLO bat=soc@0.3 net=reading@2Mbps,835.7666666666667,0.0009724965810667072,True,0.5464044988633191,0.461437734939652
+nist-shop,industrial,end-ap,8.0,1.0,best table (tuned),HHOH bat=soc@0.3 net=reading@0.42Mbps,840.3666666666667,0.0006696700353098746,True,-0.003966522549680695,0.03192097717246849
+nist-shop,industrial,end-ap,6.0,1.0,deployment rule,HHHH,840.3333333333334,0.0,True,0.0,0.0
+nist-shop,industrial,end-ap,6.0,1.0,always offload,OOOO,824.8666666666667,0.0053276827607083395,True,1.875050513214257,0.7345417596841037
+nist-shop,industrial,end-ap,6.0,1.0,always heavy-local,HHHH,840.3333333333334,0.0,True,0.0,0.0
+nist-shop,industrial,end-ap,6.0,1.0,always light-local,LLLL,738.0,0.0,True,13.866305329719962,1.0635204720401865
+nist-shop,industrial,end-ap,6.0,1.0,battery-first rule HHLO,HHLO bat=soc@0.3 net=reading@2Mbps,836.0333333333333,0.0009725556940096648,True,0.5143335592679718,0.47036731316209823
+nist-shop,industrial,end-ap,6.0,1.0,best table (tuned),HHHH,840.3333333333334,0.0,True,0.0,0.0
+nist-shop,industrial,end-ap,4.5,1.0,deployment rule,HHHH,679.3,0.0,True,0.0,0.0
+nist-shop,industrial,end-ap,4.5,1.0,always offload,OOOO,670.4333333333333,0.005332040717401842,True,1.3225277183910906,0.7000500949220163
+nist-shop,industrial,end-ap,4.5,1.0,always heavy-local,HHHH,679.3,0.0,True,0.0,0.0
+nist-shop,industrial,end-ap,4.5,1.0,always light-local,LLLL,609.1666666666666,0.0,True,11.512995896032834,0.9758301527326031
+nist-shop,industrial,end-ap,4.5,1.0,battery-first rule HHLO,HHLO bat=soc@0.3 net=reading@2Mbps,678.6,0.0004138917108778267,True,0.1031535514294135,0.2954946656156635
+nist-shop,industrial,end-ap,4.5,1.0,best table (tuned),OHHH bat=soc@0.3 net=reading@0.42Mbps,679.1666666666666,0.00222180380342685,True,0.0196319018404908,0.05906256699885115
+nist-shop,industrial,end-ap,4.0,1.0,deployment rule,HHHH,605.0333333333333,0.0,True,0.0,0.0
+nist-shop,industrial,end-ap,4.0,1.0,always offload,OOOO,596.1666666666666,0.005160694805739699,True,1.4872798434442271,0.7746123596704607
+nist-shop,industrial,end-ap,4.0,1.0,always heavy-local,HHHH,605.0333333333333,0.0,True,0.0,0.0
+nist-shop,industrial,end-ap,4.0,1.0,always light-local,LLLL,541.6,0.0,True,11.712210733628753,0.9663643089784704
+nist-shop,industrial,end-ap,4.0,1.0,battery-first rule HHLO,HHLO bat=soc@0.3 net=reading@2Mbps,605.0666666666667,0.0,True,-0.005509034817100044,0.13411787609150824
+nist-shop,industrial,end-ap,4.0,1.0,best table (tuned),HHLH bat=soc@0.3 net=reading@0.42Mbps,605.0333333333333,0.0,True,0.0,0.0
+nist-shop,industrial,end-ap,2.0,0.5,deployment rule,HHHH,303.6666666666667,0.0,True,0.0,0.0
+nist-shop,industrial,end-ap,2.0,0.5,always offload,OOOO,298.23333333333335,0.005615152531009051,True,1.821839722812116,1.0824116661871954
+nist-shop,industrial,end-ap,2.0,0.5,always heavy-local,HHHH,303.6666666666667,0.0,True,0.0,0.0
+nist-shop,industrial,end-ap,2.0,0.5,always light-local,LLLL,269.7,0.0,True,12.594240514151528,1.238613922438542
+nist-shop,industrial,end-ap,2.0,0.5,battery-first rule HHLO,HHLO bat=soc@0.3 net=reading@2Mbps,302.3333333333333,0.0014369030513058914,True,0.4410143329658214,0.7320023366782907
+nist-shop,industrial,end-ap,2.0,0.5,best table (tuned),HHLH bat=soc@0.3 net=reading@0.42Mbps,303.6666666666667,0.0,True,0.0,0.055932078059935185
+nist-shop,industrial,mid-ap,8.0,1.0,deployment rule,HHHH,840.3333333333334,0.0,True,0.0,0.0
+nist-shop,industrial,mid-ap,8.0,1.0,always offload,OOOO,825.2333333333333,0.00033294993643683034,True,1.82978551520782,0.7150821521220195
+nist-shop,industrial,mid-ap,8.0,1.0,always heavy-local,HHHH,840.3333333333334,0.0,True,0.0,0.0
+nist-shop,industrial,mid-ap,8.0,1.0,always light-local,LLLL,738.0,0.0,True,13.866305329719962,1.0635204720401865
+nist-shop,industrial,mid-ap,8.0,1.0,battery-first rule HHLO,HHLO bat=soc@0.3 net=reading@2Mbps,836.3,0.00015197106470927934,True,0.48228307226274464,0.4674803305151251
+nist-shop,industrial,mid-ap,8.0,1.0,best table (tuned),HHLH bat=soc@0.3 net=reading@0.42Mbps,840.3333333333334,0.0,True,0.0,0.0
+nist-shop,industrial,mid-ap,6.0,1.0,deployment rule,HHHH,840.3333333333334,0.0,True,0.0,0.0
+nist-shop,industrial,mid-ap,6.0,1.0,always offload,OOOO,825.2,0.00033293985895456885,True,1.8338988528033606,0.7192836004763398
+nist-shop,industrial,mid-ap,6.0,1.0,always heavy-local,HHHH,840.3333333333334,0.0,True,0.0,0.0
+nist-shop,industrial,mid-ap,6.0,1.0,always light-local,LLLL,738.0,0.0,True,13.866305329719962,1.0635204720401865
+nist-shop,industrial,mid-ap,6.0,1.0,battery-first rule HHLO,HHLO bat=soc@0.3 net=reading@2Mbps,836.1666666666666,9.117986748525926e-05,True,0.49830576041459046,0.47537287224624386
+nist-shop,industrial,mid-ap,6.0,1.0,best table (tuned),LHLH net=reading@0.42Mbps,840.2,0.0,True,0.015869237483138936,0.015365822682552726
+nist-shop,industrial,mid-ap,4.5,1.0,deployment rule,HHHH,679.3,0.0,True,0.0,0.0
+nist-shop,industrial,mid-ap,4.5,1.0,always offload,OOOO,670.9333333333333,0.0003355329381500951,True,1.247019077901431,0.6893386972003389
+nist-shop,industrial,mid-ap,4.5,1.0,always heavy-local,HHHH,679.3,0.0,True,0.0,0.0
+nist-shop,industrial,mid-ap,4.5,1.0,always light-local,LLLL,609.1666666666666,0.0,True,11.512995896032834,0.9758301527326031
+nist-shop,industrial,mid-ap,4.5,1.0,battery-first rule HHLO,HHLO bat=soc@0.3 net=reading@2Mbps,678.9666666666667,0.00011289654912881497,True,0.04909421179242966,0.2889747341521219
+nist-shop,industrial,mid-ap,4.5,1.0,best table (tuned),OHHH bat=soc@0.3 net=reading@0.42Mbps,679.2333333333333,0.00011297732921593733,True,0.009814987485890955,0.032066288056683656
+nist-shop,industrial,mid-ap,4.0,1.0,deployment rule,HHHH,605.0333333333333,0.0,True,0.0,0.0
+nist-shop,industrial,mid-ap,4.0,1.0,always offload,OOOO,596.6666666666666,0.0002517200872629636,True,1.4022346368715086,0.7697201275609051
+nist-shop,industrial,mid-ap,4.0,1.0,always heavy-local,HHHH,605.0333333333333,0.0,True,0.0,0.0
+nist-shop,industrial,mid-ap,4.0,1.0,always light-local,LLLL,541.6,0.0,True,11.712210733628753,0.9663643089784704
+nist-shop,industrial,mid-ap,4.0,1.0,battery-first rule HHLO,HHLO bat=soc@0.3 net=reading@2Mbps,605.0333333333333,4.23908435777872e-05,True,0.0,0.1346302627217062
+nist-shop,industrial,mid-ap,4.0,1.0,best table (tuned),OHLO bat=soc@0.3 net=reading@0.42Mbps,605.0,0.0001695633743111488,True,0.005509641873278237,0.13116182913318128
+nist-shop,industrial,mid-ap,2.0,0.5,deployment rule,HHHH,303.6666666666667,0.0,True,0.0,0.0
+nist-shop,industrial,mid-ap,2.0,0.5,always offload,OOOO,298.4,0.00025140367049358923,True,1.7649687220732797,1.0602544140019416
+nist-shop,industrial,mid-ap,2.0,0.5,always heavy-local,HHHH,303.6666666666667,0.0,True,0.0,0.0
+nist-shop,industrial,mid-ap,2.0,0.5,always light-local,LLLL,269.7,0.0,True,12.594240514151528,1.238613922438542
+nist-shop,industrial,mid-ap,2.0,0.5,battery-first rule HHLO,HHLO bat=soc@0.3 net=reading@2Mbps,302.4,0.00016903313049357674,True,0.41887125220458554,0.7221498293917464
+nist-shop,industrial,mid-ap,2.0,0.5,best table (tuned),HHOH bat=soc@0.3 net=reading@0.42Mbps,303.6333333333333,0.0,True,0.010978153474585575,0.022452844902104543
+nist-shop,industrial,two-ap,8.0,1.0,deployment rule,HHHH,840.3333333333334,0.0,True,0.0,0.0
+nist-shop,industrial,two-ap,8.0,1.0,always offload,OOOO,825.3666666666667,0.0,True,1.8133354872581884,0.7151771966567008
+nist-shop,industrial,two-ap,8.0,1.0,always heavy-local,HHHH,840.3333333333334,0.0,True,0.0,0.0
+nist-shop,industrial,two-ap,8.0,1.0,always light-local,LLLL,738.0,0.0,True,13.866305329719962,1.0635204720401865
+nist-shop,industrial,two-ap,8.0,1.0,battery-first rule HHLO,HHLO bat=soc@0.3 net=reading@2Mbps,836.3,0.0,True,0.48228307226274464,0.47011985398132594
+nist-shop,industrial,two-ap,8.0,1.0,best table (tuned),LHLH net=reading@0.42Mbps,840.3333333333334,0.0,True,0.0,0.0
+nist-shop,industrial,two-ap,6.0,1.0,deployment rule,HHHH,840.3333333333334,0.0,True,0.0,0.0
+nist-shop,industrial,two-ap,6.0,1.0,always offload,OOOO,825.3666666666667,0.0,True,1.8133354872581884,0.7151771966567008
+nist-shop,industrial,two-ap,6.0,1.0,always heavy-local,HHHH,840.3333333333334,0.0,True,0.0,0.0
+nist-shop,industrial,two-ap,6.0,1.0,always light-local,LLLL,738.0,0.0,True,13.866305329719962,1.0635204720401865
+nist-shop,industrial,two-ap,6.0,1.0,battery-first rule HHLO,HHLO bat=soc@0.3 net=reading@2Mbps,836.3333333333334,0.0,True,0.47827819848545233,0.4714906158638954
+nist-shop,industrial,two-ap,6.0,1.0,best table (tuned),LHLH net=reading@0.42Mbps,840.3333333333334,0.0,True,0.0,0.0
+nist-shop,industrial,two-ap,4.5,1.0,deployment rule,HHHH,679.3,0.0,True,0.0,0.0
+nist-shop,industrial,two-ap,4.5,1.0,always offload,OOOO,671.0,0.0,True,1.2369597615499257,0.6881331307761375
+nist-shop,industrial,two-ap,4.5,1.0,always heavy-local,HHHH,679.3,0.0,True,0.0,0.0
+nist-shop,industrial,two-ap,4.5,1.0,always light-local,LLLL,609.1666666666666,0.0,True,11.512995896032834,0.9758301527326031
+nist-shop,industrial,two-ap,4.5,1.0,battery-first rule HHLO,HHLO bat=soc@0.3 net=reading@2Mbps,679.0,0.0,True,0.044182621502209134,0.2881715057158801
+nist-shop,industrial,two-ap,4.5,1.0,best table (tuned),LHLH net=reading@0.42Mbps,679.3,0.0,True,0.0,0.0
+nist-shop,industrial,two-ap,4.0,1.0,deployment rule,HHHH,605.0333333333333,0.0,True,0.0,0.0
+nist-shop,industrial,two-ap,4.0,1.0,always offload,OOOO,596.6666666666666,0.0,True,1.4022346368715086,0.7697201275609051
+nist-shop,industrial,two-ap,4.0,1.0,always heavy-local,HHHH,605.0333333333333,0.0,True,0.0,0.0
+nist-shop,industrial,two-ap,4.0,1.0,always light-local,LLLL,541.6,0.0,True,11.712210733628753,0.9663643089784704
+nist-shop,industrial,two-ap,4.0,1.0,battery-first rule HHLO,HHLO bat=soc@0.3 net=reading@2Mbps,605.0666666666667,0.0,True,-0.005509034817100044,0.13411787609150824
+nist-shop,industrial,two-ap,4.0,1.0,best table (tuned),LHLH net=reading@0.42Mbps,605.0333333333333,0.0,True,0.0,0.0
+nist-shop,industrial,two-ap,2.0,0.5,deployment rule,HHHH,303.6666666666667,0.0,True,0.0,0.0
+nist-shop,industrial,two-ap,2.0,0.5,always offload,OOOO,298.43333333333334,0.0,True,1.753602144532559,1.0610267568832006
+nist-shop,industrial,two-ap,2.0,0.5,always heavy-local,HHHH,303.6666666666667,0.0,True,0.0,0.0
+nist-shop,industrial,two-ap,2.0,0.5,always light-local,LLLL,269.7,0.0,True,12.594240514151528,1.238613922438542
+nist-shop,industrial,two-ap,2.0,0.5,battery-first rule HHLO,HHLO bat=soc@0.3 net=reading@2Mbps,302.3666666666667,0.0,True,0.42994157204277367,0.7180059467952774
+nist-shop,industrial,two-ap,2.0,0.5,best table (tuned),LHLH net=reading@0.42Mbps,303.6666666666667,0.0,True,0.0,0.0
+nist-shop,light,end-ap,8.0,1.0,deployment rule,LOLO net=map@0.42Mbps,725.6333333333333,0.003922783111386394,True,0.0,0.0
+nist-shop,light,end-ap,8.0,1.0,always offload,OOOO,725.7,0.0052312775330396475,True,-0.009186532543291534,0.06881284251841896
+nist-shop,light,end-ap,8.0,1.0,always heavy-local,HHHH,650.6666666666666,0.0011804052724768838,True,11.521516393442624,0.7394699599168724
+nist-shop,light,end-ap,8.0,1.0,always light-local,LLLL,659.1333333333333,0.0,True,10.089005765146151,1.0257519330908205
+nist-shop,light,end-ap,8.0,1.0,battery-first rule HHLO,HHLO bat=soc@0.3 net=reading@2Mbps,672.9,0.0024153677774842435,True,7.836726606231733,0.5897867781616691
+nist-shop,light,end-ap,8.0,1.0,best table (tuned),LOOO bat=soc@0.3 net=reading@0.42Mbps,725.7333333333333,0.004198355070718194,True,-0.01377916590115745,0.11729027576886879
+nist-shop,light,end-ap,6.0,1.0,deployment rule,LOLO net=map@0.42Mbps,725.6666666666666,0.003888238937444085,True,0.0,0.0
+nist-shop,light,end-ap,6.0,1.0,always offload,OOOO,725.7333333333333,0.005334342843376811,True,-0.009186110600771633,0.06880968190650832
+nist-shop,light,end-ap,6.0,1.0,always heavy-local,HHHH,650.6666666666666,0.0011804517195246715,True,11.526639344262296,0.7383197947199657
+nist-shop,light,end-ap,6.0,1.0,always light-local,LLLL,659.1333333333333,0.0,True,10.094062910893092,1.0254264171582106
+nist-shop,light,end-ap,6.0,1.0,battery-first rule HHLO,HHLO bat=soc@0.3 net=reading@2Mbps,673.1,0.0023024949986788965,True,7.8096370029218045,0.5911843167757509
+nist-shop,light,end-ap,6.0,1.0,best table (tuned),OOOO,725.7333333333333,0.005334342843376811,True,-0.009186110600771633,0.06880968190650832
+nist-shop,light,end-ap,4.5,1.0,deployment rule,LOLO net=map@0.42Mbps,670.3666666666667,0.003839988069939977,True,0.0,0.0
+nist-shop,light,end-ap,4.5,1.0,always offload,OOOO,670.4333333333333,0.005332040717401842,True,-0.009943817431511959,0.0744853773414458
+nist-shop,light,end-ap,4.5,1.0,always heavy-local,HHHH,650.6666666666666,0.0011804517195246715,True,3.0276639344262297,0.7049810388680435
+nist-shop,light,end-ap,4.5,1.0,always light-local,LLLL,609.1666666666666,0.0,True,10.046511627906977,1.0785877169270786
+nist-shop,light,end-ap,4.5,1.0,battery-first rule HHLO,HHLO bat=soc@0.3 net=reading@2Mbps,672.9,0.002490942028985507,True,-0.37647991281517806,0.5710903570319884
+nist-shop,light,end-ap,4.5,1.0,best table (tuned),OOHH bat=soc@0.3,672.5,0.005228953462314186,True,-0.31722428748451054,0.40586470195309626
+nist-shop,light,end-ap,4.0,1.0,deployment rule,LOLO net=map@0.42Mbps,596.1666666666666,0.003943614700453096,True,0.0,0.0
+nist-shop,light,end-ap,4.0,1.0,always offload,OOOO,596.1666666666666,0.005160694805739699,True,0.0,0.06579452433968463
+nist-shop,light,end-ap,4.0,1.0,always heavy-local,HHHH,606.4666666666667,0.001268713524486171,True,-1.6983620973947455,0.7702329918101084
+nist-shop,light,end-ap,4.0,1.0,always light-local,LLLL,541.6,0.0,True,10.07508616445101,1.201372036897033
+nist-shop,light,end-ap,4.0,1.0,battery-first rule HHLO,HHLO bat=soc@0.3 net=reading@2Mbps,604.3333333333334,0.0023218507261060454,True,-1.351351351351351,0.643571443678639
+nist-shop,light,end-ap,4.0,1.0,best table (tuned),HHHH,606.4666666666667,0.001268713524486171,True,-1.6983620973947455,0.7702329918101084
+nist-shop,light,end-ap,2.0,0.5,deployment rule,LOLO net=map@0.42Mbps,298.2,0.0041893590280687055,True,0.0,0.0
+nist-shop,light,end-ap,2.0,0.5,always offload,OOOO,298.23333333333335,0.005615152531009051,True,-0.011176930814798256,0.11617336018385915
+nist-shop,light,end-ap,2.0,0.5,always heavy-local,HHHH,304.3,0.002538500592316805,True,-2.0046007229707525,1.0771845464513734
+nist-shop,light,end-ap,2.0,0.5,always light-local,LLLL,269.7,0.0,True,10.567296996662959,1.734517872717845
+nist-shop,light,end-ap,2.0,0.5,battery-first rule HHLO,HHLO bat=soc@0.3 net=reading@2Mbps,301.4,0.004381161007667032,True,-1.0617120106171203,0.6835501239949175
+nist-shop,light,end-ap,2.0,0.5,best table (tuned),HHHH,304.3,0.002538500592316805,True,-2.0046007229707525,1.0771845464513734
+nist-shop,light,mid-ap,8.0,1.0,deployment rule,LOLO net=map@0.42Mbps,726.3666666666667,0.0003097466960352423,True,0.0,0.0
+nist-shop,light,mid-ap,8.0,1.0,always offload,OOOO,726.3666666666667,0.0003097466960352423,True,0.0,0.0
+nist-shop,light,mid-ap,8.0,1.0,always heavy-local,HHHH,650.6666666666666,0.0011804052724768838,True,11.634221311475411,0.7046587839023494
+nist-shop,light,mid-ap,8.0,1.0,always light-local,LLLL,659.1333333333333,0.0,True,10.20026297157884,1.004375819579314
+nist-shop,light,mid-ap,8.0,1.0,battery-first rule HHLO,HHLO bat=soc@0.3 net=reading@2Mbps,673.5666666666667,0.0012081854564675678,True,7.838867719107239,0.5721326859373488
+nist-shop,light,mid-ap,8.0,1.0,best table (tuned),OOLO bat=soc@0.3 net=reading@0.42Mbps,726.3666666666667,0.0002409223885733953,True,0.0,0.013500241703171717
+nist-shop,light,mid-ap,6.0,1.0,deployment rule,LOLO net=map@0.42Mbps,726.3666666666667,0.0003441629955947137,True,0.0,0.0
+nist-shop,light,mid-ap,6.0,1.0,always offload,OOOO,726.3666666666667,0.0003441629955947137,True,0.0,0.0
+nist-shop,light,mid-ap,6.0,1.0,always heavy-local,HHHH,650.6666666666666,0.0011804517195246715,True,11.634221311475411,0.7046587839023494
+nist-shop,light,mid-ap,6.0,1.0,always light-local,LLLL,659.1333333333333,0.0,True,10.20026297157884,1.004375819579314
+nist-shop,light,mid-ap,6.0,1.0,battery-first rule HHLO,HHLO bat=soc@0.3 net=reading@2Mbps,673.5,0.001283648582323404,True,7.849542192526603,0.5731764484431977
+nist-shop,light,mid-ap,6.0,1.0,best table (tuned),LOOO bat=soc@0.3 net=reading@10Mbps,725.9666666666667,0.00034413930759171315,True,0.05509894852839892,0.05980104944722538
+nist-shop,light,mid-ap,4.5,1.0,deployment rule,LOLO net=map@0.42Mbps,670.9333333333333,0.0003355329381500951,True,0.0,0.0
+nist-shop,light,mid-ap,4.5,1.0,always offload,OOOO,670.9333333333333,0.0003355329381500951,True,0.0,0.0
+nist-shop,light,mid-ap,4.5,1.0,always heavy-local,HHHH,650.6666666666666,0.0011804517195246715,True,3.1147540983606556,0.6811864314699038
+nist-shop,light,mid-ap,4.5,1.0,always light-local,LLLL,609.1666666666666,0.0,True,10.13953488372093,1.049766819392204
+nist-shop,light,mid-ap,4.5,1.0,battery-first rule HHLO,HHLO bat=soc@0.3 net=reading@2Mbps,673.5333333333333,0.001283648582323404,True,-0.38602395328120365,0.5500999756077909
+nist-shop,light,mid-ap,4.5,1.0,best table (tuned),OOOH bat=soc@0.3 net=reading@0.42Mbps,672.6,0.0014934289127837516,True,-0.24779462781246905,0.3934646138704369
+nist-shop,light,mid-ap,4.0,1.0,deployment rule,LOLO net=map@0.42Mbps,596.6666666666666,0.0002517200872629636,True,0.0,0.0
+nist-shop,light,mid-ap,4.0,1.0,always offload,OOOO,596.6666666666666,0.0002517200872629636,True,0.0,0.0
+nist-shop,light,mid-ap,4.0,1.0,always heavy-local,HHHH,606.4666666666667,0.001268713524486171,True,-1.615917335385292,0.7596805956089635
+nist-shop,light,mid-ap,4.0,1.0,always light-local,LLLL,541.6,0.0,True,10.16740521910389,1.1825671925369572
+nist-shop,light,mid-ap,4.0,1.0,battery-first rule HHLO,HHLO bat=soc@0.3 net=reading@2Mbps,604.5333333333333,0.0013512372265855924,True,-1.3012792236435817,0.6329787421035911
+nist-shop,light,mid-ap,4.0,1.0,best table (tuned),HHHH,606.4666666666667,0.001268713524486171,True,-1.615917335385292,0.7596805956089635
+nist-shop,light,mid-ap,2.0,0.5,deployment rule,LOLO net=map@0.42Mbps,298.4,0.00025140367049358923,True,0.0,0.0
+nist-shop,light,mid-ap,2.0,0.5,always offload,OOOO,298.4,0.00025140367049358923,True,0.0,0.0
+nist-shop,light,mid-ap,2.0,0.5,always heavy-local,HHHH,304.3,0.002538500592316805,True,-1.938876109102859,1.0338964212539894
+nist-shop,light,mid-ap,2.0,0.5,always light-local,LLLL,269.7,0.0,True,10.64145346681498,1.665065226067937
+nist-shop,light,mid-ap,2.0,0.5,battery-first rule HHLO,HHLO bat=soc@0.3 net=reading@2Mbps,301.4,0.0026111859838274932,True,-0.9953550099535502,0.6579847921910222
+nist-shop,light,mid-ap,2.0,0.5,best table (tuned),HHHH,304.3,0.002538500592316805,True,-1.938876109102859,1.0338964212539894
+nist-shop,light,two-ap,8.0,1.0,deployment rule,LOLO net=map@0.42Mbps,726.3666666666667,0.0,True,0.0,0.0
+nist-shop,light,two-ap,8.0,1.0,always offload,OOOO,726.3666666666667,0.0,True,0.0,0.0
+nist-shop,light,two-ap,8.0,1.0,always heavy-local,HHHH,650.6666666666666,0.0011804052724768838,True,11.634221311475411,0.7035297290919439
+nist-shop,light,two-ap,8.0,1.0,always light-local,LLLL,659.1333333333333,0.0,True,10.20026297157884,1.006796969298528
+nist-shop,light,two-ap,8.0,1.0,battery-first rule HHLO,HHLO bat=soc@0.3 net=reading@2Mbps,673.5,0.0011326311020500622,True,7.849542192526603,0.5742849412241677
+nist-shop,light,two-ap,8.0,1.0,best table (tuned),LOLO net=reading@0.42Mbps,726.3666666666667,0.0,True,0.0,0.0
+nist-shop,light,two-ap,6.0,1.0,deployment rule,LOLO net=map@0.42Mbps,726.3666666666667,0.0,True,0.0,0.0
+nist-shop,light,two-ap,6.0,1.0,always offload,OOOO,726.3666666666667,0.0,True,0.0,0.0
+nist-shop,light,two-ap,6.0,1.0,always heavy-local,HHHH,650.6666666666666,0.0011804517195246715,True,11.634221311475411,0.7035297290919439
+nist-shop,light,two-ap,6.0,1.0,always light-local,LLLL,659.1333333333333,0.0,True,10.20026297157884,1.006796969298528
+nist-shop,light,two-ap,6.0,1.0,battery-first rule HHLO,HHLO bat=soc@0.3 net=reading@2Mbps,673.5,0.0011326311020500622,True,7.849542192526603,0.5742849412241677
+nist-shop,light,two-ap,6.0,1.0,best table (tuned),LOLO net=reading@0.42Mbps,726.3666666666667,0.0,True,0.0,0.0
+nist-shop,light,two-ap,4.5,1.0,deployment rule,LOLO net=map@0.42Mbps,671.0,0.0,True,0.0,0.0
+nist-shop,light,two-ap,4.5,1.0,always offload,OOOO,671.0,0.0,True,0.0,0.0
+nist-shop,light,two-ap,4.5,1.0,always heavy-local,HHHH,650.6666666666666,0.0011804517195246715,True,3.125,0.6804190977062778
+nist-shop,light,two-ap,4.5,1.0,always light-local,LLLL,609.1666666666666,0.0,True,10.150478796169633,1.0473449141941173
+nist-shop,light,two-ap,4.5,1.0,battery-first rule HHLO,HHLO bat=soc@0.3 net=reading@2Mbps,673.5,0.0011325883418906674,True,-0.3711952487008166,0.5524632494795614
+nist-shop,light,two-ap,4.5,1.0,best table (tuned),OOOH bat=soc@0.3 net=reading@10Mbps,672.7,0.0012319868588068395,True,-0.252712947822209,0.39416609467485403
+nist-shop,light,two-ap,4.0,1.0,deployment rule,LOLO net=map@0.42Mbps,596.6666666666666,0.0,True,0.0,0.0
+nist-shop,light,two-ap,4.0,1.0,always offload,OOOO,596.6666666666666,0.0,True,0.0,0.0
+nist-shop,light,two-ap,4.0,1.0,always heavy-local,HHHH,606.4666666666667,0.001268713524486171,True,-1.615917335385292,0.7598526520049841
+nist-shop,light,two-ap,4.0,1.0,always light-local,LLLL,541.6,0.0,True,10.16740521910389,1.185750843163909
+nist-shop,light,two-ap,4.0,1.0,battery-first rule HHLO,HHLO bat=soc@0.3 net=reading@2Mbps,604.4666666666667,0.001266677926026009,True,-1.2903937355244293,0.6311054899966645
+nist-shop,light,two-ap,4.0,1.0,best table (tuned),LHLH net=reading@0.42Mbps,606.4666666666667,0.001268713524486171,True,-1.615917335385292,0.7598526520049841
+nist-shop,light,two-ap,2.0,0.5,deployment rule,LOLO net=map@0.42Mbps,298.43333333333334,0.0,True,0.0,0.0
+nist-shop,light,two-ap,2.0,0.5,always offload,OOOO,298.43333333333334,0.0,True,0.0,0.0
+nist-shop,light,two-ap,2.0,0.5,always heavy-local,HHHH,304.3,0.002538500592316805,True,-1.9279220067915432,1.035092659225171
+nist-shop,light,two-ap,2.0,0.5,always light-local,LLLL,269.7,0.0,True,10.653812878506985,1.6610044327042597
+nist-shop,light,two-ap,2.0,0.5,battery-first rule HHLO,HHLO bat=soc@0.3 net=reading@2Mbps,301.43333333333334,0.002527379949452401,True,-0.9952449408382174,0.6546869520149483
+nist-shop,light,two-ap,2.0,0.5,best table (tuned),LHLH net=reading@0.42Mbps,304.3,0.002538500592316805,True,-1.9279220067915432,1.035092659225171
+nist-steam,industrial,end-ap,8.0,1.0,deployment rule,HHHH,840.3333333333334,0.0,True,0.0,0.0
+nist-steam,industrial,end-ap,8.0,1.0,always offload,OOOO,819.8333333333334,0.06180881684593244,False,2.5005082333807684,0.8394755676404563
+nist-steam,industrial,end-ap,8.0,1.0,always heavy-local,HHHH,840.3333333333334,0.0,True,0.0,0.0
+nist-steam,industrial,end-ap,8.0,1.0,always light-local,LLLL,738.0,0.0,True,13.866305329719962,1.0635204720401865
+nist-steam,industrial,end-ap,8.0,1.0,battery-first rule HHLO,HHLO bat=soc@0.3 net=reading@2Mbps,833.2,0.007139385101470409,True,0.8561369819171067,0.4498147149970935
+nist-steam,industrial,end-ap,8.0,1.0,best table (tuned),HHHH,840.3333333333334,0.0,True,0.0,0.0
+nist-steam,industrial,end-ap,6.0,1.0,deployment rule,HHHH,840.3333333333334,0.0,True,0.0,0.0
+nist-steam,industrial,end-ap,6.0,1.0,always offload,OOOO,820.3666666666667,0.061329616386885645,False,2.433871033277802,0.8041219722767374
+nist-steam,industrial,end-ap,6.0,1.0,always heavy-local,HHHH,840.3333333333334,0.0,True,0.0,0.0
+nist-steam,industrial,end-ap,6.0,1.0,always light-local,LLLL,738.0,0.0,True,13.866305329719962,1.0635204720401865
+nist-steam,industrial,end-ap,6.0,1.0,battery-first rule HHLO,HHLO bat=soc@0.3 net=reading@2Mbps,833.6333333333333,0.0076565490839485915,True,0.8037106641609021,0.4776969382296623
+nist-steam,industrial,end-ap,6.0,1.0,best table (tuned),HHHH,840.3333333333334,0.0,True,0.0,0.0
+nist-steam,industrial,end-ap,4.5,1.0,deployment rule,HHHH,679.3,0.0,True,0.0,0.0
+nist-steam,industrial,end-ap,4.5,1.0,always offload,OOOO,665.8666666666667,0.06046685340802988,False,2.0174209050861034,0.8181938557727167
+nist-steam,industrial,end-ap,4.5,1.0,always heavy-local,HHHH,679.3,0.0,True,0.0,0.0
+nist-steam,industrial,end-ap,4.5,1.0,always light-local,LLLL,609.1666666666666,0.0,True,11.512995896032834,0.9758301527326031
+nist-steam,industrial,end-ap,4.5,1.0,battery-first rule HHLO,HHLO bat=soc@0.3 net=reading@2Mbps,677.5333333333333,0.0038740737954639486,True,0.26074977860867854,0.3092960435370818
+nist-steam,industrial,end-ap,4.5,1.0,best table (tuned),HHHH,679.3,0.0,True,0.0,0.0
+nist-steam,industrial,end-ap,4.0,1.0,deployment rule,HHHH,605.0333333333333,0.0,True,0.0,0.0
+nist-steam,industrial,end-ap,4.0,1.0,always offload,OOOO,592.5,0.05994115174443043,False,2.1153305203938113,0.8490436845779784
+nist-steam,industrial,end-ap,4.0,1.0,always heavy-local,HHHH,605.0333333333333,0.0,True,0.0,0.0
+nist-steam,industrial,end-ap,4.0,1.0,always light-local,LLLL,541.6,0.0,True,11.712210733628753,0.9663643089784704
+nist-steam,industrial,end-ap,4.0,1.0,battery-first rule HHLO,HHLO bat=soc@0.3 net=reading@2Mbps,605.0666666666667,0.0002543450614667232,True,-0.005509034817100044,0.13411787609150824
+nist-steam,industrial,end-ap,4.0,1.0,best table (tuned),HHOH bat=soc@0.3 net=reading@0.42Mbps,605.0,0.00016957056255034126,True,0.005509641873278237,0.011268482876764203
+nist-steam,industrial,end-ap,2.0,0.5,deployment rule,HHHH,303.6666666666667,0.0,True,0.0,0.0
+nist-steam,industrial,end-ap,2.0,0.5,always offload,OOOO,296.3,0.059692721014188564,False,2.4862189222634714,1.1628090789093066
+nist-steam,industrial,end-ap,2.0,0.5,always heavy-local,HHHH,303.6666666666667,0.0,True,0.0,0.0
+nist-steam,industrial,end-ap,2.0,0.5,always light-local,LLLL,269.7,0.0,True,12.594240514151528,1.238613922438542
+nist-steam,industrial,end-ap,2.0,0.5,battery-first rule HHLO,HHLO bat=soc@0.3 net=reading@2Mbps,301.3666666666667,0.012167300380228136,True,0.7631899126202852,0.7632077892636769
+nist-steam,industrial,end-ap,2.0,0.5,best table (tuned),HHHH,303.6666666666667,0.0,True,0.0,0.0
+nist-steam,industrial,mid-ap,8.0,1.0,deployment rule,HHHH,840.3333333333334,0.0,True,0.0,0.0
+nist-steam,industrial,mid-ap,8.0,1.0,always offload,OOOO,824.4333333333333,0.003147604491389486,True,1.9285974204504106,0.705021912603677
+nist-steam,industrial,mid-ap,8.0,1.0,always heavy-local,HHHH,840.3333333333334,0.0,True,0.0,0.0
+nist-steam,industrial,mid-ap,8.0,1.0,always light-local,LLLL,738.0,0.0,True,13.866305329719962,1.0635204720401865
+nist-steam,industrial,mid-ap,8.0,1.0,battery-first rule HHLO,HHLO bat=soc@0.3 net=reading@2Mbps,835.9666666666667,0.0007901774860199367,True,0.5223493759719287,0.4700146448259719
+nist-steam,industrial,mid-ap,8.0,1.0,best table (tuned),HHHH,840.3333333333334,0.0,True,0.0,0.0
+nist-steam,industrial,mid-ap,6.0,1.0,deployment rule,HHHH,840.3333333333334,0.0,True,0.0,0.0
+nist-steam,industrial,mid-ap,6.0,1.0,always offload,OOOO,824.4666666666667,0.003238498789346247,True,1.92447642920676,0.7048311885549772
+nist-steam,industrial,mid-ap,6.0,1.0,always heavy-local,HHHH,840.3333333333334,0.0,True,0.0,0.0
+nist-steam,industrial,mid-ap,6.0,1.0,always light-local,LLLL,738.0,0.0,True,13.866305329719962,1.0635204720401865
+nist-steam,industrial,mid-ap,6.0,1.0,battery-first rule HHLO,HHLO bat=soc@0.3 net=reading@2Mbps,835.9333333333333,0.0007293946024799417,True,0.5263577637770158,0.4672609973569437
+nist-steam,industrial,mid-ap,6.0,1.0,best table (tuned),HHOH bat=soc@0.3 net=reading@10Mbps,840.6666666666666,0.0009436259588457323,True,-0.03965107057890563,0.06424416535941753
+nist-steam,industrial,mid-ap,4.5,1.0,deployment rule,HHHH,679.3,0.0,True,0.0,0.0
+nist-steam,industrial,mid-ap,4.5,1.0,always offload,OOOO,670.3,0.0032437269303903656,True,1.3426823810234225,0.6903802186340372
+nist-steam,industrial,mid-ap,4.5,1.0,always heavy-local,HHHH,679.3,0.0,True,0.0,0.0
+nist-steam,industrial,mid-ap,4.5,1.0,always light-local,LLLL,609.1666666666666,0.0,True,11.512995896032834,0.9758301527326031
+nist-steam,industrial,mid-ap,4.5,1.0,battery-first rule HHLO,HHLO bat=soc@0.3 net=reading@2Mbps,678.9666666666667,0.0003386896473864449,True,0.04909421179242966,0.2896956701602072
+nist-steam,industrial,mid-ap,4.5,1.0,best table (tuned),HHHH,679.3,0.0,True,0.0,0.0
+nist-steam,industrial,mid-ap,4.0,1.0,deployment rule,HHHH,605.0333333333333,0.0,True,0.0,0.0
+nist-steam,industrial,mid-ap,4.0,1.0,always offload,OOOO,596.1333333333333,0.0031045477429098843,True,1.4929545962871842,0.7497368905222626
+nist-steam,industrial,mid-ap,4.0,1.0,always heavy-local,HHHH,605.0333333333333,0.0,True,0.0,0.0
+nist-steam,industrial,mid-ap,4.0,1.0,always light-local,LLLL,541.6,0.0,True,11.712210733628753,0.9663643089784704
+nist-steam,industrial,mid-ap,4.0,1.0,battery-first rule HHLO,HHLO bat=soc@0.3 net=reading@2Mbps,604.9666666666667,0.0001271725307333616,True,0.01101989090308006,0.13360031020900423
+nist-steam,industrial,mid-ap,4.0,1.0,best table (tuned),HHHO bat=soc@0.3 net=reading@0.42Mbps,605.0333333333333,0.0001271725307333616,True,0.0,0.1326647519296616
+nist-steam,industrial,mid-ap,2.0,0.5,deployment rule,HHHH,303.6666666666667,0.0,True,0.0,0.0
+nist-steam,industrial,mid-ap,2.0,0.5,always offload,OOOO,298.3,0.002514036704935892,True,1.7990836965024024,1.0537354468014921
+nist-steam,industrial,mid-ap,2.0,0.5,always heavy-local,HHHH,303.6666666666667,0.0,True,0.0,0.0
+nist-steam,industrial,mid-ap,2.0,0.5,always light-local,LLLL,269.7,0.0,True,12.594240514151528,1.238613922438542
+nist-steam,industrial,mid-ap,2.0,0.5,battery-first rule HHLO,HHLO bat=soc@0.3 net=reading@2Mbps,302.3,0.000929603650807065,True,0.45208953578123273,0.7110472591296298
+nist-steam,industrial,mid-ap,2.0,0.5,best table (tuned),HHHH,303.6666666666667,0.0,True,0.0,0.0
+nist-steam,industrial,two-ap,8.0,1.0,deployment rule,HHHH,840.3333333333334,0.0,True,0.0,0.0
+nist-steam,industrial,two-ap,8.0,1.0,always offload,OOOO,825.4333333333333,6.0538184459848047e-05,True,1.8051124661793807,0.7178640076331559
+nist-steam,industrial,two-ap,8.0,1.0,always heavy-local,HHHH,840.3333333333334,0.0,True,0.0,0.0
+nist-steam,industrial,two-ap,8.0,1.0,always light-local,LLLL,738.0,0.0,True,13.866305329719962,1.0635204720401865
+nist-steam,industrial,two-ap,8.0,1.0,battery-first rule HHLO,HHLO bat=soc@0.3 net=reading@2Mbps,836.2666666666667,3.0393289161753083e-05,True,0.4862882653061224,0.4696191739044932
+nist-steam,industrial,two-ap,8.0,1.0,best table (tuned),HHLH bat=soc@0.3 net=reading@10Mbps,840.2,0.0,True,0.015869237483138936,0.02255086249062883
+nist-steam,industrial,two-ap,6.0,1.0,deployment rule,HHHH,840.3333333333334,0.0,True,0.0,0.0
+nist-steam,industrial,two-ap,6.0,1.0,always offload,OOOO,825.4,0.00015134088019855925,True,1.8092238106776513,0.716474363957893
+nist-steam,industrial,two-ap,6.0,1.0,always heavy-local,HHHH,840.3333333333334,0.0,True,0.0,0.0
+nist-steam,industrial,two-ap,6.0,1.0,always light-local,LLLL,738.0,0.0,True,13.866305329719962,1.0635204720401865
+nist-steam,industrial,two-ap,6.0,1.0,battery-first rule HHLO,HHLO bat=soc@0.3 net=reading@2Mbps,836.3,0.0,True,0.48228307226274464,0.470850428974477
+nist-steam,industrial,two-ap,6.0,1.0,best table (tuned),LHHH bat=soc@0.3 net=reading@0.42Mbps,840.3,0.0,True,0.003966837240668016,0.008113093110130124
+nist-steam,industrial,two-ap,4.5,1.0,deployment rule,HHHH,679.3,0.0,True,0.0,0.0
+nist-steam,industrial,two-ap,4.5,1.0,always offload,OOOO,671.1333333333333,0.00018641413764819924,True,1.2168471242674084,0.6862772419468307
+nist-steam,industrial,two-ap,4.5,1.0,always heavy-local,HHHH,679.3,0.0,True,0.0,0.0
+nist-steam,industrial,two-ap,4.5,1.0,always light-local,LLLL,609.1666666666666,0.0,True,11.512995896032834,0.9758301527326031
+nist-steam,industrial,two-ap,4.5,1.0,battery-first rule HHLO,HHLO bat=soc@0.3 net=reading@2Mbps,679.0,3.763218304293832e-05,True,0.044182621502209134,0.2881715057158801
+nist-steam,industrial,two-ap,4.5,1.0,best table (tuned),OHOH net=reading@10Mbps,679.1666666666666,7.531254707034192e-05,True,0.0196319018404908,0.06731072336562634
+nist-steam,industrial,two-ap,4.0,1.0,deployment rule,HHHH,605.0333333333333,0.0,True,0.0,0.0
+nist-steam,industrial,two-ap,4.0,1.0,always offload,OOOO,596.5666666666667,4.1958628792011074e-05,True,1.419232273565402,0.7631958236579901
+nist-steam,industrial,two-ap,4.0,1.0,always heavy-local,HHHH,605.0333333333333,0.0,True,0.0,0.0
+nist-steam,industrial,two-ap,4.0,1.0,always light-local,LLLL,541.6,0.0,True,11.712210733628753,0.9663643089784704
+nist-steam,industrial,two-ap,4.0,1.0,battery-first rule HHLO,HHLO bat=soc@0.3 net=reading@2Mbps,605.0666666666667,0.0,True,-0.005509034817100044,0.13411787609150824
+nist-steam,industrial,two-ap,4.0,1.0,best table (tuned),OHHO bat=soc@0.3 net=reading@10Mbps,604.5333333333333,0.0,True,0.0827084252315836,0.15195001950164386
+nist-steam,industrial,two-ap,2.0,0.5,deployment rule,HHHH,303.6666666666667,0.0,True,0.0,0.0
+nist-steam,industrial,two-ap,2.0,0.5,always offload,OOOO,298.4,0.00041904123365739187,True,1.7649687220732797,1.065335047579841
+nist-steam,industrial,two-ap,2.0,0.5,always heavy-local,HHHH,303.6666666666667,0.0,True,0.0,0.0
+nist-steam,industrial,two-ap,2.0,0.5,always light-local,LLLL,269.7,0.0,True,12.594240514151528,1.238613922438542
+nist-steam,industrial,two-ap,2.0,0.5,battery-first rule HHLO,HHLO bat=soc@0.3 net=reading@2Mbps,302.3666666666667,0.0,True,0.42994157204277367,0.7180059467952774
+nist-steam,industrial,two-ap,2.0,0.5,best table (tuned),HHOH bat=soc@0.3 net=reading@10Mbps,303.46666666666664,8.478887569950823e-05,True,0.06590509666080845,0.05958348677602345
+nist-steam,light,end-ap,8.0,1.0,deployment rule,LOLO net=map@0.42Mbps,720.7666666666667,0.034610885570769974,True,0.0,0.0
+nist-steam,light,end-ap,8.0,1.0,always offload,OOOO,720.4666666666667,0.061569222283507995,False,0.04163967798649024,0.20194955590194213
+nist-steam,light,end-ap,8.0,1.0,always heavy-local,HHHH,650.6666666666666,0.0011804052724768838,True,10.77356557377049,0.7297096951936676
+nist-steam,light,end-ap,8.0,1.0,always light-local,LLLL,659.1333333333333,0.0,True,9.35066248609285,0.868824663140601
+nist-steam,light,end-ap,8.0,1.0,battery-first rule HHLO,HHLO bat=soc@0.3 net=reading@2Mbps,670.2,0.011159704418639723,True,7.545011439371332,0.583375702652887
+nist-steam,light,end-ap,8.0,1.0,best table (tuned),LOOO bat=soc@0.3 net=reading@0.42Mbps,720.1,0.0384019820377826,True,0.09257973429616255,0.24524515246490033
+nist-steam,light,end-ap,6.0,1.0,deployment rule,LOLO net=map@0.42Mbps,720.5333333333333,0.03478530140379851,True,0.0,0.0
+nist-steam,light,end-ap,6.0,1.0,always offload,OOOO,720.9333333333333,0.061133714916212674,False,-0.05548363232846311,0.14304737981516652
+nist-steam,light,end-ap,6.0,1.0,always heavy-local,HHHH,650.6666666666666,0.0011804517195246715,True,10.737704918032787,0.748058808293157
+nist-steam,light,end-ap,6.0,1.0,always light-local,LLLL,659.1333333333333,0.0,True,9.315262465864267,0.9223447226941704
+nist-steam,light,end-ap,6.0,1.0,battery-first rule HHLO,HHLO bat=soc@0.3 net=reading@2Mbps,671.5666666666667,0.010299943406904358,True,7.291408150096789,0.612318592384254
+nist-steam,light,end-ap,6.0,1.0,best table (tuned),LOLO net=reading@0.42Mbps,719.4333333333333,0.02607799347191204,True,0.15289811425659086,0.22203244427959448
+nist-steam,light,end-ap,4.5,1.0,deployment rule,LOLO net=map@0.42Mbps,665.9,0.035112568957805276,True,0.0,0.0
+nist-steam,light,end-ap,4.5,1.0,always offload,OOOO,665.8666666666667,0.06046685340802988,False,0.005006007208650381,0.15757282033632067
+nist-steam,light,end-ap,4.5,1.0,always heavy-local,HHHH,650.6666666666666,0.0011804517195246715,True,2.341188524590164,0.7738697635973745
+nist-steam,light,end-ap,4.5,1.0,always light-local,LLLL,609.1666666666666,0.0,True,9.31326949384405,0.9852384244336585
+nist-steam,light,end-ap,4.5,1.0,battery-first rule HHLO,HHLO bat=soc@0.3 net=reading@2Mbps,670.8,0.01044731085464283,True,-0.7304710793082887,0.6313709007073813
+nist-steam,light,end-ap,4.5,1.0,best table (tuned),HHOO bat=soc@0.3,672.1666666666666,0.02278394921786443,True,-0.932308455244235,0.6032676924345834
+nist-steam,light,end-ap,4.0,1.0,deployment rule,LOLO net=map@0.42Mbps,592.9666666666667,0.03390257206394495,True,0.0,0.0
+nist-steam,light,end-ap,4.0,1.0,always offload,OOOO,592.5,0.05994115174443043,False,0.07876230661040787,0.19352910847147844
+nist-steam,light,end-ap,4.0,1.0,always heavy-local,HHHH,606.4666666666667,0.001268713524486171,True,-2.226008574255249,0.8161479976535395
+nist-steam,light,end-ap,4.0,1.0,always light-local,LLLL,541.6,0.0,True,9.484244214672575,1.0808269379291315
+nist-steam,light,end-ap,4.0,1.0,battery-first rule HHLO,HHLO bat=soc@0.3 net=reading@2Mbps,603.2,0.007808542968090495,True,-1.6965075154730325,0.6692376973891332
+nist-steam,light,end-ap,4.0,1.0,best table (tuned),HHHH,606.4666666666667,0.001268713524486171,True,-2.226008574255249,0.8161479976535395
+nist-steam,light,end-ap,2.0,0.5,deployment rule,LOLO net=map@0.42Mbps,296.23333333333335,0.03275529865125241,True,0.0,0.0
+nist-steam,light,end-ap,2.0,0.5,always offload,OOOO,296.3,0.059692721014188564,False,-0.02249971875351558,0.3155929944384664
+nist-steam,light,end-ap,2.0,0.5,always heavy-local,HHHH,304.3,0.002538500592316805,True,-2.650892759338372,1.0386981015810501
+nist-steam,light,end-ap,2.0,0.5,always light-local,LLLL,269.7,0.0,True,9.838091706834756,1.5763934618736988
+nist-steam,light,end-ap,2.0,0.5,battery-first rule HHLO,HHLO bat=soc@0.3 net=reading@2Mbps,299.96666666666664,0.016254000336870474,True,-1.2445827314146016,0.7933366551978777
+nist-steam,light,end-ap,2.0,0.5,best table (tuned),HHHH,304.3,0.002538500592316805,True,-2.650892759338372,1.0386981015810501
+nist-steam,light,mid-ap,8.0,1.0,deployment rule,LOLO net=map@0.42Mbps,725.7666666666667,0.0031660816298437608,True,0.0,0.0
+nist-steam,light,mid-ap,8.0,1.0,always offload,OOOO,725.7666666666667,0.0031660816298437608,True,0.0,0.0
+nist-steam,light,mid-ap,8.0,1.0,always heavy-local,HHHH,650.6666666666666,0.0011804052724768838,True,11.54200819672131,0.7008125761437611
+nist-steam,light,mid-ap,8.0,1.0,always light-local,LLLL,659.1333333333333,0.0,True,10.109234348133914,1.011162318814527
+nist-steam,light,mid-ap,8.0,1.0,battery-first rule HHLO,HHLO bat=soc@0.3 net=reading@2Mbps,673.2,0.001925327494431651,True,7.808476926123985,0.5659737291161211
+nist-steam,light,mid-ap,8.0,1.0,best table (tuned),OOLO bat=soc@0.3 net=reading@0.42Mbps,725.6333333333333,0.0028216510099445995,True,0.018374753089255364,0.03235816024728406
+nist-steam,light,mid-ap,6.0,1.0,deployment rule,LOLO net=map@0.42Mbps,725.7666666666667,0.0031660816298437608,True,0.0,0.0
+nist-steam,light,mid-ap,6.0,1.0,always offload,OOOO,725.7666666666667,0.0031660816298437608,True,0.0,0.0
+nist-steam,light,mid-ap,6.0,1.0,always heavy-local,HHHH,650.6666666666666,0.0011804517195246715,True,11.54200819672131,0.6995149842214521
+nist-steam,light,mid-ap,6.0,1.0,always light-local,LLLL,659.1333333333333,0.0,True,10.109234348133914,1.009738526328792
+nist-steam,light,mid-ap,6.0,1.0,battery-first rule HHLO,HHLO bat=soc@0.3 net=reading@2Mbps,673.3333333333334,0.001925327494431651,True,7.7871287128712865,0.5710850468227703
+nist-steam,light,mid-ap,6.0,1.0,best table (tuned),LOLO net=reading@0.42Mbps,725.8666666666667,0.001995939295915207,True,-0.013776634827332844,0.06934751555032793
+nist-steam,light,mid-ap,4.5,1.0,deployment rule,LOLO net=map@0.42Mbps,670.3,0.0032437269303903656,True,0.0,0.0
+nist-steam,light,mid-ap,4.5,1.0,always offload,OOOO,670.3,0.0032437269303903656,True,0.0,0.0
+nist-steam,light,mid-ap,4.5,1.0,always heavy-local,HHHH,650.6666666666666,0.0011804517195246715,True,3.0174180327868854,0.6814447949607273
+nist-steam,light,mid-ap,4.5,1.0,always light-local,LLLL,609.1666666666666,0.0,True,10.035567715458276,1.0665479575781962
+nist-steam,light,mid-ap,4.5,1.0,battery-first rule HHLO,HHLO bat=soc@0.3 net=reading@2Mbps,673.3333333333334,0.0018498244554343312,True,-0.45049504950495045,0.5446230058117937
+nist-steam,light,mid-ap,4.5,1.0,best table (tuned),OOHH bat=soc@0.3,672.2,0.0032480866156430837,True,-0.28265397203213327,0.4027876482593391
+nist-steam,light,mid-ap,4.0,1.0,deployment rule,LOLO net=map@0.42Mbps,596.1333333333333,0.0031045477429098843,True,0.0,0.0
+nist-steam,light,mid-ap,4.0,1.0,always offload,OOOO,596.1333333333333,0.0031045477429098843,True,0.0,0.0
+nist-steam,light,mid-ap,4.0,1.0,always heavy-local,HHHH,606.4666666666667,0.001268713524486171,True,-1.7038584148620426,0.739792133257483
+nist-steam,light,mid-ap,4.0,1.0,always light-local,LLLL,541.6,0.0,True,10.068931560807483,1.1734952898981537
+nist-steam,light,mid-ap,4.0,1.0,battery-first rule HHLO,HHLO bat=soc@0.3 net=reading@2Mbps,604.5333333333333,0.0019000168890390137,True,-1.3895015438906044,0.6197180204224978
+nist-steam,light,mid-ap,4.0,1.0,best table (tuned),HHHH,606.4666666666667,0.001268713524486171,True,-1.7038584148620426,0.739792133257483
+nist-steam,light,mid-ap,2.0,0.5,deployment rule,LOLO net=map@0.42Mbps,298.3,0.002514036704935892,True,0.0,0.0
+nist-steam,light,mid-ap,2.0,0.5,always offload,OOOO,298.3,0.002514036704935892,True,0.0,0.0
+nist-steam,light,mid-ap,2.0,0.5,always heavy-local,HHHH,304.3,0.002538500592316805,True,-1.9717384160368057,1.0276754316327972
+nist-steam,light,mid-ap,2.0,0.5,always light-local,LLLL,269.7,0.0,True,10.60437523173897,1.6524929524862142
+nist-steam,light,mid-ap,2.0,0.5,battery-first rule HHLO,HHLO bat=soc@0.3 net=reading@2Mbps,301.26666666666665,0.004297269969666329,True,-0.9847311352069043,0.5997297551954884
+nist-steam,light,mid-ap,2.0,0.5,best table (tuned),HHHH,304.3,0.002538500592316805,True,-1.9717384160368057,1.0276754316327972
+nist-steam,light,two-ap,8.0,1.0,deployment rule,LOLO net=map@0.42Mbps,726.4,6.883496816382722e-05,True,0.0,0.0
+nist-steam,light,two-ap,8.0,1.0,always offload,OOOO,726.4,6.883496816382722e-05,True,0.0,0.0
+nist-steam,light,two-ap,8.0,1.0,always heavy-local,HHHH,650.6666666666666,0.0011804052724768838,True,11.639344262295083,0.7043014457078222
+nist-steam,light,two-ap,8.0,1.0,always light-local,LLLL,659.1333333333333,0.0,True,10.205320117325781,1.007264020681137
+nist-steam,light,two-ap,8.0,1.0,battery-first rule HHLO,HHLO bat=soc@0.3 net=reading@2Mbps,673.4666666666667,0.0011325883418906674,True,7.859829736685804,0.5743502802827688
+nist-steam,light,two-ap,8.0,1.0,best table (tuned),OOLO bat=soc@0.3 net=reading@10Mbps,726.4666666666667,3.4419853371424635e-05,True,-0.009176837661741764,0.03554289497443553
+nist-steam,light,two-ap,6.0,1.0,deployment rule,LOLO net=map@0.42Mbps,726.4,0.00017208742040956807,True,0.0,0.0
+nist-steam,light,two-ap,6.0,1.0,always offload,OOOO,726.4,0.00017208742040956807,True,0.0,0.0
+nist-steam,light,two-ap,6.0,1.0,always heavy-local,HHHH,650.6666666666666,0.0011804517195246715,True,11.639344262295083,0.7043014457078222
+nist-steam,light,two-ap,6.0,1.0,always light-local,LLLL,659.1333333333333,0.0,True,10.205320117325781,1.007264020681137
+nist-steam,light,two-ap,6.0,1.0,battery-first rule HHLO,HHLO bat=soc@0.3 net=reading@2Mbps,673.5333333333333,0.0011326738654383447,True,7.849153716717807,0.5742565197186138
+nist-steam,light,two-ap,6.0,1.0,best table (tuned),HOLO bat=soc@0.3 net=reading@0.42Mbps,726.2666666666667,0.0003441985337142464,True,0.01835872957591335,0.02608853680644347
+nist-steam,light,two-ap,4.5,1.0,deployment rule,LOLO net=map@0.42Mbps,671.1333333333333,0.00018641413764819924,True,0.0,0.0
+nist-steam,light,two-ap,4.5,1.0,always offload,OOOO,671.1333333333333,0.00018641413764819924,True,0.0,0.0
+nist-steam,light,two-ap,4.5,1.0,always heavy-local,HHHH,650.6666666666666,0.0011804517195246715,True,3.1454918032786883,0.6779778945249616
+nist-steam,light,two-ap,4.5,1.0,always light-local,LLLL,609.1666666666666,0.0,True,10.172366621067033,1.0454132653058301
+nist-steam,light,two-ap,4.5,1.0,battery-first rule HHLO,HHLO bat=soc@0.3 net=reading@2Mbps,673.4666666666667,0.0011702971044584545,True,-0.3464660463274599,0.5475921748434496
+nist-steam,light,two-ap,4.5,1.0,best table (tuned),LOLH bat=soc@0.3 net=reading@0.42Mbps,672.8333333333334,0.0013815249047867972,True,-0.2526628684666832,0.3911122633258454
+nist-steam,light,two-ap,4.0,1.0,deployment rule,LOLO net=map@0.42Mbps,596.5666666666667,4.1958628792011074e-05,True,0.0,0.0
+nist-steam,light,two-ap,4.0,1.0,always offload,OOOO,596.5666666666667,4.1958628792011074e-05,True,0.0,0.0
+nist-steam,light,two-ap,4.0,1.0,always heavy-local,HHHH,606.4666666666667,0.001268713524486171,True,-1.6324062877871826,0.7531046470005315
+nist-steam,light,two-ap,4.0,1.0,always light-local,LLLL,541.6,0.0,True,10.148941408173314,1.1781999724150856
+nist-steam,light,two-ap,4.0,1.0,battery-first rule HHLO,HHLO bat=soc@0.3 net=reading@2Mbps,604.5666666666667,0.0013935222330138085,True,-1.3232618404366763,0.63029189911354
+nist-steam,light,two-ap,4.0,1.0,best table (tuned),HHLH bat=soc@0.3 net=reading@0.42Mbps,606.4666666666667,0.001268713524486171,True,-1.6324062877871826,0.7531046470005315
+nist-steam,light,two-ap,2.0,0.5,deployment rule,LOLO net=map@0.42Mbps,298.4,0.00041904123365739187,True,0.0,0.0
+nist-steam,light,two-ap,2.0,0.5,always offload,OOOO,298.4,0.00041904123365739187,True,0.0,0.0
+nist-steam,light,two-ap,2.0,0.5,always heavy-local,HHHH,304.3,0.002538500592316805,True,-1.938876109102859,1.0389063668650311
+nist-steam,light,two-ap,2.0,0.5,always light-local,LLLL,269.7,0.0,True,10.64145346681498,1.663476536703911
+nist-steam,light,two-ap,2.0,0.5,battery-first rule HHLO,HHLO bat=soc@0.3 net=reading@2Mbps,301.4,0.002611625947767481,True,-0.9953550099535502,0.6498911902816108
+nist-steam,light,two-ap,2.0,0.5,best table (tuned),HHLH bat=soc@0.3 net=reading@0.42Mbps,304.23333333333335,0.002623117278727365,True,-1.9173879697600522,1.044485792543396
+nist-auto-ext,industrial,end-ap,8.0,1.0,deployment rule,HHHH,840.3333333333334,0.0,True,0.0,0.0
+nist-auto-ext,industrial,end-ap,8.0,1.0,always offload,OOOO,821.3,0.05377973034388729,False,2.3174641827996267,0.7837144166291881
+nist-auto-ext,industrial,end-ap,8.0,1.0,always heavy-local,HHHH,840.3333333333334,0.0,True,0.0,0.0
+nist-auto-ext,industrial,end-ap,8.0,1.0,always light-local,LLLL,738.0,0.0,True,13.866305329719962,1.0635204720401865
+nist-auto-ext,industrial,end-ap,8.0,1.0,battery-first rule HHLO,HHLO bat=soc@0.3 net=reading@2Mbps,834.0,0.006107009388387567,True,0.7593924860111909,0.4554338207997647
+nist-auto-ext,industrial,end-ap,8.0,1.0,best table (tuned),HHHH,840.3333333333334,0.0,True,0.0,0.0
+nist-auto-ext,industrial,end-ap,6.0,1.0,deployment rule,HHHH,840.3333333333334,0.0,True,0.0,0.0
+nist-auto-ext,industrial,end-ap,6.0,1.0,always offload,OOOO,821.3,0.05314346311164975,False,2.3174641827996267,0.7718003377309088
+nist-auto-ext,industrial,end-ap,6.0,1.0,always heavy-local,HHHH,840.3333333333334,0.0,True,0.0,0.0
+nist-auto-ext,industrial,end-ap,6.0,1.0,always light-local,LLLL,738.0,0.0,True,13.866305329719962,1.0635204720401865
+nist-auto-ext,industrial,end-ap,6.0,1.0,battery-first rule HHLO,HHLO bat=soc@0.3 net=reading@2Mbps,833.8,0.007109652720809406,True,0.7835612057247942,0.4884234845195969
+nist-auto-ext,industrial,end-ap,6.0,1.0,best table (tuned),HHHH,840.3333333333334,0.0,True,0.0,0.0
+nist-auto-ext,industrial,end-ap,4.5,1.0,deployment rule,HHHH,679.3,0.0,True,0.0,0.0
+nist-auto-ext,industrial,end-ap,4.5,1.0,always offload,OOOO,667.1,0.052435016432626234,False,1.8288112726727626,0.790561545858591
+nist-auto-ext,industrial,end-ap,4.5,1.0,always heavy-local,HHHH,679.3,0.0,True,0.0,0.0
+nist-auto-ext,industrial,end-ap,4.5,1.0,always light-local,LLLL,609.1666666666666,0.0,True,11.512995896032834,0.9758301527326031
+nist-auto-ext,industrial,end-ap,4.5,1.0,battery-first rule HHLO,HHLO bat=soc@0.3 net=reading@2Mbps,678.1333333333333,0.002896805989240435,True,0.1720408965788439,0.29032188715302276
+nist-auto-ext,industrial,end-ap,4.5,1.0,best table (tuned),HHHH,679.3,0.0,True,0.0,0.0
+nist-auto-ext,industrial,end-ap,4.0,1.0,deployment rule,HHHH,605.0333333333333,0.0,True,0.0,0.0
+nist-auto-ext,industrial,end-ap,4.0,1.0,always offload,OOOO,593.1,0.05247678668963489,False,2.0120272017085368,0.8908160989819729
+nist-auto-ext,industrial,end-ap,4.0,1.0,always heavy-local,HHHH,605.0333333333333,0.0,True,0.0,0.0
+nist-auto-ext,industrial,end-ap,4.0,1.0,always light-local,LLLL,541.6,0.0,True,11.712210733628753,0.9663643089784704
+nist-auto-ext,industrial,end-ap,4.0,1.0,battery-first rule HHLO,HHLO bat=soc@0.3 net=reading@2Mbps,605.0666666666667,0.00021194523335170193,True,-0.005509034817100044,0.13411787609150824
+nist-auto-ext,industrial,end-ap,4.0,1.0,best table (tuned),HHLO bat=soc@0.3 net=reading@10Mbps,605.0333333333333,0.0001271725307333616,True,0.0,0.1326647519296616
+nist-auto-ext,industrial,end-ap,2.0,0.5,deployment rule,HHHH,303.6666666666667,0.0,True,0.0,0.0
+nist-auto-ext,industrial,end-ap,2.0,0.5,always offload,OOOO,296.8666666666667,0.051473675371567724,False,2.2905906130698406,1.1884208594572359
+nist-auto-ext,industrial,end-ap,2.0,0.5,always heavy-local,HHHH,303.6666666666667,0.0,True,0.0,0.0
+nist-auto-ext,industrial,end-ap,2.0,0.5,always light-local,LLLL,269.7,0.0,True,12.594240514151528,1.238613922438542
+nist-auto-ext,industrial,end-ap,2.0,0.5,battery-first rule HHLO,HHLO bat=soc@0.3 net=reading@2Mbps,301.7,0.009717762379584249,True,0.6518616727433433,0.7577313484255518
+nist-auto-ext,industrial,end-ap,2.0,0.5,best table (tuned),HHHH,303.6666666666667,0.0,True,0.0,0.0
+nist-auto-ext,industrial,mid-ap,8.0,1.0,deployment rule,HHHH,840.3333333333334,0.0,True,0.0,0.0
+nist-auto-ext,industrial,mid-ap,8.0,1.0,always offload,OOOO,825.3,0.0006356509368284045,True,1.8215598368270125,0.7138519090413132
+nist-auto-ext,industrial,mid-ap,8.0,1.0,always heavy-local,HHHH,840.3333333333334,0.0,True,0.0,0.0
+nist-auto-ext,industrial,mid-ap,8.0,1.0,always light-local,LLLL,738.0,0.0,True,13.866305329719962,1.0635204720401865
+nist-auto-ext,industrial,mid-ap,8.0,1.0,battery-first rule HHLO,HHLO bat=soc@0.3 net=reading@2Mbps,836.1666666666666,0.0001215694617512081,True,0.49830576041459046,0.47057491945063673
+nist-auto-ext,industrial,mid-ap,8.0,1.0,best table (tuned),HHHH,840.3333333333334,0.0,True,0.0,0.0
+nist-auto-ext,industrial,mid-ap,6.0,1.0,deployment rule,HHHH,840.3333333333334,0.0,True,0.0,0.0
+nist-auto-ext,industrial,mid-ap,6.0,1.0,always offload,OOOO,825.2333333333333,0.0006356509368284045,True,1.82978551520782,0.711915735737627
+nist-auto-ext,industrial,mid-ap,6.0,1.0,always heavy-local,HHHH,840.3333333333334,0.0,True,0.0,0.0
+nist-auto-ext,industrial,mid-ap,6.0,1.0,always light-local,LLLL,738.0,0.0,True,13.866305329719962,1.0635204720401865
+nist-auto-ext,industrial,mid-ap,6.0,1.0,battery-first rule HHLO,HHLO bat=soc@0.3 net=reading@2Mbps,836.1666666666666,0.00015196182718901012,True,0.49830576041459046,0.47276184348743894
+nist-auto-ext,industrial,mid-ap,6.0,1.0,best table (tuned),LHLH net=reading@0.42Mbps,840.2333333333333,0.0,True,0.011901455944777244,0.013560147936724193
+nist-auto-ext,industrial,mid-ap,4.5,1.0,deployment rule,HHHH,679.3,0.0,True,0.0,0.0
+nist-auto-ext,industrial,mid-ap,4.5,1.0,always offload,OOOO,670.9666666666667,0.0005592424129445977,True,1.241989169854439,0.6886611671892497
+nist-auto-ext,industrial,mid-ap,4.5,1.0,always heavy-local,HHHH,679.3,0.0,True,0.0,0.0
+nist-auto-ext,industrial,mid-ap,4.5,1.0,always light-local,LLLL,609.1666666666666,0.0,True,11.512995896032834,0.9758301527326031
+nist-auto-ext,industrial,mid-ap,4.5,1.0,battery-first rule HHLO,HHLO bat=soc@0.3 net=reading@2Mbps,678.9666666666667,3.763218304293832e-05,True,0.04909421179242966,0.2889747341521219
+nist-auto-ext,industrial,mid-ap,4.5,1.0,best table (tuned),HHHH,679.3,0.0,True,0.0,0.0
+nist-auto-ext,industrial,mid-ap,4.0,1.0,deployment rule,HHHH,605.0333333333333,0.0,True,0.0,0.0
+nist-auto-ext,industrial,mid-ap,4.0,1.0,always offload,OOOO,596.6666666666666,0.0005034824200721658,True,1.4022346368715086,0.7649681439134559
+nist-auto-ext,industrial,mid-ap,4.0,1.0,always heavy-local,HHHH,605.0333333333333,0.0,True,0.0,0.0
+nist-auto-ext,industrial,mid-ap,4.0,1.0,always light-local,LLLL,541.6,0.0,True,11.712210733628753,0.9663643089784704
+nist-auto-ext,industrial,mid-ap,4.0,1.0,battery-first rule HHLO,HHLO bat=soc@0.3 net=reading@2Mbps,605.0,4.23908435777872e-05,True,0.005509641873278237,0.1351084145453564
+nist-auto-ext,industrial,mid-ap,4.0,1.0,best table (tuned),HHHO bat=soc@0.3 net=reading@10Mbps,605.0333333333333,4.23908435777872e-05,True,0.0,0.1326647519296616
+nist-auto-ext,industrial,mid-ap,2.0,0.5,deployment rule,HHHH,303.6666666666667,0.0,True,0.0,0.0
+nist-auto-ext,industrial,mid-ap,2.0,0.5,always offload,OOOO,298.4,0.00041907635571201073,True,1.7649687220732797,1.0577049455377108
+nist-auto-ext,industrial,mid-ap,2.0,0.5,always heavy-local,HHHH,303.6666666666667,0.0,True,0.0,0.0
+nist-auto-ext,industrial,mid-ap,2.0,0.5,always light-local,LLLL,269.7,0.0,True,12.594240514151528,1.238613922438542
+nist-auto-ext,industrial,mid-ap,2.0,0.5,battery-first rule HHLO,HHLO bat=soc@0.3 net=reading@2Mbps,302.43333333333334,0.0002535282684019268,True,0.40780337264410893,0.7211596729417903
+nist-auto-ext,industrial,mid-ap,2.0,0.5,best table (tuned),HHLH bat=soc@0.3 net=reading@0.42Mbps,303.7,0.0,True,-0.01097574360662935,0.0393252992571724
+nist-auto-ext,industrial,two-ap,8.0,1.0,deployment rule,HHHH,840.3333333333334,0.0,True,0.0,0.0
+nist-auto-ext,industrial,two-ap,8.0,1.0,always offload,OOOO,825.4333333333333,3.0269092229924023e-05,True,1.8051124661793807,0.7178640076331559
+nist-auto-ext,industrial,two-ap,8.0,1.0,always heavy-local,HHHH,840.3333333333334,0.0,True,0.0,0.0
+nist-auto-ext,industrial,two-ap,8.0,1.0,always light-local,LLLL,738.0,0.0,True,13.866305329719962,1.0635204720401865
+nist-auto-ext,industrial,two-ap,8.0,1.0,battery-first rule HHLO,HHLO bat=soc@0.3 net=reading@2Mbps,836.3,0.0,True,0.48228307226274464,0.47011985398132594
+nist-auto-ext,industrial,two-ap,8.0,1.0,best table (tuned),HHLH bat=soc@0.3 net=reading@10Mbps,840.3333333333334,0.0,True,0.0,0.0
+nist-auto-ext,industrial,two-ap,6.0,1.0,deployment rule,HHHH,840.3333333333334,0.0,True,0.0,0.0
+nist-auto-ext,industrial,two-ap,6.0,1.0,always offload,OOOO,825.3666666666667,0.0,True,1.8133354872581884,0.7151771966567008
+nist-auto-ext,industrial,two-ap,6.0,1.0,always heavy-local,HHHH,840.3333333333334,0.0,True,0.0,0.0
+nist-auto-ext,industrial,two-ap,6.0,1.0,always light-local,LLLL,738.0,0.0,True,13.866305329719962,1.0635204720401865
+nist-auto-ext,industrial,two-ap,6.0,1.0,battery-first rule HHLO,HHLO bat=soc@0.3 net=reading@2Mbps,836.3333333333334,0.0,True,0.47827819848545233,0.4714906158638954
+nist-auto-ext,industrial,two-ap,6.0,1.0,best table (tuned),LHHH bat=soc@0.3 net=reading@10Mbps,840.2666666666667,0.0,True,0.007933989209774676,0.011274536653816057
+nist-auto-ext,industrial,two-ap,4.5,1.0,deployment rule,HHHH,679.3,0.0,True,0.0,0.0
+nist-auto-ext,industrial,two-ap,4.5,1.0,always offload,OOOO,671.0,0.0,True,1.2369597615499257,0.6881331307761375
+nist-auto-ext,industrial,two-ap,4.5,1.0,always heavy-local,HHHH,679.3,0.0,True,0.0,0.0
+nist-auto-ext,industrial,two-ap,4.5,1.0,always light-local,LLLL,609.1666666666666,0.0,True,11.512995896032834,0.9758301527326031
+nist-auto-ext,industrial,two-ap,4.5,1.0,battery-first rule HHLO,HHLO bat=soc@0.3 net=reading@2Mbps,679.0,0.0,True,0.044182621502209134,0.2881715057158801
+nist-auto-ext,industrial,two-ap,4.5,1.0,best table (tuned),LHLH net=reading@0.42Mbps,679.3,0.0,True,0.0,0.0
+nist-auto-ext,industrial,two-ap,4.0,1.0,deployment rule,HHHH,605.0333333333333,0.0,True,0.0,0.0
+nist-auto-ext,industrial,two-ap,4.0,1.0,always offload,OOOO,596.6,0.0,True,1.413565761537602,0.767908663110366
+nist-auto-ext,industrial,two-ap,4.0,1.0,always heavy-local,HHHH,605.0333333333333,0.0,True,0.0,0.0
+nist-auto-ext,industrial,two-ap,4.0,1.0,always light-local,LLLL,541.6,0.0,True,11.712210733628753,0.9663643089784704
+nist-auto-ext,industrial,two-ap,4.0,1.0,battery-first rule HHLO,HHLO bat=soc@0.3 net=reading@2Mbps,605.0666666666667,0.0,True,-0.005509034817100044,0.13411787609150824
+nist-auto-ext,industrial,two-ap,4.0,1.0,best table (tuned),HHLH bat=soc@0.3 net=reading@0.42Mbps,605.0333333333333,0.0,True,0.0,0.0
+nist-auto-ext,industrial,two-ap,2.0,0.5,deployment rule,HHHH,303.6666666666667,0.0,True,0.0,0.0
+nist-auto-ext,industrial,two-ap,2.0,0.5,always offload,OOOO,298.43333333333334,0.0,True,1.753602144532559,1.0610267568832006
+nist-auto-ext,industrial,two-ap,2.0,0.5,always heavy-local,HHHH,303.6666666666667,0.0,True,0.0,0.0
+nist-auto-ext,industrial,two-ap,2.0,0.5,always light-local,LLLL,269.7,0.0,True,12.594240514151528,1.238613922438542
+nist-auto-ext,industrial,two-ap,2.0,0.5,battery-first rule HHLO,HHLO bat=soc@0.3 net=reading@2Mbps,302.3666666666667,0.0,True,0.42994157204277367,0.7180059467952774
+nist-auto-ext,industrial,two-ap,2.0,0.5,best table (tuned),LHLH net=reading@0.42Mbps,303.6666666666667,0.0,True,0.0,0.0
+nist-auto-ext,light,end-ap,8.0,1.0,deployment rule,LOLO net=map@0.42Mbps,721.2666666666667,0.02909916417294397,True,0.0,0.0
+nist-auto-ext,light,end-ap,8.0,1.0,always offload,OOOO,721.9333333333333,0.053506171137006134,False,-0.0923446301597562,0.21662171854684287
+nist-auto-ext,light,end-ap,8.0,1.0,always heavy-local,HHHH,650.6666666666666,0.0011804052724768838,True,10.850409836065573,0.717190689342484
+nist-auto-ext,light,end-ap,8.0,1.0,always light-local,LLLL,659.1333333333333,0.0,True,9.426519672296955,0.9226006540848124
+nist-auto-ext,light,end-ap,8.0,1.0,battery-first rule HHLO,HHLO bat=soc@0.3 net=reading@2Mbps,670.8333333333334,0.009201991250565696,True,7.518012422360248,0.5421782026659152
+nist-auto-ext,light,end-ap,8.0,1.0,best table (tuned),OOLO bat=soc@0.3 net=reading@0.42Mbps,721.9333333333333,0.04253780181173148,True,-0.0923446301597562,0.22661203233277433
+nist-auto-ext,light,end-ap,6.0,1.0,deployment rule,LOLO net=map@0.42Mbps,721.6666666666666,0.02845444536195981,True,0.0,0.0
+nist-auto-ext,light,end-ap,6.0,1.0,always offload,OOOO,722.1,0.05296003861669483,False,-0.060010155564787886,0.22912956264557757
+nist-auto-ext,light,end-ap,6.0,1.0,always heavy-local,HHHH,650.6666666666666,0.0011804517195246715,True,10.91188524590164,0.7358546132311045
+nist-auto-ext,light,end-ap,6.0,1.0,always light-local,LLLL,659.1333333333333,0.0,True,9.48720542126024,0.9204390001119126
+nist-auto-ext,light,end-ap,6.0,1.0,battery-first rule HHLO,HHLO bat=soc@0.3 net=reading@2Mbps,671.2666666666667,0.009582012977214427,True,7.508193465090873,0.5241949735054932
+nist-auto-ext,light,end-ap,6.0,1.0,best table (tuned),LOOO bat=soc@0.3 net=reading@0.42Mbps,720.5333333333333,0.032462173314993126,True,0.15729089563286455,0.26098158973608787
+nist-auto-ext,light,end-ap,4.5,1.0,deployment rule,LOLO net=map@0.42Mbps,666.5,0.028251956764815504,True,0.0,0.0
+nist-auto-ext,light,end-ap,4.5,1.0,always offload,OOOO,667.1,0.052435016432626234,False,-0.0899415380002998,0.230367224857135
+nist-auto-ext,light,end-ap,4.5,1.0,always heavy-local,HHHH,650.6666666666666,0.0011804517195246715,True,2.433401639344263,0.7358674741123751
+nist-auto-ext,light,end-ap,4.5,1.0,always light-local,LLLL,609.1666666666666,0.0,True,9.411764705882355,0.957412982851415
+nist-auto-ext,light,end-ap,4.5,1.0,battery-first rule HHLO,HHLO bat=soc@0.3 net=reading@2Mbps,670.7666666666667,0.008823196712039516,True,-0.6360880584405905,0.5975930512668867
+nist-auto-ext,light,end-ap,4.5,1.0,best table (tuned),HHOO bat=soc@0.3,672.1666666666666,0.020701118162586886,True,-0.8430448797421276,0.5609274106948824
+nist-auto-ext,light,end-ap,4.0,1.0,deployment rule,LOLO net=map@0.42Mbps,593.1333333333333,0.028265883833088697,True,0.0,0.0
+nist-auto-ext,light,end-ap,4.0,1.0,always offload,OOOO,593.1,0.05247678668963489,False,0.005620187714269657,0.29226913571597496
+nist-auto-ext,light,end-ap,4.0,1.0,always heavy-local,HHHH,606.4666666666667,0.001268713524486171,True,-2.1985269869187647,0.7843903416834852
+nist-auto-ext,light,end-ap,4.0,1.0,always light-local,LLLL,541.6,0.0,True,9.515017232890202,1.0640528404400207
+nist-auto-ext,light,end-ap,4.0,1.0,battery-first rule HHLO,HHLO bat=soc@0.3 net=reading@2Mbps,603.4333333333333,0.007555930772477838,True,-1.7068994089377452,0.6310887269583627
+nist-auto-ext,light,end-ap,4.0,1.0,best table (tuned),HHHH,606.4666666666667,0.001268713524486171,True,-2.1985269869187647,0.7843903416834852
+nist-auto-ext,light,end-ap,2.0,0.5,deployment rule,LOLO net=map@0.42Mbps,296.76666666666665,0.026737071494426286,True,0.0,0.0
+nist-auto-ext,light,end-ap,2.0,0.5,always offload,OOOO,296.8666666666667,0.051473675371567724,False,-0.03368515607455648,0.26906454719809464
+nist-auto-ext,light,end-ap,2.0,0.5,always heavy-local,HHHH,304.3,0.002538500592316805,True,-2.4756271223573227,1.0710857139217866
+nist-auto-ext,light,end-ap,2.0,0.5,always light-local,LLLL,269.7,0.0,True,10.03584229390681,1.639374109336855
+nist-auto-ext,light,end-ap,2.0,0.5,battery-first rule HHLO,HHLO bat=soc@0.3 net=reading@2Mbps,300.46666666666664,0.013824496333136644,True,-1.2314177945418239,0.7181102390168099
+nist-auto-ext,light,end-ap,2.0,0.5,best table (tuned),HHHH,304.3,0.002538500592316805,True,-2.4756271223573227,1.0710857139217866
+nist-auto-ext,light,mid-ap,8.0,1.0,deployment rule,LOLO net=map@0.42Mbps,726.3333333333334,0.0005850770925110132,True,0.0,0.0
+nist-auto-ext,light,mid-ap,8.0,1.0,always offload,OOOO,726.3333333333334,0.0005850770925110132,True,0.0,0.0
+nist-auto-ext,light,mid-ap,8.0,1.0,always heavy-local,HHHH,650.6666666666666,0.0011804052724768838,True,11.629098360655739,0.7040434046846437
+nist-auto-ext,light,mid-ap,8.0,1.0,always light-local,LLLL,659.1333333333333,0.0,True,10.1952058258319,1.0078644587261287
+nist-auto-ext,light,mid-ap,8.0,1.0,battery-first rule HHLO,HHLO bat=soc@0.3 net=reading@2Mbps,673.5333333333333,0.0013214528430114023,True,7.839255666633673,0.5730864390517219
+nist-auto-ext,light,mid-ap,8.0,1.0,best table (tuned),OOLO bat=soc@0.3 net=reading@10Mbps,726.0,0.0004473503097040606,True,0.04591368227731864,0.03657729141036528
+nist-auto-ext,light,mid-ap,6.0,1.0,deployment rule,LOLO net=map@0.42Mbps,726.3333333333334,0.0005850770925110132,True,0.0,0.0
+nist-auto-ext,light,mid-ap,6.0,1.0,always offload,OOOO,726.3333333333334,0.0005850770925110132,True,0.0,0.0
+nist-auto-ext,light,mid-ap,6.0,1.0,always heavy-local,HHHH,650.6666666666666,0.0011804517195246715,True,11.629098360655739,0.7040434046846437
+nist-auto-ext,light,mid-ap,6.0,1.0,always light-local,LLLL,659.1333333333333,0.0,True,10.1952058258319,1.0078644587261287
+nist-auto-ext,light,mid-ap,6.0,1.0,battery-first rule HHLO,HHLO bat=soc@0.3 net=reading@2Mbps,673.4333333333333,0.0014724760250698482,True,7.855269019452557,0.5729772914192348
+nist-auto-ext,light,mid-ap,6.0,1.0,best table (tuned),LOOO bat=soc@0.3 net=reading@10Mbps,726.0666666666667,0.00044738109986922704,True,0.036727573225599115,0.058767131329357424
+nist-auto-ext,light,mid-ap,4.5,1.0,deployment rule,LOLO net=map@0.42Mbps,670.9666666666667,0.0005592424129445977,True,0.0,0.0
+nist-auto-ext,light,mid-ap,4.5,1.0,always offload,OOOO,670.9666666666667,0.0005592424129445977,True,0.0,0.0
+nist-auto-ext,light,mid-ap,4.5,1.0,always heavy-local,HHHH,650.6666666666666,0.0011804517195246715,True,3.119877049180328,0.6807222422849772
+nist-auto-ext,light,mid-ap,4.5,1.0,always light-local,LLLL,609.1666666666666,0.0,True,10.145006839945282,1.0484968405294959
+nist-auto-ext,light,mid-ap,4.5,1.0,battery-first rule HHLO,HHLO bat=soc@0.3 net=reading@2Mbps,673.5333333333333,0.00139691169252841,True,-0.3810749282391369,0.5516551608143114
+nist-auto-ext,light,mid-ap,4.5,1.0,best table (tuned),LOHH bat=soc@0.3 net=reading@10Mbps,672.2333333333333,0.0013439354910964273,True,-0.1884266375762384,0.38399284584911975
+nist-auto-ext,light,mid-ap,4.0,1.0,deployment rule,LOLO net=map@0.42Mbps,596.6666666666666,0.0005034824200721658,True,0.0,0.0
+nist-auto-ext,light,mid-ap,4.0,1.0,always offload,OOOO,596.6666666666666,0.0005034824200721658,True,0.0,0.0
+nist-auto-ext,light,mid-ap,4.0,1.0,always heavy-local,HHHH,606.4666666666667,0.001268713524486171,True,-1.615917335385292,0.7548470942824685
+nist-auto-ext,light,mid-ap,4.0,1.0,always light-local,LLLL,541.6,0.0,True,10.16740521910389,1.1761740391907916
+nist-auto-ext,light,mid-ap,4.0,1.0,battery-first rule HHLO,HHLO bat=soc@0.3 net=reading@2Mbps,604.5333333333333,0.0014779157165779918,True,-1.3012792236435817,0.6315221656342709
+nist-auto-ext,light,mid-ap,4.0,1.0,best table (tuned),HHHH,606.4666666666667,0.001268713524486171,True,-1.615917335385292,0.7548470942824685
+nist-auto-ext,light,mid-ap,2.0,0.5,deployment rule,LOLO net=map@0.42Mbps,298.4,0.00041907635571201073,True,0.0,0.0
+nist-auto-ext,light,mid-ap,2.0,0.5,always offload,OOOO,298.4,0.00041907635571201073,True,0.0,0.0
+nist-auto-ext,light,mid-ap,2.0,0.5,always heavy-local,HHHH,304.3,0.002538500592316805,True,-1.938876109102859,1.0313823225488987
+nist-auto-ext,light,mid-ap,2.0,0.5,always light-local,LLLL,269.7,0.0,True,10.64145346681498,1.6606926732830567
+nist-auto-ext,light,mid-ap,2.0,0.5,battery-first rule HHLO,HHLO bat=soc@0.3 net=reading@2Mbps,301.4,0.00286412265184062,True,-0.9953550099535502,0.6474433804904833
+nist-auto-ext,light,mid-ap,2.0,0.5,best table (tuned),HHHH,304.3,0.002538500592316805,True,-1.938876109102859,1.0313823225488987
+nist-auto-ext,light,two-ap,8.0,1.0,deployment rule,LOLO net=map@0.42Mbps,726.4,3.441748408191361e-05,True,0.0,0.0
+nist-auto-ext,light,two-ap,8.0,1.0,always offload,OOOO,726.4,3.441748408191361e-05,True,0.0,0.0
+nist-auto-ext,light,two-ap,8.0,1.0,always heavy-local,HHHH,650.6666666666666,0.0011804052724768838,True,11.639344262295083,0.7043014457078222
+nist-auto-ext,light,two-ap,8.0,1.0,always light-local,LLLL,659.1333333333333,0.0,True,10.205320117325781,1.007264020681137
+nist-auto-ext,light,two-ap,8.0,1.0,battery-first rule HHLO,HHLO bat=soc@0.3 net=reading@2Mbps,673.5,0.0011326311020500622,True,7.85449146250928,0.5742141848424149
+nist-auto-ext,light,two-ap,8.0,1.0,best table (tuned),OOLO bat=soc@0.3 net=reading@0.42Mbps,726.4,3.441748408191361e-05,True,0.0,0.0
+nist-auto-ext,light,two-ap,6.0,1.0,deployment rule,LOLO net=map@0.42Mbps,726.3666666666667,0.0,True,0.0,0.0
+nist-auto-ext,light,two-ap,6.0,1.0,always offload,OOOO,726.3666666666667,0.0,True,0.0,0.0
+nist-auto-ext,light,two-ap,6.0,1.0,always heavy-local,HHHH,650.6666666666666,0.0011804517195246715,True,11.634221311475411,0.7035297290919439
+nist-auto-ext,light,two-ap,6.0,1.0,always light-local,LLLL,659.1333333333333,0.0,True,10.20026297157884,1.006796969298528
+nist-auto-ext,light,two-ap,6.0,1.0,battery-first rule HHLO,HHLO bat=soc@0.3 net=reading@2Mbps,673.5333333333333,0.0011326738654383447,True,7.844204691675741,0.5745056235259329
+nist-auto-ext,light,two-ap,6.0,1.0,best table (tuned),LOLO net=reading@0.42Mbps,726.3666666666667,0.0,True,0.0,0.0
+nist-auto-ext,light,two-ap,4.5,1.0,deployment rule,LOLO net=map@0.42Mbps,671.0,0.0,True,0.0,0.0
+nist-auto-ext,light,two-ap,4.5,1.0,always offload,OOOO,671.0,0.0,True,0.0,0.0
+nist-auto-ext,light,two-ap,4.5,1.0,always heavy-local,HHHH,650.6666666666666,0.0011804517195246715,True,3.125,0.6804190977062778
+nist-auto-ext,light,two-ap,4.5,1.0,always light-local,LLLL,609.1666666666666,0.0,True,10.150478796169633,1.0473449141941173
+nist-auto-ext,light,two-ap,4.5,1.0,battery-first rule HHLO,HHLO bat=soc@0.3 net=reading@2Mbps,673.5,0.0011325883418906674,True,-0.3711952487008166,0.5524632494795614
+nist-auto-ext,light,two-ap,4.5,1.0,best table (tuned),OOOH bat=soc@0.3 net=reading@10Mbps,672.5333333333333,0.0016055559704278993,True,-0.2279936558287074,0.3971069918585489
+nist-auto-ext,light,two-ap,4.0,1.0,deployment rule,LOLO net=map@0.42Mbps,596.6,0.0,True,0.0,0.0
+nist-auto-ext,light,two-ap,4.0,1.0,always offload,OOOO,596.6,0.0,True,0.0,0.0
+nist-auto-ext,light,two-ap,4.0,1.0,always heavy-local,HHHH,606.4666666666667,0.001268713524486171,True,-1.6269099703198857,0.7578428968195176
+nist-auto-ext,light,two-ap,4.0,1.0,always light-local,LLLL,541.6,0.0,True,10.15509601181684,1.182437819938908
+nist-auto-ext,light,two-ap,4.0,1.0,battery-first rule HHLO,HHLO bat=soc@0.3 net=reading@2Mbps,604.5,0.0012667314107165477,True,-1.3068651778329197,0.6306431313342256
+nist-auto-ext,light,two-ap,4.0,1.0,best table (tuned),HHLH bat=soc@0.3 net=reading@0.42Mbps,606.4666666666667,0.001268713524486171,True,-1.6269099703198857,0.7578428968195176
+nist-auto-ext,light,two-ap,2.0,0.5,deployment rule,LOLO net=map@0.42Mbps,298.43333333333334,0.0,True,0.0,0.0
+nist-auto-ext,light,two-ap,2.0,0.5,always offload,OOOO,298.43333333333334,0.0,True,0.0,0.0
+nist-auto-ext,light,two-ap,2.0,0.5,always heavy-local,HHHH,304.3,0.002538500592316805,True,-1.9279220067915432,1.035092659225171
+nist-auto-ext,light,two-ap,2.0,0.5,always light-local,LLLL,269.7,0.0,True,10.653812878506985,1.6610044327042597
+nist-auto-ext,light,two-ap,2.0,0.5,battery-first rule HHLO,HHLO bat=soc@0.3 net=reading@2Mbps,301.43333333333334,0.002527379949452401,True,-0.9952449408382174,0.6546869520149483
+nist-auto-ext,light,two-ap,2.0,0.5,best table (tuned),OHLH bat=soc@0.3 net=reading@10Mbps,304.2,0.0034698713608666215,True,-1.8956826649134342,1.03037756665739
+nist-auto-int,industrial,end-ap,8.0,1.0,deployment rule,HHHH,840.3333333333334,0.0,True,0.0,0.0
+nist-auto-int,industrial,end-ap,8.0,1.0,always offload,OOOO,816.4666666666667,0.08545195600133329,False,2.9231648566995996,0.8568533631118015
+nist-auto-int,industrial,end-ap,8.0,1.0,always heavy-local,HHHH,840.3333333333334,0.0,True,0.0,0.0
+nist-auto-int,industrial,end-ap,8.0,1.0,always light-local,LLLL,738.0,0.0,True,13.866305329719962,1.0635204720401865
+nist-auto-int,industrial,end-ap,8.0,1.0,battery-first rule HHLO,HHLO bat=soc@0.3 net=reading@2Mbps,832.0,0.008716515823361477,True,1.001602564102564,0.4713501158389522
+nist-auto-int,industrial,end-ap,8.0,1.0,best table (tuned),HHHH,840.3333333333334,0.0,True,0.0,0.0
+nist-auto-int,industrial,end-ap,6.0,1.0,deployment rule,HHHH,840.3333333333334,0.0,True,0.0,0.0
+nist-auto-int,industrial,end-ap,6.0,1.0,always offload,OOOO,816.3333333333334,0.08429025905165884,False,2.9399755002041648,0.8620521395939407
+nist-auto-int,industrial,end-ap,6.0,1.0,always heavy-local,HHHH,840.3333333333334,0.0,True,0.0,0.0
+nist-auto-int,industrial,end-ap,6.0,1.0,always light-local,LLLL,738.0,0.0,True,13.866305329719962,1.0635204720401865
+nist-auto-int,industrial,end-ap,6.0,1.0,battery-first rule HHLO,HHLO bat=soc@0.3 net=reading@2Mbps,832.3,0.009234788420061363,True,0.9651968440866676,0.45241551420473053
+nist-auto-int,industrial,end-ap,6.0,1.0,best table (tuned),HHHH,840.3333333333334,0.0,True,0.0,0.0
+nist-auto-int,industrial,end-ap,4.5,1.0,deployment rule,HHHH,679.3,0.0,True,0.0,0.0
+nist-auto-int,industrial,end-ap,4.5,1.0,always offload,OOOO,663.4333333333333,0.08399656241826402,False,2.391599256393509,0.8081954264671023
+nist-auto-int,industrial,end-ap,4.5,1.0,always heavy-local,HHHH,679.3,0.0,True,0.0,0.0
+nist-auto-int,industrial,end-ap,4.5,1.0,always light-local,LLLL,609.1666666666666,0.0,True,11.512995896032834,0.9758301527326031
+nist-auto-int,industrial,end-ap,4.5,1.0,battery-first rule HHLO,HHLO bat=soc@0.3 net=reading@2Mbps,677.7333333333333,0.004099593801715059,True,0.23116269919338972,0.30614281194289633
+nist-auto-int,industrial,end-ap,4.5,1.0,best table (tuned),HHHH,679.3,0.0,True,0.0,0.0
+nist-auto-int,industrial,end-ap,4.0,1.0,deployment rule,HHHH,605.0333333333333,0.0,True,0.0,0.0
+nist-auto-int,industrial,end-ap,4.0,1.0,always offload,OOOO,590.2,0.08327728266352782,False,2.5132723370608834,0.86223002285607
+nist-auto-int,industrial,end-ap,4.0,1.0,always heavy-local,HHHH,605.0333333333333,0.0,True,0.0,0.0
+nist-auto-int,industrial,end-ap,4.0,1.0,always light-local,LLLL,541.6,0.0,True,11.712210733628753,0.9663643089784704
+nist-auto-int,industrial,end-ap,4.0,1.0,battery-first rule HHLO,HHLO bat=soc@0.3 net=reading@2Mbps,605.0666666666667,0.0001695633743111488,True,-0.005509034817100044,0.13411787609150824
+nist-auto-int,industrial,end-ap,4.0,1.0,best table (tuned),HHLO bat=soc@0.3 net=reading@10Mbps,605.0,8.477449983045101e-05,True,0.005509641873278237,0.13413265492082965
+nist-auto-int,industrial,end-ap,2.0,0.5,deployment rule,HHHH,303.6666666666667,0.0,True,0.0,0.0
+nist-auto-int,industrial,end-ap,2.0,0.5,always offload,OOOO,294.96666666666664,0.08408938172043011,False,2.9494858176065093,1.1372220664732504
+nist-auto-int,industrial,end-ap,2.0,0.5,always heavy-local,HHHH,303.6666666666667,0.0,True,0.0,0.0
+nist-auto-int,industrial,end-ap,2.0,0.5,always light-local,LLLL,269.7,0.0,True,12.594240514151528,1.238613922438542
+nist-auto-int,industrial,end-ap,2.0,0.5,battery-first rule HHLO,HHLO bat=soc@0.3 net=reading@2Mbps,300.6333333333333,0.013512372265855924,True,1.0089810400266104,0.8248499127786016
+nist-auto-int,industrial,end-ap,2.0,0.5,best table (tuned),HHHH,303.6666666666667,0.0,True,0.0,0.0
+nist-auto-int,industrial,mid-ap,8.0,1.0,deployment rule,HHHH,840.3333333333334,0.0,True,0.0,0.0
+nist-auto-int,industrial,mid-ap,8.0,1.0,always offload,OOOO,825.3,0.00021188364560946818,True,1.8215598368270125,0.7152349677457316
+nist-auto-int,industrial,mid-ap,8.0,1.0,always heavy-local,HHHH,840.3333333333334,0.0,True,0.0,0.0
+nist-auto-int,industrial,mid-ap,8.0,1.0,always light-local,LLLL,738.0,0.0,True,13.866305329719962,1.0635204720401865
+nist-auto-int,industrial,mid-ap,8.0,1.0,battery-first rule HHLO,HHLO bat=soc@0.3 net=reading@2Mbps,836.2666666666667,6.078842588371174e-05,True,0.4862882653061224,0.4681529239195446
+nist-auto-int,industrial,mid-ap,8.0,1.0,best table (tuned),HHLH bat=soc@0.3 net=reading@0.42Mbps,840.3333333333334,0.0,True,0.0,0.0
+nist-auto-int,industrial,mid-ap,6.0,1.0,deployment rule,HHHH,840.3333333333334,0.0,True,0.0,0.0
+nist-auto-int,industrial,mid-ap,6.0,1.0,always offload,OOOO,825.3333333333334,0.00018161455337954415,True,1.8174474959612277,0.7164402910271375
+nist-auto-int,industrial,mid-ap,6.0,1.0,always heavy-local,HHHH,840.3333333333334,0.0,True,0.0,0.0
+nist-auto-int,industrial,mid-ap,6.0,1.0,always light-local,LLLL,738.0,0.0,True,13.866305329719962,1.0635204720401865
+nist-auto-int,industrial,mid-ap,6.0,1.0,battery-first rule HHLO,HHLO bat=soc@0.3 net=reading@2Mbps,836.3,6.078842588371174e-05,True,0.48228307226274464,0.4695345755330513
+nist-auto-int,industrial,mid-ap,6.0,1.0,best table (tuned),LHLH net=reading@0.42Mbps,840.3,0.0,True,0.003966837240668016,0.008113093110130124
+nist-auto-int,industrial,mid-ap,4.5,1.0,deployment rule,HHHH,679.3,0.0,True,0.0,0.0
+nist-auto-int,industrial,mid-ap,4.5,1.0,always offload,OOOO,671.0,0.0001864210879534693,True,1.2369597615499257,0.6881331307761375
+nist-auto-int,industrial,mid-ap,4.5,1.0,always heavy-local,HHHH,679.3,0.0,True,0.0,0.0
+nist-auto-int,industrial,mid-ap,4.5,1.0,always light-local,LLLL,609.1666666666666,0.0,True,11.512995896032834,0.9758301527326031
+nist-auto-int,industrial,mid-ap,4.5,1.0,battery-first rule HHLO,HHLO bat=soc@0.3 net=reading@2Mbps,679.0,3.763218304293832e-05,True,0.044182621502209134,0.2881715057158801
+nist-auto-int,industrial,mid-ap,4.5,1.0,best table (tuned),LHLH net=reading@0.42Mbps,679.3,0.0,True,0.0,0.014435633100437455
+nist-auto-int,industrial,mid-ap,4.0,1.0,deployment rule,HHHH,605.0333333333333,0.0,True,0.0,0.0
+nist-auto-int,industrial,mid-ap,4.0,1.0,always offload,OOOO,596.7,0.00020976673938580297,True,1.3965700240210044,0.7705275736148229
+nist-auto-int,industrial,mid-ap,4.0,1.0,always heavy-local,HHHH,605.0333333333333,0.0,True,0.0,0.0
+nist-auto-int,industrial,mid-ap,4.0,1.0,always light-local,LLLL,541.6,0.0,True,11.712210733628753,0.9663643089784704
+nist-auto-int,industrial,mid-ap,4.0,1.0,battery-first rule HHLO,HHLO bat=soc@0.3 net=reading@2Mbps,605.0666666666667,4.23908435777872e-05,True,-0.005509034817100044,0.13411787609150824
+nist-auto-int,industrial,mid-ap,4.0,1.0,best table (tuned),OHLO bat=soc@0.3 net=reading@0.42Mbps,605.0666666666667,0.0001271725307333616,True,-0.005509034817100044,0.13411787609150824
+nist-auto-int,industrial,mid-ap,2.0,0.5,deployment rule,HHHH,303.6666666666667,0.0,True,0.0,0.0
+nist-auto-int,industrial,mid-ap,2.0,0.5,always offload,OOOO,298.43333333333334,0.00016760244699572614,True,1.753602144532559,1.0610267568832006
+nist-auto-int,industrial,mid-ap,2.0,0.5,always heavy-local,HHHH,303.6666666666667,0.0,True,0.0,0.0
+nist-auto-int,industrial,mid-ap,2.0,0.5,always light-local,LLLL,269.7,0.0,True,12.594240514151528,1.238613922438542
+nist-auto-int,industrial,mid-ap,2.0,0.5,battery-first rule HHLO,HHLO bat=soc@0.3 net=reading@2Mbps,302.3666666666667,8.450942280064228e-05,True,0.42994157204277367,0.7180059467952774
+nist-auto-int,industrial,mid-ap,2.0,0.5,best table (tuned),HHLH bat=soc@0.3 net=reading@0.42Mbps,303.6666666666667,0.0,True,0.0,0.0
+nist-auto-int,industrial,two-ap,8.0,1.0,deployment rule,HHHH,840.3333333333334,0.0,True,0.0,0.0
+nist-auto-int,industrial,two-ap,8.0,1.0,always offload,OOOO,825.4333333333333,3.0269092229924023e-05,True,1.8051124661793807,0.7178640076331559
+nist-auto-int,industrial,two-ap,8.0,1.0,always heavy-local,HHHH,840.3333333333334,0.0,True,0.0,0.0
+nist-auto-int,industrial,two-ap,8.0,1.0,always light-local,LLLL,738.0,0.0,True,13.866305329719962,1.0635204720401865
+nist-auto-int,industrial,two-ap,8.0,1.0,battery-first rule HHLO,HHLO bat=soc@0.3 net=reading@2Mbps,836.3,0.0,True,0.48228307226274464,0.47011985398132594
+nist-auto-int,industrial,two-ap,8.0,1.0,best table (tuned),HHLH bat=soc@0.3 net=reading@10Mbps,840.3,0.0,True,0.003966837240668016,0.008113093110130124
+nist-auto-int,industrial,two-ap,6.0,1.0,deployment rule,HHHH,840.3333333333334,0.0,True,0.0,0.0
+nist-auto-int,industrial,two-ap,6.0,1.0,always offload,OOOO,825.3666666666667,0.0,True,1.8133354872581884,0.7151771966567008
+nist-auto-int,industrial,two-ap,6.0,1.0,always heavy-local,HHHH,840.3333333333334,0.0,True,0.0,0.0
+nist-auto-int,industrial,two-ap,6.0,1.0,always light-local,LLLL,738.0,0.0,True,13.866305329719962,1.0635204720401865
+nist-auto-int,industrial,two-ap,6.0,1.0,battery-first rule HHLO,HHLO bat=soc@0.3 net=reading@2Mbps,836.3333333333334,0.0,True,0.47827819848545233,0.4714906158638954
+nist-auto-int,industrial,two-ap,6.0,1.0,best table (tuned),LHLH net=reading@0.42Mbps,840.3333333333334,0.0,True,0.0,0.0
+nist-auto-int,industrial,two-ap,4.5,1.0,deployment rule,HHHH,679.3,0.0,True,0.0,0.0
+nist-auto-int,industrial,two-ap,4.5,1.0,always offload,OOOO,671.0,0.0,True,1.2369597615499257,0.6881331307761375
+nist-auto-int,industrial,two-ap,4.5,1.0,always heavy-local,HHHH,679.3,0.0,True,0.0,0.0
+nist-auto-int,industrial,two-ap,4.5,1.0,always light-local,LLLL,609.1666666666666,0.0,True,11.512995896032834,0.9758301527326031
+nist-auto-int,industrial,two-ap,4.5,1.0,battery-first rule HHLO,HHLO bat=soc@0.3 net=reading@2Mbps,679.0,0.0,True,0.044182621502209134,0.2881715057158801
+nist-auto-int,industrial,two-ap,4.5,1.0,best table (tuned),LHLH net=reading@0.42Mbps,679.3,0.0,True,0.0,0.0
+nist-auto-int,industrial,two-ap,4.0,1.0,deployment rule,HHHH,605.0333333333333,0.0,True,0.0,0.0
+nist-auto-int,industrial,two-ap,4.0,1.0,always offload,OOOO,596.6666666666666,0.0,True,1.4022346368715086,0.7697201275609051
+nist-auto-int,industrial,two-ap,4.0,1.0,always heavy-local,HHHH,605.0333333333333,0.0,True,0.0,0.0
+nist-auto-int,industrial,two-ap,4.0,1.0,always light-local,LLLL,541.6,0.0,True,11.712210733628753,0.9663643089784704
+nist-auto-int,industrial,two-ap,4.0,1.0,battery-first rule HHLO,HHLO bat=soc@0.3 net=reading@2Mbps,605.0666666666667,0.0,True,-0.005509034817100044,0.13411787609150824
+nist-auto-int,industrial,two-ap,4.0,1.0,best table (tuned),LHLH net=reading@0.42Mbps,605.0333333333333,0.0,True,0.0,0.0
+nist-auto-int,industrial,two-ap,2.0,0.5,deployment rule,HHHH,303.6666666666667,0.0,True,0.0,0.0
+nist-auto-int,industrial,two-ap,2.0,0.5,always offload,OOOO,298.43333333333334,0.0,True,1.753602144532559,1.0610267568832006
+nist-auto-int,industrial,two-ap,2.0,0.5,always heavy-local,HHHH,303.6666666666667,0.0,True,0.0,0.0
+nist-auto-int,industrial,two-ap,2.0,0.5,always light-local,LLLL,269.7,0.0,True,12.594240514151528,1.238613922438542
+nist-auto-int,industrial,two-ap,2.0,0.5,battery-first rule HHLO,HHLO bat=soc@0.3 net=reading@2Mbps,302.3666666666667,0.0,True,0.42994157204277367,0.7180059467952774
+nist-auto-int,industrial,two-ap,2.0,0.5,best table (tuned),LHLH net=reading@0.42Mbps,303.6666666666667,0.0,True,0.0,0.0
+nist-auto-int,light,end-ap,8.0,1.0,deployment rule,LOLO net=map@0.42Mbps,719.2333333333333,0.036419286058188324,True,0.0,0.0
+nist-auto-int,light,end-ap,8.0,1.0,always offload,OOOO,717.7666666666667,0.08504914640455251,False,0.20433752844471276,0.24505422440408134
+nist-auto-int,light,end-ap,8.0,1.0,always heavy-local,HHHH,650.6666666666666,0.0011804052724768838,True,10.537909836065573,0.8154567679971692
+nist-auto-int,light,end-ap,8.0,1.0,always light-local,LLLL,659.1333333333333,0.0,True,9.11803378173359,0.9179849813437735
+nist-auto-int,light,end-ap,8.0,1.0,battery-first rule HHLO,HHLO bat=soc@0.3 net=reading@2Mbps,669.7666666666667,0.012365692742695571,True,7.3856566963619175,0.6021987833486716
+nist-auto-int,light,end-ap,8.0,1.0,best table (tuned),LOLO net=reading@0.42Mbps,718.3,0.02968052215733425,True,0.12993642396398905,0.25972028744217857
+nist-auto-int,light,end-ap,6.0,1.0,deployment rule,LOLO net=map@0.42Mbps,718.5666666666667,0.03736936193619362,True,0.0,0.0
+nist-auto-int,light,end-ap,6.0,1.0,always offload,OOOO,717.6666666666666,0.08376150901755233,False,0.12540640966093825,0.22714564223617248
+nist-auto-int,light,end-ap,6.0,1.0,always heavy-local,HHHH,650.6666666666666,0.0011804517195246715,True,10.435450819672132,0.820962422133229
+nist-auto-int,light,end-ap,6.0,1.0,always light-local,LLLL,659.1333333333333,0.0,True,9.01689086679478,0.9463979376782935
+nist-auto-int,light,end-ap,6.0,1.0,battery-first rule HHLO,HHLO bat=soc@0.3 net=reading@2Mbps,671.1666666666666,0.011995473406261788,True,7.062329277377701,0.599674344303517
+nist-auto-int,light,end-ap,6.0,1.0,best table (tuned),LOLO net=reading@0.42Mbps,717.6,0.030596476769341713,True,0.13470828688219993,0.22681025381600442
+nist-auto-int,light,end-ap,4.5,1.0,deployment rule,LOLO net=map@0.42Mbps,664.0333333333333,0.037100499143261564,True,0.0,0.0
+nist-auto-int,light,end-ap,4.5,1.0,always offload,OOOO,663.4333333333333,0.08399656241826402,False,0.09043862734261167,0.17957395195357623
+nist-auto-int,light,end-ap,4.5,1.0,always heavy-local,HHHH,650.6666666666666,0.0011804517195246715,True,2.0543032786885247,0.7966905270257763
+nist-auto-int,light,end-ap,4.5,1.0,always light-local,LLLL,609.1666666666666,0.0,True,9.006839945280438,0.9648811248698278
+nist-auto-int,light,end-ap,4.5,1.0,battery-first rule HHLO,HHLO bat=soc@0.3 net=reading@2Mbps,670.5666666666667,0.011768255884127943,True,-0.9743003429934881,0.6122283155581582
+nist-auto-int,light,end-ap,4.5,1.0,best table (tuned),HHLO bat=soc@0.3 net=reading@0.42Mbps,670.5666666666667,0.011768255884127943,True,-0.9743003429934881,0.6122283155581582
+nist-auto-int,light,end-ap,4.0,1.0,deployment rule,LOLO net=map@0.42Mbps,591.3333333333334,0.03659916991573387,True,0.0,0.0
+nist-auto-int,light,end-ap,4.0,1.0,always offload,OOOO,590.2,0.08327728266352782,False,0.19202530215746072,0.22582440684728936
+nist-auto-int,light,end-ap,4.0,1.0,always heavy-local,HHHH,606.4666666666667,0.001268713524486171,True,-2.495328130152797,0.8578456284475168
+nist-auto-int,light,end-ap,4.0,1.0,always light-local,LLLL,541.6,0.0,True,9.182668636139832,1.0999853339409744
+nist-auto-int,light,end-ap,4.0,1.0,battery-first rule HHLO,HHLO bat=soc@0.3 net=reading@2Mbps,603.0666666666667,0.009158050221565732,True,-1.9456113199204066,0.6913903786775651
+nist-auto-int,light,end-ap,4.0,1.0,best table (tuned),HHHH,606.4666666666667,0.001268713524486171,True,-2.495328130152797,0.8578456284475168
+nist-auto-int,light,end-ap,2.0,0.5,deployment rule,LOLO net=map@0.42Mbps,295.6,0.036031506619741915,True,0.0,0.0
+nist-auto-int,light,end-ap,2.0,0.5,always offload,OOOO,294.96666666666664,0.08408938172043011,False,0.214713526952198,0.32655073017710295
+nist-auto-int,light,end-ap,2.0,0.5,always heavy-local,HHHH,304.3,0.002538500592316805,True,-2.859020703253368,1.0383064497560397
+nist-auto-int,light,end-ap,2.0,0.5,always light-local,LLLL,269.7,0.0,True,9.60326288468669,1.6379286574113858
+nist-auto-int,light,end-ap,2.0,0.5,battery-first rule HHLO,HHLO bat=soc@0.3 net=reading@2Mbps,299.93333333333334,0.017693150223270705,True,-1.44476550344521,0.7950398478017365
+nist-auto-int,light,end-ap,2.0,0.5,best table (tuned),HHHH,304.3,0.002538500592316805,True,-2.859020703253368,1.0383064497560397
+nist-auto-int,light,mid-ap,8.0,1.0,deployment rule,LOLO net=map@0.42Mbps,726.4,0.00020650490449148167,True,0.0,0.0
+nist-auto-int,light,mid-ap,8.0,1.0,always offload,OOOO,726.4,0.00020650490449148167,True,0.0,0.0
+nist-auto-int,light,mid-ap,8.0,1.0,always heavy-local,HHHH,650.6666666666666,0.0011804052724768838,True,11.639344262295083,0.7041401811498633
+nist-auto-int,light,mid-ap,8.0,1.0,always light-local,LLLL,659.1333333333333,0.0,True,10.205320117325781,1.0033009415809993
+nist-auto-int,light,mid-ap,8.0,1.0,battery-first rule HHLO,HHLO bat=soc@0.3 net=reading@2Mbps,673.5333333333333,0.0012458942122550686,True,7.849153716717807,0.573148081797229
+nist-auto-int,light,mid-ap,8.0,1.0,best table (tuned),LOLO net=reading@0.42Mbps,726.3666666666667,0.00017208149779735684,True,0.004589050525446285,0.009385662163887396
+nist-auto-int,light,mid-ap,6.0,1.0,deployment rule,LOLO net=map@0.42Mbps,726.4,0.00020650490449148167,True,0.0,0.0
+nist-auto-int,light,mid-ap,6.0,1.0,always offload,OOOO,726.4,0.00020650490449148167,True,0.0,0.0
+nist-auto-int,light,mid-ap,6.0,1.0,always heavy-local,HHHH,650.6666666666666,0.0011804517195246715,True,11.639344262295083,0.7041401811498633
+nist-auto-int,light,mid-ap,6.0,1.0,always light-local,LLLL,659.1333333333333,0.0,True,10.205320117325781,1.0033009415809993
+nist-auto-int,light,mid-ap,6.0,1.0,battery-first rule HHLO,HHLO bat=soc@0.3 net=reading@2Mbps,673.5333333333333,0.001283648582323404,True,7.849153716717807,0.573148081797229
+nist-auto-int,light,mid-ap,6.0,1.0,best table (tuned),LOLO net=reading@0.42Mbps,726.3666666666667,0.00013766993632765445,True,0.004589050525446285,0.009385662163887396
+nist-auto-int,light,mid-ap,4.5,1.0,deployment rule,LOLO net=map@0.42Mbps,671.0,0.0001864210879534693,True,0.0,0.0
+nist-auto-int,light,mid-ap,4.5,1.0,always offload,OOOO,671.0,0.0001864210879534693,True,0.0,0.0
+nist-auto-int,light,mid-ap,4.5,1.0,always heavy-local,HHHH,650.6666666666666,0.0011804517195246715,True,3.125,0.6804190977062778
+nist-auto-int,light,mid-ap,4.5,1.0,always light-local,LLLL,609.1666666666666,0.0,True,10.150478796169633,1.0473449141941173
+nist-auto-int,light,mid-ap,4.5,1.0,battery-first rule HHLO,HHLO bat=soc@0.3 net=reading@2Mbps,673.5666666666667,0.0012458942122550686,True,-0.38105606967882416,0.5516278606133506
+nist-auto-int,light,mid-ap,4.5,1.0,best table (tuned),OOLH bat=soc@0.3 net=reading@0.42Mbps,672.6666666666666,0.0013067502986857825,True,-0.24777006937561946,0.39396542052278766
+nist-auto-int,light,mid-ap,4.0,1.0,deployment rule,LOLO net=map@0.42Mbps,596.7,0.00020976673938580297,True,0.0,0.0
+nist-auto-int,light,mid-ap,4.0,1.0,always offload,OOOO,596.7,0.00020976673938580297,True,0.0,0.0
+nist-auto-int,light,mid-ap,4.0,1.0,always heavy-local,HHHH,606.4666666666667,0.001268713524486171,True,-1.610421017917995,0.7605891864972673
+nist-auto-int,light,mid-ap,4.0,1.0,always light-local,LLLL,541.6,0.0,True,10.173559822747414,1.1859466581688407
+nist-auto-int,light,mid-ap,4.0,1.0,battery-first rule HHLO,HHLO bat=soc@0.3 net=reading@2Mbps,604.5333333333333,0.0013511801714309842,True,-1.2957653286281428,0.6318033381715634
+nist-auto-int,light,mid-ap,4.0,1.0,best table (tuned),HHLH bat=soc@0.3 net=reading@0.42Mbps,606.4666666666667,0.001268713524486171,True,-1.610421017917995,0.7605891864972673
+nist-auto-int,light,mid-ap,2.0,0.5,deployment rule,LOLO net=map@0.42Mbps,298.43333333333334,0.00016760244699572614,True,0.0,0.0
+nist-auto-int,light,mid-ap,2.0,0.5,always offload,OOOO,298.43333333333334,0.00016760244699572614,True,0.0,0.0
+nist-auto-int,light,mid-ap,2.0,0.5,always heavy-local,HHHH,304.3,0.002538500592316805,True,-1.9279220067915432,1.035092659225171
+nist-auto-int,light,mid-ap,2.0,0.5,always light-local,LLLL,269.7,0.0,True,10.653812878506985,1.6610044327042597
+nist-auto-int,light,mid-ap,2.0,0.5,battery-first rule HHLO,HHLO bat=soc@0.3 net=reading@2Mbps,301.4,0.002527379949452401,True,-0.9842955098429552,0.6559573061474053
+nist-auto-int,light,mid-ap,2.0,0.5,best table (tuned),HHLH bat=soc@0.3 net=reading@0.42Mbps,304.3,0.002623117278727365,True,-1.9279220067915432,1.035092659225171
+nist-auto-int,light,two-ap,8.0,1.0,deployment rule,LOLO net=map@0.42Mbps,726.4,3.441748408191361e-05,True,0.0,0.0
+nist-auto-int,light,two-ap,8.0,1.0,always offload,OOOO,726.4,3.441748408191361e-05,True,0.0,0.0
+nist-auto-int,light,two-ap,8.0,1.0,always heavy-local,HHHH,650.6666666666666,0.0011804052724768838,True,11.639344262295083,0.7043014457078222
+nist-auto-int,light,two-ap,8.0,1.0,always light-local,LLLL,659.1333333333333,0.0,True,10.205320117325781,1.007264020681137
+nist-auto-int,light,two-ap,8.0,1.0,battery-first rule HHLO,HHLO bat=soc@0.3 net=reading@2Mbps,673.5,0.0011326311020500622,True,7.85449146250928,0.5742141848424149
+nist-auto-int,light,two-ap,8.0,1.0,best table (tuned),LOLO net=reading@0.42Mbps,726.4,3.441748408191361e-05,True,0.0,0.0
+nist-auto-int,light,two-ap,6.0,1.0,deployment rule,LOLO net=map@0.42Mbps,726.3666666666667,0.0,True,0.0,0.0
+nist-auto-int,light,two-ap,6.0,1.0,always offload,OOOO,726.3666666666667,0.0,True,0.0,0.0
+nist-auto-int,light,two-ap,6.0,1.0,always heavy-local,HHHH,650.6666666666666,0.0011804517195246715,True,11.634221311475411,0.7035297290919439
+nist-auto-int,light,two-ap,6.0,1.0,always light-local,LLLL,659.1333333333333,0.0,True,10.20026297157884,1.006796969298528
+nist-auto-int,light,two-ap,6.0,1.0,battery-first rule HHLO,HHLO bat=soc@0.3 net=reading@2Mbps,673.5,0.0011326311020500622,True,7.849542192526603,0.5742849412241677
+nist-auto-int,light,two-ap,6.0,1.0,best table (tuned),HOLO bat=soc@0.3 net=reading@10Mbps,726.1333333333333,0.0005163511187607573,True,0.032133676092544985,0.042023625485013275
+nist-auto-int,light,two-ap,4.5,1.0,deployment rule,LOLO net=map@0.42Mbps,671.0,0.0,True,0.0,0.0
+nist-auto-int,light,two-ap,4.5,1.0,always offload,OOOO,671.0,0.0,True,0.0,0.0
+nist-auto-int,light,two-ap,4.5,1.0,always heavy-local,HHHH,650.6666666666666,0.0011804517195246715,True,3.125,0.6804190977062778
+nist-auto-int,light,two-ap,4.5,1.0,always light-local,LLLL,609.1666666666666,0.0,True,10.150478796169633,1.0473449141941173
+nist-auto-int,light,two-ap,4.5,1.0,battery-first rule HHLO,HHLO bat=soc@0.3 net=reading@2Mbps,673.5,0.0011325883418906674,True,-0.3711952487008166,0.5524632494795614
+nist-auto-int,light,two-ap,4.5,1.0,best table (tuned),LOOH bat=soc@0.3 net=reading@10Mbps,672.8333333333334,0.0013441863938466133,True,-0.2724795640326975,0.392720149981557
+nist-auto-int,light,two-ap,4.0,1.0,deployment rule,LOLO net=map@0.42Mbps,596.6666666666666,0.0,True,0.0,0.0
+nist-auto-int,light,two-ap,4.0,1.0,always offload,OOOO,596.6666666666666,0.0,True,0.0,0.0
+nist-auto-int,light,two-ap,4.0,1.0,always heavy-local,HHHH,606.4666666666667,0.001268713524486171,True,-1.615917335385292,0.7598526520049841
+nist-auto-int,light,two-ap,4.0,1.0,always light-local,LLLL,541.6,0.0,True,10.16740521910389,1.185750843163909
+nist-auto-int,light,two-ap,4.0,1.0,battery-first rule HHLO,HHLO bat=soc@0.3 net=reading@2Mbps,604.5,0.0012667314107165477,True,-1.2958367797077472,0.6318381770653142
+nist-auto-int,light,two-ap,4.0,1.0,best table (tuned),LHLH net=reading@0.42Mbps,606.4666666666667,0.0013110039753023767,True,-1.615917335385292,0.7598526520049841
+nist-auto-int,light,two-ap,2.0,0.5,deployment rule,LOLO net=map@0.42Mbps,298.43333333333334,0.0,True,0.0,0.0
+nist-auto-int,light,two-ap,2.0,0.5,always offload,OOOO,298.43333333333334,0.0,True,0.0,0.0
+nist-auto-int,light,two-ap,2.0,0.5,always heavy-local,HHHH,304.3,0.002538500592316805,True,-1.9279220067915432,1.035092659225171
+nist-auto-int,light,two-ap,2.0,0.5,always light-local,LLLL,269.7,0.0,True,10.653812878506985,1.6610044327042597
+nist-auto-int,light,two-ap,2.0,0.5,battery-first rule HHLO,HHLO bat=soc@0.3 net=reading@2Mbps,301.43333333333334,0.002527379949452401,True,-0.9952449408382174,0.6546869520149483
+nist-auto-int,light,two-ap,2.0,0.5,best table (tuned),LHLH net=reading@0.42Mbps,304.3,0.002538500592316805,True,-1.9279220067915432,1.035092659225171

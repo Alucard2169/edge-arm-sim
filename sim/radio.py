@@ -52,6 +52,40 @@ def path_loss_db(d_m, fc_ghz: float):
     return np.maximum(pl_los, pl_dl)
 
 
+# NIST TN 1951 Table 4.1, 5.4 GHz rows (gamma2, intercept dB): measured factory channel gain.
+NIST_SITES_5G = {
+    "nist-shop": (1.6, -55.1),            # machine shop, Gaithersburg
+    "nist-steam": (2.8, -40.5),           # steam generation plant, Boulder
+    "nist-auto-ext": (3.9, -19.0),        # transmission assembly plant, external route
+    "nist-auto-int": (5.8, 15.4),         # transmission assembly plant, internal route
+}
+
+
+def fspl_db(d_m, fc_ghz: float):
+    d = np.maximum(np.asarray(d_m, dtype=float), 1.0)
+    return 20.0 * np.log10(d) + 20.0 * math.log10(fc_ghz) + 32.45
+
+
+def path_loss_for(d_m, radio: RadioParams):
+    """Path loss for the model selected in `radio.pl_model` (dB).
+
+    "nist": the second-segment least-squares fit of NIST TN 1951 Table 4.1,
+    PL = -intercept + 10 gamma log10 d, moved from the fit frequency to
+    fc with 20 log10(fc / f_ref), and never below free space (the fit's
+    first segment, near the transmitter, is close to free space in the
+    report's gain plots; extrapolating the second segment inwards would
+    give a loss below it).
+    """
+    if radio.pl_model.value == "3gpp-inf":
+        return path_loss_db(d_m, radio.fc_ghz.value)
+    if radio.pl_model.value == "nist":
+        d = np.maximum(np.asarray(d_m, dtype=float), 1.0)
+        pl = (-radio.pl_intercept_db.value + 10.0 * radio.pl_gamma.value * np.log10(d)
+              + 20.0 * math.log10(radio.fc_ghz.value / radio.pl_ref_ghz.value))
+        return np.maximum(pl, fspl_db(d, radio.fc_ghz.value))
+    raise ValueError(radio.pl_model.value)
+
+
 def rate_mbps_from_rx(rx_dbm, radio: RadioParams):
     """802.11ac 20 MHz 1SS goodput for a received power (0 = outage)."""
     sens = np.asarray(radio.sens_dbm.value, dtype=float)      # ascending with MCS
@@ -123,7 +157,7 @@ class World:
         if include_temporal:
             ti = np.clip(np.rint(np.maximum(t, 0.0) / T_STEP_S).astype(np.int64), 0, self.nt - 1)
             shadow = shadow + self._wt * self.T[seed_idx[:, None], np.arange(len(self._ap_x))[None, :], ti[:, None]]
-        rx = (r.tx_dbm.value + r.gains_db.value - path_loss_db(self._distance(x), r.fc_ghz.value)
+        rx = (r.tx_dbm.value + r.gains_db.value - path_loss_for(self._distance(x), r)
               + r.sigma_db.value * shadow)
         return rx.max(axis=-1)
 
@@ -134,5 +168,5 @@ class World:
         """Rate with zero shadowing (for figures)."""
         r = self.radio
         rx = (r.tx_dbm.value + r.gains_db.value
-              - path_loss_db(self._distance(np.asarray(x, dtype=float)), r.fc_ghz.value)).max(axis=-1)
+              - path_loss_for(self._distance(np.asarray(x, dtype=float)), r)).max(axis=-1)
         return rate_mbps_from_rx(rx, r)

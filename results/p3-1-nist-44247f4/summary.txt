@@ -1,0 +1,28 @@
+P3-1: channel checked against NIST TN 1951 (5.4 GHz fits, Table 4.1)
+
+Path loss (dB) by distance:
+channel     3gpp-inf  nist-shop  nist-steam  nist-auto-ext  nist-auto-int
+distance_m                                                               
+3.6             57.4       63.7        57.9           57.9           57.9
+5.0             60.5       66.0        60.7           60.7           60.7
+10.0            68.6       70.8        68.2           66.8           66.8
+20.0            79.4       75.6        76.6           72.8           72.8
+30.0            85.7       78.4        81.5           76.3           76.3
+50.0            93.6       82.0        87.7           84.9           82.8
+70.0            98.8       84.3        91.8           90.6           91.3
+100.0          104.3       86.8        96.2           96.7          100.3
+
+Outage / below-2-Mbps share along the aisle:
+env            end-ap  mid-ap  two-ap
+channel                              
+3gpp-inf        0.209   0.022   0.008
+nist-shop       0.001   0.000   0.000
+nist-steam      0.049   0.004   0.000
+nist-auto-ext   0.042   0.001   0.000
+nist-auto-int   0.070   0.000   0.000
+
+3gpp-inf       RQ1 reading-vs-map -1.44% .. +0.02% (>=1% with CI excluding <1%: 0/12); network value -1.44% .. +6.05%
+nist-shop      RQ1 reading-vs-map -0.03% .. +0.01% (>=1% with CI excluding <1%: 0/12); network value -0.04% .. +0.02%
+nist-steam     RQ1 reading-vs-map -0.58% .. +0.01% (>=1% with CI excluding <1%: 0/12); network value -0.58% .. +9.22%
+nist-auto-ext  RQ1 reading-vs-map -0.56% .. +0.00% (>=1% with CI excluding <1%: 0/12); network value -0.56% .. +9.34%
+nist-auto-int  RQ1 reading-vs-map -1.13% .. +0.02% (>=1% with CI excluding <1%: 0/12); network value -1.13% .. +8.98%

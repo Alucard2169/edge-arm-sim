@@ -58,6 +58,9 @@ SRC = {
     "inf": "3GPP TR 38.901 V16.1.0 Table 7.4.1-1 (InF): LOS PL = 31.84 + 21.50 log10 d + "
            "19.00 log10 fc, sigma 4.3 dB; InF-DL NLOS PL = 18.6 + 35.7 log10 d + "
            "20 log10 fc, sigma 7.2 dB, bounded below by LOS",
+    "nist_tn1951": "Candell et al., NIST TN 1951 (2017), doi:10.6028/NIST.TN.1951, Table 4.1: measured "
+                   "channel gain in three factories, second-segment slope gamma2 and intercept, "
+                   "L = 10 log10(d^gamma) + 20 log10(f) - 147.55",
     "inf_corr": "3GPP TR 38.901 V16.1.0 Table 7.5-6 Part-3 (InF): shadow fading correlation "
                 "distance 10 m (LOS and NLOS)",
     "gudmundson": "Gudmundson, Electronics Letters 27(23):2145-2146, 1991: exponential "
@@ -229,6 +232,11 @@ class RadioParams:
     gains_db: P = _p(3.0, "dB", "choice", "3 dBi AP antenna, 0 dBi client")
     ap_offset_m: P = _p(3.0, "m", "choice", "AP 3 m to the side of the aisle")
     height_diff_m: P = _p(2.0, "m", "choice", "AP mounted 2 m above the client antenna")
+    pl_model: P = _p("3gpp-inf", "", "choice",
+                     "3gpp-inf = 3GPP InF-DL bounded by InF-LOS; nist = log-distance fit from NIST TN 1951")
+    pl_gamma: P = _p(3.9, "", "cited", "nist_tn1951")           # used only when pl_model == "nist"
+    pl_intercept_db: P = _p(-19.0, "dB", "cited", "nist_tn1951")  # gain at d = 1 m of the fit, at pl_ref_ghz
+    pl_ref_ghz: P = _p(5.4, "GHz", "cited", "nist_tn1951")
     sigma_db: P = _p(7.2, "dB", "cited", "inf")
     corr_dist_m: P = _p(10.0, "m", "cited", "inf_corr")
     temporal_share: P = _p(0.3, "", "choice",

@@ -1,0 +1,7 @@
+robot,label,year,usable_wh,p_base_w,p_arm_move_w,p_light_inc_w,main_computer,source
+stretch3,Hello Robot Stretch 3,2023,216.0,43.2,0.0,20.0,nuc,hello-stretch3.com/stretch-3-product (5 h light CPU); 216 Wh as in sim/params.py LIGHT
+stretch4,Hello Robot Stretch 4,2026,512.0,64.0,0.0,20.0,nuc,"Hello Robot Stretch 4 data sheet Rev5 (2026): 512 Wh LiFePO4, runtime 8 h (light CPU load), Intel NUC 15 + Jetson Orin NX"
+tiago,PAL TIAGo (1 battery),2015,720.0,160.0,0.0,20.0,nuc,"pal-robotics.com/datasheet/tiago: battery 36 V 20 Ah, autonomy 4-5 h (1 battery), Intel i5/i7"
+spot_arm,Boston Dynamics Spot + Arm,2020,564.0,376.0,0.0,20.0,nuc,"bostondynamics.com/products/spot: 564 Wh, average runtime 90 min; Spot Arm data sheet (2020)"
+mir250_xarm6,MiR250 + UFactory xArm 6,2020,1467.0,125.38461538461539,191.6,2.0,jetson,"sim/params.py INDUSTRIAL (MiR250 1.63 kWh, 13 h; xArm 6 8.4 W min, 200 W typical)"
+mir250_kinova,MiR250 + Kinova Gen3,2020,1467.0,125.38461538461539,36.0,2.0,jetson,"MiR250 as INDUSTRIAL; kinovarobotics.com/product/gen3-robots: average power 36 W (taken as the motion increment, idle 0 W [choice])"

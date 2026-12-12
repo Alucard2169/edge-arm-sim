@@ -98,6 +98,10 @@ Labels: cited = from a published document; calc = arithmetic on cited values; co
 | `gains_db` | 3 | dB | choice | 3 dBi AP antenna, 0 dBi client |
 | `ap_offset_m` | 3 | m | choice | AP 3 m to the side of the aisle |
 | `height_diff_m` | 2 | m | choice | AP mounted 2 m above the client antenna |
+| `pl_model` | 3gpp-inf |  | choice | 3gpp-inf = 3GPP InF-DL bounded by InF-LOS; nist = log-distance fit from NIST TN 1951 |
+| `pl_gamma` | 3.9 |  | cited | Candell et al., NIST TN 1951 (2017), doi:10.6028/NIST.TN.1951, Table 4.1: measured channel gain in three factories, second-segment slope gamma2 and intercept, L = 10 log10(d^gamma) + 20 log10(f) - 147.55 |
+| `pl_intercept_db` | -19 | dB | cited | Candell et al., NIST TN 1951 (2017), doi:10.6028/NIST.TN.1951, Table 4.1: measured channel gain in three factories, second-segment slope gamma2 and intercept, L = 10 log10(d^gamma) + 20 log10(f) - 147.55 |
+| `pl_ref_ghz` | 5.4 | GHz | cited | Candell et al., NIST TN 1951 (2017), doi:10.6028/NIST.TN.1951, Table 4.1: measured channel gain in three factories, second-segment slope gamma2 and intercept, L = 10 log10(d^gamma) + 20 log10(f) - 147.55 |
 | `sigma_db` | 7.2 | dB | cited | 3GPP TR 38.901 V16.1.0 Table 7.4.1-1 (InF): LOS PL = 31.84 + 21.50 log10 d + 19.00 log10 fc, sigma 4.3 dB; InF-DL NLOS PL = 18.6 + 35.7 log10 d + 20 log10 fc, sigma 7.2 dB, bounded below by LOS |
 | `corr_dist_m` | 10 | m | cited | 3GPP TR 38.901 V16.1.0 Table 7.5-6 Part-3 (InF): shadow fading correlation distance 10 m (LOS and NLOS) |
 | `temporal_share` | 0.3 |  | choice | share of shadow variance that changes over time (people, forklifts) |

@@ -112,3 +112,30 @@ Protocol `docs/p22_bound_validation.md`, fixed before running. H2c holds: 0 fail
 ## p2-1-a8db1db (P2-1 sensitivity, 2026-11-28)
 
 `sensitivity.csv`, `tornado_battery_value`, `tornado_rule_gap`, `tornado_network_value`: 17 parameters one at a time, two base scenarios, 20 seeds (policies picked and scored on the same seeds). The light robot's battery-bit value (1.43% at base) falls to 0.00% when base power or capacity moves 20%.
+
+## p3-1-nist-44247f4 (P3-1, 2026-12-12)
+
+Channel model checked against measured factory data: NIST TN 1951 Table 4.1 (5.4 GHz, four routes in three factories) in place of the 3GPP path loss. Code at `44247f4` plus the uncommitted `pl_model` option in `sim/params.py` and `sim/radio.py` and the new `scripts/p31_nist_channel.py` (manifest records the dirty state). Findings: `docs/findings.md` F9.
+
+| File | What it shows |
+| --- | --- |
+| `path_loss.csv`, `fig_path_loss.png/pdf` | Path loss vs distance, 3GPP vs each NIST fit. |
+| `outage.csv` | Outage and below-2-Mbps share along the aisle, per channel and AP layout (10 seeds). |
+| `network_results.csv`, `fig_network_gains.png/pdf` | Per channel x robot x AP layout x object set: RQ1 (reading vs map) and network-aware vs network-blind, tuned on seeds 0-29, compared on 30-59. |
+| `summary.txt`, `manifest.json` | Summary and run manifest. |
+
+```bash
+python -m scripts.p31_nist_channel --out results/p3-1-nist-<hash> --workers 8
+```
+
+## p3-3-robots-44247f4 (P3-3, 2026-12-12)
+
+Design chart: the F8 bound for six mobile manipulators with official post-2015 specs, two compute options each. `robots.csv` (inputs and sources), `chart.csv`, `curves.csv`, `fig_design_chart.png/pdf`, `summary.txt`. Findings: F10. Command: `python -m scripts.p33_robot_chart --out results/p3-3-robots-<hash> --workers 4`.
+
+## p3-4-dpbound-44247f4 (P3-4, 2026-12-12)
+
+Upper bound for any policy (`sim/dp_oracle.py`, uncommitted at run time): `validity.csv` (fixed-path bound vs simulation), `headroom.csv` (30 measured-success scenarios, bound vs best table of `p0-5-e5c2dd8`), `fig_headroom.png/pdf`. Findings: F12. Command: `python -m scripts.p34_dp_bound --out results/p3-4-dpbound-<hash> --workers 4` (about 1 h at 10 workers; CPU-heavy).
+
+## p3-5-practice-44247f4 and p3-5b-rule2-fresh-44247f4 (P3-5, 2026-12-12)
+
+Deployment rule vs today's practice, 150 scenarios (2 robots x 3 AP layouts x 5 budgets x 5 channels), measured success. `p3-5-practice`: rule v1, seeds 30-59. `p3-5b-rule2-fresh`: rule v2 (shift-start battery check added after v1), seeds 60-89, used by no earlier run. `practice.csv`, `fig_practice.png/pdf`, `summary.txt`. Findings: F11, F12. Commands: `python -m scripts.p35_practice --out ... --workers 2` and `... --rule v2 --seed-start 60`.

@@ -1,0 +1,193 @@
+{
+  "schema": 1,
+  "started_at_utc": "2026-12-12T09:05:58+00:00",
+  "finished_at_utc": "2026-12-12T09:06:27+00:00",
+  "argv": [
+    "/home/gin/edge-arm-sim/scripts/p31_nist_channel.py",
+    "--out",
+    "results/p3-1-nist-44247f4",
+    "--workers",
+    "8"
+  ],
+  "args": {
+    "out": "results/p3-1-nist-44247f4",
+    "workers": 8
+  },
+  "git": {
+    "commit": "44247f412489e842fa10314359f2952e90197dc6",
+    "branch": "main",
+    "dirty": true,
+    "dirty_files": [
+      "im/params.py",
+      "sim/radio.py"
+    ]
+  },
+  "git_at_end": {
+    "commit": "44247f412489e842fa10314359f2952e90197dc6",
+    "branch": "main",
+    "dirty": true,
+    "dirty_files": [
+      "im/params.py",
+      "sim/radio.py"
+    ]
+  },
+  "python": "3.11.8",
+  "platform": "Linux-7.3.6-arch1-1-x86_64-with-glibc2.44",
+  "packages": {
+    "numpy": "2.4.6",
+    "pybullet": "3.2.7",
+    "pandas": "3.1.1",
+    "PyYAML": "6.0.4",
+    "pytest": "9.2.0"
+  },
+  "csv_fields": [
+    "run_id",
+    "cycle_index",
+    "path",
+    "battery_low",
+    "network_good",
+    "soc_at_decision",
+    "data_rate_mbps",
+    "latency_s",
+    "compute_latency_s",
+    "tx_latency_s",
+    "energy_j",
+    "predicted_success",
+    "physical_delivery",
+    "started_at_s",
+    "finished_at_s",
+    "final_state",
+    "decision_variant",
+    "initial_soc",
+    "basestation_x",
+    "basestation_y",
+    "seed"
+  ],
+  "outputs": [
+    {
+      "path": "results/p3-1-nist-44247f4/path_loss.csv",
+      "sha256": "3314b35b4aab19b0adfa42eb3d8ee6043163318d068a837a78c6dc4f81fa78ab",
+      "lines": 41
+    },
+    {
+      "path": "results/p3-1-nist-44247f4/outage.csv",
+      "sha256": "aacaf07d32d5ac22ae86b784a3cab57293401899dad3b5b27d7dff0de1d01723",
+      "lines": 16
+    },
+    {
+      "path": "results/p3-1-nist-44247f4/fig_path_loss.png",
+      "sha256": "18d1cfcd14a430046edd07344b0e19d99927ca281b0c717b32beadd330eae0c1",
+      "lines": 334
+    },
+    {
+      "path": "results/p3-1-nist-44247f4/fig_path_loss.pdf",
+      "sha256": "85e9ac10fcb66e183cec5460ebca0ff01167c414ba8d3aaed5b4ff61272f3209",
+      "lines": 562
+    },
+    {
+      "path": "results/p3-1-nist-44247f4/network_results.csv",
+      "sha256": "d7aa752b3aaee59183f98a7e1a99c2ca5bf2b785a7e1eff8502c91df9e16dace",
+      "lines": 61
+    },
+    {
+      "path": "results/p3-1-nist-44247f4/fig_network_gains.png",
+      "sha256": "f88c9ace9ff911838d9428dd17f6f7ea758a6da7a58c6712bac1fd29d0faea4f",
+      "lines": 256
+    },
+    {
+      "path": "results/p3-1-nist-44247f4/fig_network_gains.pdf",
+      "sha256": "d0843227bedb28b299ce3524b457f90389660bd5e9073799e3815b042f4d81db",
+      "lines": 818
+    },
+    {
+      "path": "results/p3-1-nist-44247f4/summary.txt",
+      "sha256": "133c5f5e27441f2dc993e425c5d6671a404d91a6db2bf20d78e012e817043c46",
+      "lines": 28
+    }
+  ],
+  "extra": {
+    "nist_sites_5g": {
+      "nist-shop": [
+        1.6,
+        -55.1
+      ],
+      "nist-steam": [
+        2.8,
+        -40.5
+      ],
+      "nist-auto-ext": [
+        3.9,
+        -19.0
+      ],
+      "nist-auto-int": [
+        5.8,
+        15.4
+      ]
+    },
+    "tuning_seeds": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29
+    ],
+    "eval_seeds": [
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43,
+      44,
+      45,
+      46,
+      47,
+      48,
+      49,
+      50,
+      51,
+      52,
+      53,
+      54,
+      55,
+      56,
+      57,
+      58,
+      59
+    ],
+    "source": "Candell et al., NIST TN 1951 (2017), Table 4.1, doi:10.6028/NIST.TN.1951"
+  }
+}

@@ -67,9 +67,58 @@ The fluid bound (best two-path mix over the best single path, computed from each
 
 Limit: bound and simulator share one model, so this establishes the bound as a predictor of the model, not of real robots. The bound's mathematics is classical (two-mode optimum under a deadline, Ishihara and Yasuura 1998; mixtures in constrained MDPs, Altman 1999); what the literature search of 2026-11-28 did not find is its use as an a-priori predictor of the value of battery-aware perception placement, or a validation of one (`docs/literature_gap.md` Sec. 6, including the two papers not yet read).
 
+## F9. The channel model checked against NIST factory measurements (P3-1)
+
+NIST Technical Note 1951 (Candell et al. 2017, doi:10.6028/NIST.TN.1951) measured 5.4 GHz channel gain in a machine shop, a steam plant and a transmission assembly plant (two routes), and tabulates a log-distance fit per site (Table 4.1: path loss exponent 1.6, 2.8, 3.9 and 5.8). `scripts/p31_nist_channel.py` puts each fit in place of the 3GPP path loss (`pl_model="nist"`, floored at free space; shadowing, MCS table and all else unchanged) and reruns the network results (`results/p3-1-nist-44247f4/`).
+
+- The 3GPP model is the pessimistic end. Beyond about 20 m its path loss is higher than every NIST site; at 100 m it is 104.3 dB against 86.8 to 100.3 dB (`path_loss.csv`, `fig_path_loss.png`). Outage along the aisle with one AP at the end: 20.9% (3GPP) against 0.1% to 7.0% (NIST); with a mid-aisle or two APs, at most 0.4% for any NIST site (`outage.csv`).
+- RQ1 holds in every measured factory: a live link reading never beats a radio map by 1% (0 of 48 NIST configurations; range -1.13% to +0.02%) (`network_results.csv`).
+- Network awareness still matters only on the light robot with one AP at the aisle end. There it is larger with the NIST channels: +9.0% to +9.3% (measured grasp success; 95% CI about ±0.95%) against +6.1% with 3GPP; household objects +0.7%. In every other layout and on the industrial robot, it adds nothing (-1.44% to +0.02%; negative values are tuning-seed selection noise). The reason: in the measured factories dead zones are rare and short, so a network-aware table (LOLO) can offload almost everywhere while keeping 95% of responses under 1 s; always-offload breaks the latency cap at those spots and the best network-blind table is always-light.
+- Limit: Table 4.1 gives fitted slopes and intercepts, not shadowing statistics, so shadowing stays at the 3GPP value (7.2 dB, 10 m); the raw NIST files (about 5 GB each) were not processed. The NIST gains include the sounder's antennas.
+
+## F10. Across six real mobile manipulators, battery-aware placement pays nowhere at the robot's own battery (P3-3)
+
+`scripts/p33_robot_chart.py` applies the F8 bound (no policy search) to mobile manipulators with official post-2015 specifications (`results/p3-3-robots-44247f4/robots.csv`, sources there): Hello Robot Stretch 3 (216 Wh, 5 h) and Stretch 4 (512 Wh, 8 h, data sheet Rev5 2026), PAL TIAGo (36 V 20 Ah, 4-5 h), Boston Dynamics Spot with Arm (564 Wh, 90 min), MiR250 with xArm 6 (the industrial profile) and MiR250 with Kinova Gen3 (36 W average). Each is crossed with two compute options for the heavy model: a GPU integrated in the main computer (Xavier NX figures, no gating) and an add-on Jetson AGX Orin that sleeps when unused (light-profile figures). Mid-aisle AP; average base power = battery / rated runtime, so arm power is inside it except for the MiR configurations.
+
+- With an integrated GPU the bound is 0.00% for every robot, at every battery size (ρ 0.30-1.20), with measured and with household success: heavy-local is both the fastest and the leanest path.
+- With an add-on GPU a zone opens on four robots, always just below ρ = 1: Stretch 3 peak 1.6% (zone ρ 0.92-0.99), Stretch 4 1.4% (0.94-0.99), Kinova on MiR250 0.8%, TIAGo 0.8% (ρ ≈ 0.98 only); xArm 6 on MiR250 at most 0.06%, Spot 0.00%. With household (cited) success at most 0.07% anywhere (`chart.csv`).
+- At each robot's own battery, for 4 h and for 8 h shifts, the bound is 0.0% in all 24 cases (`fig_design_chart.png`). The nearest miss is Stretch 4 with an add-on GPU on an 8 h shift: ρ = 0.90, zone starts at 0.94.
+- Rule of thumb (observed, [calc] from `chart.csv`): the zone's width 1 - ρ_lean equals the add-on GPU's idle-minus-sleep power (7.0 - 1.1 = 5.9 W) divided by the fastest path's average robot power, within 0.002 on the four robots with a zone (Stretch 3: 0.119 vs 5.9/50.3 = 0.117; Stretch 4 0.084 vs 0.083; TIAGo 0.036 vs 0.035; Kinova 0.037 vs 0.038). The zone opens only if that saving exceeds the extra retries of the cheaper path; on Spot (383 W) it does not. A designer can therefore read off from two power figures whether battery-awareness is worth building.
+- Limits: rated runtimes are the makers' own conditions (light CPU load, average use) and stand in for the base power; battery swapping and opportunity charging are not modelled; compute figures are the two profiles' (no robot-specific measurements); the bound is validated against the simulator only (F8).
+
+## F11. A training-free deployment rule against today's practice (P3-5)
+
+The problem the rule addresses: items lost per shift to failed grasps (an inaccurate model forces retries, F7), to offload stalls in Wi-Fi dead zones (responses past the 1 s cap, F9), and to an add-on GPU kept awake (F1, F3). The rule, built from F1-F10, uses no per-pick battery signal and no live link measurement:
+
+1. At the start of the shift, check whether the battery covers the shift running the heavy model: usable energy >= shift length x heavy-path average power (closed form, `scripts/closed_form.py`; the F8 criterion with the fastest path). If yes, run heavy-local all shift.
+2. Otherwise: if the heavy model runs on a GPU inside the main computer, still run heavy-local; if it needs an add-on GPU, offload where a one-time radio map of the aisle says the link is up (>= 0.42 Mbps, the rate that meets the 1 s cap) and run light-local elsewhere, with the add-on GPU asleep.
+
+Step 1 was added after a first run without it (`results/p3-5-practice-44247f4/`, seeds 30-59: the light robot lost up to 5% to always-heavy when the battery covered the shift). The rule with step 1 was then evaluated on seeds 60-89, used by no earlier experiment (`results/p3-5b-rule2-fresh-44247f4/`). Grid: 2 robots x 3 AP layouts x 5 battery budgets x 5 channels (3GPP and the four NIST fits), measured grasp success; the best table is tuned on seeds 0-29.
+
+| Rule's extra items per shift vs | Industrial robot (median, range) | Light robot (median, range) |
+| --- | --- | --- |
+| always light-local | +12.3% (+11.7 to +14.1) | +9.9% (+7.3 to +12.6) |
+| always heavy-local | +0.0% (rule = always heavy) | +2.9% (+0.0 to +11.3) |
+| always offload | +2.4% (+1.6 to +5.0) | +0.1% (-0.1 to +5.2) |
+| battery-first rule HHLO (thesis design) | +0.6% (+0.0 to +1.8) | +1.0% (-2.0 to +7.6) |
+| best of all tables, tuned | +0.0% (-0.0 to +0.3) | +0.0% (-2.0 to +0.9) |
+
+- The rule meets the 1 s response cap (p95) in all 150 scenarios. Always offload breaks it in 15 of 75 scenarios per robot, every one with a single AP at the aisle end: the arm waits on more than 5% of picks.
+- The rule is never worse than always-heavy on either robot. Its largest loss to any policy is -2.0%, against battery-aware tables in the light robot's 4.5 h budget, where the battery just fails to cover the shift (the F8 zone).
+- What it needs on the robot: its battery level and shift length once per shift, its heavy-path average power (data sheet or one calibration run), and a radio map of the aisle. No training, no per-pick battery or link reading.
+
+## F12. Ceiling for any policy: no policy, learned or not, can do much better than the rule (P3-4)
+
+`sim/dp_oracle.py` bounds expected items per shift for every policy that does not foresee grasp outcomes and meets the 1 s cap in expectation, by Lagrangian duality over energy, time and the cap, with an exact DP of the relaxed problem. The oracle knows more than any table: a perfect radio map, the realised rate of the current attempt, its GPU state, the item and attempt index. One approximation: temporal shadowing at successive attempts (>= 12 s apart) is treated as independent (model correlation 0.09). Results: `results/p3-4-dpbound-44247f4/`.
+
+- Validity: for fixed paths the single-action bound matches the simulated policy within -0.12% to +0.07% on 16 checks (30 seeds each), inside 2 standard errors of the simulated mean every time (`validity.csv`). The bound is on the expectation, so values slightly below a sampled mean are sampling noise (about ±0.35% per scenario).
+- Industrial robot, 15 scenarios: the ceiling is at most +0.02% above the best table found (median -0.06%); always-heavy is optimal (`headroom.csv`).
+- Light robot, 15 scenarios: at most +0.34% with a mid-aisle AP or two APs on 6-8 h shifts, +0.5% to +0.7% at the 4.5 h budget, and up to +2.4% with one AP at the aisle end. That last margin is what knowing the current attempt's real link rate could add over a map; F4/F9 found that a live reading in a table recovers none of it.
+- Against the deployment rule of F11 on the same seeds (3GPP channel; [calc] from `p3-5-practice-44247f4/practice.csv` and `headroom.csv`): the ceiling is at most 0.00% above the rule on the industrial robot, at most 0.3% on the light robot with good coverage on 6-8 h shifts, 1.0-1.2% at 4.5 h, and 1.4-3.9% with a single end-of-aisle AP (largest at 4.5 h, where the battery just fails to cover the shift).
+
 ## Limitations
 
-Simulation only, one robot per AP, no contention (P2-4 deferred), no hardware measurements (P2-3). The measured grasp rates belong to one simulated cell (6 cm gripper, PyBullet contact, synthetic depth with a chosen noise model, one camera); GG-CNN2 was still improving at the closest camera height tested; there is no measured counterpart to the cited adversarial rates. The oracle is a coarse-grid Lagrangian rule and not an upper bound; the dynamic-programming oracle in `docs/objective.md` was not implemented. Sensitivity values pick and score policies on the same seeds.
+Simulation only, one robot per AP, no contention (P2-4 deferred), no hardware measurements (P2-3). The measured grasp rates belong to one simulated cell (6 cm gripper, PyBullet contact, synthetic depth with a chosen noise model, one camera); GG-CNN2 was still improving at the closest camera height tested; there is no measured counterpart to the cited adversarial rates. The Lagrangian oracle of P0-4 is a coarse-grid rule, not a bound; the upper bound is F12's (one approximation: independent temporal shadowing between attempts). Sensitivity values pick and score policies on the same seeds.
 
 ## What the thesis can claim (proposal for the owner)
 

@@ -1,0 +1,224 @@
+{
+  "schema": 1,
+  "started_at_utc": "2026-12-12T13:51:34+00:00",
+  "finished_at_utc": "2026-12-12T13:51:49+00:00",
+  "argv": [
+    "/home/gin/edge-arm-sim/scripts/p33_robot_chart.py",
+    "--out",
+    "results/p3-3-robots-44247f4",
+    "--workers",
+    "8"
+  ],
+  "args": {
+    "out": "results/p3-3-robots-44247f4",
+    "workers": 8
+  },
+  "git": {
+    "commit": "44247f412489e842fa10314359f2952e90197dc6",
+    "branch": "main",
+    "dirty": true,
+    "dirty_files": [
+      "ocs/findings.md",
+      "docs/parameters.md",
+      "results/README.md",
+      "sim/params.py",
+      "sim/radio.py"
+    ]
+  },
+  "git_at_end": {
+    "commit": "44247f412489e842fa10314359f2952e90197dc6",
+    "branch": "main",
+    "dirty": true,
+    "dirty_files": [
+      "ocs/findings.md",
+      "docs/parameters.md",
+      "results/README.md",
+      "sim/params.py",
+      "sim/radio.py"
+    ]
+  },
+  "python": "3.11.8",
+  "platform": "Linux-7.3.6-arch1-1-x86_64-with-glibc2.44",
+  "packages": {
+    "numpy": "2.4.6",
+    "pybullet": "3.2.7",
+    "pandas": "3.1.1",
+    "PyYAML": "6.0.4",
+    "pytest": "9.2.0"
+  },
+  "csv_fields": [
+    "run_id",
+    "cycle_index",
+    "path",
+    "battery_low",
+    "network_good",
+    "soc_at_decision",
+    "data_rate_mbps",
+    "latency_s",
+    "compute_latency_s",
+    "tx_latency_s",
+    "energy_j",
+    "predicted_success",
+    "physical_delivery",
+    "started_at_s",
+    "finished_at_s",
+    "final_state",
+    "decision_variant",
+    "initial_soc",
+    "basestation_x",
+    "basestation_y",
+    "seed"
+  ],
+  "outputs": [
+    {
+      "path": "results/p3-3-robots-44247f4/robots.csv",
+      "sha256": "31248b645e55bc7c178c2b9b7f46e1e34edb1dbcdd2873c446818bde30223047",
+      "lines": 7
+    },
+    {
+      "path": "results/p3-3-robots-44247f4/chart.csv",
+      "sha256": "31b7d90d246968e5d34ed4119538a6340e507ec2e2af05102dc3709d0273ec62",
+      "lines": 25
+    },
+    {
+      "path": "results/p3-3-robots-44247f4/curves.csv",
+      "sha256": "c6df9d709af4c7dbcfdeff4927b2b05c3c9b212ce3d686cedbd9435de8b3dc74",
+      "lines": 2185
+    },
+    {
+      "path": "results/p3-3-robots-44247f4/fig_design_chart.png",
+      "sha256": "9152f9dc5c4628c043129e57fd72876357bffd2838b03c618e4e90531abc3de4",
+      "lines": 786
+    },
+    {
+      "path": "results/p3-3-robots-44247f4/fig_design_chart.pdf",
+      "sha256": "45db95ef6ee9a8be8431ca5cd2455ca8436c471d7348c440862e681428f5fd1d",
+      "lines": 715
+    },
+    {
+      "path": "results/p3-3-robots-44247f4/summary.txt",
+      "sha256": "9b159b870877c08dcd8218f293c1875c201e2064f7aab37d66e0eaa31508399e",
+      "lines": 27
+    }
+  ],
+  "extra": {
+    "robots": [
+      {
+        "name": "stretch3",
+        "label": "Hello Robot Stretch 3",
+        "wh": 216.0,
+        "usable": 1.0,
+        "runtime_h": 5.0,
+        "cond": "light CPU load",
+        "main": "nuc",
+        "arm_move": 0.0,
+        "arm_idle": 0.0,
+        "year": 2023,
+        "src": "hello-stretch3.com/stretch-3-product (5 h light CPU); 216 Wh as in sim/params.py LIGHT"
+      },
+      {
+        "name": "stretch4",
+        "label": "Hello Robot Stretch 4",
+        "wh": 512.0,
+        "usable": 1.0,
+        "runtime_h": 8.0,
+        "cond": "light CPU load",
+        "main": "nuc",
+        "arm_move": 0.0,
+        "arm_idle": 0.0,
+        "year": 2026,
+        "src": "Hello Robot Stretch 4 data sheet Rev5 (2026): 512 Wh LiFePO4, runtime 8 h (light CPU load), Intel NUC 15 + Jetson Orin NX"
+      },
+      {
+        "name": "tiago",
+        "label": "PAL TIAGo (1 battery)",
+        "wh": 720.0,
+        "usable": 1.0,
+        "runtime_h": 4.5,
+        "cond": "autonomy 4-5 h, midpoint",
+        "main": "nuc",
+        "arm_move": 0.0,
+        "arm_idle": 0.0,
+        "year": 2015,
+        "src": "pal-robotics.com/datasheet/tiago: battery 36 V 20 Ah, autonomy 4-5 h (1 battery), Intel i5/i7"
+      },
+      {
+        "name": "spot_arm",
+        "label": "Boston Dynamics Spot + Arm",
+        "wh": 564.0,
+        "usable": 1.0,
+        "runtime_h": 1.5,
+        "cond": "average runtime 90 min",
+        "main": "nuc",
+        "arm_move": 0.0,
+        "arm_idle": 0.0,
+        "year": 2020,
+        "src": "bostondynamics.com/products/spot: 564 Wh, average runtime 90 min; Spot Arm data sheet (2020)"
+      },
+      {
+        "name": "mir250_xarm6",
+        "label": "MiR250 + UFactory xArm 6",
+        "wh": null,
+        "usable": null,
+        "runtime_h": null,
+        "cond": "industrial profile",
+        "main": "jetson",
+        "arm_move": null,
+        "arm_idle": null,
+        "year": 2020,
+        "src": "sim/params.py INDUSTRIAL (MiR250 1.63 kWh, 13 h; xArm 6 8.4 W min, 200 W typical)"
+      },
+      {
+        "name": "mir250_kinova",
+        "label": "MiR250 + Kinova Gen3",
+        "wh": null,
+        "usable": null,
+        "runtime_h": null,
+        "cond": "industrial base",
+        "main": "jetson",
+        "arm_move": 36.0,
+        "arm_idle": 0.0,
+        "year": 2020,
+        "src": "MiR250 as INDUSTRIAL; kinovarobotics.com/product/gen3-robots: average power 36 W (taken as the motion increment, idle 0 W [choice])"
+      }
+    ],
+    "rhos": [
+      0.3,
+      1.2,
+      91
+    ],
+    "env": "mid-ap",
+    "tuning_seeds": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29
+    ]
+  }
+}

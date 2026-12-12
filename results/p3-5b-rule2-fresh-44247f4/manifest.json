@@ -1,0 +1,164 @@
+{
+  "schema": 1,
+  "started_at_utc": "2026-12-12T14:23:05+00:00",
+  "finished_at_utc": "2026-12-12T14:30:29+00:00",
+  "argv": [
+    "/home/gin/edge-arm-sim/scripts/p35_practice.py",
+    "--rule",
+    "v2",
+    "--seed-start",
+    "60",
+    "--out",
+    "results/p3-5b-rule2-fresh-44247f4",
+    "--workers",
+    "2"
+  ],
+  "args": {
+    "out": "results/p3-5b-rule2-fresh-44247f4",
+    "workers": 2,
+    "rule": "v2",
+    "seed_start": 60
+  },
+  "git": {
+    "commit": "44247f412489e842fa10314359f2952e90197dc6",
+    "branch": "main",
+    "dirty": true,
+    "dirty_files": [
+      "ocs/findings.md",
+      "docs/parameters.md",
+      "results/README.md",
+      "sim/params.py",
+      "sim/radio.py"
+    ]
+  },
+  "git_at_end": {
+    "commit": "44247f412489e842fa10314359f2952e90197dc6",
+    "branch": "main",
+    "dirty": true,
+    "dirty_files": [
+      "ocs/findings.md",
+      "docs/parameters.md",
+      "results/README.md",
+      "sim/params.py",
+      "sim/radio.py"
+    ]
+  },
+  "python": "3.11.8",
+  "platform": "Linux-7.3.6-arch1-1-x86_64-with-glibc2.44",
+  "packages": {
+    "numpy": "2.4.6",
+    "pybullet": "3.2.7",
+    "pandas": "3.1.1",
+    "PyYAML": "6.0.4",
+    "pytest": "9.2.0"
+  },
+  "csv_fields": [
+    "run_id",
+    "cycle_index",
+    "path",
+    "battery_low",
+    "network_good",
+    "soc_at_decision",
+    "data_rate_mbps",
+    "latency_s",
+    "compute_latency_s",
+    "tx_latency_s",
+    "energy_j",
+    "predicted_success",
+    "physical_delivery",
+    "started_at_s",
+    "finished_at_s",
+    "final_state",
+    "decision_variant",
+    "initial_soc",
+    "basestation_x",
+    "basestation_y",
+    "seed"
+  ],
+  "outputs": [
+    {
+      "path": "results/p3-5b-rule2-fresh-44247f4/practice.csv",
+      "sha256": "9008190d21012851999c0875094f792de0e3c1189095b91e2d80b6fe78179401",
+      "lines": 901
+    },
+    {
+      "path": "results/p3-5b-rule2-fresh-44247f4/fig_practice.png",
+      "sha256": "ac16462786b2b762ab9491dc777c16a40a24e3e068a9c6d9d5111d067d53aaf4",
+      "lines": 347
+    },
+    {
+      "path": "results/p3-5b-rule2-fresh-44247f4/fig_practice.pdf",
+      "sha256": "5bb69fb402cf976adf53d1d5bf58559aab5779fd8066c8dd19b865022cd1da2e",
+      "lines": 688
+    },
+    {
+      "path": "results/p3-5b-rule2-fresh-44247f4/summary.txt",
+      "sha256": "ae354748523bfc6c17c54362ecc5cb6594ca2b0bac0c8bc2cbe6266faecbef73",
+      "lines": 18
+    }
+  ],
+  "extra": {
+    "channels": [
+      "3gpp-inf",
+      "nist-shop",
+      "nist-steam",
+      "nist-auto-ext",
+      "nist-auto-int"
+    ],
+    "budgets": [
+      [
+        8.0,
+        1.0
+      ],
+      [
+        6.0,
+        1.0
+      ],
+      [
+        4.5,
+        1.0
+      ],
+      [
+        4.0,
+        1.0
+      ],
+      [
+        2.0,
+        0.5
+      ]
+    ],
+    "eval_seeds": [
+      60,
+      61,
+      62,
+      63,
+      64,
+      65,
+      66,
+      67,
+      68,
+      69,
+      70,
+      71,
+      72,
+      73,
+      74,
+      75,
+      76,
+      77,
+      78,
+      79,
+      80,
+      81,
+      82,
+      83,
+      84,
+      85,
+      86,
+      87,
+      88,
+      89
+    ],
+    "rule": "v2"
+  }
+}

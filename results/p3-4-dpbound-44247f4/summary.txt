@@ -1,0 +1,58 @@
+P3-4: Lagrangian DP upper bound (sim/dp_oracle.py)
+
+Part 1, fixed paths (bound vs simulated, 30 eval seeds):
+   profile    env  shift_h path   bound     sim  sim_se  gap_pct  valid
+industrial end-ap      4.5 LLLL 609.446 609.167   2.242    0.046   True
+industrial end-ap      4.5 HHHH 679.323 679.300   1.637    0.003   True
+industrial end-ap      8.0 LLLL 737.478 738.000   2.891   -0.071   True
+industrial end-ap      8.0 HHHH 839.810 840.333   2.046   -0.062   True
+industrial mid-ap      4.5 LLLL 609.446 609.167   2.242    0.046   True
+industrial mid-ap      4.5 HHHH 679.323 679.300   1.637    0.003   True
+industrial mid-ap      8.0 LLLL 737.478 738.000   2.891   -0.071   True
+industrial mid-ap      8.0 HHHH 839.810 840.333   2.046   -0.062   True
+     light end-ap      4.5 LLLL 609.589 609.167   2.242    0.069   True
+     light end-ap      4.5 HHHH 649.955 650.667   1.575   -0.109   True
+     light end-ap      8.0 LLLL 659.282 659.133   2.423    0.023   True
+     light end-ap      8.0 HHHH 649.860 650.667   1.575   -0.124   True
+     light mid-ap      4.5 LLLL 609.589 609.167   2.242    0.069   True
+     light mid-ap      4.5 HHHH 649.955 650.667   1.575   -0.109   True
+     light mid-ap      8.0 LLLL 659.282 659.133   2.423    0.023   True
+     light mid-ap      8.0 HHHH 649.860 650.667   1.575   -0.124   True
+
+valid (bound >= sim - 2 SE): 16/16; gap -0.12% .. +0.07%
+
+Part 2, headroom over the best table found (measured success, 30 scenarios):
+  industrial: over best table -0.29% .. +0.02% (median -0.06%); over best battery-blind -0.42% .. +0.07%
+  light: over best table -0.35% .. +2.37% (median +0.08%); over best battery-blind -0.35% .. +3.92%
+
+                          scenario_id  bound  best_table__mean  best_battery_blind__mean  headroom_best_table_pct  headroom_blind_pct
+  industrial/end-ap/measured/T8h/s0=1 839.81            840.33                    840.33                    -0.06               -0.06
+  industrial/end-ap/measured/T6h/s0=1 839.82            840.33                    840.33                    -0.06               -0.06
+industrial/end-ap/measured/T4.5h/s0=1 679.32            679.30                    679.30                     0.00                0.00
+  industrial/end-ap/measured/T4h/s0=1 603.94            604.80                    605.07                    -0.14               -0.19
+industrial/end-ap/measured/T2h/s0=0.5 302.41            303.30                    303.70                    -0.29               -0.42
+  industrial/mid-ap/measured/T8h/s0=1 839.81            840.33                    840.33                    -0.06               -0.06
+  industrial/mid-ap/measured/T6h/s0=1 839.82            840.33                    840.33                    -0.06               -0.06
+industrial/mid-ap/measured/T4.5h/s0=1 679.32            679.27                    679.30                     0.01                0.00
+  industrial/mid-ap/measured/T4h/s0=1 603.94            604.97                    605.07                    -0.17               -0.19
+industrial/mid-ap/measured/T2h/s0=0.5 302.41            302.93                    303.70                    -0.17               -0.42
+  industrial/two-ap/measured/T8h/s0=1 839.81            839.90                    840.33                    -0.01               -0.06
+  industrial/two-ap/measured/T6h/s0=1 839.82            839.90                    840.33                    -0.01               -0.06
+industrial/two-ap/measured/T4.5h/s0=1 679.32            679.20                    678.87                     0.02                0.07
+  industrial/two-ap/measured/T4h/s0=1 603.94            604.73                    604.63                    -0.13               -0.11
+industrial/two-ap/measured/T2h/s0=0.5 302.41            303.10                    303.40                    -0.23               -0.33
+       light/end-ap/measured/T8h/s0=1 715.58            699.03                    699.03                     2.37                2.37
+       light/end-ap/measured/T6h/s0=1 714.52            699.03                    699.03                     2.22                2.22
+     light/end-ap/measured/T4.5h/s0=1 676.17            664.77                    650.67                     1.72                3.92
+       light/end-ap/measured/T4h/s0=1 605.58            606.47                    606.47                    -0.15               -0.15
+     light/end-ap/measured/T2h/s0=0.5 303.23            304.30                    304.30                    -0.35               -0.35
+       light/mid-ap/measured/T8h/s0=1 726.22            723.73                    724.10                     0.34                0.29
+       light/mid-ap/measured/T6h/s0=1 726.06            723.73                    724.10                     0.32                0.27
+     light/mid-ap/measured/T4.5h/s0=1 677.25            672.43                    667.37                     0.72                1.48
+       light/mid-ap/measured/T4h/s0=1 605.58            606.47                    606.47                    -0.15               -0.15
+     light/mid-ap/measured/T2h/s0=0.5 303.23            304.27                    304.30                    -0.34               -0.35
+       light/two-ap/measured/T8h/s0=1 726.59            726.00                    726.00                     0.08                0.08
+       light/two-ap/measured/T6h/s0=1 726.57            726.00                    726.00                     0.08                0.08
+     light/two-ap/measured/T4.5h/s0=1 677.34            673.83                    670.53                     0.52                1.02
+       light/two-ap/measured/T4h/s0=1 605.58            606.47                    606.47                    -0.15               -0.15
+     light/two-ap/measured/T2h/s0=0.5 303.23            304.30                    304.30                    -0.35               -0.35
