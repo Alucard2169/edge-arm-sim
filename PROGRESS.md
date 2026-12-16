@@ -4,7 +4,7 @@ Companion to HANDOVER.md. Update this file after every task. A task is Validated
 
 Status values: Not started, In progress, Implemented (not validated), Validated, Blocked, Deferred.
 
-Last updated: 2026-11-28 (session 3: P1-2, P1-3, W7, W11, W19 done on the owner's machine; slide source updated, PDF not rebuilt).
+Last updated: 2026-12-16 (session 4: P4-0 record check; thesis reformulated around a robot fleet sharing an edge server, owner decision 2026-12-16; P4-1 pre-registration drafted).
 
 ## Repository state
 
@@ -41,6 +41,10 @@ Last updated: 2026-11-28 (session 3: P1-2, P1-3, W7, W11, W19 done on the owner'
 | P2-4 Multi-robot contention | limitation | P2 | Deferred (optional) | P0-5 | none |
 | P3-1 README rewrite, docs | W20 | P3 | Validated 2026-11-28 | P0-5 | `README.md` |
 | P3-2 Presentation rebuild and compile | W6, W13, W24 | P3 | Validated 2026-11-28 (new deck; original main.tex not in repo) | P0-5, P1-4, P2-1 | `presentation/main.tex`, `presentation/main.pdf`, `results/p3-2-8633c3d/` |
+| P4-0 Record check before the fleet reformulation | C1-C4 | P0 | Validated 2026-12-16 (main evaluation reproduced byte for byte; slide source corrected, PDF not rebuilt: no TeX here) | P0-5, P1-2 | `results/p4-0-3209777/`, `scripts/p40_record_check.py`, `docs/findings.md` Corrections |
+| P4-1 Fleet pre-registration and degeneracy gate | redirection | P0 | Draft 2026-12-16; owner to confirm the [owner] values | P4-0 | `docs/fleet_preregistration.md` |
+| P4-2 Fleet discrete-event simulator, N = 1 regression | P2-4 | P0 | Not started | P4-1 | none |
+| P4-3 Degeneracy check (H0), go/no-go 2027-01-31 | redirection | P0 | Not started | P4-2 | none |
 
 ## Weakness index
 
@@ -80,12 +84,12 @@ Last updated: 2026-11-28 (session 3: P1-2, P1-3, W7, W11, W19 done on the owner'
 | Decision | Needed by | Status |
 | --- | --- | --- |
 | Objective function and P95 latency limit | P0-1 | Decided 2026-11-28: items per shift, P95 perception latency <= 1.0 s |
-| Keep the per-pick framing or reframe | now | Open, with evidence: the battery bit adds nothing on the industrial robot and at most about 1.6% (not significant after correction) on the light robot; see `docs/findings.md`, "What the thesis can claim" |
+| Keep the per-pick framing or reframe | now | Decided 2026-12-16: reformulate (fleet sharing one edge server and Wi-Fi cell), see `docs/fleet_preregistration.md`. Earlier evidence: the battery bit adds nothing on the industrial robot and at most about 1.6% (not significant after correction) on the light robot; see `docs/findings.md`, "What the thesis can claim" |
 | Canonical battery threshold (25% or 30%) | P0-4 | Answered by search: on the industrial robot it does not matter; in the one light scenario where a battery bit helps, 50% wins |
 | Heavy grasp model | P1-2 | GR-ConvNet used for the cited figures |
 | Camera for P1-2 | P1-2 | Decided 2026-11-28: fixed overhead camera over bin A |
 | Gripper for P1-2 | P1-2 | Decided 2026-11-28: keep the 6 cm gripper; use objects with a graspable dimension of 5 cm or less |
-| Hardware availability (Jetson, router for tc/netem) | P2-3 | Open: owner did not say; published figures used as the default |
+| Hardware availability (Jetson, router for tc/netem) | P2-3 | Answered 2026-12-16: none. Cited latency ranges, swept in sensitivity analysis |
 | Final thesis title | P3-2 | Open; deck uses "Battery- and Network-Aware Placement of Grasp Detection for Mobile Manipulators" |
 
 ## Baseline record (fill in during P0-0)

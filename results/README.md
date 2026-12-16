@@ -112,3 +112,7 @@ Protocol `docs/p22_bound_validation.md`, fixed before running. H2c holds: 0 fail
 ## p2-1-a8db1db (P2-1 sensitivity, 2026-11-28)
 
 `sensitivity.csv`, `tornado_battery_value`, `tornado_rule_gap`, `tornado_network_value`: 17 parameters one at a time, two base scenarios, 20 seeds (policies picked and scored on the same seeds). The light robot's battery-bit value (1.43% at base) falls to 0.00% when base power or capacity moves 20%.
+
+## p4-0-3209777 (P4-0 record check, 2026-12-16)
+
+Re-analysis of committed files, no new simulation (`scripts/p40_record_check.py`). `holm_families.csv`: Holm pooled over all 138 tests vs within each family; 2 of 8 H2b tests become significant within their family. `grasp_by_object.csv`: GR-ConvNet minus GG-CNN2 by object; paired t p = 0.27 over 6 objects, object-bootstrap CI -3.3 to +27.5 points. `shift_endings.csv`: every 6 h and 8 h run ends by battery depletion; shorter shifts end on the clock. One-line results in `summary.txt`; interpretation in `docs/findings.md`, Corrections.
