@@ -1,0 +1,89 @@
+{
+  "schema": 1,
+  "started_at_utc": "2026-12-16T15:54:30+00:00",
+  "finished_at_utc": "2026-12-16T15:54:31+00:00",
+  "argv": [
+    "/home/claude/edge-arm-sim/scripts/p40_record_check.py",
+    "--p05",
+    "results/p0-5-e5c2dd8",
+    "--p12",
+    "results/p1-2-final-ceffbec",
+    "--out",
+    "results/p4-0-3209777"
+  ],
+  "args": {
+    "p05": "results/p0-5-e5c2dd8",
+    "p12": "results/p1-2-final-ceffbec",
+    "out": "results/p4-0-3209777"
+  },
+  "git": {
+    "commit": "3209777dc56d8b86e327203cf8a03355c0e4bef4",
+    "branch": "claude/project-thread-sshped",
+    "dirty": false,
+    "dirty_files": []
+  },
+  "git_at_end": {
+    "commit": "3209777dc56d8b86e327203cf8a03355c0e4bef4",
+    "branch": "claude/project-thread-sshped",
+    "dirty": false,
+    "dirty_files": []
+  },
+  "python": "3.13.18",
+  "platform": "Linux-6.18.44-fc-v2641-x86_64-with-glibc2.39",
+  "packages": {
+    "numpy": "2.5.3",
+    "pybullet": null,
+    "pandas": "3.0.5",
+    "PyYAML": "6.0.3",
+    "pytest": "9.1.1"
+  },
+  "csv_fields": [
+    "run_id",
+    "cycle_index",
+    "path",
+    "battery_low",
+    "network_good",
+    "soc_at_decision",
+    "data_rate_mbps",
+    "latency_s",
+    "compute_latency_s",
+    "tx_latency_s",
+    "energy_j",
+    "predicted_success",
+    "physical_delivery",
+    "started_at_s",
+    "finished_at_s",
+    "final_state",
+    "decision_variant",
+    "initial_soc",
+    "basestation_x",
+    "basestation_y",
+    "seed"
+  ],
+  "outputs": [
+    {
+      "path": "results/p4-0-3209777/holm_families.csv",
+      "sha256": "20c32feb78d3f446d38eb4d30e5d3d4c4a0fc53aa61513cd63a1727a81c0782d",
+      "lines": 139
+    },
+    {
+      "path": "results/p4-0-3209777/grasp_by_object.csv",
+      "sha256": "aa3106551df84b61b0848626c4f460d74b3399d4866dbd05f4ec238b69c7e5bd",
+      "lines": 7
+    },
+    {
+      "path": "results/p4-0-3209777/shift_endings.csv",
+      "sha256": "184f72381453221a0bb05fc3fe403fc0eb5c25443bfda03ec0f23938b841ab30",
+      "lines": 11
+    },
+    {
+      "path": "results/p4-0-3209777/summary.txt",
+      "sha256": "46a99893224dfc5754e9285bbe598116b9e853a2d5671ff5878902f45531adcc",
+      "lines": 16
+    }
+  ],
+  "extra": {
+    "n_boot": 20000,
+    "boot_seed": 0
+  }
+}

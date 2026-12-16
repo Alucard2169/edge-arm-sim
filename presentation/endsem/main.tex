@@ -910,7 +910,7 @@ Proposed rule, worst case & $-$0.8\% & $-$8.2\% & $-$1.7\% & $-$7.2\%\\
 
 \vspace{10pt}
 \begin{alertblock}{}
-\small Using the battery level adds \textbf{nothing} on the industrial robot and \textbf{at most about 2\%} on the light robot, never a statistically reliable gain. Escalating on the small CNN's confidence loses 1--6\%.
+\small Using the battery level adds \textbf{nothing} on the industrial robot and \textbf{at most about 2\%} on the light robot. That 2\% is significant only if its 8 tests are corrected as their own family, and it disappears when base power or battery capacity moves by 20\%. Escalating on the small CNN's confidence loses 1--6\%.
 \end{alertblock}
 \src{results/p0-5-f31f3cf, p0-5-e5c2dd8, p1-3-e5c2dd8}
 \end{frame}
@@ -933,7 +933,7 @@ Proposed rule, worst case & $-$0.8\% & $-$8.2\% & $-$1.7\% & $-$7.2\%\\
 \includegraphics[width=0.95\linewidth,height=0.56\textheight,keepaspectratio]{p3-2b-f8104e3/fig_battery_value_plain.pdf}
 
 \vspace{4pt}
-\begin{alertblock}{New contribution}
+\begin{alertblock}{Diagnostic (a classical bound, checked in our model)}
 \small A quick calculation from each path's speed, power and grasp success predicts how much the battery can help, \textbf{before any rule is built} \cite{ishihara1998voltage,altman1999cmdp}. Checked on 192 new cases with no misses. It helps only when the battery almost, but not quite, lasts the shift.
 \end{alertblock}
 \src{results/p2-2b-c6d0eff, p3-2b-f8104e3}
@@ -962,7 +962,7 @@ Proposed rule, worst case & $-$0.8\% & $-$8.2\% & $-$1.7\% & $-$7.2\%\\
         0.0/navy/Problem/{Before every pick, a battery-powered warehouse robot arm must choose where its vision runs: heavy local, light local or edge.},
         -1.15/warnred/Gap/{Battery-aware offloading exists \cite{mao2016dynamic}, but not whether it raises items per shift for mobile manipulators, or when.},
         -2.3/nowblue/Proposal/{A 2-by-2 rule over battery and network state, tested against all 81 tables, fixed paths and an oracle.},
-        -3.45/donegreen/Findings/{The battery adds 0\% (industrial) to at most 2\% (light). Grasp accuracy matters most (76.7\% vs 65.8\%). A quick calculation predicts when the battery helps.}} {
+        -3.45/donegreen/Findings/{The battery adds 0\% (industrial) to at most 2\% (light). Grasp accuracy matters most, though the measured gap (76.7\% vs 65.8\%) is not significant across the 6 objects. A quick calculation predicts when the battery helps.}} {
         \node[draw=\c, fill=\c, text=white, font=\small\bfseries, rounded corners=3pt, minimum width=2.3cm, minimum height=0.85cm, anchor=west] at (0,\y) {\h};
         \node[draw=\c, thick, fill=\c!6, rounded corners=3pt, text width=11.4cm, minimum height=0.85cm, align=left, anchor=west] at (2.45,\y) {\t};
     }

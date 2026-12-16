@@ -1,0 +1,16 @@
+H1: 48 tests; Holm-significant pooled (all 138): 0; within family: 0
+H2a: 82 tests; Holm-significant pooled (all 138): 0; within family: 0
+H2b: 8 tests; Holm-significant pooled (all 138): 0; within family: 2
+  differs: H2b light/end-ap/adversarial/T4.5h/s0=1: +1.61% (CI +/-0.36), p=0.0008
+  differs: H2b light/end-ap/measured/T4.5h/s0=1: +2.17% (CI +/-0.71), p=0.0010
+Grasp gap heavy-light at object level: mean +10.8 points over 6 objects; paired t p=0.273; Wilcoxon p=0.312; object bootstrap 95% CI -3.3 to +27.5; YcbScissors gives 53% of the positive differences
+Shift endings industrial/T2h: 0.0% of 23820 runs end by battery depletion; end time 2.00-2.01 h (median 2.00)
+Shift endings industrial/T4.5h: 0.0% of 23700 runs end by battery depletion; end time 4.50-4.51 h (median 4.50)
+Shift endings industrial/T4h: 0.0% of 23910 runs end by battery depletion; end time 4.00-4.01 h (median 4.00)
+Shift endings industrial/T6h: 100.0% of 23700 runs end by battery depletion; end time 5.41-5.82 h (median 5.72)
+Shift endings industrial/T8h: 100.0% of 23700 runs end by battery depletion; end time 5.41-5.82 h (median 5.72)
+Shift endings light/T2h: 0.0% of 23700 runs end by battery depletion; end time 2.00-2.01 h (median 2.00)
+Shift endings light/T4.5h: 29.1% of 23940 runs end by battery depletion; end time 4.30-4.51 h (median 4.50)
+Shift endings light/T4h: 0.0% of 23640 runs end by battery depletion; end time 4.00-4.01 h (median 4.00)
+Shift endings light/T6h: 100.0% of 23850 runs end by battery depletion; end time 4.30-4.88 h (median 4.71)
+Shift endings light/T8h: 100.0% of 23850 runs end by battery depletion; end time 4.30-4.88 h (median 4.71)
