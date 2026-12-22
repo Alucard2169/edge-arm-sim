@@ -65,8 +65,10 @@ class TrialConfig:
 
 
 def object_spec(name: str) -> ObjectSpec:
-    """'YcbX' for a YCB model, or a primitive: 'box_LxWxH' / 'cyl_DxH' in cm."""
-    if name.startswith("Ycb"):
+    """'YcbX' for a YCB model, 'EgadX' for a prepared EGAD mesh (Phase 2,
+    scripts/q3_prepare_egad.py; loaded like a YCB model from ycb_root()),
+    or a primitive: 'box_LxWxH' / 'cyl_DxH' in cm."""
+    if name.startswith(("Ycb", "Egad")):
         return ObjectSpec(shape="ycb", size=(), mass=0.0, rgba=(1, 1, 1, 1), ycb_name=name)
     kind, dims = name.split("_")
     d = [float(v) / 100.0 for v in dims.split("x")]
@@ -79,7 +81,7 @@ def object_spec(name: str) -> ObjectSpec:
 
 def object_extent_m(name: str) -> float:
     """Largest dimension, for the spawn margin."""
-    if name.startswith("Ycb"):
+    if name.startswith(("Ycb", "Egad")):
         path = os.path.join(ycb_root(), name, "collision_vhacd.obj")
         v = np.array([list(map(float, ln.split()[1:4])) for ln in open(path) if ln.startswith("v ")])
         return float(np.ptp(v, 0).max())

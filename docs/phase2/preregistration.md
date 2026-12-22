@@ -485,4 +485,40 @@ The pre-registration, the `scripts/q*` scripts and `results/q*` are committed be
 
 ## Addenda
 
-(none yet)
+### Addendum 1 — 2026-12-22 23:51 IST: EGAD source, non-watertight meshes, selection thresholds (owner's instruction; before screening)
+
+**Source.** The official QUT data server for EGAD (`data.researchdatafinder.qut.edu.au`) was unreachable on 2026-12-22: connections timed out from the owner's network, and a second network path got "connection refused". On the owner's instruction, the 49 evaluation meshes come from a copy in **github.com/pearl-robot-lab/neugraspnet**:
+- commit `baf9dc14041459b7831d9a2273a56c2805ca84b6`, path `neugraspnet/data/egad_eval_set`, sparse checkout into `ext/neugraspnet` (not committed)
+- 49 `.obj` files, A0 to G6, as expected
+- the SHA-256 of each file is in `docs/phase2/egad_eval_set_sha256.txt`
+- the repository is used as data only; none of its code was run
+- **the owner reports** that its shapes match a second copy in `Hongyoungjin/posenet-datagen-isaac` apart from scale and position (the owner's check; not re-run here)
+- licence: the copy carries no licence file, and EGAD's licence page on the QUT server could not be read; the meshes are used for this research only and are not redistributed
+
+If the official server returns, its evaluation files will be compared with this copy and the result reported. The object list will not change once trials have started.
+
+**Meshes that are not watertight.** B4, B5, C5 and D4 have non-manifold edges (1, 3, 1 and 1; no boundary edges; counted by `scripts/q3_prepare_egad.py`); the other 45 are watertight.
+- For these four, **volume, and so mass, comes from the V-HACD collision shape** (the sum of its convex pieces) instead of the mesh (owner's instruction).
+- Their **centre of mass** also comes from the V-HACD shape. This is my choice, for the same reason: the mesh-based centroid of an open mesh is unreliable.
+
+**Selection, replacing §4.1 step 4 and the training-set top-up** (owner's instruction):
+- **42 or more** evaluation objects qualify: continue with 42 (stratified draw, seed 1999, if more than 42) plus the 6 YCB objects, K = 48.
+- **30 to 41** qualify: continue with all of them plus the 6 YCB objects. Before any trial, the power table is re-read for that K, and the reading is recorded in a further addendum.
+- **Fewer than 30:** stop and wait for the owner.
+- The training set is not used.
+
+### Addendum 2 — 2026-12-22 23:51 IST: the restore check failed; trials on hold
+
+The pre-registered restore check (§3, item 2; seeds 1800–1809) was started on 2026-12-22 and stopped after 20 of 60 scenes.
+- **YcbBanana passed all 10 scenes. YcbFoamBrick failed 8 of 10:** the outcome or final object pose after a restore did not match.
+- The run also lacked the temperature pause and reached 84 °C. The pause has since been added to every stage.
+
+Diagnosis on development seeds (1710–1716; excluded from all results):
+- **Two freshly built worlds running the same attempts are exactly deterministic:** 0 mismatches in 8 comparisons.
+- `pybullet.restoreState` does not reproduce runs exactly, whether it restores in place or into a freshly built world; for example, 5 of 6 first attempts differed after restoring the initial state. One restored post-failure attempt lost the object where the uninterrupted run did not.
+- `deterministicOverlappingPairs = 1` (added to the trial code) and disabling sleeping each reduced the mismatches but did not remove them.
+- PyBullet's saved state evidently omits some solver state (contact or warm-start caches).
+
+**No pilot trial has run.** A different restore method (rebuild the world and replay the attempt history, which is exact because fresh worlds are deterministic) would change §3 item 2. It waits for the owner's decision.
+
+**Open issue for the owner.** §5 says the offload path O takes its success from "the same saved states, with GR-ConvNet run on the compressed frame", but the §4.3 tree has no compressed-frame option. Either an option (GR-ConvNet on JPEG-20 depth) is added to the tree, or O's success is taken as equal to H's (Phase 1: compression made no detectable difference, p = 0.75). The owner decides.
