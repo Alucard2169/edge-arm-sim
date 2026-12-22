@@ -1,0 +1,368 @@
+{
+ "objects": [
+  "YcbBanana",
+  "YcbFoamBrick",
+  "YcbGelatinBox",
+  "YcbMediumClamp",
+  "YcbScissors",
+  "YcbStrawberry",
+  "EgadEvalE1",
+  "EgadEvalE2",
+  "EgadEvalE4",
+  "EgadEvalF2",
+  "EgadEvalF6",
+  "EgadEvalG2"
+ ],
+ "n_total": 12,
+ "n_egad": 6,
+ "screened": {
+  "eval": 49,
+  "train": 0
+ },
+ "rejected": [
+  {
+   "object": "EgadEvalA0",
+   "cell": [
+    "A",
+    0
+   ],
+   "placements_with_band": 0
+  },
+  {
+   "object": "EgadEvalA1",
+   "cell": [
+    "A",
+    1
+   ],
+   "placements_with_band": 0
+  },
+  {
+   "object": "EgadEvalA2",
+   "cell": [
+    "A",
+    2
+   ],
+   "placements_with_band": 0
+  },
+  {
+   "object": "EgadEvalA3",
+   "cell": [
+    "A",
+    3
+   ],
+   "placements_with_band": 0
+  },
+  {
+   "object": "EgadEvalA4",
+   "cell": [
+    "A",
+    4
+   ],
+   "placements_with_band": 0
+  },
+  {
+   "object": "EgadEvalA5",
+   "cell": [
+    "A",
+    5
+   ],
+   "placements_with_band": 0
+  },
+  {
+   "object": "EgadEvalA6",
+   "cell": [
+    "A",
+    6
+   ],
+   "placements_with_band": 0
+  },
+  {
+   "object": "EgadEvalB0",
+   "cell": [
+    "B",
+    0
+   ],
+   "placements_with_band": 0
+  },
+  {
+   "object": "EgadEvalB1",
+   "cell": [
+    "B",
+    1
+   ],
+   "placements_with_band": 2
+  },
+  {
+   "object": "EgadEvalB2",
+   "cell": [
+    "B",
+    2
+   ],
+   "placements_with_band": 0
+  },
+  {
+   "object": "EgadEvalB3",
+   "cell": [
+    "B",
+    3
+   ],
+   "placements_with_band": 0
+  },
+  {
+   "object": "EgadEvalB4",
+   "cell": [
+    "B",
+    4
+   ],
+   "placements_with_band": 0
+  },
+  {
+   "object": "EgadEvalB5",
+   "cell": [
+    "B",
+    5
+   ],
+   "placements_with_band": 0
+  },
+  {
+   "object": "EgadEvalB6",
+   "cell": [
+    "B",
+    6
+   ],
+   "placements_with_band": 0
+  },
+  {
+   "object": "EgadEvalC0",
+   "cell": [
+    "C",
+    0
+   ],
+   "placements_with_band": 0
+  },
+  {
+   "object": "EgadEvalC1",
+   "cell": [
+    "C",
+    1
+   ],
+   "placements_with_band": 0
+  },
+  {
+   "object": "EgadEvalC2",
+   "cell": [
+    "C",
+    2
+   ],
+   "placements_with_band": 0
+  },
+  {
+   "object": "EgadEvalC3",
+   "cell": [
+    "C",
+    3
+   ],
+   "placements_with_band": 0
+  },
+  {
+   "object": "EgadEvalC4",
+   "cell": [
+    "C",
+    4
+   ],
+   "placements_with_band": 0
+  },
+  {
+   "object": "EgadEvalC5",
+   "cell": [
+    "C",
+    5
+   ],
+   "placements_with_band": 0
+  },
+  {
+   "object": "EgadEvalC6",
+   "cell": [
+    "C",
+    6
+   ],
+   "placements_with_band": 0
+  },
+  {
+   "object": "EgadEvalD0",
+   "cell": [
+    "D",
+    0
+   ],
+   "placements_with_band": 0
+  },
+  {
+   "object": "EgadEvalD1",
+   "cell": [
+    "D",
+    1
+   ],
+   "placements_with_band": 0
+  },
+  {
+   "object": "EgadEvalD2",
+   "cell": [
+    "D",
+    2
+   ],
+   "placements_with_band": 0
+  },
+  {
+   "object": "EgadEvalD3",
+   "cell": [
+    "D",
+    3
+   ],
+   "placements_with_band": 0
+  },
+  {
+   "object": "EgadEvalD4",
+   "cell": [
+    "D",
+    4
+   ],
+   "placements_with_band": 0
+  },
+  {
+   "object": "EgadEvalD5",
+   "cell": [
+    "D",
+    5
+   ],
+   "placements_with_band": 0
+  },
+  {
+   "object": "EgadEvalD6",
+   "cell": [
+    "D",
+    6
+   ],
+   "placements_with_band": 0
+  },
+  {
+   "object": "EgadEvalE0",
+   "cell": [
+    "E",
+    0
+   ],
+   "placements_with_band": 0
+  },
+  {
+   "object": "EgadEvalE3",
+   "cell": [
+    "E",
+    3
+   ],
+   "placements_with_band": 0
+  },
+  {
+   "object": "EgadEvalE5",
+   "cell": [
+    "E",
+    5
+   ],
+   "placements_with_band": 0
+  },
+  {
+   "object": "EgadEvalE6",
+   "cell": [
+    "E",
+    6
+   ],
+   "placements_with_band": 0
+  },
+  {
+   "object": "EgadEvalF0",
+   "cell": [
+    "F",
+    0
+   ],
+   "placements_with_band": 0
+  },
+  {
+   "object": "EgadEvalF1",
+   "cell": [
+    "F",
+    1
+   ],
+   "placements_with_band": 0
+  },
+  {
+   "object": "EgadEvalF3",
+   "cell": [
+    "F",
+    3
+   ],
+   "placements_with_band": 0
+  },
+  {
+   "object": "EgadEvalF4",
+   "cell": [
+    "F",
+    4
+   ],
+   "placements_with_band": 0
+  },
+  {
+   "object": "EgadEvalF5",
+   "cell": [
+    "F",
+    5
+   ],
+   "placements_with_band": 0
+  },
+  {
+   "object": "EgadEvalG0",
+   "cell": [
+    "G",
+    0
+   ],
+   "placements_with_band": 0
+  },
+  {
+   "object": "EgadEvalG1",
+   "cell": [
+    "G",
+    1
+   ],
+   "placements_with_band": 0
+  },
+  {
+   "object": "EgadEvalG3",
+   "cell": [
+    "G",
+    3
+   ],
+   "placements_with_band": 0
+  },
+  {
+   "object": "EgadEvalG4",
+   "cell": [
+    "G",
+    4
+   ],
+   "placements_with_band": 0
+  },
+  {
+   "object": "EgadEvalG5",
+   "cell": [
+    "G",
+    5
+   ],
+   "placements_with_band": 0
+  },
+  {
+   "object": "EgadEvalG6",
+   "cell": [
+    "G",
+    6
+   ],
+   "placements_with_band": 0
+  }
+ ]
+}

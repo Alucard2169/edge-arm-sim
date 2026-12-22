@@ -522,3 +522,14 @@ Diagnosis on development seeds (1710–1716; excluded from all results):
 **No pilot trial has run.** A different restore method (rebuild the world and replay the attempt history, which is exact because fresh worlds are deterministic) would change §3 item 2. It waits for the owner's decision.
 
 **Open issue for the owner.** §5 says the offload path O takes its success from "the same saved states, with GR-ConvNet run on the compressed frame", but the §4.3 tree has no compressed-frame option. Either an option (GR-ConvNet on JPEG-20 depth) is added to the tree, or O's success is taken as equal to H's (Phase 1: compression made no detectable difference, p = 0.75). The owner decides.
+
+### Addendum 3 — 2026-12-23 00:18 IST: the EGAD screen failed the selection rule; stopped for the owner
+
+The screen ran as pre-registered (§4.1 steps 1–3 with Addendum 1): 49 evaluation meshes, longest dimension scaled to 8 cm, screening seeds 1900–1909, hand-placed oracle band search only, no grasp executed. Output: `results/q3-pilot/screening.json` and `objects.json`.
+- **6 of 49 qualify** (band on ≥ 8 of 10 placements): E1, E2, E4, F2, F6, G2. Band counts: 0 on 42 objects, 2 on B1, 9 on E1, 10 on the other five.
+- That is **fewer than 30**, so by Addendum 1 the work stops and waits for the owner. `select` exited with code 3 as designed.
+- A first run was interrupted by me after 25 objects to inspect the meshes. The full rerun reproduced those 25 counts exactly.
+
+**Cause.** The gripper opens to 6 cm in total (the oracle needs a band at least 0.5 cm narrower). Most EGAD shapes are compact: at 8 cm longest, the median smallest extent is 7.4 cm and only 11 of 49 have any extent under 5.5 cm. The 8 cm rule in §4.1 step 1 was my choice in v0.2 and does not fit this gripper. EGAD's own preparation script scales each mesh to the gripper: longest dimension equal to the gripper width, then, if the smallest dimension exceeds 80% of that width, down until it equals 80% (Morrison et al., `scripts/prepare_meshes.py` in the EGAD repository).
+
+**No plan change has been made.** Any change of scale rule, and whether the screening seeds 1900–1909 may be reused for a second screen, wait for the owner. No pilot trial has run.
