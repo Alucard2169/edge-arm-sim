@@ -1,8 +1,22 @@
 # Pre-registration: Phase 2 headroom pilot (C1)
 
-Version 0.3, written 2026-12-22. The owner approved v0.2 on condition of the changes below; the first grasp trial waits for the owner's "go". No grasp trial has been run.
+Version 0.4, written 2026-12-22. The owner gave "go" for Step 3 only, after the v0.4 edits below. Step 4 is not approved. No pilot trial has been run when this version is committed.
 
-**Frozen at commit:** `31baa947ce72ea1e41ef994b0cf31074fe6b432a` on branch `phase2-c1-pilot` (this file, `docs/phase2/`, the `scripts/q*` scripts and `results/q*`).
+**Frozen at commit:** v0.3 at `31baa947ce72ea1e41ef994b0cf31074fe6b432a`; **v0.4 at the commit recorded in `docs/phase2/FROZEN_COMMIT.md`** (written right after this file is committed), on branch `phase2-c1-pilot`.
+
+**Changes in 0.4** (owner's "go" message, 2026-12-22):
+1. A restore check on seeds 1800–1809 (§3, item 2).
+2. The A2 problem statement corrected (§1).
+3. Phase 1's 1 s limit on 95th-percentile perception latency kept for every policy; for real edge models, a published GPU latency with its source (§5, §7).
+4. Break-even success for both ways and both robots, at 3% and at the detectable gain (§7).
+5. Object movement after every failure logged, and repeat failures reported separately for moved and unmoved objects (§3, §7).
+6. Robot profiles that do not reach Step 4 are decided from their ceiling upper bounds (§1).
+7. "3–7 times" corrected to about 4–9 (§8).
+8. At most two edge models in Step 4; B = 50,000 (§4.3b, §7).
+9. The origin of the 0.11 margin stated (§2).
+10. Literature fixes.
+
+Also: the compute estimate in §9 is corrected with a measurement, and development seeds 1700–1799 are reserved (§4.2).
 
 **Changes in 0.3** (owner's review of v0.2):
 1. The Step 3 gate tests the ceiling model two ways, after a failure and on every attempt, in one Holm family.
@@ -56,9 +70,9 @@ Labels: **[measured]** = from a simulation run in this repository; **[calc]** = 
 
 **If the outcome is A2, the problem statement changes as follows** (fixed now; the title stays as it is):
 
-> A mobile manipulator should run grasp detection on a stronger edge-hosted model at every attempt where the radio map shows the link is up, and fall back to an on-robot policy elsewhere. That fallback includes failure memory, model switching and giving up early. The readable rule chooses the path from the link state (network-aware) and from the robot's energy state and GPU power state (energy-aware). It is evaluated on items per shift and energy per delivered item. Whether the previous grasp failed is used only by the on-robot fallback, not by the offloading decision.
+> A mobile manipulator should run grasp detection on a stronger edge-hosted model at every attempt where the radio map shows the link is up, and fall back to an on-robot policy elsewhere. That fallback includes failure memory, model switching and giving up early. The readable rule chooses the path from the **link state** (network-aware) and the **add-on GPU's power state**. **Energy per delivered item is reported** alongside items per shift. The offloading decision does not use whether the previous grasp failed.
 
-In other words, the "adaptive offloading" in the title becomes coverage- and energy-adaptive rather than failure-adaptive. C1's claim that the previous outcome should drive offloading is reported as not supported.
+**A2 means only that the previous outcome was not shown to add 3%** over using the edge on every covered attempt. It does not mean the previous outcome adds nothing. The estimate and its interval for E_after against E_all are reported with the A2 outcome.
 
 **Step 3 gate** (hypothetical ceiling model, §5). The gate tests (a) and (b) against R for both robot profiles: **4 tests in one Holm family**. A way passes the gate when its Holm-adjusted lower 95% bound exceeds 3% **and** its conservative check is ≥ 3%.
 - **(a) passes for at least one robot:** continue to Step 4.
@@ -69,17 +83,19 @@ In other words, the "adaptive offloading" in the title becomes coverage- and ene
 
 Step 4 runs only for robot profiles where (a) or (b) passed the gate.
 
+**A robot profile that does not reach Step 4** (owner, item 6) is decided from its **ceiling** bounds. If the ceiling's Holm-adjusted upper bounds for (a) and (b) are both below 3%, there is no offloading gain of 3% for that profile, and it is B or C by H2. Otherwise it is D for that profile. Outcomes are reported per robot profile.
+
 ## 2. Hypotheses
 
 **Confirmatory.** Each line is its own Holm family. "Robot" means the two robot profiles.
 
 | | Comparison | Test | Holm family |
 |---|---|---|---|
-| H1 | Post-failure success of GR-ConvNet (same network, unmasked, from the saved state) against its first-attempt success | Equivalence (TOST), margin ±0.11 [calc, `retry_calc.md`]; the 90% interval must lie inside (−0.11, +0.11) | 1 test |
+| H1 | Post-failure success of GR-ConvNet (same network, unmasked, from the saved state) against its first-attempt success | Equivalence (TOST), margin ±0.11; the 90% interval must lie inside (−0.11, +0.11). The margin was derived from the **time-only model with 12 s failed attempts** (`retry_calc.md`); it is kept unchanged even though failed attempts are now charged their measured duration | 1 test |
 | H2 | Best R against HHH | 3% test; and the upper bound, for outcome C | 2 (robots) |
 | H3a, H3b | Ceiling model, (a) E_after and (b) E_all, against R | Gate rule (§1) | **4 together** (2 ways × 2 robots) |
-| H4a, H4b | Real model, (a) E_after and (b) E_all, against R | 3% test; upper bound < 3% for B and C | **together**: models × robots × 2 ways (up to 12) |
-| H5 | E_after against E_all (real model) | 3% test, guardrail against E_all | models × robots (up to 6) |
+| H4a, H4b | Real model, (a) E_after and (b) E_all, against R | 3% test; upper bound < 3% for B and C | **together**: models × robots × 2 ways (up to 8; at most two models) |
+| H5 | E_after against E_all (real model) | 3% test, guardrail against E_all | models × robots (up to 4) |
 
 **Secondary** (estimates with 95% intervals; no outcome rests on them):
 - H1 for GG-CNN2 (margin ±0.07).
@@ -113,6 +129,16 @@ The cell and models are unchanged from Phase 1 P1-2 final:
    - If it did not, the attempt aborts: the gripper opens, the arm returns to the camera-clear pose, and the world settles for 2 s. The robot does not drive to bin B. This is a *post-failure state*.
    - If the object was lifted but not delivered, its final pose is recorded. If it rests inside bin A, the arm returns, the world settles, and this is a post-failure state. Otherwise the item is **lost**: a failure that cannot be retried, which the shift model treats as abandoned.
 2. **Saved states.** `pybullet.saveState` is taken after settling. Every option is run from `restoreState` of that same state.
+   - The saved state also includes the **controller state** that PyBullet does not hold: the gripper's drive-constraint parameters and opening target, the arm's joint targets, the AGV's waypoint and dwell state, and the grasp state machine (reset to idle). All of these are re-applied after every restore.
+   - **Restore check** (owner, item 1), run before any pilot trial:
+     - **Scenes:** placement seeds **1800–1809** on the 6 YCB objects, 60 scenes, using noise seeds of the same formula. These scenes are excluded from all results.
+     - **(i) Repeatability:** restoring the initial state twice and running H with the same noise seed must give the same outcome and the same final object pose.
+     - **(ii) Repeatability after a failure:** the same check from every saved post-failure state.
+     - **(iii) Restored against uninterrupted:** a fresh world that runs attempt 1 and then attempt 2 directly, with no save or restore, must match the restored path. It must give the same attempt-2 outcome and final object pose, and the same arm, finger and gripper-constraint state at the start of attempt 2.
+     - **(iv) Restored against fresh:** a first attempt from the restored initial state must match one in a freshly built world.
+     - **Tolerance:** outcomes identical; object position within 0.1 mm and orientation within 0.1°; joint positions within 1e-6 rad.
+     - **If any check fails, the pilot stops and the owner is told.**
+   - **Object movement after every failed attempt** (owner, item 5): the object's translation (mm) and rotation (°) between its pose before the attempt and its settled pose afterwards are logged. A failure counts as **"moved"** if the translation exceeds 5 mm or the rotation exceeds 5° [choice]; otherwise **"unmoved"**.
 3. **Masking.** In the next network's quality map, pixels within the mask radius (world, at the bin floor) of every earlier failed grasp centre on this item are set to −∞ before the argmax, for all angles.
    - Radius 20 mm (primary); 10 mm and 30 mm (sensitivity).
    - If no pixel remains, the mask is dropped and this is logged.
@@ -142,6 +168,7 @@ The cell and models are unchanged from Phase 1 P1-2 final:
 ### 4.2 Scenes
 - *m* = 10 placements per object: seeds 2000–2009, a range not used before.
 - Seeds 2000–2004 are each object's **selection** set; 2005–2009 its **evaluation** set.
+- Seeds **1700–1799** are reserved for developing and timing the pilot code, and **1800–1809** for the restore check. Both are excluded from all results.
 
 ### 4.3 Attempts and depth-noise seeds (per scene)
 - **First attempt:** each network (H, L) on the initial scene, R0 = 4 noise seeds.
@@ -162,7 +189,7 @@ Same 480 scenes and the same saved on-robot states as above. E = the edge model;
   - from every saved attempt-3 state: {E}, R2 = 2
   - from the first failing seed of E at attempt 2: {E, Em}, R2 = 2
 - Noise seeds follow the same formula, with node indices continuing the tree order.
-- Before Step 4 runs, the owner approves the specific models (§5) and their measured per-inference time on the laptop, which sets the compute budget. The tree above is fixed.
+- **At most two edge models** (owner, item 8). Before Step 4 runs, the owner approves the specific models (§5). Their laptop CPU time sets only the compute budget. **In the shift model, a real edge model's latency is a published GPU latency, with its source**, not laptop CPU time (owner, item 3). The tree above is fixed.
 
 ### 4.4 Shift-level evaluation
 - Robot profiles: industrial and light (`sim/params.py`, unchanged).
@@ -189,7 +216,7 @@ Same 480 scenes and the same saved on-robot states as above. E = the edge model;
 
 **E_after, way (a).** O plus the edge model at attempts 2–3 where the link is up, with an on-robot fallback outside coverage.
 - **Ceiling (Step 3):** success 0.975 [source: Phase 1 hand-placed grasps, 117/120] on every post-failure state; an attempt-3 call after an edge failure also succeeds with 0.975; latency and radio as Phase 1's offload path.
-- **Real model (Step 4):** success measured from the saved states (§4.3b), including retries after its own failures; latency and energy from the model's own measured figures.
+- **Real model (Step 4):** success measured from the saved states (§4.3b), including retries after its own failures; latency from a **published GPU inference time with its source**, plus Phase 1's upload and round-trip model; energy as Phase 1's offload path.
 
 **E_all, way (b).** The edge model at every attempt where the link is up, with an on-robot fallback outside coverage.
 - **Ceiling:** 0.975 at every attempt.
@@ -234,12 +261,13 @@ Every comparison has a named baseline. A policy's abandonment may exceed its bas
 **Sensitivity of the baseline.** The best R policy is also reported when the R selection uses no guardrail, or the baselines H (stop after one attempt), LLL or HLH. With strong repeats, giving up after the first failure can maximise items per shift by abandoning more items, so the choice of baseline matters. The planning model's version is in §8.
 
 ### Policy selection
+- **Latency limit** (owner, item 3): **every policy must keep the 95th-percentile perception latency at or below 1 s**, as in Phase 1. Perception latency runs from image to grasp pose, including GPU wake-up on the light robot and any upload. It is computed in the shift simulator for each policy and robot, and a policy that exceeds 1 s is excluded from selection and listed as excluded.
 - Policies are chosen on the selection placements and tuning shift seeds, with the guardrails above.
 - They are evaluated on the evaluation placements and evaluation shift seeds.
 - Point estimates use only the evaluation placements.
 
 ### Intervals — the method follows the recheck in §8
-- **Primary interval: "cond" bootstrap.** The selected policies are kept fixed. Objects are resampled with replacement, then evaluation placements within each object. **B = 10,000**, seed 20261222. B is large so that the most extreme Holm level (α/24 with the coverage correction) is read from enough replicates.
+- **Primary interval: "cond" bootstrap.** The selected policies are kept fixed. Objects are resampled with replacement, then evaluation placements within each object. **B = 50,000** (owner, item 8), seed 20261222. B is large so that the most extreme Holm level (α/16 with the coverage correction and at most 8 tests) is read from enough replicates. Fallback, decided now on runtime alone: if one bootstrap family needs more than 2 h of CPU, B = 10,000 for that family, and this is logged.
 - This interval targets the true value of the policies the pilot selected. Selection bias is handled by the conservative check, not by the interval.
 - **Also reported, alongside every primary interval:** the v1 "full" bootstrap, which re-selects the policies in each replicate (B = 2000).
 - **Coverage correction** (owner, item 5; evidence in §8):
@@ -259,9 +287,14 @@ Every comparison has a named baseline. A policy's abandonment may exceed its bas
 - **Equivalence (H1).** TOST on the bootstrap 90% interval of the difference.
 
 ### Other outputs
-- **Break-even e\*.** The constant post-failure success of an edge model, at attempts 2–3 where the link is up, that gives a 3% point estimate of E_after against R. Computed per bootstrap replicate; reported with its 95% interval, for both robot profiles.
+- **Break-even success** (owner, item 4), computed per bootstrap replicate and reported with 95% intervals, for **both ways and both robot profiles**:
+  - **(a) e\*_after:** the constant success of an edge model at attempts 2–3 where the link is up.
+  - **(b) e\*_all:** the constant success of an edge model at every attempt where the link is up.
+  - Each is computed for two targets: a **3%** point-estimate gain against R, and the **detectable gain of 8.0%** (80% power for H4a with the correction, §8).
 - **Edge requests per delivered item** for the selected (a) and (b) policies, with 95% intervals.
 - **Reporting.** Every result pooled and per object; the number of saved states per object; failures by type (not lifted / dropped in bin A / lost); measured attempt durations and arm-moving times by type; EGAD screening counts (§4.1).
+- **Repeat failures by movement** (owner, item 5): post-failure success per option, reported separately for "moved" and "unmoved" failures, with the distributions of translation and rotation.
+- The 95th-percentile perception latency of every selected policy, and the list of policies excluded by the 1 s limit.
 
 ## 8. Sample size (power recheck)
 
@@ -294,7 +327,7 @@ The gate columns on the "real e" rows show what the gate rule would do to such a
 2. **Detectable gain for H4a** (12 tests, with the correction): 80% power at a true gain of about **8.0%**. Without the correction it is about 7.5%; with only 2 tests it was about 5.3% (§8 v2 below).
 3. **H5** (E_after against E_all) has power 0.69 at a true +11.7% (e = 0.6). It fails by design whenever the edge model is uniformly strong (the ceiling rows).
 4. **Concluding "no gain of 3%" for both ways** succeeds in 40% of pilots at a true (a) gain of −1.7%, and almost never at +2% or more. D stays likely for small true gains.
-5. **Edge requests per delivered item:** about 0.2–0.4 for (a) against 0.9–2.6 for (b), so (b) uses the edge 3–7 times as often.
+5. **Edge requests per delivered item:** about 0.2–0.4 for (a) against 0.9–2.6 for (b), so (b) uses the edge about 4–9 times as often.
 
 **The cost of the correction** (uncorrected → corrected):
 
@@ -411,7 +444,11 @@ The best R policy does change with the baseline. Without a guardrail, giving up 
 ## 9. Compute and pacing
 
 - **Size.** About 24,000 single-object trials (48 objects × 10 placements × about 50 trials per scene), plus about 8,000 for the 10 and 30 mm mask sensitivity and about 1,800 clutter trials [calc]. Screening runs no grasps.
-- **Time.** Phase 1 ran 1,260 grasp trials in 409 s (about 0.33 s per trial) [measured]. Saving and restoring states is budgeted at up to +50% [choice]. That gives about 4.5 h of CPU time, and an estimated 6–9 h of wall time with the pacing below.
+- **Time, corrected in v0.4.** The v0.3 figure of 0.33 s per trial was wrong: Phase 1's 1,260 trials in 409 s used **10 worker processes**.
+  - Measured on development seeds 1700–1705: **1.76 s per trial** with one process [measured, 2026-12-22], including building the world.
+  - About 31,000 trials therefore need roughly 10–15 CPU-hours.
+  - The CPU passes 75 °C within about 2 s of single-process load, so under the pacing below the wall time is estimated at **2–4 days**.
+  - The owner decides whether to change the pacing; the design is unchanged either way.
 - **Pacing** (owner's rule, 2026-12-22) [choice]:
   - one process, single-threaded, at `nice 19`
   - each piece is one object's 10 scenes, and starts when Tctl < 75 °C and the laptop is on AC power
@@ -419,7 +456,8 @@ The best R policy does change with the baseline. Without a guardrail, giving up 
   - no fixed rest between pieces
   - results are written after every piece, so a stop loses nothing; jobs are never paused with SIGSTOP
 - **Pilot order:**
-  1. EGAD download and screening
+  0. restore check (seeds 1800–1809); stop if it fails
+  1. EGAD download and screening; stop if fewer than 36 objects in total
   2. clutter feasibility gate
   3. single-object tree
   4. clutter tree
