@@ -385,11 +385,44 @@ class PilotWorld(Trial):
         row["rot_deg"] = quat_angle_deg(before[o][1], after[o][1])
         row["moved"] = bool(row["move_mm"] > MOVED_MM or row["rot_deg"] > MOVED_DEG)
         row["final_pose"] = list(after[o][0]) + list(after[o][1])
+        row["retriable"] = not lost
         snap = None
         if not lost and save_state:
             snap = self.snapshot()
         row["state_saved"] = snap is not None
         return row, snap
+
+
+# ---------------------------------------------------------------- restore methods
+
+# "state": pybullet saveState / restoreState plus the controller state (pre-registration §3 item 2).
+# "replay": CANDIDATE awaiting the owner's decision (Addendum 2): every trial builds a fresh world and
+# re-runs the attempts that led to the post-failure state; each replayed attempt must reproduce its
+# recorded outcome and final object pose (0.1 mm, 0.1 deg) or the trial is an error row.
+RESTORE = "state"
+
+
+class ReplayMismatch(RuntimeError):
+    pass
+
+
+def replay_world(objs, ps: int, steps):
+    """Fresh world, then the recorded attempts re-run in order. Returns the world in the post-failure state."""
+    with contextlib.redirect_stdout(io.StringIO()):
+        w = PilotWorld(objs, ps)
+        for st in steps:
+            g, _ = w.make_grasp(st["opt"], st["nseed"], st["centres"])
+            r, _ = w.attempt(g, save_state=False)
+            c = _close(st["expect"], r)
+            if not c["ok"]:
+                w.close()
+                raise ReplayMismatch(f"replay of {st['opt']} (noise seed {st['nseed']}) did not reproduce: {c}")
+    return w
+
+
+def _step(opt, nseed, centres, res):
+    return {"opt": opt, "nseed": nseed, "centres": [list(c) for c in centres],
+            "expect": {"outcome": res["outcome"], "final_pose": res.get("final_pose")}}
 
 
 # ---------------------------------------------------------------- scene tree
@@ -398,21 +431,36 @@ def run_scene_tree(kind: str, objs, obj_index: int, ps: int, emit) -> int:
     """Pre-registered tree (§4.3) for one scene. emit(row) writes one trial row.
     Returns the number of trials run."""
     n = 0
-    with contextlib.redirect_stdout(io.StringIO()):
-        w = PilotWorld(objs, ps)
-    s0 = w.snapshot()
-    base = {"kind": kind, "object": w.obj, "obj_index": obj_index, "placement_seed": ps}
+    replay = RESTORE == "replay"
+    w = None
+    if replay:
+        s0 = []
+        name = objs[0] if len(objs) == 1 else "+".join(objs)
+    else:
+        with contextlib.redirect_stdout(io.StringIO()):
+            w = PilotWorld(objs, ps)
+        s0 = w.snapshot()
+        name = w.obj
+    base = {"kind": kind, "object": name, "obj_index": obj_index, "placement_seed": ps, "restore": RESTORE}
 
     def one(node, opt, r, snap, centres, history):
         nonlocal n
         cool_down(pause_file=PAUSE)
-        w.restore(snap)
         nseed = noise_seed(kind, obj_index, ps, node, r)
         row = dict(base, node=node, option=opt, rep=r, noise_seed=nseed, history=history)
+        ww = None
         try:
+            if replay:
+                ww = replay_world(objs, ps, snap)
+            else:
+                w.restore(snap)
+                ww = w
             with contextlib.redirect_stdout(io.StringIO()):
-                g, info = w.make_grasp(opt, nseed, centres)
-                res, new = w.attempt(g, save_state=True)
+                g, info = ww.make_grasp(opt, nseed, centres)
+                res, new = ww.attempt(g, save_state=not replay)
+            if replay:
+                new = snap + [_step(opt, nseed, centres, res)] if res.get("retriable") else None
+                res["state_saved"] = new is not None
             row.update(info)
             row.update(grasp_x=g.xy[0], grasp_y=g.xy[1], yaw_deg=float(np.degrees(g.yaw)), tip_z=g.tip_z,
                        opening_m=g.opening_m)
@@ -420,10 +468,17 @@ def run_scene_tree(kind: str, objs, obj_index: int, ps: int, emit) -> int:
         except Exception as e:  # noqa: BLE001 - recorded as an error row
             row.update(outcome="error", error=repr(e)[:300], state_saved=False)
             new = None
+        finally:
+            if replay and ww is not None:
+                ww.close()
         row["utc"] = dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds")
         emit(row)
         n += 1
         return row, new
+
+    def drop(new):
+        if not replay and new is not None:
+            w.drop(new)
 
     # attempt 1: H and L, R0 seeds each, from the initial state
     s1 = {}
@@ -434,7 +489,7 @@ def run_scene_tree(kind: str, objs, obj_index: int, ps: int, emit) -> int:
                 if m not in s1:
                     s1[m] = (new, [row.get("pixel_row"), row.get("pixel_col")])
                 else:
-                    w.drop(new)
+                    drop(new)
     # attempt 2 from each first-failure state; sensitivity masks; oracle
     s2 = {}
     for mi, m in enumerate(("H", "L")):
@@ -449,15 +504,13 @@ def run_scene_tree(kind: str, objs, obj_index: int, ps: int, emit) -> int:
                     if (m, opt) not in s2:
                         s2[(m, opt)] = (new, [c1, [row.get("pixel_row"), row.get("pixel_col")]])
                     else:
-                        w.drop(new)
+                        drop(new)
         for oi, opt in enumerate(SENS_OPTS):
             for r in range(RSENS):
                 _, new = one(base_node + 4 + oi, opt, r, snap, [c1], [m])
-                if new is not None:
-                    w.drop(new)
+                drop(new)
         _, new = one(base_node + 8, "oracle", 0, snap, [], [m])
-        if new is not None:
-            w.drop(new)
+        drop(new)
     # attempt 3 from each first-failure state of an attempt-2 option
     for mi, m in enumerate(("H", "L")):
         for oi, o2 in enumerate(A2_OPTS):
@@ -468,9 +521,9 @@ def run_scene_tree(kind: str, objs, obj_index: int, ps: int, emit) -> int:
             for oj, opt in enumerate(A2_OPTS):
                 for r in range(R2):
                     _, new = one(node0 + oj, opt, r, snap, cents, [m, o2])
-                    if new is not None:
-                        w.drop(new)
-    w.close()
+                    drop(new)
+    if w is not None:
+        w.close()
     return n
 
 
@@ -501,14 +554,16 @@ def _ctl_close(a: dict, b: dict) -> bool:
     return abs(a["grip_target"] - b["grip_target"]) < 1e-12
 
 
-def restore_check(out: str) -> bool:
+def restore_check(out: str, seeds=CHECK_SEEDS, kind="check", fname="restore_check.json") -> bool:
+    if RESTORE == "replay":
+        return restore_check_replay(out, seeds, kind, fname)
     rows = []
     allok = True
     for oi, obj in enumerate(YCB6):
-        for ps in CHECK_SEEDS:
+        for ps in seeds:
             cool_down(pause_file=PAUSE)
-            n1 = noise_seed("check", oi, ps, 0, 0)
-            n2 = noise_seed("check", oi, ps, 2, 0)
+            n1 = noise_seed(kind, oi, ps, 0, 0)
+            n2 = noise_seed(kind, oi, ps, 2, 0)
             with contextlib.redirect_stdout(io.StringIO()):
                 # (iv) fresh first attempt, no save before it
                 wf = PilotWorld([obj], ps)
@@ -557,7 +612,64 @@ def restore_check(out: str) -> bool:
             rows.append({"object": obj, "placement_seed": ps, "ok": ok, "checks": checks,
                          "attempt1_outcome": rA["outcome"], "attempt2_checked": rD is not None})
             print(f"restore check {obj} {ps}: {'ok' if ok else 'FAIL'} ({len(checks)} checks)", flush=True)
-    json.dump({"all_ok": allok, "scenes": rows}, open(os.path.join(out, "restore_check.json"), "w"), indent=1)
+    json.dump({"all_ok": allok, "restore": RESTORE, "scenes": rows}, open(os.path.join(out, fname), "w"), indent=1)
+    return allok
+
+
+def restore_check_replay(out: str, seeds, kind, fname) -> bool:
+    """The four checks of §3 item 2 for the replay method (candidate). The 'restored' state is a fresh
+    world that re-runs attempt 1; (iii) compares it with one world that runs attempts 1 and 2 directly."""
+    rows = []
+    allok = True
+    for oi, obj in enumerate(YCB6):
+        for ps in seeds:
+            cool_down(pause_file=PAUSE)
+            n1 = noise_seed(kind, oi, ps, 0, 0)
+            n2 = noise_seed(kind, oi, ps, 2, 0)
+            with contextlib.redirect_stdout(io.StringIO()):
+                wf = PilotWorld([obj], ps)                       # uninterrupted: attempt 1, then attempt 2
+                gA, _ = wf.make_grasp("H", n1, [])
+                rA, _ = wf.attempt(gA, save_state=False)
+                rA = _final_pose_any(wf, rA)
+                ctl_unint = rF = None
+                if rA.get("retriable"):
+                    ctl_unint = wf.controller_state()
+                    gF, _ = wf.make_grasp("H", n2, [])
+                    rF, _ = wf.attempt(gF, save_state=False)
+                    rF = _final_pose_any(wf, rF)
+                wf.close()
+                res = {}
+                for tag in ("B", "C"):                           # (i), (iv): attempt 1 in fresh worlds
+                    w = PilotWorld([obj], ps)
+                    g, _ = w.make_grasp("H", n1, [])
+                    r_, _ = w.attempt(g, save_state=False)
+                    res[tag] = _final_pose_any(w, r_)
+                    w.close()
+                rB, rC = res["B"], res["C"]
+                rD = rE = ctl_rest = None
+                if rB.get("retriable"):                          # (ii), (iii): replay attempt 1, then attempt 2
+                    steps = [_step("H", n1, [], rB)]
+                    out_ = []
+                    for _ in range(2):
+                        w = replay_world([obj], ps, steps)
+                        ctl = w.controller_state()
+                        g, _ = w.make_grasp("H", n2, [])
+                        r_, _ = w.attempt(g, save_state=False)
+                        out_.append((_final_pose_any(w, r_), ctl))
+                        w.close()
+                    (rD, ctl_rest), (rE, _) = out_
+            checks = {"i_restored_twice": _close(rB, rC), "iv_restored_vs_fresh": _close(rA, rB)}
+            if rD is not None:
+                checks["ii_postfailure_twice"] = _close(rD, rE)
+            if rF is not None and rD is not None:
+                checks["iii_restored_vs_uninterrupted"] = _close(rF, rD)
+                checks["iii_controller_state"] = {"ok": _ctl_close(ctl_unint, ctl_rest)}
+            ok = all(c["ok"] for c in checks.values())
+            allok &= ok
+            rows.append({"object": obj, "placement_seed": ps, "ok": ok, "checks": checks,
+                         "attempt1_outcome": rA["outcome"], "attempt2_checked": rD is not None})
+            print(f"restore check (replay) {obj} {ps}: {'ok' if ok else 'FAIL'} ({len(checks)} checks)", flush=True)
+    json.dump({"all_ok": allok, "restore": RESTORE, "scenes": rows}, open(os.path.join(out, fname), "w"), indent=1)
     return allok
 
 
@@ -672,12 +784,17 @@ def thermal_wait():
 
 
 def main():
-    global PAUSE
+    global PAUSE, RESTORE
     ap = argparse.ArgumentParser()
     ap.add_argument("--stage", required=True, choices=["restore-check", "screen", "clutter-gate", "tree", "clutter-tree"])
     ap.add_argument("--out", required=True)
     ap.add_argument("--objects", nargs="*", help="for 'screen': object names to screen")
+    ap.add_argument("--restore", choices=["state", "replay"], default="state",
+                    help="state = pre-registered saveState/restoreState; replay = candidate awaiting the owner")
+    ap.add_argument("--dev-seeds", type=int, nargs="*",
+                    help="restore-check on development seeds (1700-1799) instead of 1800-1809; writes restore_check_dev.json")
     a = ap.parse_args()
+    RESTORE = a.restore
     os.makedirs(a.out, exist_ok=True)
     PAUSE = os.path.join(a.out, "PAUSE")
     git = subprocess.run(["git", "rev-parse", "HEAD"], capture_output=True, text=True).stdout.strip()
@@ -686,9 +803,15 @@ def main():
     with open(os.path.join(a.out, "manifest.jsonl"), "a") as f:
         f.write(json.dumps({"stage": a.stage, "commit": git, "code_dirty": dirty, "start_utc":
                             dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),
-                            "ycb_root": os.environ.get("EDGE_ARM_YCB_ROOT", "default")}) + "\n")
+                            "ycb_root": os.environ.get("EDGE_ARM_YCB_ROOT", "default"), "restore": RESTORE,
+                            "dev_seeds": a.dev_seeds}) + "\n")
     if a.stage in ("tree", "clutter-tree") and dirty:
         raise SystemExit("trial code has uncommitted changes; commit before running pilot trials")
+    if a.stage == "restore-check" and a.dev_seeds:
+        assert all(1700 <= x <= 1799 for x in a.dev_seeds), "development seeds are 1700-1799"
+        ok = restore_check(a.out, tuple(a.dev_seeds), "dev", "restore_check_dev.json")
+        print("DEV RESTORE CHECK", "PASSED" if ok else "FAILED")
+        raise SystemExit(0 if ok else 2)
     if a.stage == "restore-check":
         ok = restore_check(a.out)
         print("RESTORE CHECK", "PASSED" if ok else "FAILED")

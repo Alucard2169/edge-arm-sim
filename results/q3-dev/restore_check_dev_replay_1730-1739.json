@@ -1,0 +1,1341 @@
+{
+ "all_ok": true,
+ "restore": "replay",
+ "scenes": [
+  {
+   "object": "YcbBanana",
+   "placement_seed": 1730,
+   "ok": true,
+   "checks": {
+    "i_restored_twice": {
+     "ok": true,
+     "outcome": true,
+     "dpos_mm": 0.0,
+     "drot_deg": 0.0
+    },
+    "iv_restored_vs_fresh": {
+     "ok": true,
+     "outcome": true,
+     "dpos_mm": 0.0,
+     "drot_deg": 0.0
+    }
+   },
+   "attempt1_outcome": "success",
+   "attempt2_checked": false
+  },
+  {
+   "object": "YcbBanana",
+   "placement_seed": 1731,
+   "ok": true,
+   "checks": {
+    "i_restored_twice": {
+     "ok": true,
+     "outcome": true,
+     "dpos_mm": 0.0,
+     "drot_deg": 0.0
+    },
+    "iv_restored_vs_fresh": {
+     "ok": true,
+     "outcome": true,
+     "dpos_mm": 0.0,
+     "drot_deg": 0.0
+    }
+   },
+   "attempt1_outcome": "success",
+   "attempt2_checked": false
+  },
+  {
+   "object": "YcbBanana",
+   "placement_seed": 1732,
+   "ok": true,
+   "checks": {
+    "i_restored_twice": {
+     "ok": true,
+     "outcome": true,
+     "dpos_mm": 0.0,
+     "drot_deg": 0.0
+    },
+    "iv_restored_vs_fresh": {
+     "ok": true,
+     "outcome": true,
+     "dpos_mm": 0.0,
+     "drot_deg": 0.0
+    }
+   },
+   "attempt1_outcome": "success",
+   "attempt2_checked": false
+  },
+  {
+   "object": "YcbBanana",
+   "placement_seed": 1733,
+   "ok": true,
+   "checks": {
+    "i_restored_twice": {
+     "ok": true,
+     "outcome": true,
+     "dpos_mm": 0.0,
+     "drot_deg": 0.0
+    },
+    "iv_restored_vs_fresh": {
+     "ok": true,
+     "outcome": true,
+     "dpos_mm": 0.0,
+     "drot_deg": 0.0
+    }
+   },
+   "attempt1_outcome": "success",
+   "attempt2_checked": false
+  },
+  {
+   "object": "YcbBanana",
+   "placement_seed": 1734,
+   "ok": true,
+   "checks": {
+    "i_restored_twice": {
+     "ok": true,
+     "outcome": true,
+     "dpos_mm": 0.0,
+     "drot_deg": 0.0
+    },
+    "iv_restored_vs_fresh": {
+     "ok": true,
+     "outcome": true,
+     "dpos_mm": 0.0,
+     "drot_deg": 0.0
+    }
+   },
+   "attempt1_outcome": "success",
+   "attempt2_checked": false
+  },
+  {
+   "object": "YcbBanana",
+   "placement_seed": 1735,
+   "ok": true,
+   "checks": {
+    "i_restored_twice": {
+     "ok": true,
+     "outcome": true,
+     "dpos_mm": 0.0,
+     "drot_deg": 0.0
+    },
+    "iv_restored_vs_fresh": {
+     "ok": true,
+     "outcome": true,
+     "dpos_mm": 0.0,
+     "drot_deg": 0.0
+    }
+   },
+   "attempt1_outcome": "success",
+   "attempt2_checked": false
+  },
+  {
+   "object": "YcbBanana",
+   "placement_seed": 1736,
+   "ok": true,
+   "checks": {
+    "i_restored_twice": {
+     "ok": true,
+     "outcome": true,
+     "dpos_mm": 0.0,
+     "drot_deg": 0.0
+    },
+    "iv_restored_vs_fresh": {
+     "ok": true,
+     "outcome": true,
+     "dpos_mm": 0.0,
+     "drot_deg": 0.0
+    }
+   },
+   "attempt1_outcome": "lost",
+   "attempt2_checked": false
+  },
+  {
+   "object": "YcbBanana",
+   "placement_seed": 1737,
+   "ok": true,
+   "checks": {
+    "i_restored_twice": {
+     "ok": true,
+     "outcome": true,
+     "dpos_mm": 0.0,
+     "drot_deg": 0.0
+    },
+    "iv_restored_vs_fresh": {
+     "ok": true,
+     "outcome": true,
+     "dpos_mm": 0.0,
+     "drot_deg": 0.0
+    }
+   },
+   "attempt1_outcome": "success",
+   "attempt2_checked": false
+  },
+  {
+   "object": "YcbBanana",
+   "placement_seed": 1738,
+   "ok": true,
+   "checks": {
+    "i_restored_twice": {
+     "ok": true,
+     "outcome": true,
+     "dpos_mm": 0.0,
+     "drot_deg": 0.0
+    },
+    "iv_restored_vs_fresh": {
+     "ok": true,
+     "outcome": true,
+     "dpos_mm": 0.0,
+     "drot_deg": 0.0
+    }
+   },
+   "attempt1_outcome": "success",
+   "attempt2_checked": false
+  },
+  {
+   "object": "YcbBanana",
+   "placement_seed": 1739,
+   "ok": true,
+   "checks": {
+    "i_restored_twice": {
+     "ok": true,
+     "outcome": true,
+     "dpos_mm": 0.0,
+     "drot_deg": 0.0
+    },
+    "iv_restored_vs_fresh": {
+     "ok": true,
+     "outcome": true,
+     "dpos_mm": 0.0,
+     "drot_deg": 0.0
+    }
+   },
+   "attempt1_outcome": "success",
+   "attempt2_checked": false
+  },
+  {
+   "object": "YcbFoamBrick",
+   "placement_seed": 1730,
+   "ok": true,
+   "checks": {
+    "i_restored_twice": {
+     "ok": true,
+     "outcome": true,
+     "dpos_mm": 0.0,
+     "drot_deg": 0.0
+    },
+    "iv_restored_vs_fresh": {
+     "ok": true,
+     "outcome": true,
+     "dpos_mm": 0.0,
+     "drot_deg": 0.0
+    }
+   },
+   "attempt1_outcome": "success",
+   "attempt2_checked": false
+  },
+  {
+   "object": "YcbFoamBrick",
+   "placement_seed": 1731,
+   "ok": true,
+   "checks": {
+    "i_restored_twice": {
+     "ok": true,
+     "outcome": true,
+     "dpos_mm": 0.0,
+     "drot_deg": 0.0
+    },
+    "iv_restored_vs_fresh": {
+     "ok": true,
+     "outcome": true,
+     "dpos_mm": 0.0,
+     "drot_deg": 0.0
+    },
+    "ii_postfailure_twice": {
+     "ok": true,
+     "outcome": true,
+     "dpos_mm": 0.0,
+     "drot_deg": 0.0
+    },
+    "iii_restored_vs_uninterrupted": {
+     "ok": true,
+     "outcome": true,
+     "dpos_mm": 0.0,
+     "drot_deg": 0.0
+    },
+    "iii_controller_state": {
+     "ok": true
+    }
+   },
+   "attempt1_outcome": "not_lifted",
+   "attempt2_checked": true
+  },
+  {
+   "object": "YcbFoamBrick",
+   "placement_seed": 1732,
+   "ok": true,
+   "checks": {
+    "i_restored_twice": {
+     "ok": true,
+     "outcome": true,
+     "dpos_mm": 0.0,
+     "drot_deg": 0.0
+    },
+    "iv_restored_vs_fresh": {
+     "ok": true,
+     "outcome": true,
+     "dpos_mm": 0.0,
+     "drot_deg": 0.0
+    },
+    "ii_postfailure_twice": {
+     "ok": true,
+     "outcome": true,
+     "dpos_mm": 0.0,
+     "drot_deg": 0.0
+    },
+    "iii_restored_vs_uninterrupted": {
+     "ok": true,
+     "outcome": true,
+     "dpos_mm": 0.0,
+     "drot_deg": 0.0
+    },
+    "iii_controller_state": {
+     "ok": true
+    }
+   },
+   "attempt1_outcome": "not_lifted",
+   "attempt2_checked": true
+  },
+  {
+   "object": "YcbFoamBrick",
+   "placement_seed": 1733,
+   "ok": true,
+   "checks": {
+    "i_restored_twice": {
+     "ok": true,
+     "outcome": true,
+     "dpos_mm": 0.0,
+     "drot_deg": 0.0
+    },
+    "iv_restored_vs_fresh": {
+     "ok": true,
+     "outcome": true,
+     "dpos_mm": 0.0,
+     "drot_deg": 0.0
+    },
+    "ii_postfailure_twice": {
+     "ok": true,
+     "outcome": true,
+     "dpos_mm": 0.0,
+     "drot_deg": 0.0
+    },
+    "iii_restored_vs_uninterrupted": {
+     "ok": true,
+     "outcome": true,
+     "dpos_mm": 0.0,
+     "drot_deg": 0.0
+    },
+    "iii_controller_state": {
+     "ok": true
+    }
+   },
+   "attempt1_outcome": "not_lifted",
+   "attempt2_checked": true
+  },
+  {
+   "object": "YcbFoamBrick",
+   "placement_seed": 1734,
+   "ok": true,
+   "checks": {
+    "i_restored_twice": {
+     "ok": true,
+     "outcome": true,
+     "dpos_mm": 0.0,
+     "drot_deg": 0.0
+    },
+    "iv_restored_vs_fresh": {
+     "ok": true,
+     "outcome": true,
+     "dpos_mm": 0.0,
+     "drot_deg": 0.0
+    }
+   },
+   "attempt1_outcome": "success",
+   "attempt2_checked": false
+  },
+  {
+   "object": "YcbFoamBrick",
+   "placement_seed": 1735,
+   "ok": true,
+   "checks": {
+    "i_restored_twice": {
+     "ok": true,
+     "outcome": true,
+     "dpos_mm": 0.0,
+     "drot_deg": 0.0
+    },
+    "iv_restored_vs_fresh": {
+     "ok": true,
+     "outcome": true,
+     "dpos_mm": 0.0,
+     "drot_deg": 0.0
+    }
+   },
+   "attempt1_outcome": "success",
+   "attempt2_checked": false
+  },
+  {
+   "object": "YcbFoamBrick",
+   "placement_seed": 1736,
+   "ok": true,
+   "checks": {
+    "i_restored_twice": {
+     "ok": true,
+     "outcome": true,
+     "dpos_mm": 0.0,
+     "drot_deg": 2.4148365394514667e-06
+    },
+    "iv_restored_vs_fresh": {
+     "ok": true,
+     "outcome": true,
+     "dpos_mm": 0.0,
+     "drot_deg": 2.4148365394514667e-06
+    }
+   },
+   "attempt1_outcome": "success",
+   "attempt2_checked": false
+  },
+  {
+   "object": "YcbFoamBrick",
+   "placement_seed": 1737,
+   "ok": true,
+   "checks": {
+    "i_restored_twice": {
+     "ok": true,
+     "outcome": true,
+     "dpos_mm": 0.0,
+     "drot_deg": 1.7075472925031877e-06
+    },
+    "iv_restored_vs_fresh": {
+     "ok": true,
+     "outcome": true,
+     "dpos_mm": 0.0,
+     "drot_deg": 1.7075472925031877e-06
+    },
+    "ii_postfailure_twice": {
+     "ok": true,
+     "outcome": true,
+     "dpos_mm": 0.0,
+     "drot_deg": 0.0
+    },
+    "iii_restored_vs_uninterrupted": {
+     "ok": true,
+     "outcome": true,
+     "dpos_mm": 0.0,
+     "drot_deg": 0.0
+    },
+    "iii_controller_state": {
+     "ok": true
+    }
+   },
+   "attempt1_outcome": "not_lifted",
+   "attempt2_checked": true
+  },
+  {
+   "object": "YcbFoamBrick",
+   "placement_seed": 1738,
+   "ok": true,
+   "checks": {
+    "i_restored_twice": {
+     "ok": true,
+     "outcome": true,
+     "dpos_mm": 0.0,
+     "drot_deg": 0.0
+    },
+    "iv_restored_vs_fresh": {
+     "ok": true,
+     "outcome": true,
+     "dpos_mm": 0.0,
+     "drot_deg": 0.0
+    }
+   },
+   "attempt1_outcome": "success",
+   "attempt2_checked": false
+  },
+  {
+   "object": "YcbFoamBrick",
+   "placement_seed": 1739,
+   "ok": true,
+   "checks": {
+    "i_restored_twice": {
+     "ok": true,
+     "outcome": true,
+     "dpos_mm": 0.0,
+     "drot_deg": 0.0
+    },
+    "iv_restored_vs_fresh": {
+     "ok": true,
+     "outcome": true,
+     "dpos_mm": 0.0,
+     "drot_deg": 0.0
+    }
+   },
+   "attempt1_outcome": "success",
+   "attempt2_checked": false
+  },
+  {
+   "object": "YcbGelatinBox",
+   "placement_seed": 1730,
+   "ok": true,
+   "checks": {
+    "i_restored_twice": {
+     "ok": true,
+     "outcome": true,
+     "dpos_mm": 0.0,
+     "drot_deg": 0.0
+    },
+    "iv_restored_vs_fresh": {
+     "ok": true,
+     "outcome": true,
+     "dpos_mm": 0.0,
+     "drot_deg": 0.0
+    }
+   },
+   "attempt1_outcome": "success",
+   "attempt2_checked": false
+  },
+  {
+   "object": "YcbGelatinBox",
+   "placement_seed": 1731,
+   "ok": true,
+   "checks": {
+    "i_restored_twice": {
+     "ok": true,
+     "outcome": true,
+     "dpos_mm": 0.0,
+     "drot_deg": 0.0
+    },
+    "iv_restored_vs_fresh": {
+     "ok": true,
+     "outcome": true,
+     "dpos_mm": 0.0,
+     "drot_deg": 0.0
+    }
+   },
+   "attempt1_outcome": "success",
+   "attempt2_checked": false
+  },
+  {
+   "object": "YcbGelatinBox",
+   "placement_seed": 1732,
+   "ok": true,
+   "checks": {
+    "i_restored_twice": {
+     "ok": true,
+     "outcome": true,
+     "dpos_mm": 0.0,
+     "drot_deg": 2.4148365394514667e-06
+    },
+    "iv_restored_vs_fresh": {
+     "ok": true,
+     "outcome": true,
+     "dpos_mm": 0.0,
+     "drot_deg": 2.4148365394514667e-06
+    }
+   },
+   "attempt1_outcome": "success",
+   "attempt2_checked": false
+  },
+  {
+   "object": "YcbGelatinBox",
+   "placement_seed": 1733,
+   "ok": true,
+   "checks": {
+    "i_restored_twice": {
+     "ok": true,
+     "outcome": true,
+     "dpos_mm": 0.0,
+     "drot_deg": 0.0
+    },
+    "iv_restored_vs_fresh": {
+     "ok": true,
+     "outcome": true,
+     "dpos_mm": 0.0,
+     "drot_deg": 0.0
+    }
+   },
+   "attempt1_outcome": "success",
+   "attempt2_checked": false
+  },
+  {
+   "object": "YcbGelatinBox",
+   "placement_seed": 1734,
+   "ok": true,
+   "checks": {
+    "i_restored_twice": {
+     "ok": true,
+     "outcome": true,
+     "dpos_mm": 0.0,
+     "drot_deg": 0.0
+    },
+    "iv_restored_vs_fresh": {
+     "ok": true,
+     "outcome": true,
+     "dpos_mm": 0.0,
+     "drot_deg": 0.0
+    }
+   },
+   "attempt1_outcome": "success",
+   "attempt2_checked": false
+  },
+  {
+   "object": "YcbGelatinBox",
+   "placement_seed": 1735,
+   "ok": true,
+   "checks": {
+    "i_restored_twice": {
+     "ok": true,
+     "outcome": true,
+     "dpos_mm": 0.0,
+     "drot_deg": 0.0
+    },
+    "iv_restored_vs_fresh": {
+     "ok": true,
+     "outcome": true,
+     "dpos_mm": 0.0,
+     "drot_deg": 0.0
+    }
+   },
+   "attempt1_outcome": "success",
+   "attempt2_checked": false
+  },
+  {
+   "object": "YcbGelatinBox",
+   "placement_seed": 1736,
+   "ok": true,
+   "checks": {
+    "i_restored_twice": {
+     "ok": true,
+     "outcome": true,
+     "dpos_mm": 0.0,
+     "drot_deg": 0.0
+    },
+    "iv_restored_vs_fresh": {
+     "ok": true,
+     "outcome": true,
+     "dpos_mm": 0.0,
+     "drot_deg": 0.0
+    }
+   },
+   "attempt1_outcome": "lost",
+   "attempt2_checked": false
+  },
+  {
+   "object": "YcbGelatinBox",
+   "placement_seed": 1737,
+   "ok": true,
+   "checks": {
+    "i_restored_twice": {
+     "ok": true,
+     "outcome": true,
+     "dpos_mm": 0.0,
+     "drot_deg": 0.0
+    },
+    "iv_restored_vs_fresh": {
+     "ok": true,
+     "outcome": true,
+     "dpos_mm": 0.0,
+     "drot_deg": 0.0
+    }
+   },
+   "attempt1_outcome": "success",
+   "attempt2_checked": false
+  },
+  {
+   "object": "YcbGelatinBox",
+   "placement_seed": 1738,
+   "ok": true,
+   "checks": {
+    "i_restored_twice": {
+     "ok": true,
+     "outcome": true,
+     "dpos_mm": 0.0,
+     "drot_deg": 0.0
+    },
+    "iv_restored_vs_fresh": {
+     "ok": true,
+     "outcome": true,
+     "dpos_mm": 0.0,
+     "drot_deg": 0.0
+    }
+   },
+   "attempt1_outcome": "success",
+   "attempt2_checked": false
+  },
+  {
+   "object": "YcbGelatinBox",
+   "placement_seed": 1739,
+   "ok": true,
+   "checks": {
+    "i_restored_twice": {
+     "ok": true,
+     "outcome": true,
+     "dpos_mm": 0.0,
+     "drot_deg": 0.0
+    },
+    "iv_restored_vs_fresh": {
+     "ok": true,
+     "outcome": true,
+     "dpos_mm": 0.0,
+     "drot_deg": 0.0
+    }
+   },
+   "attempt1_outcome": "success",
+   "attempt2_checked": false
+  },
+  {
+   "object": "YcbMediumClamp",
+   "placement_seed": 1730,
+   "ok": true,
+   "checks": {
+    "i_restored_twice": {
+     "ok": true,
+     "outcome": true,
+     "dpos_mm": 0.0,
+     "drot_deg": 0.0
+    },
+    "iv_restored_vs_fresh": {
+     "ok": true,
+     "outcome": true,
+     "dpos_mm": 0.0,
+     "drot_deg": 0.0
+    }
+   },
+   "attempt1_outcome": "success",
+   "attempt2_checked": false
+  },
+  {
+   "object": "YcbMediumClamp",
+   "placement_seed": 1731,
+   "ok": true,
+   "checks": {
+    "i_restored_twice": {
+     "ok": true,
+     "outcome": true,
+     "dpos_mm": 0.0,
+     "drot_deg": 1.7075472925031877e-06
+    },
+    "iv_restored_vs_fresh": {
+     "ok": true,
+     "outcome": true,
+     "dpos_mm": 0.0,
+     "drot_deg": 1.7075472925031877e-06
+    }
+   },
+   "attempt1_outcome": "success",
+   "attempt2_checked": false
+  },
+  {
+   "object": "YcbMediumClamp",
+   "placement_seed": 1732,
+   "ok": true,
+   "checks": {
+    "i_restored_twice": {
+     "ok": true,
+     "outcome": true,
+     "dpos_mm": 0.0,
+     "drot_deg": 2.4148365394514667e-06
+    },
+    "iv_restored_vs_fresh": {
+     "ok": true,
+     "outcome": true,
+     "dpos_mm": 0.0,
+     "drot_deg": 2.4148365394514667e-06
+    }
+   },
+   "attempt1_outcome": "success",
+   "attempt2_checked": false
+  },
+  {
+   "object": "YcbMediumClamp",
+   "placement_seed": 1733,
+   "ok": true,
+   "checks": {
+    "i_restored_twice": {
+     "ok": true,
+     "outcome": true,
+     "dpos_mm": 0.0,
+     "drot_deg": 0.0
+    },
+    "iv_restored_vs_fresh": {
+     "ok": true,
+     "outcome": true,
+     "dpos_mm": 0.0,
+     "drot_deg": 0.0
+    }
+   },
+   "attempt1_outcome": "success",
+   "attempt2_checked": false
+  },
+  {
+   "object": "YcbMediumClamp",
+   "placement_seed": 1734,
+   "ok": true,
+   "checks": {
+    "i_restored_twice": {
+     "ok": true,
+     "outcome": true,
+     "dpos_mm": 0.0,
+     "drot_deg": 0.0
+    },
+    "iv_restored_vs_fresh": {
+     "ok": true,
+     "outcome": true,
+     "dpos_mm": 0.0,
+     "drot_deg": 0.0
+    }
+   },
+   "attempt1_outcome": "success",
+   "attempt2_checked": false
+  },
+  {
+   "object": "YcbMediumClamp",
+   "placement_seed": 1735,
+   "ok": true,
+   "checks": {
+    "i_restored_twice": {
+     "ok": true,
+     "outcome": true,
+     "dpos_mm": 0.0,
+     "drot_deg": 0.0
+    },
+    "iv_restored_vs_fresh": {
+     "ok": true,
+     "outcome": true,
+     "dpos_mm": 0.0,
+     "drot_deg": 0.0
+    }
+   },
+   "attempt1_outcome": "success",
+   "attempt2_checked": false
+  },
+  {
+   "object": "YcbMediumClamp",
+   "placement_seed": 1736,
+   "ok": true,
+   "checks": {
+    "i_restored_twice": {
+     "ok": true,
+     "outcome": true,
+     "dpos_mm": 0.0,
+     "drot_deg": 1.7075472925031877e-06
+    },
+    "iv_restored_vs_fresh": {
+     "ok": true,
+     "outcome": true,
+     "dpos_mm": 0.0,
+     "drot_deg": 1.7075472925031877e-06
+    }
+   },
+   "attempt1_outcome": "success",
+   "attempt2_checked": false
+  },
+  {
+   "object": "YcbMediumClamp",
+   "placement_seed": 1737,
+   "ok": true,
+   "checks": {
+    "i_restored_twice": {
+     "ok": true,
+     "outcome": true,
+     "dpos_mm": 0.0,
+     "drot_deg": 0.0
+    },
+    "iv_restored_vs_fresh": {
+     "ok": true,
+     "outcome": true,
+     "dpos_mm": 0.0,
+     "drot_deg": 0.0
+    }
+   },
+   "attempt1_outcome": "success",
+   "attempt2_checked": false
+  },
+  {
+   "object": "YcbMediumClamp",
+   "placement_seed": 1738,
+   "ok": true,
+   "checks": {
+    "i_restored_twice": {
+     "ok": true,
+     "outcome": true,
+     "dpos_mm": 0.0,
+     "drot_deg": 0.0
+    },
+    "iv_restored_vs_fresh": {
+     "ok": true,
+     "outcome": true,
+     "dpos_mm": 0.0,
+     "drot_deg": 0.0
+    }
+   },
+   "attempt1_outcome": "success",
+   "attempt2_checked": false
+  },
+  {
+   "object": "YcbMediumClamp",
+   "placement_seed": 1739,
+   "ok": true,
+   "checks": {
+    "i_restored_twice": {
+     "ok": true,
+     "outcome": true,
+     "dpos_mm": 0.0,
+     "drot_deg": 1.7075472925031877e-06
+    },
+    "iv_restored_vs_fresh": {
+     "ok": true,
+     "outcome": true,
+     "dpos_mm": 0.0,
+     "drot_deg": 1.7075472925031877e-06
+    }
+   },
+   "attempt1_outcome": "success",
+   "attempt2_checked": false
+  },
+  {
+   "object": "YcbScissors",
+   "placement_seed": 1730,
+   "ok": true,
+   "checks": {
+    "i_restored_twice": {
+     "ok": true,
+     "outcome": true,
+     "dpos_mm": 0.0,
+     "drot_deg": 0.0
+    },
+    "iv_restored_vs_fresh": {
+     "ok": true,
+     "outcome": true,
+     "dpos_mm": 0.0,
+     "drot_deg": 0.0
+    }
+   },
+   "attempt1_outcome": "success",
+   "attempt2_checked": false
+  },
+  {
+   "object": "YcbScissors",
+   "placement_seed": 1731,
+   "ok": true,
+   "checks": {
+    "i_restored_twice": {
+     "ok": true,
+     "outcome": true,
+     "dpos_mm": 0.0,
+     "drot_deg": 1.7075472925031877e-06
+    },
+    "iv_restored_vs_fresh": {
+     "ok": true,
+     "outcome": true,
+     "dpos_mm": 0.0,
+     "drot_deg": 1.7075472925031877e-06
+    }
+   },
+   "attempt1_outcome": "success",
+   "attempt2_checked": false
+  },
+  {
+   "object": "YcbScissors",
+   "placement_seed": 1732,
+   "ok": true,
+   "checks": {
+    "i_restored_twice": {
+     "ok": true,
+     "outcome": true,
+     "dpos_mm": 0.0,
+     "drot_deg": 0.0
+    },
+    "iv_restored_vs_fresh": {
+     "ok": true,
+     "outcome": true,
+     "dpos_mm": 0.0,
+     "drot_deg": 0.0
+    }
+   },
+   "attempt1_outcome": "success",
+   "attempt2_checked": false
+  },
+  {
+   "object": "YcbScissors",
+   "placement_seed": 1733,
+   "ok": true,
+   "checks": {
+    "i_restored_twice": {
+     "ok": true,
+     "outcome": true,
+     "dpos_mm": 0.0,
+     "drot_deg": 0.0
+    },
+    "iv_restored_vs_fresh": {
+     "ok": true,
+     "outcome": true,
+     "dpos_mm": 0.0,
+     "drot_deg": 0.0
+    }
+   },
+   "attempt1_outcome": "success",
+   "attempt2_checked": false
+  },
+  {
+   "object": "YcbScissors",
+   "placement_seed": 1734,
+   "ok": true,
+   "checks": {
+    "i_restored_twice": {
+     "ok": true,
+     "outcome": true,
+     "dpos_mm": 0.0,
+     "drot_deg": 0.0
+    },
+    "iv_restored_vs_fresh": {
+     "ok": true,
+     "outcome": true,
+     "dpos_mm": 0.0,
+     "drot_deg": 0.0
+    }
+   },
+   "attempt1_outcome": "lost",
+   "attempt2_checked": false
+  },
+  {
+   "object": "YcbScissors",
+   "placement_seed": 1735,
+   "ok": true,
+   "checks": {
+    "i_restored_twice": {
+     "ok": true,
+     "outcome": true,
+     "dpos_mm": 0.0,
+     "drot_deg": 1.7075472925031877e-06
+    },
+    "iv_restored_vs_fresh": {
+     "ok": true,
+     "outcome": true,
+     "dpos_mm": 0.0,
+     "drot_deg": 1.7075472925031877e-06
+    }
+   },
+   "attempt1_outcome": "lost",
+   "attempt2_checked": false
+  },
+  {
+   "object": "YcbScissors",
+   "placement_seed": 1736,
+   "ok": true,
+   "checks": {
+    "i_restored_twice": {
+     "ok": true,
+     "outcome": true,
+     "dpos_mm": 0.0,
+     "drot_deg": 0.0
+    },
+    "iv_restored_vs_fresh": {
+     "ok": true,
+     "outcome": true,
+     "dpos_mm": 0.0,
+     "drot_deg": 0.0
+    }
+   },
+   "attempt1_outcome": "success",
+   "attempt2_checked": false
+  },
+  {
+   "object": "YcbScissors",
+   "placement_seed": 1737,
+   "ok": true,
+   "checks": {
+    "i_restored_twice": {
+     "ok": true,
+     "outcome": true,
+     "dpos_mm": 0.0,
+     "drot_deg": 0.0
+    },
+    "iv_restored_vs_fresh": {
+     "ok": true,
+     "outcome": true,
+     "dpos_mm": 0.0,
+     "drot_deg": 0.0
+    }
+   },
+   "attempt1_outcome": "success",
+   "attempt2_checked": false
+  },
+  {
+   "object": "YcbScissors",
+   "placement_seed": 1738,
+   "ok": true,
+   "checks": {
+    "i_restored_twice": {
+     "ok": true,
+     "outcome": true,
+     "dpos_mm": 0.0,
+     "drot_deg": 2.4148365394514667e-06
+    },
+    "iv_restored_vs_fresh": {
+     "ok": true,
+     "outcome": true,
+     "dpos_mm": 0.0,
+     "drot_deg": 2.4148365394514667e-06
+    }
+   },
+   "attempt1_outcome": "lost",
+   "attempt2_checked": false
+  },
+  {
+   "object": "YcbScissors",
+   "placement_seed": 1739,
+   "ok": true,
+   "checks": {
+    "i_restored_twice": {
+     "ok": true,
+     "outcome": true,
+     "dpos_mm": 0.0,
+     "drot_deg": 0.0
+    },
+    "iv_restored_vs_fresh": {
+     "ok": true,
+     "outcome": true,
+     "dpos_mm": 0.0,
+     "drot_deg": 0.0
+    }
+   },
+   "attempt1_outcome": "success",
+   "attempt2_checked": false
+  },
+  {
+   "object": "YcbStrawberry",
+   "placement_seed": 1730,
+   "ok": true,
+   "checks": {
+    "i_restored_twice": {
+     "ok": true,
+     "outcome": true,
+     "dpos_mm": 0.0,
+     "drot_deg": 0.0
+    },
+    "iv_restored_vs_fresh": {
+     "ok": true,
+     "outcome": true,
+     "dpos_mm": 0.0,
+     "drot_deg": 0.0
+    }
+   },
+   "attempt1_outcome": "success",
+   "attempt2_checked": false
+  },
+  {
+   "object": "YcbStrawberry",
+   "placement_seed": 1731,
+   "ok": true,
+   "checks": {
+    "i_restored_twice": {
+     "ok": true,
+     "outcome": true,
+     "dpos_mm": 0.0,
+     "drot_deg": 0.0
+    },
+    "iv_restored_vs_fresh": {
+     "ok": true,
+     "outcome": true,
+     "dpos_mm": 0.0,
+     "drot_deg": 0.0
+    }
+   },
+   "attempt1_outcome": "success",
+   "attempt2_checked": false
+  },
+  {
+   "object": "YcbStrawberry",
+   "placement_seed": 1732,
+   "ok": true,
+   "checks": {
+    "i_restored_twice": {
+     "ok": true,
+     "outcome": true,
+     "dpos_mm": 0.0,
+     "drot_deg": 1.7075472925031877e-06
+    },
+    "iv_restored_vs_fresh": {
+     "ok": true,
+     "outcome": true,
+     "dpos_mm": 0.0,
+     "drot_deg": 1.7075472925031877e-06
+    },
+    "ii_postfailure_twice": {
+     "ok": true,
+     "outcome": true,
+     "dpos_mm": 0.0,
+     "drot_deg": 0.0
+    },
+    "iii_restored_vs_uninterrupted": {
+     "ok": true,
+     "outcome": true,
+     "dpos_mm": 0.0,
+     "drot_deg": 0.0
+    },
+    "iii_controller_state": {
+     "ok": true
+    }
+   },
+   "attempt1_outcome": "not_lifted",
+   "attempt2_checked": true
+  },
+  {
+   "object": "YcbStrawberry",
+   "placement_seed": 1733,
+   "ok": true,
+   "checks": {
+    "i_restored_twice": {
+     "ok": true,
+     "outcome": true,
+     "dpos_mm": 0.0,
+     "drot_deg": 0.0
+    },
+    "iv_restored_vs_fresh": {
+     "ok": true,
+     "outcome": true,
+     "dpos_mm": 0.0,
+     "drot_deg": 0.0
+    }
+   },
+   "attempt1_outcome": "success",
+   "attempt2_checked": false
+  },
+  {
+   "object": "YcbStrawberry",
+   "placement_seed": 1734,
+   "ok": true,
+   "checks": {
+    "i_restored_twice": {
+     "ok": true,
+     "outcome": true,
+     "dpos_mm": 0.0,
+     "drot_deg": 0.0
+    },
+    "iv_restored_vs_fresh": {
+     "ok": true,
+     "outcome": true,
+     "dpos_mm": 0.0,
+     "drot_deg": 0.0
+    }
+   },
+   "attempt1_outcome": "lost",
+   "attempt2_checked": false
+  },
+  {
+   "object": "YcbStrawberry",
+   "placement_seed": 1735,
+   "ok": true,
+   "checks": {
+    "i_restored_twice": {
+     "ok": true,
+     "outcome": true,
+     "dpos_mm": 0.0,
+     "drot_deg": 0.0
+    },
+    "iv_restored_vs_fresh": {
+     "ok": true,
+     "outcome": true,
+     "dpos_mm": 0.0,
+     "drot_deg": 0.0
+    }
+   },
+   "attempt1_outcome": "success",
+   "attempt2_checked": false
+  },
+  {
+   "object": "YcbStrawberry",
+   "placement_seed": 1736,
+   "ok": true,
+   "checks": {
+    "i_restored_twice": {
+     "ok": true,
+     "outcome": true,
+     "dpos_mm": 0.0,
+     "drot_deg": 0.0
+    },
+    "iv_restored_vs_fresh": {
+     "ok": true,
+     "outcome": true,
+     "dpos_mm": 0.0,
+     "drot_deg": 0.0
+    }
+   },
+   "attempt1_outcome": "success",
+   "attempt2_checked": false
+  },
+  {
+   "object": "YcbStrawberry",
+   "placement_seed": 1737,
+   "ok": true,
+   "checks": {
+    "i_restored_twice": {
+     "ok": true,
+     "outcome": true,
+     "dpos_mm": 0.0,
+     "drot_deg": 2.4148365394514667e-06
+    },
+    "iv_restored_vs_fresh": {
+     "ok": true,
+     "outcome": true,
+     "dpos_mm": 0.0,
+     "drot_deg": 2.4148365394514667e-06
+    }
+   },
+   "attempt1_outcome": "success",
+   "attempt2_checked": false
+  },
+  {
+   "object": "YcbStrawberry",
+   "placement_seed": 1738,
+   "ok": true,
+   "checks": {
+    "i_restored_twice": {
+     "ok": true,
+     "outcome": true,
+     "dpos_mm": 0.0,
+     "drot_deg": 0.0
+    },
+    "iv_restored_vs_fresh": {
+     "ok": true,
+     "outcome": true,
+     "dpos_mm": 0.0,
+     "drot_deg": 0.0
+    }
+   },
+   "attempt1_outcome": "success",
+   "attempt2_checked": false
+  },
+  {
+   "object": "YcbStrawberry",
+   "placement_seed": 1739,
+   "ok": true,
+   "checks": {
+    "i_restored_twice": {
+     "ok": true,
+     "outcome": true,
+     "dpos_mm": 0.0,
+     "drot_deg": 0.0
+    },
+    "iv_restored_vs_fresh": {
+     "ok": true,
+     "outcome": true,
+     "dpos_mm": 0.0,
+     "drot_deg": 0.0
+    }
+   },
+   "attempt1_outcome": "success",
+   "attempt2_checked": false
+  }
+ ]
+}

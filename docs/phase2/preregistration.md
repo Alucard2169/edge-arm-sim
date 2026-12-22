@@ -533,3 +533,28 @@ The screen ran as pre-registered (§4.1 steps 1–3 with Addendum 1): 49 evaluat
 **Cause.** The gripper opens to 6 cm in total (the oracle needs a band at least 0.5 cm narrower). Most EGAD shapes are compact: at 8 cm longest, the median smallest extent is 7.4 cm and only 11 of 49 have any extent under 5.5 cm. The 8 cm rule in §4.1 step 1 was my choice in v0.2 and does not fit this gripper. EGAD's own preparation script scales each mesh to the gripper: longest dimension equal to the gripper width, then, if the smallest dimension exceeds 80% of that width, down until it equals 80% (Morrison et al., `scripts/prepare_meshes.py` in the EGAD repository).
 
 **No plan change has been made.** Any change of scale rule, and whether the screening seeds 1900–1909 may be reused for a second screen, wait for the owner. No pilot trial has run.
+
+### Addendum 4 — 2026-12-23 01:35 IST: analysis code (not yet frozen), replay candidate, decisions for the owner
+
+**Analysis code, written on made-up data only.** `sim/scene_tree.py` (the empirical scene tree in the shift simulator, and the closed form) and `scripts/q3_pilot_shift.py` (every Step 3 output in §2 and §7, the gate decision, and the secondary analyses). Tests: `tests/test_q3_analysis.py` with `tests/q3_synthetic.py`, which generates rows in the pilot's format from known node probabilities. All 24 tests pass:
+- **Planted gain** (strong repeat failures): the estimates of (a) and (b) are within 3 points of the true gain of the selected policies, the truth lies inside the corrected interval, and the gate passes.
+- **Planted zero gain** (edge success set so that the best (a) policy has zero true gain): the estimate is within 3 points of zero, the truth lies inside the interval, and the gate test is not passed.
+- **Planted repeat failures**: the repeat effect and the scene-difficulty part are recovered within 0.05 and 0.04, and with independent retries the repeat effect's interval covers zero.
+- **Phase 1**: with independent retries the scene tree reproduces Phase 1's published items per shift (`results/p0-5-e5c2dd8`) run for run (difference 0.0%) for always-heavy, always-light and always-offload, both robots, all three access-point layouts, measured and household objects.
+- Closed form against the simulator, Holm step-down, the two-stage bootstrap weights, and the loader.
+
+The commit of the analysis code will be recorded in a later addendum, after the decisions below, and only then will pilot results be opened. No pilot result exists.
+
+**Choices fixed in the analysis code before any result** (listed in its docstring): 'error' rows count as lost; a reachable node without trials would take the scene's first-attempt rates and is reported (none expected); the closed form takes two GPU quantities per policy from the simulator run of that policy; break-even and the v1 full bootstrap select with the closed form; the conservative comparator uses the same selection rule on the evaluation half; the clutter direction check evaluates the policies selected on single objects; the break-even grid is 0.00–1.00 in steps of 0.01 and a crossing whose previous grid point has no policy passing the guardrail is reported as left-censored.
+
+**Finding about the pre-registered closed-form check (§7).** Against the simulator's point estimates on the 30 evaluation shift seeds, the closed form differed by up to 0.54% on made-up data, which would send that robot's bootstrap to the simulator with B = 500. Against 300 extra shift seeds (5000–5299) it agrees within 0.1% for every policy on both robots. The 30-seed gaps are the simulator's own Monte Carlo error (standard error 0.25–0.5% per policy). The code implements the pre-registered check as the default and the 300-seed check as an option; the owner decides.
+
+**Replay restore, candidate.** Implemented in `scripts/q3_pilot_tree.py` behind `--restore replay`; the default is still the pre-registered `saveState`. Every trial builds a fresh world and re-runs the attempts that led to its post-failure state, and each replayed attempt must reproduce its recorded outcome and pose. Development results (`results/q3-dev/`): the four restore checks pass on all 60 development scenes (seeds 1730–1739) with zero pose difference; one development scene tree ran 65 trials with 0 replay mismatches. Cost 4.23 s per trial against 2.00 s, about 2.1 times; for about 33,800 pilot trials, roughly 40 CPU hours before temperature pauses.
+
+**Temperature.** The first test run had no temperature pause and reached 85.2 °C. The pause (75 °C, resume below 70 °C) has been added before every test and inside every long analysis stage.
+
+**Decisions for the owner** (no plan change has been made):
+1. EGAD scale (Addendum 3): keep 8 cm (6 objects qualify, so stop), or EGAD's own rule for this gripper (longest side 6 cm, smallest side at most 4.8 cm) with a second screen. On development seeds, 46 of 49 had a band with that rule. Its masses would be 20–35 g at 400 kg/m³, with 24 of 49 at the 20 g floor. The density, and whether seeds 1900–1909 may be reused, are part of this decision.
+2. Restore method (Addendum 2): replay, as above, or another method.
+3. O (Addendum 2): its success taken as H's, or a GR-ConvNet-on-JPEG-20 option added to the tree. Related: whether E_after's first attempt inside coverage is on the robot (as in the power analysis, `scripts/q2_power_v2.py`, and as implemented) or offloaded ("O plus").
+4. Closed-form check: as pre-registered (30 evaluation seeds) or against 300 extra shift seeds.
