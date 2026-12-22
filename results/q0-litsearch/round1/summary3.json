@@ -1,0 +1,14 @@
+{
+ "Q14_retry_x_offload": {
+  "query": "(offloading OR \"edge server\" OR \"cloud robotics\" OR \"edge computing\" OR \"fog robotics\") AND (\"grasp failure\" OR \"failed grasp\" OR regrasp OR \"sequential failure\" OR retry OR \"failure recovery\") AND (robot OR robotic)",
+  "filter": "title_and_abstract.search:(offloading OR \"edge server\" OR \"cloud robotics\" OR \"edge computing\" OR \"fog robotics\") AND (\"grasp failure\" OR \"failed grasp\" OR regrasp OR \"sequential failure\" OR retry OR \"failure recovery\") AND (robot OR robotic),from_publication_date:2021-01-01,to_publication_date:2026-12-31,language:en",
+  "total": 6,
+  "screened": 6
+ },
+ "Q15_grasp_cascade_edge": {
+  "query": "(grasp OR grasping) AND (cascade OR escalation OR fallback OR \"hybrid\" OR \"model switching\") AND (edge OR cloud OR offloading) AND (confidence OR uncertainty OR calibration)",
+  "filter": "title_and_abstract.search:(grasp OR grasping) AND (cascade OR escalation OR fallback OR \"hybrid\" OR \"model switching\") AND (edge OR cloud OR offloading) AND (confidence OR uncertainty OR calibration),from_publication_date:2021-01-01,to_publication_date:2026-12-31,language:en",
+  "total": 19,
+  "screened": 19
+ }
+}

@@ -1,0 +1,729 @@
+[
+ {
+  "title": "Robot Arm Technology in Detection and Manipulation in Smart Pharmacies: A Review",
+  "year": 2025,
+  "type": "article",
+  "venue": "International Journal of Humanoid Robotics",
+  "all_venues": [
+   "International Journal of Humanoid Robotics"
+  ],
+  "doi": "https://doi.org/10.1142/s0219843625300016",
+  "cited": 6,
+  "oa_url": null,
+  "abstract": "Detection and manipulation are critical functions in robotic arm technology within smart pharmacy environments, enabling accurate and efficient handling of pharmaceutical products. Despite rapid advancements, challenges persist in visual recognition under varying conditions, hardware\u2013software integration, and real-time responsiveness. This systematic review, conducted using the PRISMA methodology, analyzes 20 selected articles from reputable databases such as MDPI, Wiley, ScienceDirect, IEEE Xplore, and others. The findings highlight the integration of advanced sensors such as force, torque, tactile, and RGB-D, and the application of deep learning models such as YOLO, CNN, and Mask R-CNN, which collectively improve object detection and manipulation accuracy. Reinforcement learning and classical AI planning further support adaptive automation. Future research directions include hybrid AI fuzzy logic models, edge computing for real-time data processing, digital twin simulations for predictive optimization, and micro\u2013nano robotic technologies for precision drug handling. These innovations are expected to enhance the safety, reliability, and performance of robotic systems in pharmaceutical automation.",
+  "id": "https://openalex.org/W4412583327"
+ },
+ {
+  "title": "An AI Edge Computing-Based Robotic Arm Automated Guided Vehicle System for Harvesting Pitaya",
+  "year": 2022,
+  "type": "conference-paper",
+  "venue": "International Conference on Consumer Electronics",
+  "all_venues": [
+   "International Conference on Consumer Electronics"
+  ],
+  "doi": "https://doi.org/10.1109/icce53296.2022.9730442",
+  "cited": 8,
+  "oa_url": null,
+  "abstract": "This paper proposes an intelligent agricultural robotic arm automated guided vehicle (AGV) system, which is based on AI edge computing for harvesting pitaya. The proposed system is used to detect the growth of pitaya fruit in the natural environment. The proposed system uses computer vision technology to recognize the position of the ripe pitaya fruit in real-time. The robotic arm can grasp the pitaya accurately. Furthermore, the YOLO v3-tiny model is adopted to analyze mature and unripe pitaya. Since the color of the immature fruit and the stem are similar, it produces high variability detection, which brings some challenges in this work.",
+  "id": "https://openalex.org/W4220783359"
+ },
+ {
+  "title": "Preliminary Implementation of Grasping Operation by a Collaborative Robot Arm: Using a Ball as Example",
+  "year": 2021,
+  "type": "conference-paper",
+  "venue": "Conference on Technologies and Applications of Artificial Intelligence (TAAI)",
+  "all_venues": [
+   "Conference on Technologies and Applications of Artificial Intelligence (TAAI)"
+  ],
+  "doi": "https://doi.org/10.1109/taai54685.2021.00062",
+  "cited": 1,
+  "oa_url": null,
+  "abstract": "Grasping objects is one of the basic functions of a robot arm. This study completed the implementation of the process in which a collaborative robot (cobot) arm grasps an object. Hardware components included a depth camera, cobot arm, and artificial intelligence equipment for edge computing. Software components included computer visualization techniques, deep learning, and robot operating system. To complete the preliminary implementation of the system, the grasping operation of the robot arm was set to target a ball. This system implementation sheds light on how robot arms and deep learning techniques are applied to real-life problems. Experiments verified that the preliminary system implemented was able to correctly complete the ball-grasping operation and achieve the pragmatic goal.",
+  "id": "https://openalex.org/W4285334768"
+ },
+ {
+  "title": "Retracted: A Data Acquisition and Processing Method for Edge Computing Robotic Arm Behavior Recognition",
+  "year": 2023,
+  "type": "retraction",
+  "venue": "Wireless Communications and Mobile Computing",
+  "all_venues": [
+   "Wireless Communications and Mobile Computing"
+  ],
+  "doi": "https://doi.org/10.1155/2023/9873475",
+  "cited": 0,
+  "oa_url": "https://downloads.hindawi.com/journals/wcmc/2023/9873475.pdf",
+  "abstract": "",
+  "id": "https://openalex.org/W4385480558"
+ },
+ {
+  "title": "Design of robotic arm for the porcelain bushing in substation",
+  "year": 2024,
+  "type": "article",
+  "venue": "Scientific Reports",
+  "all_venues": [
+   "DOAJ (DOAJ: Directory of Open Access Journals)",
+   "PubMed",
+   "PubMed Central",
+   "Research Square",
+   "Scientific Reports"
+  ],
+  "doi": "https://doi.org/10.1038/s41598-024-58443-7",
+  "cited": 9,
+  "oa_url": "https://www.nature.com/articles/s41598-024-58443-7.pdf",
+  "abstract": "With the development and the application popularization of artificial intelligence robot technology and 5G technology, a robotic arm is designed and developed for rinsing porcelain bushing in high voltage substation in this paper. Firstly, the components and implementation of robotic arm are presented, subsequently, a circular cleaning structure with a 120-degree split is proposed to rinse the porcelain bushing. Secondly, a two-stage simple and effective method to realize automatic orientation is proposed utilizing photoelectric switches. Moreover, a prototype of robotic arm with control system is developed based on the regime switching function, and the result of edge computing is transmitted by 5G technology. Finally, feasibility and effectiveness of the robotic arm are verified in the Nanjing power grid. The case study manifests that the robotic arm developed by the proposed method in the paper can achieve efficient rinsing and all the corresponding information can be transmitted preciously. The proposed method lays a foundation for wide application of cleaning robot in high voltage substation.",
+  "id": "https://openalex.org/W4393443066"
+ },
+ {
+  "title": "Non-Destructive Robotic Arm for Efficient and Economic Fruit Harvesting",
+  "year": 2025,
+  "type": "article",
+  "venue": "International Journal for Research in Applied Science and Engineering Technology",
+  "all_venues": [
+   "International Journal for Research in Applied Science and Engineering Technology"
+  ],
+  "doi": "https://doi.org/10.22214/ijraset.2025.69290",
+  "cited": 0,
+  "oa_url": "https://doi.org/10.22214/ijraset.2025.69290",
+  "abstract": "Fruit ripeness detection and automated harvesting represent essential components of precision agriculture, yet manual methods remain labor-intensive, inconsistent, and inefficient. This paper introduces a smart agricultural solution that leverages edge computing and computer vision to automate ripeness detection and harvesting. The system employs an ESP32-CAM module to capture fruit images and performs real-time classification using HSV color space analysis. Once ripeness is detected, the data is transmitted via Wi-Fi to a NodeMCU microcontroller, which activates a robotic arm with a servo motor and soft gripper for precise harvesting. Ripeness data and harvesting events are logged in a centralized database, ensuring traceability and enhancing transparency. The system was evaluated using apples and mangoes, demonstrating high accuracy and adaptability across fruit types. By minimizing latency and reducing reliance on manual labor, the platform increases efficiency and consistency in the harvesting process. The integration of edge computing and automated actuation makes the system scalable, cost-effective, and well-suited for smart farming applications, advancing sustainability and productivity in modern agriculture.",
+  "id": "https://openalex.org/W4409765507"
+ },
+ {
+  "title": "Vision-Guided Robotic Arm for Tomato Quality Classification and Sorting",
+  "year": 2025,
+  "type": "article",
+  "venue": "Advances in Artificial Intelligence and Robotics Research",
+  "all_venues": [
+   "Advances in Artificial Intelligence and Robotics Research"
+  ],
+  "doi": "https://doi.org/10.4236/airr.2025.12006",
+  "cited": 0,
+  "oa_url": "https://www.scirp.net/pdf/airr_2025111414134450.pdf",
+  "abstract": "The DOFBOT Robotic Hand, powered by the NVIDIA Jetson Nano processor, represents a cutting-edge fusion of computer vision and robotic automation for precision agriculture. This research presents an advanced system capable of distinguishing between ripe (red) and unripe (green) tomatoes using sophisticated image processing algorithms and deep learning techniques. The system integrates ImageNet and ResNet pre-trained models for enhanced color recognition capabilities, achieving superior response times compared to traditional laptop-based processing. The robotic arm successfully identifies, plucks, and collects ripe tomatoes while maintaining high accuracy rates. This study demonstrates the effectiveness of edge computing in agricultural automation, with the Jetson Nano providing significantly improved response times over conventional cloud-based processing systems. The integration of state-of-the-art computer vision algorithms with precision robotics marks a significant advancement in automated agricultural harvesting systems.",
+  "id": "https://openalex.org/W7165870058"
+ },
+ {
+  "title": "Development of a tele-operated robot arm for pick-and-place task",
+  "year": 2026,
+  "type": "report",
+  "venue": "DR-NTU (Nanyang Technological University)",
+  "all_venues": [
+   "DR-NTU (Nanyang Technological University)"
+  ],
+  "doi": null,
+  "cited": 0,
+  "oa_url": null,
+  "abstract": "Robotics has received increasing attention in both industry and academia because of its potential in recent years. A gap in the current market is a lack of affordable robot arms that can handle simple tasks like assembling simple mechanical components. In this final year project, I built a robotic arm that can achieve those tasks under teleoperation. The prototype built has a similar degree of freedom to one human arm. It allows users to manipulate light-weight objects on desktops without much training. This project is a mixture of mechanical, electrical, electronics, and software engineering. Technologies like servo electric motors, RS-485 electrical interface with Modbus protocol, Traversal Using Relays around Network Address Translation (TURN) server, edge computing, and Web Real-Time Communication are integrated to achieve smart features like web-based user interface, real-time tele-operation, and active feedback control. For each of the four 4 engineering disciplines, analysis about the key design decisions is provided. The final prototype achieved the targeted basic functions. And this project serves as an exploration of applying robotics to solve many challenging problems in society like workforce shortages, high-risk work, long commuting time, and so on.",
+  "id": "https://openalex.org/W7162823489"
+ },
+ {
+  "title": "Implementation of an Automated 4-DOF Robotic Arm for Precise Object Manipulation with Real-Time YOLOv5 Integrated Computer Vision",
+  "year": 2026,
+  "type": "conference-paper",
+  "venue": "International Conference on Wireless and Telematics (ICWT)",
+  "all_venues": [
+   "International Conference on Wireless and Telematics (ICWT)"
+  ],
+  "doi": "https://doi.org/10.1109/icwt71445.2026.11751595",
+  "cited": 0,
+  "oa_url": null,
+  "abstract": "The rapid progression of industrial automation systems has prioritized the integration of advanced computer vision and mechatronic control to replace manual labor in repetitive tasks. This research develops a 4-degree-of-freedom (4-DOF) robotic arm system designed for autonomous object identification and sorting. The system employs a hierarchical control architecture where a Raspberry Pi 4 Model B executes the YOLOv5 object detection model, and an Arduino Mega 2560 manages low-level servo actuation via inverse kinematics. A custom dataset of 2,112 images was utilized to train the YOLOv5 model to recognize specific colored boxes (blue, red, and brown) and cylindrical reject items. Experimental results demonstrate a detection accuracy of 90% and a sensitivity of 83.3%. 1 Positioning tests revealed high precision, with an average error of 0.75% on the X-axis and 0.43% on the Y-axis. 1 The study further incorporates the latest industrial standards, including the 2025 revision of ISO 10218-1 and IEEE 1872.1-2024, to ensure the proposed system aligns with modern safety and task representation protocols. These findings confirm the viability of low-cost, edge-computing solutions for intelligent pick-and-place operations.",
+  "id": "https://openalex.org/W7225088836"
+ },
+ {
+  "title": "Robotic-Arm-Assisted Lateral Unicompartmental Knee Arthroplasty with a Fixed-Bearing Implant",
+  "year": 2023,
+  "type": "article",
+  "venue": "JBJS Essential Surgical Techniques",
+  "all_venues": [
+   "JBJS Essential Surgical Techniques",
+   "PubMed",
+   "PubMed Central"
+  ],
+  "doi": "https://doi.org/10.2106/jbjs.st.21.00012",
+  "cited": 5,
+  "oa_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10807899/pdf/jxt-13-e21.00012.pdf",
+  "abstract": "Background: Approximately 5% to 10% of patients with knee arthritis have isolated lateral compartment arthritis; however, lateral unicompartmental knee arthroplasty (UKA) comprises just 1% of all knee arthroplasties1. This low proportion is partly because of the perceived complexity of lateral UKA and concerns over implant longevity and survivorship compared with total knee arthroplasty (TKA)2,3. With an improved understanding of knee kinematics alongside advances in implant design and tools to aid in appropriate restoration of limb alignment, lateral UKA can be an appealing surgical alternative to TKA for certain patients with lateral knee arthritis4,5. In appropriately selected patients, lateral UKA has been associated with reduced osseous and soft-tissue resection, more natural knee kinematics, less pain, shorter hospitalization, decreased blood loss and infection rates, and excellent survivorship and patient-reported outcomes6-9. Description: This surgical approach and technique described for lateral UKA utilizes robotic-arm assistance and modern fixed-bearing implants10. The specific steps involve appropriate patient evaluation and selection, extensive radiographic and computed-tomography-based preoperative templating, a lateral parapatellar approach, intraoperative confirmation of component position and alignment, and robotic-arm assistance to perform osseous resections to achieve limb alignment and kinematic targets10. Final implants are cemented in place, and patients",
+  "id": "https://openalex.org/W4376464696"
+ },
+ {
+  "title": "Design of internal model controller based on robustness/performance tradeoff tuning for robot arm",
+  "year": 2025,
+  "type": "article",
+  "venue": "Discover Applied Sciences",
+  "all_venues": [
+   "DOAJ (DOAJ: Directory of Open Access Journals)",
+   "Discover Applied Sciences",
+   "Research Square"
+  ],
+  "doi": "https://doi.org/10.1007/s42452-025-06946-x",
+  "cited": 5,
+  "oa_url": "https://link.springer.com/content/pdf/10.1007/s42452-025-06946-x.pdf",
+  "abstract": "A framework for addressing the issue of long delay time is established for the control system of the Cloud Robot Arm (CRA). To facilitate dynamic process analysis and controller design for the CRA control system, each joint of the robot arm is treated as an independent system, considering the impact of the time delay of the cloud networking. Subsequently, a controller design method based on Internal Model Control -Proportional Integral Derivative (IMC-PID) is proposed, utilizing a trade-off tuning approach between robustness and performance to handle the load torque disturbances in the CRA control system, guaranteeing the dynamic performance. The simulation results demonstrate the effectiveness of the proposed method.",
+  "id": "https://openalex.org/W4411845959"
+ },
+ {
+  "title": "AN INTELLIGENT RECYCLING SORTING SYSTEM BASED ON YOLOV8 IMAGE RECOGNITION AND A MOBILE ROBOTIC ARM",
+  "year": 2026,
+  "type": "article",
+  "venue": "International Journal of Research -GRANTHAALAYAH",
+  "all_venues": [
+   "International Journal of Research -GRANTHAALAYAH"
+  ],
+  "doi": "https://doi.org/10.29121/granthaalayah.v14.i8.2026.7076",
+  "cited": 0,
+  "oa_url": "https://doi.org/10.29121/granthaalayah.v14.i8.2026.7076",
+  "abstract": "With the rapid growth of global urbanization and changing consumption patterns, the quantity and diversity of recyclable waste have increased significantly. Conventional waste sorting methods, which rely heavily on manual labor, often suffer from low operational efficiency, high labor costs, and inconsistent classification accuracy. To address these challenges, this study proposes an intelligent recycling sorting system based on YOLOv8 image recognition and a mobile robotic arm. The proposed system integrates deep learning, computer vision, Internet of Things (IoT) communication, and automated control technologies to improve the automation level and operational efficiency of recycling classification. The proposed system employs the YOLOv8 object detection model for recyclable waste recognition. A customized dataset was established and annotated using Roboflow, and the trained model was deployed for real-time object detection through OpenCV image acquisition. The overall system consists of a PC-based vision recognition platform, a Jetson Nano edge computing controller, an ESP32 embedded control module, an MQTT message communication mechanism, and a WLKATA robotic arm. When the ESP32 detects that a recyclable object has entered the sorting platform, it triggers the recognition process via MQTT. After object classification is completed on the PC, the recognition results are transmitted to the Jetson Nano, which controls the robotic arm to grasp the target object and perform auto",
+  "id": "https://openalex.org/W7213369132"
+ },
+ {
+  "title": "Rotten-Fruit-Sorting Robotic Arm: (Design of Low Complexity CNN for Embedded System)",
+  "year": 2022,
+  "type": "conference-paper",
+  "venue": "International Conference on Energy, Power and Environment",
+  "all_venues": [
+   "International Conference on Energy, Power and Environment",
+   "Istanbul Medipol University - AVESIS"
+  ],
+  "doi": "https://doi.org/10.3390/engproc2021012109",
+  "cited": 3,
+  "oa_url": "https://www.mdpi.com/2673-4591/12/1/109/pdf?version=1648785479",
+  "abstract": "Industrial Automation has revolutionized the processing industry due to its high accuracy, the time it saves, and its ability to work without tiring. Being the most fundamental part of automation machines, robotic arms are being used as a fundamental component in many types of domestic as well as commercial automation units. In this paper, we proposed a low-complexity convolutional neural network (CNN) model and successfully deployed it on a locally generated robotic arm with the help of a Raspberry Pi 4 module. The designed robotic arm can detect, locate, and classify (based on fresh or rotten) between three species of Mangos (Ataulfo, Alphonso, and Keitt), on a conveyor belt. We generated a dataset of about 6000 images and trained a three-convolutional-layer-based CNN. Training and testing of the network were carried out with MatLab, and the weighted network was deployed to an embedded environment (Raspberry Pi 4 module) for real-time classification. We reported a classification accuracy of 98.08% in the detection of fresh mangos and 95.75% in the detection of rotten mangos. For the designed robotic art, the achieved angle accuracy was 93.94% with a minor error of only 2\u00b0. The proposed model can be deployed in many food- or object-sorting industries as an edge computing application of deep learning.",
+  "id": "https://openalex.org/W4224219227"
+ },
+ {
+  "title": "Implementing Nonelinear Control of a Six Degree of Freedom Robotic Arm on a Raspberry Pi 3",
+  "year": 2023,
+  "type": "conference-paper",
+  "venue": "Florida Conference on Recent Advances in Robotics (FCRAR)",
+  "all_venues": [
+   "Digital Commons - University of South Florida (University of South Florida)",
+   "Florida Conference on Recent Advances in Robotics (FCRAR)"
+  ],
+  "doi": "https://doi.org/10.5038/uaje6514",
+  "cited": 2,
+  "oa_url": "https://digitalcommons.usf.edu/cgi/viewcontent.cgi?article=1035&context=fcrar",
+  "abstract": "This paper covers techniques of implementing model-based dynamic control on an educational dexterous robotic manipulator with respect to the challenges of achieving and/or exceeding targeted sampling time. The frequency of a control loop is vitally important to the performance of a closed-loop system. For multidimensional systems, like robotic manipulators, obtaining a sufficiently high control loop frequency is especially important since nonlinear control algorithms are usually developed without regard to a finite sampling time. Implementing these nonlinear control algorithms can therefore be notably challenging, especially implementing them on small single-board computers that have limited processing power, like the Raspberry Pi 3. Key elements contributing to the sampling time of a control loop include reading in sensor data, evaluating error of the system, computing the control law, and writing actuator values. All these processes must be completed in the control loop. Furthermore, a lower bound on the loop rate of 20 Hz is generally sought after in order to achieve smooth motion. The main concern with achieving this minimum sampling rate is the computational time required to calculate the typically large terms required for nonlinear robotic control of high degree-of-freedom (DOF) systems while simultaneously handling the large amount of input/output associated with a dexterous robot. This paper describes how the kinematics and dynamics of a robotic system can be computed",
+  "id": "https://openalex.org/W4385885192"
+ },
+ {
+  "title": "Edge Intelligence for Synchronized Human-Robotic Arm Interactions over Unreliable Wireless Channels",
+  "year": 2022,
+  "type": "conference-paper",
+  "venue": "Globecom",
+  "all_venues": [
+   "Globecom"
+  ],
+  "doi": "https://doi.org/10.1109/globecom48099.2022.10001583",
+  "cited": 1,
+  "oa_url": null,
+  "abstract": "Human-computer interaction provides pervasive services advocating several exciting interactive systems, such as remote automation, surgery, and rehabilitation. This paper studies a tight synchronization between human and robot hands to establish near to real-time maneuvering. We leverage the computing resources of the participating units of the master domain to determine the useful data by overserving and predicting the immediate reaction of the human hand movement. Moreover, we consider the unreliable wireless channels that lead to packet error during data transmission from the master domain to the controlled domain. In particular, by bringing the concept of edge computing while utilizing the Raspberry Pis's available yet limited computing resources, we aim to determine the balance between useful data and redundant packets without any significant performance degradation. Finally, we implement the proposed synchronization method of human-robot arm interactions in a real testbed and compare the performance with baselines.",
+  "id": "https://openalex.org/W4315630016"
+ },
+ {
+  "title": "Retrofit Framework for Vision-Based Automated Sorting on a Legacy Industrial Robot Arm Using YOLOv8",
+  "year": 2026,
+  "type": "article",
+  "venue": "International Journal of Robotics and Control Systems",
+  "all_venues": [
+   "International Journal of Robotics and Control Systems"
+  ],
+  "doi": "https://doi.org/10.31763/ijrcs.v6i3.2753",
+  "cited": 1,
+  "oa_url": "https://pubs2.ascee.org/index.php/IJRCS/article/viewFile/2753/pdf",
+  "abstract": "Integrating legacy industrial robot arms into modern manufacturing environments is challenging due to limited interoperability, lack of Internet of Things (IoT) connectivity, and absence of AI-based perception capabilities. This study presents a low-cost non-invasive retrofit framework for automated sorting using a legacy OTC Daihen Almega AX-V6 industrial robot arm integrated with YOLOv8n-based visual perception, Message Queuing Telemetry Transport (MQTT) communication, and edge-based supervisory monitoring. The research contribution is the development of a unified retrofit architecture combining AI-based segmentation, centroid-based coordinate mapping, MQTT-enabled coordination, and legacy industrial robot manipulation without modification of the proprietary robot controller. The proposed system integrates a conveyor belt, camera, NVIDIA Jetson Nano edge-computing platform, and web-based dashboard within a perception-driven robotic sorting workflow. Experimental evaluation was conducted under structured conveyor-based conditions involving varying object placement, moderate illumination variation, partial occlusion, and object-appearance variation. The proposed perception framework achieved a segmentation mAP50 of 99.5\\% with an average integrated inference latency of 807.8~ms on the Jetson Nano platform. Across 136 evaluated automatic sorting cycles involving 207 objects, the system achieved an overall physical sorting success rate of 99.5\\%. The single observed failure was",
+  "id": "https://openalex.org/W7237331475"
+ },
+ {
+  "title": "CloudGripper: An Open Source Cloud Robotics Testbed for Robotic Manipulation Research, Benchmarking and Data Collection at Scale",
+  "year": 2024,
+  "type": "conference-paper",
+  "venue": "Proceedings - IEEE International Conference on Robotics and Automation/Proceedings",
+  "all_venues": [
+   "KTH Publication Database DiVA (KTH Royal Institute of Technology)",
+   "Proceedings - IEEE International Conference on Robotics and Automation/Proceedings",
+   "arXiv"
+  ],
+  "doi": "https://doi.org/10.1109/icra57147.2024.10611548",
+  "cited": 15,
+  "oa_url": "https://arxiv.org/pdf/2309.12786",
+  "abstract": "We present CloudGripper, an open source cloud robotics testbed, consisting of a scalable, space and cost- efficient design constructed as a rack of 32 small robot arm work cells. Each robot work cell is fully enclosed and features individual lighting, a low-cost Cartesian robot arm with an attached rotatable parallel jaw gripper and a dual camera setup for experimentation. The system design is focused on continuous operation and features a 10 Gbit/s network connectivity allowing for high throughput remote-controlled experimentation and data collection for robotic manipulation. Furthermore, CloudGripper is intended to form a community testbed to study the challenges of large scale machine learning and cloud and edge-computing in the context of robotic manipulation. In this work, we describe the mechanical design of the system, its initial software stack and evaluate the repeatability of motions executed by the proposed robot arm design. A local network API throughput and latency analysis is also provided. CloudGripper-Rope-100, a dataset of more than a hundred hours of randomized rope pushing interactions and approximately 4 million camera images is collected and serves as a proof of concept demonstrating data collection capabilities. A project website with more information is available at https://cloudgripper.org.",
+  "id": "https://openalex.org/W4401415336"
+ },
+ {
+  "title": "RoboEC2: A Novel Cloud Robotic System With Dynamic Network Offloading Assisted by Amazon EC2",
+  "year": 2023,
+  "type": "article",
+  "venue": "IEEE Transactions on Automation Science and Engineering",
+  "all_venues": [
+   "IEEE Transactions on Automation Science and Engineering",
+   "Rare & Special e-Zone (The Hong Kong University of Science and Technology)"
+  ],
+  "doi": "https://doi.org/10.1109/tase.2023.3305522",
+  "cited": 20,
+  "oa_url": null,
+  "abstract": "Deep neural networks (DNNs) are increasingly utilized in robotic tasks. However, resource-constrained mobile robots often do not have sufficient onboard computing resources or power reserves to run the most accurate and state-of-the-art DNNs. Cloud robotics has the benefit of enabling robots to offload DNNs to cloud servers, which is considered a promising technology to address the issue. However, comprehensive issues exist, including flexibility, convenience, offloading policy, and especially network robustness in its implementations and deployments. Although it is essential to promote cloud robotics to be practical, a cloud robotic system that addresses these issues comprehensively has never been proposed. Accordingly, in this work, we present RoboEC2, a novel cloud robotic system with dynamic network offloading implemented assisted by Amazon EC2. To realize the goal, we present a cloud-edge cooperation framework based on ROS and Amazon Web Services (AWS) and a network offloading approach with a dynamic splitting way. RoboEC2 is capable of executing its network offloading program in any conditions, including disconnected. We model the DNN offloading problem in RoboEC2 to a specific multi-objective optimization problem and address it by proposing the Spotlight Criteria Algorithm (SCA). RoboEC2 is flexible, convenient, and robust. It is the first cloud robotic system with no constraints on time, location, or computing power. Finally, We demonstrate RoboEC2 with analyses and e",
+  "id": "https://openalex.org/W4389370848"
+ },
+ {
+  "title": "AI-Powered Robotic Arm for Smart Entry Management in High-Alert Security Areas: A Comprehensive Review",
+  "year": 2025,
+  "type": "article",
+  "venue": "International Journal of Engineering Development and Research",
+  "all_venues": [
+   "International Journal of Engineering Development and Research"
+  ],
+  "doi": "https://doi.org/10.56975/ijedr.v13i4.302337",
+  "cited": 0,
+  "oa_url": "https://rjwave.org/ijedr/papers/IJEDR2504208.pdf",
+  "abstract": "This review critically examines the integration of artificial intelligence (AI) with robotic arms for smart entry management in high-alert security zones such as airports, military bases, and nuclear facilities. Key technologies including deep learning algorithms, advanced robotic manipulator designs, sensor fusion, biometrics, and IoT/cloud-edge computing frameworks are analyzed for their roles in enhancing security automation. The review synthesizes recent research (2020\u20132025) on AI-driven threat detection models like CNN, YOLO, and LSTM, control algorithms for robotic arms, multimodal biometric systems, and real-time monitoring enabled by 5G and edge AI. Ethical, privacy, and cybersecurity challenges are also discussed alongside mitigation strategies. Quantitative performance metrics and architectural frameworks are compared to highlight current capabilities and limitations. The paper concludes with future research directions focusing on emerging technologies such as quantum computing, blockchain, and adaptive robotics. This comprehensive analysis underscores the transformative potential of AI-powered robotics in elevating safety, efficiency, and reliability in critical security environments.",
+  "id": "https://openalex.org/W7165951715"
+ },
+ {
+  "title": "FogROS: An Adaptive Framework for Automating Fog Robotics Deployment",
+  "year": 2021,
+  "type": "conference-paper",
+  "venue": "IEEE International Conference on Automation Science and Engineering (CASE)",
+  "all_venues": [
+   "IEEE International Conference on Automation Science and Engineering (CASE)",
+   "arXiv"
+  ],
+  "doi": "https://doi.org/10.1109/case49439.2021.9551628",
+  "cited": 69,
+  "oa_url": "https://arxiv.org/pdf/2108.11355",
+  "abstract": "As many robot automation applications increasingly rely on multi-core processing or deep-learning models, cloud computing is becoming an attractive and economically viable resource for systems that do not contain high computing power onboard. Despite its immense computing capacity, it is often underused by the robotics and automation community due to lack of expertise in cloud computing and cloud-based infrastructure. Fog Robotics balances computing and data between cloud edge devices. We propose a software framework, FogROS, as an extension of the Robot Operating System (ROS), the defacto standard for creating robot automation applications and components. It allows researchers to deploy components of their software to the cloud with minimal effort, and correspondingly gain access to additional computing cores, GPUs, FPGAs, and TPUs, as well as predeployed software made available by other researchers. FogROS allows a researcher to specify which components of their software will be deployed to the cloud and to what type of computing hardware. We evaluate FogROS on 3 examples: (1) simultaneous localization and mapping (ORB-SLAM2), (2) Dexterity Network (Dex-Net) GPU-based grasp planning, and (3) multi-core motion planning using a 96-core cloud-based server. In all three examples, a component is deployed to the cloud and accelerated with a small change in system launch configuration, while incurring additional latency of 1.2 s, 0.6 s, and 0.5 s due to network communication, the ",
+  "id": "https://openalex.org/W3202885516"
+ },
+ {
+  "title": "FogROS2: An Adaptive Platform for Cloud and Fog Robotics Using ROS 2",
+  "year": 2023,
+  "type": "conference-paper",
+  "venue": "Proceedings - IEEE International Conference on Robotics and Automation/Proceedings",
+  "all_venues": [
+   "Proceedings - IEEE International Conference on Robotics and Automation/Proceedings",
+   "arXiv"
+  ],
+  "doi": "https://doi.org/10.1109/icra48891.2023.10161307",
+  "cited": 117,
+  "oa_url": "https://arxiv.org/pdf/2205.09778",
+  "abstract": "Mobility, power, and price points often dictate that robots do not have sufficient computing power on board to run contemporary robot algorithms at desired rates. Cloud computing providers such as AWS, GCP, and Azure offer immense computing power and increasingly low latency on demand, but tapping into that power from a robot is non-trivial. We present FogROS2, an open-source platform to facilitate cloud and fog robotics that is included in the Robot Operating System 2 (ROS 2) distribution. FogROS2 is distinct from its predecessor FogROS1 in 9 ways, including lower latency, overhead, and startup times; improved usability, and additional automation, such as region and computer type selection. Additionally, FogROS2 gains performance, timing, and additional improvements associated with ROS 2. In common robot applications, FogROS2 reduces SLAM latency by 50 %, reduces grasp planning time from 14 s to 1.2 s, and speeds up motion planning 45x. When compared to FogROS1, FogROS2 reduces network utilization by up to 3.8x, improves startup time by 63 %, and network round-trip latency by 97 % for images using video compression. The source code, examples, and documentation for FogROS2 are available at https://github.com/BerkeleyAutomation/FogROS2, and is available through the official ROS 2 repository at https://index.ros.org/p/FogROS2/.",
+  "id": "https://openalex.org/W4383108367"
+ },
+ {
+  "title": "Speculative Policy Orchestration: A Latency-Resilient Framework for Cloud-Robotic Manipulation",
+  "year": 2026,
+  "type": "preprint",
+  "venue": "arXiv",
+  "all_venues": [
+   "arXiv"
+  ],
+  "doi": "https://doi.org/10.48550/arxiv.2603.19418",
+  "cited": 7,
+  "oa_url": "https://arxiv.org/pdf/2603.19418",
+  "abstract": "Cloud robotics enables robots to offload high-dimensional motion planning and reasoning to remote servers. However, for continuous manipulation tasks requiring high-frequency control, network latency and jitter can severely destabilize the system, causing command starvation and unsafe physical execution. To address this, we propose Speculative Policy Orchestration (SPO), a latency-resilient cloud-edge framework. SPO utilizes a cloud-hosted world model to pre-compute and stream future kinematic waypoints to a local edge buffer, decoupling execution frequency from network round-trip time. To mitigate unsafe execution caused by predictive drift, the edge node employs an $\u03b5$-tube verifier that strictly bounds kinematic execution errors. The framework is coupled with an Adaptive Horizon Scaling mechanism that dynamically expands or shrinks the speculative pre-fetch depth based on real-time tracking error. We evaluate SPO on continuous RLBench manipulation tasks under emulated network delays. Results show that even when deployed with learned models of modest accuracy, SPO reduces network-induced idle time by over 60% compared to blocking remote inference. Furthermore, SPO discards approximately 60% fewer cloud predictions than static caching baselines. Ultimately, SPO enables fluid, real-time cloud-robotic control while maintaining bounded physical safety.",
+  "id": "https://openalex.org/W7140085265"
+ },
+ {
+  "title": "Federated Learning for Large-Scale Cloud Robotic Manipulation: Opportunities and Challenges",
+  "year": 2025,
+  "type": "conference-paper",
+  "venue": "International Conference on Machine Learning and Cybernetics",
+  "all_venues": [
+   "DiVA at Ume\u00e5 University (Ume\u00e5 University)",
+   "International Conference on Machine Learning and Cybernetics",
+   "KTH Publication Database DiVA (KTH Royal Institute of Technology)",
+   "arXiv"
+  ],
+  "doi": "https://doi.org/10.1109/icmlc66258.2025.11280176",
+  "cited": 5,
+  "oa_url": "https://arxiv.org/pdf/2507.17903",
+  "abstract": "Federated Learning (FL) is an emerging distributed machine learning paradigm, where the collaborative training of a model involves dynamic participation of devices to achieve broad objectives. In contrast, classical machine learning (ML) typically requires data to be located on-premises for training, whereas FL leverages numerous user devices to train a shared global model without the need to share private data. Current robotic manipulation tasks are constrained by the individual capabilities and speed of robots due to limited low-latency computing resources. Consequently, the concept of cloud robotics has emerged, allowing robotic applications to harness the flexibility and reliability of computing resources, effectively alleviating their computational demands across the cloud-edge continuum. Undoubtedly, within this distributed computing context, as exemplified in cloud robotic manipulation scenarios, FL offers manifold advantages while also presenting several challenges and opportunities. In this paper, we present fundamental concepts of FL and their connection to cloud robotic manipulation. Additionally, we envision the opportunities and challenges associated with realizing efficient and reliable cloud robotic manipulation at scale through FL, where researchers adapt to design and verify FL models in either centralized or decentralized settings.",
+  "id": "https://openalex.org/W4417338227"
+ },
+ {
+  "title": "Cloud robotic grasping of Gaussian mixture model based on point cloud projection under occlusion",
+  "year": 2021,
+  "type": "article",
+  "venue": "Assembly Automation",
+  "all_venues": [
+   "Assembly Automation"
+  ],
+  "doi": "https://doi.org/10.1108/aa-11-2020-0170",
+  "cited": 12,
+  "oa_url": null,
+  "abstract": "Purpose In multi-robot cooperation, the cloud can share sensor data, which can help robots better perceive the environment. For cloud robotics, robot grasping is an important ability that must be mastered. Usually, the information source of grasping mainly comes from visual sensors. However, due to the uncertainty of the working environment, the information acquisition of the vision sensor may encounter the situation of being blocked by unknown objects. This paper aims to propose a solution to the problem in robot grasping when the vision sensor information is blocked by sharing the information of multi-vision sensors in the cloud. Design/methodology/approach First, the random sampling consensus algorithm and principal component analysis (PCA) algorithms are used to detect the desktop range. Then, the minimum bounding rectangle of the occlusion area is obtained by the PCA algorithm. The candidate camera view range is obtained by plane segmentation. Then the candidate camera view range is combined with the manipulator workspace to obtain the camera posture and drive the arm to take pictures of the desktop occlusion area. Finally, the Gaussian mixture model (GMM) is used to approximate the shape of the object projection and for every single Gaussian model, the grabbing rectangle is generated and evaluated to get the most suitable one. Findings In this paper, a variety of cloud robotic being blocked are tested. Experimental results show that the proposed algorithm can capture th",
+  "id": "https://openalex.org/W3140626300"
+ },
+ {
+  "title": "FogROS2-LS: A Location-Independent Fog Robotics Framework for Latency Sensitive ROS2 Applications",
+  "year": 2024,
+  "type": "conference-paper",
+  "venue": "Proceedings - IEEE International Conference on Robotics and Automation/Proceedings",
+  "all_venues": [
+   "Proceedings - IEEE International Conference on Robotics and Automation/Proceedings"
+  ],
+  "doi": "https://doi.org/10.1109/icra57147.2024.10610759",
+  "cited": 28,
+  "oa_url": null,
+  "abstract": "In Cloud Robotics, long system latency due to varying network conditions can cause instability and collisions. However, this can be minimized in the almost univeral case where there are multiple sources available for cloud servers. By extending anycast routing, we introduce FogROS2-Latency-Sensitive, a Fog Robotics framework that offers secure, location-independent connections between robots and latency-sensitive cloud-based servers. FogROS2-LS offloads conventional on-board state estimators and feedback controllers to Cloud and Edge compute hardware without modifying existing applications in ROS2. In the presence of multiple identical services, FogROS2-LS dynamically identifies and transitions to the optimal service deployment that meets latency requirements, thereby empowering robots with limited on-board computing capacity to safely and efficiently navigate dynamic, human-dense environments. We evaluate FogROS2-LS with two latency sensitive case studies: (1) Collision Avoidance: a robot arm guided by visual feedback from consistent distance estimation and collision checking on Cloud and Edge. FogROS2-LS reduces collision failures by up to 8.5x by selecting the best available server, and (2) Target Tracking: FogROS2-LS enables robust and continuous target following and can recover from network failures. Videos and code are available on the website https://sites.google.com/view/fogros2-ls.",
+  "id": "https://openalex.org/W4401416086"
+ },
+ {
+  "title": "Computation Offloading in Mobile Edge Computing for Next Generation Networks: A deep reinforcement learning approach",
+  "year": 2023,
+  "type": "conference-paper",
+  "venue": "International Conference for Advancement in Technology (ICONAT)",
+  "all_venues": [
+   "International Conference for Advancement in Technology (ICONAT)"
+  ],
+  "doi": "https://doi.org/10.1109/iconat57137.2023.10080439",
+  "cited": 6,
+  "oa_url": null,
+  "abstract": "The next generation network 5G and beyond will provide higher speed, greater capability and lower latency for high-end technologies like augmented reality, online gaming, robotic arm surgery, high-quality video streaming, etc. Mobile Edge Computing (MEC) brings computing, storage and networking resources closer to the end user to host the compute-intensive and latency-sensitive applications at the edge of the network. Presently, the UAV-equipped Mobile Edge Computing (MEC) system provides computation services to mobile devices on the ground. However, the issue of processing delay and energy consumption in the task offloading process needs to be addressed. In the present paper, a novel Deep Deterministic Policy Gradient (DDPG) based approach is proposed that shall reduce the processing time by simultaneously improving user scheduling, resource allotment and UAV maneuverability, and formulating computation offloading problem as a high non-convex objective function. The performance of the suggested approach is demonstrated by simulation results using real-world parameters and the obtained results are compared to state-of-the-art algorithms.",
+  "id": "https://openalex.org/W4362496894"
+ },
+ {
+  "title": "Real-Time Anomaly Detection for Industrial Robotic Arms Using Edge Computing",
+  "year": 2025,
+  "type": "article",
+  "venue": "IEEE Internet of Things Journal",
+  "all_venues": [
+   "IEEE Internet of Things Journal",
+   "ORCA Online Research @Cardiff (Cardiff University)"
+  ],
+  "doi": "https://doi.org/10.1109/jiot.2025.3569780",
+  "cited": 19,
+  "oa_url": null,
+  "abstract": "The integration of Internet of Things (IoT) devices in industrial applications has become viable due to advancements in ubiquitous computing that enable complex machine learning (ML) tasks on resource-constrained devices. Unlike prior approaches that rely on built-in sensors, our system utilizes externally gathered Inertial Measurement Units (IMU) data for anomaly detection. In this paper, we show that simple 1D-CNN and LSTM models on an ultra-low-power device (Nicla Sense ME) optimized for edge-based industrial anomaly detection can achieve approximately 98 movement-based anomalies (e.g., collisions and joint velocity deviations) in industrial robotic arms. We analyzed an advanced manufacturing scenario where the robotic arm performs three consecutive, distinct tasks (pick-and-place, painting, and screwdriving) and demonstrated that the proposed anomaly detection system is task-independent. We implemented these models ondevice by designing a minimal model architecture and modifying source code to minimize RAM usage and Bluetooth Low Energy (BLE) overhead. Additionally, we examined the challenges of deploying ML models in resource-constrained environments by analyzing various quantization methods and the impact of hyperparameter choices on inference time, accuracy, and memory consumption. Our approach focuses on detecting anomalies directly at the data source which enables true real-time detection with a complete edge computing framework that achieves a 10Hz data frequency an",
+  "id": "https://openalex.org/W4410358749"
+ },
+ {
+  "title": "Edge Computing Framework for Enhanced Robotic Adaptivity in Line-Less Mobile Assembly Systems",
+  "year": 2024,
+  "type": "article",
+  "venue": "Procedia CIRP",
+  "all_venues": [
+   "Fraunhofer-Publica (Fraunhofer-Gesellschaft)",
+   "Procedia CIRP",
+   "RWTH Publications (RWTH Aachen)"
+  ],
+  "doi": "https://doi.org/10.1016/j.procir.2024.07.006",
+  "cited": 13,
+  "oa_url": "https://doi.org/10.1016/j.procir.2024.07.006",
+  "abstract": "In response to the shortage of skilled workers and the increasing diversity of products and variants, integrating adaptive and flexible mobile manipulators into line-less mobile assembly systems (LMAS) stands out as a promising solution. To fully benefit from these robotic systems in LMAS, offloading computationally intensive tasks from mobile manipulators to edge computing systems is essential. This offloading of computational tasks not only lightens the processing load on individual robots but also enhances AI based perception, improving the overall system capabilities in dynamic manufacturing environments. Achieving these goals requires a robotic edge computing framework that serves as the key to flexible and adaptive mobile manipulation in LMAS. To construct such an edge computing framework, a comprehensive set of building blocks is required. These building blocks include a powerful edge system with high processing power, sensor-equipped mobile manipulators with the ability to perceive the environment, and a robust edge-to-robot connectivity. A comprehensive software stack, including software modules for localization and navigation in dynamic assembly environments, AI perception for precise pose estimation of assembly components, and motion planning for interaction between manipulators and assembly components, is crucial. Furthermore, virtualization techniques, a comprehensive deployment strategy, and a detailed description of robot hardware, site, and resources are essen",
+  "id": "https://openalex.org/W4403298857"
+ },
+ {
+  "title": "Improving Robotic Arms Through Natural Language Processing, Computer Vision, and Edge Computing",
+  "year": 2025,
+  "type": "conference-paper",
+  "venue": "International Conference on Mechatronics, Control and Robotics (ICMCR)",
+  "all_venues": [
+   "International Conference on Mechatronics, Control and Robotics (ICMCR)",
+   "arXiv"
+  ],
+  "doi": "https://doi.org/10.1109/icmcr64890.2025.10962987",
+  "cited": 11,
+  "oa_url": "https://arxiv.org/pdf/2405.17665",
+  "abstract": "This paper introduces a prototype for a new approach to assistive robotics, integrating edge computing with Natural Language Processing (NLP) and computer vision to enhance the interaction between humans and robotic systems. Our proof of concept demonstrates the feasibility of using large language models (LLMs) and vision systems in tandem for interpreting and executing complex commands conveyed through natural language. This integration aims to improve the intuitiveness and accessibility of assistive robotic systems, making them more adaptable to the nuanced needs of users with disabilities. By leveraging the capabilities of edge computing, our system has the potential to minimize latency and support offline capability, enhancing the autonomy and responsiveness of assistive robots. Experimental results from our implementation on a robotic arm show promising outcomes in terms of accurate intent interpretation and object manipulation based on verbal commands. This research lays the groundwork for future developments in assistive robotics, focusing on creating highly responsive, user-centric systems that can significantly improve the quality of life for individuals with disabilities. For video demonstrations and source code, please refer to: https://tinyurl.com/EnhancedArmEdgeNLP.",
+  "id": "https://openalex.org/W4409494973"
+ },
+ {
+  "title": "FogROS2-Config: A Toolkit for Choosing Server Configurations for Cloud Robotics",
+  "year": 2024,
+  "type": "conference-paper",
+  "venue": "Proceedings - IEEE International Conference on Robotics and Automation/Proceedings",
+  "all_venues": [
+   "Proceedings - IEEE International Conference on Robotics and Automation/Proceedings",
+   "arXiv"
+  ],
+  "doi": "https://doi.org/10.1109/icra57147.2024.10611367",
+  "cited": 6,
+  "oa_url": "https://arxiv.org/pdf/2311.05600",
+  "abstract": "Cloud service providers provide over 50,000 distinct and dynamically changing set of cloud server options. To help roboticists make cost-effective decisions, we present FogROS2-Config, an open toolkit that takes ROS2 nodes as input and automatically runs relevant benchmarks to quickly return a menu of cloud compute services that tradeoff latency and cost. Because it is infeasible to try every hardware configuration, FogROS2-Config quickly samples tests a small set of edge-case servers. We evaluate FogROS2-Config on three robotics application tasks: visual SLAM, grasp planning. and motion planning. FogROS2-Config can reduce the cost by up to 20x. By comparing with a Pareto frontier for cost and latency by running the application task on feasible server configurations, we evaluate cost and latency models and confirm that FogROS2-Config selects efficient hardware configurations to balance cost and latency. Videos and code are available on the website https://sites.google.com/view/fogros2-config",
+  "id": "https://openalex.org/W4401416372"
+ },
+ {
+  "title": "A 5G-enabled fog framework for real-time robotic grasping",
+  "year": 2026,
+  "type": "article",
+  "venue": "Pattern Recognition Letters",
+  "all_venues": [
+   "Pattern Recognition Letters"
+  ],
+  "doi": "https://doi.org/10.1016/j.patrec.2026.02.006",
+  "cited": 1,
+  "oa_url": null,
+  "abstract": "",
+  "id": "https://openalex.org/W7128368769"
+ },
+ {
+  "title": "LSTM-Based Latency Prediction Framework for Educational Cloud Robotics: The MyRobot Platform",
+  "year": 2026,
+  "type": "article",
+  "venue": "International Journal on Robotics, Automation and Sciences",
+  "all_venues": [
+   "International Journal on Robotics, Automation and Sciences"
+  ],
+  "doi": "https://doi.org/10.33093/ijoras.2026.8.3.9",
+  "cited": 0,
+  "oa_url": "https://journals.mmupress.com/index.php/ijoras/article/download/4106/1639",
+  "abstract": "Educational cloud robotics platforms that deliver teleoperation over the public internet face a persistent challenge: stochastic network latency degrades closed-loop control, erodes student responsiveness, and undermines the pedagogical value of remote laboratory sessions. The MyRobot platform, a previously published Django-based educational cloud robotics system for 6-DoF robotic arm teleoperation, operates over standard public internet infrastructure and is therefore subject to these latency-induced limitations. This paper proposes a latency-aware extension of the MyRobot platform through an LSTM-based network latency prediction framework. A preliminary comparative review of the literature on deep learning architectures for network latency prediction indicates Long Short-Term Memory (LSTM) networks as a leading candidate architecture for this deployment context, given their demonstrated delay compensation performance, data efficiency, CPU deployability, and validation on real public internet round-trip time (RTT) data. The proposed framework defines a layered architecture encompassing a network monitoring layer, a data acquisition layer, a data management layer, and an LSTM prediction module, all integrated within the existing MyRobot cloud application. A future research roadmap is presented, spanning six phases from platform enhancement to student evaluation. The contribution of this paper is conceptual and architectural rather than experimental: implementation, data colle",
+  "id": "https://openalex.org/W7242496980"
+ },
+ {
+  "title": "Optimising robotic operation speed with edge computing via 5G network: Insights from selective harvesting robots",
+  "year": 2024,
+  "type": "article",
+  "venue": "Journal of Field Robotics",
+  "all_venues": [
+   "Figshare",
+   "Journal of Field Robotics",
+   "University of Surrey Open Research repository",
+   "arXiv"
+  ],
+  "doi": "https://doi.org/10.1002/rob.22384",
+  "cited": 20,
+  "oa_url": "https://onlinelibrary.wiley.com/doi/pdfdirect/10.1002/rob.22384",
+  "abstract": "Selective harvesting by autonomous robots will be a critical enabling technology for future farming. Increases in inflation and shortages of skilled labor are driving factors that can help encourage user acceptability of robotic harvesting. For example, robotic strawberry harvesting requires real\u2010time high\u2010precision fruit localization, three\u2010dimensional (3D) mapping, and path planning for 3D cluster manipulation. Whilst industry and academia have developed multiple strawberry harvesting robots, none have yet achieved human\u2013cost parity. Achieving this goal requires increased picking speed (perception, control, and movement), accuracy, and the development of low\u2010cost robotic system designs. We propose the edge\u2010server over 5G for Selective Harvesting (E5SH) system, which is an integration of high bandwidth and low latency Fifth\u2010Generation (5G) mobile network into a crop harvesting robotic platform, which we view as an enabler for future robotic harvesting systems. We also consider processing scale and speed in conjunction with system environmental and energy costs. A system architecture is presented and evaluated with support from quantitative results from a series of experiments that compare the performance of the system in response to different architecture choices, including image segmentation models, network infrastructure (5G vs. Wireless Fidelity), and messaging protocols, such as Message Queuing Telemetry Transport and Transport Control Protocol Robot Operating System. Ou",
+  "id": "https://openalex.org/W4400365477"
+ },
+ {
+  "title": "Deep Learning-Empowered Robot Vision for Efficient Robotic Grasp Detection and Defect Elimination in Industry 4.0",
+  "year": 2023,
+  "type": "conference-paper",
+  "venue": "International Electronic Conference on Sensors and Applications (ECSA)",
+  "all_venues": [
+   "DOAJ (DOAJ: Directory of Open Access Journals)",
+   "International Electronic Conference on Sensors and Applications (ECSA)"
+  ],
+  "doi": "https://doi.org/10.3390/ecsa-10-16079",
+  "cited": 10,
+  "oa_url": "https://www.mdpi.com/2673-4591/58/1/63/pdf?version=1704791498",
+  "abstract": "Robot vision, enabled by deep learning breakthroughs, is gaining momentum in the industry 4.0 digitization process. The present investigation describes a robotic grasp detection application that makes use of a two-finger gripper and an RGB-D camera linked to a collaborative robot. The visual recognition system, which is integrated with edge computing units, conducts image recognition for faulty items and calculates the position of the robot arm. Identifying deformities in object photos, training and testing the images with a modified version of the You Only Look Once (YOLO) method, and establishing defect borders are all part of the process. Signals are subsequently sent to the robotic manipulator to remove the faulty components. The adopted technique used in this system is trained on custom data and has demonstrated a high accuracy and low latency performance as it reached a detection accuracy of 96% with 96.6% correct grasp accuracy.",
+  "id": "https://openalex.org/W4391491018"
+ },
+ {
+  "title": "Visual Inspection Method of Lightweight YOLO Robot Based on Edge Computing",
+  "year": 2026,
+  "type": "conference-paper",
+  "venue": "International Conference on Cloud Computing, Big Data Application and Software Engineering (CBASE)",
+  "all_venues": [
+   "International Conference on Cloud Computing, Big Data Application and Software Engineering (CBASE)"
+  ],
+  "doi": "https://doi.org/10.1109/cbase71970.2026.11797402",
+  "cited": 0,
+  "oa_url": null,
+  "abstract": "To address the contradiction between limited edge computing power, tight memory, and strict real-time requirements in industrial robot visual inspection, this paper proposes a lightweight YOLO robot visual inspection method based on edge computing. The method innovates at four levels: model architecture, feature fusion, detection head design, and quantitative deployment. A lightweight convolution module reduces computational redundancy through channel splitting and depthwise separable convolution, with a reparameterization mechanism for training and single-path inference. An adaptive multi-scale feature fusion neck dynamically adjusts fusion weights via a lightweight attention module, enhancing small and occluded target perception through bidirectional feature pyramids and cross-scale alignment. A lightweight decoupled detection head introduces task-aligned assignment and optimized loss. A collaborative optimization strategy combines a quantization-aware training framework with an edge inference engine, compensating low-bit quantization errors via learnable scaling factors, operator fusion, and memory reuse. Experiments show 5.28M parameters, 11.6G FLOPs, 22.7ms inference delay, 75.1% average accuracy, 88.3 FPS after INT8 quantization, 124MB peak memory, and 6.4W power consumption. Compared with YOLOv5s, YOLOv8n, MobileNet SSD, and NanoDet under identical settings, the proposed method achieves the best accuracy-delay balance, with $\\mathbf{1. 6 - 4. 0} \\times$ lower latency t",
+  "id": "https://openalex.org/W7239734801"
+ },
+ {
+  "title": "Coordinated Motion Planning for Multi-Degrees of Freedom Industrial Robots using Edge Computing Devices",
+  "year": 2025,
+  "type": "conference-paper",
+  "venue": "2012 International Conference on Computing, Networking and Communications (ICNC)",
+  "all_venues": [
+   "2012 International Conference on Computing, Networking and Communications (ICNC)"
+  ],
+  "doi": "https://doi.org/10.1109/icnc64010.2025.10994156",
+  "cited": 2,
+  "oa_url": null,
+  "abstract": "Industrial robots are getting a lot of traction in various fields including manufacturing, transportation, healthcare, etc. The coordinated operation of such systems requires the use of multiple sensors, large-scale machine learning, and big data analysis. In this paper, three degrees of freedom (3DoF) pick and place robotic arm is presented, and its coordinated operation is proposed using edge computing devices and programmable logic controllers (PLCs) that execute a proximity sensing and coordination algorithm. The use of edge computing devices executing a sensing and coordination algorithm enables the synchronized operation within microseconds of delay, which could not be achieved using the programmable logic controllers. The results indicate that edge computing devices could significantly improve the safety and security of modern industrial systems.",
+  "id": "https://openalex.org/W4410341086"
+ },
+ {
+  "title": "Adaptive Vision-Language Grasping via Composable Foundation Priors and Generalizable Grasp Synthesis",
+  "year": 2026,
+  "type": "preprint",
+  "venue": "arXiv",
+  "all_venues": [
+   "arXiv"
+  ],
+  "doi": "https://doi.org/10.48550/arxiv.2609.04096",
+  "cited": 2,
+  "oa_url": "https://arxiv.org/pdf/2609.04096",
+  "abstract": "This paper proposes AdaRoboVLG, a task-adaptive Vision-Language-Grasp (VLG) framework that supports generalizable grasp synthesis across different robotic hands. Unlike existing VLG methods that tightly couple foundation models with end-to-end grasp policies, AdaRoboVLG learns an efficient generalizable base policy that generates and evaluates physically feasible grasp candidates through explicit kinematic mapping and force-closure-based stability estimation, while offloading task-dependent understanding to specialized foundation-model modules. These modules provide composable priors that are integrated into the grasp synthesis process, enabling contextually adaptive grasp synthesis without retraining the underlying grasp policy. Through extensive simulation and real-world experiments, we demonstrate that (i) the base policy exhibits efficient learning and strong cross-hand generalization, (ii) the framework effectively incorporates spatial, cognitive, and temporal priors to address three representative grasping challenges without compromising grasp synthesis performance compared to state-of-the-art methods, and (iii) these priors can operate jointly to enable functional grasping in cluttered and dynamic environments. These results indicate that decoupling physical grasp synthesis from task-dependent understanding provides a scalable paradigm for robotic grasping, allowing future advances in foundation models to be directly translated into improved grasp capabilities without ",
+  "id": "https://openalex.org/W7208770330"
+ },
+ {
+  "title": "A transferable lightweight YOLO pipeline for embodied robotic data collection and grasping",
+  "year": 2026,
+  "type": "conference-abstract",
+  "venue": "International Conference on Machine Learning, Neural Networks, and Computer Software (MLNNCS)",
+  "all_venues": [
+   "International Conference on Machine Learning, Neural Networks, and Computer Software (MLNNCS)"
+  ],
+  "doi": "https://doi.org/10.1117/12.3139595",
+  "cited": 0,
+  "oa_url": null,
+  "abstract": "Edge computing scenarios demand lightweight models yet maintaining high detection accuracy for embodied intelligent robotic arms remains challenging. Existing algorithms typically sacrifice small-object detection when reducing parameters, and vision systems are often decoupled from robotic motion control. To address these limitations, this paper proposes YOLO26-Fused, a synergistic lightweight optimization framework integrating three coordinated improvements: a P2 small-object detection branch for enhanced feature resolution, FasterNet partial convolutions for computational reduction, and EMA (Efficient Multi-Scale Attention) cross-spatial attention for context enhancement, unified within a novel C2f_Faster_EMA module. The model reduces parameters to 1.84 M (\u221222.4%) and size to 4.7 MB (\u221213.0%), while achieving precision of 0.88 and mAP50(mean Average Precision at IoU=0.50) of 0.90. Deployed on a Galaxea R1 Lite 6DOF(Six Degrees of Freedom) robotic arm with Intel RealSense D455f, the system achieved 94% grasping success across 50 physical trials, validating the full perception\u2013decision\u2013execution pipeline. The framework is transferable to platforms such as RoboDriver for automated embodied intelligence training set construction.",
+  "id": "https://openalex.org/W7237801468"
+ },
+ {
+  "title": "Integrating Tiny Machine Learning and Edge Computing for Real-Time Object Recognition in Industrial Robotic Arms",
+  "year": 2025,
+  "type": "conference-paper",
+  "venue": "IEEE Eurasia Conference on IOT, Communication and Engineering (ECICE)",
+  "all_venues": [
+   "DOAJ (DOAJ: Directory of Open Access Journals)",
+   "IEEE Eurasia Conference on IOT, Communication and Engineering (ECICE)"
+  ],
+  "doi": "https://doi.org/10.3390/engproc2025092074",
+  "cited": 6,
+  "oa_url": "https://www.mdpi.com/2673-4591/92/1/74/pdf?version=1747644032",
+  "abstract": "By integrating visual recognition technology and multi-object recognition into robotic arms, the flexibility and automation of the production process were improved in this study. By applying tiny machine learning (TinyML) and machine vision algorithms, we integrated edge computing devices to control the robotic arms and identified objects precisely on the production line, with ultra-low energy consumption. The developed system in this study included the SparkFun Edge development board and Raspberry Pi Camera Module 3, as edge devices for data processing, image recognition, and robotic arm control. By utilizing the Edge Impulse platform for data collection, model training, and optimization, edge devices and models for use in resource-limited environments were successfully generated. Using Edge Impulse\u2019s automated toolchain, real-time image processing and object recognition were realized. The system achieved improved recognition accuracy and operational speed, demonstrating the potential of TinyML in enhancing the intelligence of robotic arms. MariaDB was chosen for data storage. Grafana was used to design a user-friendly web interface for real-time data monitoring and visualization and immediate data analysis and system monitoring. The developed system presented a success rate of 99% during actual operation. The feasibility of combining advanced image processing technology with robotic arms in intelligent manufacturing was verified in this study. The potential of integrating m",
+  "id": "https://openalex.org/W4410480502"
+ },
+ {
+  "title": "Integrating Edge Computing and HMI in Robotics: A Digital Twin Approach to Autonomous Vision Systems",
+  "year": 2026,
+  "type": "conference-paper",
+  "venue": null,
+  "all_venues": [],
+  "doi": "https://doi.org/10.1109/icndia68971.2026.11794256",
+  "cited": 0,
+  "oa_url": null,
+  "abstract": "Robotic manipulation systems have emerged as a major area in automation technology and have found numerous applications in a variety of operations such as automation, medical assistance, surveillance systems, and human-robot interfaces among many others. One of the major shortcomings of conventional robotic manipulation systems is that they totally rely on pre-defined paths and positional references in order to make these manipulators less flexible in a dynamic and unplanned environment. To overcome this problem, vision robotic systems have emerged as a major effective paradigm, which allowed these systems to detect the environment and respond accordingly to all external inputs.",
+  "id": "https://openalex.org/W7240255648"
+ },
+ {
+  "title": "MCS-ResNet: A Generative Robot Grasping Network Based on RGB-D Fusion",
+  "year": 2024,
+  "type": "article",
+  "venue": "IEEE Transactions on Instrumentation and Measurement",
+  "all_venues": [
+   "IEEE Transactions on Instrumentation and Measurement"
+  ],
+  "doi": "https://doi.org/10.1109/tim.2024.3522430",
+  "cited": 19,
+  "oa_url": null,
+  "abstract": "RGB and Depth (RGB-D) modalities are widely used in planar grasp detection methods. However, most previous grasp detection approaches fail to fully exploit the distinct information contained in these two modalities and simply regard depth information as part of RGB information. To better integrate RGB-D information and improve the accuracy of planar grasp detection, a novel generative multimodal fusion with channel and spatial attention residual network (MCS-ResNet) is developed, which is specifically designed for 2-D planar grasping. The proposed network has two newly designed modules and a distinctive input method that expands depth information into three channels. First, we propose a novel RGB-D fusion module to fully extract information from both RGB-D modalities by disregarding secondary information and enhancing channel and spatial sensitivity. Then, we convert single-channel depth images into three-channel images to enable the network to capture richer depth features. Finally, a novel residual module is designed to make the model pay more attention to channel-wise information. Besides, to equip the model with classification capabilities, a multiobject solid waste grasp dataset with class information is created. In the comparison experiments, MCS-ResNet obtains 95.9% grasping accuracy and 97.8% classification accuracy (CA) on the solid waste grasping dataset with classification information (SWC) dataset and 98.5% grasping accuracy on the Cornell dataset, which reflects ",
+  "id": "https://openalex.org/W4405785294"
+ },
+ {
+  "title": "Proposal for a Smart OSAM Platform Leveraging 3D Scanning, Manufacturing, Robotics, and Edge Computing Technologies",
+  "year": 2025,
+  "type": "conference-paper",
+  "venue": "ASME International Mechanical Engineering Congress and Exposition (IMECE)",
+  "all_venues": [
+   "ASME International Mechanical Engineering Congress and Exposition (IMECE)"
+  ],
+  "doi": "https://doi.org/10.1115/imece2025-166568",
+  "cited": 0,
+  "oa_url": null,
+  "abstract": "On-orbit Servicing, Assembly, and Manufacturing (OSAM) has emerged as a key focus for space exploration and infrastructure development, attracting interest from government agencies, the military, and private industry. The ability to inspect, repair, and maintain spacecraft while in orbit is crucial for extending mission lifetimes, reducing costs, and enabling more complex space operations. This paper presents a novel approach to the in-orbit inspection and repair of defects on spacecraft exteriors. The proposed system utilizes a 3D laser scanner mounted on an articulated robotic arm to scan the exterior of a spacecraft. The scanner generates a high-resolution point cloud of the spacecraft hull, which is compared to a previously stored baseline scan of the undamaged spacecraft. Discrepancies between the two point clouds, representing defects, are automatically detected, and localized through advanced comparison algorithms. This automated defect identification is crucial for precise, autonomous maintenance. Once a defect is identified, the data is transmitted to a central processing unit (CPU) via Robot Operating System 2 (ROS2). ROS2, while not a perfect representation of the communication protocols used in space, serves as a practical simulation for on-Earth applications, offering flexibility for multi-robot real-time communication. The CPU processes the defect data and uses a material property database along with intelligent topology optimization algorithms to design an effi",
+  "id": "https://openalex.org/W7131120097"
+ },
+ {
+  "title": "Grasp Control Method for Robotic Manipulator Based on Federated Reinforcement Learning",
+  "year": 2024,
+  "type": "conference-paper",
+  "venue": "International Conference on Advanced Algorithms and Control Engineering (ICAACE)",
+  "all_venues": [
+   "International Conference on Advanced Algorithms and Control Engineering (ICAACE)"
+  ],
+  "doi": "https://doi.org/10.1109/icaace61206.2024.10549724",
+  "cited": 7,
+  "oa_url": null,
+  "abstract": "With development of mobile edge computing (MEC) and the Artificial Intelligent Internet of Things (AIoT), how to use intelligent devices to better apply to industrial scenarios has become a critical factor in promoting industry to reduce costs, increase efficiency, and enable development. In this paper, we analysis the problem of robotic manipulators working in dynamic environments and propose a model based on federated reinforcement learning (FRL) to control robotic manipulator grasping. In the proposed FRL framework, the optimal control policy is learned independently by multiple agents on their respective AIoT devices. Also, we use federated learning to ensure the safety of data and improve the reward function to accelerate the learning of model. We evaluate the performance of the proposed method and compare it with the traditional method based on RL. The experimental results show that proposed algorithm significantly improves the model training convergence speed by about 64% and the task average reward performance index by about 36% compared with baseline.",
+  "id": "https://openalex.org/W4399770067"
+ },
+ {
+  "title": "Robot Motion Control Offloading in 5G Network Using Trajectory Interpolation",
+  "year": 2023,
+  "type": "conference-paper",
+  "venue": "IEEE International Conference on Industrial Informatics (INDIN)",
+  "all_venues": [
+   "IEEE International Conference on Industrial Informatics (INDIN)"
+  ],
+  "doi": "https://doi.org/10.1109/indin51400.2023.10217865",
+  "cited": 1,
+  "oa_url": null,
+  "abstract": "5G technology in manufacturing can enable a more flexible, versatile and efficient usage of production assets, including robots, by shifting the intelligence to the cloud and controlling the devices wirelessly. However, achieving very low cycle times in the range of milliseconds for real-time control of such applications is still a major challenge in currently available 5G networks. In this work, we present a test setup that uses a control-split approach which allows to operate a robotic arm with a variable cycle time by using a piece-wise spline interpolation on the motion trajectory. We verified functionality of this approach over a private 5G network deployed in a factory. Measurement results on the network performance and the robot trajectory accuracy are presented. Our results show that the proposed robot control implementation operates reliably even under high network utilization due to background traffic with only moderate tracking error.",
+  "id": "https://openalex.org/W4386047755"
+ },
+ {
+  "title": "Active Visual Sampling for Resource Reduction in Robotic Grasping",
+  "year": 2026,
+  "type": "conference-abstract",
+  "venue": "The Proceedings of Conference of Kanto Branch",
+  "all_venues": [
+   "The Proceedings of Conference of Kanto Branch"
+  ],
+  "doi": "https://doi.org/10.1299/jsmekanto.2026.32.gs1504",
+  "cited": 0,
+  "oa_url": null,
+  "abstract": "This paper proposes an \"Active Visual Sampling\" system that utilizes deep reinforcement learning, specifically Dueling Double Deep Q-Networks, to optimize the timing of object recognition for robotic grasping tasks. In resource-constrained edge computing environments, performing continuous high-frequency inference inevitably leads to excessive processing loads and increased power consumption. To address this critical issue, our proposed method empowers an intelligent agent to autonomously decide whether to execute computationally expensive object detection (RUN) or rely on low-cost state estimation (SKIP) based on the immediate task context. Extensive simulation experiments demonstrated that the system maintained a grasping success rate of approximately 54%, which is comparable to a conventional fixed-rate baseline, while significantly reducing the inference frequency by approximately 72%. Furthermore, this strategic selection of SKIP actions decreased GPU utilization by approximately 68% and overall power consumption by 10.8%. These results indicate that adaptive sensing strategies contribute significantly to efficient resource management in autonomous robotics, successfully balancing robust task performance with computational efficiency, making them highly suitable for deployment on mobile robots with limited battery capacity.",
+  "id": "https://openalex.org/W7214155643"
+ },
+ {
+  "title": "Grasp Control Method for Robotic Manipulator Based on Federated Reinforcement Learning",
+  "year": 2023,
+  "type": "preprint",
+  "venue": "SSRN Electronic Journal",
+  "all_venues": [
+   "SSRN Electronic Journal"
+  ],
+  "doi": "https://doi.org/10.2139/ssrn.4687810",
+  "cited": 1,
+  "oa_url": "https://doi.org/10.2139/ssrn.4687810",
+  "abstract": "",
+  "id": "https://openalex.org/W4388629330"
+ },
+ {
+  "title": "Edge Computing in Autonomous and Collaborative Assembly Lines",
+  "year": 2022,
+  "type": "conference-paper",
+  "venue": "IEEE International Conference on Emerging Technologies and Factory Automation (ETFA)",
+  "all_venues": [
+   "IEEE International Conference on Emerging Technologies and Factory Automation (ETFA)",
+   "UPCommons institutional repository (Universitat Polit\u00e8cnica de Catalunya)"
+  ],
+  "doi": "https://doi.org/10.1109/etfa52439.2022.9921621",
+  "cited": 4,
+  "oa_url": "https://upcommons.upc.edu/bitstream/2117/381070/1/Edge%20Computing%20in%20Autonomous%20and%20Collaborative%20Assembly%20Lines.pdf",
+  "abstract": "Industry 4.0 demands interconnected production lines that consist of modular assets. Recent advances of wireless communication technologies allow a large connectivity of devices and approach the performance of wireline communication, specifically regarding throughput, latency and reliability. As a result, more and more time critical connections can be performed wirelessly. Both attributes foster the emergence of edge computing, a concept that can efficiently utilize distributed computational resources. This is particularly beneficial for modular assets that have limited energy supply and capacity of computation hardware. Autonomous mobile robots offer high potential for object transportation, inspection and manipulation in shared workspaces with human operators. With edge computing, heavy computations can then be offloaded to more powerful computers or edge data centers to speed up the decision-making process and increase the productivity. For an efficient orchestration strategy of computation and communication resources, various task requirements in terms of latency, bandwidth, cost and energy must be considered. To this end, we aim at evaluating the requirements in autonomous and collaborative assembly lines, a use case that comprises diverse tasks including latency-sensitive ones in dynamic, uncertain, multi-agent environments. This work focuses on discussing latency requirements on the basis of a collaborative safety mode and autonomous robotic insertion.",
+  "id": "https://openalex.org/W4313030889"
+ },
+ {
+  "title": "Design and Implementation of an Autonomous Mobile Manipulator for Hospital Logistics",
+  "year": 2025,
+  "type": "conference-paper",
+  "venue": "DigitalCommons - Kennesaw State University (Kennesaw State University)",
+  "all_venues": [
+   "DigitalCommons - Kennesaw State University (Kennesaw State University)"
+  ],
+  "doi": null,
+  "cited": 0,
+  "oa_url": null,
+  "abstract": "A new wave of practical robotics is poised to lighten repetitive, time-critical workloads in clinical settings; one compelling use is a compact corridor courier that shuttles medications, samples, and supplies on demand. The problem is straightforward: staff time is routinely consumed by short-haul deliveries, which adds fatigue, slows care, and can elevate contamination risk, especially during peak hours and after shifts. This research proposes a feasibility study of a small indoor delivery robot that navigates a mapped hallway loop, accepts wireless dispatches, and docks reliably at designated stations. The approach seeks to combine ROS 2 (Nav2) for localization and routing with LiDAR/depth sensing for obstacle avoidance and a lightweight vision pipeline using fiducials and color cues for station identification; a simple top-mounted bin with a servo latch enables quick, touch-light handoffs without full manipulation. A LiDAR measurement test characterizes and validates the unit\u2019s distance accuracy under various indoor conditions, ensuring dependable perception and mapping performance demonstrating its feasibily. Simulation in Gazebo precedes taped-corridor trials to tune parameters and reduce risk, while a Wi-Fi interface (MQTT/REST) triggers jobs and logs telemetry for reproducibility. Expected outcomes include end-to-end autonomous runs between two to three delivery points, consistent docking within practical handoff distances, smoother path tracking with fewer manual int",
+  "id": "https://openalex.org/W7127222935"
+ },
+ {
+  "title": "Point Cloud World Model For Robot Manipulation",
+  "year": 2026,
+  "type": "other",
+  "venue": "California Digital Library",
+  "all_venues": [
+   "California Digital Library"
+  ],
+  "doi": "https://doi.org/10.48321/d189658464",
+  "cited": 0,
+  "oa_url": "https://doi.org/10.48321/d189658464",
+  "abstract": "This project develops and evaluates a two-module point-cloud world model for robot manipulation in the RoboTwin simulator. Module 1 predicts future full-scene point-cloud motion from RGB-D observations, robot state, action context, and a task instruction. Module 2 maps the current scene and predicted future geometry to a chunk of robot actions. The project currently uses the RoboTwin simulation environment and includes expert demonstrations, RGB/RGB-D observations, ordered point clouds, robot states, action labels, task instructions, model checkpoints, configuration files, training logs, closed-loop evaluation results, and supporting videos. The expected research outputs include trainedmodel, experimental datasets, technical documentation, and academic publications.",
+  "id": "https://openalex.org/W7214952329"
+ },
+ {
+  "title": "Multi-Sensory Digital Twin Teleoperation System with Haptic Glove-Based Tactile Feedback for Robotic Grasping",
+  "year": 2025,
+  "type": "conference-paper",
+  "venue": "IEEE Conference on Telepresence",
+  "all_venues": [
+   "IEEE Conference on Telepresence"
+  ],
+  "doi": "https://doi.org/10.1109/telepresence66096.2025.11521525",
+  "cited": 5,
+  "oa_url": null,
+  "abstract": "With the widespread application of remote robotic operations in fields such as healthcare and industry, achieving safe and precise multimodal haptic feedback has become a critical challenge. This study presents a robotic grasping multi-sensory teleoperation system based on a haptic glove and film-based piezoelectric sensors, which enhances remote operation immersion and control accuracy by integrating visual, force, and vibration feedback. The system hardware includes a wearable haptic glove, a robotic arm gripper (integrated with film-based piezoelectric sensors), and a digital-twin platform based on ROS-Unity. Edge computing is employed to achieve lowlatency physical-virtual state synchronization. The experiment selects two types of objects, a soft ball and a wooden block, for grasping tests, comparing three modes: no feedback, single pressure feedback, and multi-sensory feedback. The results show that the multi-sensory feedback group reduced the task completion time by 37%, decreased the grasping error rate to below 5%, and significantly improved contact force stability. NASA-TLX results confirm that integrated visual-haptic feedback significantly reduced mental workload. This study bridges the sensory-motor gap in remote manipulation through collaborative DT modeling, physics-based force simulation, and adaptive haptic encoding.",
+  "id": "https://openalex.org/W7161695194"
+ }
+]

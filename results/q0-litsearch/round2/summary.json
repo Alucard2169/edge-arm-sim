@@ -1,0 +1,87 @@
+{
+ "R1_retry_x_remote": {
+  "source": "OpenAlex",
+  "query": "(grasp OR grasping OR picking) AND (retry OR regrasp OR \"re-grasp\" OR \"failure recovery\" OR \"failed grasp\" OR \"grasp failure\" OR \"sequential failure\") AND (cloud OR fog OR edge OR offloading OR \"remote inference\" OR server)",
+  "filter": "title_and_abstract.search:(grasp OR grasping OR picking) AND (retry OR regrasp OR \"re-grasp\" OR \"failure recovery\" OR \"failed grasp\" OR \"grasp failure\" OR \"sequential failure\") AND (cloud OR fog OR edge OR offloading OR \"remote inference\" OR server),language:en",
+  "total": 53,
+  "returned": 53,
+  "run_utc": "2026-12-22T13:50:58+00:00"
+ },
+ "R2_binpick_x_remote": {
+  "source": "OpenAlex",
+  "query": "(\"bin picking\" OR \"bin-picking\") AND (cloud OR \"edge computing\" OR \"edge server\" OR offloading OR \"remote inference\")",
+  "filter": "title_and_abstract.search:(\"bin picking\" OR \"bin-picking\") AND (cloud OR \"edge computing\" OR \"edge server\" OR offloading OR \"remote inference\"),language:en",
+  "total": 160,
+  "returned": 100,
+  "run_utc": "2026-12-22T13:50:58+00:00"
+ },
+ "R3_cloudrob_x_failure": {
+  "source": "OpenAlex",
+  "query": "(\"cloud robotics\" OR \"fog robotics\" OR \"edge robotics\" OR \"networked robotics\") AND (grasp OR grasping OR manipulation) AND (failure OR retry OR recovery OR fallback)",
+  "filter": "title_and_abstract.search:(\"cloud robotics\" OR \"fog robotics\" OR \"edge robotics\" OR \"networked robotics\") AND (grasp OR grasping OR manipulation) AND (failure OR retry OR recovery OR fallback),language:en",
+  "total": 7,
+  "returned": 7,
+  "run_utc": "2026-12-22T13:50:58+00:00"
+ },
+ "R4_remoteinf_x_fallback": {
+  "source": "OpenAlex",
+  "query": "(\"remote inference\" OR \"edge inference\" OR \"cloud inference\" OR \"server-side inference\" OR offloading) AND (robot OR manipulator) AND (fallback OR escalation OR \"failure recovery\" OR retry)",
+  "filter": "title_and_abstract.search:(\"remote inference\" OR \"edge inference\" OR \"cloud inference\" OR \"server-side inference\" OR offloading) AND (robot OR manipulator) AND (fallback OR escalation OR \"failure recovery\" OR retry),language:en",
+  "total": 31,
+  "returned": 31,
+  "run_utc": "2026-12-22T13:50:58+00:00"
+ },
+ "R5_graspnets_x_remote": {
+  "source": "OpenAlex",
+  "query": "(\"Dex-Net\" OR \"GQ-CNN\" OR \"GG-CNN\" OR \"GR-ConvNet\" OR \"Contact-GraspNet\" OR AnyGrasp) AND (cloud OR edge OR offloading OR server)",
+  "filter": "title_and_abstract.search:(\"Dex-Net\" OR \"GQ-CNN\" OR \"GG-CNN\" OR \"GR-ConvNet\" OR \"Contact-GraspNet\" OR AnyGrasp) AND (cloud OR edge OR offloading OR server),language:en",
+  "total": 39,
+  "returned": 39,
+  "run_utc": "2026-12-22T13:50:58+00:00"
+ },
+ "R6_failure_memory": {
+  "source": "OpenAlex",
+  "query": "(\"failure memory\" OR \"non-Markov\" OR \"sequential failure\" OR \"repeated failure\" OR \"repeated grasp\") AND (grasp OR grasping OR picking)",
+  "filter": "title_and_abstract.search:(\"failure memory\" OR \"non-Markov\" OR \"sequential failure\" OR \"repeated failure\" OR \"repeated grasp\") AND (grasp OR grasping OR picking),language:en",
+  "total": 64,
+  "returned": 64,
+  "run_utc": "2026-12-22T13:50:58+00:00"
+ },
+ "C1_cites_sanders2020": {
+  "source": "OpenAlex forward citations",
+  "query": "cites:W3092569237",
+  "filter": "cites:W3092569237",
+  "total": 9,
+  "returned": 9,
+  "run_utc": "2026-12-22T13:50:58+00:00"
+ },
+ "C2_cites_chinchali_grasp_or_failure": {
+  "source": "OpenAlex forward citations",
+  "query": "cites:W2912912135,title_and_abstract.search:grasp OR grasping OR failure OR retry OR manipulation",
+  "filter": "cites:W2912912135,title_and_abstract.search:grasp OR grasping OR failure OR retry OR manipulation",
+  "total": 14,
+  "returned": 14,
+  "run_utc": "2026-12-22T13:50:58+00:00"
+ },
+ "A1_grasp_remote_failure": {
+  "source": "arXiv API",
+  "query": "all:grasp AND (all:cloud OR all:edge OR all:offloading OR all:server) AND (all:failure OR all:regrasp OR all:retry)",
+  "total": 22,
+  "returned": 22,
+  "run_utc": "2026-12-22T13:50:58+00:00"
+ },
+ "A2_binpicking_remote": {
+  "source": "arXiv API",
+  "query": "all:\"bin picking\" AND (all:cloud OR all:edge OR all:offloading OR all:server)",
+  "total": 20,
+  "returned": 20,
+  "run_utc": "2026-12-22T13:50:58+00:00"
+ },
+ "A3_sequential_failure": {
+  "source": "arXiv API",
+  "query": "all:\"sequential failure\" OR all:\"repeated grasp\" OR all:\"failure memory\"",
+  "total": 33,
+  "returned": 33,
+  "run_utc": "2026-12-22T13:50:58+00:00"
+ }
+}

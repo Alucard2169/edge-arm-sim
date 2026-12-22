@@ -1,0 +1,50 @@
+{
+ "Q1_robot_manip_offload": {
+  "query": "(offloading OR \"edge computing\" OR \"cloud robotics\" OR \"fog robotics\") AND (grasp OR grasping OR \"mobile manipulator\" OR \"robotic arm\" OR \"robot arm\" OR manipulation) AND robot",
+  "filter": "title_and_abstract.search:(offloading OR \"edge computing\" OR \"cloud robotics\" OR \"fog robotics\") AND (grasp OR grasping OR \"mobile manipulator\" OR \"robotic arm\" OR \"robot arm\" OR manipulation) AND robot,from_publication_date:2021-01-01,to_publication_date:2026-12-31,language:en",
+  "total": 205,
+  "screened": 50
+ },
+ "Q2_multirobot_shared_net": {
+  "query": "(offloading OR \"edge server\") AND (\"multi-robot\" OR \"multiple robots\" OR \"robot fleet\" OR swarm) AND (Wi-Fi OR WLAN OR \"access point\" OR wireless OR contention)",
+  "filter": "title_and_abstract.search:(offloading OR \"edge server\") AND (\"multi-robot\" OR \"multiple robots\" OR \"robot fleet\" OR swarm) AND (Wi-Fi OR WLAN OR \"access point\" OR wireless OR contention),from_publication_date:2021-01-01,to_publication_date:2026-12-31,language:en",
+  "total": 151,
+  "screened": 50
+ },
+ "Q3_cascade_escalation": {
+  "query": "(\"model cascade\" OR \"cascade inference\" OR \"early exit\" OR \"confidence threshold\" OR \"uncertainty-aware\" OR \"big-little\") AND offloading AND edge",
+  "filter": "title_and_abstract.search:(\"model cascade\" OR \"cascade inference\" OR \"early exit\" OR \"confidence threshold\" OR \"uncertainty-aware\" OR \"big-little\") AND offloading AND edge,from_publication_date:2021-01-01,to_publication_date:2026-12-31,language:en",
+  "total": 112,
+  "screened": 50
+ },
+ "Q4_grasp_failure_retry": {
+  "query": "(\"grasp failure\" OR \"failed grasp\" OR regrasp OR regrasping OR \"grasp retry\" OR \"re-grasp\") AND (detection OR recovery OR prediction OR learning)",
+  "filter": "title_and_abstract.search:(\"grasp failure\" OR \"failed grasp\" OR regrasp OR regrasping OR \"grasp retry\" OR \"re-grasp\") AND (detection OR recovery OR prediction OR learning),from_publication_date:2021-01-01,to_publication_date:2026-12-31,language:en",
+  "total": 121,
+  "screened": 50
+ },
+ "Q5_grasp_confidence": {
+  "query": "(grasp OR grasping) AND (\"success prediction\" OR \"uncertainty estimation\" OR calibration OR \"failure prediction\" OR \"grasp quality\") AND (\"neural network\" OR CNN OR \"deep learning\")",
+  "filter": "title_and_abstract.search:(grasp OR grasping) AND (\"success prediction\" OR \"uncertainty estimation\" OR calibration OR \"failure prediction\" OR \"grasp quality\") AND (\"neural network\" OR CNN OR \"deep learning\"),from_publication_date:2021-01-01,to_publication_date:2026-12-31,language:en",
+  "total": 140,
+  "screened": 50
+ },
+ "Q6_robot_energy_compute": {
+  "query": "(\"mobile robot\" OR \"mobile manipulator\" OR \"autonomous robot\") AND (energy OR power) AND (computation OR computing OR GPU OR embedded) AND (measurement OR consumption OR profiling)",
+  "filter": "title_and_abstract.search:(\"mobile robot\" OR \"mobile manipulator\" OR \"autonomous robot\") AND (energy OR power) AND (computation OR computing OR GPU OR embedded) AND (measurement OR consumption OR profiling),from_publication_date:2021-01-01,to_publication_date:2026-12-31,language:en",
+  "total": 503,
+  "screened": 50
+ },
+ "Q7_accuracy_aware_multiuser": {
+  "query": "(offloading OR \"edge inference\") AND accuracy AND (\"multi-user\" OR \"multiple users\" OR queueing OR \"edge server\") AND (\"model selection\" OR DNN OR \"deep neural network\")",
+  "filter": "title_and_abstract.search:(offloading OR \"edge inference\") AND accuracy AND (\"multi-user\" OR \"multiple users\" OR queueing OR \"edge server\") AND (\"model selection\" OR DNN OR \"deep neural network\"),from_publication_date:2021-01-01,to_publication_date:2026-12-31,language:en",
+  "total": 102,
+  "screened": 50
+ },
+ "Q8_robot_offload_task_success": {
+  "query": "offloading AND robot AND (\"task success\" OR \"success rate\" OR throughput OR \"pick rate\")",
+  "filter": "title_and_abstract.search:offloading AND robot AND (\"task success\" OR \"success rate\" OR throughput OR \"pick rate\"),from_publication_date:2021-01-01,to_publication_date:2026-12-31,language:en",
+  "total": 50,
+  "screened": 50
+ }
+}

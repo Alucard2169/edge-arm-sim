@@ -1,0 +1,719 @@
+[
+ {
+  "id": "https://openalex.org/W2558449417",
+  "title": "G3DB: A Database of Successful and Failed Grasps with RGB-D Images, Point Clouds, Mesh Models and Gripper Parameters",
+  "year": 2015,
+  "type": "other",
+  "venue": null,
+  "all_venues": [],
+  "doi": "https://doi.org/10.13140/rg.2.1.1350.3122",
+  "cited": 5,
+  "abstract": "Workshop on Robotic Hands, Grasping, and Manipulation, at the IEEE International Conference on Robotics and Automation, 26-30 May 2015, Seattle, Washington, USA"
+ },
+ {
+  "id": "https://openalex.org/W4413947137",
+  "title": "Synthesizing Grasps and Regrasps for Complex Manipulation Tasks",
+  "year": 2025,
+  "type": "conference-paper",
+  "venue": "Proceedings - IEEE International Conference on Robotics and Automation/Proceedings",
+  "all_venues": [
+   "Proceedings - IEEE International Conference on Robotics and Automation/Proceedings",
+   "arXiv"
+  ],
+  "doi": "https://doi.org/10.1109/icra55743.2025.11128212",
+  "cited": 1,
+  "abstract": "In complex manipulation tasks, e.g., manipulation by pivoting, the motion of the object being manipulated has to satisfy path constraints that can change during the motion. Therefore, a single grasp may not be sufficient for the entire path, and the object may need to be regrasped. Additionally, geometric data for objects from a sensor are usually available in the form of point clouds. The problem of computing grasps and regrasps from point-cloud representation of objects for complex manipulation tasks is a key problem in endowing robots with manipulation capabilities beyond pick-and-place. In this paper, we formalize the problem of grasping/regrasping for complex manipulation tasks with objects represented by (partial) point clouds and present an algorithm to solve it. We represent a complex manipulation task as a sequence of constant screw motions. Using a manipulation plan skeleton as a sequence of constant screw motions, we use a grasp metric to find graspable regions on the object for every constant screw segment. The overlap of the graspable regions for contiguous screws are then used to determine when and how many times the object needs to be regrasped. We present experimental results on point cloud data collected from RGB-D sensors to illustrate our approach."
+ },
+ {
+  "id": "https://openalex.org/W2912582340",
+  "title": "Picking Towels in Point Clouds",
+  "year": 2019,
+  "type": "article",
+  "venue": "Sensors",
+  "all_venues": [
+   "DOAJ (DOAJ: Directory of Open Access Journals)",
+   "Europe PMC (PubMed Central)",
+   "PubMed",
+   "PubMed Central",
+   "Sensors"
+  ],
+  "doi": "https://doi.org/10.3390/s19030713",
+  "cited": 7,
+  "abstract": "Picking clothing has always been a great challenge in laundry or textile industry automation, especially when some clothes are of the same colors, material and entangled with each other. In order to solve the problem, we present a grasp pose determination method to pick towels placed in a laundry basket or on a table. In our method, it is not needed to segment towels into independent items and the target towels are not necessarily distinguishable in color. The proposed algorithm firstly segments point clouds into several convex wrinkles, and then selects the appropriate grasp point on the candidate convex wrinkle. Moreover, we plan the grasp orientation with respect to the wrinkle which can effectively reduce the grasp failure caused by the inappropriate grasp direction. We evaluate our method on picking white towels and square towels, respectively, and achieved an average success rate of about 80%."
+ },
+ {
+  "id": "https://openalex.org/W7217291922",
+  "title": "Assessment and Failure Recovery in Remote Vision-Language-Action Deployment - From Pipeline Measurement to Proprioceptive Retry",
+  "year": 2026,
+  "type": "article",
+  "venue": "Gothenburg University Publications Electronic Archive (Gothenburg University)",
+  "all_venues": [
+   "Gothenburg University Publications Electronic Archive (Gothenburg University)"
+  ],
+  "doi": null,
+  "cited": 0,
+  "abstract": "Vision-language-action (VLA) models integrate visual perception, language understanding, and motor control within a single network, enabling robots to perform manipulation tasks from natural-language instructions without task-specific programming. Because these models are computationally demanding, they are often deployed on a remote GPU server: the robot client sends observations over a network, receives action chunks asynchronously, and continues executing motion while the next chunk is being inferred. However, this asynchronous deployment introduces failure modes that are not visible when the policy is evaluated in isolation, including stale action chunks, waiting periods at chunk boundaries, and physical states that have diverged from the observations used to generate the action chunks. In this thesis, we study these issues on both real robots and simulation benchmarks under a unified workflow. We collected an SO-101 dataset, fine-tuned \u03c00.5 and SmolVLA on it, ran both models on a remote GPU cluster through the LeRobot asynchronous-inference stack, and executed the returned action chunks on the robotic arm. The same workflow is also used as a measurement tool: it decomposes end-to-end latency across the pipeline and shows how image cropping and Real-Time Chunking choices shift the main bottleneck between the network and the GPU. To address execution failures in this workflow, we propose Failure-Aware Recovery (FAR), a lightweight runtime monitor that wraps an unchanged VLA policy without adding extra sensors. FAR jointly uses gripper intent from the action queue and gripper feedback to detect empty-grasp and slip events. The feedback comes from motor load and position on the real robot, and from finger separation and MuJoCo contact information in simulation. Once a failure is detected, FAR drains stale queued actions, executes a bounded recovery motion, refreshes the server context, and requests a new action chunk from the recovered state. FAR relies only on exi"
+ },
+ {
+  "id": "https://openalex.org/W2989887141",
+  "title": "Exploiting Robot Hand Compliance and Environmental Constraints for Edge Grasps",
+  "year": 2019,
+  "type": "article",
+  "venue": "Frontiers in Robotics and AI",
+  "all_venues": [
+   "CINECA IRIS Institutial research information system (University of Pisa)",
+   "DOAJ (DOAJ: Directory of Open Access Journals)",
+   "Europe PMC (PubMed Central)",
+   "Frontiers in Robotics and AI",
+   "Lund University Publications (Lund University)",
+   "PubMed",
+   "PubMed Central",
+   "Use Siena air (University of Siena)"
+  ],
+  "doi": "https://doi.org/10.3389/frobt.2019.00135",
+  "cited": 28,
+  "abstract": "This paper presents a method to grasp objects that cannot be picked directly from a table, using a soft, underactuated hand. These grasps are achieved by dragging the object to the edge of a table, and grasping it from the protruding part, performing so-called slide-to-edge grasps. This type of approach, which uses the environment to facilitate the grasp, is named Environmental Constraint Exploitation (ECE), and has been shown to improve the robustness of grasps while reducing the planning effort. The paper proposes two strategies, namely Continuous Slide and Grasp and Pivot and Re-Grasp, that are designed to deal with different objects. In the first strategy, the hand is positioned over the object and assumed to stick to it during the sliding until the edge, where the fingers wrap around the object and pick it up. In the second strategy, instead, the sliding motion is performed using pivoting, and thus the object is allowed to rotate with respect to the hand that drags it toward the edge. Then, as soon as the object reaches the desired position, the hand detaches from the object and moves to grasp the object from the side. In both strategies, the hand positioning for grasping the object is implemented using a recently proposed functional model for soft hands, the closure signature, whereas the sliding motion on the table is executed by using a hybrid force-velocity controller. We conducted 320 grasping trials with 16 different objects using a soft hand attached to a collaborative robot arm. Experiments showed that the Continuous Slide and Grasp is more suitable for small objects (e.g., a credit card), whereas the Pivot and Re-Grasp performs better with larger objects (e.g., a big book). The gathered data were used to train a classifier that selects the most suitable strategy to use, according to the object size and weight. Implementing ECE strategies with soft hands is a first step toward their use in real-world scenarios, where the environment should be seen more "
+ },
+ {
+  "id": "https://openalex.org/W3200482995",
+  "title": "Learning to Regrasp by Learning to Place",
+  "year": 2022,
+  "type": "conference-paper",
+  "venue": "Conference on Robot Learning",
+  "all_venues": [
+   "Conference on Robot Learning",
+   "arXiv"
+  ],
+  "doi": "https://doi.org/10.48550/arxiv.2109.08817",
+  "cited": 27,
+  "abstract": "In this paper, we explore whether a robot can learn to regrasp a diverse set of objects to achieve various desired grasp poses. Regrasping is needed whenever a robot's current grasp pose fails to perform desired manipulation tasks. Endowing robots with such an ability has applications in many domains such as manufacturing or domestic services. Yet, it is a challenging task due to the large diversity of geometry in everyday objects and the high dimensionality of the state and action space. In this paper, we propose a system for robots to take partial point clouds of an object and the supporting environment as inputs and output a sequence of pick-and-place operations to transform an initial object grasp pose to the desired object grasp poses. The key technique includes a neural stable placement predictor and a regrasp graph-based solution through leveraging and changing the surrounding environment. We introduce a new and challenging synthetic dataset for learning and evaluating the proposed approach. We demonstrate the effectiveness of our proposed system with both simulator and real-world experiments. More videos and visualization examples are available on our project webpage."
+ },
+ {
+  "id": "https://openalex.org/W2596357760",
+  "title": "Fast grasping of unknown objects using cylinder searching on a single point cloud",
+  "year": 2017,
+  "type": "conference-paper",
+  "venue": "Proceedings of SPIE, the International Society for Optical Engineering/Proceedings of SPIE",
+  "all_venues": [
+   "Proceedings of SPIE, the International Society for Optical Engineering/Proceedings of SPIE",
+   "Research Repository (Delft University of Technology)"
+  ],
+  "doi": "https://doi.org/10.1117/12.2268422",
+  "cited": 8,
+  "abstract": "Grasping of unknown objects with neither appearance data nor object models given in advance is very important for robots that work in an unfamiliar environment. The goal of this paper is to quickly synthesize an executable grasp for one unknown object by using cylinder searching on a single point cloud. Specifically, a 3D camera is first used to obtain a partial point cloud of the target unknown object. An original method is then employed to do post treatment on the partial point cloud to minimize the uncertainty which may lead to grasp failure. In order to accelerate the grasp searching, surface normal of the target object is then used to constrain the synthetization of the cylinder grasp candidates. Operability analysis is then used to select out all executable grasp candidates followed by force balance optimization to choose the most reliable grasp as the final grasp execution. In order to verify the effectiveness of our algorithm, Simulations on a Universal Robot arm UR5 and an under-actuated Lacquey Fetch gripper are used to examine the performance of this algorithm, and successful results are obtained."
+ },
+ {
+  "id": "https://openalex.org/W1978313074",
+  "title": "Regrasp planning of three-fingered hand for a polygonal object",
+  "year": 2010,
+  "type": "conference-paper",
+  "venue": "Proceedings - IEEE International Conference on Robotics and Automation/Proceedings",
+  "all_venues": [
+   "Proceedings - IEEE International Conference on Robotics and Automation/Proceedings"
+  ],
+  "doi": "https://doi.org/10.1109/robot.2010.5509344",
+  "cited": 6,
+  "abstract": "This paper addresses the problem of regrasp planning for a polygon with a large number of edges. We propose an approach for computing sequences of finger repositioning that allow the hand to switch from one grasping configuration to another while maintaining force-closure during the entire process. The proposed approach is based on exploring a structure called switching graph. Complete sets of two-fingered force-closure grasps are computed in grasp space. Adjacent sets of force-closure grasps are merged into a connected set which allows finger repositioning by continuous movements of fingers on adjacent polygonal edges. We present an output sensitive algorithm to construct a switching graph from the obtained connected sets. A method for finding the optimal solution of a finger switching is also presented. The proposed approach has been implemented and some preliminary results are presented."
+ },
+ {
+  "id": "https://openalex.org/W4408602876",
+  "title": "Regrasp planning for polygonal, polyhedral and discrete objects",
+  "year": 2010,
+  "type": "dissertation",
+  "venue": "Chula Digiverse",
+  "all_venues": [
+   "Chula Digiverse",
+   "NRCT Data Center"
+  ],
+  "doi": "https://doi.org/10.58837/chula.the.2010.1717",
+  "cited": 0,
+  "abstract": "This dissertation addresses the problems of planning a set of regrasp sequences for manipulating a polygon, a polygon with a large number of edges, a polyhedron and a discrete object. Assuming frictional point contact, we propose approaches for computing sequences of finger repositioning that allow the hand to switch from one grasping configuration to another while maintaining force closure during the entire process. The proposed approaches are based on exploring a structure called switching graph. For a polygon or a polyhedron, a vertex in a switching graph explicitely contains a set of force closure grasps. In constrast, for a discrete object, the input with a large number of discrete contact points is considered. In this setting, traditional methods of complete solution is not available. Based on wrench space information of the input, our proposed algorithm clusters the input into groups and chooses a representative from each group. A global graph structure for regrasp planning is then constructed using all force closure grasps that can be formed only by representatives. Also described are approaches for finding a regrasping sequence from an arbitrary grasp to a grasp in the global structure. The connectivity of a graph captures ability to switch from one grasp to another and allows regrasp planning to be formulated as a graph search. The proposed approaches have been implemented and computational results are presented."
+ },
+ {
+  "id": "https://openalex.org/W3128347907",
+  "title": "Planning to repose long and heavy objects considering a combination of regrasp and constrained drooping",
+  "year": 2021,
+  "type": "article",
+  "venue": "Assembly Automation",
+  "all_venues": [
+   "Assembly Automation",
+   "arXiv"
+  ],
+  "doi": "https://doi.org/10.1108/aa-01-2021-0008",
+  "cited": 11,
+  "abstract": "Purpose This paper aims to present a hierarchical motion planner for planning the manipulation motion to repose long and heavy objects considering external support surfaces. Design/methodology/approach The planner includes a task-level layer and a motion-level layer. This paper formulates the manipulation planning problem at the task level by considering grasp poses as nodes and object poses for edges. This paper considers regrasping and constrained in-hand slip (drooping) during building graphs and find mixed regrasping and drooping sequences by searching the graph. The generated sequences autonomously divide the object weight between the arm and the support surface and avoid configuration obstacles. Cartesian planning is used at the robot motion level to generate motions between adjacent critical grasp poses of the sequence found by the task-level layer. Findings Various experiments are carried out to examine the performance of the proposed planner. The results show improved capability of robot arms to manipulate long and heavy objects using the proposed planner. Originality/value The authors\u2019 contribution is that they initially develop a graph-based planning system that reasons both in-hand and regrasp manipulation motion considering external supports. On one hand, the planner integrates regrasping and drooping to realize in-hand manipulation with external support. On the other hand, it switches states by releasing and regrasping objects when the object is in stably placed. The search graphs' nodes could be retrieved from remote cloud servers that provide a large amount of pre-annotated data to implement cyber intelligence."
+ },
+ {
+  "id": "https://openalex.org/W7250336921",
+  "title": "A Modular Edge-Cloud Agricultural Inspection Robot for Smallholder Farms",
+  "year": 2026,
+  "type": "conference-paper",
+  "venue": "International Conference on Artificial Intelligence and Automation Control (AIAC)",
+  "all_venues": [
+   "International Conference on Artificial Intelligence and Automation Control (AIAC)"
+  ],
+  "doi": "https://doi.org/10.1109/aiac72260.2026.11815451",
+  "cited": 0,
+  "abstract": "A3 is a modular agricultural inspection robot combining pest detection, footprint-aware navigation, environmental sensing, sample manipulation, and MQTT telemetry. On an 8,500-image within-dataset split across eight insect classes, SPPEGAM achieved 95.2% mAP@0.5, 94.2% small-object recall, and 32.5 forward-pass FPS. The 4-DOF arm succeeded in 93.3% of 150 grasps with a 4.2\u00b11.5 mm positioning error. In 0.60 m-wide rows, swept-footprint DWA completed 44/60 routes without observed collisions, whereas point DWA collided in 33/60. Matched acknowledgment, retry, and idempotency delivered all 10,000 messages at the tested 10% link-loss setting. Separate numerical experiments comprise 1,080 navigation runs and 1,000 pipeline runs. With an assumed 120 ms mean inference time, latest-frame processing yielded 7.30 output FPS and a mean run-level p95 observation latency of 200 ms while discarding 75.6% of inputs. The results illustrate safety\u2013completion and freshness\u2013coverage trade-offs; the numerical timing values do not establish Raspberry Pi hardware performance."
+ },
+ {
+  "id": "https://openalex.org/W2410498514",
+  "title": "Dexterous Grasping : Representation and Optimization",
+  "year": 2016,
+  "type": "dissertation",
+  "venue": "KTH Publication Database DiVA (KTH Royal Institute of Technology)",
+  "all_venues": [
+   "KTH Publication Database DiVA (KTH Royal Institute of Technology)"
+  ],
+  "doi": null,
+  "cited": 0,
+  "abstract": "Many robot object interactions require that an object is firmly held, and that the grasp remains stable during the whole manipulation process. Based on grasp wrench space, this thesis address the problems of measuring the grasp sensitivity against friction changes, planning contacts and hand configurations on mesh and point cloud representations of arbitrary objects, planning adaptable grasps and finger gaiting for keeping a grasp stable under various external disturbances, as well as learning of grasping manifolds for more accurate reachability and inverse kinematics computation for multifingered grasping. Firstly, we propose a new concept called friction sensitivity, which measures how susceptible a specific grasp is to changes in the underlying frictionc oefficients. We develop algorithms for the synthesis of stable grasps with low friction sensitivity and for the synthesis of stable grasps in the case of small friction coefficients. Secondly, for fast planning of contacts and hand configurations for dexterous grasping, as well as keeping the stability of a grasp during execution, we present a unified framework for grasp planning and in-hand grasp adaptation using visual, tactile and proprioceptive feedback. The main objective of the proposed framework is to enable fingertip grasping by addressing problems of changed weight of the object, slippage and external disturbances. For this purpose, we introduce the Hierarchical Fingertip Space (HFTS) as a representation enabling optimization for both efficient grasp synthesis and online finger gaiting. Grasp synthesis is followed by a grasp adaptation step that consists of both grasp force adaptation through impedance control and regrasping/finger gaiting when the former is not sufficient. Lastly, to improve the efficiency and accuracy of dexterous grasping and in-hand manipulation, we present a system for fingertip grasp planning that incrementally learns a heuristic for hand reachability and multi-fingered inverse kin"
+ },
+ {
+  "id": "https://openalex.org/W7213592263",
+  "title": "FlipToSee: A Probabilistic Stable Placement Prior for Active Visual Exploration via Regrasping",
+  "year": 2026,
+  "type": "preprint",
+  "venue": "King Abdullah University of Science and Technology Repository (King Abdullah University of Science and Technology)",
+  "all_venues": [
+   "King Abdullah University of Science and Technology Repository (King Abdullah University of Science and Technology)",
+   "arXiv"
+  ],
+  "doi": "https://doi.org/10.48550/arxiv.2609.20078",
+  "cited": 0,
+  "abstract": "Active visual exploration of tabletop objects often requires reorienting an unknown resting object onto a different stable support face to expose occluded surfaces. To identify such placements without exhaustive physical search, we learn a probabilistic placement prior from a single-view point cloud. Stable placement prediction is inherently multimodal, and conventional 6-DoF regression introduces further ambiguity by modeling translation and in-plane yaw. We therefore propose FlipToSee, a probabilistic framework that removes this representational ambiguity by parameterizing placements as unit support normals on $S^2$ while modeling their multimodal conditional distribution via a von Mises--Fisher mixture density network. To decouple mode diversity from physical robustness, FlipToSee deterministically extracts a compact candidate set from the mixture components and applies robustness-aware reranking using an auxiliary head trained with candidate-aligned supervision. In simulation, FlipToSee achieves $98.4\\%$ first-proposal success on in-distribution objects, $95.3\\%$ on out-of-distribution shapes, and $90.0\\%$ under zero-shot transfer to household YCB objects. We further demonstrate the learned placement prior on a physical robot by integrating it with grasp and motion planning for exploratory regrasping."
+ },
+ {
+  "id": "https://openalex.org/W4409257461",
+  "title": "Closed-Loop Placement Planning for Regrasping and Reconstruction With Single-View RGB-D Images",
+  "year": 2025,
+  "type": "article",
+  "venue": "IEEE Transactions on Automation Science and Engineering",
+  "all_venues": [
+   "IEEE Transactions on Automation Science and Engineering"
+  ],
+  "doi": "https://doi.org/10.1109/tase.2025.3558473",
+  "cited": 3,
+  "abstract": "In robotic reorientation, achieving certain positions or orientations within a workspace can be difficult due to collisions and interference between objects and the environment. Regrasping is a technology that overcomes limitations on object reorientation using multiple pick-and-place actions. However, constructing a regrasping graph, which consists of predicted intermediate placements, is challenging with only partial observations of unknown objects. To address this challenge, we design a closed-loop placement planning system using single-view RGB-D images. This system seamlessly integrates perception and manipulation processes, capturing RGB-D images for object reconstruction while predicting intermediate placements for constructing regrasping graphs simultaneously. To optimize the regrasping graph construction, we propose a Truncated Signed Distance Function (TSDF)-based placement evaluation algorithm that selects the next-best-placement by estimating the information gain and retention of the placements. Additionally, we adopt a novel data fusion method based on predicted intermediate placements to enhance object reconstruction and TSDF updates, effectively mitigating in-hand errors. Our system surpasses baselines in accuracy and diversity of placement predictions. It demonstrates superior performance in object reconstruction, excelling in quantitative analysis and visualization. Real-world experiments validate the effectiveness of our system in reorientation and reconstruction tasks on real industrial parts, demonstrating its robustness and applicability in practical scenarios. Note to Practitioners\u2014This paper was motivated by the problem of object reorientation in robot assembly tasks in the industrial sector. Robots often struggle to reorient objects to the desired orientation through a single pick-and-place due to workspace limitations. Our solution involves capturing RGB-D images of objects and implementing multiple pick-and-place steps, known as regrasping,"
+ },
+ {
+  "id": "https://openalex.org/W2084796709",
+  "title": "Shape based Learning for Grasping Novel Objects in Cluttered Scenes",
+  "year": 2012,
+  "type": "conference-paper",
+  "venue": "IFAC Proceedings Volumes",
+  "all_venues": [
+   "IFAC Proceedings Volumes"
+  ],
+  "doi": "https://doi.org/10.3182/20120905-3-hr-2030.00176",
+  "cited": 9,
+  "abstract": ""
+ },
+ {
+  "id": "https://openalex.org/W3011427767",
+  "title": "Grasp planning methodology for 3d arbitrary shaped objects",
+  "year": 2009,
+  "type": "dissertation",
+  "venue": "Dialnet (Universidad de la Rioja)",
+  "all_venues": [
+   "Dialnet (Universidad de la Rioja)"
+  ],
+  "doi": null,
+  "cited": 5,
+  "abstract": "Object grasping and manipulation has become an area of great interest in robotics, specially due to the development of dexterous grasping devices like anthropomorphic hands that increase the flexibility and versatility of the robot arms, allowing the grasping and manipulation of a large variety of objects with a single end effector. This thesis tackles several planning problems associated with grasping and manipulation of arbitrary discrete objects, i.e. objects described with a cloud of points or a polygonal mesh.\n The computation of a force closure grasp and a locally optimal grasp is tackled using oriented search procedures based on geometric reasoning in the wrench space. The grasp quality measure considered is the largest perturbation wrench that the grasp can resist independently of the perturbation direction. However, real mechanical hands and grasping devices can hardly assure that the fingers will precisely touch the object at the computed contact points. Independent contact regions (ICRs) such that a finger contact in each ICR ensures a force closure grasp, provide robustness in front of finger positioning errors. This thesis presents an approach to compute ICRs with any number of frictionless or frictional contacts on the surface of any 3D object, assuring a controlled minimum grasp quality. The approach generates the ICRs by growing them around the contact points of a given appropriated starting grasp, like for instance a locally optimal grasp. The approach is also extended to compute the ICRs when several contacts are fixed beforehand. \nThe notion of Non-Graspable Regions (NGRs) is introduced in this work, such that a finger contact in each NGR always produces a non-force closure grasp independently of the exact position of each finger. The ICRs and NGRs are used to efficiently explore the grasp space. The grasp space is constructed using a sampling method that provides samples of force closure or non force closure grasps used to compute ICRs or NGRs, r"
+ },
+ {
+  "id": "https://openalex.org/W4411745344",
+  "title": "Autonomous learning-free grasping and robot-to-robot handover of unknown objects",
+  "year": 2025,
+  "type": "article",
+  "venue": "Autonomous Robots",
+  "all_venues": [
+   "Autonomous Robots"
+  ],
+  "doi": "https://doi.org/10.1007/s10514-025-10201-y",
+  "cited": 7,
+  "abstract": "In this paper, we propose a learning-free approach for an autonomous robotic system to grasp, hand over, and regrasp previously unseen objects. The proposed framework includes two main components: a novel grasping detector to predict grasping poses directly from the point cloud and a reachability-aware handover planner to select the exchange pose and grasping poses for two robots. In the grasping detection stage, multiple superquadrics are first recovered at different positions within the object, representing the local geometric feature of the object. Our algorithm then exploits the tri-symmetry feature of superquadrics and synthesizes a list of antipodal grasps from each recovered superquadric. An evaluation model is designed to assess and quantify the quality of each grasp candidate. In the handover planning stage, the planner first selects grasping candidates that have high scores and a larger number of collision-free partners. Then the exchange location is computed by utilizing two signed distance fields (SDF) which model the reachability space for the pair of two robots. To evaluate the performance of the proposed method, we first run experiments on isolated and packed scenes to corroborate the effectiveness of our grasping detection method. Then the handover experiments are conducted on a dual-arm system with two 7 degrees of freedom (DoF) manipulators. The results indicate that our method shows better performance compared with the state-of-the-art, without the need for large amounts of training."
+ },
+ {
+  "id": "https://openalex.org/W7160309747",
+  "title": "ShapeGrasp: Simultaneous Visuo-Haptic Shape Completion and Grasping for Improved Robot Manipulation",
+  "year": 2026,
+  "type": "preprint",
+  "venue": "arXiv",
+  "all_venues": [
+   "arXiv"
+  ],
+  "doi": "https://doi.org/10.48550/arxiv.2605.02347",
+  "cited": 0,
+  "abstract": "Humans grasp unfamiliar objects by combining an initial visual estimate with tactile and proprioceptive feedback during interaction. We present ShapeGrasp, a robotic implementation of this approach. The proposed method is an iterative grasp-and-complete pipeline that couples implicit surface visuo-haptic shape completion (creation of full 3D shape from partial information) with physics-based grasp planning. From a single RGB-D view, ShapeGrasp infers a complete shape (point cloud or triangular mesh), generates candidate grasps via rigid-body simulation, and executes the best feasible grasp. Each grasp attempt yields additional geometric constraints -- tactile surface contacts and space occupied by the gripper body -- which are fused to update the object shape. Failures trigger pose re-estimation and regrasping using the refined shape. We evaluate ShapeGrasp in the real world using two different robots and grippers. To the best of our knowledge, this is the first approach that updates shape representations following a real-world grasp. We achieved superior results over baselines for both grippers (grasp success rate of 84% with a three-finger gripper and 91% with a two-finger gripper), while improving the 3D shape reconstruction quality in all evaluation metrics used."
+ },
+ {
+  "id": "https://openalex.org/W7214073318",
+  "title": "Vision-Based 6-DoF Grasp Pose Estimation for Robot Cloth Unfolding",
+  "year": 2026,
+  "type": "article",
+  "venue": "IEEE Transactions on Cybernetics",
+  "all_venues": [
+   "IEEE Transactions on Cybernetics",
+   "PubMed",
+   "arXiv",
+   "dCOBISS.SI Digital Repository"
+  ],
+  "doi": "https://doi.org/10.1109/tcyb.2026.3732543",
+  "cited": 0,
+  "abstract": "Cloth manipulation is a challenging task due to the deformable and high-dimensional nature of cloth, which leads to complex interaction dynamics and perceptual ambiguity arising from frequent occlusions of critical visual cues, such as folds, edges, and grasp points. In this work, we tackle cloth unfolding using a regrasping-in-the-air strategy, where one manipulator holds the cloth while the other grasps it at an optimally selected point to unfold it. To this end, we propose center direction regression network (CeDiRNet)-6DoF, a deep learning framework that jointly predicts effective grasp points and the complete 6-DoF grasp pose from the observed cloth configuration. By integrating dense 3-D grasp regression with segmentation and sine-cosine-encoded Euler angles, the proposed method reliably estimates the grasp configuration that maximizes the unfolded cloth area. We extensively evaluated CeDiRNet-6DoF on a bimanual robotic setup within the ICRA 2024 Cloth Competition framework, achieving state-of-the-art performance. An ablation study further validates the benefits of key design components, including joint segmentation, background randomization, and image cropping. These results establish CeDiRNet-6DoF as a robust and versatile foundation for reliable robotic cloth manipulation in unstructured environments."
+ },
+ {
+  "id": "https://openalex.org/W7162128982",
+  "title": "ADDFNet: A Robotic Grasping Depth Map Completion Network Integrating Differential Enhancement Convolution and Hybrid Attention",
+  "year": 2026,
+  "type": "article",
+  "venue": "Actuators",
+  "all_venues": [
+   "Actuators",
+   "DOAJ (DOAJ: Directory of Open Access Journals)",
+   "Preprints.org"
+  ],
+  "doi": "https://doi.org/10.3390/act15060280",
+  "cited": 0,
+  "abstract": "In the field of industrial robotic vision, accurate recognition and localization of transparent objects pose significant challenges. Unlike opaque objects, transparent objects are difficult to distinguish in RGB images, and due to refraction and reflection, their depth information often suffers from large-area missing or erroneous values, leading to failed grasp pose prediction. Therefore, depth completion is crucial for transparent object grasping tasks. However, existing depth completion methods still exhibit obvious limitations. Multi-stage optimization methods, while achieving high accuracy, involve complex pipelines and high computational costs. Single-stage end-to-end networks, when processing sparse edge features of transparent objects that are also contaminated by background interference, are constrained by the receptive field and smoothing effect of conventional convolutions, often resulting in contour blurring and loss of geometric details. Moreover, existing methods still lack sufficient capability in modeling multi-directional gradient variations of transparent objects under complex backgrounds. To address these issues, this paper proposes ADDFNet for transparent object depth completion, achieving synergistic improvement in accuracy and robustness through two key designs: MDAM and CMFR. To tackle the problem of sparse edge features of transparent objects that are easily disturbed by noise, we design the Multi-directional Differential Attention Module (MDAM), which explicitly extracts multi-directional gradient information through multi-branch differential convolution. Within MDAM, we introduce the Detail Enhancement Differential sub-Module (DEDM) and the Dynamic Convolution with Symmetry-enhanced Geometry Attention sub-module (DSCA) to enhance the network\u2019s perception of fine contours and improve global\u2013local synergistic modeling capability. To address insufficient cross-modal information interaction, we introduce the Cross-Modal Feature Refinement (CMFR"
+ },
+ {
+  "id": "https://openalex.org/W4411612163",
+  "title": "Cross-Cloud Chaos: Strategies for Reliability Testing in Hybrid Environments",
+  "year": 2023,
+  "type": "article",
+  "venue": "International Journal of Emerging Trends in Computer Science and Information Technology",
+  "all_venues": [
+   "International Journal of Emerging Trends in Computer Science and Information Technology"
+  ],
+  "doi": "https://doi.org/10.63282/3050-9246.ijetcsit-v4i3p107",
+  "cited": 3,
+  "abstract": "Businesses are depending more and more on the hybrid and multi-cloud infrastructures in the modern connected digital terrain to improve their scalability, flexibility, and their speed. Maintaining system dependability across more various cloud platforms that operate with different architectures, regulations, and these failure modes is a significant problem presented by this sophisticated infrastructure ecosystem. The critical necessity of thorough dependability testing approaches meant for these changing surroundings is investigated in this part of research. It investigates the growing field of chaos engineering as a proactive approach to expose these weaknesses before they materialize in the actual world. The intentional introduction of flaws into distributed systems, chaos testing helps teams to improve resilience by means of stress analysis of service behavior. Additionally discussed are complementary reliability testing techniques like fault injection, latency simulation, and failover validation. While observability solutions provide real-time insights into the health and performance of systems during and post-testing, automation is a key enabler allowing continuous validation of cloud services and integration pipelines. Emphasizing both accomplishments and the unexpected revelations, the article also offers a useful case study showing the use of these strategies in a hybrid cloud setting. This example helps readers to grasp the actual issues and the benefits of extensive chaos testing applications. The article underlines the need of building a culture that supports controlled experimentation, quick failure recovery, and links dependability projects with these corporate continuity goals. For modern companies, the ability to test, monitor, and change becomes not simply a technical but also a strategic demand as cloud systems get more and more complicated."
+ },
+ {
+  "id": "https://openalex.org/W7215102066",
+  "title": "Deep learning-based multi-view perception and adaptive grasp pose correction for cooperative dual-arm fruit harvesting under occlusion",
+  "year": 2026,
+  "type": "article",
+  "venue": "Artificial Intelligence in Agriculture",
+  "all_venues": [
+   "Artificial Intelligence in Agriculture"
+  ],
+  "doi": "https://doi.org/10.1016/j.aiia.2026.09.004",
+  "cited": 0,
+  "abstract": "This study presents a failure-recovery cooperative harvesting pipeline for a dual-arm agricultural robot, where each arm harvests independently and switches to cooperative manipulation only when a single-view grasp on an occluded fruit fails. Such cooperation is necessary because accurate grasp pose inference degrades substantially when target fruits are heavily occluded by surrounding foliage or branches; existing approaches, including explicit 6D pose estimation and shape-completion-based methods, depend on reconstructing geometric information that is often unavailable under heavy occlusion. To address this limitation, the proposed framework, referred to as the Cooperative Active Harvesting Robot Scheme (Co-AHRS), integrates direct grasp pose inference from incomplete point clouds, active multi-view perception, and closed-loop visual servoing. Instead of reconstructing hidden geometry, the framework leverages Contact-GraspNet to generate feasible grasp candidates directly from partial observations. When the initial grasp attempt fails\u2014due to either inaccurate pose inference under heavy occlusion or physical displacement of the target fruit during approach\u2014the opposite arm is reassigned as an auxiliary observer whose upward-facing viewpoint enables closed-loop visual servoing, continuously estimating the 3D positional error between the gripper and the target fruit for real-time pose correction. The Co-AHRS was evaluated through a laboratory implementation and achieved harvest success rates of 89.2% and 78.5% under unoccluded and occluded conditions, respectively. The proposed framework also substantially outperformed frustum-based localization (75.0% and 55.2%) and explicit 6D pose estimation (57.1% and 7.7%). A further evaluation on a second configuration built from two same-model manipulators verified that the two arms harvest in parallel and quantified the occluded condition by a visible surface ratio of 0.549 \u00b1 0.101. These results demonstrate that direct grasp"
+ },
+ {
+  "id": "https://openalex.org/W2225267964",
+  "title": "Building Elastic and Resilient Cloud Applications: Developer's Guide to the Enterprise Library Integration Pack for Windows Azure",
+  "year": 2013,
+  "type": "book",
+  "venue": null,
+  "all_venues": [],
+  "doi": null,
+  "cited": 2,
+  "abstract": "This book demonstrates how you can use the Enterprise Library Integration Pack for Windows Azure in an existing Windows Azure application to enhance the maintainability, manageability, scalability, stability, and extensibility of the application. Windows Azure offers exciting opportunities for developers to build large and complex applications to run in the cloud. Windows Azure enables you to take advantage of a pay-as-you-go billing model for your application infrastructure and on-demand computing resources. The Autoscaling Application Block helps to take advantage of the elastic nature of Windows Azure, by automatically handling changes in the load levels over time and scaling out or throttling accordingly. This will help to meet your SLAs and also reduce the number of manual tasks that your application operator must perform, while staying on budget. The Transient Fault Handling Application Block provides a set of reusable components for adding detection strategies and sophisticated retry logic into your Windows Azure applications using SQL Azure, Windows Azure Storage, Service Bus, and Caching Service. This makes your Windows Azure application more robust and resilient to transient faults, which improves overall application stability. Benefit from the autoscaling and transient fault capabilities, spend more time focusing on your business logic and spend less time on the plumbing. The Enterprise Library Integration Pack for Windows Azure will do the heavy lifting for you! This guide helps you to quickly grasp what the Enterprise Library Integration Pack for Windows Azure can do for you, presents examples that show it in action, and makes it easier for you to start experimenting with these new application blocks. The book is intended for any architect, developer, or information technology (IT) professional who designs, builds, or operates applications and services that are appropriate for the cloud and who wants to learn how to realize the benefits of using Enterpr"
+ },
+ {
+  "id": "https://openalex.org/W7214730801",
+  "title": "Context-Aware Predictive Self-Healing Test Automation Using Failure-Causality Analysis for IoT-Enabled Cloud Robotic Systems",
+  "year": 2026,
+  "type": "article",
+  "venue": "International Journal of Innovative Research in Technology",
+  "all_venues": [
+   "International Journal of Innovative Research in Technology"
+  ],
+  "doi": "https://doi.org/10.64643/ijirt.209029-459",
+  "cited": 0,
+  "abstract": "Robots, sensors, edge devices, machine-learning components, communication protocols, APIs, and cloud back-ends all sit inside a modern IoT-enabled cloud robotic system, and that mix is exactly what makes automated testing harder here than for an ordinary web or desktop application. When a test fails, the reason is often nothing to do with a code defect at all a dropped packet, a slow network hop, a jittery sensor reading, a broken MQTT session, a slow API response, or a cloud service that is briefly unreachable can all produce the same red mark on a test report. Treating every one of those red marks as a confirmed bug leads to false alarms, wasted reruns, sluggish CI/CD pipelines, and hours of manual triage that didn't need to happen. To deal with this, the paper puts forward CAPS-TA short for Context-Aware Predictive Self-Healing Test Automation a framework built around one idea: look at the circumstances surrounding a failure before deciding what to do about it. It pulls in live signals from Raspberry Pi or Arduino hardware, IoT communication channels, APIs, cloud endpoints, test logs, and the outcomes of past runs, then runs a lightweight causal model over that evidence to judge what probably caused the failure, whether the problem is likely to pass on its own, and which fix makes sense. From there, a decision layer picks among several options retrying under controlled conditions, re-establishing the communication link, shifting execution to the edge, waiting and rerunning later, or simply flagging a human rather than defaulting to one fixed behaviour. What sets this apart from a plain retry-until-it-passes strategy is that the diagnosis is linked directly to how much the next action would cost and whether it's actually appropriate. The remainder of the paper walks through the architecture, how information flows through it, the recovery algorithm, metrics for judging performance, a plan for injecting faults on purpose, and a CI/CD experiment design meant to be re"
+ },
+ {
+  "id": "https://openalex.org/W2050718911",
+  "title": "Influence of contact types and uncertainties in the computation of Independent Contact Regions",
+  "year": 2011,
+  "type": "conference-paper",
+  "venue": "Proceedings - IEEE International Conference on Robotics and Automation/Proceedings",
+  "all_venues": [
+   "Proceedings - IEEE International Conference on Robotics and Automation/Proceedings",
+   "UPCommons institutional repository (Universitat Polit\u00e8cnica de Catalunya)",
+   "elib (German Aerospace Center)"
+  ],
+  "doi": "https://doi.org/10.1109/icra.2011.5980334",
+  "cited": 17,
+  "abstract": "Independent Contact Regions provide robustness in front of finger positioning errors during an object grasping. However, different sources of uncertainty may be present like, for instance, the friction model used in grasp planning, indetermination of the friction coefficients, and errors in the model of the object that affect the positions of the boundary points as well as the direction normal to the object surface. These sources have not been previously considered in the computation of the Independent Contact Regions. This paper discusses how to take into account these factors when computing the Independent Contact Regions for discretized objects, i.e. objects described with a cloud or a mesh of points. The considerations provided allow a more robust result for application in grasp synthesis and regrasp planning."
+ },
+ {
+  "id": "https://openalex.org/W4388505466",
+  "title": "Learning to Predict Diverse Stable Placements for Extrinsic Manipulation on a Support Plane",
+  "year": 2023,
+  "type": "article",
+  "venue": "IEEE Transactions on Cognitive and Developmental Systems",
+  "all_venues": [
+   "IEEE Transactions on Cognitive and Developmental Systems",
+   "arXiv"
+  ],
+  "doi": "https://doi.org/10.1109/tcds.2023.3330989",
+  "cited": 9,
+  "abstract": "Extrinsic manipulation, a technique that enables robots to leverage extrinsic resources for object manipulation, presents practical yet challenging scenarios. Particularly in the context of extrinsic manipulation on a supporting plane, regrasping becomes essential for achieving the desired final object poses. This process involves sequential operation steps and stable placements of objects, which provide grasp space for the robot. To address this challenge, we focus on predicting diverse placements of objects on the plane using deep neural networks. A framework that comprises orientation generation, placement refinement, and placement discrimination stages is proposed, leveraging point clouds to obtain precise and diverse stable placements. To facilitate training, a large-scale dataset is constructed, encompassing stable object placements and contact information between objects. Through extensive experiments, our approach is demonstrated to outperform the start-of-the-art, achieving an accuracy rate of 90.4% and a diversity rate of 81.3% in predicted placements. Furthermore, we validate the effectiveness of our approach through real-robot experiments, demonstrating its capability to compute sequential pick-and-place steps based on the predicted placements for regrasping objects to goal poses that are not readily attainable within a single step. Videos and dataset are available at https://sites.google.com/view/pmvlr2022/."
+ },
+ {
+  "id": "https://openalex.org/W7208836925",
+  "title": "Vision-guided robotic sorting and packing of stacked strawberries",
+  "year": 2026,
+  "type": "article",
+  "venue": "Engineering Applications of Artificial Intelligence",
+  "all_venues": [
+   "Engineering Applications of Artificial Intelligence"
+  ],
+  "doi": "https://doi.org/10.1016/j.engappai.2026.116202",
+  "cited": 0,
+  "abstract": ""
+ },
+ {
+  "id": "https://openalex.org/W4405786852",
+  "title": "Haptic Contour Following with the Smart Suction Cup",
+  "year": 2024,
+  "type": "conference-paper",
+  "venue": "IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS)",
+  "all_venues": [
+   "IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS)"
+  ],
+  "doi": "https://doi.org/10.1109/iros58592.2024.10802260",
+  "cited": 3,
+  "abstract": "The Smart Suction Cup is a tactile sensing and gripping system designed to enhance pick-and-place operations in industrial settings. While previous research has primarily focused on utilizing this technology for haptic search in cases of initial grasp failure, this study introduces a novel application: following contours. This function is already established as an important function for object recognition and grasp planning \u2013 substantiated by numerous works using other tactile sensors. Here, we explore contour following for a flow-based tactile sensor because it is not susceptible to visual occlusions nor tactile sensor wear. Experimental validation demonstrates the Smart Suction Cup\u2019s ability to track edges at different speeds and navigate various planar contours, showcasing rapid and robust tracking of edges. Notably, the Smart Suction Cup can reliably operate at a speed of 3 cm/s. This is one step towards the adoption of the Smart Suction Cup for real-world applications."
+ },
+ {
+  "id": "https://openalex.org/W4403067101",
+  "title": "Analysis of a Finite Retrial Queuing System with Orbital Search using Generalised Inverses",
+  "year": 2024,
+  "type": "article",
+  "venue": "International Journal of Mathematics in Operational Research",
+  "all_venues": [
+   "International Journal of Mathematics in Operational Research"
+  ],
+  "doi": "https://doi.org/10.1504/ijmor.2026.153576",
+  "cited": 1,
+  "abstract": "A simple, efficient, numerically stable algorithm to the analysis of a M/M/1/3/3 retrial queue with orbital search is given in terms of group generalised inverses. The interarrival time and service time are two different exponential distributions. There are three sources, each source generate primary customers. The primary arrivals first check whether the server is idle. If the server is idle, he enters the service station. Otherwise, he enters the orbit and retries, the inter retrial times follows negative exponential distribution. After being serviced, the customer returns to the source. Also, after completing service no one competing for service, with probability p, the server carries search for customers in the orbit and instantly picks up a customer, if available, directly from the orbit. Such a queue is called retrial queue with orbital search. Using the algorithm developed in Kalyanaraman and Raman (2010), the stationary distribution and mean first passage time distributions are obtained. Some operating chracteristics are calculated. Some particular models are also given."
+ },
+ {
+  "id": "https://openalex.org/W4289717637",
+  "title": "Obtaining an Object\u2019s 3D Model Using Dual-Arm Robotic Manipulation and Stationary Depth Sensing",
+  "year": 2022,
+  "type": "article",
+  "venue": "IEEE Transactions on Automation Science and Engineering",
+  "all_venues": [
+   "IEEE Transactions on Automation Science and Engineering"
+  ],
+  "doi": "https://doi.org/10.1109/tase.2022.3193691",
+  "cited": 16,
+  "abstract": "When humans want to understand an object\u2019s 3D shape, they watch the object from different viewpoints. Changing the viewpoint is either performed actively, i.e., moving eye sights or the human head, or passively, i.e., holding and reposing the object. Inspired by the humans\u2019 passive policy, we propose a method to plan the motion for a dual-arm robot to hold and repose an object, capture multiple views using a stationary depth sensor mounted on the robot head, and obtain the object\u2019s 3D shape from the multiple views. Primarily, we develop algorithms to determine the Next Best Configuration (NBC) for observation and Next Best Regrasp/Grasp (NBR/G) poses while considering elements like the confidence of captured partial point clouds, robotic manipulability, robotic motion distances, and sensing ranges. We study the necessity and influence of these elements on the time costs and surface coverage quality in the experimental section using several representative objects. The results show that the elements play essential roles in supporting specific actions or suppressing certain costs. They help to secure efficient robot motion and satisfactory 3D shape recovery quality. Note to Practitioners\u2014This paper is motivated by the difficulties in using commercial 3D scanners. A commercial 3D scanner set usually comprises a scanning sensor, a rotating table, and editing software. To scan the 3D shape of an object, a human needs to place the object on the rotating table with different poses, let the scanner obtain several partial point clouds, and use the editing software to merge them into a final model. The human must carefully design the different poses by considering both the object\u2019s self obstructions and stable placements, which is tiring and difficult to be applied to large-scale tasks like building 3D shape databases containing many objects. On the other hand, although several robotic solutions exist for automatic scanning, they either use an eye-in-hand scanner to scan a sta"
+ },
+ {
+  "id": "https://openalex.org/W2107353469",
+  "title": "Inchworm robot grippers in clothes manipulation \u2014 optimizing the tracing algorithm",
+  "year": 2007,
+  "type": "conference-paper",
+  "venue": "International Conference on Intelligent and Advanced Systems",
+  "all_venues": [
+   "International Conference on Intelligent and Advanced Systems"
+  ],
+  "doi": "https://doi.org/10.1109/icias.2007.4658545",
+  "cited": 17,
+  "abstract": "Unlike factory robots that handle rigid objects most of the time, home service robots need to be able to handle soft objects like clothes, rubber, paper etc. Dexterous manipulation is important when dealing with these deformable objects. For example, in clothes manipulation, it is important for the robot to recognize the shape of the clothes to identify it before sorting or folding it. In order to do that, the robot must first reveal the original state of the clothes which can be done by spreading it. Procedure for clothes spreading for any clothes will always involve grasping of two correct corners before the item is spread. Finding a corner of the clothes can be done by using image processing. The second corner is relatively harder to find because it has to be a corner next to the first corner and not appose it. Edge tracing method ensures the corner found to be a corner next to the first corner. One difficulty during edge tracing of clothes by a robot is to make it trace smoothly and fast without dropping the clothes in the process. The problem is how to retrieve or regrasp the clothes when it is in danger of slipping away from the gripper. This task is difficult due to the fact that deformable objects are sensitive to contact forces. One solution to this problem is to design a gripper that can trace without having to fear for the clothes to slip away. The usage of inchworm type grippers is proposed. Two sets of grippers will allow the robot to trace the clothes more freely because either one gripper will always be holding the clothes. This paper discusses the optimization of the parameters for edge tracing using the inchworm type grippers for towel spreading through experiment."
+ },
+ {
+  "id": "https://openalex.org/W7222969959",
+  "title": "DefFlow: Goal-Conditioned Deformable Object Manipulation using 3D Point Flows",
+  "year": 2026,
+  "type": "preprint",
+  "venue": "arXiv",
+  "all_venues": [
+   "arXiv"
+  ],
+  "doi": "https://doi.org/10.48550/arxiv.2610.22827",
+  "cited": 2,
+  "abstract": "Manipulating deformable objects toward desired 3D configurations is a fundamental capability for robots operating in unstructured physical environments. However, as the range of possible initial and target configurations grows, goal-conditioned deformable manipulation requires a robot to infer increasingly diverse manipulation behaviors in addition to precise continuous actions. We introduce DefFlow, a framework for goal-conditioned manipulation of deformable objects toward a broad range of 3D configurations. DefFlow learns from demonstrations by jointly predicting the goal-conditioned 3D point flow of the robot and deformable object. We show that this formulation better captures both the manipulation decisions, such as when and where to grasp, release, or re-grasp, and the precise continuous motions required for goal reaching, rather than predicting only the robot flow. Across rope, granular-media, and cloth manipulation settings with diverse initial and target configurations, DefFlow substantially outperforms goal-conditioned action-prediction and robot-flow-only baselines on success rates and goal-distance metrics. We further demonstrate deployment of our framework on a real robot using real point-cloud observations and unseen goal configurations."
+ },
+ {
+  "id": "https://openalex.org/W7135040342",
+  "title": "Learning Bimanual Cloth Manipulation with Vision-based Tactile Sensing via Single Robotic Arm",
+  "year": 2026,
+  "type": "preprint",
+  "venue": "arXiv",
+  "all_venues": [
+   "arXiv"
+  ],
+  "doi": "https://doi.org/10.48550/arxiv.2603.10609",
+  "cited": 2,
+  "abstract": "Robotic cloth manipulation remains challenging due to the high-dimensional state space of fabrics, their deformable nature, and frequent occlusions that limit vision-based sensing. Although dual-arm systems can mitigate some of these issues, they increase hardware and control complexity. This paper presents Touch G.O.G., a compact vision-based tactile gripper and perception/control framework for single-arm bimanual cloth manipulation. The proposed framework combines three key components: (1) a novel gripper design and control strategy for in-gripper cloth sliding with a single robot arm, (2) a Vision Foundation Model-backboned Vision Transformer pipeline for cloth part classification (PC-Net) and edge pose estimation (PE-Net) using real and synthetic tactile images, and (3) an encoder-decoder synthetic data generator (SD-Net) that reduces manual annotation by producing high-fidelity tactile images. Experiments show 96% accuracy in distinguishing edges, corners, interior regions, and grasp failures, together with sub-millimeter edge localization and 4.5\u00b0 orientation error. Real-world results demonstrate reliable cloth unfolding, even for crumpled fabrics, using only a single robotic arm. These results highlight Touch G.O.G. as a compact and cost-effective solution for deformable object manipulation."
+ },
+ {
+  "id": "https://openalex.org/W118751449",
+  "title": "Toward Autonoumous Visual-tactile Exploration and Manipulation",
+  "year": 2013,
+  "type": "article",
+  "venue": "PUB \u2013 Publications at Bielefeld University (Bielefeld University)",
+  "all_venues": [
+   "PUB \u2013 Publications at Bielefeld University (Bielefeld University)",
+   "Publikationen an der Universit\u00e4t Bielefeld (Universit\u00e4t Bielefeld)"
+  ],
+  "doi": null,
+  "cited": 0,
+  "abstract": "The sense of touch allows humans and higher animals to perform coordinated and efficient interactions within their environment. In last years, the resolution and sensitivity of tactile sensors only sufficed for basic force feedback during blind grasping [1]. However, tactile sensor arrays providing high spatial and temporal resolution as well as high sensitivity [2], [5] emerged recently. We argue, that successful dexterous manipulation strongly depends on tight feedback loops integrating visual and tactile feedback. Due to the lack of appropriate tactile sensor devices, research so far focused mainly on planning-based approaches using few or no feedback at all. However, the advent of new tactile sensor devices asks for new control strategies to exploit this important and valuable sensory channel for grasping and manipulation tasks. In our work, we implemented a control framework to realize a whole set of tactile and visual servoing tasks. This includes such simple tasks like tracking a touched object, maintaining both contact location and contact force, as well as more elaborate tasks like tracking an object\u2019s pose, tactile object exploration, or in-hand manipulation. Aiming to handle unknown objects, all control primitives make as parsimonious assumptions about available prior knowledge as possible: Neither the object properties (shape, weight) nor contact properties (friction coefficients, softness) are assumed to be available. As an example application we consider in-hand manipulation of an unknown object, emphasizing coordinated manipulation motions of all fingers and surface exploration of a single finger for regrasping. In previous work [3] we have shown in-hand manipulation in physics simulation only. The present paper extends this work to real-world experiments using 16\u00d716 tactile sensor arrays as large fingertips mounted on two KUKA LWR arms (see Fig. 1). In the first group of experiments, we demonstrate the following tasks: 1) contact point tracking, 2) t"
+ },
+ {
+  "id": "https://openalex.org/W7165778694",
+  "title": "EMSL-Computing/CoreMS-Orchestrator: CoreMS Orchestrator version 0.1.0",
+  "year": 2026,
+  "type": "software",
+  "venue": "Zenodo (CERN European Organization for Nuclear Research)",
+  "all_venues": [
+   "Zenodo (CERN European Organization for Nuclear Research)"
+  ],
+  "doi": "https://doi.org/10.5281/zenodo.20821746",
+  "cited": 0,
+  "abstract": "This is the initial release of the CoreMS Orchestrator. At this time, it supports Direct Infusion workflows only. Support for LC\u2011MS and additional capabilities will be introduced in upcoming releases. Release Notes v0.1.0 \u2014 Initial Release (2026-06-23) First public release of CoreMS Orchestrator. Direct Infusion FT-ICR MS Workflow Four-step processing pipeline: Import \u2192 Calibrate \u2192 Search \u2192 Export Bruker SolarIX (.d) and Thermo Scientific (.raw) file support Configurable noise thresholding (log, minima, S/N, relative, absolute) Reference-mass m/z domain calibration with polynomial regression (1st\u20133rd order) Bayesian-scored molecular formula assignment with full periodic table element support Multi-format export: CSV, HDF5, Excel (.xlsx) LC-MS DDA Workflow with Molecular Networking Persistent-homology peak picking for mass feature detection Automated MS1/MS2 spectral association (centroid and profile mode auto-detection) Molecular formula search on LC-MS mass features (SearchMolecularFormulasLC) Element-based mass feature filtering (e.g. Fe for siderophore discovery) FlashEntropy spectral library construction from MSP files Molecular networking: open search and neutral loss search types Entropy and cosine similarity matrices with greedy modularity clustering Interactive HTML network visualizations and edge list/matrix export Embedded AI Agent Conversational LLM agent with real-time access to live spectral state Six local GUI tools: gui_get_state, gui_run_import, gui_run_calibrate, gui_run_search, gui_run_export, gui_run_lcms Remote MCP server integration for database queries, workflow submission, and object storage Compatible with any OpenAI-compatible LLM endpoint (GPT, Claude, Grok, o-series) Automatic retry with exponential backoff on transient API failures Structured concurrency bridge (Qt signals \u2194 asyncio \u2194 anyio/MCP) Built-in JWT token generator for authenticated MCP server operations Desktop GUI PySide6 (Qt 6) responsive UI with non-blocking QThread workers L"
+ },
+ {
+  "id": "https://openalex.org/W7241580362",
+  "title": "Nitya Soochna: an open-source daily newspaper clipping service for institutions",
+  "year": 2026,
+  "type": "software",
+  "venue": "Zenodo (CERN European Organization for Nuclear Research)",
+  "all_venues": [
+   "Zenodo (CERN European Organization for Nuclear Research)"
+  ],
+  "doi": "https://doi.org/10.5281/zenodo.24676046",
+  "cited": 0,
+  "abstract": "Nitya Soochna v1.0.0 \u2014 first public release First open-source release of the daily newspaper clipping service that has run at the Central Library, CSJM University, Kanpur since 2025. Internal builds 2.0\u20132.3 preceded it in production; this release corresponds to internal build 2.3.9 and the numbering restarts at 1.0.0 for the public. Highlights Any institution, any newspaper. Newspapers & access page: switch titles on/off, choose the city edition by pasting a page URL, pick an access model (open pages / institutional login stored with DPAPI / browser session), add any other newspaper by URL pattern; subscription expiry reminders and same-morning alerts. Built-in readers for Dainik Jagran, Hindustan, Amar Ujala, Amrit Vichar, Inext and Hindustan Times (HT Media platform). Three-stage clipping: publisher article map \u2192 YOLOv8 layout model \u2192 keyword-anchored crop (no training data needed) \u2192 whole page only as a last resort. Self-installing: Install.bat downloads Python, Tesseract and the VC++ runtime if missing, imports an earlier installation, registers a hidden background service, asks for the port if 3000 is taken, and leaves other software on the machine alone. One-click updater (ApplyUpdate.bat) for existing installations. Server-grade: runs as SYSTEM, finds the Firefox session of any user on the machine, re-reads cookies without a restart, automatic 3-day catch-up, retry of failed e-mails. Hindi + English OCR, searchable archive, screen-reader-friendly dashboard and PDF. Known limitations Windows only (DPAPI, scheduled task). A Linux service is planned. Hindi display type in headlines is OCR'd less reliably than body text. A failed e-mail currently re-scans the papers on retry; a re-send of the finished report is planned for the next release. Install Download NityaSoochna_v1.0.0_release.zip below, extract it into a permanent folder and run Install.bat as administrator. Existing installations: extract over the installation folder and run Install.bat again (data is k"
+ },
+ {
+  "id": "https://openalex.org/W2401810710",
+  "title": "Traction with snare during endoscopic submucosal dissection of a gastrointestinal stromal tumor in the gastric fundus",
+  "year": 2016,
+  "type": "article",
+  "venue": "Endoscopy",
+  "all_venues": [
+   "Endoscopy",
+   "PubMed"
+  ],
+  "doi": "https://doi.org/10.1055/s-0042-105644",
+  "cited": 5,
+  "abstract": "A clear view is necessary for safe and effective endoscopic submucosal dissection (ESD) [ 1 ]. Recently, the dental floss and endoclip method has been reported to improve visualization of the submucosal layer [ 2 ]. However, the dental floss may injure the surrounding tissue by mechanical cutting. Second, the anchorage of the target lesions can sometimes be easily dislodged. Third, conventional endoclips allow only one opportunity to grasp the tissue, and thus a new endoclip would be needed when anchoring was dislodged or inappropriately applied, which would waste time. To overcome these issues, we have designed a novel method, using a snare to help provide traction during ESD of a gastrointestinal stromal tumor (GIST) in the gastric fundus. A 64-year-old woman presented to our hospital with chronic persistent upper abdominal pain for 1 year. Esophagogastroduodenoscopy showed a submucosal tumor at the anterior wall of the gastric fundus near the greater curvature ([ Fig. 1 a ]). Endoscopic ultrasonography revealed a hypoechoic mass about 1.5 \u00d7 1.6 cm in size located in the submucosal layer ([ Fig. 1 b ]). No extraluminal growth was identified on abdominal enhanced computed tomography (CT) ([ Fig. 1 c ]). A commercially available snare with a lockable handle (SD-230U-20; Olympus, Tokyo, Japan) was tightened around the endoscope (GIF-260Z; Olympus) behind the distal edge of the attached transparent hood before insertion ([ Fig. 2 a ], [ Fig. 2 b ]). After the tumor had been reached, a hemostatic forceps (FD-410LR; Olympus) was used to nip the top of the lesion. This provided a guide over which the snare was led to grasp the submucosal tumor ([ Fig. 3 a ]). This facilitated anchorage of the target lesion at a single point, at which a more uniform and firmer traction force could be applied ([ Fig. 3 b ]). The forceps were removed after the submucosal tumor had been grasped. Thus the angle of the grasped lesion could be precisely adjusted in any direction as needed for a"
+ },
+ {
+  "id": "https://openalex.org/W7163024667",
+  "title": "Integrated RGB\u2013D Perception for Clamp-Type Autonomous Forklifts: Patch-Median Depth Sampling, AND-Gate Grouping, and PTZ-Based Semantic Verification",
+  "year": 2026,
+  "type": "article",
+  "venue": "IEEE Access",
+  "all_venues": [
+   "DOAJ (DOAJ: Directory of Open Access Journals)",
+   "IEEE Access"
+  ],
+  "doi": "https://doi.org/10.1109/access.2026.3697748",
+  "cited": 0,
+  "abstract": "Clamp-type robots grasp boxes by pressing their lateral surfaces without pallets, requiring the perception system to simultaneously deliver six control-ready outputs before every pick-and-place cycle: metric dimensions (P1), 3D position and standoff distance (P2), yaw angle (P3), stacking tier count and product homogeneity (P4), group composition (P5), and placement safety (P6). No existing method jointly provides all six. This paper introduces an integrated RGB\u2013D perception framework that resolves P1\u2013P6 in a single pipeline. Contribution C1 proposes a mask-aware patch-median depth strategy. Because clamp operations keep the box front face nearly orthogonal to the camera, depth across the face is observed as an approximately constant plane, enabling robust depth estimation without RANSAC plane fitting. Inward retry and vertical-kernel fallback mechanisms address the boundary depth bleeding and missing-value problems inherent in time-of-flight sensors. All metric geometry (P1\u2013P3) is derived from a shared set of front-face mask primitives, guaranteeing geometric consistency, and a four-condition AND-gate grouping algorithm infers stacking structure (P4\u2013P5) while diagnosing failures through four explicit rejection codes. Contribution C2 combines RANSAC-based floor modeling with row-wise depth profiling for placement-safety assessment (P6), and employs a PTZ active-alignment loop to perform barcode decoding, OCR with Levenshtein correction, and handling-mark recognition at distances beyond the reach of static cameras. Experiments on three box types at operating distances of 2.0\u20133.0 m yield an overall mean relative dimension error (rMAE) of 0.85\u20131.18% and a yaw mean absolute error (MAE) of 1.21\u00b0. Placement safety assessment achieves 98.46% accuracy over 65 cases; ablation studies, parameter sensitivity analysis across six thresholds, and environmental robustness evaluation under varying illumination confirm the indispensability and stable operating range of each pipeline"
+ },
+ {
+  "id": "https://openalex.org/W3093678301",
+  "title": "Functional Autonomy Techniques for Manipulation in Uncertain Environments",
+  "year": 2020,
+  "type": "dissertation",
+  "venue": "CaltechTHESIS (California Institute of Technology)",
+  "all_venues": [
+   "Caltech Library",
+   "CaltechTHESIS (California Institute of Technology)"
+  ],
+  "doi": "https://doi.org/10.7907/0kgt-yg76",
+  "cited": 0,
+  "abstract": "As robotic platforms are put to work in an ever more diverse array of environments, their ability to deploy visuomotor capabilities without supervision is complicated by the potential for unforeseen operating conditions. This is a particular challenge within the domain of manipulation, where significant geometric, semantic, and kinetic understanding across the space of possible manipulands is necessary to allow effective interaction. To facilitate adoption of robotic platforms in such environments, this work investigates the application of functional, or behavior level, autonomy to the task of manipulation in uncertain environments. Three functional autonomy techniques are presented to address subproblems within the domain. The task of reactive selection between a set of actions that incur a probabilistic cost to advance the same goal metric in the presence of an operator action preference is formulated as the Obedient Multi-Armed Bandit (OMAB) problem, under the purview of Reinforcement Learning. A policy for the problem is presented and evaluated against a novel performance metric, disappointment (analogous to prototypical MAB's regret), in comparison to adaptations of existing MAB policies. This is posed for both stationary and non-stationary cost distributions, within the context of two example planetary exploration applications of multi-modal mobility, and surface excavation. Second, a computational model that derives semantic meaning from the outcome of manipulation tasks is developed, which leverages physics simulation and clustering to learn symbolic failure modes. A deep network extracts visual signatures for each mode that may then guide failure recovery. The model is demonstrated through application to the archetypal manipulation task of placing objects into a container, as well as stacking of cuboids, and evaluated against both synthetic verification sets and real depth images. Third, an approach is presented for visual estimation of the minimum magnitud"
+ },
+ {
+  "id": "https://openalex.org/W7214525104",
+  "title": "RAILS: The Graph Is Deterministic, Even When the Nodes Are Not",
+  "year": 2026,
+  "type": "report",
+  "venue": "Zenodo (CERN European Organization for Nuclear Research)",
+  "all_venues": [
+   "Zenodo (CERN European Organization for Nuclear Research)"
+  ],
+  "doi": "https://doi.org/10.5281/zenodo.23001059",
+  "cited": 1,
+  "abstract": "The reliability problem with enterprise AI agents is usually misdiagnosed. The instinct is to blame the model: it is stochastic, so the agent is unpredictable. But the unpredictability that blocks production is rarely the model picking a slightly different word; it is the agent taking a different path, calling a tool it should not have, looping without end, or producing an output a downstream system cannot consume. That is a property of how the agent is orchestrated, not of the model's sampling. We describe RAILS (Reliable Agent Execution via Layered State-machines), the execution architecture of FlowX.AI's Agent Builder, and argue a thesis in the spirit of containment engineering: a workflow can be deterministic even when its nodes are not. Agent Builder defines an agent as an explicit graph of typed nodes and edges, compiles it by topological sort into a LangGraph state machine of parallel execution phases, and runs it phase by phase with checkpointed, resumable state. Control flow is deterministic by construction: a Condition node branches on a Python expression, an Orchestrator routes via structured output into a fixed set of branches, an Aggregator merges parallel results by declared rules. The stochastic model is confined to specific node types, wrapped by middleware that caps calls, retries, falls back, and times out, and bracketed by guardrail and privacy nodes. The result is that the parts of the system that must be predictable, the control flow, the I/O contracts, the side effects, are predictable, while generation is placed deliberately and observed. We present the compilation pipeline, a determinism gradient over the full catalog of thirty-eight node types across eight categories, the containment middleware, the multi-agent patterns, and an illustrative regulated claims workflow, and we show why determinism is an architectural property to be engineered, not a model property to be hoped for."
+ },
+ {
+  "id": "https://openalex.org/W1869933089",
+  "title": "Role of P2P in complex disconnected networks: applications to mobile e-business and enterprise computing",
+  "year": 2004,
+  "type": "conference-abstract",
+  "venue": "International Conference on Peer-to-Peer Computing",
+  "all_venues": [
+   "International Conference on Peer-to-Peer Computing"
+  ],
+  "doi": "https://doi.org/10.1109/ptp.2003.1231497",
+  "cited": 1,
+  "abstract": "With the tremendous advances in hand-held computing and communication capabilities, rapid proliferation of mobile computing environments, and decreasing device costs, we are seeing a growth in mobile e-business in various consumer and business markets. The trend is also picking up in large enterprises where dependency on mobile e-business environments has become routine for thousands of employees conducting daily business activities. For such a large collection of users, new reliable methods of search-find-obtain-transact (SPOT) have to be devised that are decentralized and self-managing. We present the grand challenges involved in designing and implementing reliable and transparent e-business applications in a decentralized and autonomous fashion that can handle business-critical applications in enterprises and virtual organizations. We present a novel architecture and framework for end-to-end mobile e-business applications based on concepts from P2P, dynamic socio-economic networks (overlays) and resource allocation from grid computing. The architecture takes into consideration disconnection, application context, synchronization, transactions and self-managing failure recovery modes to provide mobile users with seamless and transparent access to data and resources when needed. In addition, the mechanisms designed consider decentralized resource management for providing data availability and fast access. In our architecture, we consider a business process design based on state-machines and failure event management to handle disconnection, resource limitations and failures in open dynamic networks. We consider simple cost-based P2P networks as the underlying framework for connecting millions of mobile devices to thousands computational servers. A first-version of this system was designed, implemented and deployed a network of mobile clients using open Web-services standards."
+ },
+ {
+  "id": "https://openalex.org/W7236672294",
+  "title": "Observability-Driven Performance Testing and Reliability Validation for High-Volume Distribution Center System Migrations",
+  "year": 2024,
+  "type": "article",
+  "venue": "International Journal of Engineering & Extended Technologies Research",
+  "all_venues": [
+   "International Journal of Engineering & Extended Technologies Research"
+  ],
+  "doi": "https://doi.org/10.15662/ijeetr.2024.0602022",
+  "cited": 8,
+  "abstract": "The modernization of high-volume distribution center systems introduces significant challenges in maintaining operational performance, transaction consistency, and service reliability during migration from legacy platforms to distributed, cloud-native architectures. Distribution center environments depend on interconnected warehouse management systems, inventory services, order fulfillment applications, material handling equipment, and enterprise integration platforms that must operate continuously under fluctuating transaction volumes. Conventional performance testing approaches often emphasize isolated response-time measurements and predefined workload simulations, providing limited visibility into complex service dependencies and runtime behavior. This article presents a generalized observability-driven framework for performance testing and reliability validation during large-scale distribution center system migrations. The proposed approach integrates distributed tracing, application metrics, centralized logging, workload modeling, and continuous performance monitoring to establish comprehensive visibility across application and infrastructure layers. It examines techniques for simulating high-volume operational scenarios, identifying performance bottlenecks, evaluating transaction throughput, and validating system resilience under peak processing conditions. Furthermore, the framework incorporates service-level objectives, dependency-aware performance analysis, automated anomaly detection, and failure recovery verification to support evidence-based migration readiness assessments. Particular emphasis is placed on correlating application performance indicators with operational workflows such as inventory synchronization, order allocation, picking, packing, shipping, and warehouse automation. By integrating observability into performance engineering and migration validation processes, the proposed framework aims to improve bottleneck identification, strengthen op"
+ },
+ {
+  "id": "https://openalex.org/W4413348867",
+  "title": "Cholangioscope combined with biliary forceps: a novel double-endoscope traction method for rectal endoscopic submucosal dissection",
+  "year": 2025,
+  "type": "article",
+  "venue": "Endoscopy",
+  "all_venues": [
+   "Endoscopy",
+   "PubMed",
+   "PubMed Central"
+  ],
+  "doi": "https://doi.org/10.1055/a-2663-8549",
+  "cited": 1,
+  "abstract": "Endoscopic submucosal dissection (ESD) is a technically challenging procedure [ 1 ]. Inadequate visualization of submucosal tissue planes is one of the major technical challenges. Recently, traction devices to facilitate ESD procedures have attracted an increasing interest [ 2 ] [ 3 ]. Nevertheless, many traction methods are constrained by a fixed traction direction and force. Herein, we report a novel traction method\u2014cholangioscope ([ Fig. 1 ] a ) combined with biliary forceps ([ Fig. 1 ] b ), which can flexibly adjust the traction direction and force. Fig. 1 The traction device used in the ESD procedure: a cholangioscope and b biliary forceps. A 69-year-old man presented with a 20 \u00d7 28-mm laterally spreading tumor in the rectum ([ Fig. 2 ] a ), and ESD was conducted ([ Video 1 ]). Initially, a circumferential mucosal incision was made using a DualKnife (Anrei, Hangzhou, China) ([ Fig. 2 ] b ). The cholangioscope (Leinzett, Hangzhou, China) was subsequently used to intubate the rectum and reach the lesion site, after which biliary forceps (Leinzett, Hangzhou, China) were inserted into the cholangioscope through the biopsy channel. During dissection, the proximal edge of the mucosal flap was grasped by biliary forceps, and then, the cholangioscope was adjusted to apply traction to the dissection plane ([ Fig. 2 ] c ). The biliary forceps can regrasp the flap and change the traction direction and force by adjusting the cholangioscope to improve visualization of the submucosal plane and enhance exposure of the submucosal tissue ([ Fig. 2 ] d ). Finally, the submucosal dissection was safely completed without any adverse events. The defect after dissection ([ Fig. 2 ] e ) was closed by the use of through-the-scope clips. The total time of complete en bloc resection was 25 minutes. Histopathology revealed an adenoma with a negative margin ([ Fig. 2 ] f ). In conclusion, cholangioscope combined with biliary forceps can provide adequate visualization of the submucosa durin"
+ },
+ {
+  "id": "https://openalex.org/W7155690000",
+  "title": "Forgetting Is All You Need \u2014 The 1000-Turn Proof (JLC v2 evidence pack)",
+  "year": 2026,
+  "type": "preprint",
+  "venue": "Zenodo (CERN European Organization for Nuclear Research)",
+  "all_venues": [
+   "Zenodo (CERN European Organization for Nuclear Research)"
+  ],
+  "doi": "https://doi.org/10.5281/zenodo.19776257",
+  "cited": 1,
+  "abstract": "Code: https://github.com/jarvis-llm-codec/jlc (Apache-2.0) Empirical follow-up to JLC v1 (Zenodo DOI 10.5281/zenodo.19681402). Single individual, single mini-PC (Beelink SER8), single ~$20/month cloud inference plan, single continuous 1000-turn / 32.62-hour conversation on 2026-04-23 \u2192 2026-04-24, completed with 0 logged infrastructure errors and 0 retries under the JLC architecture. Cumulative prefill tokens 653,363 (JLC) vs 86,626,579 (equivalent raw long-context baseline, same tokenizer) \u2014 a 99.25% reduction. One Stage 2 verified mono-lingual verbatim recall at \u0394=969 turns (user's English at T26 reused verbatim by the model at T995, ~32 h apart, JHB capacity 418 tokens at recall time). Bundle includes: paper (v2.tex + v2.pdf), drafts (EN + KO), figures, full plain-text transcript, sha256-locked source manifest, Stage 1 + Stage 2 provenance, per-turn latency profile, deep-recall analysis (Stage 2 verified n=1 verbatim recall + 3 axis-A retrievability observations at strictly weaker grade), 4-AI cold prior + Claude informed follow-up dated 2026-04-25 (median prior probability the report is accurate as stated = 22.5%). Implementation code not included by author policy; all headline numbers are independently recomputable from the raw transcript with tiktoken cl100k_base alone. v2.1 update (2026-04-30) Non-breaking additive version. All v2.0 files (paper PDF, evidence_pack zip, metadata) are carried over from v2.0 without modification. v2.1 adds one raw artifact: tokens.jsonl (1.71 MB, 1022 records) \u2014 the per-turn raw token ledger exported unedited from the runtime token tracer. The file includes the main 1000-turn run (turn_logger_path: jhb/default/turns.jsonl) and 22 preceding dry-run turns (multidomain_ko_20260423005748: 20 turns; multidomain_en_20260423042025: 2 turns) carried over without modification \u2014 i.e. no cherry-picking before publication. Each line is a JSON object with turn identity, system/user/assistant token and character counts, JHB state transitions,"
+ },
+ {
+  "id": "https://openalex.org/W3217445184",
+  "title": "Composing diverse policies for long-horizon tasks",
+  "year": 2021,
+  "type": "dissertation",
+  "venue": "ERA",
+  "all_venues": [
+   "ERA",
+   "University of Edinburgh"
+  ],
+  "doi": "https://doi.org/10.7488/era/1568",
+  "cited": 0,
+  "abstract": "Humans utilise a large diversity of control and reasoning methods to solve different robot manipulation and motion planning tasks. This diversity should be reflected in the strategies used by robots in the same domains. In current practice involving sequential decision making over long horizons, even when the formulation is a hierarchical one, it is common for all elements of this hierarchy to adopt the same representation. For instance, the overall policy might be a switching model over Markov Decision Processes (MDPs) or local feedback control laws. This may not be well suited to a variety of naturally observed behaviours. For instance, when picking up a book from a crowded shelf, we naturally switch between goal-directed reaching, tactile regrasping, sliding the book until it is comfortably off an edge and then once again goal-directed pick and place. It is rare that a single representational form adequately captures this diversity, even in such a seemingly simple task. When the robot must learn or adapt policies from experience, this poses significant challenges. The mis-match between the representational choices and the diversity of task types can result in a significant (sometimes exponential) increase in complexity with respect to time, observation and state-space dimensionality and other attributes. These and other factors can make the learning of such tasks in a \u201ctabula rasa\u201d setting extremely difficult. However, if we were willing to adopt a multi-representational framing of the problem, and allow for some of these constituent modules to be learned in different ways (some from expert demonstration, some by trial and error, and perhaps some being controllers designed from first principles in model-based formulations) then the problem becomes much more tractable. The core hypothesis we explore is that it is possible to devise such learning methods, and that they significantly outperform conventional alternatives on robotic manipulation tasks of interest. In "
+ },
+ {
+  "id": "https://openalex.org/W7206204655",
+  "title": "aipoch/open-science: v1.4.6",
+  "year": 2026,
+  "type": "software",
+  "venue": "Zenodo (CERN European Organization for Nuclear Research)",
+  "all_venues": [
+   "Zenodo (CERN European Organization for Nuclear Research)"
+  ],
+  "doi": "https://doi.org/10.5281/zenodo.22252246",
+  "cited": 0,
+  "abstract": "\u2728 Highlights Team updates in your message center. When you sign in to a team, the message bell gains a Team tab for organization announcements, newly uploaded Team Skills and shared Team Cases, and available updates or removals for your installed Team Skills. A live toast surfaces new updates as they arrive, and sync stays lightweight with real-time streaming. (#5134) Editable 3D scenes that open offline. The built-in 3D Assets skill now uses JavaScript tools to build a standalone interactive scene from the exact artifact versions, attachments, and Notebook results of your session. Publish reviewed figures, tables, and 3D models linked to your paper sections or video cues, and share a single HTML reader that runs offline. (#5152) MiniMax voices for research film narration. Under Settings \u2192 Model \u2192 Scenario models \u2192 Text to speech \u2192 Speech services, choose MiniMax to configure Speech 2.8 HD or Turbo voices for the China or Global region without entering an API endpoint by hand. Pick from curated presets or enter a custom voice ID, preview a sample before saving, and keep local English narration as the default. (#5140) Preview reference attachments right from the literature list. Each row in Literature now offers a PDF control and a paperclip control that groups non-PDF files into Tables, Images, and Other files, with file counts and a picker when a reference has several files. (#5127) Smoother .science package authoring and import. Drop a folder containing introduction.md or introduction.html into the export editor to set its introduction, drop a .science file anywhere in the workspace to import it, and use Discuss, replay, research film, or Fork to continue directly in the composer for packages without an attachment index. (#5120, #5121, #5128) More model and image choices. GPT-6.3 Astra is now listed in the Vectrust, OpenCode Zen, OpenRouter, and Requesty gateway presets, and Hy-Image-3.5 is available for image generation and editing through Tencent TokenHub in Chi"
+ },
+ {
+  "id": "https://openalex.org/W7154595819",
+  "title": "nrgforge/plexus: 0.6.0 - 2026-09-16",
+  "year": 2026,
+  "type": "software",
+  "venue": "Zenodo (CERN European Organization for Nuclear Research)",
+  "all_venues": [
+   "Zenodo (CERN European Organization for Nuclear Research)"
+  ],
+  "doi": "https://doi.org/10.5281/zenodo.19616900",
+  "cited": 0,
+  "abstract": "Release Notes Remote-hosting release: reach llm-orc over HTTP, serve MCP over HTTP. No breaking changes; stdio and the local llm-orc subprocess remain the defaults. Added plexus mcp --transport http --bind <addr> \u2014 the same tool set over MCP streamable HTTP at http://<bind>/mcp (default bind 127.0.0.1:8766; --bind 127.0.0.1:0 picks a free port and logs listening on <url>). Many clients share one process. No auth: bind loopback and let a reverse proxy or the tailnet be the boundary. Session semantics: each Mcp-Session-Id gets its own active context. set_context in one client never affects another; the graph, loaded specs, and lenses are shared across sessions. Sessions are in-memory, so a restart invalidates them and clients re-initialize. An unknown session id is answered with HTTP 401. --llm-orc-url / PLEXUS_LLM_ORC_URL on plexus mcp and plexus analyze \u2014 HttpClient talks to a running llm-orc serve (GET /health, POST /api/ensembles/{name}/execute) instead of spawning llm-orc locally. The flag wins over the env var; unset keeps SubprocessClient. No overall request timeout (long ensembles are normal); 10 s connect timeout; 404 \u2192 ensemble not found, 5xx \u2192 unavailable (extraction degrades gracefully, Invariant 47). db_checkpoint (19th MCP tool + PlexusApi::db_checkpoint + GraphStore::checkpoint) \u2014 runs PRAGMA wal_checkpoint(TRUNCATE) and returns {busy, wal_pages, checkpointed_pages}. Database-level, no active context needed; busy: true means another connection held the database, retry later. Library: PipelineBuilder::default_pipeline_with_client, PlexusMcpServer::with_client / new_session, McpServerConfig, McpTransport, llm_orc::{HttpClient, select_client, resolve_url}. Shared database (ADR-017) \u2014 what a consumer may rely on A long-lived HTTP process plus an occasional stdio process on one SQLite file is the ADR-017 shared-DB case. The store opens in WAL mode; every connection has a 5 s busy timeout (rusqlite default), so concurrent writers wait rather than fail; each p"
+ },
+ {
+  "id": "https://openalex.org/W7155096810",
+  "title": "Forgetting Is All You Need: Stateless Sessions, Persistent Memory, Infinite Dialogue",
+  "year": 2026,
+  "type": "article",
+  "venue": "Zenodo (CERN European Organization for Nuclear Research)",
+  "all_venues": [
+   "Zenodo (CERN European Organization for Nuclear Research)"
+  ],
+  "doi": "https://doi.org/10.5281/zenodo.19681401",
+  "cited": 1,
+  "abstract": "Code: https://github.com/jarvis-llm-codec/jlc (Apache-2.0) Run the most widely used AI service\u2014ChatGPT's million-context session\u2014as a coding agent. After just 30 turns, cumulative tool calls exceed 600K tok, and at that point a single 10-tok question such as \"What time is it?\" incurs a 60,000\u00d7 amplified prefill every turn. The bill accumulates silently; the user never sees what they paid for. This is the Silent Context Tax imposed by the current LLM stack. A 2M-tok window race? It merely delays the wall. This paper takes a different path. Rather than overhauling the model, we propose JLC (JARVIS LLM Codec), which manages memory as a codec in the outer wrapping at inference time. At its core lies JHB (JARVIS Hippocampal Buffer), a hippocampal-style buffer that converges to approximately 2K tok regardless of conversation length. Each turn, a fresh per-turn stateless session picks up JHB, answers, and dies. Context has nowhere to accumulate. The key is the recurrence relation W_{n+1} = f(W_n, t_{n+1}). Since the input has fixed size independent of n, long-term continuity is inductively implied under this recurrence-relation structure (not a deductive guarantee), and direct measurement at 1K and 10K turns is deferred to v2. JLC satisfies three properties by design: Stateless Sessions, Linear Memory (O(1) per turn), and Full Context Retention (surface loss, depth-lossless). The v1 empirical results are floor measurements under retriever-offline conditions; empirical validation fixes the Chat LLM to GLM-5.1. We ran 7 runs \u00d7 100 turns (5-tier encoder ablation plus multi-domain and daily-conversation additional validation). All 7 runs completed 100 turns even under the floor condition where the embedding server was down, maintaining strict recall of 75.0\u201395.0% and semantic recall of 139/140 probes (99.3%). At turn 100, single-turn prefill drops from 50,500 tok to 3,000 tok, a 94.1% reduction. JLC does not touch the attention algorithm, model weights, or training pipeline. I"
+ },
+ {
+  "id": "https://openalex.org/W7167906376",
+  "title": "smartpipe: semantic pipes for your terminal",
+  "year": 2026,
+  "type": "software",
+  "venue": "Zenodo (CERN European Organization for Nuclear Research)",
+  "all_venues": [
+   "Zenodo (CERN European Organization for Nuclear Research)"
+  ],
+  "doi": "https://doi.org/10.5281/zenodo.21287192",
+  "cited": 0,
+  "abstract": "[1.6.0] \u2014 2026-07-14 Make graph entity-name folding report determinate per-name progress and use an exact chunked NumPy GEMM strategy when available, with the pure-Python implementation as a dependency-free fallback. The shared distinct leader-clustering semantics remain input-order stable and first-match exact. Added doctor --probe now exercises every configured remote role (C8). In addition to the five-call modality/schema baseline and optional remote STT, configured ocr-model, fallback-model, and media-embed-model roles each receive one deterministic tiny request through their real container wire. The announcement derives its count from successfully built plans; build faults spend nothing and render their own \u2717 row, while runtime faults never suppress later role exercises. Ollama structured-output and vision conformance (C7). Schema-attached Ollama requests now ground the exact schema in the user message while retaining the native format; :cloud tags warn eagerly about unenforced schemas, carry a picker capability chip and post-pick note, and are refused by --local-only for every role. Doctor and doctor --probe now expose schema capability, with the probe exercising one tiny schema-shaped reply. graph honors the stt-model role in the scanning modes (C4 #20). --fast and --name-top now transcribe audio and video tracks through the resolved stt-model \u2014 --stt-model (new flag, shell-completed) > SMARTPIPE_STT_MODEL > config, where configuring or flagging the role IS the consent (the ocr-model rule). The resolve doubles as a preflight: a missing key, an unsupported wire, or a --local-only fence hit faults at SETUP (2) before a byte is read. A paid wire is disclosed once per run (transcribing audio via openai/whisper-1 (paid transcription)) on top of the per-row conversion notes; stt-model = \"local\" rides the same seam free and quiet. Bare --fast stays byte-identical, local, and free \u2014 no chat ref is consulted, so an ambient OpenAI key changes nothing. The flag refuses "
+ },
+ {
+  "id": "https://openalex.org/W7221505297",
+  "title": "Swarmbly App v0.8.2: desktop client and network dashboard for decentralized problem-fragmenting inference",
+  "year": 2026,
+  "type": "software",
+  "venue": "Zenodo (CERN European Organization for Nuclear Research)",
+  "all_venues": [
+   "Zenodo (CERN European Organization for Nuclear Research)"
+  ],
+  "doi": "https://doi.org/10.5281/zenodo.23322638",
+  "cited": 0,
+  "abstract": "Swarmbly App is a desktop client and network dashboard for the Swarmbly protocol, which distributes the problem rather than the model: a request with a structural partition is split into micro-tasks, served in parallel by volunteer nodes running complete small language models, verified and assembled on the client. The app makes that protocol usable on a personal computer: local chat with Ollama or any OpenAI-compatible server, discovery of other Swarmbly computers on the local network without typing addresses (mDNS), Ed25519 node identities bound to TLS 1.3 certificates, and a complete processing record for every answer. What version 0.8.2 fixes. What the sealed bank v6 found in 0.8.1. The proposed public query: sentence ends are separate tokens again, so the public entity the user asks about is no longer merged with the next sentence and removed; one target per public-marker clause, also when the marker is not attached to it and for coordinated entities; other proper names are left out; documents mark a name private with natural wording; a private word is removed in any form, including lowercase mid-sentence; words from the user's documents never enter the query; a final check on every token. Recipe 5 reads a decimal comma, summarises every result line, previews XLSX output and leaves a message when a script is cancelled. A team step that sends the request on purpose may reach admitted circle members only, independent of the question's length. Lists keep their rows aligned, use the documents when the wave runs on this device and count missing markers as missing. Date formats declared in a tool schema reach the model and are enforced; instructions inside tool results are neutralised and unsupported figures flagged; a look-alike entity triggers an abstention; corrections apply to answer tables. Bank v6 measured 0.8.1 once (3.5.2 release notes): circle and permissions met; zero real leaks, the public entity in 90 % of observations and exact code results not met. These"
+ },
+ {
+  "id": "https://openalex.org/W7154985029",
+  "title": "tamucc_gcl/gcl_snp_calling",
+  "year": 2026,
+  "type": "software",
+  "venue": "Zenodo (CERN European Organization for Nuclear Research)",
+  "all_venues": [
+   "Zenodo (CERN European Organization for Nuclear Research)"
+  ],
+  "doi": "https://doi.org/10.5281/zenodo.19666917",
+  "cited": 0,
+  "abstract": "<!--StartFragment--> v0.1.0 \u2014 Initial Release \ud83c\udf89 First tagged release of the GCL SNP calling pipeline \u2014 a modular Nextflow DSL2 workflow for taking filtered BAMs through parallel variant calling, genotype-likelihood estimation, and downstream population-genetic diagnostics in a single command. This is an early release: the core functionality is working and in active use in the Genomics CORE Lab at TAMUCC, but expect ongoing refinement of defaults, parameter tuning, and edge-case handling as more library types, ploidy configurations, and cluster environments are tested. Feedback and bug reports are very welcome. \u2728 What's in this release Two interchangeable genotyping backends \u2014 FreeBayes (genotype calls) and ANGSD (genotype likelihoods) Full parameter exposure for both callers via human-editable JSON config files Per-sample ploidy (FreeBayes CNV maps) and pooled-sequencing modes Genome-aware chunking with exact chunk count and complete genome coverage Configurable BAM preprocessing with samtools-based filtering, fixmate, and markdup Caller-aware VCF summarization that handles ANGSD's stripped INFO fields transparently PCAngsd integration for PCA, admixture, and NJ tree construction from genotype likelihoods Consolidated Markdown report with embedded QC plots, worst-sample / worst-locus shortlists, and links to every intermediate artifact Hybrid conda execution on SLURM-managed HPC clusters, with -resume support throughout \ud83d\udd27 Core pipeline Each stage is a self-contained Nextflow module with its own resource profile and retry logic: Genome chunking \u2014 divides the reference into exactly the requested number of chunks while preserving complete coverage Raw BAM stats \u2014 samtools stats + flagstats \u2192 MultiQC report BAM filtering (optional) \u2014 MAPQ, flag-based filtering, AS-score and soft-clip thresholds, orphan removal, fixmate \u2192 sort \u2192 markdup Filtered BAM stats \u2014 second MultiQC report after filtering Parallel variant calling \u2014 per-chunk FreeBayes or ANGSD, with dynamic memory "
+ },
+ {
+  "id": "https://openalex.org/W7203922516",
+  "title": "The Future of Web Application Development: Trends to Watch in 2026 and Beyond",
+  "year": 2026,
+  "type": "other",
+  "venue": "Zenodo (CERN European Organization for Nuclear Research)",
+  "all_venues": [
+   "Zenodo (CERN European Organization for Nuclear Research)"
+  ],
+  "doi": "https://doi.org/10.5281/zenodo.22040184",
+  "cited": 0,
+  "abstract": "Web application development is entering a new \u201ccompound change\u201d era: not one breakout shift, but many reinforcing ones\u2014AI in the product, AI in the workflow, faster runtimes, more distributed infrastructure, stricter privacy expectations, and a frontend ecosystem that\u2019s evolving beyond the React-only mindset. If you\u2019re planning platforms, staffing teams, or deciding what to learn next, The Future of Web Application Development: Trends to Watch in 2026 and Beyond isn\u2019t about chasing shiny tools it\u2019s about understanding which capabilities will be table stakes and which will differentiate your product. Below is a practical guide to the biggest future web application development trends shaping 2026 and what to do about them, with concrete architectural choices and implementation tips you can apply immediately. 1) AI becomes a first-class feature (not just a chatbot) The headline trend of web app development trends 2026 is that AI is no longer a bolt-on assistant. The winning products are building AI into core workflows: drafting, summarizing, classifying, forecasting, routing, searching, and automating decisions\u2014while still keeping humans in control. What \u201cAI-powered web applications\u201d look like in practice Instead of \u201cchat with your data\u201d as a gimmick, expect patterns like: Contextual copilots embedded in each screen (e.g., \u201csuggest next steps,\u201d \u201cexplain this KPI,\u201d \u201cgenerate an email from this record\u201d). Agentic workflows that can execute multi-step tasks (with approval gates): create tickets, update CRM fields, file claims, reconcile invoices. Multimodal input (voice, image, document ingestion) for forms and operational tools. Personalization and adaptivity (UI changes based on intent, experience level, and history). Actionable tips Design for verification: AI output must be reviewable and reversible. Add \u201cshow sources,\u201d diff views, and undo/rollback. Treat prompts like code: version them, test them, and observe them. Build a prompt registry with owners and change logs."
+ },
+ {
+  "id": "https://openalex.org/W7154987297",
+  "title": "tamucc-gcl/gcl_illumina_qc",
+  "year": 2026,
+  "type": "software",
+  "venue": "Zenodo (CERN European Organization for Nuclear Research)",
+  "all_venues": [
+   "Zenodo (CERN European Organization for Nuclear Research)"
+  ],
+  "doi": "https://doi.org/10.5281/zenodo.19666434",
+  "cited": 0,
+  "abstract": "<!--StartFragment--> v0.1.0 \u2014 Initial Release \ud83c\udf89 First tagged release of the GCL Illumina QC pipeline \u2014 a modular Nextflow DSL2 workflow for taking demultiplexed, paired-end Illumina reads through quality control, mapping, and downstream diagnostics in a single command. This is an early release: the core functionality is working and in active use in the Genomics CORE Lab at TAMUCC, but expect ongoing refinement of defaults, parameter tuning, and edge-case handling as more library types and cluster environments are tested. Feedback and bug reports are very welcome. \u2728 What's in this release End-to-end QC from raw FASTQ to mapped, deduplicated, diagnostics-rich output Three library modes: whole_genome, ddrad, and stacks (with uniform read-length enforcement) Flexible reference handling: local FASTA, NCBI accession download, de novo assembly from reads, or no reference at all Optional species identification via mitochondrial gene extraction + BLAST with Bayesian taxonomic assignment Consolidated HTML/Markdown report with inline plots, MultiQC links, and mapping diagnostics Hybrid conda + Singularity execution; tested on SLURM-managed HPC clusters \ud83d\udd27 Core QC pipeline Each step is a self-contained module with per-stage FastQC and MultiQC reports: Raw FastQC \u2014 baseline quality assessment fastp 3' trim \u2014 adapter removal, quality trimming, poly-G/poly-X trimming, low-complexity filter Clumpify \u2014 PCR/optical duplicate removal with library-specific parameters: ddRAD: subs=0, containment=f, optical=t Whole-genome: subs=2, containment=t, optical=f fastp 5' trim \u2014 quality-window trimming (cut_front, cut_right), read correction, optional uniform-length trim for Stacks FastQ Screen \u2014 contamination screening against a user-configurable panel of reference genomes BBMap repair \u2014 pair integrity restoration after filtering Per-step FastQC + MultiQC \u2014 stage-specific reports for easy diagnostics Cleaned reads are always published to cleaned_reads/, regardless of downstream options. \ud83e\uddec Refere"
+ }
+]

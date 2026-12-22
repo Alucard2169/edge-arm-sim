@@ -1,0 +1,87 @@
+[
+ {
+  "title": "Context-Aware Predictive Self-Healing Test Automation Using Failure-Causality Analysis for IoT-Enabled Cloud Robotic Systems",
+  "year": 2026,
+  "type": "article",
+  "venue": "International Journal of Innovative Research in Technology",
+  "all_venues": [
+   "International Journal of Innovative Research in Technology"
+  ],
+  "doi": "https://doi.org/10.64643/ijirt.209029-459",
+  "cited": 0,
+  "oa_url": "https://ijirt.org/publishedpaper/IJIRT209029_PAPER.pdf",
+  "abstract": "Robots, sensors, edge devices, machine-learning components, communication protocols, APIs, and cloud back-ends all sit inside a modern IoT-enabled cloud robotic system, and that mix is exactly what makes automated testing harder here than for an ordinary web or desktop application. When a test fails, the reason is often nothing to do with a code defect at all a dropped packet, a slow network hop, a jittery sensor reading, a broken MQTT session, a slow API response, or a cloud service that is briefly unreachable can all produce the same red mark on a test report. Treating every one of those red marks as a confirmed bug leads to false alarms, wasted reruns, sluggish CI/CD pipelines, and hours of manual triage that didn't need to happen. To deal with this, the paper puts forward CAPS-TA short for Context-Aware Predictive Self-Healing Test Automation a framework built around one idea: look at the circumstances surrounding a failure before deciding what to do about it. It pulls in live signals from Raspberry Pi or Arduino hardware, IoT communication channels, APIs, cloud endpoints, test logs, and the outcomes of past runs, then runs a lightweight causal model over that evidence to judge what probably caused the failure, whether the problem is likely to pass on its own, and which fix makes sense. From there, a decision layer picks among several options retrying under controlled conditions, re-establishing the communication link, shifting execution to the edge, waiting and rerunning",
+  "id": "https://openalex.org/W7214730801"
+ },
+ {
+  "title": "Obtaining an Object\u2019s 3D Model Using Dual-Arm Robotic Manipulation and Stationary Depth Sensing",
+  "year": 2022,
+  "type": "article",
+  "venue": "IEEE Transactions on Automation Science and Engineering",
+  "all_venues": [
+   "IEEE Transactions on Automation Science and Engineering"
+  ],
+  "doi": "https://doi.org/10.1109/tase.2022.3193691",
+  "cited": 16,
+  "oa_url": null,
+  "abstract": "When humans want to understand an object\u2019s 3D shape, they watch the object from different viewpoints. Changing the viewpoint is either performed actively, i.e., moving eye sights or the human head, or passively, i.e., holding and reposing the object. Inspired by the humans\u2019 passive policy, we propose a method to plan the motion for a dual-arm robot to hold and repose an object, capture multiple views using a stationary depth sensor mounted on the robot head, and obtain the object\u2019s 3D shape from the multiple views. Primarily, we develop algorithms to determine the Next Best Configuration (NBC) for observation and Next Best Regrasp/Grasp (NBR/G) poses while considering elements like the confidence of captured partial point clouds, robotic manipulability, robotic motion distances, and sensing ranges. We study the necessity and influence of these elements on the time costs and surface coverage quality in the experimental section using several representative objects. The results show that the elements play essential roles in supporting specific actions or suppressing certain costs. They help to secure efficient robot motion and satisfactory 3D shape recovery quality. Note to Practitioners\u2014This paper is motivated by the difficulties in using commercial 3D scanners. A commercial 3D scanner set usually comprises a scanning sensor, a rotating table, and editing software. To scan the 3D shape of an object, a human needs to place the object on the rotating table with different poses, l",
+  "id": "https://openalex.org/W4289717637"
+ },
+ {
+  "title": "Distributed Edge\u2013Fog Architecture for Path Tracking in Geo-Referenced Mobile Robots via Low-Cost LPWAN Networks",
+  "year": 2026,
+  "type": "article",
+  "venue": "Network",
+  "all_venues": [
+   "Network",
+   "Preprints.org"
+  ],
+  "doi": "https://doi.org/10.3390/network6040103",
+  "cited": 0,
+  "oa_url": "https://doi.org/10.3390/network6040103",
+  "abstract": "The convergence of mobile robotics with telecommunications has driven the emergence of the Internet of Robotic Things (IoRT). However, deploying autonomous robots in unstructured environments faces a critical limitation: the unpredictable latency and high costs of the traditional Cloud Robotics model make it unfeasible in rural, agricultural, or remote industrial contexts with only low-speed network access. This paper presents a distributed Edge\u2013Fog architecture for geo-referenced path tracking over low-cost LPWAN networks. The Fog layer, orchestrated with Node-RED, handles route planning (A*) and spatially compresses trajectories (String Pulling) to make transmission over the limited LoRa channel feasible. The Edge layer, based on an STM32 microcontroller running FreeRTOS, locally manages GPS/IMU heading estimation, heading tracking through a proportional\u2013derivative (PD) controller with Cross-Track Error (XTE) correction, and reactive obstacle avoidance via a Sugeno-type Fuzzy Inference System (FIS). Waypoint delivery relies on a Stop-and-Wait ARQ protocol with automatic retries and duplicate tolerance. Four outdoor missions at a campus site, with one run per scenario and gateway\u2013robot distances of 54\u201374 m, show that: (i) String Pulling reduced the number of route points by 93.3\u201396.4%, so that each route was loaded with one or two waypoint frames (4\u20135 acknowledged exchanges); (ii) all waypoints were stored correctly in the robot in the four field transfers (route-level deliv",
+  "id": "https://openalex.org/W7221503383"
+ },
+ {
+  "title": "ZAC-Hardware: Joint Hardware Configuration and Collective Resource Provisioning for Embodied Intelligent Systems",
+  "year": 2026,
+  "type": "preprint",
+  "venue": "Zenodo (CERN European Organization for Nuclear Research)",
+  "all_venues": [
+   "Zenodo (CERN European Organization for Nuclear Research)"
+  ],
+  "doi": "https://doi.org/10.5281/zenodo.23450981",
+  "cited": 0,
+  "oa_url": "https://zenodo.org/records/23450982/files/ZAC-Hardware%20Joint%20Hardware%20Configuration%20and%20Collective%20Resource%20Provisioning%20for%20Embodied%20Intelligent%20Systems.pdf",
+  "abstract": "Embodied intelligent systems are commonly designed under the assumption that each agent should independently possess the hardware required to execute its anticipated artificial intelligence workloads. This design principle can lead to duplicated computing infrastructure, underutilized accelerators, excessive energy consumption, and high system-wide acquisition costs. Although distributed computing and task offloading can reduce the need for local execution, they do not necessarily reconsider the hardware configuration of each agent as a fundamental system-design decision. This paper proposes ZAC-Hardware, a specialized research framework that integrates local hardware configuration and collective resource provisioning into a joint system-level optimization problem. Rather than equipping every embodied agent with sufficient hardware to independently execute its expected workloads, the framework determines which agents require high-performance computing resources, which can operate with basic local hardware, which should retain redundant computing capacity, and which resource requirements can be satisfied through services provided by other agents. Hardware configuration is therefore optimized jointly with task assignment, communication, energy consumption, service reliability, and failure recovery. The framework introduces a heterogeneous embodied-agent model, hardware configuration variables, workload assignment variables, collective service relationships, lifecycle cost funct",
+  "id": "https://openalex.org/W7222881307"
+ },
+ {
+  "title": "No Proof, No Next Step: Receipt-Gated Staged Execution That Makes Verified Real-World Evidence the Key to an AI Agent's Next Action",
+  "year": 2026,
+  "type": "article",
+  "venue": "Zenodo (CERN European Organization for Nuclear Research)",
+  "all_venues": [
+   "Zenodo (CERN European Organization for Nuclear Research)"
+  ],
+  "doi": "https://doi.org/10.5281/zenodo.23254537",
+  "cited": 0,
+  "oa_url": "https://zenodo.org/records/24505765/files/No_Proof_No_Next_Step_Visual_Guide.pdf",
+  "abstract": "Evidence Is the Key, Not the Log: 146 Embodiments From Payments and Cloud to GPUs, Robots, Vehicles, Telecom, and Satellites Abstract AI agents and autonomous systems now move money, deploy software, send sensitive data, and control machines. Today\u2019s security answers one question well: is this action permitted? It answers a second question poorly: what actually happened when the action ran? Audit logs record a mistake only after it is irreversible. Simulations can pass while the real destination, network route, payment system, or actuator behaves differently. And one successful approval is often treated as permission for everything that follows. This work proposes a different rule: evidence is the key, not the log. For selected high-consequence operations, the system first performs a deliberately small but real action. A protected observer, such as the destination, a transaction system, a network element, or a hardware controller, issues an Effect Confirmation Receipt describing what actually occurred. An Interim Effectuation Validator checks that receipt against the approved action, expected result, phase, destination, execution point, freshness, policy, revocation status, and scope. Only then does it create the Continuation Authority Object needed for the next step. The key difference from canary releases and monitoring: the next step is made technically impossible, not merely forbidden by policy, until verified evidence exists. Implementations include keys derived from the",
+  "id": "https://openalex.org/W7221163832"
+ },
+ {
+  "title": "AI Safety and Compute Efficiency at India Scale: Protected Incremental Inference for Airtel Cloud, Network AI, Nxtra, Xtelify and Airtel IQ",
+  "year": 2026,
+  "type": "article",
+  "venue": "Zenodo (CERN European Organization for Nuclear Research)",
+  "all_venues": [
+   "Zenodo (CERN European Organization for Nuclear Research)"
+  ],
+  "doi": "https://doi.org/10.5281/zenodo.24627863",
+  "cited": 0,
+  "oa_url": "https://zenodo.org/records/24627864/files/Airtel_Protected_Incremental_AI_Inference_Patent_202631141999.pdf",
+  "abstract": "Problem Space As India's telecommunications infrastructure increasingly integrates artificial intelligence across network operations, sovereign cloud services, distributed edge computing, consumer applications and enterprise communications, redundant inference can increase token consumption, accelerator workloads, network traffic, energy expenditure and operational costs. Airtel Safe Network, Airtel Cloud, Xtelify, Nxtra data centres, Airtel Thanks AI agents and Airtel IQ provide relevant environments for evaluating these challenges at Indian telecommunications scale. The fundamental question is: Why should a telecommunications operator repeatedly consume AI tokens, accelerator resources and cloud capacity for computational work that has already been completed and independently validated? Additional challenges include repeated customer-account lookups, stale network telemetry, duplicated inference following data-centre failover, unauthorized data transfers and competition between optional AI workloads and essential telecommunications functions. Technical Solution The disclosed invention introduces a protected incremental inference architecture that determines what remains unresolved before authorizing subsequent AI reasoning operations. Its principal mechanisms include: Obligation-driven model selection: Select the next reasoning engine based on unresolved requirements, expected incremental contribution, behavioral complementarity and computational cost. Protected inference a",
+  "id": "https://openalex.org/W7240553105"
+ }
+]

@@ -1,0 +1,720 @@
+[
+ {
+  "title": "Leveraging Mobile Robots for Domain-Adaptive Wi-Fi Fingerprinting",
+  "year": 2026,
+  "type": "conference-paper",
+  "venue": "URSI General Assembly and Scientific Symposium",
+  "all_venues": [
+   "URSI General Assembly and Scientific Symposium"
+  ],
+  "doi": "https://doi.org/10.46620/ursigass26/bpkw5693",
+  "cited": 0,
+  "oa_url": "https://doi.org/10.46620/ursigass26/bpkw5693",
+  "abstract": "The paper presents a method for an efficient adaptation of a Wi-Fi RSSI (Received Signal Strength Indicator) fingerprinting database created using an autonomous robotic platform for user positioning. The method performs the adaptation in a supervised setting using an autoencoder-based framework with covariance alignment in the learned feature space. The resulting encoder network is then used to transform the robot and user collected samples to a common latent space, in which positioning is performed using traditional fingerprinting algorithms. The performed experiments have shown that adapting the domain of the robotcollected fingerprinting to the user positioning scenario allows for a 10% mean positioning error reduction.",
+  "id": "https://openalex.org/W7213465922"
+ },
+ {
+  "title": "A Practical Implementation of Multi-Radio Wi-Fi for Teleoperated Mobile Robots",
+  "year": 2023,
+  "type": "conference-paper",
+  "venue": "IEEE International Conference on Omni-layer Intelligent Systems (COINS)",
+  "all_venues": [
+   "IEEE International Conference on Omni-layer Intelligent Systems (COINS)"
+  ],
+  "doi": "https://doi.org/10.1109/coins57856.2023.10189247",
+  "cited": 6,
+  "oa_url": null,
+  "abstract": "We propose a multi-radio Wi-Fi communication system that can be easily integrated into a mobile robot and provide stable communication using multiple Wi-Fi devices. In the proposed system, Multi-Radio Controller (MRC) and Multi-Link Manager (MLM) hide multi-radio communication from the computer units of a mobile robot in such a way that each computer unit does not need to be aware of multi-radio communication. We implement the proposed system in a real teleoperation system using mobile robots and confirm that our proposed system works stably through a two-day demonstration at a real event site. We also confirm that our proposed system has lower latency communication than a single radio Wi-Fi based system through field tests.",
+  "id": "https://openalex.org/W4385301205"
+ },
+ {
+  "title": "Trajectory-Based Performance Characterization of Wi-Fi for Outdoor Mobile Robot Teleoperation",
+  "year": 2026,
+  "type": "conference-paper",
+  "venue": "Conference proceedings - Canadian Conference on Electrical and Computer Engineering",
+  "all_venues": [
+   "Conference proceedings - Canadian Conference on Electrical and Computer Engineering"
+  ],
+  "doi": "https://doi.org/10.1109/ccece68150.2026.11610208",
+  "cited": 0,
+  "oa_url": null,
+  "abstract": "Outdoor mobile robots are increasingly used in industrial applications where reliable wireless connectivity is essential for safe teleoperation. However, commonly used static evaluations do not capture the spatial and temporal variability introduced by robot motion in outdoor environments. To address this gap, this work presents a trajectory-based empirical approach for evaluating Wi-Fi performance, demonstrated through an IEEE 802.11ax (Wi-Fi 6) case study. Benchmarking data were collected using a mobile robot traversing a 97-meter outdoor path at 1 m/s over eight runs. Throughput, signal-to-noise ratio (SNR), and latency were measured under no-load and full-load (uplink and downlink) conditions. No-load operation showed consistently robust performance, with average round-trip times below 7 ms, zero packet loss, and low jitter (median 0.8\u20131.3 ms). In full-load experiments, latency under downlink load was observed to exhibit more frequent and severe spikes than under uplink load, exceeding the 75 ms threshold relevant to teleoperation safety. Spatial mapping illustrates safe (< 50 ms), caution (50\u201375 ms), and danger (> 75 ms) zones along the path. This study presents an evaluation approach to characterize performance variations along the trajectory, providing insights to support access point placement and path planning for reliable wireless performance.",
+  "id": "https://openalex.org/W7170189338"
+ },
+ {
+  "title": "Empirical Analysis of Bi-directional Wi-Fi Network Performance on Mobile Robots in Indoor Environments",
+  "year": 2022,
+  "type": "conference-paper",
+  "venue": "IEEE Vehicular Technology Conference",
+  "all_venues": [
+   "IEEE Vehicular Technology Conference",
+   "arXiv"
+  ],
+  "doi": "https://doi.org/10.1109/vtc2022-spring54318.2022.9860438",
+  "cited": 18,
+  "oa_url": "https://arxiv.org/pdf/2110.03011",
+  "abstract": "This paper proposes a framework to measure the important metrics (throughput, delay, packet retransmits, signal strength, etc.) to determine Wi-Fi network performance of mobile robots supported by the Robot Operating Systems (ROS) middleware. We analyze the bidirectional network performance of mobile robots through an experimental setup in an indoor environment, where a mobile robot is communicating vital sensor data such as video streaming from the camera(s) and LiDAR scan values to a command station while it navigates an indoor environment through teleoperated velocity commands received from the command station. The experiments evaluate the performance under 2.4 GHz and 5 GHz channels with different placement of Access Points (AP) with up to two network devices on each side. The framework is generalizable to vehicular network evaluation and the discussions and insights from this study apply to the field robotics community, where the wireless network plays a key role in enabling the success of robotic missions in real-world environments.",
+  "id": "https://openalex.org/W4293095117"
+ },
+ {
+  "title": "Anomaly Detection of AGV Communication Failures in Factory Wi-Fi Network",
+  "year": 2025,
+  "type": "conference-paper",
+  "venue": "International Conference on Information and Communication Technology Convergence (ICTC)",
+  "all_venues": [
+   "International Conference on Information and Communication Technology Convergence (ICTC)"
+  ],
+  "doi": "https://doi.org/10.1109/ictc66702.2025.11387901",
+  "cited": 1,
+  "oa_url": null,
+  "abstract": "With the rapid advances in wireless communication technologies that drive Industry 4.0 and pervasive automation, an ever-increasing share of factory operations is now performed by machines. Automated Guided Vehicle (AGV) is one of the wide-spreading technologies, and has become a cornerstone of modern smart factories, streamlining in-plant logistics and directly impacting on overall manufacturing productivity. As more facilities deploy AGVs, reliable wireless connectivity has emerged as a critical prerequisite for safe and efficient operation. However, field observations of production line AGVs operating over Wi-Fi wireless network reveal recurrent phenomena that point to latent communication failure. This paper defines these anomalies, explores a spectrum of detection strategies, and through a comparative study, identifies an anomaly detection approach well suited to factory Wi-Fi environments.",
+  "id": "https://openalex.org/W7130597695"
+ },
+ {
+  "title": "EdgeSense-LLM: Wi-Fi Sensing and an Edge LLM in a Mobile-Robot Safety Loop",
+  "year": 2026,
+  "type": "preprint",
+  "venue": "SSRN Electronic Journal",
+  "all_venues": [
+   "SSRN Electronic Journal"
+  ],
+  "doi": "https://doi.org/10.2139/ssrn.7769658",
+  "cited": 0,
+  "oa_url": "https://doi.org/10.2139/ssrn.7769658",
+  "abstract": "",
+  "id": "https://openalex.org/W7249631212"
+ },
+ {
+  "title": "Data-Driven, Real-Time Diagnostics of 5G and Wi-Fi Networks Using Mobile Robotics",
+  "year": 2025,
+  "type": "article",
+  "venue": "Journal of Sensor and Actuator Networks",
+  "all_venues": [
+   "DOAJ (DOAJ: Directory of Open Access Journals)",
+   "Journal of Sensor and Actuator Networks",
+   "University of Limerick Institutional Repository (University of Limerick)"
+  ],
+  "doi": "https://doi.org/10.3390/jsan14060110",
+  "cited": 7,
+  "oa_url": "https://www.mdpi.com/2224-2708/14/6/110/pdf?version=1763377292",
+  "abstract": "Wireless connectivity plays a pivotal role in enabling real-time telemetry, sensor feedback, and autonomous navigation within Industry 4.0 environments. This paper presents a ROS 2-based mobile robotic platform designed to perform real-time network diagnostics across both private 5G and Wi-Fi technologies in a live smart manufacturing testbed. The system integrates high-frequency telemetry acquisition with spatial localization, multi-protocol connection analysis, and detailed performance monitoring. Metrics such as latency, packet loss, bandwidth, and IIoT (Industrial Internet of Things) data stream health are continuously logged and analysed. Telemetry is captured during motion and synchronously stored in an InfluxDB time-series database, enabling live visualization through Grafana dashboards. A key feature of the platform is its dual-path transmission architecture, which provides communication redundancy and allows side-by-side evaluation of network behaviour under identical physical conditions. Experimental trials demonstrate the platform\u2019s ability to detect roaming events, characterize packet loss, and reveal latency differences between Wi-Fi and 5G networks. Results show that Wi-Fi suffered from roaming-induced instability and packet loss, whereas 5G maintained stable and uninterrupted connectivity throughout the test area. This work introduces a modular, extensible framework for mobile network evaluation in industrial settings and provides practical insights for infrast",
+  "id": "https://openalex.org/W4416296023"
+ },
+ {
+  "title": "Shortest Time Route Control for MEC-Cooperated AMR with Wi-Fi and Cellular Communications",
+  "year": 2025,
+  "type": "conference-paper",
+  "venue": "International Conference on Meta-Networking (MEET)",
+  "all_venues": [
+   "International Conference on Meta-Networking (MEET)"
+  ],
+  "doi": "https://doi.org/10.1109/meet67398.2025.11335733",
+  "cited": 0,
+  "oa_url": null,
+  "abstract": "We propose the fastest arrival route control method for MEC-collaborative Autonomous Mobile Robots (AMRs) that move while communicating with Mobile Edge Computing (MEC) and other AMRs via Wi-Fi access points (APs). A MEC-cooperated AMR sends sensor data like images and video data continuously to MEC that processes the data and answers moving instructions to the MEC. We assume that an AMR's moving speed can be proportional to the communication throughput of the AMR. So far, we have many control methods that can take the maximum throughput route and shortest length route. These methods, however, could not take the shortest time route or fastest route, which is determined by an appropriate combination of both route length and throughput on the route. Therefore, we aim to develop the fastest arrival route control method for AMRs. In the proposed method, we apply the greedy algorithm that AMR select the direction closest to the goal position in each small unit time it moves. The distance to be traveled per unit time in each direction that is a candidate for moving forward is calculated based on the throughput distribution which is determined by a distance from an AP. As a result, the proposed route has got 39 % decrease in total travel time compared with the shortest distance route and confirmed that our method is appropriate.",
+  "id": "https://openalex.org/W7125514803"
+ },
+ {
+  "title": "A Priority-Based Multimodal Data Transmission Mechanism for Indoor Autonomous Mobile Robots over Wi-Fi",
+  "year": 2026,
+  "type": "conference-paper",
+  "venue": null,
+  "all_venues": [],
+  "doi": "https://doi.org/10.83983/icct2026.1750",
+  "cited": 0,
+  "oa_url": "https://icct.iacst.org/icct2026/generated/pdf/1750.pdf",
+  "abstract": "As the use of Autonomous Mobile Robots (AMRs) in indoor autonomous driving and logistics automation environments continues to increase, the use of multimodal sensor technologies for perceiving the surrounding environment has expanded, resulting in an increasing volume of data collected through various sensors, such as LiDAR, Camera, and Radar. Although such multimodal sensor data is essential for environmental perception and stable autonomous navigation of AMRs, network load and transmission delays may occur during wireless data transmission between the robot and the server in environments where perception and computation are performed based on sensor data at a server or edge server. In particular, when data from multiple sensors is transmitted simultaneously in a Wi-Fi-based communication environment with limited bandwidth, delays in the transmission of specific sensor data or packet loss may delay the acquisition of necessary environmental information. To address these issues, this paper proposes a priority-based data transmission mechanism for efficiently transmitting multimodal sensor data from indoor AMRs in a Wi-Fi-based communication environment. The proposed mechanism assigns the highest priority to LiDAR data by considering the characteristics and intended use of each sensor data type and is designed to transmit Camera and Radar data in parallel after the transmission and reception of LiDAR data have been completed. This approach enables basic spatial information col",
+  "id": "https://openalex.org/W7250382492"
+ },
+ {
+  "title": "Design and Experimental Evaluation of Wi-Fi Mesh Architectures for Robust Multi-Robot Communication in Riverine Monitoring",
+  "year": 2026,
+  "type": "dissertation",
+  "venue": "UTUPub (University of Turku)",
+  "all_venues": [
+   "UTUPub (University of Turku)"
+  ],
+  "doi": null,
+  "cited": 1,
+  "oa_url": "https://www.utupub.fi/bitstreams/112cdf87-3ab6-4c06-bffb-e1436cf48e6f/download",
+  "abstract": "Environmental pollution and climate change present critical challenges to global sustainable development, underscoring the urgent need to protect riverine ecosystems that support vital biodiversity. While Multi-Robot Systems (MRS) offer an advanced approach to continuous river monitoring, their deployment is constrained by communication reliability. Unmanned aerial, ground, and surface platforms must exchange control, telemetry, and high-volume sensor data in environments across infrastructure-less corridors plagued by vegetative shadowing, NLOS conditions, and dynamic topology changes. This thesis investigates whether commercial Wi-Fi mesh architectures can meet the stringent communication requirements of multi-robot riverine monitoring. The work designs and implements a practical communication testbed using MikroTik Groove A52 mesh nodes, Robonode-M mesh modules, and Ubiquiti P2P links. The system is evaluated through different scenarios: mobility, distance, LOS, NLOS, frequency band, and QoS experiments. Network level performance is measured using latency, throughput, packet loss, RSSI, jitter, forwarding behavior and link recovery. The evaluation is further extended to application level robotic validation by transmitting ROS sensor topics, including Livox LiDAR point clouds, RealSense colour images, and ZED 4K camera streams. The results show that Wi-Fi mesh architectures provide useful connectivity, continuity under mobility and topology changes, making them suitable for",
+  "id": "https://openalex.org/W7220789514"
+ },
+ {
+  "title": "Predictable Latency-Aware Traffic Allocation for Seamless Wi-Fi Roaming in TSN Industrial IoT",
+  "year": 2026,
+  "type": "article",
+  "venue": "IEEE Access",
+  "all_venues": [
+   "DOAJ (DOAJ: Directory of Open Access Journals)",
+   "IEEE Access"
+  ],
+  "doi": "https://doi.org/10.1109/access.2026.3680727",
+  "cited": 1,
+  "oa_url": "https://ieeexplore.ieee.org/ielx8/6287639/11323511/11474476.pdf?arnumber=11474476",
+  "abstract": "With the increasing adoption of embodied intelligence and autonomous mobile systems in industrial environments, automated guided vehicles (AGVs) impose stringent requirements on latency performance and communication reliability in time-sensitive networking (TSN)-related scenarios. However, under continuous mobility and frequent handovers, conventional single-link roaming mechanisms and latency-agnostic multi-link transmission schemes do not explicitly provide mechanisms to jointly support low latency, low jitter, and reliable connectivity. This limitation stems not only from the lack of effective models for deriving achievable medium access delay under heterogeneous access point (AP) load and contention conditions, but also from the absence of joint AP selection and traffic allocation mechanisms driven by such predictions. To address these challenges, this paper proposes Latency-Aware Traffic Allocation (LATA), a latency-aware multi-link seamless roaming and traffic allocation framework designed to operate within existing IEEE 802.11 mechanisms, without introducing protocol modifications or requiring specialized hardware extensions. For mixed nonsaturated and near-saturated network conditions, a Medium Access Control (MAC)-layer delay analysis model is developed to estimate the MAC-layer service delay\u2014defined as the sum ofMAC queueing delay andMAC access delay\u2014for an individual station associated with a given AP, leveraging observable channel utilization statistics and locall",
+  "id": "https://openalex.org/W7148971098"
+ },
+ {
+  "title": "Mobile Robotics for Throughput Testing in a Reconfigurable Test Environment",
+  "year": 2025,
+  "type": "conference-paper",
+  "venue": "Simp\u00f3sio Brasileiro de Engenharia de Software (SBES)",
+  "all_venues": [
+   "Anais do Simp\u00f3sio Brasileiro de Engenharia de Software (SBES)",
+   "Simp\u00f3sio Brasileiro de Engenharia de Software (SBES)"
+  ],
+  "doi": "https://doi.org/10.5753/sbes.2025.11613",
+  "cited": 1,
+  "oa_url": "https://sol.sbc.org.br/index.php/sbes/article/download/37070/36855",
+  "abstract": "The growing demand for wireless connectivity in applications such as the Internet of Things (IoT), autonomous vehicles, and industrial automation requires accurate performance evaluation of networks in mobile and dynamic environments. This work proposes the development of a reconfigurable test environment based on mobile robots, using Raspberry Pi Zero 2 W boards to periodically collect Wi-Fi signal data from different positions within a physical space. Two experimental scenarios are considered: (i) client mobility, in which a Mesh router is mounted on a robot that performs measurements while moving, while the Raspberry Pi remains stationary collecting data; and (ii) infrastructure mobility, in which Mesh routers mounted on robots move while the Raspberry Pi remains fixed, collecting data. Data collection is performed using native commands from the embedded Linux system, and results are stored in JSON files for later analysis. This approach directly evaluates signal degradation, connection instability, handover events, physical obstacles, and network fluctuations in realistic scenarios. The expected outcomes of our research include the creation of a valuable dataset for validating wireless connectivity quality and supporting the development of more robust solutions for mobile networks and dynamic environments. This work presents an innovative reconfigurable testbed combining mobile robots and automated diagnostics capable of accurately and reproducibly evaluating handover and",
+  "id": "https://openalex.org/W4414984233"
+ },
+ {
+  "title": "Repeatable simulation benchmark framework for Wi-Fi 6 and Wi-Fi 6E for industrial high-speed networks",
+  "year": 2026,
+  "type": "conference-abstract",
+  "venue": null,
+  "all_venues": [],
+  "doi": "https://doi.org/10.1117/12.3132633",
+  "cited": 0,
+  "oa_url": null,
+  "abstract": "With the continuous development of intelligent manufacturing and industrial Internet technology, the demand for industrial wireless communication networks is gradually increasing in terms of low latency, high throughput, transmission stability and large-scale device connection. As a standard, consistent, and repeatable evaluation method for industrial wireless networks has not been established yet, this paper proposes a reproducible simulation benchmark framework for Wi-Fi 6 and Wi-Fi 6E industrial high-speed communication scenarios. Use the NS-3 simulation platform and a Docker containerized environment in this framework to build an industrial scenario, conduct wireless channel modelling, automatically run simulations, collect data and ensure reproducibility. Several industrial environments have been selected for comparative experiments, such as automated production lines, AGV scheduling systems, intelligent warehouses and industrial video monitoring. Experimental results show that Wi-Fi 6E has better throughput performance, a lower transmission delay, strong anti-interference capability, and high network stability in high-density industrial wireless environments compared with Wi-Fi 6. The proposed framework will provide good support for the standardization of industrial wireless network assessment and research on the optimisation of future industrial communication.",
+  "id": "https://openalex.org/W7241656493"
+ },
+ {
+  "title": "Toward Wi-Fi 8 Standard: A Survey of State-of-the-Art Technologies",
+  "year": 2025,
+  "type": "article",
+  "venue": "IEEE Open Journal of the Communications Society",
+  "all_venues": [
+   "DOAJ (DOAJ: Directory of Open Access Journals)",
+   "IEEE Open Journal of the Communications Society"
+  ],
+  "doi": "https://doi.org/10.1109/ojcoms.2025.3637585",
+  "cited": 10,
+  "oa_url": "https://doi.org/10.1109/ojcoms.2025.3637585",
+  "abstract": "With the emergence of new applications such as collaborative mobile robots and immersive communications, the stringent requirements on the reliability and latency are far beyond the capabilities of existing wireless local area networks (WLANs) standards. To meet these demands, IEEE 802.11 standard organization has established a working group to revise the existing WLAN standard with a aim to achieve ultra-high reliability (UHR) and ultra-low latency. This paper provides a comprehensive survey of key technologies on physical layer and medium access control layer discussed in the UHR working group. Specifically, it focuses primarily on the related progress of the technologies, such as double low-density parity-check codeword lengths, a new modulation and coding scheme as well as unequal modulation techniques, distributed resource units, multi-access point coordination techniques, non-primary channel access, and seamless roaming, etc. Meanwhile, this paper further reviews the progress related to the low-high frequency common baseband technologies. Finally, a few potential research directions beyond the state-of-the-art technologies discussed in the working group are discussed for the development of WLAN technologies.",
+  "id": "https://openalex.org/W4416707056"
+ },
+ {
+  "title": "Experimental Evaluation of Private 5G, Wi-Fi 5, and Wi-Fi 6E in Industrial Factory Environments",
+  "year": 2026,
+  "type": "conference-paper",
+  "venue": "International Symposium on Wireless Communication Systems",
+  "all_venues": [
+   "International Symposium on Wireless Communication Systems"
+  ],
+  "doi": "https://doi.org/10.1109/iswcs69382.2026.11714134",
+  "cited": 0,
+  "oa_url": null,
+  "abstract": "In this work, an experimental comparative evaluation of latency performance and coverage for Wi-Fi 5, Wi-Fi 6E, and 5G at different carrier frequencies in static and dynamic industrial factory-floor scenarios is presented. The evaluation considers different numbers of devices, channel conditions, and traffic loads. Dynamic measurement scenarios are carried out using an autonomous mobile robot and an automated measurement setup to ensure repeatability across all technologies. The results of the measurement campaign can support the selection of the most suitable wireless technology for specific industrial use cases. In addition, the generated coverage maps provide insight into signal propagation characteristics across different technologies and frequency bands, supporting the estimation of the number and placement of radio heads required on a factory floor.",
+  "id": "https://openalex.org/W7220909424"
+ },
+ {
+  "title": "Multi-RAT Throughput-Based Mapping and Trajectory Planning for Mobile Robots",
+  "year": 2026,
+  "type": "conference-paper",
+  "venue": "International Conference on Software, Telecommunications and Computer Networks (SoftCOM)",
+  "all_venues": [
+   "IRIS Research product catalog (Sapienza University of Rome)",
+   "International Conference on Software, Telecommunications and Computer Networks (SoftCOM)"
+  ],
+  "doi": "https://doi.org/10.23919/softcom70073.2026.11761796",
+  "cited": 0,
+  "oa_url": null,
+  "abstract": "Beyond-5G and 6G indoor networks increasingly rely on the coexistence of multiple Radio Access Technologies (RATs), such as private 5G and Wi-Fi, to support heterogeneous service requirements. Spatially varying link quality affects path planning for mobile ground robots, needing joint optimization of trajectory and RAT handover. This paper presents a connectivity-aware path planning framework for multi-robot systems in indoor environments. Multiple LiDAR-equipped robots transmit point clouds to a local edge computing cluster, where occupancy maps are constructed via iterative scan matching and fused into a global representation. Sparse downlink rate measurements from 5G and Wi-Fi are interpolated via inverse distance weighting and embedded into a graph whose edge costs jointly encode Euclidean distance, throughput reward, obstacle penalty, and RAT handover penalty. The shortest-path problem is solved via Dijkstra\u2019s algorithm. Experiments on a multi-RAT edge-native testbed demonstrate up to 26% increase in cumulative transferable data relative to geometric shortest-path routing, with a marginal path length overhead of 6%.",
+  "id": "https://openalex.org/W7225719949"
+ },
+ {
+  "title": "Time-Critical IoT Applications Enabled by Wi-Fi 6 and Beyond",
+  "year": 2022,
+  "type": "article",
+  "venue": "IEEE Internet of Things Magazine",
+  "all_venues": [
+   "IEEE Internet of Things Magazine"
+  ],
+  "doi": "https://doi.org/10.1109/iotm.001.2200083",
+  "cited": 36,
+  "oa_url": null,
+  "abstract": "Wireless Industry 4.0 applications typically have stringent latency and reliability requirements. Even though state-of-the-art Wi-Fi networks can reliably achieve single digit milliseconds latency, new emerging time-critical applications have requirements that current Wi-Fi cannot meet. In this paper, we present next generation Wi-Fi technologies and describe how they can be leveraged to enable three time-critical Industry 4.0 use cases: wireless industrial automation control, remote rendering in extended reality applications and cooperative simultaneous localization and mapping using autonomous mobile robots in a factory plant.",
+  "id": "https://openalex.org/W4312529760"
+ },
+ {
+  "title": "Wi-Fi Rate Adaptation for Moving Equipment in Industrial Environments",
+  "year": 2025,
+  "type": "conference-paper",
+  "venue": "IEEE International Conference on Emerging Technologies and Factory Automation (ETFA)",
+  "all_venues": [
+   "IEEE International Conference on Emerging Technologies and Factory Automation (ETFA)",
+   "arXiv"
+  ],
+  "doi": "https://doi.org/10.1109/etfa65518.2025.11205662",
+  "cited": 1,
+  "oa_url": "https://arxiv.org/pdf/2512.02455",
+  "abstract": "Wi-Fi is currently considered one of the most promising solutions for interconnecting mobile equipment (e.g., autonomous mobile robots and active exoskeletons) in industrial environments. However, relability requirements imposed by the industrial context, such as ensuring bounded transmission latency, are a major challenge for over-the-air communication. One of the aspects of Wi-Fi technology that greatly affects the probability of a packet reaching its destination is the selection of the appropriate transmission rate. Rate adaptation algorithms are in charge of this operation, but their design and implementation are not regulated by the IEEE 802.11 standard. One of the most popular solutions, available as open source, is Minstrel, which is the default choice for the Linux Kernel. In this paper, Minstrel performance is evaluated for both static and mobility scenarios. Our analysis focuses on metrics of interest for industrial contexts, i.e., latency and packet loss ratio, and serves as a preliminary evaluation for the future development of enhanced rate adaptation algorithms based on centralized digital twins.",
+  "id": "https://openalex.org/W4415399248"
+ },
+ {
+  "title": "Evaluating 5G and Wi-Fi 6 Performance in Production Environments for Robotic Applications",
+  "year": 2026,
+  "type": "conference-paper",
+  "venue": "Springer eBooks",
+  "all_venues": [
+   "Springer eBooks"
+  ],
+  "doi": "https://doi.org/10.1007/978-3-032-32895-3_19",
+  "cited": 0,
+  "oa_url": "https://link.springer.com/content/pdf/10.1007/978-3-032-32895-3_19.pdf",
+  "abstract": "This study empirically compares 5G and Wi-Fi 6 performance in an industrial environment under realistic conditions, focusing on autonomous mobile robot (AMR) communication to an edge cloud. As advanced industrial applications depend on reliable high-bandwidth, low-latency wireless connections, understanding the performance differences between these technologies is crucial for end users seeking to optimize AMR operations. The evaluated parameters are latency and throughput between an autonomous mobile robot and an edge cloud in two test setups: (a) a stationary test setup and (b) a dynamic coverage test, where position-variant network performance was mapped in a 64-meter diameter hall using the AMR. Results indicate that while Wi-Fi 6 exhibits lower average latency, 5G outperforms Wi-Fi 6 in terms of consistency, which is critical for real-time applications. Throughput analysis shows superior downlink performance for Wi-Fi 6, while 5G provides twice the uplink performance, critical for mobile robotics applications. Location-dependent differences in performance were observed only in a separate room without a dedicated remote radio unit, highlighting the importance of access point positioning based on obstructions rather than distance.",
+  "id": "https://openalex.org/W7253029106"
+ },
+ {
+  "title": "On the Suitability of Wi-Fi for Interconnecting Moving Equipment in Industrial Environments",
+  "year": 2025,
+  "type": "conference-paper",
+  "venue": "IEEE International Workshop on Factory Communication Systems (WFCS)",
+  "all_venues": [
+   "IEEE International Workshop on Factory Communication Systems (WFCS)",
+   "arXiv"
+  ],
+  "doi": "https://doi.org/10.1109/wfcs63373.2025.11077620",
+  "cited": 4,
+  "oa_url": "https://arxiv.org/pdf/2506.06074",
+  "abstract": "To ensure an unprecedented degree of flexibility, next-generation Industry 4.0/5.0 production plants increasingly rely on mobile devices, e.g., autonomous mobile robots and wearables. In these cases, a major requirement is getting rid of cables through the adoption of wireless networks. To this purpose, Wi-Fi is currently deemed one of the most promising solutions. Achieving reliable communications over the air for distributed real-time control applications is, however, not devoid of troubles. In fact, bounded transmission latency must be ensured for most of the exchanged packets. Moreover, for devices powered on batteries, energy consumption also needs to be taken into account. In this paper, a joint simulated analysis of these aspects is carried out to quantitatively evaluate what we can practically expect from Wi-Fi technology.",
+  "id": "https://openalex.org/W4412482661"
+ },
+ {
+  "title": "Experimental Jamming Detection Using Machine Learning in IEEE 802.11 Enterprise Networks",
+  "year": 2023,
+  "type": "conference-paper",
+  "venue": "IEEE Globecom Workshops (GC Wkshps)",
+  "all_venues": [
+   "IEEE Globecom Workshops (GC Wkshps)",
+   "IRIS Politecnico di Milano"
+  ],
+  "doi": "https://doi.org/10.1109/gcwkshps58843.2023.10465202",
+  "cited": 3,
+  "oa_url": null,
+  "abstract": "Latest generation of Wi-Fi protocols are progressively introducing new functionalities to improve their support for the extreme reliability and low-latency requirements demanded by a plethora of new applications like extended reality (XR), 8K video, remote telepresence, digital twin for manufacturing, and cooperative mobile robots. Indeed, reliability is a pivotal key metric of next-generation Wi- Fi networks aiming at penetrating into industrial applications. However, malicious attacks produced by accessible and easy to build jammers may pose critical challenges, especially in critical industrial communications involving the use of unlicensed spectrum. It becomes of crucial importance to properly detect the presence of a jammer attack in next generation Wi-Fi networks. To tackle this problem, we propose and evaluate experimentally the use of machine learning (ML). Two scenarios are presented: the first where the jammer takes down the network, and the other where it acts as interference degrading the network performance. The study in the two presented scenarios are used to derive important conclusions on features collected for training purposes, accuracy of different ML models, ability to distinguish among the effect produced by legitimate co-channel interference, and malicious jamming attacks. Overall, we experimentally show that ML algorithms are highly capable of detecting in real time the presence of a jammer attack.",
+  "id": "https://openalex.org/W4393062729"
+ },
+ {
+  "title": "An Empirical Study of 5G, Wi-Fi 6, and Multi-Connectivity Scalability in an Indoor Industrial Scenario",
+  "year": 2024,
+  "type": "article",
+  "venue": "IEEE Access",
+  "all_venues": [
+   "DOAJ (DOAJ: Directory of Open Access Journals)",
+   "IEEE Access",
+   "VBN Forskningsportal (Aalborg Universitet)"
+  ],
+  "doi": "https://doi.org/10.1109/access.2024.3404870",
+  "cited": 44,
+  "oa_url": "https://ieeexplore.ieee.org/ielx7/6287639/6514899/10538029.pdf",
+  "abstract": "Industry 4.0 is being adopted by the manufacturing sector to improve the flexibility and reduce installation costs by the use of wireless connectivity. There is an open question of which wireless technology deployment should be used in the factory to fulfil the requirements for next-generation applications such as autonomous mobile robots. Wi-Fi technology is the most extended and easy to deploy, while the fifth generation of mobile networks (5G) network has been designed to support these industrial needs. Therefore, it is important to compare both technologies from a performance point of view, especially under different load conditions and number of devices. The use of multi-connectivity between 5G and Wi-Fi can also be an option to fulfil the requirements for the most critical real-time applications. In this paper, we empirically measure the scalability of 5G, Wi-Fi and multi-connectivity in the \u201cAalborg University 5G Smart Production Lab\u201d and compare them in terms of latency and packet loss with different packet sizes. We found that in general Wi-Fi obtains lower latencies but large tails in the distribution, with a higher packet loss compared to 5G. On the other hand, 5G latency is very consistent with bounded tails, and low packet loss is obtained. In terms of scalability, 5G scales better than Wi-Fi, the latter being very affected by the number of devices transmitting data. Finally, multi-connectivity showed an improved reliability and lower latencies in all evaluated c",
+  "id": "https://openalex.org/W4398249966"
+ },
+ {
+  "title": "Mobile Robots in Intralogistics",
+  "year": 2026,
+  "type": "book-chapter",
+  "venue": "Wiley eBooks",
+  "all_venues": [
+   "Wiley eBooks"
+  ],
+  "doi": "https://doi.org/10.1002/9781394374861.ch10",
+  "cited": 0,
+  "oa_url": null,
+  "abstract": "This chapter examines mobile robots as an important enabler of flexible intralogistics, tracing the transition from picking guidance technologies to fleet-based automation that supports order picking, internal transport, and mobile assembly. It clarifies the practical convergence of AGVs and AMRs and focuses on key issues in real deployments, including validated operating envelopes, integration effort, and system behavior in mixed traffic and changing layouts. Drawing on industrial deployment experience, including SAFELOG case material, the chapter introduces decentralized swarm intelligence as a fleet-control paradigm in which robots and connected peripherals operate as communicating agents. Within this framework, they coordinate traffic through local reservations, adapt routes in real time, and reallocate tasks when vehicles or communication links fail, thereby supporting robustness and scalability while reducing reliance on a central controller. The chapter reviews key enabling technologies, including multi-sensor localization using LiDAR and SLAM, safety-relevant deterministic decision logic, and connectivity through industrial Wi-Fi, edge computing, and emerging 5G infrastructures. It then outlines implementation strategies ranging from site assessment and KPI-based ROI targets to staged rollouts, change management, and continuous improvement supported by analytics, digital twins, and predictive maintenance. Cross-industry case studies, including a large-scale automotive",
+  "id": "https://openalex.org/W7237243769"
+ },
+ {
+  "title": "Integration of IEEE 802.1AS-based Time Synchronization in IEEE 802.11 as an Enabler for Novel Industrial Use Cases",
+  "year": 2021,
+  "type": "preprint",
+  "venue": "arXiv",
+  "all_venues": [
+   "arXiv"
+  ],
+  "doi": "https://doi.org/10.48550/arxiv.2101.02434",
+  "cited": 9,
+  "oa_url": "https://arxiv.org/pdf/2101.02434",
+  "abstract": "Industry 4.0 introduces new use cases, with more and more mobile devices appearing in the industrial landscape. These applications require both new technologies and smooth integration into existing brownfield deployments. Emerging mobile use cases can be divided into optional mobile and mandatory mobile, where the first point considers the use of wireless communications due to soft criteria such as cost savings and the second means use cases that cannot be covered by wireline technologies due to their movement, such as AGVs. For most industrial applications, high determinism, E2E latency and synchronicity are most important. Therefore, we provide a common table, based on these requirements, listing both existing and emerging mobile use cases. Since time synchronization is particularly demanding for wireless use cases, we propose a concept for a simple but precise synchronization in IEEE 802.11 WLAN and a suitable integration using TSN in combination with OPC UA technology as examples. Furthermore, the concept is evaluated with the help of a testbed utilizing state-of-the-art hardware. This means that this concept can be directly applied in existing industry solutions. It can be shown that the concept is already suitable for a wide range of the mandatory mobile applications.",
+  "id": "https://openalex.org/W3120548432"
+ },
+ {
+  "title": "Zero-Delay Roaming for Mobile Robots Enabled by Wireless TSN Redundancy",
+  "year": 2023,
+  "type": "conference-paper",
+  "venue": "IEEE International Workshop on Factory Communication Systems (WFCS)",
+  "all_venues": [
+   "IEEE International Workshop on Factory Communication Systems (WFCS)",
+   "Zenodo (CERN European Organization for Nuclear Research)"
+  ],
+  "doi": "https://doi.org/10.1109/wfcs57264.2023.10144124",
+  "cited": 32,
+  "oa_url": "https://doi.org/10.5281/zenodo.7704729",
+  "abstract": "Mobile and autonomous robots are among the most critical technology applications requiring wireless connectivity with deterministic performance, including bounded latency with high reliability, even under congested network conditions. Emerging Wireless Time-Sensitive Networking (WTSN) capabilities over Wi-Fi and 5G can enable time synchronization and bounded low latency through time-aware scheduling mechanisms. Such Wireless TSN capabilities have been demonstrated in several industrial/robotic use cases, but under static conditions. Mobility introduces new challenges due to the roaming events and associated network outages owing to signaling between client devices and network infrastructure during these events. In this paper, we show how we can take advantage of the TSN redundancy capability (as defined in the IEEE 802.1CB standard) to eliminate outages or delays due to events like roaming and interference in a mobile robot use case enabled by Wi-Fi 6 TSN. We demonstrate the roaming performance with no delay impact on the applications though simulations of a mobile robot in a factory scenario and experimental results with a mobile robot connected via multiple Wi-Fi 6 radios in a warehouse environment.",
+  "id": "https://openalex.org/W4379619884"
+ },
+ {
+  "title": "Network-aware path planning with machine learning based propagation models for autonomous robots in Wi-Fi mesh networks",
+  "year": 2026,
+  "type": "conference-paper",
+  "venue": "International Conference on Control, Automation and Systems (ICCAS)",
+  "all_venues": [
+   "International Conference on Control, Automation and Systems (ICCAS)"
+  ],
+  "doi": "https://doi.org/10.23919/iccas71419.2026.11813664",
+  "cited": 0,
+  "oa_url": null,
+  "abstract": "This paper proposes a network-aware path planning method for autonomous mobile robots in construction sites equipped with Wi-Fi mesh networks. The method addresses the trade-off between efficient navigation and reliable wireless communication through an integrated framework. First, an empirical relationship between relay hop count and throughput degradation is established. Second, a machine learning based radio propagation model predicts the received signal strength (RSS) heatmap from floor plan information. Wireless communication quality cost map is created based on these two components. Finally, A* path planning is applied to the cost map with configurable weighting parameters, enabling flexible trade-offs between travel distance and wireless communication quality. The proposed method was validated through experiments in a real indoor environment equipped with Wi-Fi mesh network, where an autonomous mobile robot was navigated planned paths while measuring actual throughput. The results demonstrate that the proposed method effectively predicts wireless communication quality and enables network-aware navigation.",
+  "id": "https://openalex.org/W7250366751"
+ },
+ {
+  "title": "Multi-Connectivity for Industrial Automation: Achieving Deterministic Reliability Through Private 5G, Public 5G/LTE, and Wi-Fi Integration",
+  "year": 2026,
+  "type": "article",
+  "venue": "IEEE Access",
+  "all_venues": [
+   "DOAJ (DOAJ: Directory of Open Access Journals)",
+   "IEEE Access"
+  ],
+  "doi": "https://doi.org/10.1109/access.2026.3686964",
+  "cited": 1,
+  "oa_url": "https://ieeexplore.ieee.org/ielx8/6287639/11323511/11493903.pdf?arnumber=11493903",
+  "abstract": "The transition toward fully wireless industrial automation under Industry 4.0 requires communication systems capable of deterministic and ultra-reliable performance. This study experimentally evaluates the potential of multi-connectivity, specifically the simultaneous use of private 5G, public 5G/LTE, and Wi-Fi in order to meet the 99.9% reliability target defined in 3GPP TS 22.104 for mission-critical applications. Using a mobile robotic platform within the Confirm Smart Manufacturing Centre, four experimental scenarios were conducted under stationary and mobile conditions with 64 byte and 25000 byte payloads. Results show that no individual interface achieved the 99.9% reliability threshold independently, however composite multi-path configurations employing packet duplication across interfaces consistently met or exceeded this benchmark, achieving up to 100% reliability. Dual private 5G + Wi-Fi and triple-interface configurations eliminated single-path deficiencies, while private 5G demonstrated superior stability under mobility due to its single cell architecture. Although packet duplication increases overall network load, it ensures mission-critical communication with a minimum reliability of 99.98%, fulfilling deterministic performance requirements for industrial control and robotic systems. These findings confirm that multi-connectivity offers a practical and robust approach to achieving ultra-reliable wireless communication in industrial environments.",
+  "id": "https://openalex.org/W7155385806"
+ },
+ {
+  "title": "IoT-Enabled Mobile Robot for Environmental Monitoring with Multi-Modal Communication",
+  "year": 2025,
+  "type": "conference-paper",
+  "venue": "IEEE International Conference on Computing, Applications and Systems (COMPAS)",
+  "all_venues": [
+   "BRAC University Institutional Repository (BRAC University)",
+   "IEEE International Conference on Computing, Applications and Systems (COMPAS)"
+  ],
+  "doi": "https://doi.org/10.1109/compas67506.2025.11381712",
+  "cited": 1,
+  "oa_url": null,
+  "abstract": "This work presents the design and deployment of a cost-effective IoT-enabled mobile robot for real-time environmental observation. The system integrates temperature, humidity, gas, and motion sensors with an ESP8266 microcontroller to enable cloud-based data transmission. A dual-mode communication framework utilizing both Wi-Fi and RF ensures reliable performance, even in low-connectivity environments. Key features include a laser-guided robotic arm for remote manipulation, a motion-triggered camera for visual monitoring, and solar-assisted power management to support extended field deployments. Experimental results demonstrate consistent sensor data acquisition, a communication latency as low as 10 milliseconds, and an energy consumption of approximately 25.6 watts. Compared to existing solutions, the proposed system offers a compact, multifunctional platform with enhanced communication flexibility and energy efficiency, making it suitable for diverse environmental monitoring and remote operation scenarios.",
+  "id": "https://openalex.org/W7128694835"
+ },
+ {
+  "title": "Evaluation of Combined Network Slicing and MEC Toward Mobile Robot Applications in 5G Networks",
+  "year": 2025,
+  "type": "article",
+  "venue": "IEEE Communications Standards Magazine",
+  "all_venues": [
+   "IEEE Communications Standards Magazine",
+   "RiuNet (Universitat Polit\u00e8cnica de Val\u00e8ncia)"
+  ],
+  "doi": "https://doi.org/10.1109/mcomstd.2025.3633077",
+  "cited": 1,
+  "oa_url": "https://doi.org/10.1109/mcomstd.2025.3633077",
+  "abstract": "Wireless communications have been used widely for monitoring purposes in different applications such as smart metering, environmental sensing, industrial asset tracking or healthcare monitoring. However, the enhancement of wireless technologies such as Wi-Fi and 5G NR provides new opportunities for innovative applications. Especially in robotics, improvements in terms of throughput, latency, and reliability are enabling new use cases that vary from remote teleoperation of mobile robots to edge processing of multi-robot fleet systems. These scenarios target the increase of energy efficiency, productivity and security of automated processes for industry. Verticals such as manufacturing are demanding due to the co-existence of humans and machines. These shared locations are sensitive to productivity issues such as deadlocks and bottlenecks for mobile robots, and security matters such as labor accidents. In this sense, mobile robots require the processing of sensor data to detect humans on time to avoid accidents. This application is limited by the computational costs to process data in robots using intelligent algorithms. Therefore, it is necessary to offload data from mobile robots to high-performance servers located in the network at lowest latency. From a communications perspective, this application provides a challenge to ensure that safety information, intended to avoid accidents, is transmitted properly while many elements are connected to the wireless network. Hence, the ",
+  "id": "https://openalex.org/W7108227818"
+ },
+ {
+  "title": "A Study on Obstacle Detection For IoT Based Automated Guided Vehicle (AGV)",
+  "year": 2022,
+  "type": "article",
+  "venue": "Mekatronika",
+  "all_venues": [
+   "Mekatronika",
+   "UMP Institutional Repository (Universiti Malaysia Pahang)"
+  ],
+  "doi": "https://doi.org/10.15282/mekatronika.v4i1.7534",
+  "cited": 4,
+  "oa_url": "https://journal.ump.edu.my/mekatronika/article/download/7534/2467",
+  "abstract": "In modern manufacturing industry context, Automated Guided Vehicles (AGVs) are mobile robots used in aiding the process of material handling from one point to a desired location in the workplace. Development on AGVs is a trending discussion among researchers due to its wide usage and the implementation of the Industrial 4.0. The performance of the AGVs is one of the spotlight issues in order to compete with the rising technologies and demanding workload in the industry. Current concern on obstacle detection in AGVs has become more subjective due to the uprising issue on the congested environment in the workplace. Therefore, an IoT system is developed to allow a flexible wireless communication among mobile robots in an indoor industrial environment. An AGV prototype is designed for obstacle detection and the performance is analyzed. In order to improve obstacle detection in the AGV prototype, Kalman Filtering (KF) algorithm is used in the signal filtering for the HC-SR04 Ultrasonic Sensor data acquisition. Furthermore, the communication verification is diagnosed for the Wi-Fi connection broadcast traffic and network latency. The study produced several significant results related to obstacle detection of AGV with IoT based technology. Experiment results show the vehicle movement reaction in dealing with obstacles. Next, the KF programming algorithm managed to diminish the measurement noise including the Main bang and flaw echo of the ultrasonic sensor. Moreover, the IoT system ",
+  "id": "https://openalex.org/W4295122484"
+ },
+ {
+  "title": "Evaluating the impact of autonomous mobile robots on warehouse efficiency in a Malaysian retail pharmacy chain",
+  "year": 2025,
+  "type": "article",
+  "venue": "UiTM Institutional Repositories (Universiti Teknologi MARA)",
+  "all_venues": [
+   "UiTM Institutional Repositories (Universiti Teknologi MARA)"
+  ],
+  "doi": null,
+  "cited": 0,
+  "oa_url": "https://ir.uitm.edu.my/id/eprint/150402/1/150402.pdf",
+  "abstract": "This study investigates the operational impact of Autonomous Mobile Robots (AMRs) in the warehouse of a Malaysian retail pharmacy chain navigating the complexity of omni-channel fulfilment. The research addresses a key problem: how mid-sized warehouses can scale efficiency without major infrastructure overhaul in the face of high SKU variability and fluctuating order volumes. A mixed-methods design was used, combining survey data (n=30) based on the Unified Theory of Acceptance and Use of Technology (UTAUT) and interview insights (n=7) aligned with the Supply Chain Agility and Resilience (SCAR) framework. Quantitative findings revealed a significant increase in picking accuracy from 94% to 99.95%, with a 50% reduction in peak manpower requirements. Regression analysis confirmed performance expectancy (\u03b2 = 0.383, p = .044) and facilitating conditions (\u03b2 = 0.406, p = .032) as strong predictors of employee intention to use AMRs. Qualitative insights supported these findings and highlighted the AMRs\u2019 ability to reduce physical strain and structure workflow, while also exposing critical dependencies on backend systems. Fulfilment continuity was vulnerable to Wi-Fi signal drops below -50 dBm and inaccurate SKU metadata, which caused system interruptions and rack failures. Nevertheless, AMR integration enabled a 30.7% increase in inventory value stored within the same footprint and improved throughput during campaigns, reaching up to 22,000 order lines daily. These results suggest t",
+  "id": "https://openalex.org/W7164707942"
+ },
+ {
+  "title": "Research on the Implementation of New Communication Technologies to Improve Quality and Stability in Motion Control of Autonomous Mobile Robots",
+  "year": 2025,
+  "type": "article",
+  "venue": "Technologies",
+  "all_venues": [
+   "DOAJ (DOAJ: Directory of Open Access Journals)",
+   "Technologies"
+  ],
+  "doi": "https://doi.org/10.3390/technologies13120556",
+  "cited": 6,
+  "oa_url": "https://www.mdpi.com/2227-7080/13/12/556/pdf?version=1764331967",
+  "abstract": "This article presents experimental research focused on the implementation and evaluation of new wireless communication technologies to enhance the quality and stability of motion control in autonomous mobile robots. The reason for this research arises from the fact that autonomous mobile robots are increasingly used in industrial applications, where reliable real-time operation is required, which depends on low latency and the stability of wireless communication. The theoretical part deals with the possibilities of using local 5G technology in industrial mobile robotics and with the parameters of this technology. The experimental part includes measurements in which the robot was simultaneously connected to both the private 5G SA network and the Wi-Fi 6E network during its operation, where a custom Python script was used to record connection quality parameters (latency, jitter, packet loss, RSSI) together with the robot\u2019s position in space and a timestamp. The collected data were processed and visualized in the form of graphs and heatmaps, enabling an analysis of network dynamics in relation to the robot\u2019s movement in space. The results show that Wi-Fi 6E is more sensitive to environmental conditions, and during dynamic robot movement it often exhibits unstable latency, increased jitter, and packet loss. In contrast, the private 5G SA network demonstrates higher stability and resilience to outages, making it more suitable for industrial environments. This research highlights t",
+  "id": "https://openalex.org/W4417045490"
+ },
+ {
+  "title": "Evolution of Industry 5.0 Using AI-Based AMRs in Industrial Private 5G Network",
+  "year": 2026,
+  "type": "article",
+  "venue": "IEEE Access",
+  "all_venues": [
+   "DOAJ (DOAJ: Directory of Open Access Journals)",
+   "IEEE Access"
+  ],
+  "doi": "https://doi.org/10.1109/access.2026.3724125",
+  "cited": 0,
+  "oa_url": "https://ieeexplore.ieee.org/ielx8/6287639/11323511/11655597.pdf?arnumber=11655597",
+  "abstract": "Artificial Intelligence (AI)-enabled Autonomous Mobile Robots (AMRs) are transforming industrial operations across manufacturing and logistics - accounting for 65% of new deployments in 2025 and displacing traditional Automated Guided Vehicles (AGVs) through superior navigation, flexibility, and autonomous decision-making. This paper examines the evolution and integration of AMRs with Private 5G networks in industrial applications. Traditional connectivity options, namely: wired networks, Wi-Fi, and public cellular, cannot meet the mobility, reliability, and latency requirements of industrial AMR deployments. Private 5G networks address these limitations through deterministic performance, dedicated spectrum, and enterprise-grade security. Our comparative analysis establishes AMRs\u2019 performance advantages over AGVs and Private 5G\u2019s operational superiority versus alternative connectivity approaches. In this work, we examine the computing architectures supporting AMR systems (local, edge, centralized, and hybrid), each with distinct implications for safety-critical industrial deployments. The integration of AI/ML with distributed intelligence and human-robot collaboration requires consistent, low-latency communication, particularly for safety-critical and shared workflows. This AMR-Private 5G integration positions industrial operations at the threshold of Industry 5.0, enabling autonomous, adaptive systems that enhance operational flexibility, safety, and productivity.",
+  "id": "https://openalex.org/W7203488438"
+ },
+ {
+  "title": "HANSEL: Automated Mesh Network Planning for Search and Rescue Multi-Robot Missions",
+  "year": 2026,
+  "type": "conference-paper",
+  "venue": "IEEE International Symposium on Safety, Security, and Rescue Robotics (SSRR)",
+  "all_venues": [
+   "IEEE International Symposium on Safety, Security, and Rescue Robotics (SSRR)"
+  ],
+  "doi": "https://doi.org/10.1109/ssrr71773.2026.11813355",
+  "cited": 0,
+  "oa_url": null,
+  "abstract": "This work proposes HANSEL, an automated mesh network planning solution focused on search and rescue missions. A fast network simulation is used to model obstacle attenuation on radio signal strength and estimate achievable throughput as per the IEEE 802.11 standard. This simulation informs the network planning process, which proposes mesh deployment solutions by leveraging a selection of existing node placement methods. We also develop TopoMesh, our own topology-aware placement method for deterministic and capacity-oriented planning. The use of HANSEL is demonstrated on both indoor and outdoor scenarios. Finally, a benchmark of the network planning methods is completed. The evaluation results exhibit good time efficiency and accuracy, and highlight the advantages of the topology-aware planning approach, making HANSEL suitable to achieve coverage or capacity goals for network connectivity in real missions.",
+  "id": "https://openalex.org/W7242399745"
+ },
+ {
+  "title": "Decentralized multi-robots navigation using PO-RRT and adaptive P2P communication",
+  "year": 2024,
+  "type": "article",
+  "venue": "University of Debrecen Electronic Archive (University of Debrecen)",
+  "all_venues": [
+   "University of Debrecen Electronic Archive (University of Debrecen)"
+  ],
+  "doi": null,
+  "cited": 0,
+  "oa_url": null,
+  "abstract": "The thesis focuses on decentralized multi-robot navigation, leveraging the Path-Optimized Rapidly-Exploring Random Tree (PO-RRT) algorithm to enhance path planning by minimizing path lengths and improving efficiency. It addresses limitations in traditional path planning algorithms by incorporating optimization techniques that consider robot dynamics and environmental constraints. Furthermore, it tackles the inefficiencies and risks of centralized communication models, such as latency and single points of failure, by adopting a decentralized peer-to-peer communication approach using Wi-Fi Direct. This setup enables robots to communicate directly, facilitating real-time coordination. This thesis integrates the PO-RRT algorithm with advanced communication protocols and sensor systems, including Raspberry Pi controllers, ultrasonic sensors, and LiDAR, for effective navigation in dynamic environments. Simulation results in MATLAB demonstrate the system's ability to generate optimized paths in various scenarios and environments, validating its performance against other algorithms such as RRT*, BI-RRT, and PRM. Comparative analyses highlight PO-RRT's superiority in creating shorter paths, enhancing multi-robot coordination, and reducing computational overhead.",
+  "id": "https://openalex.org/W7197286053"
+ },
+ {
+  "title": "Dissertation Report: Enhancing AGV performance with 5G: a network design approach for factories",
+  "year": 2025,
+  "type": "dissertation",
+  "venue": "Portuguese National Funding Agency for Science, Research and Technology (RCAAP Project by FCT)",
+  "all_venues": [
+   "Portuguese National Funding Agency for Science, Research and Technology (RCAAP Project by FCT)"
+  ],
+  "doi": null,
+  "cited": 0,
+  "oa_url": "https://run.unl.pt/bitstreams/8fd43229-673d-4411-ac01-fb770338d342/download",
+  "abstract": "The industrial environment is saturated with wireless communications, with Wireless Fidelity (Wi-Fi) networks often stretched to their limits and unable to meet critical requirements such as determinism and low latency. 5G Stand Alone (5G SA) appears to be a solution to this problem with the introduction of a system that allows more devices to be connected and ensures high-quality service. However, this technology involves high costs and complex implementation, causing some uncertainty about which wireless network technology is best suited to support critical industrial applications. This dissertation aims to develop a Fifth Generation (5G) network design capable of supporting the eventual introduction of Automated Guided Vehicles (AGVs) at the Siemens eMobility factory in Corroios, to automate logistics processes. In this factory, AGVs play a critical role in transporting electric chargers throughout all production stations. In parallel, a comparative analysis is conducted with a Wi-Fi solution, evaluating its technical performance using various indicators, as well as its financial performance, including Capital Expenditure (CAPEX), Operational Expenditure (OPEX), and Total Cost of Ownership (TCO) analysis of both technologies. Thus, the planning and simulation of these networks were carried out using the iBwave platform for the 5G SA network and the Ekahau AI Pro platform for the Wi-Fi network. On a technical level, the results obtained showed that the 5G SA network has sig",
+  "id": "https://openalex.org/W7163093920"
+ },
+ {
+  "title": "Wireless and Embedded Time-Sensitive Networking for Real-Time Mobile Robotics: Architecture, Metrology, and Control Performance",
+  "year": 2026,
+  "type": "conference-paper",
+  "venue": "IFIP advances in information and communication technology",
+  "all_venues": [
+   "IFIP advances in information and communication technology"
+  ],
+  "doi": "https://doi.org/10.1007/978-3-032-41234-8_28",
+  "cited": 0,
+  "oa_url": null,
+  "abstract": "",
+  "id": "https://openalex.org/W7221143689"
+ },
+ {
+  "title": "Cross-Layer Flow Control for Dual-Link Wireless Access of AGV in Factory",
+  "year": 2023,
+  "type": "conference-paper",
+  "venue": "International Symposium on Wireless Personal Multimedia Communications (WPMC)",
+  "all_venues": [
+   "International Symposium on Wireless Personal Multimedia Communications (WPMC)"
+  ],
+  "doi": "https://doi.org/10.1109/wpmc59531.2023.10338950",
+  "cited": 2,
+  "oa_url": null,
+  "abstract": "Wireless communication of Automated Guided Vehicle (AGV) is a key feature of modern factories that contribute to achievement of higher productivity. The quality of a wireless link between an AGV and an Access Point (AP) may change drastically during the movement of an AGV. Recently, it has become feasible to use two wireless interfaces devices that can link to different access points to increase robustness of wireless access. Therefore, methods are needed to efficiently coordinate the use of the two interfaces. In this paper, a method is proposed for cross-layer control which splits data flow over two-links based on lower layer information about the estimated flow rate of each link. The method is evaluated by simulation using a flow-level simulation model. Evaluation is done for a particular test scenario of an AGV trip in a factory requiring multiple handovers between APs while transmitting video camera data on an uplink using IEEE 802.11. Simulation results verify that the proposed method is effective in reducing latency of data transmissions to below 100ms and improving stability over the whole range of AGV movement. There results shows that proposed method is effective when the update interval of split ratio is short enough to match the changes of the AP link flow rates due to the movement of AGV.",
+  "id": "https://openalex.org/W4389575323"
+ },
+ {
+  "title": "A 5G-MEC-Enabled, Digital-Twin-Trained Framework for Autonomous Mobile Robots on the ROSMASTER R2 Platform",
+  "year": 2026,
+  "type": "article",
+  "venue": "Computers, Materials & Continua",
+  "all_venues": [
+   "Computers, Materials & Continua"
+  ],
+  "doi": "https://doi.org/10.32604/cmc.2026.088224",
+  "cited": 1,
+  "oa_url": "https://www.techscience.com/cmc/online/detail/28080/pdf",
+  "abstract": "Autonomous mobile robots increasingly rely on three tightly coupled capabilities: low-latency wireless connectivity, edge-side compute acceleration, and simulation-based pre-training of perception and control models. Each has been studied extensively in isolation, but their joint deployment on a single platform remains rare. This paper presents an integrated framework combining a private 5G Stand-Alone (5G SA) access network, a Multi-Access Edge Computing (MEC) layer with adaptive offloading, and a digital-twin training pipeline in NVIDIA Omniverse Isaac Sim. It is realised on the Yahboom ROSMASTER R2 with an NVIDIA Jetson Orin NX, a Quectel RM530N-GL 5G modem in band n78, and a Raspberry Pi 5 load-balancing orchestrator. Perception models are trained entirely in simulation: a one-dimensional residual network with Squeeze-and-Excitation blocks (ResNet-1D-SE) for Light Detection and Ranging (LiDAR) localization, and a Soft Actor-Critic (SAC) agent for vision-guided lane following. At deployment time, a utility-based node selector on the Raspberry Pi 5 selects in real time which heterogeneous MEC node runs the You Only Look Once version 26 (YOLO26) detector from central processing unit (CPU), random-access memory (RAM), graphics processing unit (GPU) and round-trip-time (RTT) telemetry, and the robot streams directly to it. We evaluate end-to-end latency and stability under one-to-four concurrent streams, adaptive MEC switching, onboard-vs.-offloaded energy, and sim-to-real loc",
+  "id": "https://openalex.org/W7204239644"
+ },
+ {
+  "title": "WLAN Interference Identification Using a Convolutional Neural Network for Factory Environments",
+  "year": 2021,
+  "type": "article",
+  "venue": "Journal of Communications",
+  "all_venues": [
+   "Journal of Communications"
+  ],
+  "doi": "https://doi.org/10.12720/jcm.16.7.276-283",
+  "cited": 13,
+  "oa_url": "https://www.jocm.us/uploadfile/2021/0618/20210618052654509.pdf",
+  "abstract": "Factory communication systems require highly reliable links with predictable performance and quality of service in order to avoid outages that can damage the production-line process. Communication anomalies can be caused by narrowband interference which is difficult to identify and track from the time- domain information only. This paper describes a methodology for classifying increasing severity and types of interference in order to improve throughput prediction. Received signal strength (RSS) data is collected from both a ray-tracing simulation and a Wireless Local Area Network (WLAN) measurement campaign with a transmitter mounted on an actual automated guided vehicle (AGV). Scalogram time-frequency images are computed from the RSS signal and a convolutional neural network (CNN) is then trained to recognize the spectral features and enable the interference classification. The block random interference could be correctly classified on over 65% of the occasions in the ray- traced channel at 30 dB SNR.",
+  "id": "https://openalex.org/W3183501701"
+ },
+ {
+  "title": "A Low-Latency and Low-Jitter Scheduling Method for Wireless Asynchronous Deterministic Communication System",
+  "year": 2026,
+  "type": "article",
+  "venue": "IEEE Transactions on Industrial Informatics",
+  "all_venues": [
+   "IEEE Transactions on Industrial Informatics"
+  ],
+  "doi": "https://doi.org/10.1109/tii.2026.3749267",
+  "cited": 0,
+  "oa_url": null,
+  "abstract": "With the widespread deployment of industrial intelligent devices, such as mobile robots, automated guided vehicles (AGVs), and multimodal sensors, wireless communications are increasingly required to reduce network deployment costs, provide ubiquitous connectivity, and enhance operational flexibility in industrial environments. However, wireless communication systems cannot guarantee low latency and bounded jitter for time-critical traffic due to the volatile and time-varying nature of radio channels, which limits their adoption in industrial automation, particularly in control systems. To address this issue, this article proposes a wireless asynchronous deterministic communication scheme to provide bounded latency and jitter for time-critical traffic in industrial scenarios. Unlike other wireless deterministic communication approaches that integrate with time-sensitive networking (TSN), such as 5G-TSN and Wi-Fi-TSN, the proposed method operates without time synchronization. By enhancing a dedicated queuing mechanism and incorporating a gate control strategy into the IEEE 802.11 media access control (MAC) layer, the proposed approach reduces delay during random access and mitigates interference from lower priority traffic. Furthermore, a deep reinforcement learning-based scheme is developed to adaptively determine gate-control decisions by learning the traffic characteristics of time-critical flows. Both simulation results and experiments conducted on a low-cost, openly avail",
+  "id": "https://openalex.org/W7239896975"
+ },
+ {
+  "title": "Industrial Wireless Security-Enabled Logistics and AGV Applications in Automated Complex Welding Assembly Lines",
+  "year": 2025,
+  "type": "conference-paper",
+  "venue": "International Conference on Signal Processing, Computer Networks and Communications (SPCNC)",
+  "all_venues": [
+   "International Conference on Signal Processing, Computer Networks and Communications (SPCNC)"
+  ],
+  "doi": "https://doi.org/10.1109/spcnc68200.2025.11406723",
+  "cited": 0,
+  "oa_url": null,
+  "abstract": "This study reviews the integration of industrial wireless security with Automated Guided Vehicles (AGVs) in complex welding assembly lines. Deployments are evolving toward cloud-edge-device architectures with multi-sensor fusion, embedded security, network redundancy, and intelligent scheduling. Compared to conventional single-sensor LiDAR SLAM systems using Wi-Fi 5 in a 10,000m2 welding facility with 30 concurrent AGVs operating under EMI levels of 80\u2013100 dB\u03bcV/m, combining multi-sensor fusion, dual-mode redundant communication, TSN-based scheduling, hardware-accelerated encryption, fast secure roaming, and SDN-based policy management reduces end-to-end latency by >60%, positioning failures by ~93%, and improves task-completion rates to 99.5%. Three challenges persist: lack of protocol standardization among PROFINET IRT, EtherNet/IP with CIP Sync, OPC UA PubSub, and MQTT-SN, which exhibit incompatible security handshakes and QoS policies; protocol standardization gaps, security-efficiency tradeoffs, and harsh-environment adaptability. Future advances will focus on 5G LAN/TSN integration, AI-driven secure path planning, hardware-accelerated lightweight cryptography, network slicing isolation, and digital-twin-enabled proactive defense frameworks that continuously simulate cyberattack vectors (e.g., GPS spoofing, TSN stream hijacking) and automatically trigger adaptive countermeasures such as real-time route rerouting and cryptographic key rotation when anomaly thresholds excee",
+  "id": "https://openalex.org/W7133297412"
+ },
+ {
+  "title": "Delay Jitter Modeling for Low-Latency Wireless Communications in Mobility Scenarios",
+  "year": 2022,
+  "type": "conference-paper",
+  "venue": "Globecom",
+  "all_venues": [
+   "Globecom"
+  ],
+  "doi": "https://doi.org/10.1109/globecom48099.2022.10001637",
+  "cited": 16,
+  "oa_url": null,
+  "abstract": "Understanding the delay jitter of mobile communications becomes important because of widely spreading delay-sensitive applications such as remote control of mobile robots with high-frequency communications via wireless networks. Prior studies on delay jitter modeling have proposed using a single probability distribution (e.g., Gamma and Laplace distributions). However, mobility-induced wireless quality fluctuations form a mixture of probability patterns, e.g., several peaks and a heavy tail. This paper proposes a method to estimate delay jitter accurately in high-frequency and mobile communications. Our method has two features. The first is to model the delay jitter by a mixture of multiple Laplace distributions by taking into account the probability patterns. For quick convergence of model training, the model is trained with access manner-aware initialization in each Wi-Fi and mobile network. The second is to construct a likelihood-based observation segmentation for estimating model parameters accurately against mobility. Performance evaluation through experiments in indoor Wi-Fi and outdoor 5G scenarios shows that our proposed method improves modeling accuracy by 28.7% compared with the case of the prior studies.",
+  "id": "https://openalex.org/W4315630037"
+ },
+ {
+  "title": "Energy- and Cost-Aware Vertical Handover Management in Industrial Integrated Cellular and Wlan Networks Based on Multi-Objective Reinforcement Learning",
+  "year": 2024,
+  "type": "preprint",
+  "venue": "SSRN Electronic Journal",
+  "all_venues": [
+   "SSRN Electronic Journal"
+  ],
+  "doi": "https://doi.org/10.2139/ssrn.4803377",
+  "cited": 0,
+  "oa_url": "https://doi.org/10.2139/ssrn.4803377",
+  "abstract": "",
+  "id": "https://openalex.org/W4395018162"
+ },
+ {
+  "title": "Wearable Wireless IMU for Real-Time Locomotion Sensing: Gait and End-to-End Latency Validation",
+  "year": 2025,
+  "type": "conference-paper",
+  "venue": "International Conference on Electrical, Control and Instrumentation Engineering (ICECIE)",
+  "all_venues": [
+   "International Conference on Electrical, Control and Instrumentation Engineering (ICECIE)"
+  ],
+  "doi": "https://doi.org/10.1109/icecie66637.2025.11363828",
+  "cited": 1,
+  "oa_url": null,
+  "abstract": "We present and evaluate a compact, browser-addressable wearable IMU built on an ESP-WROOM-02D microcontroller paired with a Bosch BNO055 sensor. The device streams quaternions, Euler angles, and inertial signals via Wi-Fi (WebSocket protocol, approximately 60 Hz) to a dashboard, enabling real-time visualization and CSV logging. Two complementary experiments characterize its capabilities relevant to locomotion sensing: (i) shoe-mounted gait analysis across slow/fast level walking and stair ascent, using a transparent processing pipeline (band-pass filtering of acceleration magnitude, adaptive thresholding, and refractory interval) with 60 fps video annotations as ground truth; and (ii) Measurement of end-to-end latency, achieved by synchronizing physical perturbations with on-screen responses in high-frame-rate recordings. Results show clean periodic signatures and reliable step timing without per-condition retuning, with average end-to-end latency of \u224816\u2013 17 ms (\u03c3 \u2248 2\u20133 ms), confirming suitability for interactive feedback applications. These findings demonstrate that a low-cost, self-hosted IMU node can deliver reproducible gait timing measurements and responsive visualization, while providing a clear pathway to multi-sensor extensions in rehabilitation, human\u2013computer interaction, and mobile robotics.",
+  "id": "https://openalex.org/W7127354889"
+ },
+ {
+  "title": "SparkLink: A short-range wireless communication protocol with ultra-low latency and ultra-high reliability",
+  "year": 2023,
+  "type": "article",
+  "venue": "The Innovation",
+  "all_venues": [
+   "DOAJ (DOAJ: Directory of Open Access Journals)",
+   "PubMed",
+   "PubMed Central",
+   "The Innovation"
+  ],
+  "doi": "https://doi.org/10.1016/j.xinn.2023.100386",
+  "cited": 24,
+  "oa_url": "https://doi.org/10.1016/j.xinn.2023.100386",
+  "abstract": "Dear Editor, Short-range wireless communications have been widely used in our daily life, but the pursuit of a better communication experience never stops, leading to the more stringent requirements of emerging applications.1SparkLink Alliance. (2021). Performance Evaluation of Sparlink v1.0, http://www.sparklink.org.cn.Google Scholar For example, remote control applications such as telesurgery require a delay of less than 1 ms.2She C. Sun C. Gu Z. et al.A tutorial on ultrareliable and low-latency communications in 6G: integrating domain knowledge into deep learning. Proc. IEEE. 2021; 109: 204-246Crossref Scopus (110) Google Scholar Industrial closed-loop control applications such as automatic assembly lines have a reliability requirement of at least 99.999%.3Gundall M. Schneider J. Schotten H.D. et al.5G as enabler for industrie 4.0 use cases: challenges and concepts.in: 2018 IEEE 23rd International Conference on Emerging Technologies and Factory Automation. ETFA, 2018Crossref Scopus (49) Google Scholar These stringent requirements open up a new racetrack for the development of short-range wireless communication protocols. In this letter, we report a short-range wireless communication protocol, SparkLink, with ultra-low latency and ultra-high reliability. The key technologies of SparkLink and the corresponding typical applications in different scenarios, including smart cars, intelligent manufacturing, smart terminals, and smart homes, as shown in Figure 1, are introduced. T",
+  "id": "https://openalex.org/W4320016433"
+ },
+ {
+  "title": "Dual-Link Data Resilient Edge-to-cloud Communication Framework for Agricultural Robots",
+  "year": 2025,
+  "type": "conference-paper",
+  "venue": "Zenodo (CERN European Organization for Nuclear Research)",
+  "all_venues": [
+   "Zenodo (CERN European Organization for Nuclear Research)"
+  ],
+  "doi": "https://doi.org/10.5281/zenodo.17735729",
+  "cited": 1,
+  "oa_url": "https://doi.org/10.5281/zenodo.17735729",
+  "abstract": "Reliable and high-throughput communication between field robots and cloud services remain a key challenge in precision agriculture, where remote rural areas often lack consistent high-bandwidth connectivity. In this work, we introduce a new dual-link edge-to-cloud data transfer framework that combines long-range Low-Power Wide Area Networking (LPWAN) for essential control and monitoring with IEEE 802.11 Wi-Fi that carries bulk data over a Zenoh protocol. In addition, a data router dynamically switches the robot between \u2018Transfer Mode\u2019, in which sensor streams and imagery data are being forwarded via Wi-Fi, and \u2018Storage Mode\u2019, in which data are locally recorded in Robotic Operating System (ROS) 2 bags to prevent loss when connectivity degrades. To preemptively detect Wi-Fi link failures and issue routing instructions to the data router, an onboard anomaly detection node monitors heartbeat timing using a machine learning-based algorithm, namely the XGBoost model. Field trials demonstrate that (1) Wi-Fi transfers maintain sub-100 ms latency within 240 m of the gateway, (2) Long Range (LoRa) communication persists reliably beyond 350 m with \u22480.1 s latency, (3) the router achieves an average of 0.8 s overlap when entering Storage Mode, and (4) the anomaly detector successfully flags link degradation ahead of an outage. Our framework scales to multi-robot deployments via ROS 2 namespaces and Zenoh multicast, laying the groundwork for resilient swarm operations in rural environments",
+  "id": "https://openalex.org/W7107856635"
+ },
+ {
+  "title": "Optimizing Wireless Networks for Automated Guided Vehicles and Remote-Control Systems in Smart Factory",
+  "year": 2025,
+  "type": "conference-paper",
+  "venue": "International Conference on New Trends in Computing Sciences (ICTCS)",
+  "all_venues": [
+   "International Conference on New Trends in Computing Sciences (ICTCS)"
+  ],
+  "doi": "https://doi.org/10.1109/ictcs65341.2025.10989477",
+  "cited": 1,
+  "oa_url": null,
+  "abstract": "Remote-Control and Automated Guided Vehicles (AGVs) are vital applications of smart factories in context of Industry 4.0 Revolution, necessitating flexibility in mobility and movement within their operational environments. Wired networks like Ethernet fulfill a significant proportion of the requirements of these applications regarding high reliability and minimal latency; nevertheless, they do not address the mobility requirements of these applications. Wireless networks, such as Wi-Fi, are considered appropriate for fulfilling the mobility demands of these applications; however, they may fall short of meeting all requirements due to the complex nature of the wireless network environment related to various performance-affecting factors like industrial noise. This paper is deep dive the ability of several Wi-Fi technology versions to attain high reliability and minimal latency for these applications in comparison of ethernet technology through multiple scenarios which executed in the OMNeT++ environment. As obtained results that the versions IEEE 802.11a, b, and g have been failed to achieve applications demands, Conversely, the IEEE 802.11ac version fulfilled all the requirements of both applications, 100% of RDR and delay below 1 ms due to its superior specifications and higher data rate. Finally, the impact of industrial noise on the efficacy of IEEE 802.11 ac with enhancement suggestion by increasing the transmission power of the applications to fully meet of their require",
+  "id": "https://openalex.org/W4410538180"
+ },
+ {
+  "title": "Rate Adaptation Algorithm with LSTM in IEEE 802.11ac",
+  "year": 2023,
+  "type": "conference-paper",
+  "venue": "IEEE Vehicular Technology Conference",
+  "all_venues": [
+   "IEEE Vehicular Technology Conference"
+  ],
+  "doi": "https://doi.org/10.1109/vtc2023-spring57618.2023.10200838",
+  "cited": 5,
+  "oa_url": null,
+  "abstract": "IEEE 802.11 WLANs are widely used in various industries for broadband data transmission, such as HD photos or videos captured by cameras, mobile robots, or unmanned aerial vehicles (UAV) in power substations and transmission lines. The rate adaptation algorithm (RA algorithm) is crucial in determining the transmission performance of 802.11 WLANs. An effective RA algorithm can achieve higher throughput and lower communication delay for the system. However, due to the increasing complexity of the MCS table in the 802.11 standard, it is challenging for the RA algorithm to adapt to changing channel quality caused by mobility of nodes or wireless interference in a timely manner. In this paper, we propose a new RA algorithm called LSTM-MinstrelHt, based on the MinstrelHt algorithm. This algorithm uses Long Short Term Memory network (LSTM) to predict the SNR value and selects a reasonable MCS index based on the predicted SNR to accelerate the convergence of the RA algorithm. By simulating on network simulator 3 (ns-3), our results show that the LSTM-MinstrelHt algorithm can improve the average throughput by 11% and reduce the average delay by 13% compared to the original algorithm.",
+  "id": "https://openalex.org/W4385804796"
+ },
+ {
+  "title": "5G Remote Control in Failure Situations of Transport Robots in Challenging Hospital Environments",
+  "year": 2023,
+  "type": "conference-paper",
+  "venue": "AHFE international",
+  "all_venues": [
+   "AHFE international"
+  ],
+  "doi": "https://doi.org/10.54941/ahfe1003594",
+  "cited": 1,
+  "oa_url": null,
+  "abstract": "Autonomous Mobile Robots (AMRs) continue to facilitate the work of physicians and hospital nurses by releasing those professionals from time consuming transport tasks within hospitals. Nonetheless, AMRs still often face challenges when situations occur, which result in a failure of the navigation system. In this paper, we present an analysis and an implementation of a remote-control mechanism using 5G networks to enable an operator to control an AMR, in our example within a hospital, to support an AMR in situations, where an autonomous navigation faced challenges, that cannot be solved autonomously. In detail, four major challenges are faced when implementing a remote control for failure situations \u2013 the data connection itself, the sensor data acquisition and compression, the delivery of the current robot state for a user and the controllability of the robot. For autonomous driving, the AMR is equipped with a 128-layered 3D-Lidar sensor. An RGB-D camera facilitates video feedback for the operator to navigate the AMR manually. Additionally, the point cloud of the 3D-lidar provides a detailed in-depth view of the environment, which recognizes present persons or also allows the operator to drive backwards. To establish a connection between an AMR and a remote operator, a stable and low latency data connection is required. Since the Wi-Fi requirements of hospitals usually do not fit the requirements of remote-controlled robots regarding data security, network coverage, connection",
+  "id": "https://openalex.org/W4382644873"
+ }
+]

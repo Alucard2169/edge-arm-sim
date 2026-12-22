@@ -1,0 +1,133 @@
+[
+ {
+  "id": "https://openalex.org/W3090299930",
+  "title": "Review of Deep Reinforcement Learning-Based Object Grasping: Techniques, Open Challenges, and Recommendations",
+  "year": 2020,
+  "type": "article",
+  "venue": "IEEE Access",
+  "all_venues": [
+   "DOAJ (DOAJ: Directory of Open Access Journals)",
+   "Greater South Information System",
+   "IEEE Access",
+   "Siti Hasmah Digital Library-MMU Institutiona Repository (Multimedia University)"
+  ],
+  "doi": "https://doi.org/10.1109/access.2020.3027923",
+  "cited": 141,
+  "abstract": "The motivation behind our work is to review and analyze the most relevant studies on deep reinforcement learning-based object manipulation. Various studies are examined through a survey of existing literature and investigation of various aspects, namely, the intended applications, techniques applied, challenges faced by researchers and recommendations for minimizing obstacles. This review refers to all relevant articles on deep reinforcement learning-based object manipulation and solutions. The object grasping issue is a major manipulation challenge. Object grasping requires detection systems, methods and tools to facilitate efficient and fast agent training. Several studies have proposed that object grasping and its subtypes are the main elements in dealing with the environment and agent. Unlike other review articles, this review article provides different observations on deep reinforcement learning-based manipulation. The results of this comprehensive review of deep reinforcement learning in the manipulation field may be valuable for researchers and practitioners because they can expedite the establishment of important guidelines."
+ },
+ {
+  "id": "https://openalex.org/W4388505342",
+  "title": "Haptic Search With the Smart Suction Cup on Adversarial Objects",
+  "year": 2023,
+  "type": "article",
+  "venue": "IEEE Transactions on Robotics",
+  "all_venues": [
+   "IEEE Transactions on Robotics",
+   "arXiv"
+  ],
+  "doi": "https://doi.org/10.1109/tro.2023.3331063",
+  "cited": 32,
+  "abstract": "Suction cups are an important gripper type in industrial robot applications, and the prior literature focuses on using vision-based planners to improve grasping success in these tasks. Vision-based planners can fail due to adversarial objects or lose generalizability for unseen scenarios, without retraining learned algorithms. In this article, we propose haptic exploration to improve suction cup grasping when visual grasp planners fail. We present the smart suction cup, an end effector that utilizes internal flow measurements for tactile sensing. We show that model-based haptic search methods, guided by these flow measurements, improve grasping success by up to 2.5\u00d7 as compared with using only a vision planner during a bin-picking task. In characterizing the smart suction cup on both geometric edges and curves, we find that flow rate can accurately predict the ideal motion direction even with large postural errors. The smart suction cup includes no electronics on the cup itself, such that the design is easy to fabricate and haptic exploration does not damage the sensor. This work motivates the use of suction cups with autonomous haptic search capabilities in especially adversarial scenarios."
+ },
+ {
+  "id": "https://openalex.org/W4406935929",
+  "title": "Enhanced heart sound anomaly detection via WCOS: a semi-supervised framework integrating wavelet, autoencoder and SVM",
+  "year": 2025,
+  "type": "article",
+  "venue": "Frontiers in Neuroinformatics",
+  "all_venues": [
+   "DOAJ (DOAJ: Directory of Open Access Journals)",
+   "Frontiers in Neuroinformatics",
+   "PubMed",
+   "PubMed Central"
+  ],
+  "doi": "https://doi.org/10.3389/fninf.2025.1530047",
+  "cited": 7,
+  "abstract": "Anomaly detection is a typical binary classification problem under the condition of unbalanced samples, which has been widely used in various fields of data mining. For example, it can help detect heart murmurs when the heart is structurally abnormal, to tell if a newborn has congenital heart disease. Due to the low time and high efficiency, most work focuses on the semi- supervised anomaly detection method. However, the anomaly detection effect of this method is not high because of massive data with uneven samples and different noise. To improve the accuracy of anomaly detection under unbalanced sample conditions, we propose a new semi-supervised anomaly detection method (WCOS) based on semi-supervised clustering, which combines wavelet reconstruction, convolutional autoencoder, and one classification support vector machine. In this way, we can not only distinguish a small proportion of abnormal heart sounds in the huge data scale but also filter the noise through the noise reduction network, thus significantly improving the detection accuracy. In addition, we evaluated our method using real datasets. When the noise of sigma = 0.5, the AUC standard deviation of the WR-CAE-OCSVM is 19.2, 54.1, and 29.8% lower than that of WR-OCSVM, CAE-OCSVM and OCSVM, respectively. The results confirmed the higher accuracy of anomaly detection in WCOS compared to other state-of-the-art methods."
+ },
+ {
+  "id": "https://openalex.org/W4367182620",
+  "title": "Improving Robotic Bin-Picking Performances through Human\u2013Robot Collaboration",
+  "year": 2023,
+  "type": "article",
+  "venue": "Applied Sciences",
+  "all_venues": [
+   "Applied Sciences",
+   "DOAJ (DOAJ: Directory of Open Access Journals)",
+   "Padua Research Archive (University of Padova)"
+  ],
+  "doi": "https://doi.org/10.3390/app13095429",
+  "cited": 19,
+  "abstract": "The automation of bin-picking processes has been a research topic for almost two decades. General-purpose equipment, however, still does not show adequate success rates to find application in most industrial tasks. Human\u2013robot collaboration in bin\u2013picking tasks can increase the success rate by exploiting human perception and handling skills and the robot ability to perform repetitive tasks. The aim of this paper, starting from a general-purpose industrial bin picking equipment comprising a 3D\u2013structured light vision system and a collaborative robot, consists in enhancing its performance and possible applications through human\u2013robot collaboration. To achieve successful and fluent human\u2013robot collaboration, the robotic workcell must meet some hardware and software requirements that are defined below. The proposed strategy is tested in some sample tests: the results of the experimental tests show that collaborative functions can be particularly useful to overcome typical bin picking failures and to improve the fault tolerance of the system, increasing its flexibility and reducing downtimes."
+ },
+ {
+  "id": "https://openalex.org/W4285102244",
+  "title": "Failure is an option: Task and Motion Planning with Failing Executions",
+  "year": 2022,
+  "type": "conference-paper",
+  "venue": "Proceedings - IEEE International Conference on Robotics and Automation/Proceedings",
+  "all_venues": [
+   "Proceedings - IEEE International Conference on Robotics and Automation/Proceedings"
+  ],
+  "doi": "https://doi.org/10.1109/icra46639.2022.9812273",
+  "cited": 19,
+  "abstract": "Future robotic deployments will require robots to be able to repeatedly solve a variety of tasks in application domains. Task and motion planning addresses complex robotic problems that combine discrete reasoning over states and actions and geometric interactions during action executions. Moving beyond deterministic settings, stochastic actions can be handled by modeling the problem as a Markov Decision Process. The underlying probabilities however are typically hard to model since failures might be caused by hardware imperfections, sensing noise, or physical interactions. We pro-pose a framework to address a task and motion planning setting where actions can fail during execution. To achieve a task goal actions need to be computed and executed despite failures. The robot has to infer which actions are robust and for each new problem effectively choose a solution that reduces expected execution failures. The key idea is to continually recover and refine the underlying beliefs associated with actions across multiple different problems in the domain. Our proposed method can find solutions that reduce the expected number of discrete, executed actions. Results in physics-based simulation indicate that our method outperforms baseline replanning strategies to deal with failing executions."
+ },
+ {
+  "id": "https://openalex.org/W3103130321",
+  "title": "Exploratory Grasping: Asymptotically Optimal Algorithms for Grasping Challenging Polyhedral Objects",
+  "year": 2021,
+  "type": "conference-paper",
+  "venue": "Conference on Robot Learning",
+  "all_venues": [
+   "Conference on Robot Learning",
+   "arXiv"
+  ],
+  "doi": "https://doi.org/10.48550/arxiv.2011.05632",
+  "cited": 20,
+  "abstract": "There has been significant recent work on data-driven algorithms for learning general-purpose grasping policies. However, these policies can consistently fail to grasp challenging objects which are significantly out of the distribution of objects in the training data or which have very few high quality grasps. Motivated by such objects, we propose a novel problem setting, Exploratory Grasping, for efficiently discovering reliable grasps on an unknown polyhedral object via sequential grasping, releasing, and toppling. We formalize Exploratory Grasping as a Markov Decision Process, study the theoretical complexity of Exploratory Grasping in the context of reinforcement learning and present an efficient bandit-style algorithm, Bandits for Online Rapid Grasp Exploration Strategy (BORGES), which leverages the structure of the problem to efficiently discover high performing grasps for each object stable pose. BORGES can be used to complement any general-purpose grasping algorithm with any grasp modality (parallel-jaw, suction, multi-fingered, etc) to learn policies for objects in which they exhibit persistent failures. Simulation experiments suggest that BORGES can significantly outperform both general-purpose grasping pipelines and two other online learning algorithms and achieves performance within 5% of the optimal policy within 1000 and 8000 timesteps on average across 46 challenging objects from the Dex-Net adversarial and EGAD! object datasets, respectively. Initial physical experiments suggest that BORGES can improve grasp success rate by 45% over a Dex-Net baseline with just 200 grasp attempts in the real world. See https://tinyurl.com/exp-grasping for supplementary material and videos."
+ },
+ {
+  "id": "https://openalex.org/W3139089294",
+  "title": "Robotic grasping in unstructured and dynamic environments",
+  "year": 2021,
+  "type": "dissertation",
+  "venue": "Queensland University of Technology",
+  "all_venues": [
+   "QUT ePrints (Queensland University of Technology)",
+   "Queensland University of Technology"
+  ],
+  "doi": "https://doi.org/10.5204/thesis.eprints.207886",
+  "cited": 3,
+  "abstract": "Grasping and transporting objects is a fundamental trait that underpins many robotics applications, but existing works in this area are not robust to real-world challenges such as moving objects, human interaction, clutter and occlusion. In this thesis, we combine state-of-the-art computer vision techniques with real-time robotic control to overcome these limitations. We present a number of algorithms that can compute grasps for new items in a fraction of a second, react to dynamic changes in the environment, and intelligently choose improved viewpoints of occluded objects in clutter."
+ },
+ {
+  "id": "https://openalex.org/W4393322350",
+  "title": "Using Visions Systems and Manipulators in Industry 4.0",
+  "year": 2024,
+  "type": "conference-paper",
+  "venue": "Lecture notes in mechanical engineering",
+  "all_venues": [
+   "Lecture notes in mechanical engineering"
+  ],
+  "doi": "https://doi.org/10.1007/978-3-031-56444-4_13",
+  "cited": 0,
+  "abstract": ""
+ },
+ {
+  "id": "https://openalex.org/W7204817838",
+  "title": "Picking Bins Empty: A Hierarchical Hybrid Approach with Online Self-Learning of Grasp Points for Reliable Industrial Bin-Picking",
+  "year": 2026,
+  "type": "conference-paper",
+  "venue": "IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS)",
+  "all_venues": [
+   "Fraunhofer-Publica (Fraunhofer-Gesellschaft)",
+   "IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS)",
+   "arXiv",
+   "elib (German Aerospace Center)"
+  ],
+  "doi": "https://doi.org/10.1109/iros61738.2026.11776835",
+  "cited": 0,
+  "abstract": "Bin-picking is a cornerstone of modern manufacturing, yet achieving complete bin clearance without manual intervention remains a critical challenge. While model-based methods provide high precision, they frequently suffer from deadlocks when predefined grasps are occluded or perception fails. Labor-intensive fine-tuning of grasp points is commonly required to reach a satisfactory performance for new parts. Model-free algorithms offer a more flexible alternative with \"out-of-the-box\" versatility but lack the reliability and repeatability required for production. Unlike existing work, which treats the two techniques in isolation, we propose a four-tiered hierarchical hybrid approach to combine the best of both worlds. A model-based pipeline serves as a robust backbone, while a model-free \"exploration agent\" resolves deadlock situations and discovers new grasp points. This is supported by an online self-learning mechanism that uses gripper-stroke feedback and Wilson score intervals to autonomously rank grasp candidates, reducing manual commissioning effort. Validation on three automotive parts demonstrates that our method significantly outperforms a model-free baseline in grasp success rate while improving the bin clearance rate of the model-based baseline from 50.9% to 100% across all experiments. This transition to full bin clearance marks a significant step towards truly autonomous, intervention-free industrial operation."
+ }
+]

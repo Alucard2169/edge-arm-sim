@@ -1,0 +1,187 @@
+[
+ {
+  "id": "https://openalex.org/W2969026184",
+  "title": "A Fog Robotics Approach to Deep Robot Learning: Application to Object Recognition and Grasp Planning in Surface Decluttering",
+  "year": 2019,
+  "type": "conference-paper",
+  "venue": "Proceedings - IEEE International Conference on Robotics and Automation/Proceedings",
+  "all_venues": [
+   "Proceedings - IEEE International Conference on Robotics and Automation/Proceedings",
+   "arXiv"
+  ],
+  "doi": "https://doi.org/10.1109/icra.2019.8793690",
+  "cited": 106,
+  "abstract": "The growing demand of industrial, automotive and service robots presents a challenge to the centralized Cloud Robotics model in terms of privacy, security, latency, bandwidth, and reliability. In this paper, we present a `Fog Robotics' approach to deep robot learning that distributes compute, storage and networking resources between the Cloud and the Edge in a federated manner. Deep models are trained on non-private (public) synthetic images in the Cloud; the models are adapted to the private real images of the environment at the Edge within a trusted network and subsequently, deployed as a service for low-latency and secure inference/prediction for other robots in the network. We apply this approach to surface decluttering, where a mobile robot picks and sorts objects from a cluttered floor by learning a deep object recognition and a grasp planning model. Experiments suggest that Fog Robotics can improve performance by sim-to-real domain adaptation in comparison to exclusively using Cloud or Edge resources, while reducing the inference cycle time by 4\u00d7 to successfully declutter 86% of objects over 213 attempts."
+ },
+ {
+  "id": "https://openalex.org/W4404349834",
+  "title": "A generic approach for reactive stateful mitigation of application failures in distributed robotics systems deployed with Kubernetes",
+  "year": 2024,
+  "type": "preprint",
+  "venue": "arXiv",
+  "all_venues": [
+   "arXiv"
+  ],
+  "doi": "https://doi.org/10.48550/arxiv.2410.18825",
+  "cited": 8,
+  "abstract": "Offloading computationally expensive algorithms to the edge or even cloud offers an attractive option to tackle limitations regarding on-board computational and energy resources of robotic systems. In cloud-native applications deployed with the container management system Kubernetes (K8s), one key problem is ensuring resilience against various types of failures. However, complex robotic systems interacting with the physical world pose a very specific set of challenges and requirements that are not yet covered by failure mitigation approaches from the cloud-native domain. In this paper, we therefore propose a novel approach for robotic system monitoring and stateful, reactive failure mitigation for distributed robotic systems deployed using Kubernetes (K8s) and the Robot Operating System (ROS2). By employing the generic substrate of Behaviour Trees, our approach can be applied to any robotic workload and supports arbitrarily complex monitoring and failure mitigation strategies. We demonstrate the effectiveness and application-agnosticism of our approach on two example applications, namely Autonomous Mobile Robot (AMR) navigation and robotic manipulation in a simulated environment."
+ },
+ {
+  "id": "https://openalex.org/W7225634877",
+  "title": "VLA Handover: Failure-Prediction-Based Switching from On-Robot to Server VLA Models",
+  "year": 2026,
+  "type": "preprint",
+  "venue": "arXiv",
+  "all_venues": [
+   "arXiv"
+  ],
+  "doi": "https://doi.org/10.48550/arxiv.2611.08987",
+  "cited": 1,
+  "abstract": "Large vision-language-action (VLA) models generalize well but are difficult to run in real time on a robot, and small VLAs that run there fail more often. Remote inference over beyond-5G and 6G networks lets a robot use a large VLA on a server, but querying the server for every action chunk limits the number of robots per server. We propose VLA handover: the robot runs a small VLA (S-VLA) and switches to a large VLA (L-VLA) on a server only when the S-VLA is likely to fail. We formulate the switching as minimizing the request cost under a required success probability and, since this problem cannot be solved directly, propose a heuristic framework that retrains neither VLA. In simulation with SmolVLA and $\u03c0_{0.5}$ on three of the four LIBERO suites, VLA handover raised the success rate by 11-22 percentage points over the S-VLA alone and sent 49-77% fewer requests than server-only control at a 2-4 percentage-point lower success rate, and its completion time grew less with the network latency."
+ },
+ {
+  "id": "https://openalex.org/W3031262103",
+  "title": "RILaaS: Robot Inference and Learning as a Service",
+  "year": 2020,
+  "type": "article",
+  "venue": "IEEE Robotics and Automation Letters",
+  "all_venues": [
+   "IEEE Robotics and Automation Letters"
+  ],
+  "doi": "https://doi.org/10.1109/lra.2020.2998414",
+  "cited": 46,
+  "abstract": "Programming robots is complicated due to the lack of `plug-and-play' modules for skill acquisition. Virtualizing deployment of deep learning models can facilitate large-scale use/re-use of off-the-shelf functional behaviors. Deploying deep learning models on robots entails real-time, accurate and reliable inference service under varying query load. This letter introduces a novel Robot-Inference-and-Learning-as-a-Service (RILaaS) platform for low-latency and secure inference serving of deep models that can be deployed on robots. Unique features of RILaaS include: 1) low-latency and reliable serving with gRPC under dynamic loads by distributing queries over multiple servers on Edge and Cloud, 2) SSH based authentication coupled with SSL/TLS based encryption for security and privacy of the data, and 3) front-end REST API for sharing, monitoring and visualizing performance metrics of the available models. We report experiments to evaluate the RILaaS platform under varying loads of batch size, number of robots, and various model placement hosts on Cloud, Edge, and Fog for providing benchmark applications of object recognition and grasp planning as a service. We address the complexity of load balancing with a reinforcement learning algorithm that optimizes simulated profiles of networked robots; outperforming several baselines including round robin, least connections, and least model time with 68.30% and 14.04% decrease in round-trip latency time across models compared to the worst and the next best baseline respectively. Details and updates are available at: https://sites.google.com/view/rilaas."
+ },
+ {
+  "id": "https://openalex.org/W7242030166",
+  "title": "Selective Wireless Edge for Embodied Intelligence",
+  "year": 2026,
+  "type": "preprint",
+  "venue": "arXiv",
+  "all_venues": [
+   "arXiv"
+  ],
+  "doi": "https://doi.org/10.48550/arxiv.2612.00574",
+  "cited": 0,
+  "abstract": "Wireless edge assistance can support embodied applications if information arrives while physical actions can still be corrected. This paper studies task-risk-aware resource allocation for locally autonomous robots sharing bidirectional wireless links and a reserved edge processor. We use conditional bounds on task-failure probabilities under local execution, successful assistance, and fallback after service failure to formulate a joint task-failure constraint. We then minimize reserved radio energy subject to this constraint. Under a batch delivery protocol, we derive exact fixed-set feasibility and duration-allocation results. Delay-dependent risk induces an effective delivery deadline, while energy bounds limit the gains from allocation and changes to the release protocol. An extension includes computation, sensing and processing, and active circuit costs, for which using all available transmission time need not be optimal. A simulated localization-assisted stopping task demonstrates the value of timely information, but simple selection and properly optimized equal active slots remain close to the exact benchmark. Controlled transport-load and synthetic affine-risk studies identify when resource competition changes this conclusion. The experiments use a fixed controller and finite risk calibration; they do not validate a learned embodied policy or a visual perception pipeline. These results delineate the benefits and current evidence limits of selective assistance."
+ },
+ {
+  "id": "https://openalex.org/W4401416086",
+  "title": "FogROS2-LS: A Location-Independent Fog Robotics Framework for Latency Sensitive ROS2 Applications",
+  "year": 2024,
+  "type": "conference-paper",
+  "venue": "Proceedings - IEEE International Conference on Robotics and Automation/Proceedings",
+  "all_venues": [
+   "Proceedings - IEEE International Conference on Robotics and Automation/Proceedings"
+  ],
+  "doi": "https://doi.org/10.1109/icra57147.2024.10610759",
+  "cited": 28,
+  "abstract": "In Cloud Robotics, long system latency due to varying network conditions can cause instability and collisions. However, this can be minimized in the almost univeral case where there are multiple sources available for cloud servers. By extending anycast routing, we introduce FogROS2-Latency-Sensitive, a Fog Robotics framework that offers secure, location-independent connections between robots and latency-sensitive cloud-based servers. FogROS2-LS offloads conventional on-board state estimators and feedback controllers to Cloud and Edge compute hardware without modifying existing applications in ROS2. In the presence of multiple identical services, FogROS2-LS dynamically identifies and transitions to the optimal service deployment that meets latency requirements, thereby empowering robots with limited on-board computing capacity to safely and efficiently navigate dynamic, human-dense environments. We evaluate FogROS2-LS with two latency sensitive case studies: (1) Collision Avoidance: a robot arm guided by visual feedback from consistent distance estimation and collision checking on Cloud and Edge. FogROS2-LS reduces collision failures by up to 8.5x by selecting the best available server, and (2) Target Tracking: FogROS2-LS enables robust and continuous target following and can recover from network failures. Videos and code are available on the website https://sites.google.com/view/fogros2-ls."
+ },
+ {
+  "id": "https://openalex.org/W4312890427",
+  "title": "Safety-based Dynamic Task Offloading for Human-Robot Collaboration using Deep Reinforcement Learning",
+  "year": 2022,
+  "type": "conference-paper",
+  "venue": "IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS)",
+  "all_venues": [
+   "IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS)",
+   "KTH Publication Database DiVA (KTH Royal Institute of Technology)"
+  ],
+  "doi": "https://doi.org/10.1109/iros47612.2022.9981366",
+  "cited": 6,
+  "abstract": "Robots with constrained hardware resources usually rely on Multi-access Edge Computing infrastructures to offload computationally expensive tasks to meet real-time and safety requirements. Offloading every task might not be the best option due to dynamic changes in the network conditions and can result in network congestion or failures. This work proposes a task offloading strategy for mobile robots in a Human-Robot Collaboration scenario that optimizes the edge resource usage and reduces network delays, leading to safety enhancement. The solution utilizes a Deep Reinforcement Learning (DRL) agent that observes safety and network metrics to dynamically decide at runtime if (i) a less accurate model should run on the robot; (ii) a more complex model should run on the edge; or (iii) the previous output should be reused through temporal coherence verification. Experiments are performed in a simulated warehouse where humans and robots have close interactions and safety needs are high. Our results show that the proposed DRL solution outperforms the baselines in several aspects. The edge is used only when the network performance is reliable, reducing the number of failures (up to 47 %). The latency is not only decreased (up to 68 %) but also adapted to the safety requirements (risk \u00d7 latency reduced up to 48 %), avoiding unnecessary network congestion in safe situations and letting other devices use the network. Overall, the safety metrics get improved, such as the increased time in the safe zone by up to 3.1%."
+ },
+ {
+  "id": "https://openalex.org/W7165045239",
+  "title": "Memory as a Wasting Asset: Pricing Flash Endurance for Embodied Agents, and the Limits of Doing So",
+  "year": 2026,
+  "type": "preprint",
+  "venue": "arXiv",
+  "all_venues": [
+   "arXiv"
+  ],
+  "doi": "https://doi.org/10.48550/arxiv.2606.18144",
+  "cited": 1,
+  "abstract": "A robot's flash endurance is a non-renewable stock: every persisted write spends one of a few thousand program/erase cycles and never refills, yet no fielded robot memory system prices which memories are worth an erase cycle. We treat embodied memory as depreciating capital and price that stock with a single endurance shadow price $\u03b7$, which makes cost-minimizing placement across a RAM / on-board NVM / cloud hierarchy a threshold in a wear-augmented per-byte index. The index is cost-optimal whatever the sign of the value-write association $\u03c7$; only when $\u03c7> 0$ does the optimum turn non-monotone, sending a robot's most valuable memories off its flash. The pivot is thus empirical, and we measure $\u03c7$ on real robot logs at a pre-specified gate: its sign is a property of the deployment regime -- positive on recurrent long-horizon manipulation ($\\hat\u03c7 \\approx +1.0 \\times 10^{-3}$, replicated at full power), null on a shorter-horizon suite, and negative on non-recurrent teleoperation. Two boundaries scope the result. The endurance budget is dormant on premium 3,000-P/E TLC at datasheet prices and binding on the commodity QLC/eMMC ($\\sim$1,000 P/E) that cheaper edge robots run. And where it binds, a learned wear-aware controller only ties price-based routing on task value, because realized value is tier-invariant across RAM, NVM, and cloud: the rent governs device lifetime and cost, not task performance. Whether wear-aware placement improves task value remains open -- $\u03c7$ is measured against a value proxy, and the non-monotone optimum, while proven, is not yet observed in data."
+ },
+ {
+  "id": "https://openalex.org/W4401416956",
+  "title": "Towards fault-tolerant deployment of mobile robot navigation in the edge: an experimental study",
+  "year": 2024,
+  "type": "conference-paper",
+  "venue": "Proceedings - IEEE International Conference on Robotics and Automation/Proceedings",
+  "all_venues": [
+   "Proceedings - IEEE International Conference on Robotics and Automation/Proceedings"
+  ],
+  "doi": "https://doi.org/10.1109/icra57147.2024.10611013",
+  "cited": 5,
+  "abstract": "Modern algorithms allow robots to reach a greater level of autonomy and fulfill more challenging tasks. However, on-board limitations regarding computational and battery resources are hindering factors regarding the deployment of such algorithms particularly on mobile robots. Although offloading a majority of the algorithmic components to the edge or even cloud offers an attractive option to leverage massive computing power in robotics applications, safety and reliability remain critical issues. This paper presents a minimalistic safety fallback mechanism when offloading mobile robot navigation to the edge, that ensures safe and collision-free navigation even in the presence of failures in the connection between the on-board and edge-devices. We show the effectiveness of our approach through extensive testing in three different relevant scenarios in a simulated warehouse environment. Our experiments demonstrate the effects of different fallback strategies and show how our proposed approach is able to ensure safety while allowing the robot to continue its mission during an interrupted connection and thus avoiding unnecessary downtime."
+ },
+ {
+  "id": "https://openalex.org/W7225453718",
+  "title": "AI-driven liability assessment framework for autonomous systems integrating machine learning with EU and Indian regulatory models",
+  "year": 2026,
+  "type": "article",
+  "venue": "Future Technology",
+  "all_venues": [
+   "Future Technology"
+  ],
+  "doi": "https://doi.org/10.55670/fpll.futech.5.4.3",
+  "cited": 0,
+  "abstract": "Autonomous systems pose liability issues when automated decisions contribute to harm, failure, or non-compliance with regulations. Current legal AI studies primarily focus on classification, retrieval, question answering, and judicial prediction, and little has been done to translate legal and regulatory texts into structured signals that convey liability-relevant information. This research paper proposes a decision-support model for categorizing liability cues under European Union and Indian law. The source datasets were MultiEURLEX and IndicLegalQA, and a rule-based proxy mapping was developed to assign five labels: damage, defect, liability, regulation, and risk. This model is based on word-level and character-level TF-IDF, jurisdiction encoding, and a One-vs-Rest Linear Support Vector Machine classifier for multi-label classification. The final best configuration had an overall 91.33% subset accuracy, 96.08% Micro-F1, 87.81% Macro-F1, and 0.0201 Hamming Loss, compared to the best configurations of Logistic regression, Linear SVM, and Rand Forest. The framework aids initial legal and regulatory analysis and does not decide liability on doctrinal grounds or substitute for proficient legal analysis."
+ },
+ {
+  "id": "https://openalex.org/W3174298310",
+  "title": "DroneCOCoNet: Learning-based edge computation offloading and control networking for drone video analytics",
+  "year": 2021,
+  "type": "article",
+  "venue": "Future Generation Computer Systems",
+  "all_venues": [
+   "Future Generation Computer Systems"
+  ],
+  "doi": "https://doi.org/10.1016/j.future.2021.06.040",
+  "cited": 53,
+  "abstract": ""
+ },
+ {
+  "id": "https://openalex.org/W7147628638",
+  "title": "Real-Time AI-Driven Prognostics and Health Management in Robotics",
+  "year": 2026,
+  "type": "article",
+  "venue": "Applied Sciences",
+  "all_venues": [
+   "Applied Sciences",
+   "DOAJ (DOAJ: Directory of Open Access Journals)"
+  ],
+  "doi": "https://doi.org/10.3390/app16073441",
+  "cited": 3,
+  "abstract": "The increasing deployment of robotic systems in complex and high-stakes environments, such as advanced manufacturing, healthcare, space exploration, and service robotics, requires robust strategies to ensure operational reliability, safety, and predictive maintenance. Real-time prognostics and health management, supported by recent advances in artificial intelligence, has emerged as a powerful approach for monitoring system health, detecting faults, and predicting failures before they occur. Unlike earlier review studies that mainly summarize traditional machine learning applications, the novelty of this paper lies in presenting a comprehensive taxonomy and critical synthesis of state-of-the-art AI-driven PHM techniques designed specifically for robotic systems. We evaluate a wide range of approaches, beginning with conventional machine learning models and extending to recent deep learning advancements, including transformers, vision transformers, and self-supervised learning frameworks. Furthermore, a novel contribution of this study is the rigorous benchmarking of their real-time feasibility, computational complexity, scalability, and performance trade-offs in practical robotic applications. In addition, this review introduces widely used benchmark datasets and highlights representative industrial case studies that demonstrate the practical effectiveness of AI-enabled PHM systems. The study also discusses important research gaps, including challenges related to model interpretability addressed through eXplainable AI, data privacy supported by federated learning, and the integration of cloud and edge computing within cloud robotics frameworks. Through a comprehensive gap matrix and quantitative comparative evaluations, this review provides insights to support the development of resilient, interpretable, and intelligent PHM systems for next-generation robotic applications."
+ },
+ {
+  "id": "https://openalex.org/W7252862625",
+  "title": "Robotic inversion: infrastructure-centric autonomy via networked sensing and compute",
+  "year": 2026,
+  "type": "dissertation",
+  "venue": "Oxford University Research Archive (ORA) (University of Oxford)",
+  "all_venues": [
+   "Oxford University Research Archive (ORA) (University of Oxford)"
+  ],
+  "doi": "https://doi.org/10.5287/ora-d5apn9ome",
+  "cited": 0,
+  "abstract": "This thesis introduces robotic inversion, an infrastructure-centric approach to mobile robot autonomy in which sensing, localisation, planning, and computation are transferred from the robot to the surrounding environment. We demonstrate that this approach is feasible in fixed indoor environments such as warehouses by developing and evaluating a ground robot system that relies solely on external camera networks, wireless control, and shared edge compute. Robotic inversion offers a promising route towards robot fleets that are simpler to deploy and maintain, with the potential to lower per-robot cost and to avoid several failure modes \u2013 such as localisation drift and global re-localisation \u2013 inherent to robot-centric systems. The thesis proceeds in three stages. First, it establishes the feasibility of single-robot visual servoing from a single arbitrarily positioned camera, without fiducial markers, explicit camera calibration, or on-board sensing, through the combination of learned pose estimation and image-based control. Second, it extends this approach to building-scale operation across overlapping cameras by learning a representation of camera topology and enabling calibration-less handover between views, thereby achieving performance comparable to robot-centric alternatives, while remaining robust in visually sparse environments where on-board approaches can struggle. Third, it scales the system to multiple robots in a real warehouse, growing from one robot and six cameras to four robots and thirty cameras using a prioritised-then-joint planning approach. Beyond its algorithmic contributions, the thesis analyses the software, networking, and deployment decisions required to realise such a system reliably at scale. It argues, ultimately, that robot autonomy should be understood not only as an algorithmic challenge, but also as a problem of systems architecture."
+ },
+ {
+  "id": "https://openalex.org/W7225695839",
+  "title": "Advancements in Cloud-Native Systems: A Systematic Mapping Study of Reliability and Scalability across Cloud-Native, Edge-Native and AI-Enabled Systems",
+  "year": 2026,
+  "type": "preprint",
+  "venue": "arXiv",
+  "all_venues": [
+   "arXiv"
+  ],
+  "doi": "https://doi.org/10.48550/arxiv.2611.11040",
+  "cited": 0,
+  "abstract": "Cloud-native systems now extend to the network edge and host artificial-intelligence (AI) workloads, including AI agents, but evidence on their reliability and scalability is scattered and uneven. We report a PRISMA 2020 systematic mapping study with an evidence-graded synthesis. Five logged OpenAlex searches on 11 October 2026 covered cloud-native systems, edge AI, agentic AI for operations, reliability of agentic applications and physical AI; 189 records from an earlier exploratory search were added separately. After 301 duplicate removals and an automated peer-review venue rule, 4,611 records were screened against written criteria and a five-level relevance scale. The review includes 1,794 primary studies from 2017-2026 and 95 secondary studies, with every decision released in Dataset S1. Each primary study was assigned to a 13-category taxonomy and graded as simulation, prototype or testbed, production data, production deployment, or not determinable from the abstract. Of 1,003 studies with a determinable level, 66.2% used prototypes or testbeds, 18.0% simulations and 15.8% production data or deployments. A 93-study synthesis core, appraised from indexed abstracts, shows production deployments of cascading-failure prevention, trace- and graph-based root-cause analysis and predictive autoscaling, and production-trace evaluations of cold-start mitigation. Edge reliability and physical AI rely mainly on simulations and testbeds. AI-agent reliability uses tool-grounded diagnosis, explicit safety properties, trace-driven repair and workload-aware scheduling, while empirical studies show that agent frameworks remain fragile. Conclusions are limited to the documented corpus. The principal gaps are production evidence for edge-native systems, shared resilience benchmarks and dependable agentic operations."
+ }
+]

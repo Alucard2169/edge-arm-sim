@@ -1,0 +1,414 @@
+[
+ {
+  "id": "https://openalex.org/W4387196938",
+  "title": "AI-Based Sustainable and Intelligent Offloading Framework for IIoT in Collaborative Cloud-Fog Environments",
+  "year": 2023,
+  "type": "article",
+  "venue": "IEEE Transactions on Consumer Electronics",
+  "all_venues": [
+   "IEEE Transactions on Consumer Electronics",
+   "Queen Mary Research Online (Queen Mary University of London)"
+  ],
+  "doi": "https://doi.org/10.1109/tce.2023.3320673",
+  "cited": 92,
+  "abstract": "The cloud paradigm is one of the most trending areas in today\u2019s era due to its rich profusion of services. However, it fails to serve the latency-sensitive Industrial Internet of Things (IIoT) applications associated with automotives, robotics, oil and gas, smart communications, Industry 5.0, etc. Hence, to strengthen the capabilities of IIoT, fog computing has emerged as a promising solution for latency-aware IIoT tasks. However, the resource-constrained nature of fog nodes puts forth another substantial issue of offloading decisions in resource management. Therefore, we propose an Artificial Intelligence (AI)-enabled intelligent and sustainable framework for an optimized multi-layered integrated cloud fog-based environment where real-time offloading decisions are accomplished as per the demand of IIoT applications and analyzed by a fuzzy based offloading controller. Moreover, an AI based Whale Optimization Algorithm (WOA) has been incorporated into a framework that promises to search for the best possible resources and make accurate decisions to ameliorate various Quality-of-Service (QoS) parameters. The experimental results show an escalation in makespan time up to 37.17%, energy consumption up to 27.32%, and execution cost up to 13.36% in comparison to benchmark offloading and allocation schemes."
+ },
+ {
+  "id": "https://openalex.org/W7126061386",
+  "title": "Design of Splitting Visual SLAM Computing for Mobile Robot",
+  "year": 2025,
+  "type": "conference-paper",
+  "venue": "International Symposium on Wireless Personal Multimedia Communications (WPMC)",
+  "all_venues": [
+   "International Symposium on Wireless Personal Multimedia Communications (WPMC)"
+  ],
+  "doi": "https://doi.org/10.1109/wpmc67460.2025.11351219",
+  "cited": 0,
+  "abstract": "Visual Simultaneous Localization and Mapping (VSLAM) enables autonomous mobile robots (AMRs) to navigate in unknown environments. However, VSLAM imposes heavy computational demands that generally overwhelm the capabilities of resource-constrained AMRs. To address this issue, by analyzing the computational complexity and latency sensitivity of the modules of the Oriented Features from Accelerated Segment Test and Rotated Binary Robust Independent Elementary Features SLAM 2 (ORB-SLAM2), the Global Bundle Adjustment (GBA) module is selected as the optimal candidate for offloading. Then, a Visual SLAM Split Computing (VSSC) scheme that incorporates a channel status monitoring (CSM) mechanism and a fallback mechanism is proposed to ensure robust operation under unstable wireless channel conditions. The VSSC scheme is first verified by using public RGB-D datasets. Results show that the GBA module execution time is reduced by offloading the high computing requirements of the GBA module to the ES. Then, the VSSC scheme is verified in a practical indoor environment. Results show that, under the given navigation task, the execution time of the ORB-SLAM2 with VSSC is reduced by 23% compared to that of the ORB-SLAM2 without split computing."
+ },
+ {
+  "id": "https://openalex.org/W4401416956",
+  "title": "Towards fault-tolerant deployment of mobile robot navigation in the edge: an experimental study",
+  "year": 2024,
+  "type": "conference-paper",
+  "venue": "Proceedings - IEEE International Conference on Robotics and Automation/Proceedings",
+  "all_venues": [
+   "Proceedings - IEEE International Conference on Robotics and Automation/Proceedings"
+  ],
+  "doi": "https://doi.org/10.1109/icra57147.2024.10611013",
+  "cited": 5,
+  "abstract": "Modern algorithms allow robots to reach a greater level of autonomy and fulfill more challenging tasks. However, on-board limitations regarding computational and battery resources are hindering factors regarding the deployment of such algorithms particularly on mobile robots. Although offloading a majority of the algorithmic components to the edge or even cloud offers an attractive option to leverage massive computing power in robotics applications, safety and reliability remain critical issues. This paper presents a minimalistic safety fallback mechanism when offloading mobile robot navigation to the edge, that ensures safe and collision-free navigation even in the presence of failures in the connection between the on-board and edge-devices. We show the effectiveness of our approach through extensive testing in three different relevant scenarios in a simulated warehouse environment. Our experiments demonstrate the effects of different fallback strategies and show how our proposed approach is able to ensure safety while allowing the robot to continue its mission during an interrupted connection and thus avoiding unnecessary downtime."
+ },
+ {
+  "id": "https://openalex.org/W7148729821",
+  "title": "RoboFTOCM: a smart robotic framework for pandemic management in human populations",
+  "year": 2026,
+  "type": "article",
+  "venue": "Cogent Engineering",
+  "all_venues": [
+   "ChiPrints (University of Chichester)",
+   "Cogent Engineering",
+   "DOAJ (DOAJ: Directory of Open Access Journals)"
+  ],
+  "doi": "https://doi.org/10.1080/23311916.2026.2648925",
+  "cited": 0,
+  "abstract": "As the human population grows, innovations such as virtual patients, vaccines, biotechnological machines, and microneedles offer solutions to global health crises. Deploying smart robots and support systems can help governments reduce public spending on future respiratory viruses, such as a NextGen Respiratory Virus or NeoCorona Virus. This paper presents a robot-based finite-time optimal control model to combat a hypothetical infectious disease, Pandemic-X, capable of causing a global pandemic. The system is optimised for Pandemic-X, integrating vaccination, robotic control, and incidence-rate dynamics to enhance public health emergency responses. Our approach consolidates optimal control strategies, including vaccination and Computational Internet of Things Robotics (CIoTR), in the post-COVID-19 era. Two strategies are proposed: Pontryagin stochastic optimisation for managing disease spread and a CIoTR-based control approach. The model maximises the susceptible and recovered populations while minimising exposed, asymptomatic, and symptomatic cases. The robot operates in three power modes: i) \u2018super-active\u2019 for high-computation edge inferencing and vaccination, ii) \u2018moderate\u2019 for balanced fallback operations, and iii) \u2018sleep\u2019 for idle states. Results show strong alignment between simulated and real data in vaccination, infection reduction, and hospitalisation trends. These findings demonstrate that robotic optimal control strategies can effectively manage pandemic spread, reduce healthcare burdens, and minimise transmission risk."
+ },
+ {
+  "id": "https://openalex.org/W7113058347",
+  "title": "5G-Enabled, Time-Critical Robotic Systems: Communication-Control Co-Design",
+  "year": 2025,
+  "type": "dissertation",
+  "venue": "DiVA (Lule\u00e5 University of Technology)",
+  "all_venues": [
+   "DiVA (Lule\u00e5 University of Technology)"
+  ],
+  "doi": null,
+  "cited": 0,
+  "abstract": "This thesis proposes a selection of methods essential for deploying 5G-enabled robotic applications, particularly emphasizing time-critical applications and services dependent on communication system performance, such as cloud offloaded algorithms and radio-based positioning. The proposed methods constitute a comprehensive framework that spans 5G dynamic Quality of Service, rate adaptation, and co-design of the robotic application and 5G network, with emphasis on experimental evaluation conducted using aerial and ground robotic platforms. A central focus of this work involves evaluating how communication system Key Performance Indicators (KPIs) influence robotic-specific KPIs. As a characteristic use-case and a comparison basis, this research employs real-time trajectory control using computationally intensive Non-linear Model Predictive Control (NMPC) for Unmanned Aerial Vehicles (UAVs) offloaded to edge-cloud infrastructure. This paradigm effectively demonstrates the causal relationships between communication and robotics KPIs, facilitating the identification of critical communication-control co-design principles, bottlenecks, and challenges within complex 5G-enabled robotic systems. Additionally, various 5G architectures and their roles in enabling time-critical offloading of NMPC trajectory control for UAVs to the cloud were evaluated, along with the necessary underlying communication protocols and algorithms. This evaluation provides empirical performance benchmarks and baseline insights into trajectory-tracking tasks dependent on network offloading architectures and algorithms. Building on the communication requirements for the offloaded NMPC system, latency and Signal-to-Noise Ratio (SNR) metrics were connected to robotic KPIs and an appropriate fallback mechanism was developed. This mechanism dynamically transition control from the sophisticated offloaded NMPC to an onboard Proportional Integral Derivative (PID)-based controller, ensuring robust robot operat"
+ },
+ {
+  "id": "https://openalex.org/W7237345453",
+  "title": "Neuromorphic and Photonic Intelligence for Low-Power Robotics, Edge AI and Autonomous Sensing",
+  "year": 2026,
+  "type": "reference-entry",
+  "venue": null,
+  "all_venues": [],
+  "doi": "https://doi.org/10.62311/nesx/rb-95sep-978-81-68314-05-4",
+  "cited": 0,
+  "abstract": "This research monograph develops an integrated framework for neuromorphic and photonic intelligence in energy-limited robotic systems, edge inference and autonomous sensing. It treats energy use as a system property shaped by sensing thresholds, optical conversion losses, memory movement, scheduling, actuator demands and safety fallback procedures. Across five chapters, the study connects event-driven representation, physical hardware constraints, statistical measurement models, causal evaluation, spiking and optical learning, multimodal uncertainty, safety-preserving control, reproducible data engineering and public-interest governance. Twenty-five context-specific mathematical formulations articulate testable mechanisms rather than reusing generic prediction equations. Ten research themes clarify the intellectual boundaries between sparse perception, photonic operations, embodied adaptation, mission reliability and the assessment of life-cycle impacts. Proposed experimental designs use paired hardware comparisons, calibrated power measurements, task-equivalent outcome checks, systematic fault injection and deployment-shift evaluation. Applications cover assistive robotics, industrial inspection, remote environmental observation and infrastructure response, with explicit attention to transfer across South Asia, Europe, Africa and the Americas. The result is a research-oriented monograph that offers formal models, measurement protocols, reproducible evaluation designs and governance artifacts suitable for adaptation into engineering research, multidisciplinary teaching and controlled pilot programmes. Keywords neuromorphic intelligence, photonic computing, spiking neural networks, event-driven sensing, edge AI, robotics, autonomous sensing, energy per inference, system-level power, multimodal fusion, Bayesian filtering, causal evaluation, hardware\u2013software co-design, surrogate gradients, optical neural networks, energy-aware scheduling, digital twins, hardware-in-th"
+ },
+ {
+  "id": "https://openalex.org/W7112903180",
+  "title": "Towards the Next Generation Robotic Autonomy on the Edge: Scalability, Resiliency, and Dynamic Resource Allocation",
+  "year": 2025,
+  "type": "dissertation",
+  "venue": "DiVA (Lule\u00e5 University of Technology)",
+  "all_venues": [
+   "DiVA (Lule\u00e5 University of Technology)",
+   "Zenodo (CERN European Organization for Nuclear Research)"
+  ],
+  "doi": "https://doi.org/10.5281/zenodo.20114229",
+  "cited": 0,
+  "abstract": "Motivated by the increasing need for advanced autonomy and in response to the computational limitations of onboard robotic systems, this thesis presents unified novel frameworks to enhance the autonomy of computationally resource-constrained aerial and ground robotic systems. The contributions span from designing novel robotic architectures through edge computing and edge/cloud technologies for robust and safe control system design. Furthermore, it contributes by developing resource-aware offloading strategies, scalable cloud/edge deployments, and resilient fallback mechanisms centered around control architectures. A core focus centers in enabling real-time trajectory control for robotic platforms, primarily Unmanned Aerial Vehicles (UAVs), by offloading computationally heavy control components to Kubernetes (k8s) edge clusters. The proposed edge architecture integrates edge-offloaded Nonlinear Model Predictive Control (NMPC) with onboard sensing, which requires data transmission between the edge and the robots. A major challenge lies in addressing communication time delays, which are inherent in Networked Control Systems (NCS). By deploying network-aware switching strategies that enable seamless transition between offloaded NMPC and onboard fail-safe control, continuous and safe operation is ensured. By utilizing 5G communication channels and network Key Performance Indicators (KPIs), the system can reactively switch to a safe onboard Proportional-Integral-Derivative (PID) fallback controller when time delays or signal degradation jeopardize stability. Building upon this, a series of novel architectures are proposed to explore predictive control under varying communication time delays. Position predictors are introduced to compensate for round-trip time (RTT) delays, enabling smooth UAV behavior. While the computational burden of NMPC is obvious in resource-constrained single-agent systems, it becomes even more critical in Multi-Agent Systems (MAS). Therefore, thes"
+ },
+ {
+  "id": "https://openalex.org/W2944173456",
+  "title": "Human-agent-robot teamwork coordination in FiWi based tactile internet infrastructures.",
+  "year": 2018,
+  "type": "dissertation",
+  "venue": "EspaceINRS (National Institute for Scientific Research (Canada))",
+  "all_venues": [
+   "EspaceINRS (National Institute for Scientific Research (Canada))"
+  ],
+  "doi": null,
+  "cited": 0,
+  "abstract": "The demands of increasingly latency-sensitive applications create challenges for pervasive mobile devices/robots to execute the involved computation-intensive tasks in a resource-efficient manner. Cooperative human-agent-robot teamwork (HART) holds promise to serve as a powerful paradigm to tackle the challenges of real-time task execution of mobile devices/robots. Integrated fiber-wireless (FiWi) enhanced networks play a pivotal role in ensuring qualityof- service (QoS) for several HART-centric applications due to their coverage and capacity advantages. In this work, integrated FiWi access networks consist of optical fiber (Ethernet passive optical network or EPON) and wireless (wireless local area network or WLAN) Ethernet technologies, which are integrated with their cellular counterparts, namely, 4G Long Term Evolution Advanced (LTE-A), to give rise to FiWi enhanced LTE-A heterogeneous networks (HetNets). To unleash the full potential of HART task coordination over FiWi enhanced 4G networks, this thesis first provides a detailed study of recent progress, enabling technologies, and briefly describes important open research challenges. To render the human-to-robot task allocation process more efficient, this thesis presents a local and non-local human-to-robot task allocation scheme for FiWi-based infrastructures according to several key design parameters such as the availability, skill set, distance to task location, minimum task processing time, and remaining energy of robots. To reduce failures during task execution, a neighboring robot assisted failure reporting mechanism is also proposed. Our obtained results show that, compared with traditional priority-based schemes, a task execution time efficiency of 18% can be achieved in our proposed local and non-local human-to-robot task allocation scheme. Due to limited computing, energy, and storage resources, robots can not always meet the task execution time and energy consumption requirements of many delay-sensit"
+ },
+ {
+  "id": "https://openalex.org/W4386323956",
+  "title": "A Resilient Framework for 5G-Edge-Connected UAVs based on Switching Edge-MPC and Onboard-PID Control",
+  "year": 2023,
+  "type": "conference-paper",
+  "venue": "IEEE International Symposium on Industrial Electronics (ISIE)",
+  "all_venues": [
+   "DiVA (Lule\u00e5 University of Technology)",
+   "IEEE International Symposium on Industrial Electronics (ISIE)",
+   "arXiv"
+  ],
+  "doi": "https://doi.org/10.1109/isie51358.2023.10228114",
+  "cited": 12,
+  "abstract": "In recent years, the need for resources for handling processes with high computational complexity for mobile robots is becoming increasingly urgent. More specifically, robots need to autonomously operate in a robust and continuous manner, while keeping high performance, a need that led to the utilization of edge computing to offload many computationally demanding and time-critical robotic procedures. However, safe mechanisms should be implemented to handle situations when it is not possible to use the offloaded procedures, such as if the communication is challenged or the edge cluster is not available. To this end, this article presents a switching strategy for safety, redundancy, and optimized behavior through an edge computing-based Model Predictive Controller (MPC) and a low level onboard-PID controller for edge-connected Unmanned Aerial Vehicles (UAVs). The switching strategy is based on communication Key Performance Indicators (KPIs) over 5G to decide whether the UAV should be controlled by the edge-based or have a safe fallback based on the onboard controller."
+ },
+ {
+  "id": "https://openalex.org/W7204071279",
+  "title": "EntityNav: an Entity-Centric Stepwise Planning Framework for Vision-Language Navigation",
+  "year": 2026,
+  "type": "conference-paper",
+  "venue": "IEEE International Conference on Joint Cloud Computing (JCC)",
+  "all_venues": [
+   "IEEE International Conference on Joint Cloud Computing (JCC)"
+  ],
+  "doi": "https://doi.org/10.1109/jcc72984.2026.00020",
+  "cited": 1,
+  "abstract": "Cloud-edge collaborative computing enables resource-constrained robots to leverage powerful cloudhosted models while retaining real-time on-device perception and control. Vision-Language Navigation in Continuous Environments (VLN-CE), which requires a robot to follow natural-language instructions through complex scenes, is a representative task that benefits from this paradigm: it relies on large Visual Language Models (VLMs) for multimodal reasoning yet demands responsive execution at the edge. However, existing VLM-based approaches remain constrained by limited context windows and insufficient planning capabilities for long-horizon tasks. We present EntityNav, an entity-centric stepwise planning framework for VLN-CE designed for cloudedge deployment. EntityNav comprises two integrated modules executed on the cloud: (1) Entity-Guided Stepwise Language Planning, which decomposes instructions into sequential, entity-centered sub-goals for explicit progress tracking, and (2) Entity-Aware Chain-of-Thought Reasoning, which generates a multi-stage structured reasoning chain whose hidden-state representations directly condition the action prediction head, regularized by a reasoning-action consistency loss. On the robot side, an edge-level module performs real-time visual capture and local trajectory refinement, with asynchronous communication overlapping cloud inference and physical motion to preserve responsiveness; an edge-side fallback mechanism further maintains safe navigation during transient cloud delays. Experiments on R2R-CE and RxR-CE benchmarks show that EntityNav achieves success rates of 62.7% and 60.3% respectively, demonstrating competitive performance against baselines. Real-world deployment on a quadruped robot further shows the framework's effectiveness under practical cloud-edge conditions."
+ },
+ {
+  "id": "https://openalex.org/W7163543632",
+  "title": "AI Epistemic Risks: Emerging Mechanisms & Evidence",
+  "year": 2026,
+  "type": "preprint",
+  "venue": "SSRN Electronic Journal",
+  "all_venues": [
+   "SSRN Electronic Journal"
+  ],
+  "doi": "https://doi.org/10.2139/ssrn.6873005",
+  "cited": 11,
+  "abstract": ""
+ },
+ {
+  "id": "https://openalex.org/W7222881307",
+  "title": "ZAC-Hardware: Joint Hardware Configuration and Collective Resource Provisioning for Embodied Intelligent Systems",
+  "year": 2026,
+  "type": "preprint",
+  "venue": "Zenodo (CERN European Organization for Nuclear Research)",
+  "all_venues": [
+   "Zenodo (CERN European Organization for Nuclear Research)"
+  ],
+  "doi": "https://doi.org/10.5281/zenodo.23450981",
+  "cited": 0,
+  "abstract": "Embodied intelligent systems are commonly designed under the assumption that each agent should independently possess the hardware required to execute its anticipated artificial intelligence workloads. This design principle can lead to duplicated computing infrastructure, underutilized accelerators, excessive energy consumption, and high system-wide acquisition costs. Although distributed computing and task offloading can reduce the need for local execution, they do not necessarily reconsider the hardware configuration of each agent as a fundamental system-design decision. This paper proposes ZAC-Hardware, a specialized research framework that integrates local hardware configuration and collective resource provisioning into a joint system-level optimization problem. Rather than equipping every embodied agent with sufficient hardware to independently execute its expected workloads, the framework determines which agents require high-performance computing resources, which can operate with basic local hardware, which should retain redundant computing capacity, and which resource requirements can be satisfied through services provided by other agents. Hardware configuration is therefore optimized jointly with task assignment, communication, energy consumption, service reliability, and failure recovery. The framework introduces a heterogeneous embodied-agent model, hardware configuration variables, workload assignment variables, collective service relationships, lifecycle cost functions, and operational feasibility constraints. A mixed-integer optimization formulation is developed to represent hardware selection and task allocation, while extensions address uncertainty, time-varying demand, provider failures, and safety-critical local functions. The paper also establishes a comparative evaluation methodology involving fully provisioned, fixed-hardware offloading, heterogeneous hardware, and jointly optimized ZAC-Hardware configurations. The proposed framework does not assu"
+ },
+ {
+  "id": "https://openalex.org/W7204646588",
+  "title": "Cambricon-FlexLLM: A Flexible Chiplet-Based Hybrid Architecture for On-Device 70B LLM Inference",
+  "year": 2026,
+  "type": "article",
+  "venue": "ACM Transactions on Architecture and Code Optimization",
+  "all_venues": [
+   "ACM Transactions on Architecture and Code Optimization"
+  ],
+  "doi": "https://doi.org/10.1145/3844618",
+  "cited": 0,
+  "abstract": "Deploying advanced large language models on edge devices, such as smartphones and robotics, is a growing trend that enhances user data privacy and network connectivity resilience while preserving intelligent capabilities. However, such a task exhibits single-batch computing with incredibly low arithmetic intensity, which poses significant challenges of huge memory footprint and bandwidth demands on limited edge resources. To address these issues, we introduce Cambricon-FlexLLM, a chiplet-based hybrid architecture with an NPU and a dedicated NAND flash chip to enable efficient on-device inference of 70B LLMs. Such a hybrid architecture utilizes both the high computing capability of NPU and the data capacity of the NAND flash chip, with the proposed hardware-tiling strategy that minimizes the data movement overhead between NPU and NAND flash chip. Specifically, the NAND flash chip, enhanced by our innovative in-flash computing and on-die ECC techniques, excels at performing precise lightweight on-die processing. Simultaneously, the NPU collaborates with the flash chip for matrix operations and handles special function computations beyond the flash\u2019s on-die processing capabilities. Furthermore, to exploit the activation sparsity prevalent in modern LLMs, we propose a co-activation neuron-inspired weight-reordering algorithm and a sparsity-aware dynamic partitioning scheme. These optimizations significantly reduce the transfer of ineffective weight data. Experimental results demonstrate that Cambricon-FlexLLM achieves an inference speed of 3.44 tokens/s for 70B LLMs and 36.34 tokens/s for 7B LLMs, outperforming state-of-the-art flash-offloading frameworks by 22\u00d7\u201345\u00d7. Leveraging activation sparsity, Cambricon-FlexLLM achieves an additional 1.7\u00d7 average speedup, ranging from 1.3\u00d7 to 2.0\u00d7 compared with dense inference. These results show a path toward local 70B-class decode for privacy-sensitive, offline, and fallback use cases on resource-constrained edge devices, while a"
+ },
+ {
+  "id": "https://openalex.org/W7240532582",
+  "title": "Saving AI Tokens, Battery Energy and Cloud Compute: Protected Incremental Inference for Apple Intelligence, Siri and Private Cloud Compute",
+  "year": 2026,
+  "type": "article",
+  "venue": "Zenodo (CERN European Organization for Nuclear Research)",
+  "all_venues": [
+   "Zenodo (CERN European Organization for Nuclear Research)"
+  ],
+  "doi": "https://doi.org/10.5281/zenodo.24627237",
+  "cited": 0,
+  "abstract": "Problem Space As personal AI assistants increasingly distribute reasoning across on-device models, cloud infrastructure and external AI services, repeated computation, unnecessary model escalation and redundant context transfer can increase battery consumption, accelerator workloads, network traffic, cloud expenditure and latency. Apple Intelligence, Siri, Apple Foundation Models and Private Cloud Compute (PCC) provide a relevant environment for evaluating these challenges. The fundamental question is: Why should Siri invoke another AI model, consume additional battery energy or transfer personal information to the cloud for work that has already been completed and independently validated? Additional challenges include changing personal context, stale evidence, unnecessary disclosure of sensitive information, repeated inference and unauthorized downstream actions. Technical Solution The disclosed invention introduces a protected incremental inference architecture that determines what remains unresolved before authorizing the next local or cloud-based reasoning operation. Its principal mechanisms include: Obligation-driven model selection: Determine whether unresolved work requires on-device inference, Private Cloud Compute or an authorized external reasoning engine. Minimal semantic context transfer: Transfer only the necessary supporting information while retaining unrelated personal information on the device. Protected inference admission: Bind each authorized operation to its destination, user purpose, context, dependency generation, privacy restrictions, computational budget and scoped execution entitlement. Resource-aware escalation: Evaluate expected reasoning contribution against battery consumption, thermal constraints, Neural Engine and GPU utilization, network expenditure and cloud-processing costs. Selective recomputation: When personal information or supporting dependencies change, repair affected results rather than repeating the entire reasoning sequen"
+ },
+ {
+  "id": "https://openalex.org/W3183242008",
+  "title": "Transparent Access to Local/Edge/Cloud Services: The Autonomous Driving Use Case",
+  "year": 2021,
+  "type": "dissertation",
+  "venue": null,
+  "all_venues": [],
+  "doi": null,
+  "cited": 0,
+  "abstract": "Nowadays, there is a lot of talk about autonomous driving and all the possibilities it could offer in the future and those that it already offers, alongside with all the challenges that robotic automation brings. This kind of application, though, requires a huge computational effort. This effort might be best carried out to small data centers at the edge of the network, or even directly in the cloud. Despite that, for resiliency reasons, the same service must be also offered locally to the autonomous vehicle, granting it the possibility of overcoming possible network connectivity problems. Nevertheless, tasks like monitoring the network status and deciding what instance of the service has to be used, should not be taken care of by the autonomous vehicle itself. Taking in consideration all of the above, the goal of this thesis is investigating the problem of providing transparent access to the services mentioned above, by means of the implementation of a network layer responsible for network monitoring and of the forwarding of the data feeds to the appropriate instance of the service. In order to achieve the goal, this thesis deeply investigated Kubernetes and ROS2. Both are, each in its own field (respectively, container orchestration and robotics), state-of-the-art. Focusing on a common scenario, an image recognition application (e.g., identifying the other vehicle and the pedestrians) has been considered as a use-case. The ROS2 topology is composed of an image publisher, which simulates a camera feed, a local and a remote YOLO node, which respectively are the local and remote object recognition nodes (the one computation has to be offloaded to, in normal network conditions) and an image viewer node, used to view the elaborated images coming from the object recognition node. The above-mentioned network layer has been developed by leveraging Kubernetes functionalities. Two Kubernetes clusters have been deployed: one remote (e.g., at the edge), into which only the re"
+ },
+ {
+  "id": "https://openalex.org/W7240563444",
+  "title": "Reducing AI Tokens and Compute Across National-Scale Telecom Networks: Protected Incremental Inference for China Telecom, Xirang, TeleChat and AI-Native 6G",
+  "year": 2026,
+  "type": "article",
+  "venue": "Zenodo (CERN European Organization for Nuclear Research)",
+  "all_venues": [
+   "Zenodo (CERN European Organization for Nuclear Research)"
+  ],
+  "doi": "https://doi.org/10.5281/zenodo.24628246",
+  "cited": 0,
+  "abstract": "Problem Space As China's telecommunications infrastructure increasingly integrates artificial intelligence, nationwide computing-power networks, heterogeneous accelerators, cloud-network convergence and autonomous AI agents, repeated reasoning and unnecessary model invocations can increase token consumption, accelerator workloads, inter-data-centre traffic, energy expenditure and operational costs. China Telecom's Xirang intelligent computing platform, Kunlun CNOS, Xingchen and TeleChat models, TeleAgent, AI Flow and distributed cloud-edge infrastructure provide particularly relevant environments for evaluating these challenges. The fundamental question is: Why should a national-scale telecommunications and computing network allocate additional accelerator resources and transfer information between data centres for work that has already been completed and independently validated? Additional challenges include incompatible computational states across accelerator families, repeated agent execution, stale network telemetry, unnecessary device-edge-cloud escalation, duplicated inference following failover and unauthorized cross-region data transfer. Technical Solution The disclosed invention introduces a protected incremental inference architecture that determines what remains unresolved before authorizing subsequent AI reasoning operations. Its principal mechanisms include: Obligation-driven model selection: Select the next reasoning engine based on unresolved requirements, expected incremental contribution, behavioral complementarity and computational cost. Protected inference admission: Bind each authorized operation to its exact request, destination, model revision, dependency generation, accelerator class, resource reservation and single-use execution entitlement. Minimal semantic context transfer: Forward only necessary supporting evidence, accepted artifacts and unresolved obligations across device, edge and cloud inference environments. Resource-aware computatio"
+ },
+ {
+  "id": "https://openalex.org/W7131419565",
+  "title": "STONE Token",
+  "year": 2026,
+  "type": "dataset",
+  "venue": "Zenodo (CERN European Organization for Nuclear Research)",
+  "all_venues": [
+   "Zenodo (CERN European Organization for Nuclear Research)"
+  ],
+  "doi": "https://doi.org/10.5281/zenodo.18772385",
+  "cited": 0,
+  "abstract": "STONE: A Non-Linear Consensus Architecture for Stochastic Network Resilience Abstract This paper introduces STONE, a multi-tiered speculative logic framework designed for autonomous state stabilization within high-dimensional datasets (n). Traditional linear control flows often succumb to circular dependency deadlocks when operating in volatile environments. The STONE architecture mitigates these failures through a Pentagonal Inhibitory Mesh, utilizing lateral suppression, and speculative oscillation. By implementing a secondary Shadow Layer triggered by systemic \"Breaks,\" the protocol ensures structural continuity via dimensional escalation (+n). When both primary and secondary layers reach a logical impasse, the system transitions into a deterministic terminal manifold: S-T-O-N-E. This research demonstrates that resilience is not found in the rigidity of logic, but in the capacity of a system to \"yield\" and \"failover\" without loss of integrity. 1. The Primary Manifold (Resonant Oscillators) The fundamental unit of the STONE system is the Pentad, a five-node ring where each variable exists in a state of \"Tensegrity.\" Unlike binary systems, these nodes function as cooperative agents. The logic a\u2192b unless c creates a self-regulating circuit where no single node can dominate the network without the implicit consent of its neighbors. 2. The Shadow Layer and the +n Escalation In reality, any complex network\u2014be it a decentralized ledger or an IP-based routing mesh\u2014will encounter \"Breaks\" due to node failure or contradictory data. STONE handles these not as errors, but as triggers. The Bridge: If a primary node (a) collapses, the state is offloaded to a shadow node (z). The Offset: By applying a +n shift, the system attempts to resolve the logic at a different coordinate in the search space, effectively \"sidestepping\" the point of failure. 3. Procedural Exit Strategies: Yield vs. Break To ensure \"Public Safety\" and computational efficiency, the system employs a tiered hie"
+ },
+ {
+  "id": "https://openalex.org/W7240561193",
+  "title": "Reducing Cloud AI Token and Accelerator Costs: Protected Incremental Inference for AWS Bedrock, AgentCore, Trainium and Inferentia",
+  "year": 2026,
+  "type": "article",
+  "venue": "Zenodo (CERN European Organization for Nuclear Research)",
+  "all_venues": [
+   "Zenodo (CERN European Organization for Nuclear Research)"
+  ],
+  "doi": "https://doi.org/10.5281/zenodo.24627754",
+  "cited": 0,
+  "abstract": "Problem Space As cloud AI infrastructure increasingly supports multiple foundation models, autonomous agents and long-running enterprise workflows, repeated reasoning, unnecessary model invocations and redundant context transfer can increase token consumption, accelerator workloads, memory occupancy, cloud expenditure and energy consumption. Amazon Bedrock, AgentCore, Amazon Nova, Trainium, Inferentia and the AWS Neuron software ecosystem provide relevant environments for evaluating these challenges. The fundamental question is: Why should an enterprise pay for another AI inference operation and consume additional cloud accelerator resources for work that has already been completed and independently validated? Additional challenges include uncontrolled subagent expenditure, stale evidence, unnecessary workflow restarts, unauthorized cross-region inference and output release without sufficient verification. Technical Solution The disclosed invention introduces a protected incremental inference architecture that determines what remains unresolved before authorizing subsequent cloud-based reasoning operations. Its principal mechanisms include: Obligation-driven model selection: Select the next reasoning engine based on unresolved requirements, expected incremental contribution, behavioral complementarity and computational cost. Minimal semantic context transfer: Forward only the necessary supporting evidence, accepted artifacts and unresolved obligations between models and autonomous agents. Protected inference admission: Bind each authorized operation to its destination, model identity, context, dependency generation, regional restrictions, resource reservation and single-use execution entitlement. Resource-aware computational allocation: Evaluate token expenditure, cache-weighted pricing, GPU and Neuron accelerator allocation, provisioned capacity and expected reasoning contribution before dispatch. Controlled multi-agent expenditure: Reserve scoped computational bud"
+ },
+ {
+  "id": "https://openalex.org/W7240552924",
+  "title": "Saving GPU Compute Before Inference Begins: Protected Incremental AI Inference for NVIDIA Dynamo, NIM and Distributed GPU Infrastructure",
+  "year": 2026,
+  "type": "article",
+  "venue": "Zenodo (CERN European Organization for Nuclear Research)",
+  "all_venues": [
+   "Zenodo (CERN European Organization for Nuclear Research)"
+  ],
+  "doi": "https://doi.org/10.5281/zenodo.24627369",
+  "cited": 0,
+  "abstract": "Problem Space As artificial intelligence increasingly relies on multi-model reasoning, autonomous agents and distributed GPU infrastructure, repeated inference, unnecessary context processing and redundant model invocations can increase GPU allocation, high-bandwidth memory (HBM) occupancy, network traffic, energy consumption and computational expenditure. NVIDIA Dynamo, NIM, TensorRT-LLM, Triton Inference Server and existing KV-cache optimization mechanisms provide a relevant environment for evaluating these challenges. The fundamental question is: Why allocate expensive GPU resources to an inference operation when the required computational work has already been completed and independently validated? Existing inference optimizations can improve how an admitted workload executes. The proposed architecture addresses a complementary question: whether that workload needs to execute at all. Technical Solution The disclosed invention introduces a protected incremental inference architecture that determines what remains unresolved before authorizing subsequent reasoning operations and allocating computational resources. Its principal mechanisms include: Obligation-driven model selection: Select the next reasoning engine based on unresolved requirements, expected incremental contribution, behavioral complementarity and computational cost. Pre-inference admission control: Determine whether additional GPU computation is necessary before dispatching an inference request into the serving infrastructure. Minimal semantic context transfer: Forward only the necessary supporting evidence, accepted artifacts and unresolved obligations, potentially reducing repeated prefill and context-processing overhead. Protected computational allocation: Bind each authorized inference operation to its destination, context, dependency generation, resource reservation and single-use execution entitlement. Compatibility-qualified KV-cache and native-state transfer: Permit computational-state reuse"
+ },
+ {
+  "id": "https://openalex.org/W7240529765",
+  "title": "Protected Incremental AI Inference for Huawei Ascend, CANN, MindIE, Pangu, HarmonyOS and Xiaoyi: Computational Redundancy Suppression, Cross-Model State Transfer and AI-Native 6G",
+  "year": 2026,
+  "type": "article",
+  "venue": "Zenodo (CERN European Organization for Nuclear Research)",
+  "all_venues": [
+   "Zenodo (CERN European Organization for Nuclear Research)"
+  ],
+  "doi": "https://doi.org/10.5281/zenodo.24628472",
+  "cited": 0,
+  "abstract": "Problem Space As artificial intelligence increasingly operates across heterogeneous accelerators, large-scale computing clusters, autonomous agents, intelligent smartphones and AI-native telecommunications networks, repeated reasoning and unnecessary model invocations can increase token consumption, NPU workloads, high-bandwidth memory (HBM) occupancy, collective communication, battery expenditure and cloud computing costs. Huawei Ascend, CANN, MindIE, ModelArts, Pangu, Atlas SuperPoD, HarmonyOS 7, Xiaoyi (Celia) and AgenticCore provide particularly relevant environments for evaluating these challenges. The fundamental question is: Why should another AI model, smartphone agent or Ascend accelerator repeat computational work that has already been completed and independently validated? Additional challenges include recursive agent delegation, duplicated inference, uncontrolled subagent budgets, incompatible computational states, stale evidence and unnecessary device-edge-cloud escalation. Technical Solution The disclosed invention introduces a protected incremental inference architecture that determines what remains unresolved before authorizing the next AI reasoning operation. Its principal mechanisms include: Obligation-driven model selection: Select the next reasoning engine based on unresolved requirements, expected incremental contribution, behavioral complementarity and computational cost. Protected inference admission: Bind each authorized operation to its exact request, destination, model revision, dependency generation, resource reservation and single-use execution entitlement. Minimal semantic context transfer: Forward only necessary supporting evidence, accepted artifacts and unresolved obligations between models, devices, agents and cloud infrastructure. Cumulative computational budget enforcement: Allocate bounded token, NPU-time, energy, memory and communication budgets to delegated agents without allowing each subagent to independently expand the origin"
+ },
+ {
+  "id": "https://openalex.org/W7240531773",
+  "title": "AI Safety and Compute Efficiency for Hybrid AI: Stop Paying Twice for the Same AI Inference Across Phone, Edge and Cloud (Apple Siri and Private Cloud Compute, Qualcomm, Nokia AI-RAN, Huawei Ascend)",
+  "year": 2026,
+  "type": "article",
+  "venue": "Zenodo (CERN European Organization for Nuclear Research)",
+  "all_venues": [
+   "Zenodo (CERN European Organization for Nuclear Research)"
+  ],
+  "doi": "https://doi.org/10.5281/zenodo.24625635",
+  "cited": 0,
+  "abstract": "Description Patent filed: Indian Patent Application 202631141999, filed 27 November 2026 (patent-pending concept, India). Public disclosure: 28 November 2026 (this record and the IETF Internet-Draft below). AI assistants and agents now run across several places. A request may start on a phone, continue on an edge node or private cloud, and finish in a data-centre model. At each hop, the next tier often receives the same context again and recomputes conclusions that were already established. Tokens, NPU and GPU time, battery, uplink bandwidth and latency are spent more than once. Nothing stops an unneeded or over-budget call before it is sent, and nothing checks that the data leaving a tier still matches what the user consented to. This 152-page paper evaluates a prospective complementary architecture for hybrid AI. A protected admission gate sits before each model invocation at a tier boundary. Before anything is sent, it checks the exact payload, the destination tier, the context snapshot version, user consent and data class, and the remaining compute, energy or latency budget. It admits only the smallest sufficient request, with a one-time entitlement consumed at send. Verified results from earlier steps are reused, and only the work affected by a change is recomputed. Release of the final answer is a separate, independent decision. Native model-state (KV cache) transfer is considered only when two runtimes are qualified as compatible. The paper maps the approach onto publicly documented technology. Each mapping states where the gate sits, what is checked, what is rejected and why it matters. Apple (Siri AI, Private Cloud Compute): device-side orchestrator, before each escalation to an on-device model, Private Cloud Compute or a third-party model. Qualcomm (on-device and hybrid AI): on-device agent, before NPU-to-data-centre offload, with a break-even and consent check. Nokia (AI-RAN, edge inference): edge-node admission point with a radio-first resource reserve, "
+ },
+ {
+  "id": "https://openalex.org/W7240545872",
+  "title": "Reusing Computation Across AI Models: Protected Cross-Model State Transfer, KV-Cache Reconstruction and Selective Inference for Hugging Face, Meta Llama, DeepSeek, Mistral, Google Gemma, Alibaba Qwen and NVIDIA",
+  "year": 2026,
+  "type": "article",
+  "venue": "Zenodo (CERN European Organization for Nuclear Research)",
+  "all_venues": [
+   "Zenodo (CERN European Organization for Nuclear Research)"
+  ],
+  "doi": "https://doi.org/10.5281/zenodo.24628536",
+  "cited": 0,
+  "abstract": "A Conceptual Design and Independent Engineering Proposal Problem Space As artificial intelligence increasingly evolves toward open-weight models, heterogeneous reasoning engines, autonomous agents and multi-provider inference, repeated reasoning and unnecessary model invocations can increase token consumption, GPU workloads, memory occupancy, cloud expenditure, energy consumption and latency. Hugging Face provides a particularly relevant environment for evaluating this challenge through its Model Hub, Inference Endpoints, Inference Providers, Transformers, Text Embeddings Inference (TEI), smolagents, tiny-agents, Model Context Protocol (MCP), Spaces, LeRobot and SmolVLA ecosystems. The fundamental question is: When thousands of different AI models are available through a common ecosystem, why should each subsequent model repeat computational work that another model has already completed and independently validated? An equally important question is whether selecting different models, providers or hardware genuinely provides complementary reasoning capabilities or merely repeats similar computational processes and correlated errors. Additional challenges include unnecessary agent loops, repeated document embeddings, stale model revisions, revoked model access, unauthorized tool invocations, incompatible computational states and unnecessary escalation from small local models to expensive cloud-based reasoning engines. Technical Solution The disclosed invention introduces a protected incremental inference architecture that determines what remains unresolved before authorizing subsequent AI reasoning operations across homogeneous, heterogeneous and structurally unclassified reasoning engines. Its principal mechanisms include: Obligation-driven model selection: Select the next AI model according to unresolved requirements, experimentally observed behavioral complementarity, expected incremental contribution and computational cost. Protected inference admission: Bind each "
+ },
+ {
+  "id": "https://openalex.org/W7240553105",
+  "title": "AI Safety and Compute Efficiency at India Scale: Protected Incremental Inference for Airtel Cloud, Network AI, Nxtra, Xtelify and Airtel IQ",
+  "year": 2026,
+  "type": "article",
+  "venue": "Zenodo (CERN European Organization for Nuclear Research)",
+  "all_venues": [
+   "Zenodo (CERN European Organization for Nuclear Research)"
+  ],
+  "doi": "https://doi.org/10.5281/zenodo.24627863",
+  "cited": 0,
+  "abstract": "Problem Space As India's telecommunications infrastructure increasingly integrates artificial intelligence across network operations, sovereign cloud services, distributed edge computing, consumer applications and enterprise communications, redundant inference can increase token consumption, accelerator workloads, network traffic, energy expenditure and operational costs. Airtel Safe Network, Airtel Cloud, Xtelify, Nxtra data centres, Airtel Thanks AI agents and Airtel IQ provide relevant environments for evaluating these challenges at Indian telecommunications scale. The fundamental question is: Why should a telecommunications operator repeatedly consume AI tokens, accelerator resources and cloud capacity for computational work that has already been completed and independently validated? Additional challenges include repeated customer-account lookups, stale network telemetry, duplicated inference following data-centre failover, unauthorized data transfers and competition between optional AI workloads and essential telecommunications functions. Technical Solution The disclosed invention introduces a protected incremental inference architecture that determines what remains unresolved before authorizing subsequent AI reasoning operations. Its principal mechanisms include: Obligation-driven model selection: Select the next reasoning engine based on unresolved requirements, expected incremental contribution, behavioral complementarity and computational cost. Protected inference admission: Bind each authorized operation to its exact request, destination, tenant identity, context, dependency generation, resource reservation and single-use execution entitlement. Minimal semantic context transfer: Forward only necessary supporting evidence, accepted artifacts and unresolved obligations between consumer devices, edge infrastructure and cloud reasoning engines. Radio-first resource protection: Reserve essential telecommunications capacity and emergency headroom before admitti"
+ },
+ {
+  "id": "https://openalex.org/W7240552659",
+  "title": "Avoiding Redundant AI Computation Across CPU, NPU and GPU Systems: Protected Incremental Inference for Arm AGI CPU, Neoverse and Edge AI",
+  "year": 2026,
+  "type": "article",
+  "venue": "Zenodo (CERN European Organization for Nuclear Research)",
+  "all_venues": [
+   "Zenodo (CERN European Organization for Nuclear Research)"
+  ],
+  "doi": "https://doi.org/10.5281/zenodo.24627647",
+  "cited": 0,
+  "abstract": "Independent Conceptual Proposal Problem Space As artificial intelligence increasingly operates across heterogeneous CPU, NPU and GPU architectures, autonomous agents, mobile devices and distributed cloud infrastructure, redundant inference can increase processor workloads, memory consumption, interconnect traffic, battery expenditure and latency. Arm AGI CPU, Neoverse, KleidiAI, SME2, Lumex, Mali, Ethos-U and Confidential Compute Architecture provide relevant environments for evaluating these challenges. The fundamental question is: Why should a CPU, NPU or GPU execute another AI inference operation when the required computational work has already been completed and independently validated? Hardware acceleration improves the efficiency of computational operations. However, determining whether an additional inference operation is necessary represents a complementary architectural challenge. Technical Solution The disclosed invention introduces a protected incremental inference architecture that determines what remains unresolved before authorizing subsequent AI reasoning operations across heterogeneous computing environments. Its principal mechanisms include: Obligation-driven model selection: Select the next reasoning engine based on unresolved requirements, expected incremental contribution, behavioral complementarity and computational cost. Protected computational admission: Authorize necessary inference before allocating CPU, NPU, GPU, memory and communication resources. Minimal semantic context transfer: Forward only the necessary supporting evidence, accepted artifacts and unresolved obligations across local, embedded and cloud-based reasoning engines. Resource-aware execution: Evaluate processor availability, memory bandwidth, battery consumption, thermal constraints and device-to-cloud communication costs before selecting an execution destination. Compatibility-qualified state transfer: Permit native computational-state reuse only after destination-specific c"
+ },
+ {
+  "id": "https://openalex.org/W4417488716",
+  "title": "Contribuci\u00f3n a la provisi\u00f3n segura y eficiente de servicios coreografiados sobre redes P2P en entornos de Industria 4.0",
+  "year": 2025,
+  "type": "dissertation",
+  "venue": null,
+  "all_venues": [
+   "Archivo Digital UPM (Universidad Polit\u00e9cnica de Madrid)",
+   "Hispana"
+  ],
+  "doi": "https://doi.org/10.20868/upm.thesis.92047",
+  "cited": 0,
+  "abstract": "The fourth industrial revolution, known as Industry 4.0, is driving the digital transformation of production processes from multiple fronts through the integration of different technologies such as the Internet of Things (IoT), artificial intelligence, Big Data and robotics. All these technologies require high computing power and in many cases it is necessary to use devices with very low capacities, such as sensors, mobile devices or other computing requirements that require new needs. In order to meet the needs of Industry 4.0, the use of distributed and decentralized computing networks is necessary, but as mentioned above, many of these devices have very limited hardware, which makes it difficult to manage tasks in a choreographed and efficient way. In other words, this evolution also poses new challenges in terms of coordination, security, reliability and power consumption. In this context, this Thesis focuses on the study and development of advanced solutions for decentralized computing, with the aim of overcoming the limitations inherent to traditional centralized and distributed models. We explore strategies aimed at reducing the dependence on central orchestrators, minimizing the amount of communications required between nodes, improving security through reliable random number generation and optimizing the management of computational resources in environments with high heterogeneity and mobility, as well as guaranteeing reliable computational results with the use of unmanaged equipment. Among the main contributions of this research are: an architecture for the choreographed execution of services in mobile node networks, a lightweight communication protocol implementable in hardware for sensor networks, a secure and efficient mechanism for the validation of results in P2P networks, a random number generation system based on hyperchaotic circuits and the design of a decentralized volunteer computing network supported by game theory. In addition, as a transversa"
+ },
+ {
+  "id": "https://openalex.org/W7240531352",
+  "title": "Reducing Redundant Reasoning and GPU Compute: Protected Incremental AI Inference for DeepSeek V4.1-Flash, V4-Pro, MoE and DeepInfer",
+  "year": 2026,
+  "type": "article",
+  "venue": "Zenodo (CERN European Organization for Nuclear Research)",
+  "all_venues": [
+   "Zenodo (CERN European Organization for Nuclear Research)"
+  ],
+  "doi": "https://doi.org/10.5281/zenodo.24628291",
+  "cited": 0,
+  "abstract": "Problem Space As AI systems increasingly employ advanced reasoning models, Mixture-of-Experts (MoE) architectures, autonomous agents and distributed accelerator infrastructure, repeated reasoning and unnecessary model invocations can increase token consumption, GPU workloads, memory occupancy, expert-parallel communication, energy expenditure and latency. DeepSeek V4.1-Flash, V4-Pro, R1, DeepInfer, DeepEP, FlashMLA and DeepGEMM provide particularly relevant environments for evaluating these challenges. The fundamental question is: Even when an AI model is highly optimized, why should it consume additional reasoning tokens and accelerator resources for computational work that has already been completed and independently validated? Additional challenges include correlated reasoning errors between related and distilled models, incompatible computational states, stale evidence, repeated tool calls and unnecessary recomputation across long-running research and coding workflows. Technical Solution The disclosed invention introduces a protected incremental inference architecture that determines what remains unresolved before authorizing the next AI reasoning operation. Its principal mechanisms include: Obligation-driven model selection: Select DeepSeek Flash, Pro or another qualified reasoning engine based on unresolved requirements, expected incremental contribution, behavioral complementarity and computational cost. Protected inference admission: Bind each authorized operation to its exact request, destination, model revision, dependency generation, resource reservation and single-use execution entitlement. Minimal semantic context transfer: Forward only necessary supporting evidence, accepted artifacts, assumptions and unresolved obligations between reasoning engines. Resource-aware computational allocation: Evaluate expected reasoning contribution against token expenditure, cache-weighted costs, GPU allocation, memory occupancy and expert-parallel communication overhea"
+ },
+ {
+  "id": "https://openalex.org/W7127134078",
+  "title": "Editorial: The convergence of AI, LLMs, and industry 4.0: enhancing BCI, HMI, and neuroscience research",
+  "year": 2026,
+  "type": "editorial",
+  "venue": "Frontiers in Computational Neuroscience",
+  "all_venues": [
+   "DOAJ (DOAJ: Directory of Open Access Journals)",
+   "Frontiers in Computational Neuroscience",
+   "PubMed",
+   "PubMed Central"
+  ],
+  "doi": "https://doi.org/10.3389/fncom.2026.1780276",
+  "cited": 4,
+  "abstract": "models that infer and adapt to human state, moving beyond static prediction toward neuroadaptive control: models must handle non-stationary signals, inter-subject variability, and context dependence, and must deliver uncertainty-aware outputs that can be used for safe adaptation. Second, it requires LLM-centric interaction layers that serve as the cognitive interface between humans and complex systems supporting explanation, decision support, and interactive reasoning but also introducing new variables into the socio-technical system (trust calibration, cognitive offloading, overreliance, and changes in attentional allocation). Third, it requires Industry 4.0grade deployment substrates: integration into cyber-physical systems with latency and reliability constraints; continuous monitoring for drift and failure modes; and governance mechanisms that are implementable, auditable, and resilient. The four published articles (Ref: i,ii,iii,iv) instantiate this convergence agenda from four complementary entry points that, when viewed together, form a coherent research mosaic. Edwards (2024) provides a conceptual and architectural argument that safe AI, especially when embedded in interactive settings that requires explicit computational machinery for perspective taking and value-grounded behavior, shifting alignment from a post-hoc constraint to a designed system layer. Jiang et al. (2025) bring the convergence into measurable neuroergonomics by framing LLM interaction as a modulator of cognition and demonstrating that assistance may alter neurophysiological signatures and perceived workload, motivating evaluation regimes where cognitive cost and attention dynamics become first-class outcomes. Li et al. (2024) ground the convergence in an Industry 4.0 clinical cyber-physical ecosystem by showing how modern NLP can strengthen safety surveillance for robotic surgery, illustrating the practical reality that deployment demands scalable monitoring and triage pipelines, not only"
+ },
+ {
+  "id": "https://openalex.org/W7240549482",
+  "title": "Reducing AI Token and Compute Costs in European Telecom: Protected Incremental Inference for Deutsche Telekom, RAN Guardian, MINDR and Industrial AI Cloud",
+  "year": 2026,
+  "type": "article",
+  "venue": "Zenodo (CERN European Organization for Nuclear Research)",
+  "all_venues": [
+   "Zenodo (CERN European Organization for Nuclear Research)"
+  ],
+  "doi": "https://doi.org/10.5281/zenodo.24628339",
+  "cited": 0,
+  "abstract": "Problem Space As European telecommunications operators increasingly deploy autonomous network agents, sovereign AI infrastructure, distributed accelerator resources and enterprise AI services, repeated reasoning and unnecessary model invocations can increase token consumption, GPU workloads, energy expenditure and operational costs. Deutsche Telekom's RAN Guardian, MINDR, Industrial AI Cloud in Munich, T Cloud Public, Frag Magenta, Magenta AI and enterprise AI stack with tiered token budgets provide particularly relevant environments for evaluating these challenges. The fundamental question is: Why should a telecommunications operator repeatedly consume AI tokens and expensive accelerator resources for computational work that has already been completed and independently validated? Additional challenges include repeated network diagnostics, stale telemetry, unnecessary agent-to-agent context transfer, duplicated inference following failover, uncontrolled token expenditure and unauthorized cross-border data movement. Technical Solution The disclosed invention introduces a protected incremental inference architecture that determines what remains unresolved before authorizing subsequent AI reasoning operations. Its principal mechanisms include: Obligation-driven model selection: Select the next reasoning engine based on unresolved requirements, expected incremental contribution, behavioral complementarity and computational cost. Protected inference admission: Bind each authorized operation to its exact request, destination, model revision, dependency generation, resource reservation and single-use execution entitlement. Minimal semantic context transfer: Forward only necessary supporting evidence, accepted artifacts and unresolved obligations between network agents, enterprise systems and cloud reasoning engines. Tiered token-budget enforcement: Complement existing computational budgets with operation-specific reservations, authorization and reconciliation before subseq"
+ },
+ {
+  "id": "https://openalex.org/W7240528405",
+  "title": "From Repeated Reasoning to Incremental Computation: Cross-Model State Reuse, Selective Recomputation and Protected Inference Across Google Gemini, ADK, A2A, Vertex AI and Cloud TPU Infrastructure",
+  "year": 2026,
+  "type": "article",
+  "venue": "Zenodo (CERN European Organization for Nuclear Research)",
+  "all_venues": [
+   "Zenodo (CERN European Organization for Nuclear Research)"
+  ],
+  "doi": "https://doi.org/10.5281/zenodo.24628079",
+  "cited": 0,
+  "abstract": "Problem Space As artificial intelligence increasingly moves toward multi-model reasoning, autonomous AI agents, distributed inference and long-running research workflows, repeated reasoning, unnecessary model invocations and redundant context transfer can increase token consumption, TPU and GPU workloads, memory occupancy, cloud expenditure, energy consumption and latency. Google Gemini, Google DeepMind, Agent Development Kit (ADK), Agent2Agent (A2A), Vertex AI, Gemini Enterprise and Cloud TPU infrastructure provide particularly relevant environments for evaluating these challenges. The fundamental question is: Why should Gemini or another AI model consume additional reasoning tokens and accelerator resources for computational work that has already been completed and independently validated? Additional challenges include correlated reasoning errors, stale search-grounded evidence, unnecessary agent-to-agent communication, incompatible computational states and repeated execution of partially completed research workflows. Technical Solution The disclosed invention introduces a protected incremental inference architecture that determines what remains unresolved before authorizing the next AI reasoning operation. Its principal mechanisms include: Obligation-driven model selection: Select the next reasoning engine based on unresolved requirements, expected incremental contribution, experimentally observed behavioral complementarity and computational cost. Protected inference admission: Authorize each subsequent inference operation by binding its exact request, destination, model identity, dependency generation, resource reservation and single-use execution entitlement. Minimal semantic context transfer: Forward only necessary supporting evidence, accepted computational artifacts and unresolved obligations between Gemini and other reasoning engines. Resource-aware reasoning: Evaluate expected additional reasoning value against token consumption, thinking budgets, cache-we"
+ },
+ {
+  "id": "https://openalex.org/W7154053612",
+  "title": "Commentary: Editorial: The convergence of AI, LLMs, and industry 4.0: enhancing BCI, HMI, and neuroscience research",
+  "year": 2026,
+  "type": "editorial",
+  "venue": "Frontiers in Computational Neuroscience",
+  "all_venues": [
+   "DOAJ (DOAJ: Directory of Open Access Journals)",
+   "Frontiers in Computational Neuroscience",
+   "PubMed",
+   "PubMed Central"
+  ],
+  "doi": "https://doi.org/10.3389/fncom.2026.1810869",
+  "cited": 0,
+  "abstract": "The ambition of Asgher's editorial is not in question. Framing the intersection of Brain-Computer Interfaces (BCI), Large Language Models (LLMs), and Industry 4.0 deployment infrastructure as a unified engineering and scientific challenge is a legitimate and timely intellectual move. The four-layer model proposed, interaction, measurement, inference, and deployment, offers a useful schematic for a community whose sub-fields often proceed in mutual ignorance. Yet an editorial that positions itself as defining a research agenda for neuroadaptive human-AI systems must be held to the standards it implicitly invokes. When a text asserts that it is grounded in a \"concrete engineering and scientific shift\" and that four articles constitute \"a credible cross-section\" of the field, it makes empirical and epistemological claims that are open to scrutiny. The present commentary argues that these claims do not withstand examination, and that the editorial's principal weaknesses are not incidental but structural. The critique proceeds in seven sections, moving from conceptual to methodological to ethical concerns, before concluding with what we consider the deepest problem: the unexamined inferential gap between the electrical signals measured by EEG and the mental states whose properties are claimed to be known. In his editorial, Asgher frames convergence through three interlocking pillars: first, AI models that infer and adapt to human cognitive and affective states via neuroadaptive control; second, LLM-centric interaction layers serving as cognitive interfaces between humans and complex systems; and third, Industry 4.0 deployment substrates integrating these capabilities into cyber-physical systems with latency, reliability, and governance constraints. He further proposes a closed-loop socio-technical control model with four layers: an interaction layer (LLM/HMI), a measurement layer (BCI/neuroergonomics), an inference and policy layer (AI/RL), and a deployment layer (Indust"
+ },
+ {
+  "id": "https://openalex.org/W7213502958",
+  "title": "National Character(s): \u201cFictitious Americans\u201d and Dano-Norwegian Privateering, 1808\u20131812",
+  "year": 2026,
+  "type": "article",
+  "venue": "Diplomatic History",
+  "all_venues": [
+   "Diplomatic History"
+  ],
+  "doi": "https://doi.org/10.1093/dh/dhag044",
+  "cited": 0,
+  "abstract": "Norwegian privateers seized the Resolution, a US merchantman, near the port of Kristiansand in August 1810. Local authorities detained Captain Jonathan Eldredge onboard his vessel for twenty days, guarded by soldiers, while they scrutinized the ship\u2019s papers and interrogated his crew. His captors claimed the Resolution was an English vessel, sailing with counterfeit papers, a charge its American captain vehemently denied. If true, the ship would be forfeit, including the 400 tons of tea packed in its cargo hold. Europe was at war. Three years prior, after the British bombardment of Copenhagen, the Kingdom of Denmark-Norway had allied with the French under the command of Napoleon Bonaparte. In retaliation for the attack, a hostile fleet of Dano-Norwegian privateers began patrolling the Danish Straits\u2014an all-important shipping corridor where the North Sea meets the Baltic\u2014to enforce Napoleon\u2019s trade embargo against their now common enemy. Incidentally, the same commercial incentives which compelled British smugglers to flout wartime restrictions, also attracted a swell of American merchantmen to the region. As respect for US neutrality waned, the privateersmen were indiscriminate in their accusations, leaving hundreds of American sailors stranded indefinitely in Northern Europe while they awaited legal arbitration in the Danish High Court of Admiralty. Most denied accusations of abetting the English, but to little avail. Captain Eldredge wrote to William Law, the supercargo of another seized US vessel, when he was finally permitted to go ashore. \u201cI think the ship will be condemned,\u201d Eldredge lamented. \u201cI shall of course appeal and [will] probably see you in Copenhagen.\u201d1 After 1808, Dano-Norwegian privateering racked up millions of dollars in damages to US shipping and stranded hundreds of American sailors indefinitely until depredations subsided with the outbreak of war between the United Kingdom and the United States in 1812. It was yet another political setback in "
+ }
+]

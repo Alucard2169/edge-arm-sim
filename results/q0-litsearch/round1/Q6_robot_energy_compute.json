@@ -1,0 +1,728 @@
+[
+ {
+  "title": "Simulation Of Mechanical And Computational Power Consumption In Mobile Robots",
+  "year": 2025,
+  "type": "conference-paper",
+  "venue": "European Conference on Modelling and Simulation (ECMS)",
+  "all_venues": [
+   "European Conference on Modelling and Simulation (ECMS)",
+   "UTUPub (University of Turku)"
+  ],
+  "doi": "https://doi.org/10.7148/2025-0361",
+  "cited": 2,
+  "oa_url": "https://www.scs-europe.net/dlib/2025/ecms2025acceptedpapers/0361_simai_ecms2025_0019.pdf",
+  "abstract": "This paper presents a simulation model to estimate the instantaneous power consumption of a mobile robot by taking into account both its mechanical and computational components. The simulation model is adaptable to be tuned based on the level of accuracy needed for estimating the power consumption for the robot and the simulation time penalty. This makes a multi-fidelity power estimation tool for the robot with the capability to run-time changing the fidelity according to environmental conditions and internal computational capabilities. Such multi-fidelity energy prediction is suitable for run-time predictive decision making in a wide range of usages such as training process in model-based Reinforcement Learning (RL) as well as decision making in Model Predictive Control (MPC). The experimental results show that the simulation accurately estimates energy consumption at different fidelity levels. Higher-fidelity models closely match real-world measurements, while lower-fidelity models trade some accuracy for faster predictions. Therefore, higher estimation precision comes at the cost of increased computation.",
+  "id": "https://openalex.org/W4412597734"
+ },
+ {
+  "title": "Embedded Design and Implementation of Mobile Robot for Surveillance Applications",
+  "year": 2021,
+  "type": "article",
+  "venue": "Indonesian Journal of Science and Technology",
+  "all_venues": [
+   "Indonesian Journal of Science and Technology"
+  ],
+  "doi": "https://doi.org/10.17509/ijost.v6i2.36275",
+  "cited": 60,
+  "oa_url": "https://ejournal.upi.edu/index.php/ijost/article/download/36275/15630",
+  "abstract": "The surveillance and security of areas such as home, laboratory, office, factory, and airports, are important to prevent any threatening to human lives. Mobile robots are proven their effectiveness in a large number of applications, especially in hazardous areas where they can be remotely controlled by humans to accomplish certain tasks. This research paper presents a design and implementation of a mobile robot for surveillance and security applications. The main objective of the design is to lower the cost and the power consumption of the mobile robot which accomplish using low-cost open-source hardware such as Arduino and Raspberry Pi. The robot is connected wirelessly via a low-power ZigBee module to the control station to allow the operator for controlling the mobile robot motions and monitoring the physical events in the environment where the robot is used. Sensors such as camera, temperature, and range are embedded in the robot to sense and monitor human motion, the room temperature, and the distance of the surrounding obstacles. The testing of the implemented mobile robot shows that it can run continuously for approximately 6.5 hours at a motor shaft speed 25 rpm of unlit the need to recharge the battery.",
+  "id": "https://openalex.org/W3198432634"
+ },
+ {
+  "title": "Energy-Optimal Path Planning for Mobile Robot with Computation Offloading",
+  "year": 2026,
+  "type": "conference-paper",
+  "venue": "International Conference on Control and Robotics Engineering (ICCRE)",
+  "all_venues": [
+   "International Conference on Control and Robotics Engineering (ICCRE)"
+  ],
+  "doi": "https://doi.org/10.1109/iccre69951.2026.11593499",
+  "cited": 0,
+  "oa_url": null,
+  "abstract": "In this paper, we propose a routing optimization framework for a mobile robot performing a specified mission, where the robot must navigate to a target location and return to the starting point while executing computation-intensive tasks. These tasks can be offloaded to a base station (BS) whenever communication coverage is available. Since robots are battery-powered, overall energy efficiency is a critical factor in routing decisions. Most existing routing methods focus on minimizing mechanical energy or onboard computational consumption, without considering the impact of computation offloading and communication energy on routing decisions. By explicitly considering computation offloading and its associated communication energy during path planning, routing decisions are influenced by the spatial placement of base stations, allowing the robot to adapt its path to exploit communication coverage. To this end, we formulate a routing problem that jointly optimizes mechanical, computational, and communication energy. Experimental results show that when communication energy is considered together with computation and motion energy through offloading-aware routing, the total energy consumption is reduced by approximately 13% on average compared to baseline methods that do not account for offloading.",
+  "id": "https://openalex.org/W7167601741"
+ },
+ {
+  "title": "Designing Energy-Efficient Embedded Systems with CNNs for Real-Time Control in Autonomous Robotics",
+  "year": 2025,
+  "type": "conference-paper",
+  "venue": "International Conference on Automation and Computation (AUTOCOM)",
+  "all_venues": [
+   "International Conference on Automation and Computation (AUTOCOM)"
+  ],
+  "doi": "https://doi.org/10.1109/autocom64127.2025.10957507",
+  "cited": 3,
+  "oa_url": null,
+  "abstract": "This research proposes an energy-aware paradigm for the implementation of deep learning using CNN for real-time control in autonomous robotics for embedded systems. The overall power efficiency of the proposed system is achieved through efficient control of power consumption, latency, and runtime while has minor degradation in terms of accuracy through a number of approaches including model pruning, quantization, and adaptive CNN scaling. Studies show that power consumption has been cut down to as low as 47.3% thereby making the optimized system's power consumption in obstacle avoidance tasks as low as 2.8 W, the base system consuming up to 5.0 W power The delay was also lowered to 47.1% in key tasks from 20 ms, thus ensuring more immediate decisions in real time activities. Also, the system up time was enhanced by 40% to perform operations including object identification and sensors integration. Accuracy stayed over 92% in all tasks; the fully optimized CNN design was 0.6% less accurate than an ideal 95.0%, with a 92.4% score. These results endorse that much energy savings and performance improvement are realizable whilst incurring moderate costs on the precision of RTAS, which makes this approach perfect for battery operated, constraint embedded systems in \u2018smart\u2019 robotics.",
+  "id": "https://openalex.org/W4409496184"
+ },
+ {
+  "title": "Embedded Intelligence for Autonomous Robotics Decision-Making: A Framework for Real-Time Edge Computing in Industrial Applications",
+  "year": 2025,
+  "type": "article",
+  "venue": "International Journal of Computational and Experimental Science and Engineering",
+  "all_venues": [
+   "International Journal of Computational and Experimental Science and Engineering"
+  ],
+  "doi": "https://doi.org/10.22399/ijcesen.4494",
+  "cited": 0,
+  "oa_url": "https://ijcesen.com/index.php/ijcesen/article/download/4494/1539",
+  "abstract": "Contemporary autonomous robotics systems face significant operational challenges due to excessive dependence on cloud-based computing infrastructure, resulting in latency issues, communication vulnerabilities, and unsustainable energy consumption patterns. This article introduces a comprehensive embedded intelligence framework that integrates real-time sensor fusion, cognitive inference, and behavior planning directly within constrained hardware environments. The framework combines deterministic control systems with lightweight machine learning inference engines, enabling robots to execute independent decisions with substantially reduced latency and enhanced safety protocols. The three-tier architectural design encompasses perception, decision, and actuation layers that collectively provide robust autonomous capabilities without external computational dependencies. Implementation utilizes optimized algorithms for energy management, AI model quantization, and workload orchestration to achieve substantial improvements in operational efficiency. The framework demonstrates successful deployment across diverse industrial applications, including warehouse automation, manufacturing robotics, defense systems, and agricultural platforms. Performance validation confirms significant reductions in power consumption and runtime improvements while eliminating cloud processing dependencies. Field testing across multiple environments validates system reliability and adaptability under challe",
+  "id": "https://openalex.org/W4417401599"
+ },
+ {
+  "title": "Towards computational awareness in autonomous robots: an empirical study of computational kernels",
+  "year": 2023,
+  "type": "article",
+  "venue": "Complex & Intelligent Systems",
+  "all_venues": [
+   "Complex & Intelligent Systems",
+   "DOAJ (DOAJ: Directory of Open Access Journals)",
+   "VTechWorks (Virginia Tech)",
+   "arXiv"
+  ],
+  "doi": "https://doi.org/10.1007/s40747-023-01059-7",
+  "cited": 5,
+  "oa_url": "https://link.springer.com/content/pdf/10.1007/s40747-023-01059-7.pdf",
+  "abstract": "The potential impact of autonomous robots on everyday life is evident in emerging applications such as precision agriculture, search and rescue, and infrastructure inspection. However, such applications necessitate operation in unknown and unstructured environments with a broad and sophisticated set of objectives, all under strict computation and power limitations. We therefore argue that the computational kernels enabling robotic autonomy must be scheduled and optimized to guarantee timely and correct behavior, while allowing for reconfiguration of scheduling parameters at runtime. In this paper, we consider a necessary first step towards this goal of computational awareness in autonomous robots: an empirical study of a base set of computational kernels from the resource management perspective. Specifically, we conduct a data-driven study of the timing, power, and memory performance of kernels for localization and mapping, path planning, task allocation, depth estimation, and optical flow, across three embedded computing platforms. We profile and analyze these kernels to provide insight into scheduling and dynamic resource management for computation-aware autonomous robots. Notably, our results show that there is a correlation of kernel performance with a robot\u2019s operational environment, justifying the notion of computation-aware robots and why our work is a crucial step towards this goal.",
+  "id": "https://openalex.org/W4368404984"
+ },
+ {
+  "title": "Co-Management of Computational and Mechanical Energy in Mobile Robots Using Reinforcement Learning",
+  "year": 2025,
+  "type": "conference-paper",
+  "venue": "European Control Conference (ECC)",
+  "all_venues": [
+   "European Control Conference (ECC)"
+  ],
+  "doi": "https://doi.org/10.23919/ecc65951.2025.11187299",
+  "cited": 2,
+  "oa_url": null,
+  "abstract": "Optimizing energy consumption is a critical challenge in autonomous mobile robotics, essential for extending battery life. Mechanical and computational components are the primary energy consumers, and studies show that dynamically co-managing their power usage\u2014such as adjusting processing frequency relative to mechanical speed\u2014significantly improves efficiency. This improvement is primarily due to the relationship between decision-making processes based on mechanical speed and computational workload. In this paper, we propose an agile reinforcement learning algorithm for dynamic co-management, tested on a rover equipped with a brushless motor, a Jetson TX2 processor, and an event-based camera. Our approach effectively addresses scalability and accuracy issues in prior methods, achieving energy efficiency improvements between 16.98% and 60.86% compared to the most efficient existing techniques.",
+  "id": "https://openalex.org/W4415179978"
+ },
+ {
+  "title": "Runtime Energy-Efficient Control Policy for Mobile Robots with Computing Workload and Battery Awareness",
+  "year": 2025,
+  "type": "conference-paper",
+  "venue": "IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS)",
+  "all_venues": [
+   "IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS)",
+   "IRIS Politecnico di Milano"
+  ],
+  "doi": "https://doi.org/10.1109/iros60139.2025.11246814",
+  "cited": 2,
+  "oa_url": "https://re.public.polimi.it/bitstream/11311/1334864/1/IROS_Camera_Ready.pdf",
+  "abstract": "Energy efficiency is a fundamental goal in robotic control. Various components within a robot, such as mechanical systems, computational units, and sensors, consume energy, all powered by the battery unit. Each component features several actuators and individual controllers that optimize energy usage locally, often without regard to one another. In this paper, we highlight a significant phenomenon indicating a considerable dependency between the mechanical and computational parts of the robot as energy consumers and the battery state of charge (SOC) as the energy provider. We demonstrate that as the battery SOC fluctuates, the behavior of energy consumption also varies, necessitating a unified controller with awareness of this relationship. Motivated by this observation, we propose a battery-aware co-optimization strategy for the mechanical and computational units, leveraging configuration space exploration to optimize the motor speed and the CPU frequency under different environmental conditions and battery SOC levels. Experimental results demonstrate the effectiveness of our approach in extending the operational lifetime of a robot under varying battery SOC and workload conditions, enhancing the energy efficiency of a case study rover by up to 53.93% w.r.t. selected baselines and similar past approaches.",
+  "id": "https://openalex.org/W4416749547"
+ },
+ {
+  "title": "Energy-Efficient Mobile Robot Control via Run-time Monitoring of Environmental Complexity and Computing Workload",
+  "year": 2021,
+  "type": "conference-paper",
+  "venue": "IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS)",
+  "all_venues": [
+   "IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS)",
+   "IRIS Politecnico di Milano",
+   "arXiv"
+  ],
+  "doi": "https://doi.org/10.1109/iros51168.2021.9635877",
+  "cited": 26,
+  "oa_url": "https://arxiv.org/pdf/2109.04285",
+  "abstract": "We propose an energy-efficient controller to minimize the energy consumption of a mobile robot by dynamically manipulating the mechanical and computational actuators of the robot. The mobile robot performs real-time vision-based applications based on an event-based camera. The actuators of the controller are CPU voltage/frequency for the computation part and motor voltage for the mechanical part. We show that independently considering speed control of the robot and voltage/frequency control of the CPU does not necessarily result in an energy-efficient solution. In fact, to obtain the highest efficiency, the computation and mechanical parts should be controlled together in synergy. We propose a fast hill-climbing optimization algorithm to allow the controller to find the best CPU/motor configuration at run-time and whenever the mobile robot is facing a new environment during its travel. Experimental results on a robot with Brushless DC Motors, Jetson TX2 board as the computing unit, and a DAVIS-346 event-based camera show that the proposed control algorithm can save battery energy by an average of 50.5%, 41%, and 30%, in low-complexity, medium-complexity, and high-complexity environments, over baselines.",
+  "id": "https://openalex.org/W3196651253"
+ },
+ {
+  "title": "Energy-Aware Path Planning for Mobile Robots in Mechanically and Computationally Complex Environments",
+  "year": 2026,
+  "type": "conference-paper",
+  "venue": "IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS)",
+  "all_venues": [
+   "IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS)"
+  ],
+  "doi": "https://doi.org/10.1109/iros61738.2026.11775922",
+  "cited": 0,
+  "oa_url": null,
+  "abstract": "Energy-saving is crucial for mobile robots, allowing longer missions and more complex tasks with limited battery capacity. Existing energy-aware path planning methods mainly address mechanical factors such as terrain variability and actuator constraints, but often treat computational costs as independent and managed separately. In this paper, we show that the computational and mechanical characteristics of a robot are interdependent and must be considered together when developing an energy-aware path-planning algorithm. Based on this principle, we introduce a novel path-planning approach that simultaneously accounts for both mechanical and computational aspects of the external environment. The proposed method dynamically balances motion demands and processing workload, and was validated on a rover equipped with a brushless motor, an NVIDIA Jetson board, and an event camera. Experimental results show that our adaptive Dijkstra-based approach consistently achieves superior energy efficiency compared to alternative methods, reducing consumption by up to 37% across diverse conditions.",
+  "id": "https://openalex.org/W7238894205"
+ },
+ {
+  "title": "A Coordinated Approach to Control Mechanical and Computing Resources in Mobile Robots",
+  "year": 2024,
+  "type": "article",
+  "venue": "IEEE Transactions on Robotics",
+  "all_venues": [
+   "IEEE Transactions on Robotics",
+   "IRIS Politecnico di Milano",
+   "UTUPub (University of Turku)"
+  ],
+  "doi": "https://doi.org/10.1109/tro.2024.3492345",
+  "cited": 16,
+  "oa_url": "https://doi.org/10.1109/tro.2024.3492345",
+  "abstract": "Energy management of mechanical and cyber parts in mobile robots consists of two processes operating concurrently at runtime. Both the two processes can significantly improve the robots' battery lifetime and further extend mission time. In each process, information on energy consumption of one of the two parts is captured and analyzed to manipulate various mechanical/computational actuators in a robot, such as motor speed and CPU voltage/frequency. In this article, we show that considering management of mechanical and computational segments separately does not necessarily result in an energy-optimal solution due to their co-dependence; as a consequence, a runtime co-management scheme is required. We propose a proactive energy optimization methodology in which dynamically trained internal models are utilized to predict the future energy consumption for the mechanical and computational parts of a mobile robot, and based on that, the optimal mechanical speed and CPU voltage/frequency are determined at runtime. The experimental results on a ground wheeled robot show up to 36.34% reduction in the overall energy consumption compared to the state-of-the-art methods.",
+  "id": "https://openalex.org/W4404101402"
+ },
+ {
+  "title": "Energy Profiling for Wheeled Mobile Robots with LuGre Friction Model in a Realistic Simulation Framework",
+  "year": 2024,
+  "type": "conference-paper",
+  "venue": "IEEE International Conference on Industrial Technology (ICIT)",
+  "all_venues": [
+   "IEEE International Conference on Industrial Technology (ICIT)"
+  ],
+  "doi": "https://doi.org/10.1109/icit58233.2024.10540789",
+  "cited": 3,
+  "oa_url": null,
+  "abstract": "Efficient energy management is vital for mobile robots' autonomy. It is essential for optimizing techniques like path planning and task scheduling. However, testing these approaches for diverse scenarios can be challenging, especially in large-scale environments with complex hardware requirements This paper introduces an energy estimation model considered for mobile robots with wheels, facilitating energy profiling within a simulator based on ROS/Gazebo, eliminating the necessity for tangible hardware The design of this model aims to compute energy consumption related to kinetic energy transformation and the overcoming of robot friction. Notably, only a limited number of researchers have utilized advanced robot simulation software to analyze energy consumption, often relying on static friction models. In contrast, our energy model incorporates an advanced dynamic friction model, the LuGre model, to offer a more precise assessment of power consumption attributed to friction.",
+  "id": "https://openalex.org/W4399375440"
+ },
+ {
+  "title": "Energy-Efficient and High-Throughput CNN Inference on Embedded CPUs-GPUs MPSoCs",
+  "year": 2022,
+  "type": "conference-paper",
+  "venue": "Lecture notes in computer science",
+  "all_venues": [
+   "Lecture notes in computer science",
+   "Leiden Repository (Leiden University)"
+  ],
+  "doi": "https://doi.org/10.1007/978-3-031-04580-6_9",
+  "cited": 13,
+  "oa_url": "https://scholarlypublications.universiteitleiden.nl/download/1887/3465968/1?col=81522199340002711",
+  "abstract": "",
+  "id": "https://openalex.org/W4226185248"
+ },
+ {
+  "title": "An Open Approach to Energy-Efficient Autonomous Mobile Robots",
+  "year": 2023,
+  "type": "conference-paper",
+  "venue": "Proceedings - IEEE International Conference on Robotics and Automation/Proceedings",
+  "all_venues": [
+   "Proceedings - IEEE International Conference on Robotics and Automation/Proceedings"
+  ],
+  "doi": "https://doi.org/10.1109/icra48891.2023.10161110",
+  "cited": 25,
+  "oa_url": null,
+  "abstract": "Autonomous mobile robots (AMRs) have the capability to execute a wide range of tasks with minimal human intervention. However, one of the major limitations of AMRs is their limited battery life, which often results in interruptions to their task execution and the need to reach the nearest charging station. Optimizing energy consumption in AMRs has become a critical challenge in their deployment. Through empirical studies on real AMRs, we have identified a lack of coordination between computation and control as a major source of energy inefficiency. In this paper, we propose a comprehensive energy prediction model that provides real-time energy consumption for each component of the AMR. Additionally, we propose three path models to address the obstacle avoidance problem for AMRs. To evaluate the performance of our energy prediction and path models, we have developed a customized AMR called Donkey, which has the capability for fine-grained (millisecond-level) end-to-end power profiling. Our energy prediction model demonstrated an accuracy of over 90% in our evaluations. Finally, we applied our energy prediction model to obstacle avoidance and guided energy-efficient path selection, resulting in up to a 44.8% reduction in energy consumption compared to the baseline.",
+  "id": "https://openalex.org/W4383109522"
+ },
+ {
+  "title": "Physics-constrained multi-task energy consumption prediction for the safe operation of embodied mobile robots",
+  "year": 2026,
+  "type": "article",
+  "venue": "Applied Energy",
+  "all_venues": [
+   "Applied Energy"
+  ],
+  "doi": "https://doi.org/10.1016/j.apenergy.2026.129151",
+  "cited": 1,
+  "oa_url": null,
+  "abstract": "",
+  "id": "https://openalex.org/W7223121582"
+ },
+ {
+  "title": "Deep Reinforcement Learning-Based Obstacle Avoidance for Embedded Mobile Robot Navigation",
+  "year": 2026,
+  "type": "conference-paper",
+  "venue": "IEEE International Conference on Advanced Systems and Emergent Technologies (IC_ASET)",
+  "all_venues": [
+   "IEEE International Conference on Advanced Systems and Emergent Technologies (IC_ASET)"
+  ],
+  "doi": "https://doi.org/10.1109/ic_aset69920.2026.11502382",
+  "cited": 1,
+  "oa_url": null,
+  "abstract": "This paper presents the design, implementation, and deployment of an autonomous robot navigation system using a Deep Q-Network (DQN) reinforcement learning algorithm on the NVIDIA Jetson Nano platform. This work examines the integration of Edge AI techniques for real-time decision-making in navigation scenarios with limited sensory input. The robot employs three ultrasonic sensors for environmental perception, combined with a lightweight DQN model optimized for embedded deployment. The system incorporates TensorRT optimization, model quantization, and hardware-aware task distribution across the CPU and GPU. Experimental results show a collision rate of 4.8 percent, an inference latency of 17.1 ms, and a power consumption below 10 W, with a model size of 493 KB.",
+  "id": "https://openalex.org/W7160846328"
+ },
+ {
+  "title": "Distributed Optimisation of Mobile Robots in a Mobile Edge Computing Environment",
+  "year": 2025,
+  "type": "conference-paper",
+  "venue": "Smart innovation, systems and technologies",
+  "all_venues": [
+   "Smart innovation, systems and technologies"
+  ],
+  "doi": "https://doi.org/10.1007/978-981-96-0096-0_18",
+  "cited": 0,
+  "oa_url": null,
+  "abstract": "",
+  "id": "https://openalex.org/W4407435245"
+ },
+ {
+  "title": "Energy-Aware Adaptive Communication for Efficient Mobile Robots",
+  "year": 2026,
+  "type": "conference-paper",
+  "venue": "International Conference on Informatics in Control, Automation and Robotics (ICINCO)",
+  "all_venues": [
+   "International Conference on Informatics in Control, Automation and Robotics (ICINCO)"
+  ],
+  "doi": "https://doi.org/10.5220/0015470500004979",
+  "cited": 0,
+  "oa_url": "https://doi.org/10.5220/0015470500004979",
+  "abstract": "Wireless communication underpins the operation of mobile robotic systems, enabling sensor data exchange, remote supervision, and multi-robot coordination. Sustaining reliable links, however, incurs significant energy overhead which is a critical constraint for battery-powered platforms where communication competes directly with actuation and computation for limited power budgets. This paper introduces a modular, ROS2-native adaptive communication framework that jointly optimises transmission power, data rate, and message publication frequency to minimise radio current consumption while preserving link reliability. At each control cycle, real-time RSSI (Received Signal Strength Indicator) measurements are processed by a logistic model that predicts the packet reception rate (PRR) and identifies the energy-optimal parameter configuration. A priority-aware scheduling mechanism selectively reduces the publication rate of lower-priority topics under bandwidth constraints, preserving the integrity of critical data streams. Simulation and real-world experiments on a mobile robot platform demonstrate up to 65% reduction in current consumption relative to a maximum-power fixed configuration, with PRR sustained above 86%, demonstrating a tunable, environment-independent trade-off between energy efficiency and communication reliability.",
+  "id": "https://openalex.org/W7224369171"
+ },
+ {
+  "title": "Acceleration of video stabilization using embedded GPU",
+  "year": 2022,
+  "type": "conference-paper",
+  "venue": "IEEE International Conference on Application-specific Systems, Architectures and Processors (ASAP)",
+  "all_venues": [
+   "IEEE International Conference on Application-specific Systems, Architectures and Processors (ASAP)",
+   "Tokyo Tech Research Repository (Tokyo Institute of Technology)"
+  ],
+  "doi": "https://doi.org/10.1109/asap54787.2022.00018",
+  "cited": 5,
+  "oa_url": null,
+  "abstract": "Video stabilization is a technique used to eliminate the shakiness in video. It plays an important role to improve the quality of the videos captured by cameras mounted on drones and autonomous robots, and handheld cameras. In these cases, it is generally required to achieve real-time video stabilization using low-power and low-cost devices. In this research, we focus on software video stabilization, and propose a new implementation method using an embedded GPU. Our target device is Nvidia Jetson Nano, which is one of the smallest and least power consumption embedded GPUs. In our implementation, 1) multi-threads on the CPU on Jetson Nano and the GPU run asynchronously and in parallel to achieve high performance, 2) the size of the search area is minimized to reduce the amount of computation assuming that sufficiently fast processing speed is possible using the GPU, and 3) the data transfer from the global memory of the GPU is minimized to hide the high latency. Our implementation achieves 81.4 fps for full HD videos, and its quality is high enough for practical use.",
+  "id": "https://openalex.org/W4312264502"
+ },
+ {
+  "title": "Mobile Manipulator Robot Path\u2013Tracking Control for Integration in Smart Energy Grid Applications",
+  "year": 2023,
+  "type": "conference-paper",
+  "venue": "IEEE International Conference on Smart Energy Grid Engineering (SEGE)",
+  "all_venues": [
+   "IEEE International Conference on Smart Energy Grid Engineering (SEGE)"
+  ],
+  "doi": "https://doi.org/10.1109/sege59172.2023.10274581",
+  "cited": 0,
+  "oa_url": null,
+  "abstract": "Integrating robotics into modern power grids has become increasingly popular. Mobile robotic systems can play an important role in smart energy grids by performing different tasks such as inspection, monitoring, maintenance, and repair of electrical networks. In this sense, integrating mobile robots in smart grid applications offers a series of benefits, such as reducing the time and cost of maintenance tasks and improving the safety and reliability of smart energy grids. However, robust motion control schemes are required to reject disturbances to ensure these robots can effectively perform their assignments. This paper presents a robust output feedback\u2013based path\u2013 tracking control strategy for mobile manipulation systems. The proposed approach uses only position measurements to compute the control inputs required to maintain robotic systems on the expected course, despite of unknown and unexpected disruptions. Computational simulation experiments demonstrate the efficacy of the presented control scheme in a mobile manipulation robotic system subjected to unpredictable time\u2013varying disturbances.",
+  "id": "https://openalex.org/W4387486087"
+ },
+ {
+  "title": "NDAC powered deep-level cloudification technology for mobile robotics",
+  "year": 2024,
+  "type": "conference-paper",
+  "venue": "IEEE Vehicular Technology Conference",
+  "all_venues": [
+   "IEEE Vehicular Technology Conference"
+  ],
+  "doi": "https://doi.org/10.1109/vtc2024-fall63153.2024.10757538",
+  "cited": 0,
+  "oa_url": null,
+  "abstract": "the storage and computational capabilities of traditional robots are limited by the performance of the robot\u2019s inboard computer, moreover, with the fast development of new AI technologies, large knowledge base and powerful reasoning are most likely running on high-power GPU, which consumes more power and leads to enlarge mobile robot built-in batteries. Since then, more and more researchers have been working on different aspects of robot cloud technology, to migrate computational requirement as much as possible to the cloud. In this paper, Nokia Digital Automation Cloud (NDAC) is introduced, which is a heterogeneous network architecture and integrated with private 5G network and edge cloud architecture, and might be a powerful potential cloudification solution for mobile robot. With the help of NDAC, we can migrate all computational tasks to edge cloud via high speed and low latency private 5G network and truly realize deep-cloudification architecture for mobile robotics. As all computational devices removed from robot, obvious decrease on robot profile, weight, cost and power consumption can be imagined.",
+  "id": "https://openalex.org/W4406267326"
+ },
+ {
+  "title": "Oscillatory Neural Network for Edge Computing: A Mobile Robot Obstacle Avoidance Application",
+  "year": 2022,
+  "type": "conference-paper",
+  "venue": "IEEE International Conference on Metrology for eXtended Reality, Artificial Intelligence and Neural Engineering (MetroXRAINE)",
+  "all_venues": [
+   "HAL",
+   "IEEE International Conference on Metrology for eXtended Reality, Artificial Intelligence and Neural Engineering (MetroXRAINE)"
+  ],
+  "doi": "https://doi.org/10.1109/metroxraine54828.2022.9967581",
+  "cited": 5,
+  "oa_url": null,
+  "abstract": "Computing sensory data at the edge requires rapid processing with low power consumption. However, treating a large amount of sensory data is not trivial and often requires Artificial Intelligence (AI) algorithms. Conventional AI algorithms are not compatible with edge computation as they demand considerable resources and energy. Also, an additional analog to digital conditioning step is necessary to pre-process sensory data before computation. Thus, ongoing efforts are developed to find solutions offering low-power analog computation. In this work, we develop an oscillatory neural network (ONN) System-on-Chip (SoC) to read, convert and process sensory data. We use the proposed system to perform obstacle avoidance on a mobile robot equipped with eight proximity sensors. To do so, we implement two cascaded ONNs configured as auto-associative memory on an FPGA. We integrate the SoC on the mobile robot running at 0.3m/s and report real-time performances. We report on the reading sensor measurements up to 18ms while the two cascaded ONNs compute only in 40\u03bcs, respecting real-time specifications.",
+  "id": "https://openalex.org/W4310872963"
+ },
+ {
+  "title": "Adaptive Energy Optimization for Edge-Enabled Autonomous Mobile Robots",
+  "year": 2024,
+  "type": "conference-paper",
+  "venue": "International Conference on Communication Systems & Networks (COMSNETS)",
+  "all_venues": [
+   "International Conference on Communication Systems & Networks (COMSNETS)"
+  ],
+  "doi": "https://doi.org/10.1109/comsnets59351.2024.10427411",
+  "cited": 6,
+  "oa_url": null,
+  "abstract": "In this work, we propose an advanced energy consumption model for an Autonomous Mobile Robots and validate the model on a real-world robot testbed. We show how our model can enable intelligent offloading of computationally heavy functions from the robot to an Edge server, over a wireless network, to minimize robot's energy consumption and maximize operating time on battery. Furthermore, we also present practical scenarios to show how our energy model can enable real-time adaptation of the Edge robotics system to constraints such as compute availability on the Edge server, available wireless network bandwidth, robot-specific camera frame rate requirements, robot navigation speeds and thereby improve robot energy efficiency. We show the benefits of our approach by offloading computationally heavy SLAM function from robot to the Edge server in simulation and through experiments on a real-world hardware testbed.",
+  "id": "https://openalex.org/W4391889607"
+ },
+ {
+  "title": "Autonomous Robot Path Planning in Static and Dynamic Environment by Applying Nature Inspired Computing (NIC) Algorithm",
+  "year": 2021,
+  "type": "article",
+  "venue": "Turkish Journal of Computer and Mathematics Education (TURCOMAT)",
+  "all_venues": [
+   "Turkish Journal of Computer and Mathematics Education (TURCOMAT)"
+  ],
+  "doi": null,
+  "cited": 1,
+  "oa_url": "https://turcomat.org/index.php/turkbilmat/article/view/8936",
+  "abstract": "The mobile robot path planning is a central problem in several areas such as modern industry and cyber physical systems. This requires an embedding intelligence into that robotics for ensuring feasible solutions to task execution. Most of Research Problems are solved by observing the nature to solve our real-life day-to-day problems. The logic behind computing algorithms is inspired by nature for solving idea of computations problems. These algorithms are best optimization problems to solve computational problems in a reasonable time and providing optimum results. Path planning is one of the tasks of mobile robot to reach towards destination without any disturbance for reaching their goal within time bound.\u00a0 In this paper, the particle swarm optimization (PSO) is applied for mobile robot path planning to reach its destination. The performance results of proposed PSO for mobile robot path planning shows better results with conventional algorithms to reach destination with minimum energy consumption and also with minimize efficiency towards travelling from source to destination path.",
+  "id": "https://openalex.org/W3177720928"
+ },
+ {
+  "title": "Energy optimal control of mobile manipulators subject to compensation of external disturbance forces",
+  "year": 2021,
+  "type": "article",
+  "venue": "Mechanism and Machine Theory",
+  "all_venues": [
+   "Mechanism and Machine Theory"
+  ],
+  "doi": "https://doi.org/10.1016/j.mechmachtheory.2021.104550",
+  "cited": 9,
+  "oa_url": "https://www.sciencedirect.com/science/article/pii/S0094114X21002974/pdf",
+  "abstract": "This study proposes a new class of controllers for mobile manipulators subject to both undesirable forces exerted on the end-effector and unknown friction forces coming from joints directly driven by the actuators as well as undesirable forces resulting from the kinematic singularities appearing on the mechanism trajectory. Based on the suitably defined task space non-singular terminal sliding manifold (TSM) and the Lyapunov stability theory, we derive a class of estimated extended transposed Jacobian controllers which seem to be effective in counteracting the unstructured forces. Due to a redundant nature of the tasks to be accomplished, our controllers also a involve useful criterion function (energy consumption) in optimally tracking a desired trajectory. Moreover, in order to eliminate (or to alleviate) undesirable chattering effects the proposed control laws include second order sliding techniques. The numerical computations, which are carried out for a mobile manipulator consisting of a platform of (2, 0) type and a holonomic manipulator of two revolute kinematic pairs, illustrate the performance of the proposed controllers and simultaneously their minimizing properties. Numerical comparison with other control algorithms well-known in the literature is also given.",
+  "id": "https://openalex.org/W3201517921"
+ },
+ {
+  "title": "Distributed Optimization for Mobile Robots under Mobile Edge Computing Environment",
+  "year": 2021,
+  "type": "article",
+  "venue": "Complexity",
+  "all_venues": [
+   "Complexity",
+   "DOAJ (DOAJ: Directory of Open Access Journals)",
+   "RePEc: Research Papers in Economics"
+  ],
+  "doi": "https://doi.org/10.1155/2021/8342610",
+  "cited": 2,
+  "oa_url": "https://onlinelibrary.wiley.com/doi/pdfdirect/10.1155/2021/8342610",
+  "abstract": "Driven by the development of the Internet industry, mobile robots (MRs) technology has become increasingly mature and widely used in all walks of life. Since MRs are densely distributed in the network system, how to establish a reliable communication architecture to achieve good cooperation and resource sharing between MRs has become a research hotspot. In this respect, mobile edge computing (MEC) technology and millimeter wave (mmW) technology can provide powerful support. This paper proposes a mmW communication network architecture for distributed MRs in MEC environment. The mmW base station provides reliable communication services for MRs under the coverage of information cloud (IC). We design a joint resource and power allocation strategy aimed at minimizing network energy consumption. First, we use the Lyapunov optimization technique to transform the original infinite horizon Markov decision process (MDP) problem. Then, a semidistributed algorithm is introduced to solve the distributed optimization problem in the mmW network. By improving the autonomous decision\u2010making ability of the mmW base station, the signaling overheads caused by information interaction are reduced, and information leakage is effectively avoided. Finally, the global optimal solution is obtained. Simulation results demonstrate the superiority of the proposed strategy.",
+  "id": "https://openalex.org/W3205627646"
+ },
+ {
+  "title": "Efficient stereo matching on embedded GPUs with zero-means cross correlation",
+  "year": 2021,
+  "type": "article",
+  "venue": "Journal of Systems Architecture",
+  "all_venues": [
+   "Journal of Systems Architecture",
+   "Tokyo Tech Research Repository (Tokyo Institute of Technology)",
+   "arXiv"
+  ],
+  "doi": "https://doi.org/10.1016/j.sysarc.2021.102366",
+  "cited": 26,
+  "oa_url": "https://www.sciencedirect.com/science/article/am/pii/S138376212100254X",
+  "abstract": "",
+  "id": "https://openalex.org/W4200282048"
+ },
+ {
+  "title": "Low power, non-intrusive 3D localization for underwater mobile robots",
+  "year": 2025,
+  "type": "article",
+  "venue": "Communications Engineering",
+  "all_venues": [
+   "Communications Engineering",
+   "DOAJ (DOAJ: Directory of Open Access Journals)",
+   "PubMed",
+   "PubMed Central",
+   "Research Repository (Delft University of Technology)"
+  ],
+  "doi": "https://doi.org/10.1038/s44172-025-00422-5",
+  "cited": 9,
+  "oa_url": "https://www.nature.com/articles/s44172-025-00422-5.pdf",
+  "abstract": "Autonomous Underwater Vehicles (AUVs) face persistent challenges in localization compared to their counterparts on the ground due to limitations with methods like Global Positioning System (GPS). We propose a novel system for localization, Pisces, that leverages the Angle of Arrival (AoA) and Received Signal Strength Ratio (RSSR) of robot-mounted blue LED signals. This method provides a spectrally efficient training-free solution for estimating 3D underwater positions. The system remains effective despite high water turbidity with a relatively low impact on marine life compared to similar acoustic methods. Pisces is less complex, computationally efficient, and uses less power than camera-based solutions. Pisces enables robust relative localization, especially in swarms of robots with the potential for additional applications like docking. We demonstrate high localization accuracy with a Mean Absolute Error (MAE) of 0.031 m at 0.32 m separation and 0.16 m MAE at 1 m separation. Moreover, it achieved this with minimal power consumption, utilizing only 11 mA of transmitter LED current and performing 3D localization within 10 ms for distances up to 3 m.",
+  "id": "https://openalex.org/W4410640279"
+ },
+ {
+  "title": "Shared Use of CPU/GPU/NPU/FPGA Resources of the EDGE Platform for SLAM, Detection and Control of a Mobile Robot",
+  "year": 2026,
+  "type": "conference-paper",
+  "venue": "International Conference on Networks, Computers and Communications (ICNCCom)",
+  "all_venues": [
+   "International Conference on Networks, Computers and Communications (ICNCCom)"
+  ],
+  "doi": "https://doi.org/10.1109/icnccom69117.2026.11736327",
+  "cited": 0,
+  "oa_url": null,
+  "abstract": "The paper proposes a new approach to the shared use of CPU, GPU, NPU, and FPGA resources of the EDGE platform to perform SLAM tasks, object detection, and control of a mobile robot in real time. This ensures the development of industrial and innovation based on the implementation of process innovation and product innovation. This approach is based on formalized models for estimating computational load, energy consumption, delays, and hardware resource loading. This allows for adaptive distribution of tasks between available computing modules. In particular, it is established that there is no long-term increase in delays in task execution in the presence of a variable intensity of the incoming task flow. At the same time, the absence of a stable, uncontrolled increase in the number of deadline violations determines the ability of the proposed approach to adaptively redistribute tasks between the CPU, GPU, NPU, and FPGA. The nature of the energy consumption curve indicates adaptive distribution of tasks between the CPU, GPU, NPU, and FPGA. This ensures stable operation of the system without sharp energy overloads.",
+  "id": "https://openalex.org/W7223122101"
+ },
+ {
+  "title": "Optimization of Energy Efficiency with a Predictive Dynamic Window Approach for Mobile Robot Navigation",
+  "year": 2025,
+  "type": "article",
+  "venue": "Sustainability",
+  "all_venues": [
+   "Sustainability"
+  ],
+  "doi": "https://doi.org/10.3390/su17104526",
+  "cited": 22,
+  "oa_url": "https://www.mdpi.com/2071-1050/17/10/4526/pdf?version=1747315263",
+  "abstract": "This study introduces an enhanced Predictive Dynamic Window Approach (P-DWA), developed as an offline trajectory planner for simulation-based analysis. The algorithm predicts nine candidate trajectories per iteration, evaluates their temporal and kinematic feasibility, and selects the top three based on energy efficiency. Results show an average reduction of approximately 9% in energy consumption compared to the traditional P-DWA, while maintaining efficient computational performance with average iteration times ranging from 15.6 ms to 18.5 ms. However, this gain in energy efficiency typically requires more iterations to complete a path, reflecting the algorithm\u2019s more conservative motion strategy. The trade-off between energy savings and total simulation time underscores the value of this approach for testing sustainable navigation strategies. Overall, the proposed P-DWA provides a valuable tool for offline trajectory generation in autonomous mobile robotics, supporting energy-aware path planning under controlled simulation environments.",
+  "id": "https://openalex.org/W4410400541"
+ },
+ {
+  "title": "An Energy-Efficient Edge Ai Framework For Real-Time Object Detection in Mobile Robotics",
+  "year": 2026,
+  "type": "article",
+  "venue": "International Journal of Aquatic Research and Environmental Studies",
+  "all_venues": [
+   "International Journal of Aquatic Research and Environmental Studies"
+  ],
+  "doi": "https://doi.org/10.70102/ijares/v6s3/6-s3-792",
+  "cited": 0,
+  "oa_url": "https://injoere.com/index.php/injoere/article/download/792/573",
+  "abstract": "Mobile robots operating in dynamic environments require real-time object detection for navigation, obstacle avoidance, and autonomous decision-making. Traditional cloud-based Artificial Intelligence (AI) solutions suffer from communication latency, bandwidth limitations, and privacy concerns. Edge AI enables intelligent processing directly on embedded robotic platforms, reducing response time and improving reliability. However, limited computational resources and power constraints remain significant challenges. This research proposes an Energy-Efficient Edge AI Framework (EEEAIF) for real-time object detection in mobile robotics. The framework integrates lightweight deep learning models, adaptive model compression, dynamic voltage and frequency scaling (DVFS), and intelligent task scheduling to achieve high detection accuracy with reduced energy consumption. Experimental results demonstrate that the proposed framework achieves 95.2% detection accuracy while reducing energy consumption by 37% compared with conventional edge AI implementations. The proposed architecture provides a practical solution for autonomous robots operating in resource constrained environments.",
+  "id": "https://openalex.org/W7167034197"
+ },
+ {
+  "title": "Revolutionizing Sustainable Energy Production with Quantum Artificial Intelligence: Applications in Autonomous Robotics and Data Management",
+  "year": 2023,
+  "type": "article",
+  "venue": "Green and Low-Carbon Economy",
+  "all_venues": [
+   "Green and Low-Carbon Economy"
+  ],
+  "doi": "https://doi.org/10.47852/bonviewglce3202683",
+  "cited": 21,
+  "oa_url": "https://ojs.bonviewpress.com/index.php/GLCE/article/download/683/583",
+  "abstract": "The present commentary delineates the scope of quantum-based artificial intelligence (AI) in confronting the escalating need for eco-friendly sources of energy. Contemporary concerns regarding the detrimental impacts of conventional energy sources on the environment have led to the exploration of alternative and sustainable options. The amalgamation of quantum computing (QC) and AI is a potentially effective remedy for the existing energy crisis. The present analysis explores the theoretical underpinnings of quantum AI and its palpable ramifications in the energy realm. It highlights the capacity of quantum AI to enhance energy efficiency, reduce waste, and minimize the detrimental impact of energy production on the environment. Experimental techniques, such as solar irradiation, wind velocity, and pumped-water energy storage, were utilized to demonstrate the effectiveness of quantum AI in predicting renewable energy generation. Several information models and machine learning techniques have been examined to identify models that yield accurate predictions of renewable energy generation. The results demonstrate that quantum AI can easily perform complex quantum subatomic simulations, making it a valuable tool in the fields of computational science and molecular physics. A quantum AI-powered automated robotic system is proposed to optimize energy management. The implementation of a monitoring system that monitors energy consumption levels, mechanizes the production and distribu",
+  "id": "https://openalex.org/W4385277282"
+ },
+ {
+  "title": "A Preliminary Analysis by using FCGA for Developing Low Power Neural Network Controller Autonomous Mobile Robot Navigation",
+  "year": 2023,
+  "type": "article",
+  "venue": "International Journal of Intelligent Systems and Applications in Engineering",
+  "all_venues": [
+   "International Journal of Intelligent Systems and Applications in Engineering"
+  ],
+  "doi": null,
+  "cited": 22,
+  "oa_url": "https://ijisae.org/index.php/IJISAE/article/download/4199/2841",
+  "abstract": "The desire for autonomous robots that can plan their paths and avoid obstacles is quickly increasing. In this study, we provide a machine - learning system design for robotic systems that detects and avoids obstacles using an artificial neural forecasting models and FPGA distributive processing algorithms. On the FPGA Virtex-II pro kit, the back propagation approach is used to implement learning and prediction. A floating point based computing approach is used to increase the neural network's flexibility and accuracy. The suggested paradigm is based on the notion of re-configurability, which lowers the cost and footprint of implementation. This suggested mobile robots robot design uses pipelined architecture that enhances predicting speed and lowers forecast latency. For emulation, the Xilinx 14.3 ISE simulation is utilised. The suggested methodology for managing the autonomous robot yielded good throughput and low power consumption in Place and Route outcomes.",
+  "id": "https://openalex.org/W7216965637"
+ },
+ {
+  "title": "Meta-Conv1D Energy-Aware Path Planner for Mobile Robots in Unstructured Terrains",
+  "year": 2022,
+  "type": "conference-paper",
+  "venue": "International Conference on Robotics and Automation Engineering (ICRAE)",
+  "all_venues": [
+   "International Conference on Robotics and Automation Engineering (ICRAE)",
+   "Rare & Special e-Zone (The Hong Kong University of Science and Technology)",
+   "Research Portal (King's College London)",
+   "University of Surrey Open Research repository"
+  ],
+  "doi": "https://doi.org/10.1109/icrae56463.2022.10056177",
+  "cited": 5,
+  "oa_url": null,
+  "abstract": "Driving energy consumption plays a major role in the navigation of autonomous mobile robots in off-road scenarios. However, real-time constraints often limit the accuracy of the energy estimations, especially in scenarios where accurate wheel-terrain interactions are complex to model. In this paper, an adaptive deep meta-learning energy-aware path planner is proposed that can provide energy estimates of a mobile robot traversing complex uneven terrains with varying and unknown terrain properties. A novel feature of the method is the integration into the meta-learning framework of a 1D convolutional neural network to analyze the terrain sequentially, in the same temporal order as it would be experienced by the robot when moving, and efficiently adapt its energy estimates to the local terrain conditions based on a small number of local measurements. The performance of the method is assessed in a realistic 3D-body dynamic simulator over several typologies of deformable terrains and unstructured geometries. We provide evidence of the benefit of the proposed approach to retain 83 % r2 score of the original simulator at 0.55% of the computing time. Finally, the method is compared with alternative state-of-the-art deep learning solutions. In this way, we show indications of its improved robustness to provide more informed driving energy estimations and energy-efficient paths when navigating over challenging uneven terrains.",
+  "id": "https://openalex.org/W4323645842"
+ },
+ {
+  "title": "Smooth Control Strategies for Path-Following on Computationally Constrained Mobile Robots with Discontinuous Localization",
+  "year": 2025,
+  "type": "conference-paper",
+  "venue": "European Control Conference (ECC)",
+  "all_venues": [
+   "European Control Conference (ECC)",
+   "Lirias"
+  ],
+  "doi": "https://doi.org/10.23919/ecc65951.2025.11186965",
+  "cited": 0,
+  "oa_url": "https://lirias.kuleuven.be/retrieve/a0a1bc29-13a9-4528-9457-a882759ae5d0",
+  "abstract": "In diverse applications such as large industrial settings, automated guided vehicles (AGVs) deal with discontinuous localization feedback from optical sensors or QR code readers. These discontinuities may induce aggressive behavior in reactive controllers, which is dangerous in practical operations. Additionally, many AGVs are chosen for their low power consumption, to be used for longer operation times, which commonly reduces the computational resources of the system. This work proposes a real-time path-following algorithm based on B\u00e9zier curves to address these challenges. The proposed strategy selects third-order B\u00e9zier curve control points in a logical and structured manner to create smooth recovery trajectories as discontinuities appear. Numerical simulations and practical experiments were carried out to validate the performance of the proposed approach. A comparison with model predictive control (MPC) showcased that the B\u00e9zier-based approach achieves a similar performance in terms of control smoothness, while the computational complexity is reduced.",
+  "id": "https://openalex.org/W4415180348"
+ },
+ {
+  "title": "Meta-Conv1D Energy-Aware Path Planner for Mobile Robots in Unstructured Terrains",
+  "year": 2022,
+  "type": "preprint",
+  "venue": "TechRxiv",
+  "all_venues": [
+   "Figshare",
+   "TechRxiv"
+  ],
+  "doi": "https://doi.org/10.36227/techrxiv.19538575.v1",
+  "cited": 3,
+  "oa_url": "https://doi.org/10.36227/techrxiv.19538575.v1",
+  "abstract": "Driving energy consumption plays a major role in the navigation of autonomous mobile robots in off-road scenarios. However, real-time constraints often limit the accuracy of the energy estimations, especially in scenarios where accurate wheel-terrain interactions are complex to model. This paper reports on first results of an adaptive deep meta-learning energy-aware path planner that can provide energy estimates of a mobile robot traversing complex uneven terrains with varying and unknown terrain properties. A novel feature of the method is the integration into the meta-learning framework of a 1D convolutional neural network to analyze the terrain sequentially, in the same temporal order as it would be experienced by the robot when moving, and efficiently adapt its energy estimates to the local terrain conditions based on a small number of local measurements. The performance of the method is assessed in a 3D-body dynamic simulator over several typologies of deformable terrains and unstructured geometries. We provide evidence of the benefit of the proposed approach to retain 83% r2 score of the original simulator at 0.55% of the computing time. Finally, we compare the method with alternative state-of-the-art deep learning solutions. In this way, we show indications of its improved robustness to provide more informed energy estimations and energy-efficient paths when navigating over challenging uneven terrains.",
+  "id": "https://openalex.org/W4223414004"
+ },
+ {
+  "title": "An integrated intelligent framework for energy aware mobile robot navigation in dynamic environments",
+  "year": 2026,
+  "type": "article",
+  "venue": "Discover Applied Sciences",
+  "all_venues": [
+   "DOAJ (DOAJ: Directory of Open Access Journals)",
+   "Discover Applied Sciences"
+  ],
+  "doi": "https://doi.org/10.1007/s42452-026-08893-7",
+  "cited": 3,
+  "oa_url": "https://doi.org/10.1007/s42452-026-08893-7",
+  "abstract": "This paper presents the Intelligent Obstacle Dynamics and Path Complexity System (IODPCS), an interaction-aware, measurement-driven navigation framework for energy-efficient mobile robot navigation in complex and dynamic environments. The key novelty of the proposed approach lies in embedding interaction-aware motion regulation directly within a unified fuzzy\u2013potential-field control structure that simultaneously governs trajectory deformation and velocity adaptation. Rather than treating path planning and speed control as separate layers, IODPCS integrates obstacle dynamics, environmental complexity, and velocity-dependent energy cost within a single closed-loop decision formulation. A fuzzy logic\u2013based decision core is coupled with artificial potential field guidance to generate coordinated steering and speed commands without reliance on sequential planning or heuristic switching. An offline calibration stage initializes control parameters, followed by online feedback-driven adaptation that enables continuous refinement of navigation behavior under changing interaction conditions. The framework is validated through extensive simulation studies and real-world experiments on a wheeled mobile robot platform and is compared against conventional navigation methods under identical conditions. Experimental results demonstrate improved path tracking accuracy, smoother trajectories, faster reaction to dynamic obstacles, and up to 25% reduction in energy consumption. These results con",
+  "id": "https://openalex.org/W7162577319"
+ },
+ {
+  "title": "Meta-Conv1D Energy-Aware Path Planner for Mobile Robots in Unstructured Terrains",
+  "year": 2022,
+  "type": "preprint",
+  "venue": "TechRxiv",
+  "all_venues": [
+   "TechRxiv"
+  ],
+  "doi": "https://doi.org/10.36227/techrxiv.19538575",
+  "cited": 2,
+  "oa_url": "https://www.techrxiv.org/articles/preprint/Meta-Conv1D_Energy-Aware_Path_Planner_for_Mobile_Robots_in_Unstructured_Terrains/19538575/1/files/34725988.pdf",
+  "abstract": "Driving energy consumption plays a major role in the navigation of autonomous mobile robots in off-road scenarios. However, real-time constraints often limit the accuracy of the energy estimations, especially in scenarios where accurate wheel-terrain interactions are complex to model. This paper reports on first results of an adaptive deep meta-learning energy-aware path planner that can provide energy estimates of a mobile robot traversing complex uneven terrains with varying and unknown terrain properties. A novel feature of the method is the integration into the meta-learning framework of a 1D convolutional neural network to analyze the terrain sequentially, in the same temporal order as it would be experienced by the robot when moving, and efficiently adapt its energy estimates to the local terrain conditions based on a small number of local measurements. The performance of the method is assessed in a 3D-body dynamic simulator over several typologies of deformable terrains and unstructured geometries. We provide evidence of the benefit of the proposed approach to retain 83% r2 score of the original simulator at 0.55% of the computing time. Finally, we compare the method with alternative state-of-the-art deep learning solutions. In this way, we show indications of its improved robustness to provide more informed energy estimations and energy-efficient paths when navigating over challenging uneven terrains.",
+  "id": "https://openalex.org/W4226214869"
+ },
+ {
+  "title": "Optimal controller design for energy effective path following of car-like mobile robot",
+  "year": 2023,
+  "type": "conference-paper",
+  "venue": "AIP conference proceedings",
+  "all_venues": [
+   "AIP conference proceedings"
+  ],
+  "doi": "https://doi.org/10.1063/5.0171545",
+  "cited": 2,
+  "oa_url": null,
+  "abstract": "The Automated self-driving vehicles not only allow of improved energy saving but also better traffic flow. In particular, with the rapid technological advance of autonomous electric vehicles, technical development of energy efficient vehicle control is becoming progressively important due to the limited battery capacity and power of electric vehicles. In this study, the Model Predictive Controller (MPC) algorithm is used to solve the optimal speed profile of the electric vehicles for minimizing energy consumption in a receding horizon and derived to follow the energy efficient path plan of the mobile vehicle. Finally, computational simulation results show that the proposed controller can successfully navigate and drive toward a final destination with energy efficient manner.",
+  "id": "https://openalex.org/W4388504954"
+ },
+ {
+  "title": "Energy-Efficient Path Planning with Object Pickup for Mobile Robots on Uneven Terrain",
+  "year": 2025,
+  "type": "preprint",
+  "venue": "SSRN Electronic Journal",
+  "all_venues": [
+   "SSRN Electronic Journal"
+  ],
+  "doi": "https://doi.org/10.2139/ssrn.5862742",
+  "cited": 0,
+  "oa_url": "https://doi.org/10.2139/ssrn.5862742",
+  "abstract": "",
+  "id": "https://openalex.org/W4416998488"
+ },
+ {
+  "title": "Towards deployable autonomous robots",
+  "year": 2025,
+  "type": "dissertation",
+  "venue": "LUTPub (LUT University)",
+  "all_venues": [
+   "LUTPub (LUT University)"
+  ],
+  "doi": null,
+  "cited": 1,
+  "oa_url": null,
+  "abstract": "Autonomous robots are increasingly expected to operate in industrial yards, warehouses, offices, and outdoor and indoor work sites, where variability in terrain, lighting, weather, and human activity stresses perception, localization, mapping, planning, and control. Achieving deployability under such conditions requires methods that tolerate uncertainty, work within realistic compute/energy and hardware budgets, reduce engineering effort, and make error characteristics explicit. Guided by this perspective, the dissertation advances the algorithmic core of the autonomy stack through four contributions that collectively facilitate real-world deployment. The first study presents a systematic literature review of autonomous systems for semistructured environments, using mill yards as a representative case. The review maps technologies and sensors across perception, localization and mapping, and path planning and control; discusses feasibility and adoption strategies; highlights implementation challenges; and proposes a conceptual reference autonomy architecture for autonomous navigation and material handling. The second study develops a practical protocol for benchmarking stereo depth sensors and modelling depth errors. Results demonstrate that real-world performance diverges from manufacturer claims, with heavy-tailed error distributions that defy Gaussian assumptions. The study\u2019s approach is inexpensive, reproducible, and offers practical guidance for configuring perception mod",
+  "id": "https://openalex.org/W7112354350"
+ },
+ {
+  "title": "Energy-Efficient Path Planning with Object Pickup for Mobile Robots on Uneven Terrain",
+  "year": 2026,
+  "type": "preprint",
+  "venue": "SSRN Electronic Journal",
+  "all_venues": [
+   "SSRN Electronic Journal"
+  ],
+  "doi": "https://doi.org/10.2139/ssrn.6138927",
+  "cited": 0,
+  "oa_url": "https://doi.org/10.2139/ssrn.6138927",
+  "abstract": "",
+  "id": "https://openalex.org/W7125786585"
+ },
+ {
+  "title": "Optimization and Design of Cloud-Edge-End Collaboration Computing for Autonomous Robot Control Using 5G and Beyond",
+  "year": 2022,
+  "type": "article",
+  "venue": "Journal of Beijing Institute of Technology",
+  "all_venues": [
+   "Journal of Beijing Institute of Technology"
+  ],
+  "doi": "https://doi.org/10.15918/j.jbit1004-0579.2022.023",
+  "cited": 2,
+  "oa_url": "https://journal.hep.com.cn/jbit/EN/PDF/10.15918/j.jbit1004-0579.2022.023",
+  "abstract": "Robots have important applications in industrial production, transportation, environmental monitoring and other fields, and multi-robot collaboration is a research hotspot in recent years. Multi-robot autonomous collaborative tasks are limited by communication, and there are problems such as poor resource allocation balance, slow response of the system to dynamic changes in the environment, and limited collaborative operation capabilities. The combination of 5G and beyond communication and edge computing can effectively reduce the transmission delay of task offloading and improve task processing efficiency. First, this paper designs a robot autonomous collaborative computing architecture based on 5G and beyond and mobile edge computing(MEC). Then, the robot cooperative computing optimization problem is studied according to the task characteristics of the robot swarm. Then, a reinforcement learning task offloading scheme based on Q-learning is further proposed, so that the overall energy consumption and delay of the robot cluster can be minimized. Finally, simulation experiments demonstrate that the method has significant performance advantages.",
+  "id": "https://openalex.org/W7253034401"
+ },
+ {
+  "title": "Real-Time Instance Segmentation for Low-Cost Mobile Robot Systems Based on Computation Offloading",
+  "year": 2021,
+  "type": "conference-paper",
+  "venue": "International Conference on Communications, Computing, Cybersecurity, and Informatics (CCCI)",
+  "all_venues": [
+   "International Conference on Communications, Computing, Cybersecurity, and Informatics (CCCI)"
+  ],
+  "doi": "https://doi.org/10.1109/ccci52664.2021.9583186",
+  "cited": 1,
+  "oa_url": null,
+  "abstract": "Instance segmentation can enable mobile robots to obtain the environmental semantic information and accomplish more complex interaction with environments, such as navigation, grasping, and virtual reality. However, low-cost mobile robots have limited onboard resources, and can not afford the massive computation of instance segmentation methods. This paper proposes a real-time instance segmentation framework for mobile robot systems based on computation offloading, which offloads part of computation of the instance segmentation network to the cloud, and leverages the powerful computation resources and sufficient memories on the cloud platform to accelerate the network. First, we formulate the instance segmentation network as the directed acyclic graph, and present its time cost model and energy consumption model. Then, a computation offloading strategy is proposed to reduce the time cost of the whole instance segmentation and the energy consumption on the mobile robot. Our framework has been verified on the representative one-stage method, Yolact, and two-stage method, Mask R-CNN. The results show that our framework can accelerate the execution of instance segmentation network on mobile robots, and achieve the speed of around one second per frame.",
+  "id": "https://openalex.org/W3209546500"
+ },
+ {
+  "title": "Design and Implementation of FPGA Based Energy-Efficient Artificial Intelligence Processor for Autonomous Mobile Robot",
+  "year": 2025,
+  "type": "book-chapter",
+  "venue": "Advances in computer science research",
+  "all_venues": [
+   "Advances in computer science research"
+  ],
+  "doi": "https://doi.org/10.2991/978-94-6463-858-5_191",
+  "cited": 0,
+  "oa_url": "https://www.atlantis-press.com/article/126017459.pdf",
+  "abstract": "Autonomous mobile robots (AMRs) require efficient real-time processing capabilities to navigate dynamic environments. Traditional processors often face challenges in meeting the power and performance demands of AI-based decision-making. This paper presents the design and implementation of an FPGA-based energy-efficient artificial intelligence (AI) processor tailored for AMRs. The proposed architecture leverages FPGA parallelism and custom AI acceleration to optimize computational efficiency while minimizing power consumption. A hardware-software co-design approach is employed to enhance performance in tasks such as object recognition, path planning, and sensor fusion. Experimental results demonstrate significant improvements in energy efficiency and processing speed compared to conventional embedded AI solutions. This work provides a scalable and low-power AI processing framework suitable for next-generation autonomous mobile robots.",
+  "id": "https://openalex.org/W4415763801"
+ },
+ {
+  "title": "System-Level Performance Metrics Sensitivity of an Electrified Heavy-Duty Mobile Manipulator",
+  "year": 2024,
+  "type": "conference-paper",
+  "venue": "IEEE Vehicular Technology Conference",
+  "all_venues": [
+   "IEEE Vehicular Technology Conference",
+   "arXiv"
+  ],
+  "doi": "https://doi.org/10.1109/vtc2024-fall63153.2024.10757845",
+  "cited": 6,
+  "oa_url": "https://arxiv.org/pdf/2409.16186",
+  "abstract": "The shift to electric and hybrid powertrains in vehicular systems has propelled advancements in mobile robotics and autonomous vehicles. This paper examines the sensitivity of key performance metrics in a electrified heavy-duty mobile manipulator (HDMM) driven by electromechanical linear actuators (EMLAs) powered by permanent magnet synchronous motors (PMSMs). The study evaluates power delivery, force dynamics, energy consumption, and overall efficiency of the actuation mechanisms. By computing partial derivatives (PD) with respect to the payload mass at the tool center point (TCP), it provides insights into these factors under various loading conditions. This research aids in the appropriate choice or design of EMLAs for HDMM electrification, addressing actuation mechanism selection challenge in vehicular system with mounted manipulator and determines the necessary battery capacity requirements.",
+  "id": "https://openalex.org/W4406267150"
+ },
+ {
+  "title": "Energy-aware mobile robotics: Modeling paradigms, motion planning approaches and control strategies",
+  "year": 2026,
+  "type": "review",
+  "venue": "Renewable and Sustainable Energy Reviews",
+  "all_venues": [
+   "Renewable and Sustainable Energy Reviews"
+  ],
+  "doi": "https://doi.org/10.1016/j.rser.2026.117584",
+  "cited": 0,
+  "oa_url": null,
+  "abstract": "",
+  "id": "https://openalex.org/W7221598348"
+ },
+ {
+  "title": "Multi-modal Perception and Edge Computing Collaborative Optimization for Mobile Robots: Current Status, Challenges, and Prospects",
+  "year": 2025,
+  "type": "conference-paper",
+  "venue": "International Conference on Cyber Security and Information Engineering (ICCSIE)",
+  "all_venues": [
+   "International Conference on Cyber Security and Information Engineering (ICCSIE)"
+  ],
+  "doi": "https://doi.org/10.1109/iccsie65832.2025.00112",
+  "cited": 0,
+  "oa_url": null,
+  "abstract": "Navigation technology, as a research hotspot in the field of mobile robots, has a crucial impact on the overall performance of mobile robots. Multimodal perception is currently the main perception method for mobile robot navigation systems. At present, the research on multimodal navigation technology generally has one-sidedness and limitations in aspects such as navigation accuracy, response time, and system energy consumption. This paper proposes a \"device-edge-cloud\" theoretical model for the collaborative application of multimodal perception and edge computing. Based on this model, the current research hotspots are analyzed. A multi-objective collaborative optimization strategy for robot navigation based on reinforcement learning is discussed and proposed. A multi-objective collaborative optimization evaluation system based on navigation accuracy, real-time performance, and navigation energy consumption is also proposed. Finally, through empirical analysis of application scenarios such as industrial automation, household service robots, and unmanned driving, the effectiveness of this strategy in collaboratively optimizing navigation accuracy, real-time response, and energy-efficiency ratio was verified. The challenges faced by mobile robot autonomous navigation technology in aspects such as heterogeneous device compatibility, information security, and privacy protection were discussed. Finally, the application prospects of new technologies such as federated learning, neuro",
+  "id": "https://openalex.org/W7127896200"
+ },
+ {
+  "title": "Single-Rate Energy-Aware Motion Control for Solar-Assisted Mobile Robots in Agricultural Environments",
+  "year": 2025,
+  "type": "conference-paper",
+  "venue": null,
+  "all_venues": [],
+  "doi": "https://doi.org/10.1109/gess67704.2025.11297185",
+  "cited": 0,
+  "oa_url": null,
+  "abstract": "Achieving sustainable autonomy in agricultural robotics requires motion control strategies that are both energy-efficient and computationally lightweight. Solar energy harvesting offers a viable solution, but many existing approaches depend on adaptive-rate sensing or predictive forecasting, which are unsuitable for real-time embedded deployment. This paper introduces a novel single-rate energy-aware motion control framework for solar-assisted field robots operating under strict power and processing constraints. The proposed controller runs at a fixed 5 Hz frequency, leveraging local solar irradiance, terrain energy cost maps, and battery SoC to guide motion decisions. Simulation results show that the controller reduces energy consumption by up to 31.6% (5.2 J/m vs. 7.6 J/m), achieves a 63% final battery SoC (vs. 40\u201350% in baselines), and completes 96.5% of the task area (vs. 72.8\u201390.1% for non-adaptive strategies). Additionally, the method degrades gracefully under variable sunlight and terrain roughness, maintaining robust performance without relying on forecasting or adaptive sampling. These findings confirm the framework\u2019s suitability for low-power, solar-reliant mobile robots in agricultural environments.",
+  "id": "https://openalex.org/W7116974547"
+ },
+ {
+  "title": "Analysis of Energy Efficiency of Mobile Robotic Platforms and Unmanned Aerial Vehicles in Hybrid Networks",
+  "year": 2025,
+  "type": "article",
+  "venue": "Visnyk of Vinnytsia Politechnical Institute",
+  "all_venues": [
+   "Repository of Vinnytsia National Technical University (Vinnytsia National Technical University)",
+   "Visnyk of Vinnytsia Politechnical Institute"
+  ],
+  "doi": "https://doi.org/10.31649/1997-9266-2025-183-6-78-82",
+  "cited": 0,
+  "oa_url": "https://doi.org/10.31649/1997-9266-2025-183-6-78-82",
+  "abstract": "The paper provides a comparative analysis of the energy efficiency, functional autonomy and communication stability of mobile robotic ground platforms (UGVs) as part of hybrid telecommunications systems. The main focus is on studying the potential of UGVs as a basis for building energy-optimised and reliable next-generation networks capable of providing continuous data exchange, energy management system support and information monitoring in complex environments in both military and peacetime. Particular emphasis is placed on comparing the energy balance of ground platforms with unmanned aerial vehicles (UAVs) in order to determine the advantages of ground systems in terms of autonomous operation duration, signal stability and the possibility of using powerful antenna modules. It has been established that UGVs are characterised by low energy losses, as they do not require expenditure on maintaining altitude or stabilising their position in the air. This allows for more efficient distribution of energy resources between the motion, communication and computing systems. Due to their stable base and lack of weight restrictions, mobile ground platforms can integrate large antennas, solar panels, and energy-saving elements, this significantly increases their autonomy. The application of intelligent methods of adaptive energy consumption control using deep learning algorithms is considered. Such methods allow predicting load changes, regulating energy distribution between modules and",
+  "id": "https://openalex.org/W7128294330"
+ }
+]

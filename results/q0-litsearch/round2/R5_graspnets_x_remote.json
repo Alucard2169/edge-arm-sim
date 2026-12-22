@@ -1,0 +1,523 @@
+[
+ {
+  "id": "https://openalex.org/W2600030077",
+  "title": "Dex-Net 2.0: Deep Learning to Plan Robust Grasps with Synthetic Point Clouds and Analytic Grasp Metrics",
+  "year": 2017,
+  "type": "conference-paper",
+  "venue": "Robotics: Science and Systems",
+  "all_venues": [
+   "HAL",
+   "Robotics: Science and Systems",
+   "arXiv"
+  ],
+  "doi": "https://doi.org/10.15607/rss.2017.xiii.058",
+  "cited": 1720,
+  "abstract": "To reduce data collection time for deep learning of robust robotic grasp plans, we explore training from a synthetic dataset of 6.7 million point clouds, grasps, and analytic grasp metrics generated from thousands of 3D models from Dex-Net 1.0 in randomized poses on a table. We use the resulting dataset, Dex-Net 2.0, to train a Grasp Quality Convolutional Neural Network (GQ-CNN) model that rapidly predicts the probability of success of grasps from depth images, where grasps are specified as the planar position, angle, and depth of a gripper relative to an RGB-D sensor. Experiments with over 1,000 trials on an ABB YuMi comparing grasp planning methods on singulated objects suggest that a GQ-CNN trained with only synthetic data from Dex-Net 2.0 can be used to plan grasps in 0.8s with a success rate of 93% on eight known objects with adversarial geometry and is 3\u00d7 faster than registering point clouds to a precomputed dataset of objects and indexing grasps. The Dex-Net 2.0 grasp planner also has the highest success rate on a dataset of 10 novel rigid objects and achieves 99% precision (one false positive out of 69 grasps classified as robust) on a dataset of 40 novel household objects, some of which are articulated or deformable. Code, datasets, videos, and supplementary material are available at http://berkeleyautomation.github.io/dex-net."
+ },
+ {
+  "id": "https://openalex.org/W3150774829",
+  "title": "Contact-GraspNet: Efficient 6-DoF Grasp Generation in Cluttered Scenes",
+  "year": 2021,
+  "type": "conference-paper",
+  "venue": "Proceedings - IEEE International Conference on Robotics and Automation/Proceedings",
+  "all_venues": [
+   "Proceedings - IEEE International Conference on Robotics and Automation/Proceedings",
+   "arXiv",
+   "elib (German Aerospace Center)"
+  ],
+  "doi": "https://doi.org/10.1109/icra48506.2021.9561877",
+  "cited": 739,
+  "abstract": "Grasping unseen objects in unconstrained, cluttered environments is an essential skill for autonomous robotic manipulation. Despite recent progress in full 6-DoF grasp learning, existing approaches often consist of complex sequential pipelines that possess several potential failure points and run-times unsuitable for closed-loop grasping. Therefore, we propose an end-to-end network that efficiently generates a distribution of 6-DoF parallel-jaw grasps directly from a depth recording of a scene. Our novel grasp representation treats 3D points of the recorded point cloud as potential grasp contacts. By rooting the full 6-DoF grasp pose and width in the observed point cloud, we can reduce the dimensionality of our grasp representation to 4-DoF which greatly facilitates the learning process. Our class-agnostic approach is trained on 17 million simulated grasps and generalizes well to real world sensor data. In a robotic grasping study of unseen objects in structured clutter we achieve over 90% success rate, cutting the failure rate in half compared to a recent state-of-the-art method. Video of the real world experiments and code are available at https://research.nvidia.com/publication/2021-03_Contact-GraspNet%3A--Efficient."
+ },
+ {
+  "id": "https://openalex.org/W2964239605",
+  "title": "Dex-Net 3.0: Computing Robust Vacuum Suction Grasp Targets in Point Clouds Using a New Analytic Model and Deep Learning",
+  "year": 2018,
+  "type": "conference-paper",
+  "venue": "Proceedings - IEEE International Conference on Robotics and Automation/Proceedings",
+  "all_venues": [
+   "Proceedings - IEEE International Conference on Robotics and Automation/Proceedings",
+   "arXiv"
+  ],
+  "doi": "https://doi.org/10.1109/icra.2018.8460887",
+  "cited": 445,
+  "abstract": "Vacuum-based end effectors are widely used in industry and are often preferred over parallel-jaw and multifinger grippers due to their ability to lift objects with a single point of contact. Suction grasp planners often target planar surfaces on point clouds near the estimated centroid of an object. In this paper, we propose a compliant suction contact model that computes the quality of the seal between the suction cup and local target surface and a measure of the ability of the suction grasp to resist an external gravity wrench. To characterize grasps, we estimate robustness to perturbations in end-effector and object pose, material properties, and external wrenches. We analyze grasps across 1,500 3D object models to generate Dex-Net 3.0, a dataset of 2.8 million point clouds, suction grasps, and grasp robustness labels. We use Dex-Net 3.0 to train a Grasp Quality Convolutional Neural Network (GQ-CNN) to classify robust suction targets in point clouds containing a single object. We evaluate the resulting system in 350 physical trials on an ABB YuMi fitted with a pneumatic suction gripper. When evaluated on novel objects that we categorize as Basic (prismatic or cylindrical), Typical (more complex geometry), and Adversarial (with few available suction-grasp points) Dex-Net 3.0 achieves success rates of 98%, 82%, and 58% respectively, improving to 81% in the latter case when the training set includes only adversarial objects. Code, datasets, and supplemental material can be found at http://berkeleyautomation.github.io/dex-net."
+ },
+ {
+  "id": "https://openalex.org/W2903746796",
+  "title": "Dex-Net as a Service (DNaaS): A Cloud-Based Robust Robot Grasp Planning System",
+  "year": 2018,
+  "type": "conference-paper",
+  "venue": "IEEE International Conference on Automation Science and Engineering (CASE)",
+  "all_venues": [
+   "IEEE International Conference on Automation Science and Engineering (CASE)"
+  ],
+  "doi": "https://doi.org/10.1109/coase.2018.8560447",
+  "cited": 24,
+  "abstract": "Accessing software resources via the Cloud has become increasingly popular as a means to configure and manage automation systems with reduced infrastructure overhead. Dex-Net as a Service (DNaaS) is a cloud-based grasp planning system for parallel-jaw grippers that provides a graphical user interface and API access to Dex-Net 1.0, a robust grasp planning system based on wrench mechanics and stochastic sampling. DNaaS allows anyone online to compute parallel-jaw grasps on triangular meshes and visualize the results. This paper presents system architecture, examples of generated grasps, and timing data for DNaaS. DNaaS takes under 75 seconds on average to process grasp requests. DNaaS is available at http://automation.berkeley.edu/dex-net."
+ },
+ {
+  "id": "https://openalex.org/W2414685554",
+  "title": "Dex-Net 1.0: A cloud-based network of 3D objects for robust grasp planning using a Multi-Armed Bandit model with correlated rewards",
+  "year": 2016,
+  "type": "conference-paper",
+  "venue": "Proceedings - IEEE International Conference on Robotics and Automation/Proceedings",
+  "all_venues": [
+   "Proceedings - IEEE International Conference on Robotics and Automation/Proceedings"
+  ],
+  "doi": "https://doi.org/10.1109/icra.2016.7487342",
+  "cited": 445,
+  "abstract": "This paper presents the Dexterity Network (Dex-Net) 1.0, a dataset of 3D object models and a sampling-based planning algorithm to explore how Cloud Robotics can be used for robust grasp planning. The algorithm uses a Multi- Armed Bandit model with correlated rewards to leverage prior grasps and 3D object models in a growing dataset that currently includes over 10,000 unique 3D object models and 2.5 million parallel-jaw grasps. Each grasp includes an estimate of the probability of force closure under uncertainty in object and gripper pose and friction. Dex-Net 1.0 uses Multi-View Convolutional Neural Networks (MV-CNNs), a new deep learning method for 3D object classification, to provide a similarity metric between objects, and the Google Cloud Platform to simultaneously run up to 1,500 virtual cores, reducing experiment runtime by up to three orders of magnitude. Experiments suggest that correlated bandit techniques can use a cloud-based network of object models to significantly reduce the number of samples required for robust grasp planning. We report on system sensitivity to variations in similarity metrics and in uncertainty in pose and friction. Code and updated information is available at http://berkeleyautomation.github.io/dex-net/."
+ },
+ {
+  "id": "https://openalex.org/W3090727760",
+  "title": "Dex-Net AR: Distributed Deep Grasp Planning Using a Commodity Cellphone and Augmented Reality App",
+  "year": 2020,
+  "type": "conference-paper",
+  "venue": "Proceedings - IEEE International Conference on Robotics and Automation/Proceedings",
+  "all_venues": [
+   "Proceedings - IEEE International Conference on Robotics and Automation/Proceedings"
+  ],
+  "doi": "https://doi.org/10.1109/icra40945.2020.9197247",
+  "cited": 23,
+  "abstract": "Consumer demand for augmented reality (AR) in mobile phone applications, such as the Apple ARKit. Such applications have potential to expand access to robot grasp planning systems such as Dex-Net. AR apps use structure from motion methods to compute a point cloud from a sequence of RGB images taken by the camera as it is moved around an object. However, the resulting point clouds are often noisy due to estimation errors. We present a distributed pipeline, Dex-Net AR, that allows point clouds to be uploaded to a server in our lab, cleaned, and evaluated by Dex-Net grasp planner to generate a grasp axis that is returned and displayed as an overlay on the object. We implement Dex-Net AR using the iPhone and ARKit and compare results with those generated with high-performance depth sensors. The success rates with AR on harder adversarial objects are higher than traditional depth images. The server URL is https://sites.google.com/berkeley.edu/dex-net-ar/home."
+ },
+ {
+  "id": "https://openalex.org/W3119631062",
+  "title": "A Cloud-based Network of 3D Objects for Robust Grasp Planning",
+  "year": 2020,
+  "type": "conference-paper",
+  "venue": "International Conference on Control, Robotics and Intelligent System (CCRIS)",
+  "all_venues": [
+   "International Conference on Control, Robotics and Intelligent System (CCRIS)"
+  ],
+  "doi": "https://doi.org/10.1145/3437802.3437820",
+  "cited": 2,
+  "abstract": "Recent developments in the field of robot grasping have shown great improvements in the grasp success rates when dealing with unknown objects. In this work we improve on one of the most promising approaches, the Grasp Quality Convolutional Neural Network (GQ-CNN) trained on the DexNet 2.0 dataset. We propose a new GG-CNN architecture for DexNet, provide a new way for dataset generation for the GG-CNN and describe practical improvements that increase the model validation accuracy and other performance aspects of the whole system"
+ },
+ {
+  "id": "https://openalex.org/W2550075696",
+  "title": "Privacy-preserving Grasp Planning in the Cloud",
+  "year": 2016,
+  "type": "conference-paper",
+  "venue": "IEEE International Conference on Automation Science and Engineering (CASE)",
+  "all_venues": [
+   "IEEE International Conference on Automation Science and Engineering (CASE)"
+  ],
+  "doi": "https://doi.org/10.1109/coase.2016.7743442",
+  "cited": 12,
+  "abstract": "To support industrial automation, systems such as GraspIt! and Dex-Net 1.0 provide \u201cGrasp Planning as a Service\u201d (GPaaS). To assist manufacturers setting up automated assembly lines, users can send part geometry via the Internet to the service and receive a ranked set of robust grasp configurations. As industrial users may be reluctant to share proprietary details of product geometry with outside parties, this paper proposes a privacy-preserving approach awhere a masked version of the part boundary is uploaded, allowing proprietary aspects of the part geometry to remain confidential. One challenge is the tradeoff between grasp coverage and privacy: balancing the desire for a rich set of alternative grasps based on analysis of graspable surfaces (coverage) against the desire for privacy. We introduce a grasp coverage metric based on dispersion from motion planning, and plot its relationship with privacy (the fraction of the object surface that is masked). We implement the algorithm using Dex-Net 1.0 and present case studies of the privacy-coverage tradeoff on a set of 23 industrial parts. Results suggest that masking the part using the convex hull of the proprietary zone can provide grasp coverage with minor distortion to the object similarity metric used to accelerate grasp planning in Dex-Net 1.0. Code, data, and additional information can be found at http://berkeleyautomation.io/privacy_preserving_grasping."
+ },
+ {
+  "id": "https://openalex.org/W2738565731",
+  "title": "A cloud robot system using the dexterity network and berkeley robotics and automation as a service (Brass)",
+  "year": 2017,
+  "type": "conference-paper",
+  "venue": "Proceedings - IEEE International Conference on Robotics and Automation/Proceedings",
+  "all_venues": [
+   "Proceedings - IEEE International Conference on Robotics and Automation/Proceedings"
+  ],
+  "doi": "https://doi.org/10.1109/icra.2017.7989192",
+  "cited": 35,
+  "abstract": "In support of Cloud Robotics, Robotics and Automation as a Service (RAaaS) frameworks have the potential to reduce the complexity of software development, simplify software installation and maintenance, and facilitate data sharing for machine learning. In this proof-of-concept paper, we describe Berkeley Robotics and Automation as a Service (Brass), a RAaaS prototype that allows robots to access a remote server that hosts a robust grasp-planning system (Dex-Net 1.0) that maintains data on hundreds of candidate grasps on thousands of 3D object meshes and uses perturbation sampling to estimate and update a stochastic robustness metric for each grasp. Results suggest that such a system can increase grasp reliability over naive locally-computed grasping strategies with network latencies of 30 and 200 msec for servers 500 and 6000 miles away, respectively. We also study how the system can use execution reports from robots in the field to update grasp recommendations over time."
+ },
+ {
+  "id": "https://openalex.org/W7235155540",
+  "title": "Correcting Persistent Failures in Point-Cloud Grasping Policies using Human Demonstrations in Virtual Reality",
+  "year": 2026,
+  "type": "preprint",
+  "venue": "arXiv",
+  "all_venues": [
+   "arXiv"
+  ],
+  "doi": "https://doi.org/10.48550/arxiv.2611.18919",
+  "cited": 1,
+  "abstract": "Robots in homes, warehouses and farms must pick up objects they have never seen, usually without a 3D model or a category label. A grasping policy that works directly on the point cloud from a depth sensor needs only the geometry the robot observes, so it applies to any new object. Offline grasp generators such as Contact-GraspNet work this way, but they rank grasps by learned plausibility rather than by whether the grasp actually lifts the object. Reinforcement learning (RL) can optimize for that directly and make a point-cloud grasping policy much better on average, yet it leaves specific grasps persistently unsolved. We present a human-in-the-loop failure loop that targets those grasps: situations an RL policy keeps failing are mined automatically, sent to a virtual-reality application where a person picks the object up with their own hands, and returned to training as two grasp points. The person contributes only where to grasp; the robot chooses its own approach. In simulation, RL raises success on unseen objects from 55% with Contact-GraspNet to 83%. Adding 58 human demonstrations nearly doubles success on the hard cases RL kept failing, from 24% to 45%, and recovers performance that RL alone loses on similar cases that were never demonstrated, without reducing success on unseen objects."
+ },
+ {
+  "id": "https://openalex.org/W7226030911",
+  "title": "ShapeVNAttN: Self-Supervised Pose Canonicalization for Arbitrary-Pose Point Cloud Completion",
+  "year": 2026,
+  "type": "article",
+  "venue": "IEEE Robotics and Automation Letters",
+  "all_venues": [
+   "IEEE Robotics and Automation Letters"
+  ],
+  "doi": "https://doi.org/10.1109/lra.2026.3753870",
+  "cited": 0,
+  "abstract": "Single-view point cloud completion in robotic scenes is challenging because partial observations, occlusions, and unknown object poses can degrade downstream 6-DoF grasp planning. This paper proposes ShapeVNAttN, a self-supervised arbitrary-pose completion framework that learns a task-driven canonical space without pose annotations. The core idea is to decouple pose reasoning from shape reconstruction: equivariant vector-neuron attention estimates a latent canonical-to-input transformation, while scalar attention features reconstruct fine-grained geometry in the aligned canonical space. Rotation-invariant Gram-structure cues are further introduced to stabilize the pose-aligned shape representation without discarding local details. A coarse-to-fine decoder then generates the complete object geometry, which is transformed back to the input pose for supervision and grasp planning. Experiments on PCN and the self-constructed TABLE30 tabletop object dataset show improved completion accuracy under arbitrary rotations. In tabletop single-object real-robot experiments, integrating ShapeVNAttN with Contact-GraspNet increases the average grasping success rate from 29.3% to 82.1%. These results suggest that pose-aware completion provides more reliable object geometry for 6-DoF grasp generation under partial single-view observations."
+ },
+ {
+  "id": "https://openalex.org/W3202885516",
+  "title": "FogROS: An Adaptive Framework for Automating Fog Robotics Deployment",
+  "year": 2021,
+  "type": "conference-paper",
+  "venue": "IEEE International Conference on Automation Science and Engineering (CASE)",
+  "all_venues": [
+   "IEEE International Conference on Automation Science and Engineering (CASE)",
+   "arXiv"
+  ],
+  "doi": "https://doi.org/10.1109/case49439.2021.9551628",
+  "cited": 69,
+  "abstract": "As many robot automation applications increasingly rely on multi-core processing or deep-learning models, cloud computing is becoming an attractive and economically viable resource for systems that do not contain high computing power onboard. Despite its immense computing capacity, it is often underused by the robotics and automation community due to lack of expertise in cloud computing and cloud-based infrastructure. Fog Robotics balances computing and data between cloud edge devices. We propose a software framework, FogROS, as an extension of the Robot Operating System (ROS), the defacto standard for creating robot automation applications and components. It allows researchers to deploy components of their software to the cloud with minimal effort, and correspondingly gain access to additional computing cores, GPUs, FPGAs, and TPUs, as well as predeployed software made available by other researchers. FogROS allows a researcher to specify which components of their software will be deployed to the cloud and to what type of computing hardware. We evaluate FogROS on 3 examples: (1) simultaneous localization and mapping (ORB-SLAM2), (2) Dexterity Network (Dex-Net) GPU-based grasp planning, and (3) multi-core motion planning using a 96-core cloud-based server. In all three examples, a component is deployed to the cloud and accelerated with a small change in system launch configuration, while incurring additional latency of 1.2 s, 0.6 s, and 0.5 s due to network communication, the computation speed is improved by 2.6\u00d7, 6.0\u00d7 and 34.2\u00d7, respectively. Code, videos, and supplementary material can be found at https://github.com/BerkeleyAutomation/FogROS."
+ },
+ {
+  "id": "https://openalex.org/W2903364556",
+  "title": "Efficient Policy Learning for Robust Robot Grasping",
+  "year": 2018,
+  "type": "report",
+  "venue": "UC Berkeley",
+  "all_venues": [
+   "UC Berkeley",
+   "eScholarship (California Digital Library)"
+  ],
+  "doi": null,
+  "cited": 2,
+  "abstract": "While humans can grasp and manipulate novel objects with ease, rapid and reliable robot grasping of a wide variety of objects is highly challenging due to sensor noise, partial observability, imprecise control, and hardware limitations. Analytic approaches to robot grasping use models from physics to predict grasp success but require precise knowledge of the robot and objects in the environment, making them well-suited for controlled industrial applications but difficult to scale to many objects. On the other hand, deep neural networks trained on large datasets of grasps labeled with empirical successes and failures can rapidly plan grasps across a diverse set of objects, but data collection is tedious, robot-specific, and prone to mislabeling. To improve the efficiency of learning deep grasping policies, we propose a hybrid method to automate dataset collection by generating millions of synthetic 3D point clouds, robot grasps, and success metrics using analytic models of contact, collision geometry, and image formation. We present the Dexterity-Network (Dex-Net), a framework for generating training datasets by analyzing mechanical models of contact forces and torques under stochastic perturbations across thousands of 3D object CAD models. We describe dataset generation models for training policies to lift and transport novel objects from a tabletop or cluttered bin using a 3D depth sensor and a parallel-jaw (two-finger) or suction cup gripper. To study the effects of learning from massive amounts of training data, we generate datasets containing millions of training examples using distributed Cloud computing, simulations, and parallel GPU processing. We use these datasets to train robust grasping policies based on Grasp Quality Convolutional Neural Networks (GQ-CNNs) that take as input a depth image and a candidate grasp with up to five degrees of freedom and predict the probability of grasp success on an object in the image. To transfer from simulation to reality,"
+ },
+ {
+  "id": "https://openalex.org/W3206919598",
+  "title": "Research on Robot Classifiable Grasp Detection Method Based on Convolutional Neural Network",
+  "year": 2021,
+  "type": "conference-paper",
+  "venue": "Lecture notes in computer science",
+  "all_venues": [
+   "Lecture notes in computer science"
+  ],
+  "doi": "https://doi.org/10.1007/978-3-030-89134-3_64",
+  "cited": 2,
+  "abstract": ""
+ },
+ {
+  "id": "https://openalex.org/W3091857413",
+  "title": "Robust Task-Based Grasping as a Service",
+  "year": 2020,
+  "type": "conference-paper",
+  "venue": "IEEE International Conference on Automation Science and Engineering (CASE)",
+  "all_venues": [
+   "IEEE International Conference on Automation Science and Engineering (CASE)"
+  ],
+  "doi": "https://doi.org/10.1109/case48305.2020.9216952",
+  "cited": 9,
+  "abstract": "Robot grasping for automation must be robust to the inherent uncertainty in perception, control, and physical properties such as friction. Computing robust grasp points on a given object is even more challenging when there are constraints due to a task intended to be performed with the object, for example in assembly, packing, and/or tool use. To compute grasps that robustly achieve task requirements, we designed an intuitive user interface that takes an object mesh as input and displays it, allowing non-specialists to indicate \u201cstay-out\u201d zones by painting facets of the mesh and to indicate desired forces and torques by drawing vectors. The interface then sends this specification to our server which computes resulting grasps and send them back to the client where the resulting parallel-jaw grasp axes are displayed color-coded by robustness. We implemented this interface in the cloud-based \u201cDex-Net as a Service-Task (DNaaS-Task)\u201d system that runs on any browser and reports examples. The system is available at: https://dex-net.app"
+ },
+ {
+  "id": "https://openalex.org/W4407774879",
+  "title": "Vision-based intelligent robot grasping using sparse neural network",
+  "year": 2025,
+  "type": "article",
+  "venue": "International Journal of Intelligent Robotics and Applications",
+  "all_venues": [
+   "International Journal of Intelligent Robotics and Applications",
+   "arXiv"
+  ],
+  "doi": "https://doi.org/10.1007/s41315-025-00428-4",
+  "cited": 4,
+  "abstract": ""
+ },
+ {
+  "id": "https://openalex.org/W7202170431",
+  "title": "RoboSeg: Online Part-Level Semantic Reconstruction for Robotic Manipulation via a Single Eye-in-Hand Camera",
+  "year": 2026,
+  "type": "preprint",
+  "venue": "arXiv",
+  "all_venues": [
+   "arXiv"
+  ],
+  "doi": "https://doi.org/10.48550/arxiv.2608.09778",
+  "cited": 0,
+  "abstract": "Robotic manipulation requires perception systemsthat identify actionable parts such as handles, rims, triggers,and tool tips, not merely object categories or point clouds. This paper presents RoboSeg, a part-level semantic reconstructionsystem that links vision-language model (VLM) functional-partdiscovery, asynchronous online RGB-D semantic reconstruc-tion, and task-oriented grasp generation without requiring CAD models or pre-scanned meshes. RoboSeg queries a VLM onthe initial RGB observation to obtain compact functional part prompts, then scans with two asynchronous streams: a high-frequency geometry thread for RGB-D odometry and truncated signed distance function (TSDF) fusion, and a keyframe-triggered semantic thread for SAM3 part masks. Projectedmasks are fused by voxel-level temporal voting into a persistentpart-labeled point cloud; RoboSeg uses this map to assign AnyGrasp 6-DoF candidates to semantic parts and select grasps consistent with the task-relevant part label. RoboSeg reaches 83.4% mean part intersection-over-union (mIoU) over manually labeled objects; in a 24-trial physical pilot across fourobjects and eight tasks, the selected grasp contacts the requestedpart in all trials and achieves 21/24 combined task successes. These results characterize RoboSeg as a semantic indexing layerfor task-conditioned manipulation, with AnyGrasp retained asthe proposal generator."
+ },
+ {
+  "id": "https://openalex.org/W7214714293",
+  "title": "Material-Aware First-Grasp Target Preselection for Mixed Rigid-Deformable Technical-Waste Mock-Ups",
+  "year": 2026,
+  "type": "article",
+  "venue": "Machines",
+  "all_venues": [
+   "DOAJ (DOAJ: Directory of Open Access Journals)",
+   "Machines"
+  ],
+  "doi": "https://doi.org/10.3390/machines14101116",
+  "cited": 0,
+  "abstract": "Robotic sorting of mixed rigid\u2013deformable technical waste requires the selection of a graspable first target while minimizing disturbance to surrounding objects. This paper proposes a lightweight material-conditioned target-preselection method for cluttered RGB-D scenes. Object instances are detected using YOLO26n and segmented using SAM2-B, while their material categories are predicted using DPB-CNN. Depth-consistency filtering is subsequently applied to refine the candidate masks. Each candidate is evaluated according to geometric accessibility and local overlap, while visually inferred rigid-over-deformable relations are used to penalize or exclude deformable objects constrained by rigid-like objects. AnyGrasp generates a 6-DoF grasp pose using dense target points together with a downsampled workspace cloud retained for collision checking. Experiments were conducted on a UR5 platform using 40 predefined layouts covering four representative rigid\u2013deformable interaction patterns, with three trials per method for each layout. The proposed method achieved a target selection accuracy (TSA) of 86.7%, a first-grasp success rate (FSR) of 80.8%, and a severe-disturbance rates (SDR) of 8.3%. After Holm correction, TSA was significantly higher than for both baselines, and SDR was significantly lower than for Native-AnyGrasp. The observed FSR improvements did not reach the corrected significance threshold. These results support improved first-grasp decision-making and reduced disturbance relative to Native-AnyGrasp in the evaluated technical-waste mock-up scenarios."
+ },
+ {
+  "id": "https://openalex.org/W2914944935",
+  "title": "On-Policy Dataset Synthesis for Learning Robot Grasping Policies Using Fully Convolutional Deep Networks",
+  "year": 2019,
+  "type": "article",
+  "venue": "IEEE Robotics and Automation Letters",
+  "all_venues": [
+   "IEEE Robotics and Automation Letters"
+  ],
+  "doi": "https://doi.org/10.1109/lra.2019.2895878",
+  "cited": 145,
+  "abstract": "Rapid and reliable robot grasping for a diverse set of objects has applications from warehouse automation to home decluttering. One promising approach is to learn deep policies from synthetic training datasets of point clouds, grasps, and rewards sampled using analytic models with stochastic noise models for domain randomization. In this letter, we explore how the distribution of synthetic training examples affects the rate and reliability of the learned robot policy. We propose a synthetic data sampling distribution that combines grasps sampled from the policy action set with guiding samples from a robust grasping supervisor that has full state knowledge. We use this to train a robot policy based on a fully convolutional network architecture that evaluates millions of grasp candidates in 4-DOF (3-D position and planar orientation). Physical robot experiments suggest that a policy based on fully convolutional grasp quality CNNs (FC-GQ-CNNs) can plan grasps in 0.625 s, considering 5000x more grasps than our prior policy based on iterative grasp sampling and evaluation. This computational efficiency improves rate and reliability, achieving 296 mean picks per hour (MPPH) compared to 250 MPPH for iterative policies. Sensitivity experiments explore the effect of supervisor guidance level and granularity of the policy action space. Code, datasets, videos, and supplementary material can be found at http://berkeleyautomation.github.io/fcgqcnn."
+ },
+ {
+  "id": "https://openalex.org/W4383108909",
+  "title": "Real-Time Generative Grasping with Spatio-temporal Sparse Convolution",
+  "year": 2023,
+  "type": "conference-paper",
+  "venue": "Proceedings - IEEE International Conference on Robotics and Automation/Proceedings",
+  "all_venues": [
+   "Proceedings - IEEE International Conference on Robotics and Automation/Proceedings"
+  ],
+  "doi": "https://doi.org/10.1109/icra48891.2023.10161529",
+  "cited": 9,
+  "abstract": "Robots performing mobile manipulation in unstructured environments must identify grasp affordances quickly and with robustness to perception noise. Yet in domains such as underwater manipulation, where perception noise is severe, computation is constrained, and the environment is dynamic, existing techniques fail. They are too computationally demanding, or too sensitive to noise to allow for closed loop grasping or dynamic replanning, or do not consider 6-DOF grasps. We present a novel grasp synthesis network, TSGrasp, that uses spatio-temporal sparse convolution to process a streaming point cloud in real time. The network generates 6-DOF grasps at greater speed and with less memory than Contact GraspNet, a state-of-the-art algorithm based on Point-Net++. By considering information from multiple successive frames of depth video, TSGrasp boosts robustness to noise or temporary self-occlusion and allows more grasps to be rapidly identified. Our grasp synthesis system was successfully demonstrated in an underwater environment with a Blueprint Labs Bravo robotic arm."
+ },
+ {
+  "id": "https://openalex.org/W3087305890",
+  "title": "6-DoF Grasp Planning using Fast 3D Reconstruction and Grasp Quality CNN",
+  "year": 2020,
+  "type": "preprint",
+  "venue": "arXiv",
+  "all_venues": [
+   "arXiv"
+  ],
+  "doi": "https://doi.org/10.48550/arxiv.2009.08618",
+  "cited": 26,
+  "abstract": "Recent consumer demand for home robots has accelerated performance of robotic grasping. However, a key component of the perception pipeline, the depth camera, is still expensive and inaccessible to most consumers. In addition, grasp planning has significantly improved recently, by leveraging large datasets and cloud robotics, and by limiting the state and action space to top-down grasps with 4 degrees of freedom (DoF). By leveraging multi-view geometry of the object using inexpensive equipment such as off-the-shelf RGB cameras and state-of-the-art algorithms such as Learn Stereo Machine (LSM\\cite{kar2017learning}), the robot is able to generate more robust grasps from different angles with 6-DoF. In this paper, we present a modification of LSM to graspable objects, evaluate the grasps, and develop a 6-DoF grasp planner based on Grasp-Quality CNN (GQ-CNN\\cite{mahler2017dex}) that exploits multiple camera views to plan a robust grasp, even in the absence of a possible top-down grasp."
+ },
+ {
+  "id": "https://openalex.org/W4293743974",
+  "title": "Autonomous Perception and Grasp Generation Based on Multiple 3D Sensors and Deep Learning",
+  "year": 2022,
+  "type": "conference-paper",
+  "venue": "Lecture notes in networks and systems",
+  "all_venues": [
+   "Lecture notes in networks and systems"
+  ],
+  "doi": "https://doi.org/10.1007/978-3-031-16159-9_13",
+  "cited": 0,
+  "abstract": ""
+ },
+ {
+  "id": "https://openalex.org/W7203909358",
+  "title": "LGE-Net: A Lightweight Network for Detecting the Grasping of Irregular Objects Based on Feature Fusion",
+  "year": 2026,
+  "type": "conference-paper",
+  "venue": "IEEE International Conference on Information Technology, Big Data and Artificial Intelligence (ICIBA)",
+  "all_venues": [
+   "IEEE International Conference on Information Technology, Big Data and Artificial Intelligence (ICIBA)"
+  ],
+  "doi": "https://doi.org/10.1109/iciba68339.2026.11651797",
+  "cited": 0,
+  "abstract": "To address the issues in the original GR-ConvNet-such as excessively large receptive fields in the first layer, susceptibility to losing edge details, and insufficient deep feature details during irregular object grasping detection-this paper proposes a lightweight enhanced generative residual convolutional network, LGE-Net (Lightweight Grasp Enhancement Network). While retaining the original encoder-decoder architecture, two concise and effective improvements are implemented. First, the first-layer convolutional kernel size is adjusted from 9\u00d79 to 7\u00d77 to enhance the extraction of local edge and contour details of irregular objects. Second, a single-hop shallow-to-deep feature fusion structure is introduced to compensate for detail information loss during downsampling. Experiments are conducted on the Cornell, Jacquard, and self-built X-Cornell industrial irregular object datasets. The results demonstrate that the proposed LGE-Net achieves high accuracy in grasping detection for irregular objects. Compared with the original model, it shows stronger feature representation and better generalization performance, making it suitable for real-time robotic grasping tasks in industrial scenarios."
+ },
+ {
+  "id": "https://openalex.org/W2951013097",
+  "title": "A Robotic Grasping Algorithm based on Simplified Image and Deep Convolutional Neural Network",
+  "year": 2018,
+  "type": "conference-paper",
+  "venue": "IEEE Information Technology and Mechatronics Engineering Conference (ITOEC)",
+  "all_venues": [
+   "IEEE Information Technology and Mechatronics Engineering Conference (ITOEC)"
+  ],
+  "doi": "https://doi.org/10.1109/itoec.2018.8740429",
+  "cited": 1,
+  "abstract": "In this paper, a grasping method based on convolutional neural network (CNN) and image simplification is proposed to solve the problem of detecting the optimal grasping pose of a parallel-jaw gripper for unknown objects in an RGB-D view. First, the outlines of objects are simplified to remove blurred details caused by the 3D-sensing device. Further, the depth data at the edge of objects is clustered to simplify the complex 3D structure of objects. Then candidates for grasp on the image are selected by force closure and is sent into the Grasp Quality Convolutional Neural Network (GQ-CNN) to estimate the best estimation of grasping pose. A variety of common objects are used for the grasp experiment and the results demonstrate the effectiveness of the proposed method."
+ },
+ {
+  "id": "https://openalex.org/W7165033664",
+  "title": "A Hybrid Optimization Framework for Grasp Synthesis under Partial Observations",
+  "year": 2026,
+  "type": "conference-paper",
+  "venue": "Proceedings - IEEE International Conference on Robotics and Automation/Proceedings",
+  "all_venues": [
+   "Proceedings - IEEE International Conference on Robotics and Automation/Proceedings",
+   "arXiv"
+  ],
+  "doi": "https://doi.org/10.1109/icra57385.2026.11697313",
+  "cited": 0,
+  "abstract": "We propose a hybrid grasp synthesis framework that combines a learning-based Energy-Based Model (EBM) with an analytical Iterative Closest Point (ICP) method to generate robust grasps from partially observed point clouds. The learned energy function acts as a prior within a Stein Variational Gradient Descent (SVGD) framework, guiding iterative refinement of grasp configurations. Evaluated on 67 objects with 5,360 grasp attempts, our method achieves an average success rate of 60.9%, outperforming AnyGrasp (31.1%) and Grasp Pose Detection (48.4%) and AS-ICP (56.6%). These results highlight the strong generalization ability of our approach and demonstrate how combining data-driven learning with geometric optimization addresses the limitations of either strategy in isolation."
+ },
+ {
+  "id": "https://openalex.org/W7167576023",
+  "title": "ROBOCYCLE: Autonomous Dual-Arm Robotic Manipulation and Coordination for Recycling Applications",
+  "year": 2026,
+  "type": "preprint",
+  "venue": "arXiv",
+  "all_venues": [
+   "arXiv"
+  ],
+  "doi": "https://doi.org/10.48550/arxiv.2607.03616",
+  "cited": 0,
+  "abstract": "As urban waste volumes escalate and labor shortages intensify, automated waste sorting systems are becoming a necessity. However, current robotic solutions often struggle with the 3D perception and manipulation of transparent, deformable, or cluttered objects. This work introduces ROBOCYCLE, an autonomous dual-arm robotic recycling platform designed to meet the recycling standards of the Tokyo metropolitan area. Our approach integrates multi-view RGB-D perception, transformer-based instance segmentation using RF-DETR, and 6-DoF grasp planning via the Anygrasp SDK. By processing segmentated point clouds, the system generates robust candidate poses for irregular and deformable waste. The system achieved a 90.3% grasp success rate and 84.3% overall task success rate, effectively performing complex coordinated tasks such as unscrewing PET bottle caps. The proposed platform offers a scalable solution for autonomous waste management in real-world human environments."
+ },
+ {
+  "id": "https://openalex.org/W7151298733",
+  "title": "Optimization of Dual-Constraint Robotic Arm Grasping Operations Based on an Optimized Contact Grasping Network",
+  "year": 2026,
+  "type": "article",
+  "venue": "Engineering Transactions",
+  "all_venues": [
+   "DOAJ (DOAJ: Directory of Open Access Journals)",
+   "Engineering Transactions",
+   "Instytut Podstawowych Problem\u00f3w Techniki PAN"
+  ],
+  "doi": "https://doi.org/10.24423/engtrans.2026.3644",
+  "cited": 0,
+  "abstract": "With the continuous improvement of intelligent manufacturing and robot perception capabilities, traditional robotic arm grasping methods still face problems such as inaccurate posture prediction and poor task adaptability in dealing with dynamic scenes, complex objects, and functional action execution. Therefore, the research develops an optimized contact grasping network model that integrates scene constraints and task constraints. It combines UR5 six degree of freedom robotic arm, visual input, and Contact-GraspNet architecture based on point cloud, and introduces PointNet++ local feature enhancement mechanism and lightweight encoder design to effectively improve the spatial perception and action planning capabilities of grasping points. Experimental results show that on the GraspNet and YCB Dataset, the model achieves F1 scores of 92.54% and 91.82% respectively, with average execution time reduced to 0.61 seconds. In functional operation scenarios involving door handles, kettle handles, and drawer pulls, grasping accuracy remained above 0.89, with task completion rates significantly outperforming mainstream baseline models. Under visual interference conditions with up to 75% occlusion rate, the average inference latency was controlled within 0.82 seconds. Under varying light intensities, the pose angle error remained within the range of 1.21\u00b0 to 1.87\u00b0. Therefore, this model exhibits comprehensive advantages in grasping precision, latency control, and deployment efficiency, and has the potential to be largely applied in industrial, service, and special task environments."
+ },
+ {
+  "id": "https://openalex.org/W7122634407",
+  "title": "Research on multimodal pose estimation and grasping methods for complex workpieces",
+  "year": 2026,
+  "type": "article",
+  "venue": "Measurement",
+  "all_venues": [
+   "Measurement"
+  ],
+  "doi": "https://doi.org/10.1016/j.measurement.2026.120413",
+  "cited": 2,
+  "abstract": ""
+ },
+ {
+  "id": "https://openalex.org/W4386822270",
+  "title": "Scrap Steel Grabbing Robot System Based on Grasp Quality Convolutional Neural Network",
+  "year": 2023,
+  "type": "conference-paper",
+  "venue": "Chinese Control Conference (CCC)",
+  "all_venues": [
+   "Chinese Control Conference (CCC)"
+  ],
+  "doi": "https://doi.org/10.23919/ccc58697.2023.10240917",
+  "cited": 2,
+  "abstract": "With the rapid development of the steel industry, the output of scrap steel has increased greatly which raises the necessity of promoting the recycling of scrap steel resources. In the traditional scrap steel detection and sampling scheme, workers are needed to operate the grasping machine, and then experts are required to manually sample scrap steel, which is more manpower and time consuming. In scrap steel inspection involving mechanical arm, due to similar physical and chemical properties of scrap steel samples, similar surface texture, unstructured stacking mode, specialized samples to be tested and other factors, the traditional grasping solution has the characteristics of long time and low generalization ability in the occasion of scrap steel inspection. In this paper, based on deep learning algorithm, the object capture detection in scrap quality inspection scene image is studied. Firstly, the surface point cloud information and image information of the target scrap heap are obtained by using linear structured light sensor, and preprocessing operations such as filtering and denoising are carried out. Secondly, aiming at the complex structure of scrap mixed stack, OTSU algorithm is used to segment the foreground and background to determine the actual boundary of the target in the scene and obtain the location information of the object. Then, according to the obtained point cloud information, several grasp candidates are generated and ranked by the trained grasp quality convolutional neural network (GQ-CNN) to obtain the optimal grasp under the current evaluation network. Finally, the manipulator is driven to grasp the target object. The experimental results show that the method in this paper can achieve a relatively robust grasp of objects in scrap steel stack."
+ },
+ {
+  "id": "https://openalex.org/W4401417412",
+  "title": "HAGrasp: Hybrid Action Grasp Control in Cluttered Scenes using Deep Reinforcement Learning",
+  "year": 2024,
+  "type": "conference-paper",
+  "venue": "Proceedings - IEEE International Conference on Robotics and Automation/Proceedings",
+  "all_venues": [
+   "Proceedings - IEEE International Conference on Robotics and Automation/Proceedings"
+  ],
+  "doi": "https://doi.org/10.1109/icra57147.2024.10610852",
+  "cited": 2,
+  "abstract": "Robotic autonomous grasp requires the system to perform multiple functions such as gripper and robot control, making it a task with hybrid output nature. Existing methods based on closed-loop deep reinforcement learning rely on external models for termination evaluation. To achieve more effective grasp for novel objects, we propose a new autonomous grasp control scheme termed HAGrasp that considers the complete point cloud of the workspace. It integrates grasp pose estimation, end-effector pose evaluation, and motion planning of the robotic arm into a single model, enhancing the success rate while reducing computational load. We present a closed-loop grasp control system based on deep reinforcement learning. This control system can perform grasp tasks while dynamically adjusting to avoid end-effector collisions. The design of hybrid-action reinforcement learning module is trained with unified latent action space and further improve generalization, achieving real-time autonomous grasp control. Real robot experiments show that our method has 74.2% success rate for grasping 7 unseen objects. Comparative experiments show that the proposed HAGrasp outperforms open-loop baseline Contact-Graspnet in both success rate and inference time. It is demonstrated that with integrated multi-view input and sim-to-real training design, our method improves real-world applications of autonomous grasp."
+ },
+ {
+  "id": "https://openalex.org/W7170901111",
+  "title": "GraspGen+HSR: Adapting Simulation-Trained 6-DoF Grasping to Real Service Robots Without Retraining",
+  "year": 2026,
+  "type": "conference-paper",
+  "venue": "reposiTUm (TU Wien)",
+  "all_venues": [
+   "reposiTUm (TU Wien)"
+  ],
+  "doi": "https://doi.org/10.34749/3061-1466.2026.26",
+  "cited": 0,
+  "abstract": "Recent diffusion-based 6-DoF grasp generation methods like GraspGen achieve state-of-the-art performance in simulation but face significant challenges when deployed on real robotic platforms. We present a unified adaptation pipeline for the Toyota Human Support Robot (HSR) that bridges these gaps without retraining the foundation model. Our approach combines symmetry-based point cloud completion to mitigate self-occlusion artifacts, three geometric feasibility filters that reduce motion planning failures from 66 % to 16 %, and a kinematic compensation for the HSR\u2019s arc-shaped gripper trajectory. We show in our experiments, that our pipeline achieves an overall success rate of 85 % which is competitive with simulation of GraspGen while outperforming baselines M2T2 (56 %) and AnyGrasp (70 %) by up to 29 percentage points. Ablation studies confirm the necessity of each component: symmetry completion improves success by +13 percentage points, while geometric filtering enables 4\u00d7 more grasp candidates to reach execution. These results demonstrate that post-hoc adaptations can unlock the real-world potential of simulation-trained grasping foundation models on diverse hardware platforms. The code and repository are available at: https://github.com/Ziegenschmuggler/GraspGenforHSR"
+ },
+ {
+  "id": "https://openalex.org/W7223967737",
+  "title": "MMGNet: Multi-Modal 6-DoF Grasp Synthesis for Cluttered Scenes",
+  "year": 2026,
+  "type": "preprint",
+  "venue": "arXiv",
+  "all_venues": [
+   "arXiv"
+  ],
+  "doi": "https://doi.org/10.48550/arxiv.2610.34893",
+  "cited": 0,
+  "abstract": "Grasping is a foundational capability in robotic manipulation. Scene-level 6-DoF grasp synthesis relies on point clouds for metric geometry, yet real-world point observations are often noisy, incomplete, and over-smoothed. RGB images provide object-region, boundary, and appearance cues, yet two bottlenecks limit their effective use in scene representation and local grasp reasoning. We present MMGNet, a Multi-Modal Grasp Synthesis Network that addresses these bottlenecks through hierarchical image-to-3D feature injection and rotational graspness modeling. Hierarchical injection integrates multi-scale image features throughout 3D representation formation, while the rotational graspness jointly predicts the grasp approach direction and in-plane rotation before organizing local image-informed features through grasp-shaded grouping. Ablation studies show that these two modules provide complementary gains. MMGNet achieves a mean AP of 60.34 on GraspNet-1Billion with RealSense, surpassing all compared methods. In real-world experiments with adversarial grasp objects, MMGNet improves the grasp success rate over AnyGrasp by 8.46 percentage points. \\emph{Code, models, and data will be released upon publication.}"
+ },
+ {
+  "id": "https://openalex.org/W3189759214",
+  "title": "Depth Hole Filling based on Deep Learning for Robust Grasp Detection",
+  "year": 2021,
+  "type": "conference-paper",
+  "venue": "International Conference on Ubiquitous Robots (UR)",
+  "all_venues": [
+   "International Conference on Ubiquitous Robots (UR)"
+  ],
+  "doi": "https://doi.org/10.1109/ur52253.2021.9494670",
+  "cited": 4,
+  "abstract": "In current decades, object grasp detection of a diverse range of novel objects using vision systems has been developed. In order to achieve full performance, it requires high-quality depth images. However, commodity depth cameras often offer invalid depth pixels due to dark, shining surfaces and edges between the foreground and background of the scene. To address this problem, we propose a deep learning based depth hole filling method. The depth hole filling network learns to predict a ground truth depth map for a given sparse depth map. We generate the artificial sparse depth images from Dex-Net 2.0 by simulating the common situation of the depth hole generation in the commodity depth camera to train the network. The proposed model fills the depth hole with the RMSE value of 7.1 \u00b1 4.1mm. The grasp detection performance using our model with the sparse depth image is comparable with the performance when using the ground truth image."
+ },
+ {
+  "id": "https://openalex.org/W4385834071",
+  "title": "On-Policy and Pixel-Level Grasping Across the Gap Between Simulation and Reality",
+  "year": 2023,
+  "type": "article",
+  "venue": "IEEE Transactions on Industrial Electronics",
+  "all_venues": [
+   "IEEE Transactions on Industrial Electronics",
+   "arXiv"
+  ],
+  "doi": "https://doi.org/10.1109/tie.2023.3301529",
+  "cited": 16,
+  "abstract": "Grasp detection in cluttered scenes is a very challenging task for robots. Generating synthetic grasping data is a popular way to train and test grasp methods, as is Dex-Net; yet, these methods sample training grasps on 3-D synthetic object models, but evaluate at images or point clouds with different sample distributions, which reduces performance due to covariate shift and sparse grasp labels. To solve existing problems, we propose a novel on-policy grasp detection method for parallel grippers, which can train and test on the approximate distribution with dense pixel-level grasp labels generated on RGB-D images. An Orthographic-Depth Grasp Generation (ODG-Generation) method is proposed to generate an orthographic depth image through a new imaging model of projecting points in orthographic; then this method generates multiple candidate grasps for each pixel and obtains robust positive grasps through flatness detection, force-closure metric and collision detection. Then, a comprehensive Pixel-Level Grasp Pose Dataset (PLGP-Dataset) is constructed, which is the first pixel-level grasp dataset, with the on-policy distribution. Lastly, we build a grasp detection network with a novel data augmentation process for imbalance training. Experiments show that our on-policy method can partially overcome the gap between simulation and reality, and achieves the best performance."
+ },
+ {
+  "id": "https://openalex.org/W7202207837",
+  "title": "Multi-angle 3D reconstruction of a scene with adaptive filtering for robotic grasping on the Jetson Nano platform",
+  "year": 2026,
+  "type": "article",
+  "venue": "\u0418\u0437\u0432\u0435\u0441\u0442\u0438\u044f \u0432\u044b\u0441\u0448\u0438\u0445 \u0443\u0447\u0435\u0431\u043d\u044b\u0445 \u0437\u0430\u0432\u0435\u0434\u0435\u043d\u0438\u0439. \u041f\u0440\u0438\u0431\u043e\u0440\u043e\u0441\u0442\u0440\u043e\u0435\u043d\u0438\u0435",
+  "all_venues": [
+   "\u0418\u0437\u0432\u0435\u0441\u0442\u0438\u044f \u0432\u044b\u0441\u0448\u0438\u0445 \u0443\u0447\u0435\u0431\u043d\u044b\u0445 \u0437\u0430\u0432\u0435\u0434\u0435\u043d\u0438\u0439. \u041f\u0440\u0438\u0431\u043e\u0440\u043e\u0441\u0442\u0440\u043e\u0435\u043d\u0438\u0435"
+  ],
+  "doi": "https://doi.org/10.17586/0021-3454-2026-69-7-606-615",
+  "cited": 0,
+  "abstract": "The process of creating an integrated system for high-precision autonomous object grasping by an ABB IRB 140 industrial robot based on RGB-D perception and deep learning methods is presented. A fully functional real-time system for the resource-limited NVIDIA Jetson Nano platform is proposed, combining multi-angle 3D reconstruction of the scene with the exclusion of the central zone of the increased error, adaptive processing of depth data and neural network object detection based on YOLOv3. An algorithm for merging point clouds with weighted averaging in voxel representation and adaptive filtering by manipulator configuration has been developed; an ablation study of the contribution of the central zone mask, multi-angle averaging and adaptive filtering to the final capture accuracy has been conducted. The system achieves a gripping accuracy of 97.96 % with an average cycle time of 4.2 \u00b1 0.8 s for orderly stacking and 94.74 % at 6.8 \u00b1 1.5 s for disordered bales with an average localization error of 2.3 \u00b1 1.5 cm. The reliability of the results is confirmed by statistical analysis and comparison with the methods of 6IMPOSE, PVN3D+ and GG-CNN. The advantage of the proposed approach in terms of capture accuracy and occlusion resistance at a comparable processing time is shown. The results obtained demonstrate the practical applicability of the system for autonomous manipulation in production environments with partial occlusion and variable scene geometry."
+ },
+ {
+  "id": "https://openalex.org/W7238724168",
+  "title": "MASt3RGrasper: A Real-Time Language-Guided Robotic Grasping Approach with Minimal RGB Images",
+  "year": 2026,
+  "type": "conference-paper",
+  "venue": "IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS)",
+  "all_venues": [
+   "IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS)"
+  ],
+  "doi": "https://doi.org/10.1109/iros61738.2026.11776126",
+  "cited": 0,
+  "abstract": "Language-guided robotic grasping requires both reliable semantic grounding and accurate 3D scene geometry, yet most existing systems either depend on depth sensors or rely on slow multi-view pipelines that are impractical for real-time manipulation. We present MASt3RGrasper, a real-time RGB-only framework that reconstructs dense 3D geometry from two to three views and performs open-vocabulary 6-DoF grasping. Our key idea is to combine MASt3R-style dense correspondences with robot odometry as a motion prior, enabling incremental fusion of local pointmaps without expensive global optimization. Built upon this reconstruction backbone, we integrate (i) a vision\u2013language module for text-conditioned mask initialization, (ii) a memory-guided tracker that preserves object identity across views, and (iii) an AnyGrasp-based grasp detector operating on reconstructed object-level point clouds. To improve robustness under appearance variations, we further introduce an LLMdriven texture augmentation pipeline that synthesizes diverse yet geometry-consistent training data. Experiments in PyBullet and on a UR5 robot equipped with a RealSense camera show that MASt3RGrasper achieves robust language grounding and efficient RGB-only object-level reconstruction. On the real robot, the system is evaluated with 37 everyday objects, including 34 graspable objects, across 52 scenes and 156 trials, achieving a 90.4% success rate on seen objects and 84.2% on unseen objects, while maintaining an end-to-end latency of approximately 2.0 s in the two-to-three-view setting."
+ },
+ {
+  "id": "https://openalex.org/W7215102066",
+  "title": "Deep learning-based multi-view perception and adaptive grasp pose correction for cooperative dual-arm fruit harvesting under occlusion",
+  "year": 2026,
+  "type": "article",
+  "venue": "Artificial Intelligence in Agriculture",
+  "all_venues": [
+   "Artificial Intelligence in Agriculture"
+  ],
+  "doi": "https://doi.org/10.1016/j.aiia.2026.09.004",
+  "cited": 0,
+  "abstract": "This study presents a failure-recovery cooperative harvesting pipeline for a dual-arm agricultural robot, where each arm harvests independently and switches to cooperative manipulation only when a single-view grasp on an occluded fruit fails. Such cooperation is necessary because accurate grasp pose inference degrades substantially when target fruits are heavily occluded by surrounding foliage or branches; existing approaches, including explicit 6D pose estimation and shape-completion-based methods, depend on reconstructing geometric information that is often unavailable under heavy occlusion. To address this limitation, the proposed framework, referred to as the Cooperative Active Harvesting Robot Scheme (Co-AHRS), integrates direct grasp pose inference from incomplete point clouds, active multi-view perception, and closed-loop visual servoing. Instead of reconstructing hidden geometry, the framework leverages Contact-GraspNet to generate feasible grasp candidates directly from partial observations. When the initial grasp attempt fails\u2014due to either inaccurate pose inference under heavy occlusion or physical displacement of the target fruit during approach\u2014the opposite arm is reassigned as an auxiliary observer whose upward-facing viewpoint enables closed-loop visual servoing, continuously estimating the 3D positional error between the gripper and the target fruit for real-time pose correction. The Co-AHRS was evaluated through a laboratory implementation and achieved harvest success rates of 89.2% and 78.5% under unoccluded and occluded conditions, respectively. The proposed framework also substantially outperformed frustum-based localization (75.0% and 55.2%) and explicit 6D pose estimation (57.1% and 7.7%). A further evaluation on a second configuration built from two same-model manipulators verified that the two arms harvest in parallel and quantified the occluded condition by a visible surface ratio of 0.549 \u00b1 0.101. These results demonstrate that direct grasp"
+ },
+ {
+  "id": "https://openalex.org/W7213497395",
+  "title": "Skeleton-guided geometry-aware auto-labeling for robotic grasping: From 4-DoF learning to 6-DoF execution",
+  "year": 2026,
+  "type": "article",
+  "venue": "The International Journal of Robotics Research",
+  "all_venues": [
+   "The International Journal of Robotics Research",
+   "arXiv"
+  ],
+  "doi": "https://doi.org/10.1177/02783649261477772",
+  "cited": 1,
+  "abstract": "Robotic grasping relies on large manually annotated datasets, which are costly to create. This work introduces a novel algorithm for generating grasp keypoints based on straight skeletons, which identify high-potential regions for stable and feasible grasp pose estimation. A fully automated pipeline has been developed to perform grasp auto-labeling without human intervention, facilitating large-scale annotation with consistent quality. Furthermore, a new architecture for 4-DoF grasping, named the Skeleton-based Generative Grasp Convolutional Neural Network (SkelGG-CNN), is introduced, which incorporates skeleton-based guidance during training to directly learn geometric grasping features. Finally, the developed auto-labeling is extended to 6-DoF grasping, applied directly to point clouds via a generalized quasi-3D skeletonization algorithm. Evaluations demonstrate that SkelGG-CNN achieves 95.42%, 96.55%, and 97.1% accuracy on Jacquard V1, Jacquard V2, and Cornell benchmarks, respectively, using 4-DoF auto-generated labels. On GraspNet, the 6-DoF auto-labeling algorithm yields an average precision of 18.33 on the novel set, comparable to state-of-the-art model-based approaches. In simulation, the generalized 6-DoF auto-labeling method yields success rates of 98.4% on the Dex-Net test set and 89.1% on EGAD!. Real-world experiments on a Delta Parallel robot confirm 97.4% success on single household objects and 95.0% in cluttered scenes, outperforming state-of-the-art methods without domain adaptation. Experiments show that the framework\u2019s 4-DoF pipeline is adaptable across environments, generating grasp annotations that approximate human-level precision, enabling efficient training of lightweight models like SkelGG-CNN on small datasets for real-world deployment. Additionally, the generalized 6-DoF auto-labeling algorithm extends this automation to point clouds, providing scalable, geometry-aware annotations for cluttered 3D scenes. Source code and videos are available"
+ },
+ {
+  "id": "https://openalex.org/W4411129463",
+  "title": "Lightweight network research for robotic visual grasp for deep space exploration",
+  "year": 2025,
+  "type": "article",
+  "venue": "Neural Computing and Applications",
+  "all_venues": [
+   "Neural Computing and Applications"
+  ],
+  "doi": "https://doi.org/10.1007/s00521-025-11377-1",
+  "cited": 2,
+  "abstract": ""
+ }
+]

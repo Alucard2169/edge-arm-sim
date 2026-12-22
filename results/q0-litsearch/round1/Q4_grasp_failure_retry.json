@@ -1,0 +1,724 @@
+[
+ {
+  "title": "FIRE-Grasp: Failure-Informed Regrasping With Multimodal Evidence",
+  "year": 2026,
+  "type": "article",
+  "venue": "IEEE Robotics and Automation Letters",
+  "all_venues": [
+   "IEEE Robotics and Automation Letters"
+  ],
+  "doi": "https://doi.org/10.1109/lra.2026.3706934",
+  "cited": 2,
+  "oa_url": null,
+  "abstract": "Robotic grasping represents a fundamental capability for autonomous manipulation, yet real-world deployments continue to exhibit significant failure rates, undermining operational reliability. Ensuring operational continuity and minimizing risk necessitate effective failure recovery mechanisms, making regrasping after grasp failure a critical capability. Prior approaches either operate in an open-loop manner that ignores post-failure recovery or develop multimodal failure perception models that fail to translate diagnostic insights into executable regrasp actions. Consequently, a persistent gap exists between the rich multimodal evidence captured during execution and the low-level, actionable decisions required for reliable regrasping in real-world deployments. In this paper, we propose FIRE-Grasp (Failure-Informed Regrasping with multimodal Evidence), a closed-loop regrasping framework that converts first-attempt multimodal failure feedback into executable regrasp corrections, which comprises (i) FIRE-Net, a multimodal failure diagnosis network that outputs a structured Failure Feedback Vector encoding both the predicted failure type and temporally localized event evidence, along with global reliability estimates; and (ii) FIRE-Adapter, which maps FFV to planner-consumable corrections via risk-aware candidate re-ranking and conservative low-dimensional execution-parameter updates. To enable fine-grained failure diagnosis, FailGrasp, a real-world dataset of 2,428 grasp failur",
+  "id": "https://openalex.org/W7165770313"
+ },
+ {
+  "title": "Learning to Regrasp by Learning to Place",
+  "year": 2022,
+  "type": "conference-paper",
+  "venue": "Conference on Robot Learning",
+  "all_venues": [
+   "Conference on Robot Learning",
+   "arXiv"
+  ],
+  "doi": "https://doi.org/10.48550/arxiv.2109.08817",
+  "cited": 27,
+  "oa_url": "https://proceedings.mlr.press/v164/cheng22a/cheng22a.pdf",
+  "abstract": "In this paper, we explore whether a robot can learn to regrasp a diverse set of objects to achieve various desired grasp poses. Regrasping is needed whenever a robot's current grasp pose fails to perform desired manipulation tasks. Endowing robots with such an ability has applications in many domains such as manufacturing or domestic services. Yet, it is a challenging task due to the large diversity of geometry in everyday objects and the high dimensionality of the state and action space. In this paper, we propose a system for robots to take partial point clouds of an object and the supporting environment as inputs and output a sequence of pick-and-place operations to transform an initial object grasp pose to the desired object grasp poses. The key technique includes a neural stable placement predictor and a regrasp graph-based solution through leveraging and changing the surrounding environment. We introduce a new and challenging synthetic dataset for learning and evaluating the proposed approach. We demonstrate the effectiveness of our proposed system with both simulator and real-world experiments. More videos and visualization examples are available on our project webpage.",
+  "id": "https://openalex.org/W3200482995"
+ },
+ {
+  "title": "Meta-Learning Regrasping Strategies for Physical-Agnostic Objects",
+  "year": 2022,
+  "type": "preprint",
+  "venue": "arXiv",
+  "all_venues": [
+   "arXiv"
+  ],
+  "doi": "https://doi.org/10.48550/arxiv.2205.11110",
+  "cited": 10,
+  "oa_url": "https://arxiv.org/pdf/2205.11110",
+  "abstract": "Grasping inhomogeneous objects in real-world applications remains a challenging task due to the unknown physical properties such as mass distribution and coefficient of friction. In this study, we propose a meta-learning algorithm called ConDex, which incorporates Conditional Neural Processes (CNP) with DexNet-2.0 to autonomously discern the underlying physical properties of objects using depth images. ConDex efficiently acquires physical embeddings from limited trials, enabling precise grasping point estimation. Furthermore, ConDex is capable of updating the predicted grasping quality iteratively from new trials in an online fashion. To the best of our knowledge, we are the first who generate two object datasets focusing on inhomogeneous physical properties with varying mass distributions and friction coefficients. Extensive evaluations in simulation demonstrate ConDex's superior performance over DexNet-2.0 and existing meta-learning-based grasping pipelines. Furthermore, ConDex shows robust generalization to previously unseen real-world objects despite training solely in the simulation. The synthetic and real-world datasets will be published as well.",
+  "id": "https://openalex.org/W4281492702"
+ },
+ {
+  "title": "Bimanual Regrasping for Suture Needles using Reinforcement Learning for Rapid Motion Planning",
+  "year": 2021,
+  "type": "conference-paper",
+  "venue": "Proceedings - IEEE International Conference on Robotics and Automation/Proceedings",
+  "all_venues": [
+   "Proceedings - IEEE International Conference on Robotics and Automation/Proceedings",
+   "arXiv"
+  ],
+  "doi": "https://doi.org/10.1109/icra48506.2021.9561673",
+  "cited": 90,
+  "oa_url": "https://arxiv.org/pdf/2011.04813",
+  "abstract": "Regrasping a suture needle is an important yet time-consuming process in suturing. To bring efficiency into regrasping, prior work either designs a task-specific mechanism or guides the gripper toward some specific pick-up point for proper grasping of a needle. Yet, these methods are usually not deployable when the working space is changed. Therefore, in this work, we present rapid trajectory generation for bimanual needle regrasping via reinforcement learning (RL). Demonstrations from a sampling-based motion planning algorithm is incorporated to speed up the learning. In addition, we propose the ego-centric state and action spaces for this bimanual planning problem, where the reference frames are on the end-effectors instead of some fixed frame. Thus, the learned policy can be directly applied to any feasible robot configuration. Our experiments in simulation show that the success rate of a single pass is 97%, and the planning time is 0.0212s on average, which outperforms other widely used motion planning algorithms. For the real-world experiments, the success rate is 73.3% if the needle pose is reconstructed from an RGB image, with a planning time of 0.0846s and a run time of 5.1454s. If the needle pose is known beforehand, the success rate becomes 90.5%, with a planning time of 0.0807s and a run time of 2.8801s.",
+  "id": "https://openalex.org/W3106059157"
+ },
+ {
+  "title": "Learning to Regrasp Using Visual\u2013Tactile Representation-Based Reinforcement Learning",
+  "year": 2024,
+  "type": "article",
+  "venue": "IEEE Transactions on Instrumentation and Measurement",
+  "all_venues": [
+   "IEEE Transactions on Instrumentation and Measurement"
+  ],
+  "doi": "https://doi.org/10.1109/tim.2024.3470030",
+  "cited": 12,
+  "oa_url": null,
+  "abstract": "The open-loop grasp planner, which relies on vision, is prone to failure caused by calibration errors, visual occlusions, and other factors. Additionally, it cannot adapt the grasp pose and gripping force in real time, thereby increasing the risk of potential damage to unidentified objects. This work presents a multimodal regrasp control framework based on deep reinforcement learning (RL). Given a coarse initial grasp pose, the proposed regrasping policy efficiently optimizes grasp pose and gripping force by deeply fusing visual and high-resolution tactile data in a closed-loop fashion. To enhance the sample efficiency and generalization capability of the RL algorithm, this work leverages self-supervision to pretrain a visual-tactile representation model, which serves as a feature extraction network during RL policy training. The RL policy is trained purely in simulation and successfully deployed to a real-world environment via domain adaptation and domain randomization techniques. Extensive experimental results in simulation and real-world environments indicate that the robot guided by the regrasping policy is able to achieve gentle grasping of unknown objects with high success rates. Finally, the comparison results with the state-of-the-art algorithm also demonstrate the superiority of our algorithm.",
+  "id": "https://openalex.org/W4402978670"
+ },
+ {
+  "title": "Center-of-Mass-Based Object Regrasping: A Reinforcement Learning Approach and the Effects of Perception Modality",
+  "year": 2024,
+  "type": "article",
+  "venue": "IEEE/ASME Transactions on Mechatronics",
+  "all_venues": [
+   "IEEE/ASME Transactions on Mechatronics"
+  ],
+  "doi": "https://doi.org/10.1109/tmech.2024.3433435",
+  "cited": 14,
+  "oa_url": null,
+  "abstract": "The adaptive grasp of unknown objects has been a long-term challenge in robot manipulation. It has been shown that the center of mass (CoM) plays an important role in human natural grasp. In this article, a CoM-based grasp framework with a reinforcement learning (RL) approach is proposed, where the RL agent finds the optimal grasp pose and object's CoM by using the data from vision, finger tactile sensor and wrist force-torque sensor. We generate objects with different dynamic parameters (mass, CoM position, and friction coefficient) in the PyBullet simulation environment, then stochastic and deterministic policy are, respectively, used for regrasp training. The effects of multimodal fusion perception and unimodal perception on regrasp efficiency are compared in both RL policies. The learned CoM grasping agent is transferred to real robotic hardware and evaluated on 28 types of unseen household objects, including specifically 5 objects with dynamically changing CoM. A 98.8% success rate with an average of 2.15 times of regrasp is achieved. We also demonstrate that our method improves the regrasp efficiency compared with the baseline methods.",
+  "id": "https://openalex.org/W4401387467"
+ },
+ {
+  "title": "Learning to Prevent Grasp Failure with Soft Hands: From Online Prediction to Dual\u2010Arm Grasp Recovery",
+  "year": 2021,
+  "type": "article",
+  "venue": "Advanced Intelligent Systems",
+  "all_venues": [
+   "Advanced Intelligent Systems",
+   "CINECA IRIS Institutial research information system (University of Pisa)",
+   "DOAJ (DOAJ: Directory of Open Access Journals)",
+   "PORTO@Iris",
+   "Zenodo (CERN European Organization for Nuclear Research)"
+  ],
+  "doi": "https://doi.org/10.1002/aisy.202100146",
+  "cited": 10,
+  "oa_url": "https://doi.org/10.1002/aisy.202100146",
+  "abstract": "Soft hands allow to simplify the grasp planning to achieve a successful grasp, thanks to their intrinsic adaptability. At the same time, their usage poses new challenges, related to the adoption of classical sensing techniques originally developed for rigid end defectors, which provide fundamental information, such as to detect object slippage. Under this regard, model\u2010based approaches for the processing of the gathered information are hard to use, due to the difficulties in modeling hand\u2013object interaction when softness is involved. To overcome these limitations, in this article, we proposed to combine distributed tactile sensing and machine learning (recurrent neural network) to detect sliding conditions for a soft robotic hand mounted on a robotic manipulator, targeting the prediction of the grasp failure event and the direction of sliding. The outcomes of these predictions allow for an online triggering of a compensatory action performed with a second robotic arm\u2013hand system, to prevent the failure. Despite the fact that the network is trained only with spherical and cylindrical objects, we demonstrate high generalization capabilities of our framework, achieving a correct prediction of the failure direction in of cases, and a of successful regrasps, for a selection of 12 objects of common use.",
+  "id": "https://openalex.org/W3207683124"
+ },
+ {
+  "title": "SimPLE, a visuotactile method learned in simulation to precisely pick, localize, regrasp, and place objects",
+  "year": 2024,
+  "type": "article",
+  "venue": "Science Robotics",
+  "all_venues": [
+   "PubMed",
+   "Science Robotics",
+   "arXiv"
+  ],
+  "doi": "https://doi.org/10.1126/scirobotics.adi8808",
+  "cited": 62,
+  "oa_url": "https://arxiv.org/pdf/2307.13133",
+  "abstract": "Existing robotic systems have a tension between generality and precision. Deployed solutions for robotic manipulation tend to fall into the paradigm of one robot solving a single task, lacking \"precise generalization,\" or the ability to solve many tasks without compromising on precision. This paper explores solutions for precise and general pick and place. In precise pick and place, or kitting, the robot transforms an unstructured arrangement of objects into an organized arrangement, which can facilitate further manipulation. We propose SimPLE (Simulation to Pick Localize and placE) as a solution to precise pick and place. SimPLE learns to pick, regrasp, and place objects given the object's computer-aided design model and no prior experience. We developed three main components: task-aware grasping, visuotactile perception, and regrasp planning. Task-aware grasping computes affordances of grasps that are stable, observable, and favorable to placing. The visuotactile perception model relies on matching real observations against a set of simulated ones through supervised learning to estimate a distribution of likely object poses. Last, we computed a multistep pick-and-place plan by solving a shortest-path problem on a graph of hand-to-hand regrasps. On a dual-arm robot equipped with visuotactile sensing, SimPLE demonstrated pick and place of 15 diverse objects. The objects spanned a wide range of shapes, and SimPLE achieved successful placements into structured arrangements with",
+  "id": "https://openalex.org/W4400034095"
+ },
+ {
+  "title": "Reducing Uncertainty Using Placement and Regrasp Planning on a Triangular Corner Fixture",
+  "year": 2023,
+  "type": "article",
+  "venue": "IEEE Transactions on Automation Science and Engineering",
+  "all_venues": [
+   "Figshare",
+   "IEEE Transactions on Automation Science and Engineering",
+   "TechRxiv"
+  ],
+  "doi": "https://doi.org/10.1109/tase.2023.3234047",
+  "cited": 15,
+  "oa_url": "https://doi.org/10.36227/techrxiv.16685332",
+  "abstract": "This paper presented a regrasp planning method to eliminate grasp uncertainty while considering the geometric constraints of a fixture. The method automatically finds the Stable Placement Poses (SPPs) of an object on a Triangular Corner Fixture (TCF), elevates the object from its SPPs to dropping poses and finds the Deterministic Dropping Poses (DDPs), builds regrasp graphs by using the SPP-DDP pairs and their associated grasp configurations, and searches the graph to find regrasp motion sequences for precise assembly. Since the SPPs and their associated regrasps are constrained by the TCF\u2019s geometry and have high precision, the final object poses regrasped via it has low uncertainty and can be directly used for assembly by position control. In the experimental section, we study the performance of analytical and learning-based methods for estimating the DDPs of different objects and quantitatively examine the proposed method\u2019s ability to suppress uncertainty using assembly tasks like peg-in-hole insertion and sheathing tubes, aligning holes, mounting bearing housings, etc. The results demonstrate the method\u2019s robustness and efficacy. Note to Practitioners\u2014In production lines, robots interact with peripheral devices to improve efficiency and reduce uncertainty. In this work, we focus on a particular peripheral device \u2013 a Triangular Corner Fixture (TCF) made by three inclined and mutually perpendicular plates. We study using the TCF to improve manipulation precision. The inclin",
+  "id": "https://openalex.org/W4315473899"
+ },
+ {
+  "title": "REUSE: REgrasping for USE in Task-Conditioned In-Hand Manipulation",
+  "year": 2026,
+  "type": "preprint",
+  "venue": "arXiv",
+  "all_venues": [
+   "arXiv"
+  ],
+  "doi": "https://doi.org/10.48550/arxiv.2612.16579",
+  "cited": 0,
+  "oa_url": "https://arxiv.org/pdf/2612.16579",
+  "abstract": "A dexterous hand can change how it holds a tool after picking it up, and tool use often requires it: a claw hammer picked for striking must be rotated in the hand before it can pry, closed scissors must be opened before cutting, and a pencil held eraser-end forward must be flipped before writing. Task-oriented grasping chooses a grasp once, before the pick; in-hand reorientation is given its goal. Neither judges whether the grasp already in the hand fits the instructed use. We study task-conditioned in-hand regrasping: given the use and the current grasp, judge whether the grasp affords the use, and if not, change it in hand. We present REUSE (REgrasping for USE) and a simulated benchmark with three tools. A vision-language model (VLM), fine-tuned on grasp states labeled by simulator predicates, makes the judgment from a third-person and a wrist view; reinforcement-learning teachers, chained backward from the final use, pick, regrasp, and use the tools; and the regrasp is distilled into a vision-language-action (VLA) policy. We test the step by the use that follows it. From grasps that a teacher delivers, using the tool directly succeeds from 50.2% of the hammer and 46.7% of the pencil starts, and always regrasping from 50.0% and 44.3%; judging first raises this to 99.7% and 89.7%, within 1.3 points of an oracle decision. The hammer is always delivered in the strike grasp, so the instruction alone decides; the pencil grasp must be read from the images, and without the wrist v",
+  "id": "https://openalex.org/W7250402934"
+ },
+ {
+  "title": "Center-of-Mass-Based Regrasping of Unknown Objects Using Reinforcement Learning and Tactile Sensing",
+  "year": 2023,
+  "type": "conference-paper",
+  "venue": "Communications in computer and information science",
+  "all_venues": [
+   "Communications in computer and information science"
+  ],
+  "doi": "https://doi.org/10.1007/978-981-99-0617-8_28",
+  "cited": 2,
+  "oa_url": null,
+  "abstract": "",
+  "id": "https://openalex.org/W4321614311"
+ },
+ {
+  "title": "Learning to Assemble the Soma Cube with Legal-Action Masked DQN and Safe ZYZ Regrasp on a Doosan M0609",
+  "year": 2025,
+  "type": "preprint",
+  "venue": "arXiv",
+  "all_venues": [
+   "arXiv"
+  ],
+  "doi": "https://doi.org/10.48550/arxiv.2508.21272",
+  "cited": 2,
+  "oa_url": "https://arxiv.org/pdf/2508.21272",
+  "abstract": "This paper presents the first comprehensive application of legal-action masked Deep Q-Networks with safe ZYZ regrasp strategies to an underactuated gripper-equipped 6-DOF collaborative robot for autonomous Soma cube assembly learning. Our approach represents the first systematic integration of constraint-aware reinforcement learning with singularity-safe motion planning on a Doosan M0609 collaborative robot. We address critical challenges in robotic manipulation: combinatorial action space explosion, unsafe motion planning, and systematic assembly strategy learning. Our system integrates a legal-action masked DQN with hierarchical architecture that decomposes Q-function estimation into orientation and position components, reducing computational complexity from $O(3,132)$ to $O(116) + O(27)$ while maintaining solution completeness. The robot-friendly reward function encourages ground-first, vertically accessible assembly sequences aligned with manipulation constraints. Curriculum learning across three progressive difficulty levels (2-piece, 3-piece, 7-piece) achieves remarkable training efficiency: 100\\% success rate for Level 1 within 500 episodes, 92.9\\% for Level 2, and 39.9\\% for Level 3 over 105,300 total training episodes.",
+  "id": "https://openalex.org/W4415988511"
+ },
+ {
+  "title": "Learning to Prevent Grasp Failure with Soft Hands: From On-Line Prediction to Dual-Arm Grasp Recovery",
+  "year": 2022,
+  "type": "book-chapter",
+  "venue": "Springer tracts in advanced robotics",
+  "all_venues": [
+   "Springer tracts in advanced robotics"
+  ],
+  "doi": "https://doi.org/10.1007/978-3-030-92521-5_12",
+  "cited": 2,
+  "oa_url": null,
+  "abstract": "",
+  "id": "https://openalex.org/W4226073386"
+ },
+ {
+  "title": "Enhancing Regrasping Efficiency Using Prior Grasping Perceptions with Soft Fingertips",
+  "year": 2025,
+  "type": "preprint",
+  "venue": "arXiv",
+  "all_venues": [
+   "arXiv"
+  ],
+  "doi": "https://doi.org/10.48550/arxiv.2503.11057",
+  "cited": 0,
+  "oa_url": "https://arxiv.org/pdf/2503.11057",
+  "abstract": "Grasping the same object in different postures is often necessary, especially when handling tools or stacked items. Due to unknown object properties and changes in grasping posture, the required grasping force is uncertain and variable. Traditional methods rely on real-time feedback to control the grasping force cautiously, aiming to prevent slipping or damage. However, they overlook reusable information from the initial grasp, treating subsequent regrasping attempts as if they were the first, which significantly reduces efficiency. To improve this, we propose a method that utilizes perception from prior grasping attempts to predict the required grasping force, even with changes in position. We also introduce a calculation method that accounts for fingertip softness and object asymmetry. Theoretical analyses demonstrate the feasibility of predicting grasping forces across various postures after a single grasp. Experimental verifications attest to the accuracy and adaptability of our prediction method. Furthermore, results show that incorporating the predicted grasping force into feedback-based approaches significantly enhances grasping efficiency across a range of everyday objects.",
+  "id": "https://openalex.org/W4417060249"
+ },
+ {
+  "title": "Differentiable Optimization-Based Modular Planning Framework for Pick-and-Place with Regrasp",
+  "year": 2026,
+  "type": "conference-paper",
+  "venue": "Proceedings - IEEE International Conference on Robotics and Automation/Proceedings",
+  "all_venues": [
+   "Proceedings - IEEE International Conference on Robotics and Automation/Proceedings"
+  ],
+  "doi": "https://doi.org/10.1109/icra57385.2026.11696037",
+  "cited": 0,
+  "oa_url": null,
+  "abstract": "Robotic manipulation commonly involves pick-and-place tasks in which regrasp may be necessary for low-dexterity manipulators. Many existing approaches rely on sampling, which becomes inefficient when repeated regrasp is required in high-dimensional configuration spaces. We propose a modular planning framework that comprises differentiable optimization-based modules: grasp generation, stable pose prediction, inverse kinematics solving, and path planning. The modular design yields a systematic pipeline, enabling direct pick-and-place, static or non-static release, and repeated regrasp by solving each module as needed. Each module leverages differentiable geometric features to efficiently solve its corresponding optimization problem. Our framework explicitly accounts for grasp constraints across both task scenes and predicts stable poses for regrasp planning via optimization rather than expensive physics simulations, thereby improving the feasibility and efficiency of planning. We validated the framework in pick-and-place simulations and real-world experiments.",
+  "id": "https://openalex.org/W7220862405"
+ },
+ {
+  "title": "FlipToSee: A Probabilistic Stable Placement Prior for Active Visual Exploration via Regrasping",
+  "year": 2026,
+  "type": "preprint",
+  "venue": "King Abdullah University of Science and Technology Repository (King Abdullah University of Science and Technology)",
+  "all_venues": [
+   "King Abdullah University of Science and Technology Repository (King Abdullah University of Science and Technology)",
+   "arXiv"
+  ],
+  "doi": "https://doi.org/10.48550/arxiv.2609.20078",
+  "cited": 0,
+  "oa_url": "https://repository.kaust.edu.sa/server/api/core/bitstreams/48e2b470-6b90-47b4-b52d-c7bcfa870a72/content",
+  "abstract": "Active visual exploration of tabletop objects often requires reorienting an unknown resting object onto a different stable support face to expose occluded surfaces. To identify such placements without exhaustive physical search, we learn a probabilistic placement prior from a single-view point cloud. Stable placement prediction is inherently multimodal, and conventional 6-DoF regression introduces further ambiguity by modeling translation and in-plane yaw. We therefore propose FlipToSee, a probabilistic framework that removes this representational ambiguity by parameterizing placements as unit support normals on $S^2$ while modeling their multimodal conditional distribution via a von Mises--Fisher mixture density network. To decouple mode diversity from physical robustness, FlipToSee deterministically extracts a compact candidate set from the mixture components and applies robustness-aware reranking using an auxiliary head trained with candidate-aligned supervision. In simulation, FlipToSee achieves $98.4\\%$ first-proposal success on in-distribution objects, $95.3\\%$ on out-of-distribution shapes, and $90.0\\%$ under zero-shot transfer to household YCB objects. We further demonstrate the learned placement prior on a physical robot by integrating it with grasp and motion planning for exploratory regrasping.",
+  "id": "https://openalex.org/W7213592263"
+ },
+ {
+  "title": "Tactile-Guided Regrasping: Virtual Search Optimization via Extrapolated Haptic Contact",
+  "year": 2026,
+  "type": "preprint",
+  "venue": "SSRN Electronic Journal",
+  "all_venues": [
+   "SSRN Electronic Journal"
+  ],
+  "doi": "https://doi.org/10.2139/ssrn.7271234",
+  "cited": 0,
+  "oa_url": "https://doi.org/10.2139/ssrn.7271234",
+  "abstract": "",
+  "id": "https://openalex.org/W7202276994"
+ },
+ {
+  "title": "Closed-Loop Placement Planning for Regrasping and Reconstruction With Single-View RGB-D Images",
+  "year": 2025,
+  "type": "article",
+  "venue": "IEEE Transactions on Automation Science and Engineering",
+  "all_venues": [
+   "IEEE Transactions on Automation Science and Engineering"
+  ],
+  "doi": "https://doi.org/10.1109/tase.2025.3558473",
+  "cited": 3,
+  "oa_url": null,
+  "abstract": "In robotic reorientation, achieving certain positions or orientations within a workspace can be difficult due to collisions and interference between objects and the environment. Regrasping is a technology that overcomes limitations on object reorientation using multiple pick-and-place actions. However, constructing a regrasping graph, which consists of predicted intermediate placements, is challenging with only partial observations of unknown objects. To address this challenge, we design a closed-loop placement planning system using single-view RGB-D images. This system seamlessly integrates perception and manipulation processes, capturing RGB-D images for object reconstruction while predicting intermediate placements for constructing regrasping graphs simultaneously. To optimize the regrasping graph construction, we propose a Truncated Signed Distance Function (TSDF)-based placement evaluation algorithm that selects the next-best-placement by estimating the information gain and retention of the placements. Additionally, we adopt a novel data fusion method based on predicted intermediate placements to enhance object reconstruction and TSDF updates, effectively mitigating in-hand errors. Our system surpasses baselines in accuracy and diversity of placement predictions. It demonstrates superior performance in object reconstruction, excelling in quantitative analysis and visualization. Real-world experiments validate the effectiveness of our system in reorientation and reconstru",
+  "id": "https://openalex.org/W4409257461"
+ },
+ {
+  "title": "Robust In-Hand Reorientation With Hierarchical RL-Based Motion Primitives and Model-Based Regrasping",
+  "year": 2025,
+  "type": "article",
+  "venue": "IEEE Robotics and Automation Practice",
+  "all_venues": [
+   "IEEE Robotics and Automation Practice"
+  ],
+  "doi": "https://doi.org/10.1109/rap.2025.3633232",
+  "cited": 2,
+  "oa_url": null,
+  "abstract": "In-hand manipulation has become increasingly popular in recent robotics research, probably due to the growing trend towards humanoids and Artificial General Intelligence (AGI). Although existing works show promising results, they typically require expensive dexterous hands, depth cameras and tactile sensors which are challenging for algorithm reproduction and large-scale applications. To address this issue, this paper proposes a practical and low-cost solution to the classic in-hand cube reorientation task. The proposed method is characterized by a hierarchical structure. Specifically, several in-hand motion primitives, such as object rotation and flipping, are trained using Reinforcement Learning (RL). A high-level decision module switches between these motion primitives, adapting to specific task requirements without the need for retraining. We demonstrate that the proposed method achieves continuous reorientation of the cube for nearly twenty minutes using only a low-cost LEAP Hand and a single RGB camera. The proposed method was the winning solution for in-hand manipulation at the 9th Robotic Grasping and Manipulation Competition (RGMC) during ICRA 2024. Implementation details and evaluation results are discussed in this paper. We also open-source hardware designs, code, and videos on https://rgmc-xl-team.github.io/inhand_reorientation/ to encourage re-implementation and further development.",
+  "id": "https://openalex.org/W4416286524"
+ },
+ {
+  "title": "Optimizing Local Explainability in Robotic Grasp Failure Prediction",
+  "year": 2025,
+  "type": "article",
+  "venue": "Electronics",
+  "all_venues": [
+   "Electronics"
+  ],
+  "doi": "https://doi.org/10.3390/electronics14122363",
+  "cited": 4,
+  "oa_url": "https://www.mdpi.com/2079-9292/14/12/2363/pdf?version=1749467108",
+  "abstract": "This paper presents a local explainability mechanism for robotic grasp failure prediction that enhances machine learning transparency at the instance level. Building upon pre hoc explainability concepts, we develop a neighborhood-based optimization approach that leverages the Jensen\u2013Shannon divergence to ensure fidelity between predictor and explainer models at a local level. Unlike traditional post hoc methods such as LIME, our local in-training explainability framework directly optimizes the predictor model during training, then fine-tunes the pre-trained explainer for each test instance within its local neighborhood. Experiments with Shadow\u2019s Smart Grasping System demonstrate that our approach maintains black-box-level prediction accuracy while providing faithful local explanations with significantly improved point fidelity, neighborhood fidelity, and stability compared to LIME. In addition, our approach addresses the critical need for transparent and reliable grasp failure prediction systems by providing explanations consistent with the model\u2019s local behavior, thereby enhancing trust in autonomous robotic grasping systems. Our analysis also shows that the proposed framework generates explanations more efficiently, requiring substantially less computational time than post hoc methods. Through a detailed examination of neighborhood size effects and explanation quality, we further demonstrate how users can select appropriate local neighborhoods to balance explanation quality",
+  "id": "https://openalex.org/W4411151776"
+ },
+ {
+  "title": "Enhancing Robotic Grasp Failure Prediction Using A Pre-hoc Explainability Framework",
+  "year": 2024,
+  "type": "conference-paper",
+  "venue": "IEEE International Conference on Automation Science and Engineering (CASE)",
+  "all_venues": [
+   "IEEE International Conference on Automation Science and Engineering (CASE)"
+  ],
+  "doi": "https://doi.org/10.1109/case59546.2024.10711481",
+  "cited": 5,
+  "oa_url": null,
+  "abstract": "Enhancing the explainability of machine learning (ML) models is crucial for bridging their use gap for practical applications of robotic autonomy. The common standard for adding explainability has been to use a post-hoc explanation approach. However, post-hoc approaches have recently attracted criticism for their lack of transparency, specifically because the post-hoc methods learn a surrogate model after the predictive model has already been learned, which means that the explanations are not authentically explaining the model\u2019s behavior. This study aims to add explainability to the task of robot grasping failure prediction using Factorization Machines as the predictive model and using a novel pre-hoc explainability framework to learn an explainable Factorization Machine model. Unlike post-hoc methods, pre-hoc explainability starts with learning the explainable model before training the black-box model and then provides guidance while learning the latter to make predictions that are faithful to the explanations through a regularization mechanism. Through a detailed case study, we explore the trade-off between prediction accuracy and explanation fidelity and show that our framework is able to make predictions that are more accurate than an explainable white-box model while simultaneously learning a model whose pre-hoc explanations achieve a high level of fidelity relative to the predictions. Results show that our framework can predict the robustness of the grasp with 83% accur",
+  "id": "https://openalex.org/W4403676936"
+ },
+ {
+  "title": "Comparative Analysis of Post Hoc Explainable Methods for Robotic Grasp Failure Prediction",
+  "year": 2025,
+  "type": "article",
+  "venue": "Electronics",
+  "all_venues": [
+   "Electronics"
+  ],
+  "doi": "https://doi.org/10.3390/electronics14091868",
+  "cited": 6,
+  "oa_url": "https://www.mdpi.com/2079-9292/14/9/1868/pdf?version=1746263676",
+  "abstract": "In human\u2013robot collaborative environments, predicting and explaining robotic grasp failures is crucial for effective operation. While machine learning models can predict failures accurately, they often lack transparency, limiting their utility in critical applications. This paper presents a comparative analysis of three post hoc explanation methods\u2014Tree-SHAP, LIME, and TreeInterpreter\u2014for explaining grasp failure predictions from white-box and black-box models. Using a simulated robotic grasping dataset, we evaluate these methods based on their agreement in identifying important features, similarity in feature importance rankings, dependency on model type, and computational efficiency. Our findings reveal that Tree-SHAP and TreeInterpreter demonstrate stronger consistency with each other than with LIME, particularly for correctly predicted failures. The choice of ML model significantly affects explanation consistency, with simpler models yielding more agreement across methods. TreeInterpreter offers a substantial computational advantage, operating approximately 24 times faster than Tree-SHAP and over 2000 times faster than LIME for complex models. All methods consistently identify effort in joint 1 across fingers 1 and 3 as critical factors in grasp failures, aligning with mechanical design principles. These insights contribute to developing more transparent and reliable robotic grasping systems, enabling better human\u2013robot collaboration through improved failure understanding",
+  "id": "https://openalex.org/W4410068653"
+ },
+ {
+  "title": "In-Hand Re-grasp Manipulation with Passive Dynamic Actions via Imitation Learning",
+  "year": 2023,
+  "type": "preprint",
+  "venue": "arXiv",
+  "all_venues": [
+   "arXiv"
+  ],
+  "doi": "https://doi.org/10.48550/arxiv.2309.15455",
+  "cited": 3,
+  "oa_url": "https://arxiv.org/pdf/2309.15455",
+  "abstract": "Re-grasp manipulation leverages on ergonomic tools to assist humans in accomplishing diverse tasks. In certain scenarios, humans often employ external forces to effortlessly and precisely re-grasp tools like a hammer. Previous development on controllers for in-grasp sliding motion using passive dynamic actions (e.g.,gravity) relies on apprehension of finger-object contact information, and requires customized design for individual objects with varied geometry and weight distribution. It limits their adaptability to diverse objects. In this paper, we propose an end-to-end sliding motion controller based on imitation learning (IL) that necessitates minimal prior knowledge of object mechanics, relying solely on object position information. To expedite training convergence, we utilize a data glove to collect expert data trajectories and train the policy through Generative Adversarial Imitation Learning (GAIL). Simulation results demonstrate the controller's versatility in performing in-hand sliding tasks with objects of varying friction coefficients, geometric shapes, and masses. By migrating to a physical system using visual position estimation, the controller demonstrated an average success rate of 86%, surpassing the baseline algorithm's success rate of 35% of Behavior Cloning(BC) and 20% of Proximal Policy Optimization (PPO).",
+  "id": "https://openalex.org/W4387227712"
+ },
+ {
+  "title": "Grasp Failure Constraints for Fast and Reliable Pick-and-Place Using Multi-Suction-Cup Grippers",
+  "year": 2025,
+  "type": "article",
+  "venue": "IEEE Transactions on Automation Science and Engineering",
+  "all_venues": [
+   "IEEE Transactions on Automation Science and Engineering",
+   "arXiv"
+  ],
+  "doi": "https://doi.org/10.1109/tase.2025.3629037",
+  "cited": 13,
+  "oa_url": "https://arxiv.org/pdf/2408.03498",
+  "abstract": "Multi-suction-cup grippers are often used to perform pick-and-place robotic tasks, especially in industrial settings where grasping a wide range of light to heavy objects in limited amounts of time is a common requirement. However, most existing works focus on using one or two suction cups to grasp only lightweight objects with irregular shapes. There is a lack of research on robust manipulation of heavy objects using larger arrays of suction cups, which introduces challenges in modeling and predicting grasp failure. This paper presents a general approach to modeling grasp strength in multi-suction-cup grippers, introducing new constraints usable for trajectory planning and optimization to achieve fast and reliable pick-and-place maneuvers. The primary modeling challenge is the accurate prediction of the distribution of loads at each suction cup while grasping objects. To solve for this load distribution, we find minimum spring potential energy configurations through a simple quadratic program. This results in a computationally efficient analytical solution that can be integrated to formulate grasp failure constraints in time-optimal trajectory planning. Finally, we present experimental results to validate the efficiency and accuracy of the proposed model.",
+  "id": "https://openalex.org/W7105617158"
+ },
+ {
+  "title": "Don't Start Over\u2014Nudge: Correcting Robotic Grasp Failures Mid-Execution with Tactile-Conditioned Residual Policies",
+  "year": 2025,
+  "type": "preprint",
+  "venue": "Figshare",
+  "all_venues": [
+   "Figshare"
+  ],
+  "doi": "https://doi.org/10.6084/m9.figshare.31341124",
+  "cited": 0,
+  "oa_url": "https://doi.org/10.6084/m9.figshare.31341124",
+  "abstract": "When a robotic manipulator guided by a vision-language-action (VLA) model slips, misaligns, or under-closes during a grasp, the standard recovery strategy is to abort, re-perceive, and re-plan from scratch\u2014wasting seconds that matter on fast-paced production lines. We propose a different philosophy: detect the failure during execution and apply a small corrective \"nudge\" that salvages the attempt without replanning. Our system layers a lightweight tactile-conditioned residual policy on top of a frozen VLA base policy. A GelSight-style tactile sensor mounted on the gripper fingers detects slip onset, contact asymmetry, and insufficient grasp force within 40 ms. These tactile features condition a residual action network that outputs a corrective \u0394SE(3) displacement and gripper-width adjustment, which is added to the base policy's next commanded action. The residual policy is trained from 600 demonstrations (half successes, half near-failures) using a contrastive objective that separates correctable failures from irrecoverable ones. On a physical Franka Emika Panda across 12 household objects, our system converts 74% of would-be failures into successes, raising the overall grasp success rate from 81% (VLA alone) to 95%, with only 52 ms added latency per control step. Ablation studies confirm that both tactile feedback and the residual formulation are essential.",
+  "id": "https://openalex.org/W7128908343"
+ },
+ {
+  "title": "Tactile sensor arrays for fragile object grasp and re-grasp through robotic grippers using PDMS\u2013f-MWCNT nanocomposites",
+  "year": 2026,
+  "type": "article",
+  "venue": "Journal of Materials Science: Materials in Electronics",
+  "all_venues": [
+   "Journal of Materials Science: Materials in Electronics"
+  ],
+  "doi": "https://doi.org/10.1007/s10854-026-18079-x",
+  "cited": 0,
+  "oa_url": null,
+  "abstract": "",
+  "id": "https://openalex.org/W7172004718"
+ },
+ {
+  "title": "Robot failure mode prediction with deep learning sequence models",
+  "year": 2024,
+  "type": "article",
+  "venue": "Neural Computing and Applications",
+  "all_venues": [
+   "Neural Computing and Applications"
+  ],
+  "doi": "https://doi.org/10.1007/s00521-024-10856-1",
+  "cited": 8,
+  "oa_url": null,
+  "abstract": "",
+  "id": "https://openalex.org/W4405620487"
+ },
+ {
+  "title": "A three-step model for the detection of stable grasp points with machine learning",
+  "year": 2021,
+  "type": "article",
+  "venue": "Integrated Computer-Aided Engineering",
+  "all_venues": [
+   "Integrated Computer-Aided Engineering"
+  ],
+  "doi": "https://doi.org/10.3233/ica-210659",
+  "cited": 9,
+  "oa_url": null,
+  "abstract": "Robotic grasping in dynamic environments is still one of the main challenges in automation tasks. Advances in deep learning methods and computational power suggest that the problem of robotic grasping can be solved by using a huge amount of training data and deep networks. Despite these huge accomplishments, the acceptance and usage in real-world scenarios is still limited. This is mainly due to the fact that the collection of the training data is expensive, and that the trained network is a black box. While the collection of the training data can sometimes be facilitated by carrying it out in simulation, the trained networks, however, remain a black box. In this study, a three-step model is presented that profits both from the advantages of using a simulation approach and deep neural networks to identify and evaluate grasp points. In addition, it even offers an explanation for failed grasp attempts. The first step is to find all grasp points where the gripper can be lowered onto the table without colliding with the object. The second step is to determine, for the grasp points and gripper parameters from the first step, how the object moves while the gripper is closed. Finally, in the third step, for all grasp points from the second step, it is predicted whether the object slips out of the gripper during lifting. By this simplification, it is possible to understand for each grasp point why it is stable and \u2013 just as important \u2013 why others are unstable or not feasible. All of ",
+  "id": "https://openalex.org/W3184981881"
+ },
+ {
+  "title": "Learning Purely Tactile In-Hand Manipulation with a Torque-Controlled Hand",
+  "year": 2022,
+  "type": "conference-paper",
+  "venue": "Proceedings - IEEE International Conference on Robotics and Automation/Proceedings",
+  "all_venues": [
+   "Proceedings - IEEE International Conference on Robotics and Automation/Proceedings",
+   "arXiv",
+   "elib (German Aerospace Center)"
+  ],
+  "doi": "https://doi.org/10.1109/icra46639.2022.9812093",
+  "cited": 71,
+  "oa_url": "https://arxiv.org/pdf/2204.03698",
+  "abstract": "We show that a purely tactile dextrous in-hand manipulation task with continuous regrasping, requiring permanent force closure, can be learned from scratch and executed robustly on a torque-controlled humanoid robotic hand. The task is rotating a cube without dropping it, but in contrast to OpenAI's seminal cube manipulation task [1], the palm faces downwards and no cameras but only the hand's position and torque sensing are used. Although the task seems simple, it combines for the first time all the challenges in execution as well as learning that are important for using in-hand manipulation in real-world applications. We efficiently train in a precisely modeled and identified rigid body simulation with off-policy deep reinforcement learning, significantly sped up by a domain adapted curriculum, leading to a moderate 600 CPU hours of training time. The resulting policy is robustly transferred to the real humanoid DLR Hand-II, e.g., reaching more than 46 full $2\\pi$ rotations of the cube in a single run and allowing for disturbances like different cube sizes, hand orientation, or pulling a finger.",
+  "id": "https://openalex.org/W4285047691"
+ },
+ {
+  "title": "Learning to Predict Diverse Stable Placements for Extrinsic Manipulation on a Support Plane",
+  "year": 2023,
+  "type": "article",
+  "venue": "IEEE Transactions on Cognitive and Developmental Systems",
+  "all_venues": [
+   "IEEE Transactions on Cognitive and Developmental Systems",
+   "arXiv"
+  ],
+  "doi": "https://doi.org/10.1109/tcds.2023.3330989",
+  "cited": 9,
+  "oa_url": "https://arxiv.org/pdf/2210.05349",
+  "abstract": "Extrinsic manipulation, a technique that enables robots to leverage extrinsic resources for object manipulation, presents practical yet challenging scenarios. Particularly in the context of extrinsic manipulation on a supporting plane, regrasping becomes essential for achieving the desired final object poses. This process involves sequential operation steps and stable placements of objects, which provide grasp space for the robot. To address this challenge, we focus on predicting diverse placements of objects on the plane using deep neural networks. A framework that comprises orientation generation, placement refinement, and placement discrimination stages is proposed, leveraging point clouds to obtain precise and diverse stable placements. To facilitate training, a large-scale dataset is constructed, encompassing stable object placements and contact information between objects. Through extensive experiments, our approach is demonstrated to outperform the start-of-the-art, achieving an accuracy rate of 90.4% and a diversity rate of 81.3% in predicted placements. Furthermore, we validate the effectiveness of our approach through real-robot experiments, demonstrating its capability to compute sequential pick-and-place steps based on the predicted placements for regrasping objects to goal poses that are not readily attainable within a single step. Videos and dataset are available at https://sites.google.com/view/pmvlr2022/.",
+  "id": "https://openalex.org/W4388505466"
+ },
+ {
+  "title": "Working Backwards: Learning to Place by Picking",
+  "year": 2024,
+  "type": "conference-paper",
+  "venue": "IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS)",
+  "all_venues": [
+   "IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS)",
+   "arXiv"
+  ],
+  "doi": "https://doi.org/10.1109/iros58592.2024.10802173",
+  "cited": 2,
+  "oa_url": "https://arxiv.org/pdf/2312.02352",
+  "abstract": "We present placing via picking (PvP), a method to autonomously collect real-world demonstrations for a family of placing tasks in which objects must be manipulated to specific, contact-constrained locations. With PvP, we approach the collection of robotic object placement demonstrations by reversing the grasping process and exploiting the inherent symmetry of the pick and place problems. Specifically, we obtain placing demonstrations from a set of grasp sequences of objects initially located at their target placement locations. Our system can collect hundreds of demonstrations in contact-constrained environments without human intervention using two modules: compliant control for grasping and tactile regrasping. We train a policy directly from visual observations through behavioural cloning, using the autonomously-collected demonstrations. By doing so, the policy can generalize to object placement scenarios outside of the training environment without privileged information (e.g., placing a plate picked up from a table). We validate our approach in home robot scenarios that include dishwasher loading and table setting. Our approach yields robotic placing policies that outperform policies trained with kinesthetic teaching, both in terms of success rate and data efficiency, while requiring no human supervision.",
+  "id": "https://openalex.org/W4405788218"
+ },
+ {
+  "title": "FoRe: A Force-Guided Framework for Autonomous Grasp Recovery in Vision-Language-Action Models",
+  "year": 2026,
+  "type": "preprint",
+  "venue": "arXiv",
+  "all_venues": [
+   "arXiv"
+  ],
+  "doi": "https://doi.org/10.48550/arxiv.2611.27011",
+  "cited": 0,
+  "oa_url": "https://arxiv.org/pdf/2611.27011",
+  "abstract": "Vision-language-action (VLA) models have demonstrated strong performance in grasp-based manipulation, yet reliable recovery from local grasping failures remains challenging. Specifically, in pick-and-place tasks, policies may continue transport after a failed grasp instead of retrying, potentially reflecting overreliance on proprioceptive cues for stage progression and limited retry supervision. Existing recovery approaches typically rely on deployment-time guidance or demonstration augmentation. We introduce Force-guided Recovery (FoRe), a framework for autonomous recovery from local grasping failures. Using force feedback, FoRe partitions demonstrations into approach-grasp and transport-placement stages to train separate policies. To supplement limited retry supervision, FoRe then initializes a dedicated retry policy from the approach-grasp policy and refines it through local reinforcement learning (RL) from post-failure states. To avoid inappropriate stage progression, a controller combines force feedback with grasp-command status at inference to coordinate the stage policies, detect grasp failures, and invoke the retry policy. We also construct LIBERO-SUCTION, a force-augmented suction manipulation benchmark adapted from LIBERO, with complete demonstration trajectories for policy training. FoRe consistently improves task success rates for VLA-Adapter and $\u03c0_{0.5}$ on LIBERO-SUCTION, LIBERO, and real-world tasks. On LIBERO-SUCTION, average absolute gains are 18.4% and 6.5%",
+  "id": "https://openalex.org/W7238826085"
+ },
+ {
+  "title": "Haptic-Informed ACT with a Soft Gripper and Recovery-Informed Training for Pseudo Oocyte Manipulation",
+  "year": 2025,
+  "type": "conference-paper",
+  "venue": "IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS)",
+  "all_venues": [
+   "IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS)",
+   "arXiv"
+  ],
+  "doi": "https://doi.org/10.1109/iros60139.2025.11246396",
+  "cited": 1,
+  "oa_url": "https://arxiv.org/pdf/2506.18212",
+  "abstract": "In this paper, we introduce Haptic-Informed ACT, an advanced robotic system for pseudo oocyte manipulation, integrating multimodal information and Action Chunking with Transformers (ACT). Traditional automation methods for oocyte transfer rely heavily on visual perception, often requiring human supervision due to biological variability and environmental disturbances. Haptic-Informed ACT enhances ACT by incorporating haptic feedback, enabling real-time grasp failure detection and adaptive correction. Additionally, we introduce a 3D-printed TPU soft gripper to facilitate delicate manipulations. Experimental results demonstrate that Haptic-Informed ACT improves the task success rate, robustness, and adaptability compared to conventional ACT, particularly in dynamic environments. These findings highlight the potential of multimodal learning in robotics for biomedical automation.",
+  "id": "https://openalex.org/W4416750454"
+ },
+ {
+  "title": "Design of a 3-D Tactile Sensing Array for Incipient Slip Detection in Robotic Dexterous Manipulation",
+  "year": 2024,
+  "type": "article",
+  "venue": "IEEE Transactions on Instrumentation and Measurement",
+  "all_venues": [
+   "IEEE Transactions on Instrumentation and Measurement"
+  ],
+  "doi": "https://doi.org/10.1109/tim.2024.3436064",
+  "cited": 13,
+  "oa_url": null,
+  "abstract": "Fully reconfigurable tactile information sensing is indispensable of intelligent robotics intended for varieties of human-machine interactive applications. Current focus of the existing tactile sensors is still mostly on determining contact forces with high sensitivity or large measuring range, yet other tactile information especially the occurrence of incipient slip is equally noteworthy for stable grasping. Herein this article, a tactile sensing array consisted of four separate sensing units of similar pattern is proposed, which allows different areas of the gripper-object interface to change individually. A seesaw-like prototype based on floating electrode structure is introduced into the design of each sensing unit, drastically reducing unexpected coupling induced by the coupled response between in-plane stretch and out-of-plane pressure. The fabricated prototype of the tactile sensing array is of great flexibility and has displayed excellent multidimensional force sensing capability in terms of high sensitivity (2.38 kPa\u22121 for normal direction and 0.199 kPa\u22121 for tangential directions) and large measuring range (265 kPa for normal direction and 90 kPa for tangential directions). A feasible scheme based on empirical mode decomposition (EMD) was applied for validation of incipient slippage. Detected vibration component of first intrinsic mode function (IMF1) signals as well as real-time variation of stationary tangential force-to-normal force ratio were both taken into con",
+  "id": "https://openalex.org/W4401163822"
+ },
+ {
+  "title": "Model Predictive Actor-Critic: Accelerating Robot Skill Acquisition with Deep Reinforcement Learning",
+  "year": 2021,
+  "type": "conference-paper",
+  "venue": "Proceedings - IEEE International Conference on Robotics and Automation/Proceedings",
+  "all_venues": [
+   "Proceedings - IEEE International Conference on Robotics and Automation/Proceedings",
+   "arXiv"
+  ],
+  "doi": "https://doi.org/10.1109/icra48506.2021.9561298",
+  "cited": 66,
+  "oa_url": "https://arxiv.org/pdf/2103.13842",
+  "abstract": "Substantial advancements to model-based reinforcement learning algorithms have been impeded by the model-bias induced by the collected data, which generally hurts performance. Meanwhile, their inherent sample efficiency warrants utility for most robot applications, limiting potential damage to the robot and its environment during training. Inspired by information theoretic model predictive control and advances in deep reinforcement learning, we introduce Model Predictive Actor-Critic (MoPAC)\u2020, a hybrid model-based/model-free method that combines model predictive rollouts with policy optimization as to mitigate model bias. MoPAC leverages optimal trajectories to guide policy learning, but explores via its model-free method, allowing the algorithm to learn more expressive dynamics models. This combination guarantees optimal skill learning up to an approximation error and reduces necessary physical interaction with the environment, making it suitable for real-robot training. We provide extensive results showcasing how our proposed method generally outperforms current state-of-the-art and conclude by evaluating MoPAC for learning on a physical robotic hand performing valve rotation and finger gaiting\u2013a task that requires grasping, manipulation, and then regrasping of an object.",
+  "id": "https://openalex.org/W3138373469"
+ },
+ {
+  "title": "Learning In-Hand Object Reaching to General 6D Poses",
+  "year": 2026,
+  "type": "preprint",
+  "venue": "arXiv",
+  "all_venues": [
+   "arXiv"
+  ],
+  "doi": "https://doi.org/10.48550/arxiv.2609.13761",
+  "cited": 4,
+  "oa_url": "https://arxiv.org/pdf/2609.13761",
+  "abstract": "In-hand manipulation allows multi-fingered dexterous hands to reconfigure grasped objects without releasing and regrasping them. This improves manipulation efficiency by reducing repeated grasp acquisition and large arm motions. However, most learning-based methods focus on reorientation, continuous rotation, or translation, whereas many tasks require joint control of object position and orientation. We formulate this capability as in-hand 6D object pose reaching: starting from an existing grasp, coordinated finger motions move the object to a palm-relative target pose. We present POISE (Palm-relative Object reaching In SE(3)), a sim-to-real reinforcement learning framework for this task. POISE combines diverse stable-grasp initialization, goal- and geometry-conditioned control, an adaptive 6D goal curriculum, and a compact reward scheme for pose reaching and grasp preservation. In simulation, diverse initialization raises held-out-grasp success from 40.1% to 51.5% and post-drop recovery from 33.8% to 72.9%; the curriculum raises full-range success from 6.2% to 59.5%. On hardware, the grasp-maintenance reward improves three-target sequence success from 20% to 80%. In real-world experiments, POISE reaches successive 6D targets without manual reset across multiple object geometries and wrist orientations, and recovers from external disturbances. To support further research in dexterous manipulation, we will release our code at https://junxiaolin.github.io/poise-website/.",
+  "id": "https://openalex.org/W7213372064"
+ },
+ {
+  "title": "Learning Gentle Grasping Using Vision, Sound, and Touch",
+  "year": 2025,
+  "type": "conference-paper",
+  "venue": "IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS)",
+  "all_venues": [
+   "IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS)",
+   "arXiv"
+  ],
+  "doi": "https://doi.org/10.1109/iros60139.2025.11246722",
+  "cited": 8,
+  "oa_url": "https://arxiv.org/pdf/2503.07926",
+  "abstract": "In our daily life, we often encounter objects that are fragile and can be damaged by excessive grasping force, such as fruits. For these objects, it is paramount to grasp gently\u2014not using the maximum amount of force possible, but rather the minimum amount of force necessary. This paper proposes using visual, tactile, and auditory signals to learn to grasp and regrasp objects stably and gently. Specifically, we use audio signals as an indicator of gentleness during the grasping, and then train an end-to-end action-conditional model from raw visuo-tactile inputs that predicts both the stability and the gentleness of future grasping candidates, thus allowing the selection and execution of the most promising action. Experimental results on a multi-fingered hand over 1,500 grasping trials demonstrated that our model is useful for gentle grasping by validating the predictive performance (3.27% higher accuracy than the vision-only variant) and providing interpretations of their behavior. Finally, real-world experiments confirmed that the grasping performance with the trained multi-modal model outperformed other baselines (17% higher rate for stable and gentle grasps than vision-only). Our approach requires neither tactile sensor calibration nor analytical force modeling, drastically reducing the engineering effort to grasp fragile objects. Dataset and videos are available at https://lasr.org/research/gentle-grasping.",
+  "id": "https://openalex.org/W4416749330"
+ },
+ {
+  "title": "Temporal Visuo-Tactile Learning for Dexterous Grasp Stability",
+  "year": 2026,
+  "type": "preprint",
+  "venue": "arXiv",
+  "all_venues": [
+   "arXiv"
+  ],
+  "doi": "https://doi.org/10.48550/arxiv.2610.10283",
+  "cited": 1,
+  "oa_url": "https://arxiv.org/pdf/2610.10283",
+  "abstract": "Humans can grasp everyday objects with almost perfect success rates using fingertip tactile feedback, yet much of the robotic grasping literature emphasizes vision-based grasp selection with parallel grippers. In this work, we systematically investigate how high-resolution, dynamic tactile sensing contributes to grasp stability prediction and model-guided grasping in dexterous robotic hands. To this end, we collected a dataset of 10,000 grasp trials across 200 objects using a multi-fingered robotic hand equipped with four Digit 360 tactile sensors, recording external vision, proprioception, and tactile streams throughout each grasp. With this dataset, we trained end-to-end temporal multimodal models to predict post-lift stability from pre-lift grasp observations and compared sensing modalities and encoding backbones. Experimental results and controlled input ablations show that incorporating touch, and particularly high-resolution, dynamic touch, improves grasp stability prediction. Finally, we deployed the learned predictor as an online stability gate on the real robot, where visuo-tactile model-guided regrasping improved the success rate among executed lifts by 10.5 percentage points over a non-tactile gate. These results show how rich fingertip sensing and expressive temporal models that capture the dynamics of touch can support learned grasping with multi-fingered hands without explicit contact or force modeling, providing a scalable data-driven path from tactile experien",
+  "id": "https://openalex.org/W7220946873"
+ },
+ {
+  "title": "Autonomous learning-free grasping and robot-to-robot handover of unknown objects",
+  "year": 2025,
+  "type": "article",
+  "venue": "Autonomous Robots",
+  "all_venues": [
+   "Autonomous Robots"
+  ],
+  "doi": "https://doi.org/10.1007/s10514-025-10201-y",
+  "cited": 7,
+  "oa_url": "https://link.springer.com/content/pdf/10.1007/s10514-025-10201-y.pdf",
+  "abstract": "In this paper, we propose a learning-free approach for an autonomous robotic system to grasp, hand over, and regrasp previously unseen objects. The proposed framework includes two main components: a novel grasping detector to predict grasping poses directly from the point cloud and a reachability-aware handover planner to select the exchange pose and grasping poses for two robots. In the grasping detection stage, multiple superquadrics are first recovered at different positions within the object, representing the local geometric feature of the object. Our algorithm then exploits the tri-symmetry feature of superquadrics and synthesizes a list of antipodal grasps from each recovered superquadric. An evaluation model is designed to assess and quantify the quality of each grasp candidate. In the handover planning stage, the planner first selects grasping candidates that have high scores and a larger number of collision-free partners. Then the exchange location is computed by utilizing two signed distance fields (SDF) which model the reachability space for the pair of two robots. To evaluate the performance of the proposed method, we first run experiments on isolated and packed scenes to corroborate the effectiveness of our grasping detection method. Then the handover experiments are conducted on a dual-arm system with two 7 degrees of freedom (DoF) manipulators. The results indicate that our method shows better performance compared with the state-of-the-art, without the need for",
+  "id": "https://openalex.org/W4411745344"
+ },
+ {
+  "title": "LIBERO-RECOVER: Beyond Task Success Towards Failure Recovery in Robotic Manipulation Models",
+  "year": 2026,
+  "type": "preprint",
+  "venue": "arXiv",
+  "all_venues": [
+   "arXiv"
+  ],
+  "doi": "https://doi.org/10.48550/arxiv.2609.05178",
+  "cited": 22,
+  "oa_url": "https://arxiv.org/pdf/2609.05178",
+  "abstract": "Vision-Language-Action (VLA) or World Action (WAM) models have recently demonstrated remarkable performance in robotic manipulation. On LIBERO, SOTA method have achieved nearly 100\\% success rates, seemingly suggesting that the models are ready for deployment in real world. However, near perfect performance on existing benchmarks can be misleading: success under ideal conditions does not imply real world robustness. Existing benchmarks primarily evaluate task completion from predefined initial states, while real world interactions inevitably involve failures such as failed grasps, collisions, and unintended object movements. A robot must therefore not only execute tasks successfully, but also recognize and recover from failures to continue the task. Yet this capability remains largely unmeasured, revealing a critical gap between benchmark performance and real world reliability. To address this gap, we introduce LIBERO-Recover Benchmark, a large scale benchmark for failure recovery in robotic manipulation. Built upon LIBERO, we collect real execution failures from SOTA embodied models and construct 1,000+ scenarios across four recovery levels: (1) Action Retry, (2) Action Adaptation, (3) Object State Recovery, and (4) Environmental Recovery. We evaluate four core capabilities: spatial understanding, object structure reasoning, interaction understanding, and topological reasoning. As the first large-scale benchmark for embodied failure recovery, LIBERO-Recover shifts evaluation",
+  "id": "https://openalex.org/W7211887144"
+ },
+ {
+  "title": "Beyond accuracy in machine learning.",
+  "year": 2022,
+  "type": "dissertation",
+  "venue": "ThinkIR: The University of Louisville's Institutional Repository (University of Louisville)",
+  "all_venues": [
+   "ThinkIR: The University of Louisville's Institutional Repository (University of Louisville)"
+  ],
+  "doi": "https://doi.org/10.18297/etd/3804",
+  "cited": 0,
+  "oa_url": "https://ir.library.louisville.edu/cgi/viewcontent.cgi?article=5198&context=etd",
+  "abstract": "Machine Learning (ML) algorithms are widely used in our daily lives. The need to increase the accuracy of ML models has led to building increasingly powerful and complex algorithms known as black-box models which do not provide any explanations about the reasons behind their output. On the other hand, there are white-box ML models which are inherently interpretable while having lower accuracy compared to black-box models. To have a productive and practical algorithmic decision system, precise predictions may not be sufficient. The system may need to have transparency and be able to provide explanations, especially in applications with safety-critical contexts such as medicine, aerospace, robotics, and self-driving vehicles; or in socially-sensitive domains such as credit scoring and predictive policing. This is because having transparency can help explain why a certain decision was made and this, in turn, could be useful in discovering possible biases that lead to discrimination against any individual or group of people. Fairness and bias are other aspects that need to be considered in evaluating ML models. Therefore, depending on the application domain, accuracy, explainability, and fairness from bias may be necessary in building a practical and effective algorithmic decision system. However, in practice, it is challenging to have a model that optimizes all of these three aspects simultaneously. In this work, we study ML criteria that go beyond accuracy in two different prob",
+  "id": "https://openalex.org/W4300980734"
+ },
+ {
+  "title": "Learning Pick and Place: Lessons from Reinforcement Learning in Simulated Environments",
+  "year": 2026,
+  "type": "conference-paper",
+  "venue": "Springer eBooks",
+  "all_venues": [
+   "Springer eBooks"
+  ],
+  "doi": "https://doi.org/10.1007/978-3-032-32895-3_2",
+  "cited": 0,
+  "oa_url": "https://link.springer.com/content/pdf/10.1007/978-3-032-32895-3_2.pdf",
+  "abstract": "As collaboration between humans and machines increases in factory workspaces, algorithms and applications must be carefully and flexibly designed to meet this degree of dynamic environment. This work presents insights gained from applying Deep Reinforcement Learning (DRL) to a pick-and-place scenario, evaluating productivity and grasp stability within a simulated setting, while questioning the ease of implementation and its readiness for industry adoption. The results show that although agents can learn, the training progress is time-intensive and strongly depends on optimal hyperparameter selection, which took over 70 days on a NVIDIA A4000 GPU. The final simulation model presented success rates varying from 75.9% to 12.2% when performing an end-to-end pick-and-place task in different difficulty settings, which is significantly below the expected performance for industry adoption. Failures are categorized into three types: grasp failures, collisions, and task timeouts. Future experiments aim to implement hybrid RL and motion planning strategies on real hardware, leveraging strengths of both methods in complex manipulation scenarios.",
+  "id": "https://openalex.org/W7253058987"
+ },
+ {
+  "title": "Getting a Grip: Learning Precise Robot-To-Human Handovers with Hand Pose Conditioning",
+  "year": 2026,
+  "type": "conference-paper",
+  "venue": "IEEE RO-MAN",
+  "all_venues": [
+   "IEEE RO-MAN",
+   "Lund University Publications (Lund University)"
+  ],
+  "doi": "https://doi.org/10.1109/ro-man72286.2026.11714942",
+  "cited": 0,
+  "oa_url": null,
+  "abstract": "Robot-to-human handovers are fundamental for collaborative robots, particularly in surgical contexts where instruments must be delivered accurately without regrasping. We investigate the role of hand representation in learning precise robot-to-human handover behaviors in complex contexts such as surgery. Using a dataset of 180 teleoperated demonstrations, an image-based Action Chunking with Transformers (ACT) policy is compared to a variant conditioned on explicit 3D hand pose information extracted from visual observations. Our findings highlight the importance of representation in close human-robot interaction tasks and suggest that explicit hand pose information is critical for learning precise and usable robot-to-human handovers in surgical settings.",
+  "id": "https://openalex.org/W7220984328"
+ },
+ {
+  "title": "Learning to estimate incipient slip with tactile sensing to gently grasp objects",
+  "year": 2024,
+  "type": "conference-paper",
+  "venue": "Proceedings - IEEE International Conference on Robotics and Automation/Proceedings",
+  "all_venues": [
+   "Proceedings - IEEE International Conference on Robotics and Automation/Proceedings"
+  ],
+  "doi": "https://doi.org/10.1109/icra57147.2024.10611517",
+  "cited": 15,
+  "oa_url": null,
+  "abstract": "To gently grasp objects, robots need to balance generating enough friction yet avoiding too much force that could damage the object. In practice, the force regulation is challenging to implement since it requires knowledge of the friction coefficient, which can vary from object to object and even from grasp to grasp. Tactile sensing offers a window in the contact mechanics and provides information about friction. Notably touch can detect the precursor of the object slipping away from the grasp. To find this information, tactile sensors measure the deformation field of an artificial skin in both the normal and tangential direction. However, current approaches only react to slip and therefore react too late to perturbations. The object slips, inducing a failure of the grasp and damage. In this study, we introduce a method that uses machine-learning to anticipate slip by computing the so-called safety margin of the grasp. This safety margin represents the extra lateral force that maintains the contact away from the frictional limit. To find this value, we use a high-density camera-based tactile sensor to measure the 3D deformation of the surface via the movement of 82 colored markers. We trained a Convolutional Neural Network (CNN) to estimate the safety margin from the tactile images. Because it gives a distance to slip, the safety margin is a powerful metric for regulating grasp forces. As a testament of this effectiveness, we show that a simple proportional controller can rob",
+  "id": "https://openalex.org/W4401413646"
+ },
+ {
+  "title": "The Good Grasp, the Bad Grasp, and the Plateau in Tactile-Based Grasp Stability Prediction",
+  "year": 2022,
+  "type": "conference-paper",
+  "venue": "IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS)",
+  "all_venues": [
+   "Espace \u00c9TS (ETS)",
+   "IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS)"
+  ],
+  "doi": "https://doi.org/10.1109/iros47612.2022.9981360",
+  "cited": 8,
+  "oa_url": null,
+  "abstract": "Research around tactile sensing for grasp stability prediction in robotic manipulators continues to be popular, however few works are able to achieve a high classification accuracy. Due to simulation complexity, data-driven methods are often forced to rely on experimental data, yielding small, often unbalanced, data sets. In this work, the authors use a 3972 sample data set to explore the effects of the data set composition on the performance of a classifier. While maintaining a similar overall accuracy, the ability to recognize a grasp failure was significantly impacted by the composition of the data set. The authors propose an autonomous pipeline designed to generate more diverse failure grasps. On failure-rich data, a tactile-based classifier with a balanced training set achieved a classification accuracy of 84.68% while maintaining a recall of the grasp failure class of 76%. This represents a 71.79% improvement in recall over a model trained on a larger but unbalanced data set.",
+  "id": "https://openalex.org/W4312879755"
+ },
+ {
+  "title": "FINGR: Learning Dexterous Hand Control for Real-World Rubik's Cube Solving",
+  "year": 2026,
+  "type": "preprint",
+  "venue": "arXiv",
+  "all_venues": [
+   "arXiv"
+  ],
+  "doi": "https://doi.org/10.48550/arxiv.2609.33973",
+  "cited": 1,
+  "oa_url": "https://arxiv.org/pdf/2609.33973",
+  "abstract": "Manipulating a Rubik's Cube with a single dexterous hand is a challenging test of sustained, contact-rich control: the hand must execute successive layer turns while keeping the cube secure. Each turn requires some fingers to support the cube while others push a moving layer, release contact, and reset for the next move. To learn this coordination, we introduce FINGR (Future-supervised Interaction Network with Geometric Representations), a policy that combines finger-relative geometry with future interaction prediction. A shared point encoder expresses the cube relative to each fingertip and aggregates its points without depending on cubie indexing. Learned future tokens share the observation encoder and receive supervision for contact-force changes, layer-turn progress, and finger joint displacement at multiple time scales. The resulting representation conditions a flow policy that directly generates finger actions. On a real dexterous hand, our policy achieves 99.0% success over 300 turn attempts, compared with 79.7% for the base flow policy. Integrated with grasping and table-assisted regrasping, the policy solves all ten scrambled $2\\times2\\times2$ cubes in a mean complete-system time of approximately 137 seconds. The project website is available at https://www.lyt0112.com/projects/FINGR",
+  "id": "https://openalex.org/W7214708105"
+ },
+ {
+  "title": "Learning to estimate incipient slip with tactile sensing to gently grasp objects",
+  "year": 2024,
+  "type": "article",
+  "venue": "Research Repository (Delft University of Technology)",
+  "all_venues": [
+   "Research Repository (Delft University of Technology)"
+  ],
+  "doi": null,
+  "cited": 0,
+  "oa_url": "https://repository.tudelft.nl/file/File_97929043-cd20-44fe-b4b0-b842ec416097",
+  "abstract": "To gently grasp objects, robots need to balance generating enough friction yet avoiding too much force that could damage the object. In practice, the force regulation is challenging to implement since it requires knowledge of the friction coefficient, which can vary from object to object and even from grasp to grasp. Tactile sensing offers a window in the contact mechanics and provides information about friction. Notably touch can detect the precursor of the object slipping away from the grasp. To find this information, tactile sensors measure the deformation field of an artificial skin in both the normal and tangential direction. However, current approaches only react to slip and therefore react too late to perturbations. The object slips, inducing a failure of the grasp and damage. In this study, we introduce a method that uses machine-learning to anticipate slip by computing the so-called safety margin of the grasp. This safety margin represents the extra lateral force that maintains the contact away from the frictional limit. To find this value, we use a high-density camera-based tactile sensor to measure the 3D deformation of the surface via the movement of 82 colored markers. We trained a Convolutional Neural Network (CNN) to estimate the safety margin from the tactile images. Because it gives a distance to slip, the safety margin is a powerful metric for regulating grasp forces. As a testament of this effectiveness, we show that a simple proportional controller can rob",
+  "id": "https://openalex.org/W7250313963"
+ },
+ {
+  "title": "Online Adaptation to Latent Physical Properties for Learning from Demonstration",
+  "year": 2026,
+  "type": "preprint",
+  "venue": "arXiv",
+  "all_venues": [
+   "arXiv"
+  ],
+  "doi": "https://doi.org/10.48550/arxiv.2611.06118",
+  "cited": 1,
+  "oa_url": "https://arxiv.org/pdf/2611.06118",
+  "abstract": "Manipulating visually identical objects with different physical properties requires adapting actions based on information acquired through interaction. We address the problem of learning from demonstrations how to adapt manipulation actions, such as regrasping and changing contact locations, based on physical-property information acquired during interaction. To this end, we propose a learning-from-demonstration method that learns latent representations of physical properties needed to predict object responses and conditions a policy on online estimates of these representations. A dynamics model and object-specific latent representations are jointly learned from demonstrations that include behaviors adapting to the objects' physical properties, and the learned representations are then used to condition an imitation policy. During execution, the dynamics model and policy weights remain fixed, while the latent representation is updated based on the discrepancy between predicted and actual observations, allowing interaction with the object to inform action generation. Real-world and simulation experiments with objects whose centers of mass differ suggest that online adaptation through latent representations of physical properties can improve task success rates. However, in simulation, success rates on center-of-mass locations absent from the demonstrations remained around 30%, indicating limited adaptation to unseen physical properties. Project page: https://isri-aist.github.io/l",
+  "id": "https://openalex.org/W7225311735"
+ },
+ {
+  "title": "DexMimicAnything: Learning Generalizable In-Hand Manipulation Skills from Human Demonstrations",
+  "year": 2026,
+  "type": "preprint",
+  "venue": "arXiv",
+  "all_venues": [
+   "arXiv"
+  ],
+  "doi": "https://doi.org/10.48550/arxiv.2611.39288",
+  "cited": 1,
+  "oa_url": "https://arxiv.org/pdf/2611.39288",
+  "abstract": "Humans skillfully use diverse tools, seamlessly transitioning between in-hand manipulation skills such as rotation, translation, and regrasping. However, learning a dexterous manipulation policy that tracks diverse hand-object references across objects and in-hand skills remains challenging. We present DexMimicAnything (DMA), to our knowledge the first hand-object co-tracking controller that learns in-hand skills from human demonstrations and generalizes these skills to new objects and motions without per-object or per-reference training. To learn a general controller, we build DexEmpla from 40.1 hours of human demonstrations with objects of varied shapes and use model-based reinforcement learning to train a single policy to track the retargeted hand-object motions. We evaluate DMA in simulation and on hardware. In simulation, DMA leads the evaluated methods with 80.4% success on unseen motions of training objects and 69.7% on novel objects, versus 49.8% and 32.7% for the strongest baseline, which trains one policy per test motion. The same controller completes six tool-use tasks with unseen tools on a Wuji Hand 2, with 71.1% success in motion tracking and 80.0% in teleoperation.",
+  "id": "https://openalex.org/W7241998775"
+ },
+ {
+  "title": "Improving Grasp Stability with Rotation Measurement from Tactile Sensing",
+  "year": 2021,
+  "type": "conference-paper",
+  "venue": "IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS)",
+  "all_venues": [
+   "IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS)",
+   "arXiv"
+  ],
+  "doi": "https://doi.org/10.1109/iros51168.2021.9636488",
+  "cited": 57,
+  "oa_url": "https://arxiv.org/pdf/2108.00301",
+  "abstract": "Rotational displacement about the grasping point is a common grasp failure when an object is grasped at a location away from its center of gravity. Tactile sensors with soft surfaces, such as GelSight sensors, can detect the rotation patterns on the contacting surfaces when the object rotates. In this work, we propose a model-based algorithm that detects those rotational patterns and measures rotational displacement using the GelSight sensor. We also integrate the rotation detection feedback into a closed-loop regrasping framework, which detects the rotational failure of grasp in an early stage and drives the robot to a stable grasp pose. We validate our proposed rotation detection algorithm and grasp-regrasp system on self-collected dataset and online experiments to show how our approach accurately detects the rotation and increases grasp stability.",
+  "id": "https://openalex.org/W3191911496"
+ }
+]

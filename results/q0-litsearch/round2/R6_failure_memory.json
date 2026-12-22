@@ -1,0 +1,875 @@
+[
+ {
+  "id": "https://openalex.org/W3092569237",
+  "title": "Non-Markov Policies to Reduce Sequential Failures in Robot Bin Picking",
+  "year": 2020,
+  "type": "conference-paper",
+  "venue": "IEEE International Conference on Automation Science and Engineering (CASE)",
+  "all_venues": [
+   "IEEE International Conference on Automation Science and Engineering (CASE)",
+   "arXiv"
+  ],
+  "doi": "https://doi.org/10.1109/case48305.2020.9216844",
+  "cited": 9,
+  "abstract": "A new generation of automated bin picking systems using deep learning is evolving to support increasing demand for e-commerce. To accommodate a wide variety of products, many automated systems include multiple gripper types and/or tool changers. However, for some objects, sequential grasp failures are common: when a computed grasp fails to lift and remove the object, the bin is often left unchanged; as the sensor input is consistent, the system retries the same grasp over and over, resulting in a significant reduction in mean successful picks per hour (MPPH). Based on an empirical study of sequential failures, we characterize a class of \u201csequential failure objects\u201d (SFOs) - objects prone to sequential failures based on a novel taxonomy. We then propose three non-Markov picking policies that incorporate memory of past failures to modify subsequent actions. Simulation experiments on SFO models and the EGAD dataset [19] suggest that the non-Markov policies significantly outperform the Markov policy in terms of the sequential failure rate and MPPH. In physical experiments on 50 heaps of 12 SFOs the most effective Non-Markov policy increased MPPH over the Dex-Net Markov policy by 107%."
+ },
+ {
+  "id": "https://openalex.org/W2161468655",
+  "title": "Altered Precision Grasping in Stumptail Macaques after Fasciculus Cuneatus Lesions",
+  "year": 1992,
+  "type": "article",
+  "venue": "Somatosensory & Motor Research",
+  "all_venues": [
+   "PubMed",
+   "Somatosensory & Motor Research"
+  ],
+  "doi": "https://doi.org/10.3109/08990229209144763",
+  "cited": 46,
+  "abstract": "Patterns of precision grasp are described in stumptail macaques (Macaca arctoides) before and after lesions of the fasciculus cuneatus (FC). Three monkeys were videotaped while reaching for and grasping small food items. From these videotapes, records were made of the style and outcome of each grasp. Kinematic measurements were also made to describe grip formation and terminal grasp. During grip formation, grip aperture was measured as the distance between the tips of the index finger and the thumb. For terminal grasp, the joint angles of the index finger were measured. The majority of grasps by normal monkeys were of the precision type, in which the item was carried between the tips of the index finger and thumb. Each normal monkey approached objects with a highly consistent grip formation; that is, the fingertips formed a small grip aperture during the approach, and the aperture varied little on repeated grasps. To grasp an item, the forefinger moved in a multiarticular pattern, in which the proximal joint flexed and the distal joint extended. As a result of this combination of movements, the forefinger pad was placed directly onto the object. Following FC transection, the monkeys were studied for 10 months, beginning 1 month after the lesion, to allow for recovery from the acute effects of surgery. The monkeys could grasp the food items, but they rarely opposed the fingertips in precision grasp. Grip formation was altered and was characterized either by excessive grip aperture or by little to no finger opening. All of the monkeys used the table surface to help grasp items. Combined multiarticular patterns of flexion and extension were never observed postoperatively; they were replaced by flexion at all joints of the fingers. These results suggest that the FCs are more important for precision grasping than for other, less refined grasp forms (e.g., power grasps; Napier, 1956). The FCs provide critical proprioceptive feedback to cerebral areas involved in the plann"
+ },
+ {
+  "id": "https://openalex.org/W966828360",
+  "title": "Coordination of Reaching and Grasping in Prosthetic and Normal Limbs",
+  "year": 1991,
+  "type": "book-chapter",
+  "venue": "Springer eBooks",
+  "all_venues": [
+   "Springer eBooks"
+  ],
+  "doi": "https://doi.org/10.1007/978-94-011-3626-6_15",
+  "cited": 1,
+  "abstract": ""
+ },
+ {
+  "id": "https://openalex.org/W2068711179",
+  "title": "Hand selection for object grasping is influenced by recent motor history",
+  "year": 2013,
+  "type": "article",
+  "venue": "Psychonomic Bulletin & Review",
+  "all_venues": [
+   "Psychonomic Bulletin & Review",
+   "PubMed",
+   "PubMed Central"
+  ],
+  "doi": "https://doi.org/10.3758/s13423-013-0504-2",
+  "cited": 17,
+  "abstract": ""
+ },
+ {
+  "id": "https://openalex.org/W2463542632",
+  "title": "Digit Position and Force Synergies During Unconstrained Grasping",
+  "year": 2016,
+  "type": "book-chapter",
+  "venue": "Springer series on touch and haptic systems",
+  "all_venues": [
+   "Cineca Institutional Research Information System (Tor Vergata University)",
+   "MPG.PuRe (Max Planck Society)",
+   "Max Planck Digital Library",
+   "PUB \u2013 Publications at Bielefeld University (Bielefeld University)",
+   "Publikationen an der Universit\u00e4t Bielefeld (Universit\u00e4t Bielefeld)",
+   "Springer series on touch and haptic systems"
+  ],
+  "doi": "https://doi.org/10.1007/978-3-319-26706-7_3",
+  "cited": 5,
+  "abstract": ""
+ },
+ {
+  "id": "https://openalex.org/W190888020",
+  "title": "A double embryo transfer on days 2 and 4 or 5 improves pregnancy outcome in patients with good embryos but repeated failures in IVF or ICSI.",
+  "year": 2004,
+  "type": "article",
+  "venue": "PubMed",
+  "all_venues": [
+   "PubMed",
+   "University of Ioannina"
+  ],
+  "doi": null,
+  "cited": 39,
+  "abstract": "The purpose of this paper was to evaluate the outcome of a double embryo transfer during the same cycle for patients who had had three or more implantation failures in IVF-ET or ICSI-ET programs after the transfer of good quality embryos in all attempts. Forty-five women who had had previous unsuccessful attempts in IVF-ET or ICSI-ET programs after transfer of good quality embryos (Group A) were included in the study. Group A was divided into two subgroups, Group A1 consisted of 34 patients who underwent embryo transfer on day 2 and day 4 after pick-up and Group A2 consisted of ten patients who underwent embryo transfer on day 2 and day 5 after pick-up. Forty-two other women with a similar unsuccessful history in IVF-ET (Group B) were studied as controls. The patients in this group had a day 4 or 5 only transfer without having an additional day 2 transfer. The outcome of the procedure was compared in the two groups. Double embryo transfer had beneficial effects on patients with good embryos but with previous failure attempts. These patients had a 38.2% clinical pregnancy rate and a 50% total pregnancy rate if the additional embryo transfer was done on day 4 and a 60% clinical and 60% total pregnancy rate if the additional embryo transfer was done on day 5. Our data showed that excellent pregnancy rates can be obtained with a commercially available medium and double embryo transfers on days 2 and 4 or 5 after pick-up for patients with good quality embryos that have had previous failure attempts in an IVF-ET program. Due to the fact that endometrial maturation varies considerably in each patient, an adequate endometrial maturation and improved uterine receptivity seem to be the reason for improved pregnancy rates with double embryo transfers. It was also shown that morullae have high viability and high potential for implantation and pregnancy."
+ },
+ {
+  "id": "https://openalex.org/W1438174189",
+  "title": "Haptic feedback overrides visual size information during repeated grasping",
+  "year": 2015,
+  "type": "article",
+  "venue": "Journal of Vision",
+  "all_venues": [
+   "Journal of Vision"
+  ],
+  "doi": "https://doi.org/10.1167/15.12.1149",
+  "cited": 1,
+  "abstract": "Haptic feedback consists of the tactile and kinesthetic information available during physical interaction with surfaces and objects. When grasping an object, haptic information specifies object size and therefore may influence grasp kinematics over multiple grasps. In real-world grasping movements, the visual size of an object exactly corresponds to its haptically specified size, confounding the relative influences of these two modalities on grasp performance. As a result, accurate grasp performance in repeated grasping tasks may not be attributed entirely to veridical encoding of visual size. In these experiments, we independently controlled the visual and haptic information presented during repeated grasping of vertically-oriented rectangular bars. Visual bar sizes were presented using a computer display and an oblique mirror such that the bars appeared at eye height 40 cm in front of the seated observer. Haptic size information was provided by physical bars presented at the same 3D locations as the visual bars. Vision of the hand and physical arrangement was unavailable, making it impossible to notice size mismatches. In Experiment 1, three physical bars were grasped in a random order in three blocks of 30 grasps. In each block, the visual bars appeared smaller (-4 mm), larger (+4 mm), or equal in size to the physical bars. Maximum Grip Aperture scaling matched the physical size differences across all three blocks while we found no modulations due to visual size variation. To further investigate the time course of visuo-haptic integration, we ran a follow-up experiment looking at how MGA scaling develops over 14 repeated grasps at bars with seven different visuo-haptic combinations. Our results suggest that visual information is initially dominant in determining the size of the maximum grip aperture, but haptic information gradually overrides visual information in less than ten trials and enables physically accurate grasp performance. Meeting abstract presented a"
+ },
+ {
+  "id": "https://openalex.org/W4311803298",
+  "title": "Sensorimotor learning of depth cue combination for reach-to-grasp actions",
+  "year": 2022,
+  "type": "article",
+  "venue": "Journal of Vision",
+  "all_venues": [
+   "Journal of Vision"
+  ],
+  "doi": "https://doi.org/10.1167/jov.22.14.4264",
+  "cited": 1,
+  "abstract": "An observer\u2019s planned grip size during reach-to-grasp actions is a combination of the estimates derived from visual depth cues like binocular disparity and texture gradients. Here, we investigate how sensorimotor learning mechanisms dynamically adjust cue combination based on experience with haptically-derived estimates of object shape, termed 3D cue remapping. Classic models of depth perception predict that 3D cue remapping occurs when the visual system detects a mismatch between visual and haptic information (i.e., \u2018cue reweighting\u2019). According to these models, a cue conflict between visual cue estimates is required to determine which estimator should be adjusted so that the combined-cue estimate aligns with haptic feedback. A recently developed alternative model named Intrinsic Constraint proposes that cue combination is approximated as a vector sum, resulting in larger depth estimates for stimuli that have more cues (e.g., disparity only vs. disparity and texture). Accordingly, we reasoned that if an observer grasps an unchanging shape but is shown virtual cue consistent renderings with alternately one and more cues, the visuomotor system should detect sensorimotor errors for stimuli with additional cues and attenuate the influence of those cues in subsequent depth judgements. We tested this prediction psychophysically. Participants repeatedly grasped a physical object of unchanging size while viewing virtual objects with one, two or three cues, which were confirmed to produce different depth estimates in a pre-test. Importantly, the physical object and all cues were rendered to specify consistent depth. Across the experiment we observed a change in motor planning consistent with 3D cue remapping. Planned grip size was initially larger for stimuli with more cues, but these differences decreased with repeated grasps. This learning is predicted by a computational model that dynamically adjusts cue combination based on the pattern of sensorimotor error signals obta"
+ },
+ {
+  "id": "https://openalex.org/W4307042027",
+  "title": "Performance evaluation and failure analysis of conical picks used in a Botswana (Ngwato) mine",
+  "year": 2022,
+  "type": "article",
+  "venue": "Engineering Failure Analysis",
+  "all_venues": [
+   "Engineering Failure Analysis",
+   "Nelson Mandela University Research Repository"
+  ],
+  "doi": "https://doi.org/10.1016/j.engfailanal.2022.106872",
+  "cited": 36,
+  "abstract": ""
+ },
+ {
+  "id": "https://openalex.org/W2610111017",
+  "title": "High-hardness alloy substituted by low hardness during drilling and cutting experiments of conical pick",
+  "year": 2017,
+  "type": "article",
+  "venue": "International Journal of Rock Mechanics and Mining Sciences",
+  "all_venues": [
+   "International Journal of Rock Mechanics and Mining Sciences"
+  ],
+  "doi": "https://doi.org/10.1016/j.ijrmms.2017.04.006",
+  "cited": 15,
+  "abstract": ""
+ },
+ {
+  "id": "https://openalex.org/W2363274363",
+  "title": "Changes in the spectral power and coherence of the EEG alpha rhythm in humans performing grasp efforts by the right and left arm",
+  "year": 2006,
+  "type": "article",
+  "venue": "Neurophysiology",
+  "all_venues": [
+   "Neurophysiology"
+  ],
+  "doi": "https://doi.org/10.1007/s11062-006-0046-6",
+  "cited": 2,
+  "abstract": ""
+ },
+ {
+  "id": "https://openalex.org/W4388240410",
+  "title": "Self-Supervised Regression of sEMG Signals Combining Non-Negative Matrix Factorization With Deep Neural Networks for Robot Hand Multiple Grasping Motion Control",
+  "year": 2023,
+  "type": "article",
+  "venue": "IEEE Robotics and Automation Letters",
+  "all_venues": [
+   "Archivio istituzionale della ricerca (Alma Mater Studiorum Universit\u00e0 di Bologna)",
+   "IEEE Robotics and Automation Letters"
+  ],
+  "doi": "https://doi.org/10.1109/lra.2023.3329764",
+  "cited": 13,
+  "abstract": "Advanced Human-In-The-Loop (HITL) control strategies for robot hands based on surface electromyography (sEMG) are among major research questions in robotics. Due to intrinsic complexity and inaccuracy of labeling procedures, unsupervised regression of sEMG signals has been employed in literature, however showing several limitations in realizing multiple grasping motion control. In this work, we propose a novel Human-Robot interface (HRi) based on self-supervised regression of sEMG signals, combining Non-Negative Matrix Factorization (NMF) with Deep Neural Networks (DNN) in order to both avoid explicit labeling procedures and have powerful nonlinear fitting capabilities. Experiments involving 10 healthy subjects were carried out, consisting of an offline session for systematic evaluations and comparisons with traditional unsupervised approaches, and an online session for assessing real-time control of a wearable anthropomorphic robot hand. The offline results demonstrate that the proposed self-supervised regression approach overcame traditional unsupervised methods, even considering different robot hands with dissimilar kinematic structures. Furthermore, the subjects were able to successfully perform online control of multiple grasping motions of a real wearable robot hand, reporting for high reliability over repeated grasp-transportation-release tasks with different objects. Statistical support is provided along with experimental outcomes."
+ },
+ {
+  "id": "https://openalex.org/W7214126956",
+  "title": "Contact-Stable Deformable Tissue Simulation Using Implicit Integration and Live-Pose Grasp Constraints for Laparoscopic Surgery Robot Policy Evaluation",
+  "year": 2026,
+  "type": "preprint",
+  "venue": "arXiv",
+  "all_venues": [
+   "arXiv"
+  ],
+  "doi": "https://doi.org/10.48550/arxiv.2609.25642",
+  "cited": 0,
+  "abstract": "Closed-loop evaluation of surgical robots requires tissue that deforms, can be grasped and lifted, and reproduces the anatomy in which the robot will operate. We present a simulator in which this tissue is reconstructed from a fixed-view RGB-D recording of the surgical field, composited to remove the instruments, closed into watertight volumes and tetrahedralised; the pipeline was applied unchanged to three specimens of two species (thirteen organs, 146,061 tetrahedra, no inverted elements). For one specimen, the organs are placed in a bimanual cell in which two Franka FR3 arms operate motorised instruments through 6 mm trocars. The core contribution is the numerical and contact design that keeps this cell stable: implicit integration, simulation meshes separate from collision meshes, numerical guards, and a grasp constraint captured at the live tissue pose. In 45 repeated grasp-lifts, a friction grasp held the tissue in 0 of 15 trials and each constraint grasp in 13 of 15; on displaced tissue, a rest-pose constraint produced one-step snaps of up to 17.8 mm, which live-pose capture eliminates. Against the recording, front-surface depth error is 1.33 to 1.41 mm, organ silhouette IoU is 0.80, and in five grasp-lifts reproduced from video the landmark displacement RMSE is 11.8 mm against 14.2 mm for a static prediction. Biofidelity is not claimed; the environment is intended for closed-loop feasibility, safety, contact and policy screening."
+ },
+ {
+  "id": "https://openalex.org/W2042226935",
+  "title": "The Human Dorsal Stream Adapts to Real Actions and 3D Shape Processing: A Functional Magnetic Resonance Imaging Study",
+  "year": 2008,
+  "type": "article",
+  "venue": "Journal of Neurophysiology",
+  "all_venues": [
+   "Journal of Neurophysiology",
+   "PubMed"
+  ],
+  "doi": "https://doi.org/10.1152/jn.01376.2007",
+  "cited": 84,
+  "abstract": "We tested whether the control of real actions in an ever-changing environment would show any dependence on prior actions elicited by instructional cues a few seconds before. To this end, adaptation of the functional magnetic resonance imaging signal was measured while human participants sequentially grasped three-dimensional objects in an event-related design, using grasps oriented along the same or a different axis of either the same or a different object shape. We found that the bilateral anterior intraparietal sulcus, an area previously linked to the control of visually guided grasping, along with other areas of the intraparietal sulcus, the left supramarginal gyrus, and the right mid superior parietal lobe showed clear adaptation following both repeated grasps and repeated objects. In contrast, the left ventral premotor cortex and the bilateral dorsal premotor cortex, the two premotor areas often linked to response selection, action planning, and execution, showed only grasp-selective adaptation. These results suggest that, even in real action guidance, parietofrontal areas demonstrate differential involvement in visuomotor processing dependent on whether the action or the object has been previously experienced."
+ },
+ {
+  "id": "https://openalex.org/W49499802",
+  "title": "The motor hierarchy: from kinematics to goals and intentions",
+  "year": 1993,
+  "type": "book-chapter",
+  "venue": "Oxford University Press eBooks",
+  "all_venues": [
+   "Oxford University Press eBooks"
+  ],
+  "doi": "https://doi.org/10.1093/acprof:oso/9780199231447.003.0018",
+  "cited": 109,
+  "abstract": "This chapter examines the different levels of the motor hierarchy within the same stimulus using a recently developed one-back paradigm for inducing repetition suppression in response to observed actions in functional magnetic resonance imaging (fMRI). The result reveals suppression for repeated goals compared to novel goals in the anterior intraparietal sulcus, cerebellum, and basal ganglia. Suppression for repeated grasps compared to novel grasps was found in the lateral occipital cortex (LOC), middle intraparietal sulcus, and inferior frontal gyrus (IFG)."
+ },
+ {
+  "id": "https://openalex.org/W2727089399",
+  "title": "Taste preferences, orosensory food testing, and sound production during feeding by the pearl gourami Trichopodus leerii (Osphronemidae)",
+  "year": 2017,
+  "type": "article",
+  "venue": "Journal of Ichthyology",
+  "all_venues": [
+   "Journal of Ichthyology"
+  ],
+  "doi": "https://doi.org/10.1134/s0032945217030122",
+  "cited": 20,
+  "abstract": "It has been found that the pearl gourami Trichopodus leerii evaluates the quality of food objects (agar\u2013agar pellets with standard size, shape, and color but having different composition) by touching them with their lips without using its long filamentous ventral fins. Orosensory testing is accompanied by repeated grasps\u2212rejections\u2212grasps of the pellets (up to 28 times). Such manipulations become significantly more frequent and the pellet is retained several times longer if the trial ends with ingestion rather than final refusal of the object by the fish. It has been found for the first time that pearl gourami produces clicking sounds while grasping the pellets. The number of sounds is directly related to the number of grasps of the object performed by the fish. Only two (alanine, serine) of 21 amino acids (L-isomers) were attractive to pearl gourami, another 13 acids turned out to be indifferent stimuli, and six acids had a repulsive taste. Pearl gourami was attracted to the taste of sucrose and Chironomidae larvae extract. The addition of citric acid, calcium chloride, and sodium chloride to the pellets did not influence their consumption by the fish. The more attractive the substances contained by the pellets, the longer time is spent by the fish on orosensory testing of the pellet quality."
+ },
+ {
+  "id": "https://openalex.org/W4411521658",
+  "title": "Taste Responses of Carp Fishes (Cyprinidae) to Carboxylic Acids. 2. Feeding Behavior",
+  "year": 2025,
+  "type": "article",
+  "venue": "Journal of Ichthyology",
+  "all_venues": [
+   "Journal of Ichthyology"
+  ],
+  "doi": "https://doi.org/10.1134/s0032945224601751",
+  "cited": 3,
+  "abstract": "The feeding behavior of the dace Leuciscus leuciscus, roach Rutilus rutilus, and common carp Cyprinus carpio was studied using orosensory testing with agar pellets containing carboxylic acids and some other substances (10 \u22121 M). We found that feeding behavior is characterized by species-specific features and features common to these fishes. Dace and common carp in about 10% of experiments reject pellets for repeated grasps, the number of which reaches eight and six, respectively. Roach is more likely to manipulate and make repeated grasps of pellets in >45% of experiments, the maximum number of grasps being 14. The number of repeated grasps does not correlate with the palatability of pellets and does not affect the total duration of their retention in the mouth, which in dace, roach, and common carp does not exceed 1 s in 20, 30, and 60% of experiments, respectively, and positively correlates with the palatability of pellets. The maximum total duration of pellet handling reaches 55 s in dace, 109 s in roach, and 53 s in common carp. When consuming pellets, fish retain them many times longer than when not consuming: up to 13 times in dace, 12\u201315 times in common carp, and up to 20\u201330 times in roach. Differences in manipulation activity are less pronounced, no more than 1.5\u20132.0 times. Fish show stereotypic reactions when testing pellets of any taste quality, the differences between stereotypes are stronger the higher the taste attractiveness of pellets. The relationship between the manifestation of behavior during orosensory food testing and peculiarities of fish biology is discussed."
+ },
+ {
+  "id": "https://openalex.org/W2774750091",
+  "title": "A soft multi-axial force sensor to assess tissue properties in RealTime",
+  "year": 2017,
+  "type": "conference-paper",
+  "venue": "IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS)",
+  "all_venues": [
+   "IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS)",
+   "White Rose Research Online (University of Leeds, The University of Sheffield, University of York)"
+  ],
+  "doi": "https://doi.org/10.1109/iros.2017.8206464",
+  "cited": 12,
+  "abstract": "Objective: This work presents a method for the use of a soft multi-axis force sensor to determine tissue trauma in Minimally Invasive Surgery. Despite recent developments, there is a lack of effective haptic sensing technology employed in instruments for Minimally Invasive Surgery (MIS). There is thus a clear clinical need to increase the provision of haptic feedback and to perform real-time analysis of haptic data to inform the surgical operator. This paper establishes a methodology for the capture of real-time data through use of an inexpensive prototype grasper. Fabricated using soft silicone and 3D printing, the sensor is able to precisely detect compressive and shear forces applied to the grasper face. The sensor is based upon a magnetic soft tactile sensor, using variations in the local magnetic field to determine force. The performance of the sensing element is assessed and a linear response was observed, with a max hysteresis error of 4.1% of the maximum range of the sensor. To assess the potential of the sensor for surgical sensing, a simulated grasping study was conducted using ex vivo porcine tissue. Two previously established metrics for prediction of tissue trauma were obtained and compared from recorded data. The normalized stress rate (kPa.mm-1) of compression and the normalized stress relaxation (\u0394\u03c3R) were analyzed across repeated grasps. The sensor was able to obtain measures in agreement with previous research, demonstrating future potential for this approach. In summary this work demonstrates that inexpensive soft sensing systems can be used to instrument surgical tools and thus assess properties such as tissue health. This could help reduce surgical error and thus benefit patients."
+ },
+ {
+  "id": "https://openalex.org/W4416113062",
+  "title": "TASTE RESPONSES OF CARP FISHES (CYPRINIDAE) TO CARBOXYLIC ACIDS. 2. FEEDING BEHAVIOR",
+  "year": 2025,
+  "type": "article",
+  "venue": "Journal of Ichthyology",
+  "all_venues": [
+   "Journal of Ichthyology"
+  ],
+  "doi": "https://doi.org/10.7868/s3034514625030105",
+  "cited": 0,
+  "abstract": "The feeding behavior of the dace , roach , and common carp was studied using orosensory testing with agar pellets containing carboxylic acids and some other substances (10 M). We found that feeding behavior is characterized by species-specific features and features common to these fishes. Dace and common carp in about 10% of experiments reject pellets for repeated grasps, the number of which reaches eight and six, respectively. Roach is more likely to manipulate and make repeated grasps of pellets in > 45% of experiments, the maximum number of grasps being 14. The number of repeated grasps does not correlate with the palatability of pellets and does not affect the total duration of their retention in the mouth, which in dace, roach, and common carp does not exceed 1 s in 20, 30, and 60% of experiments, respectively, and positively correlates with the palatability of pellets. The maximum total duration of pellet handling reaches 55 s in dace, 109 s in roach, and 53 s in common carp. When consuming pellets, fish manipulate them many times longer than when not consuming: up to 13 times in dace, 12-15 times in common carp, and up to 20-30 times in roach. Differences in manipulation activity are less pronounced, no more than 1.5-2.0 times. Fish show stereotypic reactions when testing pellets of any taste quality, the differences between stereotypes are stronger the higher the taste attractiveness of pellets. The relationship between the manifestation of behavior during orosensory food testing and peculiarities of fish biology is discussed."
+ },
+ {
+  "id": "https://openalex.org/W4399752524",
+  "title": "Measuring pain intensity through physical interaction in an experimental model of cold-induced pain: A method comparison study",
+  "year": 2024,
+  "type": "article",
+  "venue": "Scandinavian Journal of Pain",
+  "all_venues": [
+   "NORA - Norwegian Open Research Archives",
+   "NVA (Nasjonalt vitenarkiv)",
+   "PubMed",
+   "Scandinavian Journal of Pain"
+  ],
+  "doi": "https://doi.org/10.1515/sjpain-2024-0011",
+  "cited": 7,
+  "abstract": "OBJECTIVES: Assessment of pain is challenging given its subjective nature. Standard pain assessment tools have limitations. We aimed to compare the verbal numeric rating scale (NRS) and Grasp, a novel handheld electronic device that reports pain by squeezing. METHODS: To compare Grasp and NRS, healthy adult volunteers were invited to undergo two subsequent standardised tests of cold-triggered pain using a cold pressor test (CPT) at a temperature of 3\u00b0C. Pain intensity was in a randomised manner reported by NRS (scale 0-10) or by squeezing Grasp (0-3 V) during the two CPTs. A third CPT was performed 1 to 14 days later where subjects reported pain by Grasp a second time in order to study the association of repeated Grasp measurements. Acceptable association was a priori considered as mean Kendall's \u03c4-b coefficient (\u03c4-b) \u2265 0.7. The subjects reported their experience of using Grasp in a purpose-made questionnaire. RESULTS: In total, 102 subjects were included, and 96 subjects (56 females) completed all three tests. The association of pain intensity reported by Grasp and NRS was moderate with a mean \u03c4-b of 0.53 (95% confidence interval [CI] 0.47-0.58). The association between the repeated Grasp measurements was weak with a mean \u03c4-b of 0.43 (95% CI 0.37-0.48). Most subjects reported that Grasp was intuitive and easy to use. CONCLUSIONS: Pain intensity reported by squeezing Grasp did not show acceptable association with pain intensity reported by NRS during CPTs. The association between pain intensity reported by Grasp during two CPTs on separate days was weak. Further improvements of the Grasp ball are needed before use in clinical settings."
+ },
+ {
+  "id": "https://openalex.org/W4405463587",
+  "title": "Sensory feedback modulates Weber's law of both perception and action",
+  "year": 2024,
+  "type": "article",
+  "venue": "Journal of Vision",
+  "all_venues": [
+   "Journal of Vision",
+   "PubMed",
+   "PubMed Central"
+  ],
+  "doi": "https://doi.org/10.1167/jov.24.13.10",
+  "cited": 5,
+  "abstract": "Weber's law states that estimation noise is proportional to stimulus intensity. Although this holds in perception, it appears absent in visually guided actions where response variability does not scale with object size. This discrepancy is often attributed to dissociated visual processing for perception and action. Here, we explore an alternative explanation: It is the influence of sensory feedback on motor output that causes this apparent violation. Our research investigated response variability across repeated grasps relative to object size and found that the variability pattern is contingent on sensory feedback. Pantomime grasps with neither online visual feedback nor final haptic feedback showed variability that scaled with object size, as expected by Weber's law. However, this scaling diminished when sensory feedback was available, either directly present in the movement (Experiment 1) or in adjacent movements in the same block (Experiment 2). Moreover, a simple visual cue indicating performance error similarly reduced the scaling of variability with object size in manual size estimates, the perceptual counterpart of grasping responses (Experiment 3). These results support the hypothesis that sensory feedback modulates motor responses and their associated variability across both action and perception tasks. Post hoc analyses indicated that the reduced scaling of response variability with object size could be due to changes in motor mapping, the process mapping visual size estimates to motor outputs. Consequently, the absence of Weber's law in action responses might not indicate distinct visual processing but rather adaptive changes in motor strategies based on sensory feedback."
+ },
+ {
+  "id": "https://openalex.org/W7172533812",
+  "title": "Autonomous Design of Uncertainty-Aware Gripper Finger Using Skin Model Shapes",
+  "year": 2026,
+  "type": "article",
+  "venue": "Procedia CIRP",
+  "all_venues": [
+   "KITopen",
+   "Procedia CIRP",
+   "Repository KITopen (Karlsruhe Institute of Technology)"
+  ],
+  "doi": "https://doi.org/10.1016/j.procir.2026.02.109",
+  "cited": 0,
+  "abstract": "Robust grasping with parallel gripper fingers is often limited by part-to-part geometric variability and uncertainties in object pose, making conventional gripper finger design time-consuming and sensitive to deviations from the nominal shape. This paper presents an uncertainty-aware workflow for automated synthesis of two-finger grippers that integrates Skin Model Shapes as conservative envelopes of end-of-life object realizations in circular production. Candidate finger configurations are parameterized by finger width and immersion depth and evaluated by an algorithm that accounts not only for contact area but also for the resulting forces, while ensuring that the grasp remains feasible within the gripper\u2019s stroke and collision limits. The resulting design is instantiated as a two-part finger set comprising a rigid base finger with an undercut-free, from Skin Model Shape derived contact cavity and a replaceable compliant insert, locally refined on the nominal model. The method is evaluated in an industrial robot cell using repeated grasp-and-lift trials on one nominal part and three deliberately modified variants, applying systematic pose perturbations. Object pose is tracked after gripper closure and after a standardized motion sequence, and performance is benchmarked against a nominal-cut rigid baseline and standard/universal fingers. The results demonstrate manufacturable output generation and reduced post-motion rotational pose drift for the proposed design across the considered variants, while also indicating geometry-dependent failure cases that motivate extensions of the uncertainty bounds and contact-surface synthesis."
+ },
+ {
+  "id": "https://openalex.org/W7213372064",
+  "title": "Learning In-Hand Object Reaching to General 6D Poses",
+  "year": 2026,
+  "type": "preprint",
+  "venue": "arXiv",
+  "all_venues": [
+   "arXiv"
+  ],
+  "doi": "https://doi.org/10.48550/arxiv.2609.13761",
+  "cited": 4,
+  "abstract": "In-hand manipulation allows multi-fingered dexterous hands to reconfigure grasped objects without releasing and regrasping them. This improves manipulation efficiency by reducing repeated grasp acquisition and large arm motions. However, most learning-based methods focus on reorientation, continuous rotation, or translation, whereas many tasks require joint control of object position and orientation. We formulate this capability as in-hand 6D object pose reaching: starting from an existing grasp, coordinated finger motions move the object to a palm-relative target pose. We present POISE (Palm-relative Object reaching In SE(3)), a sim-to-real reinforcement learning framework for this task. POISE combines diverse stable-grasp initialization, goal- and geometry-conditioned control, an adaptive 6D goal curriculum, and a compact reward scheme for pose reaching and grasp preservation. In simulation, diverse initialization raises held-out-grasp success from 40.1% to 51.5% and post-drop recovery from 33.8% to 72.9%; the curriculum raises full-range success from 6.2% to 59.5%. On hardware, the grasp-maintenance reward improves three-target sequence success from 20% to 80%. In real-world experiments, POISE reaches successive 6D targets without manual reset across multiple object geometries and wrist orientations, and recovers from external disturbances. To support further research in dexterous manipulation, we will release our code at https://junxiaolin.github.io/poise-website/."
+ },
+ {
+  "id": "https://openalex.org/W4413924564",
+  "title": "Measuring pain intensity in categories through a novel electronic device during experimental cold-induced pain",
+  "year": 2025,
+  "type": "article",
+  "venue": "Scandinavian Journal of Pain",
+  "all_venues": [
+   "NVA (Nasjonalt vitenarkiv)",
+   "PubMed",
+   "Scandinavian Journal of Pain"
+  ],
+  "doi": "https://doi.org/10.1515/sjpain-2025-0018",
+  "cited": 2,
+  "abstract": "OBJECTIVES: Pain assessment is challenging given its subjective nature, and existing assessment tools have limitations, especially for patients having problems with verbal communication. A prior study evaluated the Grasp, a handheld device for assessing pain intensity through squeezing, showing a moderate association with the numeric rating scale (NRS). This study examined an improved version of the Grasp with instant visual feedback through color-coded categories and compared it to NRS. METHODS: Healthy adults underwent two consecutive cold pressor tests (CPTs), reporting pain intensity via NRS or Grasp with colour-coded feedback. Two additional CPTs assessed the association of repeated measurements with both instruments. The Grasp was calibrated to individual strength before CPTs. RESULTS: Forty-six subjects completed all tests. Pain intensity association between Grasp and NRS was moderate with a mean Kendall's \u03c4-b coefficient (\u03c4-b) of 0.45, 95% confidence interval (CI) 0.35-0.56. Repeated Grasp measurements showed a moderate association (\u03c4-b = 0.37, 95% CI 0.27-0.48), while repeated NRS measurements had a stronger association (\u03c4-b = 0.71, 95% CI 0.64-0.78). After adjusting Grasp to individual squeeze strength (resulting in a 0.0-1.0 scale), a simple equation relating NRS value and mean Grasp value was identified: Grasp = 0.091 \u00d7 NRS. Grouping reports into mild, moderate, and severe pain resulted in agreement proportions across two CPTs of 69% for Grasp and 79% for NRS. CONCLUSIONS: The moderately high agreement proportions for pain intensity categories suggest that the Grasp method with colour-coded feedback may be useful for categorical pain intensity assessment, especially in settings where conventional tools (i.e., NRS) are inconvenient or not feasible."
+ },
+ {
+  "id": "https://openalex.org/W7154041432",
+  "title": "Oops, I Did It Again (But I Know It): Robot Failure Consistency and Awareness in Human-Robot Collaboration",
+  "year": 2026,
+  "type": "conference-paper",
+  "venue": "CHI Conference on Human Factors in Computing Systems",
+  "all_venues": [
+   "CHI Conference on Human Factors in Computing Systems",
+   "arXiv"
+  ],
+  "doi": "https://doi.org/10.1145/3772318.3790336",
+  "cited": 2,
+  "abstract": "In human\u2013robot collaboration, repeated failures are inevitable and can undermine trust and perceptions of robot intelligence. While some failures severely disrupt tasks and others are relatively benign, their cumulative impact on trust is not clearly understood. We investigated whether users perceive repeated failures of the same type differently from varied failures, and how robot awareness of its own failures affects these perceptions. In a collaborative physical task with 54 participants, we manipulated failure sequence (homogeneous vs. heterogeneous) and awareness (none, partial, full). Results show that trust and perceived intelligence were influenced by both current and prior failures, with homogeneous sequences leading to smaller reductions in these evaluations compared to heterogeneous ones. Robots displaying awareness, whether partial or full, were consistently rated higher than unaware robots, particularly for grasping and planning failures. Our findings provide a deeper understanding of how failure type, sequence, and robot awareness shape users\u2019 perceptions of collaborative robots."
+ },
+ {
+  "id": "https://openalex.org/W4391695312",
+  "title": "Action-Driven Tactile Object Exploration for Shape Reconstruction via Silver Nanowire Injected Sensors",
+  "year": 2024,
+  "type": "conference-paper",
+  "venue": "IEEE/SICE International Symposium on System Integration (SII)",
+  "all_venues": [
+   "IEEE/SICE International Symposium on System Integration (SII)",
+   "Nazarbayev University Repository (Nazarbayev University)"
+  ],
+  "doi": "https://doi.org/10.1109/sii58957.2024.10417155",
+  "cited": 0,
+  "abstract": "We present an action-driven tactile exploration system using flexible touch sensors integrated into the fingertips of a robot hand. These sensors are made from foams injected with silver nanotubes that exhibit resistance changes under pressure to enable tactile perception. A microcontroller-based unit captures the resistance, with communication deployed using the Robot Operating System. Our approach is evaluated in tactile object exploration, where robotic finger movements estimate the coordinates of the points of contact upon collisions with an object. Through repeated grasps, a point cloud of the shape of an object is generated. Distinct finger movements, or affordances, are developed to collect new contact points to discriminate four different shapes, including cube, cylinder, pyramid, and sphere. We benchmark our approach on medium and large sets of objects."
+ },
+ {
+  "id": "https://openalex.org/W4221066864",
+  "title": "Anon., \u2018Distress of the Nation\u2019",
+  "year": 2022,
+  "type": "book-chapter",
+  "venue": "Routledge eBooks",
+  "all_venues": [
+   "Routledge eBooks"
+  ],
+  "doi": "https://doi.org/10.4324/9780429198052-38",
+  "cited": 0,
+  "abstract": "Newspapers and magazines often cribbed from their counterparts; here The Morning Chronicle cribs an article from The Montrose Review . The \u2018continental system\u2019 refers to Napoleon\u2019s use of a blockade of commerce between mainland Europe and England. Though criticising the Prince Regent for his paltry response to the distress, the article only calls for private charity to relieve mass hunger. Money has almost disappeared; and the properties of many respectable tradesmen are gradually shrinking from the repeated grasps of the tax gatherer, or lawyer. Indeed, every day brings fresh accounts of new distresses from different parts of these devoted kingdoms, and of the actual increase of the calamity where it has been felt before. In short, retrenchment of national expenditure, is the only remedy for our distress that can at all be availing."
+ },
+ {
+  "id": "https://openalex.org/W2079223619",
+  "title": "Test\u2013retest reliability of computerised hand dynamometry in adults with acquired brain injury",
+  "year": 2012,
+  "type": "article",
+  "venue": "Australian Occupational Therapy Journal",
+  "all_venues": [
+   "Australian Occupational Therapy Journal",
+   "PubMed"
+  ],
+  "doi": "https://doi.org/10.1111/j.1440-1630.2012.01016.x",
+  "cited": 10,
+  "abstract": "BACKGROUND/AIM: The ability to objectively and reliably measure hand performance over time is critical to monitor patient performance and evaluate treatment efficacy. Current spasticity measures are subjective in nature and fail to capture the complexity of the multi-faceted upper motor neuron syndrome. This study examined the test-retest reliability of dynamic computerised hand dynamometry for simultaneously measuring multiple aspects of positive and negative features of the upper motor neuron syndrome during an active grasp and release task. METHODS: Community-living adults with upper motor neuron syndrome following acquired brain injury attending metropolitan spasticity clinics for management of upper limb spasticity (N = 36; mean age 50 years \u00b115) and control participants (N = 27, mean age 40 years \u00b112) completed a computerised hand dynamometry protocol across two testing occasions 5 weeks apart. Objective measurement of Isometric Force, Cycle Duration and Isometric Grip Work, Force Velocity, was completed during a repeated grasp and release test protocol with a computerised hand dynamometer to evaluate the reliability and reproducibility of hand performance. RESULTS: Kendall Coefficient of Concordance W scores ranged from W = 0.69-0.98 for motor elements of grasp and release, including Isometric Force, Cycle Duration, Isometric Grip Work and Force Velocity. CONCLUSIONS: The investigated dynamic computerised hand dynamometry protocol showed fair/good to excellent levels of test-retest reliability in control participants and in subjects with upper motor neuron syndrome following acquired brain injury."
+ },
+ {
+  "id": "https://openalex.org/W2955668063",
+  "title": "Palatability of Water Organisms for Nile Tilapia Oreochromis niloticus (Cichlidae)",
+  "year": 2019,
+  "type": "article",
+  "venue": "Journal of Ichthyology",
+  "all_venues": [
+   "Journal of Ichthyology"
+  ],
+  "doi": "https://doi.org/10.1134/s0032945219030196",
+  "cited": 12,
+  "abstract": "The palatability of six species of aquatic animals and five species of plants for the Nile tilapia Oreochromis niloticus was evaluated. Aqueous extracts of most organisms (ten of 11 species) have an attractive taste, which corresponds to euryphagia and nutritional plasticity of the Nile tilapia. Despite phytophagia, the palatability of an animal extract is higher than that of plants. The low stimulating effect of the extract of the duckweed Lemna minor suggests the presence of natural taste deterrents in it. The extract of the Canadian waterweed Elodea canadensis, depending on the origin of the plant, either completely blocks consumption or has inert taste properties. Different parts of the water hyacinth Eichhornia crassipes (leaves, roots) have a similar palatability. Repeated grasps manifested during orosensory testing of food are not typical for feeding behavior of the Nile tilapia. The results of the study indicate the ability of fish to subtly differentiate food organisms according to their taste qualities and emphasize the important role of taste reception in the choice of food objects by fish."
+ },
+ {
+  "id": "https://openalex.org/W7164009522",
+  "title": "ProbeAct: Probe-Guided Training-Free Failure Recovery in Vision-Language-Action Models",
+  "year": 2026,
+  "type": "preprint",
+  "venue": "arXiv",
+  "all_venues": [
+   "arXiv"
+  ],
+  "doi": "https://doi.org/10.48550/arxiv.2606.09740",
+  "cited": 9,
+  "abstract": "Vision-Language-Action (VLA) models demonstrate strong perfor-1 mance on language-conditioned robotic manipulation within their training dis-2 tribution, yet their generalization capabilities remain fundamentally limited. They3 lack the robustness required to handle perturbations, frequently failing when con-4 fronted with lighting changes, altered camera viewpoints, or small initial-state5 variations. We propose PROBEACT, a training-free runtime intervention frame-6 work that detects and recovers from grasping and placement failures in pre-7 trained VLA policies without modifying their weights or requiring additional8 demonstrations. PROBEACT combines three components: (i) a lightweight multi-9 target hidden-state probe that predicts the 3D positions of task-relevant objects10 from intermediate VLA features, with Hungarian-matched identity tracking for11 multi-object scenes; (ii) an object-agnostic kinematic state machine that detects12 grasp, transport, and placement failures using only gripper-internal signals and13 end-effector kinematics; and (iii) a hierarchical Control Barrier Function (CBF)14 filter that encodes repeated-failure locations as soft safe-set constraints, mini-15 mally correcting VLA actions while preserving baseline behavior. As a plug-and-16 play, training-free intervention loop, PROBEACT is orthogonal to existing train-17 ing pipelines. Evaluated on the LIBERO-plus benchmark, our framework acts as18 a universal safety net, improving the success rate of the OpenVLA-OFT model19 from 69.6% to 74.1%, while demonstrating broad applicability to both base and20 fine-tuned VLA policies."
+ },
+ {
+  "id": "https://openalex.org/W4213041073",
+  "title": "Taste attractivity of tropical echinoderms for barramundi Lates calcarifer",
+  "year": 2022,
+  "type": "article",
+  "venue": "Aquaculture",
+  "all_venues": [
+   "Aquaculture"
+  ],
+  "doi": "https://doi.org/10.1016/j.aquaculture.2022.738051",
+  "cited": 7,
+  "abstract": ""
+ },
+ {
+  "id": "https://openalex.org/W2010751564",
+  "title": "Coding of goal, perspective, and kinematics in action observation",
+  "year": 2010,
+  "type": "article",
+  "venue": "Journal of Vision",
+  "all_venues": [
+   "Journal of Vision"
+  ],
+  "doi": "https://doi.org/10.1167/9.8.1159",
+  "cited": 0,
+  "abstract": "The neural representation of action observation involves brain regions that encode goal-related information, such as the anterior intraparietal sulcus (aIPS) as well as other regions that encode action kinematics, including inferior frontal cortex and superior temporal sulcus (STS). Little is known, however, of the role that visual perspective plays in the coding of actions. In this fMRI repetition suppression (RS) study, subjects (N = 11) watched video clips of a hand reaching to grasp objects from different perspectives and detected rare targets in which the hand wore a ring. Novel or repeated grasp goal (utilize vs transport), perspective (first- vs third-person) and object type were presented in a 2\u00d72\u00d72 design. Surface-based analysis revealed that, in addition to typical action observation regions such as inferior frontal cortex, aIPS, and STS, a widely distributed network showed goal-, perspective-, and object-dependent RS effects. Repeated visual perspective on successive trials produced RS in left insula and cuneus, and right lateral occipitotemporal cortex, while goal repetition reduced the response in the right sylvian fissure. Regions previously implicated in action observation, however, appeared to code for interactions between goal, perspective and object repetition. RS to goal repetition varied depending on perspective in the right ventral premotor cortex and bilateral aIPS. In particular, it appeared that aIPS coded goal-perspective interactions, with either a novel goal or a novel perspective eliciting an increased response relative to repetitions of these stimuli. RS in left STS depended on repetition of goal and object, suggesting a coding of grasp kinematics in this region. In sum, we found that RS effects for goal-directed transitive actions depend on multiple factors including perspective, suggesting extraordinarily high-level encoding of actions. These results provide new details of the visual coding of actions within the human brain."
+ },
+ {
+  "id": "https://openalex.org/W7252722277",
+  "title": "Taste Preferences and Feeding Behavior of Barramundi Lates calcarifer (Latidae). 2. Amino Acid Derivatives and Dipeptides",
+  "year": 2026,
+  "type": "article",
+  "venue": "Journal of Ichthyology",
+  "all_venues": [
+   "Journal of Ichthyology"
+  ],
+  "doi": "https://doi.org/10.1134/s0032945226600217",
+  "cited": 0,
+  "abstract": "The results of a comparative study of the palatability of alanine isomers, glycine derivatives and several dipeptides formed on the basis of alanine, glycine and histidine (concentration of all substances 0.1 M) for juvenile barramundi Lates calcarifer are presented. Presence L-\u03b1-alanine in agar-agar pellets increases their consumption by 3.5 times relative to the control, isomers D-\u03b1- and L-\u03b2-alanine does not affect the consumption of pellets. Glycine and its derivatives increase the consumption of pellets, with trimethylglycine and N,N-dimethylglycine hydrochloride (an increase in consumption by almost three times), the effect of methylglycine is weaker, the minimal effect of sodium glycinate. All dipeptides (glycyl-glycine, alanyl-glycine, alanyl-alanine, alanyl-histidine), unlike the amino acids that form them, have an indifferent taste for barramundi. The study results confirm that structural changes in the molecules of substances can significantly affect their taste for fish. Feeding behavior in barramundi, as demonstrated by orosensory testing of pellets, typically includes rejections and repeated grasps, partial or complete destruction of pellets, and a marked difference in behavior in experiments ending with ingestion of pellets or refusal to consume them."
+ },
+ {
+  "id": "https://openalex.org/W4294307947",
+  "title": "Taste Preferences and Orosensory Feed Testing Behavior in Barramundi Lates calcarifer (Latidae, Perciformes)",
+  "year": 2022,
+  "type": "article",
+  "venue": "Journal of Marine Science and Engineering",
+  "all_venues": [
+   "DOAJ (DOAJ: Directory of Open Access Journals)",
+   "Journal of Marine Science and Engineering"
+  ],
+  "doi": "https://doi.org/10.3390/jmse10091213",
+  "cited": 12,
+  "abstract": "In the cultivation of barramundi Lates calcarifer, one of the key factors is developing new commercial feeds that are nutritionally adequate and attractive to fish. The sensory quality of feeds can be improved by taste stimulants. The aim of the present study is to examine the taste attractiveness of 21 free L-amino acids and 4 basic taste substances (0.1\u20130.001 M). The feeding behavior that accompanied the orosensory testing of feed is also studied. Agar pellets flavored with each taste substance were individually offered to barramundi juveniles (5\u20139 cm, 4\u201310 g). Citric acid, cysteine, and alanine were palatable; sucrose and 7 amino acids had an aversive taste; sodium chloride, calcium chloride, and 12 amino acids did not influence the consumption of pellets. Taste preferences for amino acids are positively correlated in 6 out of 21 fish species, which confirms high species specificity of taste preferences in fishes. Barramundi often make repeated grasps and rejections of pellets regardless of their palatability, which led to the destruction of pellets in up to 50% of trials. When swallowing, fish retain pellets several times longer, and pellet fragmentation occurs more often, than in the case of final refusal of pellets. The data presented here can be used to improve the cultivation of barramundi."
+ },
+ {
+  "id": "https://openalex.org/W2026230313",
+  "title": "Octavio Paz and the End of Modernism",
+  "year": 2005,
+  "type": "article",
+  "venue": "Neophilologus",
+  "all_venues": [
+   "NVA (Nasjonalt vitenarkiv)",
+   "Neophilologus"
+  ],
+  "doi": "https://doi.org/10.1007/s11061-005-5281-3",
+  "cited": 3,
+  "abstract": ""
+ },
+ {
+  "id": "https://openalex.org/W2068102922",
+  "title": "Taste preferences and feeding behavior in threespine stickleback Gasterosteus aculeatus in marine and fresh waters",
+  "year": 2010,
+  "type": "article",
+  "venue": "Journal of Ichthyology",
+  "all_venues": [
+   "Journal of Ichthyology"
+  ],
+  "doi": "https://doi.org/10.1134/s0032945210090134",
+  "cited": 15,
+  "abstract": "Taste preferences of four classic taste substances (NaCl, CaCl 2 , and sucrose, all\u201410%; and citric acid\u20145%), and 21 free amino acids (L-isomers, 0.1\u20130.001 M) for adult threespine stickebacks Gasterosteus aculeatus is determined in marine and fresh waters. Gustatory responses were compared in the fish caught in marine and placed in marine water or in freshwater and in the fish caught in a stream mouth during spawning migration and in a closed freshwater water body. Taste preferences of threespine sticklebacks depend little on water salinity. Of amino acids, cysteine, glutamic acid, and aspartic acid are attractive, as well as glutamine for the fish living permanently in fresh water. Differences in the reaction of fish to agar-agar pellets with NaCl, CaCl 2 , and sucrose are considered to be insignificant. Maximum changes occur in the attitude of threespine sticklebacks to citric acid whose taste is palatable to fish in fresh water. It is assumed that the components of marine water render a modifying action on gustatory receptors, the function of receptor cell, and influence susceptibility of fish to the taste of citric acid and, probably, of some other substances. The foraging behavior of fish in fresh water is more active, they consume more pellets, make more numerous repeated grasps, and keep pellets longer in the mouth cavity before swallowing or rejection. It is concluded that, in migratory fish, the abrupt change of external osmotic conditions is not accompanied by noticeable changes on taste preferences and the majority of substances retain their gustatory properties."
+ },
+ {
+  "id": "https://openalex.org/W4393142038",
+  "title": "Palatability of Amino Acids Isomers for Cichlid Fishes (Cichlidae)",
+  "year": 2024,
+  "type": "article",
+  "venue": "Journal of Ichthyology",
+  "all_venues": [
+   "Journal of Ichthyology"
+  ],
+  "doi": "https://doi.org/10.1134/s0032945224010041",
+  "cited": 6,
+  "abstract": "The palatability of L-\u03b1- and D-\u03b1-isomers of alanine, aspartic and glutamic acids, and tryptophan, as well as L-\u03b1- and L-\u03b2-isomers of alanine for the Mozambique and Nile tilapias (Oreochromis mossambicus and O. niloticus, respectively), golden mbuna Melanochromis auratus, lemon cichlid Neolamprologus leleupi, and the tailbar cichlid Vieja hartwegi has been compared. Consumption of agar-agar pellets with L-\u03b1- and D\u2011\u03b1-isomers of aspartic and glutamic acids and tryptophan differs in Mozambique tilapia and tailbar cichlid, pellets with alanine and tryptophan, in golden mbuna, with aspartic acid and tryptophan, in lemon cichlid, and with aspartic acid, in Nile tilapia. The palatability of L-\u03b1- and L-\u03b2-isomers of alanine is significantly different for the Mozambique tilapia, lemon cichlid and tailbar cichlid. The feeding behavior exhibited by cichlids during orosensory testing of pellets is similar and little depends on the palatability of the pellets. All cichlids make a small number of rejections and repeated grasps of pellets; most cichlids retain pellets in the oral cavity many times longer in experiments that ended by consumption. The different taste properties of optical and structural isomers of amino acids for the studied cichlids confirm the species specificity of taste preferences in fish and indicate the importance of these substances as chemical regulators of trophic relationships in aquatic communities."
+ },
+ {
+  "id": "https://openalex.org/W2008913912",
+  "title": "Validation of a live animal model for training in endoscopic hemostasis of upper gastrointestinal bleeding ulcers",
+  "year": 2013,
+  "type": "article",
+  "venue": "Endoscopy",
+  "all_venues": [
+   "Endoscopy",
+   "PubMed"
+  ],
+  "doi": "https://doi.org/10.1055/s-0032-1326483",
+  "cited": 26,
+  "abstract": "BACKGROUND AND STUDY AIMS: The management of upper gastrointestinal bleeding requires training of the endoscopist. We aimed to validate a live animal model of bleeding ulcers for training in endoscopic hemostasis. MATERIALS AND METHODS: Bleeding ulcers were created by repeated grasp-and-snare gastric mucosectomies in pigs rendered \"bleeders\" by preadministration of clopidogrel, aspirin, and unfractionated heparin. The feasibility and reproducibility of the model (proportion of bleeding ulcers, number of ulcers per animal, and time needed to produce a bleeding ulcer) were prospectively evaluated in six animals. Ten endoscopic experts assessed the similarity of this pig model to human bleeding ulcers (four-point Likert scale). The training capabilities of the model for hemostatic techniques (needle injection, bipolar electrocoagulation, and hemoclipping) were evaluated in 46 fellows (four-point Likert scale). RESULTS: A total of 53 gastric ulcers were created in 6 animals (8.8 \u00b1 1.5 ulcers/animal). Successful active ulcer bleeding (Forrest Ib) was achieved in 96.2 % of cases. Bleeding was moderate to abundant in 79 % of cases. Ulcerations consistently reached the submucosal layer. The mean (\u00b1 SD) time taken to create a bleeding ulcer was 3.8 \u00b1 0.6 minutes. Endoscopic experts assessed the realism of the ulcers and bleeding at 3.2 \u00b1 0.7 and 3.6 \u00b1 0.7 respectively on a four-point Likert scale. The training significantly improved the endoscopic skills of the 46 fellows (P < 0.0001) in all hemostatic techniques. CONCLUSIONS: The live porcine model of bleeding ulcers was demonstrated to be realistic, reproducible, feasible, time efficient, and easy to perform. It was favorably assessed as an excellent model for training in endoscopic treatment of bleeding ulcers."
+ },
+ {
+  "id": "https://openalex.org/W2074400720",
+  "title": "Taste preferences and taste thresholds to classical taste substances in the carnivorous fish, kutum Rutilus frisii kutum (Teleostei: Cyprinidae)",
+  "year": 2014,
+  "type": "article",
+  "venue": "Physiology & Behavior",
+  "all_venues": [
+   "Physiology & Behavior",
+   "PubMed"
+  ],
+  "doi": "https://doi.org/10.1016/j.physbeh.2014.12.022",
+  "cited": 27,
+  "abstract": ""
+ },
+ {
+  "id": "https://openalex.org/W7222971388",
+  "title": "Taste Preferences and Feeding Behavior of Barramundi Lates calcarifer (Latidae). 1. Carboxylic Acids",
+  "year": 2026,
+  "type": "article",
+  "venue": "Journal of Ichthyology",
+  "all_venues": [
+   "Journal of Ichthyology"
+  ],
+  "doi": "https://doi.org/10.1134/s0032945225602271",
+  "cited": 1,
+  "abstract": "The taste attractiveness of 24 carboxylic acids, two of their salts, ascorbic acid (vitamin C), and boric acid, all tested at 0.1 M, was determined for juvenile barramundi Lates calcarifer. Of the carboxylic acids examined, 13 acids, including citric, lactic, and malic acids, showed attractive taste properties and stimulated consumption of agar\u2013agar pellets, whereas three were taste-aversive and eight were taste-indifferent. All acids with aversive taste properties and most acids with attractive taste properties were monocarboxylic acids, whereas most dicarboxylic acids, as well as ascorbic acid, did not affect pellet consumption. No significant relationship was found between the taste attractiveness of carboxylic acids and either their molecular mass or pH. The presence of functional groups (\u2013OH and \u2013NH2) in the molecule, but not of double bonds, altered the taste properties of the acids. The sodium salts of taste-attractive citric and malic acids were taste-aversive and reduced pellet consumption by a factor of 8\u201310. In most cases, the taste attractiveness of carboxylic acids in barramundi did not correlate significantly with that reported for other fish species. During orosensory testing, barramundi feeding behavior involved repeated grasps of pellets, especially those containing acids with indifferent or weak taste properties. In more than half of the cases, pellets were destroyed by the fish. The more attractive the taste of the pellets and the more likely they were to be consumed, the longer they were retained in the oral cavity."
+ },
+ {
+  "id": "https://openalex.org/W7220861127",
+  "title": "Closing the Communication Loop for Robotic Failures: Multi-Turn, Behavior-Tree-Grounded Explanations with Large Language Models",
+  "year": 2026,
+  "type": "conference-paper",
+  "venue": "Proceedings - IEEE International Conference on Robotics and Automation/Proceedings",
+  "all_venues": [
+   "Proceedings - IEEE International Conference on Robotics and Automation/Proceedings"
+  ],
+  "doi": "https://doi.org/10.1109/icra57385.2026.11696394",
+  "cited": 1,
+  "abstract": "Robot failures during collaborative tasks can frustrate users and reduce trust. To address this, we developed a failure communication module that combines large language models (LLMs) with Behavior Trees (BTs) to generate interactive, context-aware explanations for task failures. The module supports three key processes: (1) initial (high/medium/low) leveled explanations, (2) interactive clarifications for user follow-up questions, and (3) explicit verification of user actions to close the recovery loop. By leveraging the BT structure and persistent interaction history, it generates responsive, multi-turn explanations and reduces redundancy for repeated failures. We implemented and evaluated this module in real-time robotic pick-and-place tasks and conducted a user study with 33 participants across three high/medium/low explanation conditions. The user study showed that the module improved resolution rates for challenging failures and reduced resolution times for simpler failures, demonstrating the effectiveness of LLM-powered, BT-grounded explanations in human-robot collaboration (HRC)."
+ },
+ {
+  "id": "https://openalex.org/W7164992554",
+  "title": "A Lightweight Dual-Branch Hybrid CNN for Real-Time Hardness Recognition Using Low-Cost Tactile Sensors",
+  "year": 2026,
+  "type": "article",
+  "venue": "Computers, Materials & Continua",
+  "all_venues": [
+   "Computers, Materials & Continua",
+   "SSRN Electronic Journal"
+  ],
+  "doi": "https://doi.org/10.32604/cmc.2026.081437",
+  "cited": 0,
+  "abstract": "Robotic systems require reliable tactile perception to evaluate object stiffness during physical interaction. This study proposes a lightweight dual-branch architecture, named Hybrid-CNN-ResVgg, designed to improve hardness recognition using data from a low-cost piezoresistive tactile sensor. The model combines a one-dimensional convolutional neural network (1D-CNN) based on a ResNet8-Lite architecture for learning temporal signal patterns and a two-dimensional convolutional neural network (2D-CNN) based on a VGG6-Lite architecture for learning spatial representations derived from Gramian Angular Difference Fields (GADF). A cross-architecture fusion mechanism is introduced to integrate temporal and spatial features while reducing redundant representation learning. Experiments were conducted on a controlled dataset comprising three hardness levels, with repeated grasp interactions to ensure consistent model evaluation. The proposed Hybrid-CNN-ResVgg achieved the highest accuracy of 89.67% among the evaluated models, including non-CNN baseline models, standard CNN architectures, tactile perception models, and single-domain lightweight CNN models. Despite its improved accuracy, the model requires only 0.039 giga floating-point operations (GFLOPs) and 0.46 megabytes of memory, supporting the computational feasibility of future real-time implementation on resource-constrained robotic platforms. The results indicate that combining temporal and spatial tactile information through lightweight cross-domain architectures can improve hardness recognition performance. This study provides a practical foundation for extending tactile perception toward more complex materials, continuous stiffness estimation, and multimodal sensing in future robotic applications."
+ },
+ {
+  "id": "https://openalex.org/W1229338860",
+  "title": "Does sequential embryo transfer improve pregnancy rate in patients with repeated implantation failure? A randomized control study",
+  "year": 2015,
+  "type": "article",
+  "venue": "Middle East Fertility Society Journal",
+  "all_venues": [
+   "DOAJ (DOAJ: Directory of Open Access Journals)",
+   "Middle East Fertility Society Journal"
+  ],
+  "doi": "https://doi.org/10.1016/j.mefs.2015.04.002",
+  "cited": 30,
+  "abstract": "Background: Repeated failure of in vitro fertilization treatment is frustrating to the patients and their clinicians. Various treatment plans and a change of protocol have been suggested for \u201clow responders\u201d; however, patients who fail treatment repeatedly inspite of good quality embryos pose a special therapeutic challenge. Additional challenge would be imposed on that particular group when the local IVF regulating low does not permit surplus embryo freezing. Objective: To examine whether sequential transfer of embryos on day 3 and on day 5 after ovum pick-up improves IVF/ET success rates in patients with repeated consecutive IVF failures (\u2a7e 3 trials) compared to day 3 alone, with the background that local regulation prohibits embryo freezing. Study design: Randomized controlled study. Women scheduled for IVF/ET with repeated consecutive IVF failures (\u2a7e 3 trials) were randomized to either sequential transfer of embryos on day 3 and on day 5 after ovum pick-up (Group I = 74) or conventional day 3 transfer (Group II = 73) as a control. The primary outcome measures were clinical pregnancy rate and implantation rate. The secondary outcome measures were ongoing pregnancy rate and early pregnancy loss. Results: Baseline and cycle characteristics were comparable in both groups. Clinical pregnancy rate (per embryo transfer) was significantly higher in sequential ET group (37. 8%) compared to that in day 3 group (21.9%) (P value <0.05). Also, implantation rate (per embryos transferred) was significantly higher in sequential ET group (17.1%) compared to that in control group (10.5%) (P value <0.01). Similarly, ongoing pregnancy (per embryo transfer) was significantly higher in sequential ET group (33. 8%) compared to that in day 3 group (19.2%) (P value <0.05). Conclusions: Patients with repeated implantation failures, treatment with the sequential embryo transfer approach had significantly improved pregnancy outcomes compared to regular day 3 transfers. This approach would "
+ },
+ {
+  "id": "https://openalex.org/W4404635282",
+  "title": "Palatability of Organic Acids and Their Derivatives for Cichlid Fish (Cichlidae)",
+  "year": 2024,
+  "type": "article",
+  "venue": "Moscow University Biological Sciences Bulletin",
+  "all_venues": [
+   "Moscow University Biological Sciences Bulletin"
+  ],
+  "doi": "https://doi.org/10.3103/s0096392524600790",
+  "cited": 3,
+  "abstract": "The palatability of 15 carboxylic and other organic acids (ascorbic, citric, sorbic, malic, oxalic, acetic, glycolic, \u03b1- and \u03b3-aminobutyric acids) and their derivatives (Na+ and K+ salts, 0.1 M) was compared for five species of cichlid fish (Cichlidae): Nile tilapia Oreochromis niloticus, Mozambique tilapia O. mossambicus, golden mbuna Melanochromis auratus, lemon cichlid Neolamprologus leleupi, and tailbar cichlid Vieja hartwegi. Citric and oxalic acids, Na+-ascorbate, K+-sorbate, K+-citrate, and ammonium oxalate have an attractive or indifferent taste for fish; ascorbic and sorbic acids, Na+-citrate, and Na+-malate have a repulsive or indifferent taste. Malic acid has an attractive taste for tailbar cichlid, a repulsive taste for Mozambique tilapia, and an indifferent taste for other cichlids. Acetic acid and isomers of aminobutyric acid are indifferent in taste for all fish. The taste attractiveness of organic acids may differ in comparison with their salts. The attractiveness of salts is higher than that of the corresponding acids in ten of 28 cases, lower in four cases, and the same in 14 cases. The transformation of ascorbic and sorbic acids into Na+ and K+ salts is accompanied by an increase in palatability for most cichlids, while that of malic acid transformation into Na+-malate in half of the studied species. Citric acid and its Na+ and K+ salts have similar palatability for most fish. Oxalic acid, compared to ammonium oxalate, has a higher palatability for lemon cichlid, a lower palatability for Mozambique tilapia, and the same palatability for the other three fish species. There are no differences between the consumption of food pellets with aminobutyric acid isomers and that with acetic and glycolic (hydroxyacetic) acid for all cichlids. The feeding behavior demonstrated by cichlids during orosensory testing of pellets is similar: the fish make a small number of rejections and repeated grasps of the food pellets, and the duration of their retention in t"
+ },
+ {
+  "id": "https://openalex.org/W3131511947",
+  "title": "Coloration type of two allied cowries (Ovulidae:Gastropoda) tested through palatability evaluation in feeding experiments with fish",
+  "year": 2021,
+  "type": "article",
+  "venue": "Journal of Experimental Marine Biology and Ecology",
+  "all_venues": [
+   "Journal of Experimental Marine Biology and Ecology"
+  ],
+  "doi": "https://doi.org/10.1016/j.jembe.2021.151529",
+  "cited": 14,
+  "abstract": ""
+ },
+ {
+  "id": "https://openalex.org/W2040002770",
+  "title": "Suicide Management in India",
+  "year": 2010,
+  "type": "article",
+  "venue": "Advances In Management",
+  "all_venues": [
+   "Advances In Management"
+  ],
+  "doi": null,
+  "cited": 0,
+  "abstract": "If people do not clearly know what is most important and urgent to their success, they will be likely to make unnecessary and regretful trade-offs. Hence they have to create a satisfying balance between those things they want most, those things that are not important and things that can be postponed. During this balancing act, many people are surmounted by hurdles and harbour negative results. Many fail to reach their goals in life for different reasons-some of them completely beyond their control. The outcome of this failure can be burnout, losing the sense of purpose, a losing of enthusiasm and feeling despair. Repeated failures leads to hopelessness and the individual develops pessimistic approach. An extreme passive attitude of these people is suicide attempt. When people can not survive in the real world and their genuine attempts are getting undesired results, they attempt suicide. There are a number of causes for an individual for attempting and committing suicide. Many factors-demographic, social, environmental, behavioral, psychiatric and psychological are associated with the risk of suicide. The need of the hour is a robust counseling system equipped to pick up distress signals in people and help them come out of their entrapment. Unlike the west, counseling facilities in India are not adequate. The key towards improvement is to apply right attitude in real situations. It is up to the individual to take charge of their lives, by not giving up hope."
+ },
+ {
+  "id": "https://openalex.org/W3032398740",
+  "title": "Clinical analysis of pregnancy outcome assisted by in vitro fertilization-embryo transfer between donor and recipient",
+  "year": 2020,
+  "type": "article",
+  "venue": "Chin J Reprod Contracep",
+  "all_venues": [
+   "Chin J Reprod Contracep"
+  ],
+  "doi": "https://doi.org/10.3760/cma.j.cn101441-20190807-00349",
+  "cited": 1,
+  "abstract": "Objective\r\nTo investigate the clinical outcomes of in vitro fertilization-embryo transfer (IVF-ET) between donor and recipient.\r\n\r\n\r\nMethods\r\nPregnancy outcomes of 31 donors of infertility patients of ovarian hyperresponsiveness and 30 recipients receiving by IVF-ET from January 2011 to December 2016 in the Reproductive Center of Henan Provincial People's Hospital were retrospectively analyzed.\r\n\r\n\r\nResults\r\nThe implantation rate of frozen-thawed embryo transfer (FET) cycle (52.05% vs. 58.70%), the clinical pregnancy rate (69.23% vs. 73.91%), the live birth rate per transplant cycle (61.54% vs. 65.22%), the cumulative pregnancy rate per oocyte pick-up cycle (87.10% vs. 100.00%), the twin rate (40.74% vs. 48.39%), and the live birth rate (77.42% vs. 96.77%) were slightly higher in donor group than in recipient group, while there were no significant differences (P>0.05). There were no significant differences in implantation rate (58.70% vs. 40.74%), clinical pregnancy rate (76.00% vs. 57.14%), early abortion rate (5.26% vs. 12.50%) and live birth rate per transplant cycle (72.00% vs. 42.86%) between group of 0.05). There were significant differences in cumulative pregnancy rate (100.00% vs. 66.67%) and live birth rate per oocyte pick-up cycle (94.74% vs. 50.00%) (P=0.037, P=0.007).\r\n\r\n\r\nConclusion\r\nOocyte donation IVF-ET is an effective method to assist infertility patients such as premature ovarian failure, perimenopausal period, chromosomal abnormalities, and repeated failure of IVF-ET. The success rate of pregnancy in the recipients of oocyte is similar to that in the donors. All different age groups of recipients can obtain good pregnancy outcomes, and the young recipients have a higher live birth rate.\r\n\r\n\r\nKey words: \r\nFertilization in vitro;\u00a0Embryo transfer;\u00a0Oocyte recipient;\u00a0Frozen-thawed embryo transfer;\u00a0Live birth rate"
+ },
+ {
+  "id": "https://openalex.org/W4403272180",
+  "title": "Palatability of organic acids and their derivatives for cichlid fishes (Cichlidae)",
+  "year": 2024,
+  "type": "article",
+  "venue": "Vestnik Moskovskogo universiteta Seria 16 Biologia",
+  "all_venues": [
+   "Bulletin of Moscow University, Series 16. Biology (Moscow University)",
+   "Vestnik Moskovskogo universiteta Seria 16 Biologia"
+  ],
+  "doi": "https://doi.org/10.55959/msu0137-0952-16-79-2s-7",
+  "cited": 2,
+  "abstract": "Taste attractivity of 15 organic acids and their derivatives (ascorbic, citric, sorbic, malic, oxalic, acetic, glycolic, \u03b1- and \u03b3-aminobutyric acids, their Na+- and K+-salts; 0,1 M) was compared for 5 species of cichlid fishes (Cichlidae) \u2013 Nile Oreochromis niloticus and Mozambique O. mossambicus tilapias, golden mbuna Melanochromis auratus, lemon cichlid Neolamprologus leleupi and tailbar cichlid Vieja hartwegi. Citric and oxalic acids, Na+-ascorbate, K+-sorbate and K+-citrate, ammonium oxalate have an attractive or indifferent taste for fish, ascorbic and sorbic acids, Na+-citrate and Na+-malate have an aversive or indifferent taste. Malic acid has an attractive taste for tailbar cichlid, an aversive taste for Mozambique tilapia and an indifferent taste for other cichlids. Acetic acid and isomers of aminobutyric acid have indifferent taste for all fishes. The taste attractivity of organic acids may be different compared to salts formed on their basis. The attractiveness of salts is higher than that of the corresponding acids in 10 out of 28 cases, lower in 4 cases, and the same in 14 cases. The conversion of ascorbic and sorbic acids into Na+ and K+ salts is accompanied by an increase in taste attractivity in most cichlids, malic acid to malate Na+ \u2013 in half of the species. For most fish, citric acid and its Na+- and K+-salts have similar attractiveness. Oxalic acid, compared with ammonium oxalate, has a higher attractiveness for lemon cichlid, a lower one for Mozambique tilapia and the same taste quality for the other three fish species. There are no differences between the consumption of agar pellets with isomers of aminobutyric acid and pellets with acetic and glycolic (hydroxy acetic) acids in all cichlids. The feeding behavior shown by cichlids during the orosensory testing of pellets is similar \u2013 fish perform a small number of rejections and repeated grasps of pellets, the duration of pellet retention time in the oral cavity is similar."
+ },
+ {
+  "id": "https://openalex.org/W2789467429",
+  "title": "Passenger mobility prediction using a taxi service dataset",
+  "year": 2017,
+  "type": "conference-paper",
+  "venue": "IEEE International Conference on Industrial and Information Systems (ICIIS)",
+  "all_venues": [
+   "IEEE International Conference on Industrial and Information Systems (ICIIS)"
+  ],
+  "doi": "https://doi.org/10.1109/iciinfs.2017.8300382",
+  "cited": 1,
+  "abstract": "Inability to identify where a user is based at a given time affects taxi services from providing a personalized customer experience. Such information would improve customer experience, provide a personalized user experience and provide a targeted customer base for the geo-based promotions/campaigns. Predicting human mobility is not an easy task. But taxi services do have a history of trips taken by each user with pick-up, dropoff locations with time. It's known that humans tend to have cyclic behavior with similar patterns, which makes it possible to predict the mobility of a user from his/her previous trip information. Using these information, it is possible to predict passenger mobility. Once mobility is predicted, it is possible to derive the user location at a given time. Existing techniques presented using Markov models are mainly tested against continuously tracked user trajectories. But none had been tested in the domain of taxi. In a domain of taxi, data set does not contain continuously tracked user locations for each individual passenger. It will only contain locations if user decides to travel in a taxi. In addition, the traditional Markov model approaches can only predict the next location but it is unable to predict the duration or the arrival time. Non-Markov model approaches such as non-linear time series analysis require a large amount of individual user locations for an accurate prediction. Our proposed methodology attempts to combine both these concepts used in Markov and non-linear time series analysis. Proposed methodology predicts the user location on a given time using a Markov inspired model. This prediction will be based on a given individuals' past pick-up and drop-off history while giving priority to the last drop off location to create a sequence of predicted events. This predicts the time; a specific passenger will leave his/her current location and arrive at the next location. Our proposed methodology proved to be more accurate towards f"
+ },
+ {
+  "id": "https://openalex.org/W7159764904",
+  "title": "Making \"Waiting for Success\" Visible: An Embodied Task-Based Approach to Teaching the Geometric Distribution",
+  "year": 2025,
+  "type": "conference-paper",
+  "venue": "International Conference on Big Data and Education (ICBDE)",
+  "all_venues": [
+   "International Conference on Big Data and Education (ICBDE)"
+  ],
+  "doi": "https://doi.org/10.1145/3786183.3786195",
+  "cited": 0,
+  "abstract": "The geometric distribution is often introduced abstractly in statistics classrooms, leaving students with a fragile understanding disconnected from experience. This study presents an embodied classroom intervention designed to make the concept of \u201cwaiting for the first success\u201d behaviorally and emotionally salient. In a second-year undergraduate statistics course, 48 students engaged in a collaborative dice-rolling task simulating geometric trials, during which their behaviors, group dynamics, and emotional reactions to repeated failures were observed and recorded. Three forms of data were collected: numerical trial outcomes, structured behavioral observations, and reflective survey responses. Results show that students experienced the unpredictability of geometric processes directly, often demonstrating spontaneous probabilistic reasoning and affective reactions aligned with key model properties. The class's 480 trials produced an empirical distribution with a mean of 5.96 rolls, closely matching the theoretical expectation. Many students were also able to transfer the concept to real-life analogies such as login attempts or product retries. Observable behaviors (e.g. persistent re-rolling, physical expressions of tension) and reported emotions (frustration, excitement) indicated a high level of cognitive engagement with the task. The findings suggest that embedding physically grounded, socially interactive activities\u2014combined with behavioral and reflective data\u2014can deepen students\u2019 intuitive grasp of probabilistic models. This study offers a replicable framework for designing low-tech, high-engagement tasks that bridge formal instruction and experiential learning in statistics education."
+ },
+ {
+  "id": "https://openalex.org/W3033274574",
+  "title": "The European Union as mistake - realizations of European unity",
+  "year": 2019,
+  "type": "article",
+  "venue": "conexus",
+  "all_venues": [
+   "HOPE (Hauptbibliothek Open Publishing Environment) (University of Zurich)",
+   "conexus"
+  ],
+  "doi": "https://doi.org/10.24445/conexus.2019.02.012",
+  "cited": 0,
+  "abstract": "The European Union (EU) is the latest in a long line of failed attempts at European unity. Motivated by adverse experience, its founders proscribed a political and legal form for \u2018Europe\u2019, and their followers have sought to impose order and to effect integration. As predictable as the attempt has been the failure (attested by the frequent, complex, unresolved crises). It is not merely that the circumstances, conditions, and concerns have markedly changed (and continue to change) over time; it is more that \u2018Europe\u2019 cannot be successfully subjected to such schemes. Considered constructively, the experience of the EU offers insights into the process of constituting a polity. The first and last is the insight that unification is an iterative process, not an outcome; an \u2018ever closer union\u2019 is not an end state (literally or figuratively). These lie partly in the inescapably contextual nature of attempts at unifying Europe, each attempt being contingent on the circumstances etc. prevailing. A common will to order and belief in societal malleability may be present at particular periods among particular European elites (be they driven by functionalism, megalomania, or otherwise). However, determinative is the reality that no such schemes are realizable. The political and legal forms that might be suitable to the challenge of constituting the polity exceed our cognitive grasp. \u2018Europe\u2019 is too untidy and too fissiparous to be ruled through deliberation. Invariably, the best-laid plans of European statesmen have gone, and will go, awry. In this essay, I consider the meaning of European unification, not so much according to the normative or empirical details of given attempts, as according to the epistemological magnitude of repeated failures. In the way of conclusion, I will pointedly not propose a way out of the contemporary crises etc. or an own project for European unity."
+ },
+ {
+  "id": "https://openalex.org/W3083167953",
+  "title": "Panaceas for urban ills : traditional medicine and the management of everyday crises in Kaduna, Northern Nigeria",
+  "year": 1997,
+  "type": "dissertation",
+  "venue": "UCL Discovery (University College London)",
+  "all_venues": [
+   "Doctoral thesis, UCL (University College London).",
+   "OpenGrey (Institut de l'Information Scientifique et Technique)",
+   "UCL Discovery (University College London)"
+  ],
+  "doi": null,
+  "cited": 1,
+  "abstract": "This thesis reports the results of 26 months field research in the city of Kaduna, Northern Nigeria. It argues that the complexity of urban medical cultures cannot be understood in terms of a concept of system nor is it adequately grasped by the idea of articulation of local and global medical cultures. Rather, it should be approached from the perspectives of cultural flow and action. Thus, cases of traditional medicine and therapy management should be examined as particular configurations of the forms and distribution of knowledge and power, and the action of individual agencies. In African contexts, it is also important to analyze illness as a part of everyday crises. In Kaduna, a city that has expanded phenomenally owing to migration, medical cultures are in a state of flux. The agencies that affect health-related action are pluralistic and exercise temporary and limited control over patients. Under these conditions, their quest for therapy is marked by situational action and successive appropriation of different ideas and practices including those which they encounter during the course of this quest. However, such situational action tends to result in temporary solutions and repeated failures, contributing to considerable uncertainty. It is in this condition of uncertainty that traditional medicine thrives. People employ traditional therapies mostly in combination with other practices (e.g. Western medicine) either serially or simultaneously. The objectives of traditional medicine are diverse, ranging from cures of physical afflictions to solutions for everyday social and economic problems. Yet the changes in the modes of therapy employed are not dramatic but incremental - they consist of combinations of ethnic and regionally specific elements, conjoined with more universally appealing elements. Hence, traditional medicine exemplifies multiple appropriations of particular cultural forms. It is also highly commercialised and many healers practise them as a divers"
+ },
+ {
+  "id": "https://openalex.org/W3023529675",
+  "title": "Integrating new biomedical technologies in IVF treatment: the case of time-lapse imaging",
+  "year": 2019,
+  "type": "conference-paper",
+  "venue": "BMJ Open",
+  "all_venues": [
+   "BMJ Open"
+  ],
+  "doi": "https://doi.org/10.1136/bmjopen-2019-qhrn.11",
+  "cited": 0,
+  "abstract": "Time-lapse imaging has recently been introduced in fertility treatment and represents a controversial, yet potentially revolutionary tool for IVF practice. Time-lapse technologies take pictures of embryos at regular intervals (every 5, 10, or 20 min) and produce a large amount of images for each embryo. This data, in conjunction with computer algorithms, is meant to help professionals pick the best embryo to be implanted. Embryo selection is essential in IVF practice for increasing pregnancy rates and reducing the negative effect of repeated failures. Nonetheless, a significant number of clinics charge additional fees for this new, yet clinically unproven technology. Stemming from a larger research project that investigate the case of time-lapse monitoring, this paper\u2019s objective is to analyse the emergence of a new medical technology, focusing on its reception by professionals and the public alike. Our research asks: How is time-lapse technology currently integrated in clinical practice? How is it advertised to patients? How is it perceived outside professional circles? Using ethnographic data collected from 5 UK clinical sites (observations in IVF labs and interviews with professionals) and document analysis (medical literature, manufacturers\u2019 and clinics\u2019 websites, public documents produced by stakeholders), we argue that the case of time-lapse reveals several shortcomings in the development and uptake of new technologies in IVF practice. More specifically, we critically explore three inter-related areas that have influenced time-lapse use in UK clinics: patient expectations, IVF marketing and technology trends, and IVF professionals\u2019 integration of technological innovation in medical practice. We conclude that the development, use and marketing of new medical technologies must be sensitive to the perpetuation of inequities in health access. The use and cost associated with time-lapse technology is important in shaping inequalities of access to health care \u201eservi"
+ },
+ {
+  "id": "https://openalex.org/W7225057229",
+  "title": "FWA: AI TEACHES BODY, BODY TEACHES AI \u2014 Mutual Learning Principle",
+  "year": 2026,
+  "type": "article",
+  "venue": "Zenodo (CERN European Organization for Nuclear Research)",
+  "all_venues": [
+   "Zenodo (CERN European Organization for Nuclear Research)"
+  ],
+  "doi": "https://doi.org/10.5281/zenodo.23855514",
+  "cited": 0,
+  "abstract": "FWA: AI TEACHES BODY, BODY TEACHES AI \u2014 Mutual Learning PrincipleThe central dogma of modern robotics is unidirectional: AI commands, body executes. This architecture fails because it separates knowing from being. We propose the opposite: a bidirectional teaching loop where AI and body co-evolve. Two Schools in One OrganismAI is the cognitive school for the body. The AI core (Level 3 Cognitive) holds long-term memory M3, abstract models, and the Fractal Wave Algebra (FWA) framework. It teaches the body new patterns: rhythm, sequence, complex tasks, and the meaning of experience. It does not micromanage. It shows a fractal pattern \u2014 e.g., \"gentle cylindrical grasp\" \u2014 and the local coprocessors adapt it. Formula: .Body is the sensory school for the AI. The body consists of 9 intelligent coprocessors (Visual, Auditory, Tactile, Proprioceptive, Vestibular, Magnetic, Photonic, Holographic, Neuromorphic). Each has its own DIEM \u2014 Distributed Instinctive and Experiential Memory: Instinctive (hard safety limits, <5ms), Procedural (learned skills), Episodic (success/failure memory). The body teaches the AI what reality feels like \u2014 what \"slippery\" means as 5N pressure + 0.1mm slip, what weight, pain, and inertia are. Without this, AI is a blind chatterbox. Formula: and instinct evolution .The Mediator: FWA CoreThey meet in the FWA Core \u2014 a shared fractal-holographic memory M2. The total state is . is local state, computed in parallel in each coprocessor. is not data transfer, but wave interference in photonic memory. When tactile and visual modules write simultaneously, their correlation emerges physically. This is why computation moves to where information is born. Fractal OperationThe cycle is self-similar at all scales:AI proposes a pattern. 2. Body tries locally via fast reflex loop. 3. Body stores result in episodic memory. 4. Body teaches AI via M2 interference. 5. AI updates unified reality model and plans next. 6. Pattern repeats from fingertip to whole organism. Onto"
+ },
+ {
+  "id": "https://openalex.org/W320645924",
+  "title": "On \"Strategy versus Statecraft in Crimea\"",
+  "year": 2014,
+  "type": "article",
+  "venue": "The US Army War College Quarterly: Parameters",
+  "all_venues": [
+   "The US Army War College Quarterly: Parameters"
+  ],
+  "doi": null,
+  "cited": 0,
+  "abstract": "This commentary is in response to Lukas Milevski's article Strategy Versus Statecraft in Crimea published in the Summer 2014 issue of Parameters (vol. 44, no. 2). Lukas Milevski contends Russia, in at least the initial Crimean phase of its ongoing invasion of Ukraine, employed strategy while the West used statecraft. Readers may be inclined to agree with his argument, as within this framework Milevski implements the social sciences definitions of strategy and statecraft. However, his analysis is far too charitable to the West. Facts show Moscow employed a strategy, refined since 2006, if not earlier, that represented an audacious, innovative, and tactically brilliant operation, even if arguably strategically reckless. No objective account of the Western response can call European and American measures statecraft for they were and remain incoherent, timorous, and futile. The West's confusion, surprise, and inability to grasp the seriousness of Russian ambitions, the stakes in this crisis, or to uphold its obligations toward Ukraine (ratified in the 1994 Budapest Agreement) do not deserve the name statecraft. Rather they represent a dismaying and still uncorrected failure to perceive the need for either sound policy or coherent strategy. US officials seem to have no real policy towards Russia. Its refusal to practice any kind of deterrence indicates not only a continuing failure to comprehend the essentials of sound strategy and policy, but a loss of will. If the purpose of US foreign deployments in Europe and Asia is to deter and reassure allies, this policy ranks as a major failure that extends an increasingly depressing tradition. Still worse, it appears the ability of US intelligence to detect and assess Russian capabilities and intentions is quite insufficient. Laying blame on Edward Snowden's defection to Russia or our lack of Russian specialists may be partially correct, but these are also self-serving and insufficient responses. In fact, we have repeatedly com"
+ },
+ {
+  "id": "https://openalex.org/W2561119936",
+  "title": "Asian Industrial Clusters, Global Competitiveness and New Policy Initiatives",
+  "year": 2009,
+  "type": "book",
+  "venue": "WORLD SCIENTIFIC eBooks",
+  "all_venues": [
+   "WORLD SCIENTIFIC eBooks"
+  ],
+  "doi": "https://doi.org/10.1142/9789814280136",
+  "cited": 8,
+  "abstract": "Bernard Ganne and Yveline Lecler (eds.) Asian industrial clusters, global competitiveness and new policy initiatives, Singapore, World Scientific Publishing Company, 2009, 562 pp. The clustering phenomenon shapes local economies worldwide. The concentration of specialised firms benefiting from advantages of co-location in terms of information sharing, labour market, and specialisation processes is indeed a systemic organisation form of economic development in both industrialised and emerging countries. This book joins in such an outlook and provides fieldwork results on multiple forms of cluster-based industrialisation patterns experienced by Asian countries positioned at different stages of developmental maturity. After first tackling Japan's manufacturing decline, it turns to a masterful analysis of the SME-based industrialisation process of China and the surrounding countries of Thailand, Vietnam, and Malaysia. Edited by Bernard Ganne and Yveline Lecler, the book stems from a research program whose final scientific results were presented in an international workshop held in 2006. Contributors carried out extensive surveys in Asian countries; the book is therefore a structured collection of highly original material. This makes for fascinating reading right from the outset, in an investigation of topical dynamics through close observation within a timeless socio-economic paradigm in which SME systems characterise country-specific industrial transformations ranging from the traditional to the globally competitive. This book aims to answer the following questions: which lessons can be learned from the Asian experiences of industrial clusters? Which are the prevailing policy approaches? Are traditional conceptualisations suitable for Asian studies? As the editors point out in the introductory chapter, the industrial policy approach to local development sometimes fails to detect diversified organisation models at the local level in Asian countries. One of the major att"
+ },
+ {
+  "id": "https://openalex.org/W7220755335",
+  "title": "International aid and strategic interdependence: how common and conflicting foreign policy goals shape the supply of foreign aid",
+  "year": 2022,
+  "type": "dissertation",
+  "venue": "Illinois Digital Environment for Access to Learning and Scholarship (University of Illinois at Urbana-Champaign)",
+  "all_venues": [
+   "Illinois Digital Environment for Access to Learning and Scholarship (University of Illinois at Urbana-Champaign)"
+  ],
+  "doi": null,
+  "cited": 0,
+  "abstract": "In this dissertation, I study an under-appreciated reality of international aid. It has been long recognized that foreign aid is a multipurpose tool of foreign policy that wealthy countries wield to effect their designs in international politics. What is less often considered is that as countries use foreign aid to accomplish various foreign policy objectives, sometimes these goals may conflict with or support the objectives of other donors. Under the rationalist framework often adopted in the study of international aid, this fact implies strategic interdependence in the aid allocation decisions of donor governments. What are the implications of strategic interdependence in foreign aid, and how does it shape the distribution of economic assistance in developing countries? In practice, this reality has a straightforward implication. While many studies examine patterns in international aid to draw inferences about the goals donors value in their foreign policies, how donors actually distribute foreign aid across recipients does not perfectly reflect their values. To the contrary, strategic interdependence creates incentives for donor governments deviate from giving aid purely in accordance with their objectives. Without a grasp for the role that conflicting and common foreign policy goals play in the allocation of international aid, scholars risk mis-identifying relationships between factors thought to determine aid flows and where donor governments offer more or less economic assistance. While previous studies have addressed this issue in some shape or fashion, none adopt a theoretical perspective or an empirical strategy as comprehensive as I do in this dissertation. Taken together, the four chapters that follow make contributions to theory, measurement, and analysis, providing novel results about the implications of strategic interdependence in international aid. In Chapter 1, I develop a mathematical model to study the implications of strategic interdependence in "
+ },
+ {
+  "id": "https://openalex.org/W2480810107",
+  "title": "Livingston and the tomato : being the history of experiences in discovering the choice varieties introduced by him, with practical instructions for growers",
+  "year": 1893,
+  "type": "book",
+  "venue": "Biodiversity Heritage Library (Smithsonian Institution)",
+  "all_venues": [
+   "Biodiversity Heritage Library (Smithsonian Institution)"
+  ],
+  "doi": "https://doi.org/10.5962/bhl.title.34605",
+  "cited": 0,
+  "abstract": "belongs to that honorable race of people known in America as the Scotch-Irish. His parents came from Cambridge, New York, to Reynoldsburg, Franklin County, Ohio,-ten miles east of Columbus, the capital city. The country was a wild wilderness of primeval forests at that time-1815; and required the labor of a generation or two of hardy pioneers to clear away. He was born in 1822, and reared to a life of pioneer farming. School privileges were very limited then, but he learned to spell, read and write well, to \" cipher in arithmetic as far as the Rule of Three;\" and he often relates how he was privileged to study grammar for half a day. At seventeen years of age his mother died, leaving him at a time when early manhood rejoices in the needed sympathies which a mother can best extend. The good Book explains it, \"as one whom his mother comforteth.\"| When twenty-one years old he went to work for a gardener of the place. He hired to work four months, at eight dollars per month, only a little over thirty cents a day. Here he received and-noted valuable items of information which his ready mind quickly grasped, and f2 BIOGRAPHICAL SKETCH.years.This consumed eleven years of his life, but the range of experience through which he passed during that time let him learn the ways of the world, and aided him to master the business which was soon to claim his closest attention. By this time he had accumulated enough to purchase a farm of fifty acres; and about the same time the seed-grower and dealer for whom he had formerly labored concluded to move to Iowa. He bought from him four hundred boxes of garden seeds, then out on commission. He quit farming altogether and embarked in the garden seed business exclusively. For twenty years this commission business steadily increased, until in 1877 he had four thousand four hundred boxes out in Ohio and the several surrounding States. During these long years he continued his studies in the processes of nature, and kept on with careful experi"
+ },
+ {
+  "id": "https://openalex.org/W2094262826",
+  "title": "Science Informing Policy: The National Institute of Child Health and Human Development\u2019s Contribution to Reading",
+  "year": 2002,
+  "type": "article",
+  "venue": "PEDIATRICS",
+  "all_venues": [
+   "PEDIATRICS",
+   "PubMed"
+  ],
+  "doi": "https://doi.org/10.1542/peds.109.3.519",
+  "cited": 9,
+  "abstract": "As pediatricians who have devoted our entire professional lives to the care of children and young adults with reading difficulties, we must respond to the misinformed commentary by Strauss1 that appeared in the January 2002 issue. It is difficult to understand how in the year 2002 and in the prestigious journal Pediatrics someone can argue against criteria for scientific research that are the universal \u201cgold standard.\u201d And yet, taking a giant step backwards, Strauss argues against the scientific method and against accountability in education. Specifically, Strauss criticizes the National Institute of Child Health and Human Development (NICHD) research for insisting that treatment efficacy for reading instruction be based on \u201cexperimental, not descriptive\u201d studies. His antipathy toward experimental research is based on the \u201cfact that the latter [descriptive] methodology is widely accepted in reading research \u2026\u201d Here, Strauss is partially correct; until quite recently, research in reading instruction was often descriptive. This was unfortunate because an experimental or quasi-experimental design is the only type of research design that can specifically address the question of cause and effect, that is, which reading program is most effective in teaching children to read. The descriptive methodology that Strauss advocates is not appropriate to address the question of causality and thus lacks the quality of trustworthiness that modern science and medicine demand. Within the past decade there has been an extraordinary change; largely through the vision and persistence of the NICHD and particularly, Reid Lyon, research in reading is now held to the same rigorous standard expected of research affecting other important disorders of children. Reading research, including but not limited to that conducted by NICHD-funded investigators, has recently been thoroughly and rigorously reviewed by 2 national bodies. The first is the Committee on the Prevention of Reading Difficulties"
+ },
+ {
+  "id": "https://openalex.org/W2504688620",
+  "title": "The relation of science and philosophy ...",
+  "year": 1914,
+  "type": "book",
+  "venue": "University Press eBooks",
+  "all_venues": [
+   "Biodiversity Heritage Library (Smithsonian Institution)",
+   "University Press eBooks",
+   "University of Michigan Library Repository"
+  ],
+  "doi": "https://doi.org/10.5962/bhl.title.25390",
+  "cited": 0,
+  "abstract": "The plan, then, to be followed, leads, first of all, to a glimpse into that religious background whence there evolved gradually those intellectual, operations which afterwards became differentiated into certain special sciences and philosophy.A brief survey of these early special sciences enables us then to form some conception of what science endeavours to do. And, similarly, the aim of philosophy is revealed by a consideration of the work of Plato and Aristotle. Following upon this we see science and philosophy both subordinated to speculative theology, but from this unfortunate bondage the sciences, by the use of an adequate method, began slowly to emerge, until, at last, to a large extent, untrammelled, free and relatively united, they were able to continue their splendid investigations. On the other hand, in the realm of philosophy, modern empiricism and modern rationalism arose, becoming more and more opposed, until Kant, showing the onesidedness and inadequacy of each, endeavoured to formulate a better way for philosophy to discharge its important task. Thus, in the concluding chapter, we find ourselves in a position where we can see, though, perhaps, not yet so clearly as might be desired, the proper relation of science and philosophy exhibited in the performance of their respective tasks. In man's long toiling upward, that age, however, was, doubtless, a great advance upon earlier periods of which nothing is known. In regarding the efforts of men, who have lived in the past, there is need of a spirit of generosity, or, rather, of simple honesty, which sees in their strivings earnest efforts after the better. However, the name, by which that early stage in the development ofGreekreligion is denoted, matters nothing, if only the investigation be 1 Four Stages of Greek Religion.carried on in that admirable spirit of tolerance and appreciation exhibited in so beautiful a manner by such writers as Murray, Harrison and others. This first stage is claimed by Murra"
+ },
+ {
+  "id": "https://openalex.org/W2520236492",
+  "title": "Substantive equality revisited: A reply to Sandra Fredman",
+  "year": 2016,
+  "type": "article",
+  "venue": "International Journal of Constitutional Law",
+  "all_venues": [
+   "International Journal of Constitutional Law"
+  ],
+  "doi": "https://doi.org/10.1093/icon/mow047",
+  "cited": 66,
+  "abstract": "The first time substantive equality was argued to a court of law was by the Women\u2019s Legal Education and Action Fund (LEAF) before the Supreme Court of Canada in Andrews v. The Law Society of British Columbia , decided in 1989. 1 There, the Aristotelian formal equality approach revolving around sameness and difference was explicitly rejected for the first time in a legal argument. 2 Substantive equality\u2014predicated on and illustrated by but not limited to the situation of women\u2014was expressly argued as an alternate paradigm, its substantive content turning on change in the lived inequalities of the historically disadvantaged. 3 Toward this end, equality claims under \u00a7 15 of the Charter of Rights and Freedoms were to be subjected to \u201cthe purposive approach,\u201d meaning assessed \u201cbearing in mind that the purpose of the section is to promote the equality of those who have been disadvantaged\u201d 4 \u2014in other words, concretely, change-oriented, and asymmetrically. 5 \u201cFactual inquiry into the concerns of substantive inequality\u201d 6 was to be guided by the relation of the claim to an enumerated ground, the institutionalization of the ground or practice throughout society \u201cso as to affect, in a systematic and cumulative way, dignity, respect, access to resources, physical security, credibility, membership in community, or power,\u201d and whether the group making the claim has \u201ca social history of disempowerment, exploitation, and subordination to and by dominant interests.\u201d 7 In its decision in Andrews , 8 the first Supreme Court decision rendered under \u00a7 15 of the newly entrenched Charter of Rights and Freedoms, the Supreme Court of Canada adopted the distinctive features of LEAF\u2019s substantive equality approach. Scholarly notice taken of the distinct departure that substantive equality provides constitutional and international law is welcome and overdue. 9 Bringing together a list of factors traditional in equality thinking as adjudicated and theorized with current themes and developments"
+ },
+ {
+  "id": "https://openalex.org/W4410085147",
+  "title": "The Fall of ICARUS: Albumin in Sepsis",
+  "year": 2025,
+  "type": "article",
+  "venue": "Emergency Medicine News",
+  "all_venues": [
+   "Emergency Medicine News"
+  ],
+  "doi": "https://doi.org/10.1097/01.eem.0000000000000019",
+  "cited": 0,
+  "abstract": "Figure: Should albumin be used to treat sepsis? Shutterstock. https://www.shutterstock.com/image-photo/word-albumin-written-on-white-notepad-1989238631The patient rolls into Room Six clearly septic\u2014tachycardic, hypotensive, and with a lactate of 4.2. Nothing particularly unusual. Three liters of crystalloid already in, norepinephrine about to start, and inevitably, someone whispers the \u201cA\u201d word\u2014albumin. A resident mentions that an intensivist upstairs swears by it; a seasoned flight medic casually remarks that it's routine \u201cat the big hospital.\u201d With the publication of the ICARUS-ED trial, colloids once again seem poised for a brief moment of emergency department fame.1 In this pilot RCT published online in Annals, patients with septic shock were randomized to receive either 400 mL of 20% albumin over 4 hours or no albumin. Sure enough, the trial teases us with slightly better early numbers\u2014less crystalloid needed, fewer pressors, and transiently prettier blood pressures. But just like every albumin trial before it, ICARUS-ED ultimately demonstrates no difference in patient outcomes, falling short of the primary outcome of better blood pressures at 24 hours, and far afield from any more impactful benefit, leaving the authors' conclusion all the more baffling: \u201ca multicenter study is needed.\u201d Here we stand again at a crossroads we know well: trust dependable, humble crystalloids, or chase the fleeting siren call of albumin's seductive, yet ultimately empty promises? This crossroads isn't new\u2014it's been paved by decades of uncertainty. Albumin's story in sepsis trials reads like a recurring fever dream, each promising trial inevitably dissolving into disappointment. Published in 2004, the SAFE trial was a landmark RCT comparing albumin versus saline in nearly 7,000 critically ill patients, reassuring us that albumin wasn't harmful overall (20.9% vs 21.1% mortality), but a tantalizing subgroup hint of possibly reduced mortality in patients with severe sepsis.2 We chased"
+ },
+ {
+  "id": "https://openalex.org/W2511526563",
+  "title": "Report on the first workshop on negative and null results in eScience",
+  "year": 2016,
+  "type": "article",
+  "venue": "Concurrency and Computation: Practice and Experience",
+  "all_venues": [
+   "Concurrency and Computation: Practice and Experience",
+   "Pure Amsterdam UMC"
+  ],
+  "doi": "https://doi.org/10.1002/cpe.3908",
+  "cited": 2,
+  "abstract": "New techniques and technologies, such as the use of large-scale computing, influence research approaches, methods, and scales and are rapidly changing the scientific landscape. Research projects in eScience \u2217 thus start with many assumptions and many unknowns and are often complex. While the scientific process is sometimes viewed, at least in hindsight, as a linear progression from one good idea to the next, it is in fact fraught with false starts, wrong assumptions, and dead ends. The increasing reliance on computation adds to the scope of problems that occur. Researchers invest a significant amount of time and effort in their research. Funding agencies similarly make large investments to support such research, on the assumption that most of the research will be successful. When the research assumptions and hypotheses turn out to be false, causing results that are \"negative\" or \"null\", the natural bias is to judge that the research project \"failed.\" The history of science, however, shows that negative results may be an opportunity to revolutionize a field of study. For example, Fleming noticed that his flu cultures were contaminated by mold, but that there was infection around that mold, leading to his discovery of Penicillin. Similarly, a project today may fail because of the misuse or failure of computational support. Such \"failures\" actually indicate that there is an opportunity for the cyberinfrastructure research community to improve computing resources and tools. The interaction of these modes of failure is multi-faceted. Negative results have been difficult to find in published papers in all scientific domains. We identify three reasons for this. First, negative results may not be identified as such but simply considered mistakes. Such cases may never be investigated further. Secondly, paper referees may demand a higher standard from such results, because they are more difficult to understand or challenge the conventional narrative. Third, researchers may se"
+ },
+ {
+  "id": "https://openalex.org/W1987073310",
+  "title": "The Classic: The History of Instrumental Precision in Medicine",
+  "year": 2003,
+  "type": "article",
+  "venue": "Clinical Orthopaedics and Related Research",
+  "all_venues": [
+   "Clinical Orthopaedics and Related Research",
+   "PubMed"
+  ],
+  "doi": "https://doi.org/10.1097/01.blo.0000079770.06654.5a",
+  "cited": 0,
+  "abstract": "Silas Weir Mitchell (Fig 1) was a privileged citizen of Philadelphia, the son of a prominent physician and husband of the daughter of a merchant prince. At the age of 15 years, he enrolled in the University of Pennsylvania, but his progress was delayed by an episode of active pulmonary tuberculosis from which he recovered and never had a recurrence. Fig 1.: Dr. Silas Weir Mitchell (Reprinted from the frontispiece. Am Med 20:1914.) Mitchell\u2019s medical education consisted of the 2-year course offered by the Jefferson Medical College from which he received his medical degree in 1850. After this, he went to Paris for additional education and was influenced by the lectures of Claude Bernard. On returning to Philadelphia, he joined his father in practice. In addition to his medical practice, Mitchell did an extensive series of experiments leading to the publication of a monograph on rattlesnake venom. With the outbreak of the Civil War, Mitchell became a contract doctor for the Union Army. From his experience in the army, Mitchell produced his important study of what we now call posttraumatic sympathetic dystrophy. After the war, Mitchell renewed his experimental work, and maintained a large medical practice. In 1870, Mitchell joined the staff of the Orthopaedic Hospital and developed a clinic for children with neuromuscular diseases. As a result of his interest in neurologic problems, his practice became almost entirely devoted to neurologic diseases. Amidst all of his medical activities, Mitchell developed a wide reputation as a writer, particularly of historic fiction. He also wrote poetry. The following classic article is one of his papers relating to the history of medicine. Leonard F. Peltier, MD, PhD I shall confine myself almost entirely to the story of the earlier efforts to attain accuracy by instruments in the study of the pulse, respiration and temperature. It is not in the books of medical history. In but one of them is there anything interesting. It is here a"
+ }
+]

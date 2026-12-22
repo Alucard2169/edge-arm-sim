@@ -1,0 +1,32 @@
+{
+ "Q9_grasp_edge_offload": {
+  "query": "(grasp OR grasping OR \"bin picking\") AND (offloading OR \"edge server\" OR \"cloud robotics\" OR \"fog robotics\" OR \"edge computing\")",
+  "filter": "title_and_abstract.search:(grasp OR grasping OR \"bin picking\") AND (offloading OR \"edge server\" OR \"cloud robotics\" OR \"fog robotics\" OR \"edge computing\"),from_publication_date:2021-01-01,to_publication_date:2026-12-31,language:en",
+  "total": 134,
+  "screened": 50
+ },
+ "Q10_binpick_throughput": {
+  "query": "(\"bin picking\" OR \"bin-picking\" OR \"pick and place\") AND (throughput OR \"picks per hour\" OR \"cycle time\") AND (failure OR retry OR \"success rate\")",
+  "filter": "title_and_abstract.search:(\"bin picking\" OR \"bin-picking\" OR \"pick and place\") AND (throughput OR \"picks per hour\" OR \"cycle time\") AND (failure OR retry OR \"success rate\"),from_publication_date:2021-01-01,to_publication_date:2026-12-31,language:en",
+  "total": 46,
+  "screened": 46
+ },
+ "Q11_robot_uncertainty_offload": {
+  "query": "(robot OR robotic) AND (offloading OR \"cloud inference\" OR \"edge inference\") AND (uncertainty OR confidence) AND (perception OR detection OR grasp)",
+  "filter": "title_and_abstract.search:(robot OR robotic) AND (offloading OR \"cloud inference\" OR \"edge inference\") AND (uncertainty OR confidence) AND (perception OR detection OR grasp),from_publication_date:2021-01-01,to_publication_date:2026-12-31,language:en",
+  "total": 14,
+  "screened": 14
+ },
+ "Q12_multirobot_wifi": {
+  "query": "(\"mobile robots\" OR AMR OR AGV OR \"multi-robot\") AND (Wi-Fi OR WLAN OR \"IEEE 802.11\") AND (latency OR contention OR \"network load\" OR throughput)",
+  "filter": "title_and_abstract.search:(\"mobile robots\" OR AMR OR AGV OR \"multi-robot\") AND (Wi-Fi OR WLAN OR \"IEEE 802.11\") AND (latency OR contention OR \"network load\" OR throughput),from_publication_date:2021-01-01,to_publication_date:2026-12-31,language:en",
+  "total": 71,
+  "screened": 50
+ },
+ "Q13_jetson_energy": {
+  "query": "(Jetson OR \"embedded GPU\") AND (energy OR power) AND inference AND (idle OR \"power mode\" OR DVFS OR sleep)",
+  "filter": "title_and_abstract.search:(Jetson OR \"embedded GPU\") AND (energy OR power) AND inference AND (idle OR \"power mode\" OR DVFS OR sleep),from_publication_date:2021-01-01,to_publication_date:2026-12-31,language:en",
+  "total": 66,
+  "screened": 50
+ }
+}

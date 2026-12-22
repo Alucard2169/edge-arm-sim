@@ -1,0 +1,729 @@
+[
+ {
+  "title": "Evaluating Distributed Computation Offloading Scalability for Multiple Robots",
+  "year": 2023,
+  "type": "conference-paper",
+  "venue": "International Conference on Fog and Mobile Edge Computing (FMEC)",
+  "all_venues": [
+   "International Conference on Fog and Mobile Edge Computing (FMEC)",
+   "Maynooth University ePrints and eTheses Archive (Maynooth University)"
+  ],
+  "doi": "https://doi.org/10.1109/fmec59375.2023.10306061",
+  "cited": 1,
+  "oa_url": "https://mural.maynoothuniversity.ie/id/eprint/18049/2/Evaluating_Distributed_Computation_Offloading_Scalability_for_Multiple_Robots_Revised.pdf",
+  "abstract": "Perception in robotics using modern deep learning approaches is often computationally expensive. Cloud robotics and edge robotics provide possible solutions to this. In particular, computation offloading permits compute-constrained robots to offload compute tasks from the robot itself to more capable servers (the remote brain). However, the scalability of computation offloading for robots sharing a WiFi network has typically not been considered. In this work, we investigated the scalability of offloading to the cloud and edge for deployments of multiple robots in real-world settings and network conditions. We interpret typical network performance metrics such as latency, throughput, and packet loss in terms of their effect on robot computations to help to understand this question. To characterize the problem further, we introduce three different static offloading profiles based on the sensing capabilities of currently available robot platforms and examined these in a number of experiments on both simulated and physical wireless networks. Our results show that WiFi network capacity is much less than advertised when subjected to offloading data traffic and indicates limitations on the number of robots that can concurrently use computation offloading in a given space and the amount of data that they can transfer. This has significant implications for the dense deployment of robots that depend on computation offloading to meet their required service level.",
+  "id": "https://openalex.org/W4388483114"
+ },
+ {
+  "title": "Multi-Agent Reinforcement Learning for Joint Task Offloading and Migration in UAV Swarm Wireless Networks",
+  "year": 2026,
+  "type": "article",
+  "venue": "Electronics",
+  "all_venues": [
+   "Electronics"
+  ],
+  "doi": "https://doi.org/10.3390/electronics15204834",
+  "cited": 0,
+  "oa_url": "https://doi.org/10.3390/electronics15204834",
+  "abstract": "The evolution of smart-city services demands sustainable and resilient network and service management in emergencies. In post-disaster scenarios where terrestrial infrastructure is damaged, mobile users face strict latency requirements under limited energy budgets and computing resources, while UAV-assisted edge networks experience dynamic topology and time-varying capacity. This paper studies the joint decision problem of task offloading, queue-aware scheduling, and inter-UAV task migration in UAV swarms under fixed communication and computation resource parameters, using a simplified distance-based communication model and UAV operational constraints. We propose an emergency edge computing framework and develop MAPPO-QM, a multi-agent reinforcement learning method based on Multi-Agent Proximal Policy Optimization that explicitly incorporates queueing dynamics and a rule-based migration mechanism triggered at migration points. MAPPO-QM optimizes a combined objective of end-to-end latency and energy consumption through an exponential reward with a fixed scaling coefficient, complemented by completion and cooperation reward terms. Simulation results show that MAPPO-QM achieves the highest task completion rate (99.13%) among the evaluated methods (PPO-QM, MAPPO, PPO, and local execution) and reduces the success-conditioned average latency by 58.2% compared with PPO-QM. MAPPO without the waiting queue and migration attains lower latency and energy per completed task but completes",
+  "id": "https://openalex.org/W7222940158"
+ },
+ {
+  "title": "Energy efficient offloading mechanism using particle swarm optimization in 5G enabled edge nodes",
+  "year": 2022,
+  "type": "article",
+  "venue": "Cluster Computing",
+  "all_venues": [
+   "Cluster Computing"
+  ],
+  "doi": "https://doi.org/10.1007/s10586-022-03609-z",
+  "cited": 78,
+  "oa_url": null,
+  "abstract": "",
+  "id": "https://openalex.org/W4281572388"
+ },
+ {
+  "title": "The Application of Evolutionary, Swarm, and Iterative-Based Task-Offloading Optimization for Battery Life Extension in Wireless Sensor Networks",
+  "year": 2024,
+  "type": "article",
+  "venue": "IEEE Sensors Journal",
+  "all_venues": [
+   "Archivo Digital UPM (Universidad Polit\u00e9cnica de Madrid)",
+   "IEEE Sensors Journal"
+  ],
+  "doi": "https://doi.org/10.1109/jsen.2024.3419558",
+  "cited": 8,
+  "oa_url": "https://doi.org/10.1109/jsen.2024.3419558",
+  "abstract": "The proliferation of Internet-of-Things (IoT) devices has exponentially increased data generation, placing substantial computational demands on resource-constrained sensor nodes at the extreme edge. Task offloading presents a promising solution to tackle these challenges, enabling energy-aware and resource-efficient computing in wireless sensor networks (WSNs). Despite its recognized benefits, the exploration of task offloading in extreme edge environments remains limited in current research. This study aims to bridge the existing research gap by investigating the application of computational offloading in WSNs to reduce energy consumption. Our key contribution lies in the introduction of optimization algorithms explicitly designed for WSNs. Our proposal, focusing on bandwidth allocation, employs metaheuristic and iterative algorithms adapted to WSN characteristics, enhancing energy efficiency and network lifespan. Through extensive experimental analysis, our findings highlight the significant impact of task offloading on improving energy efficiency and overall system performance in extreme-edge IoT environments. Notably, we demonstrate a remarkable up to 135% reduction in network consumption when employing task offloading, compared to a network without offloading. Furthermore, our distinctive multiobjective approach, utilizing particle swarm algorithms, distinguishes itself from other proposed algorithms. This implementation effectively balances individual node consumption, ",
+  "id": "https://openalex.org/W4400229150"
+ },
+ {
+  "title": "Task offloading using GPU-based particle swarm optimization for high-performance vehicular edge computing",
+  "year": 2022,
+  "type": "article",
+  "venue": "Journal of King Saud University - Computer and Information Sciences",
+  "all_venues": [
+   "DOAJ (DOAJ: Directory of Open Access Journals)",
+   "Journal of King Saud University - Computer and Information Sciences"
+  ],
+  "doi": "https://doi.org/10.1016/j.jksuci.2022.10.026",
+  "cited": 46,
+  "oa_url": "https://doi.org/10.1016/j.jksuci.2022.10.026",
+  "abstract": "With mobile edge computing, vehicles can obtain nearby network resources and computability and meet the growing demand for vehicular service at large scales. However, as a result of vehicle mobility and offloading of an extensive number of tasks, the congestion in wireless networks and the insufficient computing resources of edge servers make it difficult to maintain good service quality for users. Moreover, network access point selection is not often considered a factor in task execution latency. In this paper, we propose a smart metaheuristic optimization model to address the problem of low service quality due to vehicle movements and limited edge coverage. Then, the proposed model is used to characterize the overall latency of vehicle task offloading by considering resource utilization, workload at edge servers and vehicle movement characteristics. There are two advantages of our proposed framework. First, the design of the optimization model offers an adaptive task offloading strategy by automatically providing preallocation decisions with respect to the edge server workload state. Second, the proposed metaheuristic approach benefits from recent advances in graphics processing unit (GPU) architectures. In fact, the design of the PSO on a GPU shifts the optimization of the task offloading process to a promising area in terms of time and precision. Extensive experimental results are presented to demonstrate the effectiveness of the proposed framework.",
+  "id": "https://openalex.org/W4307930329"
+ },
+ {
+  "title": "Dynamic computation offloading for wireless sensors in IIoT",
+  "year": 2026,
+  "type": "dissertation",
+  "venue": "RWTH Publications (RWTH Aachen)",
+  "all_venues": [
+   "RWTH Publications (RWTH Aachen)"
+  ],
+  "doi": "https://doi.org/10.18154/rwth-2026-05687",
+  "cited": 0,
+  "oa_url": "https://publications.rwth-aachen.de/record/1036715",
+  "abstract": "The growth of wireless Industrial Internet of Things (IIoT) sensor systems has introduced new possibilities for real-time monitoring, predictive maintenance, and flexible deployment in industrial environments. However, these wireless sensor platforms often operate under severe constraints related to energy availability, processing capacity, and network variability. These limitations pose significant challenges to maintain performance and longevity, especially under dynamic and unpredictable workloads. This thesis addresses the need for adaptive task orchestration by proposing a dynamic computation offloading framework tailored for wireless IIoT sensors. The proposed system is implemented on the Arduino Portenta H7 platform and integrates three key components: a custom energy profiling module, a real-time task scheduler, and a multi-objective particle swarm optimization (MOPSO) algorithm for offloading node selection. Offloading decisions are made using a decision tree trained on past optimization outcomes, allowing the node to respond in real-time to changing energy levels, workloads, and connectivity conditions. A detailed energy modeling framework is developed to capture both local and offloaded execution costs, including CPU switching activity, frequency scaling, and wireless transmission overheads. The system selectively offloads tasks only when the decision results in net energy savings while satisfying application-level latency constraints. The framework is evaluated in",
+  "id": "https://openalex.org/W7167238284"
+ },
+ {
+  "title": "Distributed Offloading for Multi-UAV Swarms in MEC-Assisted 5G Heterogeneous Networks",
+  "year": 2023,
+  "type": "article",
+  "venue": "Drones",
+  "all_venues": [
+   "DOAJ (DOAJ: Directory of Open Access Journals)",
+   "Drones"
+  ],
+  "doi": "https://doi.org/10.3390/drones7040226",
+  "cited": 27,
+  "oa_url": "https://www.mdpi.com/2504-446X/7/4/226/pdf?version=1679667401",
+  "abstract": "Mobile edge computing (MEC) is a novel paradigm that offers numerous possibilities for Internet of Things (IoT) applications. In typical use cases, unmanned aerial vehicles (UAVs) that can be applied to monitoring and logistics have received wide attention. However, subject to their own flexible maneuverability, limited computational capability, and battery energy, UAVs need to offload computation-intensive tasks to ensure the quality of service. In this paper, we solve this problem for UAV systems in a 5G heterogeneous network environment by proposing an innovative distributed framework that jointly considers transmission assessment and task offloading. Specifically, we devised a fuzzy logic-based offloading assessment mechanism at the UAV side, which can adaptively avoid risky wireless links based on the motion state of an UAV and performance transmission metrics. We introduce a multi-agent advantage actor\u2013critic deep reinforcement learning (DRL) framework to enable the UAVs to optimize the system utility by learning the best policies from the environment. This requires decisions on computing modes as well as the choices of radio access technologies (RATs) and MEC servers in the case of offloading. The results validate the convergence and applicability of our scheme. Compared with the benchmarks, the proposed scheme is superior in many aspects, such as reducing task completion delay and energy consumption.",
+  "id": "https://openalex.org/W4361006728"
+ },
+ {
+  "title": "End-to-end delay-aware edge server placement for LEO satellite networks based on hybrid evolutionary swarm intelligence",
+  "year": 2026,
+  "type": "article",
+  "venue": "Physical Communication",
+  "all_venues": [
+   "Physical Communication"
+  ],
+  "doi": "https://doi.org/10.1016/j.phycom.2026.103478",
+  "cited": 0,
+  "oa_url": null,
+  "abstract": "",
+  "id": "https://openalex.org/W7236568995"
+ },
+ {
+  "title": "Deep Reinforcement Learning-Based Computation Offloading in UAV Swarm-Enabled Edge Computing for Surveillance Applications",
+  "year": 2023,
+  "type": "article",
+  "venue": "IEEE Access",
+  "all_venues": [
+   "DOAJ (DOAJ: Directory of Open Access Journals)",
+   "IEEE Access"
+  ],
+  "doi": "https://doi.org/10.1109/access.2023.3292938",
+  "cited": 58,
+  "oa_url": "https://ieeexplore.ieee.org/ielx7/6287639/6514899/10174639.pdf",
+  "abstract": "The rapid development of the Internet of Things and wireless communication has resulted in the emergence of many latency-constrained and computation-intensive applications such as surveillance, virtual reality, and disaster monitoring. To satisfy the computational demand and reduce the prolonged transmission delay to the cloud, mobile edge computing (MEC) has evolved as a potential candidate that can improve task completion efficiency in a reliable fashion. Owing to its high mobile nature and ease of use, as promising candidates, unmanned aerial vehicles (UAVs) can be incorporated with MEC to support such computation-intensive and latency-critical applications. However, determining the ideal offloading decision for the UAV on basis of the task characteristics still remains a crucial challenge. In this paper, we investigate a surveillance application scenario of a hierarchical UAV swarm that includes an UAV-enabled MEC with a team of UAVs surveilling the area to be monitored. To determine the optimal offloading policy, we propose a deep reinforcement learning based computation offloading (DRLCO) scheme using double deep Q-learning, which minimizes the weighted sum cost by jointly considering task execution delay and energy consumption. A performance study shows that the proposed DRLCO technique significantly outperforms conventional schemes in terms of offloading cost, energy consumption, and task execution delay. The better convergence and effectiveness of the proposed method",
+  "id": "https://openalex.org/W4383340205"
+ },
+ {
+  "title": "Queue-Aware Online Task Offloading for Fog-Assisted Multi-Robot Systems: A Drift-Plus-Penalty Approach",
+  "year": 2026,
+  "type": "article",
+  "venue": "Journal of Computer & Robotics",
+  "all_venues": [
+   "Journal of Computer & Robotics"
+  ],
+  "doi": "https://doi.org/10.71919/jcr.2026.1228068",
+  "cited": 0,
+  "oa_url": "https://doi.org/10.71919/jcr.2026.1228068",
+  "abstract": "Fog-assisted computing can reduce latency in multi-robot systems, but most existing offloading methods optimize average performance only and do not explicitly control queue growth under bursty arrivals, wireless variability, and shared fog capacity. To address this gap, this paper proposes NOPA, a decentralized and prediction-free scheduling framework based on Lyapunov drift-plus-penalty optimization. NOPA combines queue backlog, service-rate advantage, delay-energy differentials, and fog-capacity constraints into a unified online decision rule executed using instantaneous local observations only. Simulation results under stochastic arrivals, heterogeneous fog capacities, and time-varying wireless conditions show that NOPA reduces average task delay by 28-35% and energy consumption by 22-40% relative to representative baselines, while maintaining bounded queues, lower tail latency, improved fog-load balance, and real-time computational feasibility. These results indicate that queue-aware online control provides a practical and analytically grounded solution for stable and efficient fog-assisted multi-robot scheduling",
+  "id": "https://openalex.org/W7171622519"
+ },
+ {
+  "title": "Communication-Aware Edge Intelligence for Joint Control and Wireless Resource Optimization in Multi-Robot Systems",
+  "year": 2026,
+  "type": "preprint",
+  "venue": "SSRN Electronic Journal",
+  "all_venues": [
+   "SSRN Electronic Journal"
+  ],
+  "doi": "https://doi.org/10.2139/ssrn.7533259",
+  "cited": 0,
+  "oa_url": "https://doi.org/10.2139/ssrn.7533259",
+  "abstract": "",
+  "id": "https://openalex.org/W7214517447"
+ },
+ {
+  "title": "Computation Offloading Based on Improved Glowworm Swarm Optimization Algorithm in Mobile Edge Computing",
+  "year": 2021,
+  "type": "conference-paper",
+  "venue": "Journal of Physics: Conference Series",
+  "all_venues": [
+   "Journal of Physics: Conference Series"
+  ],
+  "doi": "https://doi.org/10.1088/1742-6596/1757/1/012195",
+  "cited": 8,
+  "oa_url": "https://iopscience.iop.org/article/10.1088/1742-6596/1757/1/012195/pdf",
+  "abstract": "Mobile edge computing(MEC) has already shown its powerful computing ability in mobile device which can broaden the capacity of computing. However, in view of mobile edge computing system, due to the varying network conditions and limitation of the wireless channel, the problem of long delay and high energy consumption maybe increase in the industrial production line. Therefore, computing offloading was proposed to reduce delay and energy consumption in mobile edge computing but the task allocation of offloading decision still can be improved by using different optimization algorithms. In this paper, we improved computation offloading method by an improved glowworm swarm optimization(GSO) algorithm to solve this problem for multi-user-multi-MEC in mobile edge computing. Compared with existing improved algorithms of computation offloading, the experimental results show that our proposal can reduce the system cost a lot(to 25%) which has a better performance of saving energy and reducing delay in the mobile edge computing environment.",
+  "id": "https://openalex.org/W3127808443"
+ },
+ {
+  "title": "Joint Cooperative Computation Offloading and Trajectory Optimization in Heterogeneous UAV-Swarm-Enabled Aerial Edge Computing Networks",
+  "year": 2024,
+  "type": "article",
+  "venue": "IEEE Internet of Things Journal",
+  "all_venues": [
+   "IEEE Internet of Things Journal"
+  ],
+  "doi": "https://doi.org/10.1109/jiot.2024.3362321",
+  "cited": 40,
+  "oa_url": null,
+  "abstract": "Aerial edge computing (AEC) networks, which employ multiple unmanned aerial vehicles (UAVs) as mobile edge computing servers, have emerged as a promising solution to provide computation offloading services, especially in scenarios where the coverage of existing infrastructures is limited for wireless networks. Recently, there has been a growing focus on leveraging UAVs with diverse computing capabilities to enhance the performance of AEC networks through cooperative computing. However, heterogeneity and cooperation introduce a higher degree of coupling between trajectory planning and computing offloading strategy for AEC networks. In particular, the joint decision-making in an AEC network need to balance minimizing the distance between UAVs and access users and enabling collaborative offloading. And this must be done while considering the time-varying computation requirements and the long-term impact on system performance. To address the aforementioned challenges, we formulate an optimization problem to design a joint dynamic cooperative computation offloading and trajectory optimization scheme for the AEC network. The complexity arises from the problem\u2019s nature as a mixed-integer nonlinear program. To tackle this challenge, we propose a multi-agent deep reinforcement learning algorithm based on QMIX. We leverage both theoretical analysis and an action branching architecture to reduce the complexity of our proposed deep reinforcement algorithm. Simulation results demonstrate ",
+  "id": "https://openalex.org/W4392309247"
+ },
+ {
+  "title": "Robot Subset Selection for Swarm Lifetime Maximization in Computation Offloading with Correlated Data Sources",
+  "year": 2023,
+  "type": "conference-paper",
+  "venue": "International Conference on Communications",
+  "all_venues": [
+   "International Conference on Communications",
+   "University of Surrey Open Research repository",
+   "arXiv"
+  ],
+  "doi": "https://doi.org/10.1109/icc45041.2023.10279071",
+  "cited": 2,
+  "oa_url": "https://arxiv.org/pdf/2301.10522",
+  "abstract": "Consider robot swarm wireless networks where mobile robots offload their computing tasks to a computing server located at the mobile edge. Our aim is to maximize the swarm lifetime through efficient exploitation of the correlation between distributed data sources. The optimization problem is handled by selecting appropriate robot subsets to send their sensed data to the server. In this work, the data correlation between distributed robot subsets is modelled as an undirected graph. A least-degree iterative partitioning (LDIP) algorithm is proposed to partition the graph into a set of subgraphs. Each subgraph has at least one vertex (i.e., subset), termed representative vertex (R-Vertex), which shares edges with and only with all other vertices within the subgraph; only R-Vertices are selected for data transmissions. When the number of subgraphs is maximized, the proposed subset selection approach is shown to be optimum in the AWGN channel. For independent fading channels, the max-min principle can be incorporated into the proposed approach to achieve the best performance.",
+  "id": "https://openalex.org/W4387883724"
+ },
+ {
+  "title": "An Request Offloading and Scheduling Approach Base on Particle Swarm Optimization Algorithm in IoT-Fog Networks",
+  "year": 2021,
+  "type": "conference-paper",
+  "venue": "IEEE International Conference on Communication Software and Networks",
+  "all_venues": [
+   "IEEE International Conference on Communication Software and Networks"
+  ],
+  "doi": "https://doi.org/10.1109/iccsn52437.2021.9463602",
+  "cited": 5,
+  "oa_url": null,
+  "abstract": "In Industrial Internet of Things environment, the requests from the terminal devices are usually processed by the fog servers. However, due to the limited hardware resources and software resources, the fog server may be in a high load state in some time. In this case, some real-time requests may not be processed in time, which will affect the performance of the network. Hence, we propose a request offloading and scheduling approach to improve the performance of the net in processing the requests. Considering the influence of the distance between the devices on wireless communication, and the different deadlines of requests, we sort the terminal devices, and add the deadline of the request and the communication distance between the devices into the offloading and scheduling algorithm. These methods not only consider the real-time nature of requests, but also minimizes the average processing delay of requests. Finally, the simulation results prove that the proposed method is verified with efficacy.",
+  "id": "https://openalex.org/W3174170769"
+ },
+ {
+  "title": "A Cooperative Computation Offloading Scheme for Dense Wireless Sensor-assisted Smart Grid Networks",
+  "year": 2021,
+  "type": "conference-paper",
+  "venue": "International Conference on Computer and Communication Systems (ICCCS)",
+  "all_venues": [
+   "International Conference on Computer and Communication Systems (ICCCS)"
+  ],
+  "doi": "https://doi.org/10.1109/icccs52626.2021.9449185",
+  "cited": 11,
+  "oa_url": null,
+  "abstract": "The emerging applications in wireless sensor-based smart grid networks has provided higher demands on latency, and such latency-sensitive applications also require dense computations, especially in dense wireless sensor networks. To further satisfy the huge demands on communication and computation resources, mobile edge computing (MEC) has been proposed to offload computation tasks from terminals to nearby MEC servers that are deployed on wireless sensors. However, in the practical scenario, due to the expensive cost of deploying MEC servers, the amount of the deployed MEC servers is always limited, i.e., it may be much lower than that of sensors or terminals. As a result, the computation offloading in MEC-assisted dense wireless sensor network still faces open challenges. To address the above issue, we propose a joint MEC and device-to-device(D2D)-based computation offloading scheme. Specifically, we formulate the computation offloading problem as a joint access selection and resource allocation optimization, which minimizes the energy consumption while requested bandwidths and delay are satisfied. Then, we solve the formulated problem by designing a quantum behaved particle swarm optimization (QPSO) algorithm. The simulation results demonstrate that the proposed scheme can improve the efficiency of computation offloading and decrease the energy consumption in the MEC-assisted dense wireless sensor-based smart grid networks.",
+  "id": "https://openalex.org/W3175615878"
+ },
+ {
+  "title": "Cooperative Communication Task Offloading With Untrustworthy ARIS Swarm via Federated Security Reinforcement Learning",
+  "year": 2026,
+  "type": "article",
+  "venue": "IEEE Transactions on Mobile Computing",
+  "all_venues": [
+   "IEEE Transactions on Mobile Computing"
+  ],
+  "doi": "https://doi.org/10.1109/tmc.2026.3730985",
+  "cited": 0,
+  "oa_url": null,
+  "abstract": "Unmanned aerial vehicle (UAV) swarm provides effectively and diversely applications in low-altitude networks. However, due to the non-stationary open nature wireless environments, and the untrusted UAVs can participate in wireless communication tasks, which cause severe security threats. In this paper, we consider an integrated communication, sensing, computation and security framework, where the swarm UAV carried reconfigurable intelligent surfaces (ARIS) cooperative for communication task offloading with the existence of untrustworthy ARISes. Specifically, we propose a secure collaborative communication task offloading framework, which is federated multiagent deep deterministic policy gradient with the score-trust based aggregation refinement (FedMADDPG-STAR) strategy. In this framework, each ARIS agent learns local trajectories under limited observations and periodically uploads model parameters rather than the raw data to a global server for aggregation via FedMADDPG. On the other hand, the proposed STAR algorithm enhances robustness by comprehensively considering the consistency of training directions, training progress, and multivariate anomaly indicators, thereby enabling adaptive trust scoring and isolation of untrustworthy ARISes. In addition, to increase the training stability and the efficiency of the proposed FedMADDPG-STAR, we design the refined reward function and employ the fast optimal phase-shift configuration. The system complexity is then analyzed. Simulati",
+  "id": "https://openalex.org/W7208759493"
+ },
+ {
+  "title": "Energy Minimization for UAV Swarm-Enabled Wireless Inland Ship MEC Network With Time Windows",
+  "year": 2022,
+  "type": "article",
+  "venue": "IEEE Transactions on Green Communications and Networking",
+  "all_venues": [
+   "IEEE Transactions on Green Communications and Networking"
+  ],
+  "doi": "https://doi.org/10.1109/tgcn.2022.3213801",
+  "cited": 41,
+  "oa_url": null,
+  "abstract": "This paper establishes a new unmanned aerial vehicle (UAV) swarm-enabled wireless inland ship mobile edge computing (MEC) network with time windows, where UAVs are deployed to support time-constrained and low-resource unmanned surface vehicles (USVs) communication and computation. We aim to minimize UAV swarm energy consumption subject to numerous constraints. To tackle the challenging formulated problem, we decompose the original challenging problem into a list of sub-problems according to block coordinate descent (BCD) method and propose a heuristic algorithm to solve subproblems in an iterative manner. Specifically, the optimization of USVs offloading decisions is formulated as mixed-integer non-linear programming and then a modified deferred acceptance algorithm is proposed. The joint consideration of UAVs flight speed and UAV swarm stability is converted into a single-objective optimization problem after determining UAV control system\u2019s latency requirements, and then Lagrangian multiplier method with Karush-Kuhn-Tucker (KKT) conditions is proposed. Successive convex approximations (SCA)-based algorithm is proposed to convert the non-convex constraints to convex ones, and then UAVs hovering coordinates can be obtained by solving the convex approximation problem. Numerical results verify the effectiveness of jointly considering USVs offloading decisions, UAVs flight speed, UAVs horizontal hovering coordinates and the number of UAVs for energy efficiency in comparison with ",
+  "id": "https://openalex.org/W4312961085"
+ },
+ {
+  "title": "Streamlining network operations of a gram panchayat, Indore India: A traffic offloading approach with tunicate swarm optimization algorithm",
+  "year": 2025,
+  "type": "article",
+  "venue": "Optical Fiber Technology",
+  "all_venues": [
+   "Optical Fiber Technology"
+  ],
+  "doi": "https://doi.org/10.1016/j.yofte.2025.104331",
+  "cited": 0,
+  "oa_url": null,
+  "abstract": "",
+  "id": "https://openalex.org/W4412432810"
+ },
+ {
+  "title": "Energy Efficiency Optimisation of Joint Computational Task Offloading and Resource Allocation Using Particle Swarm Optimisation Approach in Vehicular Edge Networks",
+  "year": 2024,
+  "type": "article",
+  "venue": "Sensors",
+  "all_venues": [
+   "DOAJ (DOAJ: Directory of Open Access Journals)",
+   "PubMed",
+   "PubMed Central",
+   "Research at York St John (York St John University)",
+   "Sensors"
+  ],
+  "doi": "https://doi.org/10.3390/s24103001",
+  "cited": 19,
+  "oa_url": "https://doi.org/10.3390/s24103001",
+  "abstract": "With the progression of smart vehicles, i.e., connected autonomous vehicles (CAVs), and wireless technologies, there has been an increased need for substantial computational operations for tasks such as path planning, scene recognition, and vision-based object detection. Managing these intensive computational applications is concerned with significant energy consumption. Hence, for this article, a low-cost and sustainable solution using computational offloading and efficient resource allocation at edge devices within the Internet of Vehicles (IoV) framework has been utilised. To address the quality of service (QoS) among vehicles, a trade-off between energy consumption and computational time has been taken into consideration while deciding on the offloading process and resource allocation. The offloading process has been assigned at a minimum wireless resource block level to adapt to the beyond 5G (B5G) network. The novel approach of joint optimisation of computational resources and task offloading decisions uses the meta-heuristic particle swarm optimisation (PSO) algorithm and decision analysis (DA) to find the near-optimal solution. Subsequently, a comparison is made with other proposed algorithms, namely CTORA, CODO, and Heuristics, in terms of computational efficiency and latency. The performance analysis reveals that the numerical results outperform existing algorithms, demonstrating an 8% and a 5% increase in energy efficiency.",
+  "id": "https://openalex.org/W4396778821"
+ },
+ {
+  "title": "OEETOHACOPSO- Optimization of Energy Efficient Task Offloading for 5G IoT Enable Edge Computing for IIoT Using Hybrid Swarm Intelligence Algorithm",
+  "year": 2026,
+  "type": "conference-paper",
+  "venue": "IEEE International Conference on Interdisciplinary Approaches in Technology and Management for Social Innovation (IATMSI)",
+  "all_venues": [
+   "IEEE International Conference on Interdisciplinary Approaches in Technology and Management for Social Innovation (IATMSI)"
+  ],
+  "doi": "https://doi.org/10.1109/iatmsi68868.2026.11465843",
+  "cited": 0,
+  "oa_url": null,
+  "abstract": "The advance topic mobile edge computing(MEC) by $5^{\\text {th }}$ Generation wireless communication the offload task operations of edge nodes can efficient reduce delay. It is a challenging task to meet users requirements to design the task offloading task multi-user and multi-MEC system. To perform efficient task offloading from resource-constrained edge nodes to edge servers for energy efficient and low delay for Industrial Internet of Things(IIoT) era the multi-objective optimization of offloading tasks the hybrid swarm intelligence algorithm OEETOHACOPSO (Optimization Of Energy Efficient Task Offloading Hybrid Ant Colony Optimization combined with Particle Swarm Optimization) is proposed. This proposed multi-objective optimization algorithm consider for efficient parameters for time delay, energy consumption, task execution cost. This proposed Optimization Of Energy Efficient Task Offloading for 5G Internet of Things Enabled Applications of Edge Computing using Hybrid Ant colony optimization and Particle swarm optimization algorithm(OEETOHACOPSO) shows better efficiency than existing optimization algorithms like simulated annealing (SA), genetic algorithm (GA) and Particle swarm optimization(PSO) shows better performance of offloading tasks reduce delay of MEC sever, balancing of energy consumption of MEC servers, effectively utilize resource allocation.",
+  "id": "https://openalex.org/W7151268339"
+ },
+ {
+  "title": "Collaborative Cloud-Edge Computing with Mixed Wireless and Wired Backhaul Links: Joint Task Offloading and Resource Allocation",
+  "year": 2024,
+  "type": "conference-paper",
+  "venue": "Lecture notes of the Institute for Computer Sciences, Social Informatics and Telecommunications Engineering",
+  "all_venues": [
+   "Lecture notes of the Institute for Computer Sciences, Social Informatics and Telecommunications Engineering"
+  ],
+  "doi": "https://doi.org/10.1007/978-3-031-54521-4_22",
+  "cited": 0,
+  "oa_url": null,
+  "abstract": "",
+  "id": "https://openalex.org/W4392060241"
+ },
+ {
+  "title": "Task Allocation in Wireless Body Area Networks Using Modified Binary Particle Swarm Optimization",
+  "year": 2026,
+  "type": "article",
+  "venue": "HighTech and Innovation Journal",
+  "all_venues": [
+   "HighTech and Innovation Journal"
+  ],
+  "doi": "https://doi.org/10.28991/hij-2026-07-03-06",
+  "cited": 0,
+  "oa_url": "https://hightechjournal.org/index.php/HIJ/article/download/1810/370",
+  "abstract": "The proliferation of computation-intensive biomedical applications has made energy efficiency a critical bottleneck in Wireless Body Area Networks (WBANs). This study addresses the under-explored problem of collaborative, intra-WBAN task allocation, in which neighbouring sensors jointly execute portions of a decomposed biomedical workload instead of processing tasks in isolation or offloading them entirely to a hub. The problem is formulated as a constrained multi-objective optimization that jointly minimizes execution time, energy consumption, and inter-sensor energy imbalance under body-centric channel and link-feasibility constraints, and is solved with a Modified Binary Particle Swarm Optimization (MBPSO) algorithm tailored to WBAN dynamics through a V-shaped transfer function, adaptive inertia, controlled mutation, and a body-aware connectivity model. The method is evaluated against deterministic, swarm-based, and evolutionary baselines over 30 independent simulation runs. MBPSO reduces the composite objective cost to approximately 0.336 a 34% improvement over deterministic baselines and 6.8% over a genetic algorithm while achieving near-balanced energy use with an inter-sensor deviation of only 2\u20133 mJ. To our knowledge, this is among the first frameworks to model collaborative task decomposition within a single WBAN, offering a scalable, energy-aware solution for next-generation deployments.",
+  "id": "https://openalex.org/W7213973498"
+ },
+ {
+  "title": "Energy-Efficient Offloading for Static and Dynamic Applications",
+  "year": 2026,
+  "type": "book-chapter",
+  "venue": "Internet of things",
+  "all_venues": [
+   "Internet of things"
+  ],
+  "doi": "https://doi.org/10.1007/978-3-032-18400-9_9",
+  "cited": 0,
+  "oa_url": null,
+  "abstract": "",
+  "id": "https://openalex.org/W7169842629"
+ },
+ {
+  "title": "Load Balancing Aware Task Offloading in Mobile Edge Computing",
+  "year": 2022,
+  "type": "conference-paper",
+  "venue": "International Conference on Computer Supported Cooperative Work in Design (CSCWD)",
+  "all_venues": [
+   "International Conference on Computer Supported Cooperative Work in Design (CSCWD)"
+  ],
+  "doi": "https://doi.org/10.1109/cscwd54268.2022.9776263",
+  "cited": 13,
+  "oa_url": null,
+  "abstract": "Prompted by the remarkable progress in wireless communications technology and the explosive growth in the number of mobile devices (MDs), there is an increasing need for performing computation-intensive tasks in mobile edge computing. However, limited to the ability of MDs, MDs are difficult to meet the computational demands of the tasks. So how to offload and process computationally intensive tasks is a key problem in the field of mobile edge computing (MEC). In this paper, we propose a load balancing aware task offloading method in mobile edge computing environment, which aims to maximize computing speed and minimize server selection time. Firstly, we model the wireless channel gain and offloading strategy as Markov Decision Process. Secondly, we propose an offloading strategy generation algorithm based on deep reinforcement learning to generate binary offloading strategy. In addition, due to the limited load capacity of edge servers(ESs), we consider how to balance the load of global ESs and forward tasks to other ESs. Therefore, we propose a Particle Swarm Optimization(PSO) algorithm based on server\u2019s load to achieve the optimal edge server selection goal. In order to evaluate the effectiveness of the proposed method, we use real data sets to do simulation experiments. The experimental results show that the proposed method can achieve lower latency in comparison with the state-of-the-art approaches applied to similar problems.",
+  "id": "https://openalex.org/W4281296451"
+ },
+ {
+  "title": "Cost-Efficient Offloading with Layered Unmanned Aerial Vehicles",
+  "year": 2026,
+  "type": "book-chapter",
+  "venue": "Internet of things",
+  "all_venues": [
+   "Internet of things"
+  ],
+  "doi": "https://doi.org/10.1007/978-3-032-18400-9_13",
+  "cited": 0,
+  "oa_url": null,
+  "abstract": "",
+  "id": "https://openalex.org/W7169882181"
+ },
+ {
+  "title": "Strengthening Multi-Robot Systems for Search and Rescue: Co-Designing Robotics and Communications Toward 6G",
+  "year": 2026,
+  "type": "article",
+  "venue": "IEEE Communications Standards Magazine",
+  "all_venues": [
+   "IEEE Communications Standards Magazine",
+   "Repositorio Institucional de la Universidad de M\u00e1laga (University of M\u00e1laga)",
+   "University of Southern Denmark Research Portal (University of Southern Denmark)",
+   "arXiv"
+  ],
+  "doi": "https://doi.org/10.1109/mcomstd.2026.3678471",
+  "cited": 13,
+  "oa_url": "https://doi.org/10.1109/mcomstd.2026.3678471",
+  "abstract": "This paper presents field-validated Search and Rescue (SAR) use cases that demonstrate how the co-design of mobile robots and communication systems can support an edge\u2013cloud architecture built on 5G Standalone (SA). The main goal is to enable effective cooperation among multiple robots and professional first responders in realistic, infrastructure-challenged environments. Our deployments include Hybrid Wireless Sensor Networks (H-WSNs) for risk and victim detection, smartphones integrated into the Robot Operating System (ROS) as edge devices for mission requests and path planning, real-time Simultaneous Localization and Mapping (SLAM) offloaded to Multi-access Edge Computing (MEC), and Uncrewed Ground Vehicles (UGVs) for casualty evacuation under different navigation modes. These experiments, conducted in collaboration with professional first responders, highlight the need for intelligent network resource management to balance low-latency and high-bandwidth traffic. Network slicing emerges as a key enabler for ensuring that critical emergency services remain available under adverse communication conditions. The paper distills architectural requirements, lessons learned, and open challenges that future 5G-Advanced and 6G technologies must address to strengthen emergency response capabilities.",
+  "id": "https://openalex.org/W7162659559"
+ },
+ {
+  "title": "Energy-Efficient Computation Offloading for Static and Dynamic Applications in Hybrid Mobile Edge Cloud System",
+  "year": 2022,
+  "type": "article",
+  "venue": "IEEE Transactions on Sustainable Computing",
+  "all_venues": [
+   "IEEE Transactions on Sustainable Computing"
+  ],
+  "doi": "https://doi.org/10.1109/tsusc.2022.3216461",
+  "cited": 35,
+  "oa_url": null,
+  "abstract": "As a promising paradigm, mobile edge computing (MEC) provides cloud resources in a network edge to offer low-latency services to mobile devices (MDs). MEC addresses the limited resource and energy issues of MDs by deploying edge servers, which are often located in small base stations. It is a big challenge, however, as how to dynamically connect resource-limited MDs to nearby edge servers, and reduce total energy consumption by MDs, small base stations and a cloud data center (CDC) all in a hybrid system. To tackle the challenge, this work provides an intelligent computation offloading method for both static and dynamic applications among entities in such a hybrid system. The minimization problem of total energy consumption is first formulated as a typical mixed integer non-linear program. An improved meta-heuristic optimization algorithm, named Particle swarm optimization based on Genetic Learning (PGL), is tailored to solve the problem. PGL synergistically take advantage of both the fast convergence of particle swarm optimization, and the global search ability of genetic algorithm. It jointly optimizes task offloading of heterogeneous applications, bandwidth allocation of wireless channels, MDs\u2019 association with small base stations and/or a cloud datacenter, and computing resource allocation of MDs. Numerical results with real-life system configurations prove that PGL outperforms several state-of-the-art peers in terms of total energy consumption of the hybrid system.",
+  "id": "https://openalex.org/W4312749917"
+ },
+ {
+  "title": "Energy-Optimized Partial Computation Offloading in Mobile Edge Computing",
+  "year": 2026,
+  "type": "book-chapter",
+  "venue": "Internet of things",
+  "all_venues": [
+   "Internet of things"
+  ],
+  "doi": "https://doi.org/10.1007/978-3-032-18400-9_11",
+  "cited": 0,
+  "oa_url": null,
+  "abstract": "",
+  "id": "https://openalex.org/W7169875976"
+ },
+ {
+  "title": "WPT-JCCO: Co-Optimisation of Communication and Computation Cost Through Advanced Wireless-Power Transfer Strategies for Swarm Robotics",
+  "year": 2026,
+  "type": "article",
+  "venue": "Electronics",
+  "all_venues": [
+   "Electronics",
+   "UTUPub (University of Turku)"
+  ],
+  "doi": "https://doi.org/10.3390/electronics15132818",
+  "cited": 0,
+  "oa_url": "https://www.mdpi.com/2079-9292/15/13/2818/pdf?version=1782475697",
+  "abstract": "Wireless-power mobile edge computing, SWIPT-MEC, priority-aware WPT scheduling and swarm resource allocation already solve important parts of the energy-management problem. The novelty of WPT-JCCO is not any one of those elements; it is a single swarm-supervisory feasible set that couples decisions which the three adjacent method classes normally separate. Each epoch-level action jointly selects the robot to charge and one of three physically distinct WPT modalities: far-field radio-frequency, resonant near-field and directional lightwave transfer, together with the SWIPT split, local/edge task placement, CPU frequency, bandwidth and transmit power. Relative to SWIPT-MEC, the formulation adds discrete recipient\u2013modality selection with pose, alignment, blockage and dwell-dependent feasibility. Relative to conventional WPT scheduling, charging is not a separate priority or routing stage but is solved jointly with computation and radio allocation. Relative to swarm resource-allocation methods, energy replenishment is endogenous and an individual minimum-battery constraint protects the weakest robot. A fourth coupling makes the centrally generated resource vector admissible only when the complete sense\u2013compute\u2013actuate age fits the one-second supervisory epoch; otherwise a previously feasible or local-safe action is applied. Nonlinear harvesting, partial offloading, priority scoring and augmented-Lagrangian primal\u2013dual updates are treated as established techniques. This paper deri",
+  "id": "https://openalex.org/W7166532266"
+ },
+ {
+  "title": "ViT\u2013NeRF Edge-Assisted Multi-Robot SLAM for Scalable Low-Bandwidth Exploration",
+  "year": 2026,
+  "type": "conference-paper",
+  "venue": "IEEE International Conference on Communications workshops",
+  "all_venues": [
+   "Enlighten: Publications (University of Glasgow)",
+   "IEEE International Conference on Communications workshops"
+  ],
+  "doi": "https://doi.org/10.1109/iccworkshops63917.2026.11586277",
+  "cited": 1,
+  "oa_url": "https://eprints.gla.ac.uk/384373/2/384373.pdf",
+  "abstract": "Edge computing is a key enabler for scalable multi-robot systems operating under strict wireless bandwidth constraints, where continuous transmission of raw visual data is impractical. This paper presents an edge-assisted multi-robot simultaneous localization and mapping (SLAM) framework that significantly reduces communication overhead while preserving accurate localization and dense, planner-ready mapping. Rather than streaming images or dense features, the proposed approach reformulates perception and mapping into compact, learnable representations suitable for distributed inference. Each robot extracts lightweight visual descriptors for robust cross-robot association and performs incremental local mapping. Only compact Vision Transformer (ViT) embeddings, a small set of salient visual tokens, and sparse Neural Radiance Field (NeRF) parameter updates are transmitted to a nearby edge server. The edge layer performs cross-robot association, geometric verification, and incremental fusion of neural field updates into a globally consistent scene representation, which is projected into bird\u2019seye-view (BEV) map layers for downstream navigation. Experimental results on simulation and the EuRoC dataset show that, while the proposed framework exhibits a slightly higher mean localization error during early operation compared to a fully unconstrained geometric SLAM baseline, it converges to comparable steady-state accuracy once sufficient constraints are accumulated. Importantly, this",
+  "id": "https://openalex.org/W7168420107"
+ },
+ {
+  "title": "Communication-Aware Control of Large Data Transmissions via Centralized Cognition and 5G Networks for Multi-Robot Map merging",
+  "year": 2024,
+  "type": "article",
+  "venue": "Journal of Intelligent & Robotic Systems",
+  "all_venues": [
+   "DiVA (Lule\u00e5 University of Technology)",
+   "Journal of Intelligent & Robotic Systems"
+  ],
+  "doi": "https://doi.org/10.1007/s10846-023-02045-4",
+  "cited": 25,
+  "oa_url": "https://link.springer.com/content/pdf/10.1007/s10846-023-02045-4.pdf",
+  "abstract": "Multiple modern robotic applications benefit from centralized cognition and processing schemes. However, modern equipped robotic platforms can output a large amount of data, which may exceed the capabilities of modern wireless communication systems if all data is transmitted without further consideration. This research presents a multi-agent, centralized, and real-time 3D point cloud map merging scheme for ceaselessly connected robotic agents. Centralized architectures enable mission awareness to all agents at all times, making tasks such as search and rescue more effective. The centralized component is placed on an edge server, ensuring low communication latency, while all agents access the server utilizing a fifth-generation (5G) network. In addition, the proposed solution introduces a communication-aware control function that regulates the transmissions of map instances to prevent the creation of significant data congestion and communication latencies as well as address conditions where the robotic agents traverse in limited to no coverage areas. The presented framework is agnostic of the used localization and mapping procedure, while it utilizes the full power of an edge server. Finally, the efficiency of the novel established framework is being experimentally validated based on multiple scenarios.",
+  "id": "https://openalex.org/W4391226513"
+ },
+ {
+  "title": "Intelligent Multi-Robot Autonomy with Connected AMRs and Manipulators for SMART Factory(s)",
+  "year": 2025,
+  "type": "dissertation",
+  "venue": "UWSpace (University of Waterloo)",
+  "all_venues": [
+   "UWSpace (University of Waterloo)"
+  ],
+  "doi": null,
+  "cited": 0,
+  "oa_url": null,
+  "abstract": "The transition toward SMART factories demands robotics systems that go beyond conventional automation to enable intelligent, autonomous, and scalable operations. This thesis presents a unified multi-robot autonomy framework that integrates distributed 3D mapping, 4D radar-based perception, 5G wireless communication, and high-DoF collaborative manipulation to address the challenges of modern industrial environments. The proposed system comprises two novel synergistic verticals: Connected Robotics Architecture for Distributed SLAM Mapping (CRADMap), a distributed volumetric mapping architecture for multi-robot systems using Autonomous Mobile Robots (AMRs), and Radar Antenna Pattern Acquisition through Automated Collaborative Robotics (RAPTAR), a radiation scanning and acquisition platform for radar antenna characterization using collaborative manipulators for enhancing HRI (Human Robot Interaction). CRADMap enables novel volumetric SLAM algorithm development, real-time 3D reconstruction by offloading dense RGB-D and radar data from AMRs to a centralized backend via 5G, where data is fused using COVINS for globally consistent map generation. The novel automation of 4D mmWave radar enhances perception in occluded or cluttered spaces, enabling inspection beyond line-of-sight. RAPTAR automates the traditionally manual process of radiation pattern testing using a 7-DoF torque-controlled cobot equipped with a custom end-effector, executing smooth, azimuth-polar constrained trajectori",
+  "id": "https://openalex.org/W7235824893"
+ },
+ {
+  "title": "Partial and cost-minimized computation offloading in hybrid edge and cloud systems",
+  "year": 2024,
+  "type": "article",
+  "venue": "Expert Systems with Applications",
+  "all_venues": [
+   "Expert Systems with Applications"
+  ],
+  "doi": "https://doi.org/10.1016/j.eswa.2024.123896",
+  "cited": 33,
+  "oa_url": null,
+  "abstract": "",
+  "id": "https://openalex.org/W4394015662"
+ },
+ {
+  "title": "Task Offloading of Intelligent Building Based on Dependency-Aware in Edge Computing",
+  "year": 2023,
+  "type": "article",
+  "venue": "Recent Patents on Mechanical Engineering",
+  "all_venues": [
+   "Recent Patents on Mechanical Engineering"
+  ],
+  "doi": "https://doi.org/10.2174/2212797616666230831124454",
+  "cited": 0,
+  "oa_url": null,
+  "abstract": "Background: With the rapid development of artificial intelligence, the traditional cloud computing model has serious bandwidth and energy consumption problems when storing and processing massive amounts of raw data. To address this problem, recent patents have investigated methods for intelligent task offloading and allocation in mobile edge computing. Objective: A Directed Acyclic Graph (DAG) task unloading model is established to reduce the problem of task delay and energy consumption in edge networks. At the same time, the Modified Tuna Swarm Optimization (MTSO) is used to improve the execution efficiency. Methods: Firstly, this paper integrates (i) inter-task dependencies; (ii) heterogeneity of computing resources in the edge network; and (iii) interference of wireless channels in the edge network. A DAG task offloading model is developed to reduce latency and energy consumption. The end users are guided to offload their tasks/sub-tasks to the most appropriate servers in the edge network, thus minimizing the end-to-end latency of all tasks in the edge network. Secondly, the MTSO algorithm is used to coordinate the dependencies and priorities of subtasks to improve execution efficiency. Results: The experimental results show that when the number of users including subtasks is 10, the final edge server utilization rate is as high as 92%. A more fine-grained segmentation scheme can reduce the average delay of tasks and improve the utilization rate of edge servers. Conclusion",
+  "id": "https://openalex.org/W4386376120"
+ },
+ {
+  "title": "Movable-Antenna-Enhanced Wireless-Powered Mobile-Edge Computing Systems",
+  "year": 2024,
+  "type": "article",
+  "venue": "IEEE Internet of Things Journal",
+  "all_venues": [
+   "IEEE Internet of Things Journal",
+   "arXiv"
+  ],
+  "doi": "https://doi.org/10.1109/jiot.2024.3437201",
+  "cited": 54,
+  "oa_url": "https://arxiv.org/pdf/2404.18406",
+  "abstract": "In this article, we propose a movable antenna (MA)-enhanced scheme for wireless-powered mobile-edge computing (WP-MEC) system, where the hybrid access point (HAP) equipped with multiple MAs first emits wireless energy to charge wireless devices (WDs), and then receives the offloaded tasks from the WDs for edge computing. The MAs deployed at the HAP enhance the spatial Degrees of Freedom (DoFs) by flexibly adjusting the positions of MAs within an available region, thereby improving the efficiency of both downlink wireless energy transfer (WPT) and uplink task offloading. To balance the performance enhancement against the implementation intricacy, we further propose three types of MA positioning configurations, i.e., dynamic MA positioning, semidynamic MA positioning, and static MA positioning. In addition, the nonlinear power conversion of energy harvesting (EH) circuits at the WDs and the finite computing capability at the edge server are taken into account. Our objective is to maximize the sum computational rate (SCR) by jointly optimizing the time allocation, positions of MAs, energy beamforming matrix, receive combing vectors, and offloading strategies of WDs. To solve the nonconvex problems, efficient alternating optimization (AO) frameworks are proposed. Moreover, we propose a hybrid algorithm of particle swarm optimization with variable local search (PSO-VLS) to solve the subproblem of MA positioning. Numerical results validate the superiority of exploiting MAs over the",
+  "id": "https://openalex.org/W4401210749"
+ },
+ {
+  "title": "Edge-Based QoS-Aware Adaptive Task Placement: A Closed-Loop Control in Multi-Robot Systems",
+  "year": 2026,
+  "type": "conference-paper",
+  "venue": "IEEE International Conference on Industrial Informatics (INDIN)",
+  "all_venues": [
+   "IEEE International Conference on Industrial Informatics (INDIN)",
+   "arXiv"
+  ],
+  "doi": "https://doi.org/10.1109/indin68935.2026.11802488",
+  "cited": 0,
+  "oa_url": "https://arxiv.org/pdf/2606.00552",
+  "abstract": "Multi-robot systems (MRS) increasingly offload compute-intensive perception tasks to edge nodes to meet strict time-sensitive Quality-of-Service (QoS) constraints. However, static task orchestration on a shared edge node can severely degrade QoS due to network latency, jitter, and edge-resource contention. We present a pilot edge-centric MRS testbed using Raspberry Pi nodes to evaluate a camera-to-manipulator pipeline under three modes: local execution, static offloading, and a QoS-aware Adaptive Task Placement (ATP) controller. ATP scores candidate placements using a multi-metric cost (normalized latency, CPU utilization, and switching overhead) over two-second control windows. The closed-loop visual servoing testbed is instrumented with sub-millisecond clock synchronization, network emulation, and detailed monitoring of multiple metrics across nodes to capture realistic jitter. Experimental results under compute-stress and network-fault scenarios show that static edge offloading reduces on-board CPU load but amplifies tail latency and deadline misses. In contrast, the QoS-aware ATP controller, by switching task placement based on measured latency and utilization thresholds, consistently lowers deadline violations and tail latency. Overall, the results position ATP as a practical edgeside control primitive for MRS and concrete design guidelines for Cloud\u2013Edge Robotics deployments within the broader cloudfog automation, while motivating QoS-aware multi-objective workload orch",
+  "id": "https://openalex.org/W7163155223"
+ },
+ {
+  "title": "Cooperative Task Offloading in Multi-UAV Covert Communication Networks",
+  "year": 2026,
+  "type": "conference-paper",
+  "venue": "IEEE Wireless Communications and Networking Conference",
+  "all_venues": [
+   "IEEE Wireless Communications and Networking Conference"
+  ],
+  "doi": "https://doi.org/10.1109/wcnc65185.2026.11555608",
+  "cited": 0,
+  "oa_url": null,
+  "abstract": "Aerial edge computing networks can effectively extend ground sensor systems by improving perception coverage and computation efficiency. However, the openness of wireless links makes data transmission vulnerable to detection and eavesdropping, while most existing aerial edge computing works mainly optimize latency/energy without explicitly considering covert security. Meanwhile, UAV covert communication research typically focuses on physical-layer design or transmission capability, but rarely incorporates multi-UAV collaboration and edge computing efficiency. To bridge this gap, we investigate a multiUAV secure edge computing scenario, in which UAVs cooperate both for self-jamming to thwart the aerial eavesdropper and for distributed edge computing to assist task processing. To tackle the latency minimization problem under covert communication constraints, we propose a particle swarm optimization (PSO)-based 3D deployment method whose fitness is evaluated via an inner block coordinate descent (BCD) routine. Extensive analysis and simulations demonstrate the effectiveness of our method, achieving covert task offloading while significantly reducing task processing latency.",
+  "id": "https://openalex.org/W7164896909"
+ },
+ {
+  "title": "Computation offloading and information freshness in edge-assisted networked robotic systems",
+  "year": 2026,
+  "type": "article",
+  "venue": "Frontiers in Robotics and AI",
+  "all_venues": [
+   "DOAJ (DOAJ: Directory of Open Access Journals)",
+   "Frontiers in Robotics and AI",
+   "PubMed",
+   "PubMed Central"
+  ],
+  "doi": "https://doi.org/10.3389/frobt.2026.1999591",
+  "cited": 0,
+  "oa_url": "https://www.frontiersin.org/journals/robotics-and-ai/articles/10.3389/frobt.2026.1999591/pdf",
+  "abstract": "Camera-based wireless networked control systems must move visual information across a shared wireless link before a command can be applied, so the placement of the perception computation fixes both the communication load and the freshness of the information that drives the actuator. We partition a road-following perception pipeline between a mobile robot and a remote controller at four cut points, spanning measured application payloads from a 61,570 B raw image (PUPPET) to a 4 B road-center feature (E3), and evaluate the system on a physical testbed under two controlled uplink conditions. Freshness is quantified as actuation-side Age of Information (AoI): the age of the camera observation underlying the command actually applied at the motors, reconstructed in continuous time from a single monotonic clock on the robot. Under the constrained channel, mean actuation AoI falls from 82.7 ms in PUPPET to 44.8 ms in E3, and the 95th-percentile AoI decreases from 208.7 ms to 68.7 ms. The payload-freshness relation saturates sharply. The first edge cut removes 95.6 % of the raw-image payload and captures 96.6 % - 99.6 % of the total freshness improvement, whereas a further 99.85 % reduction in payload yields only an additional 0.5 ms improvement, which remains statistically detectable after multiple-comparison correction but is between approximately 28- and 269-times smaller than the preceding PUPPET-to-E1 improvement, depending on the channel and freshness metric. A separate closed-l",
+  "id": "https://openalex.org/W7225244126"
+ },
+ {
+  "title": "Energy Harvesting and Computation Offloading for UAV-Assisted MEC with NOMA in IoT Network",
+  "year": 2024,
+  "type": "conference-paper",
+  "venue": "Lecture notes in networks and systems",
+  "all_venues": [
+   "Lecture notes in networks and systems"
+  ],
+  "doi": "https://doi.org/10.1007/978-981-97-2082-8_27",
+  "cited": 16,
+  "oa_url": null,
+  "abstract": "",
+  "id": "https://openalex.org/W4399308699"
+ },
+ {
+  "title": "Offloading Performance for UAV-Aided NOMA-MEC with WPT-Enabled for IoT Networks",
+  "year": 2024,
+  "type": "conference-paper",
+  "venue": "Asian Conference on Communication and Networks (ASIANComNet)",
+  "all_venues": [
+   "Asian Conference on Communication and Networks (ASIANComNet)"
+  ],
+  "doi": "https://doi.org/10.1109/asiancomnet63184.2024.10811021",
+  "cited": 11,
+  "oa_url": null,
+  "abstract": "This article investigates the robust offloading performance of an unmanned aerial vehicle (UAV)-aided nonorthogonal multiple access (NOMA) incorporating mobile-edge computing (MEC) with the wireless power transfer (WPT)-enabled in Internet of Things (IoT) networks. To assess the system efficacy, we derive the closed-formed expressions of outage successful computation probability (OSCP) under Nakagami-m fading channel. Subsequently, we formulate a system optimization problem of maximizing OSCP by utilizing particle swarm optimization (PSO) algorithm. Numerical findings are implemented with a variety of parameters, thereby validating the precision of our work.",
+  "id": "https://openalex.org/W4405909057"
+ },
+ {
+  "title": "Computation Offloading Analysis of IoT Networks with UAV-enabled MEC with NOMA and WPT",
+  "year": 2024,
+  "type": "conference-paper",
+  "venue": "International Computer Science and Engineering Conference",
+  "all_venues": [
+   "International Computer Science and Engineering Conference"
+  ],
+  "doi": "https://doi.org/10.1109/icsec62781.2024.10770747",
+  "cited": 11,
+  "oa_url": null,
+  "abstract": "In this paper, thept performance of an Internet of Thing (IoT) system using an unmanned aerial vehicle (UAV) in an urban setting is investigated using mobile-edge computing (MEC) based on non-orthogonal multiple access (NOMA). We analyze two clusters of IoT devices (IDs) with limited resources that can harvest energy from a power beacon (PB) operating as a wireless power transfer (WPT) station and offload their tasks to a UAV. We propose a four-phase technique for IDs offloading and energy harvesting (EH). To evaluate offloading performance, we define the expression of offloading outage probability (OOP) and successful computation probability (SCP) for the entire system. Additionally, we offer a formulation of the optimization problem that optimizes the OOP and SCP by optimizing the EH time and height of the UAV. Using particle swarm optimization (PSO), these problem were fixed. To confirm the correctness of our analysis, a variety of system parameters are assessed based on the Monte Carlo simulation, such as the height of the UAV, the number of IDs in each cluster and the EH time.",
+  "id": "https://openalex.org/W4404955205"
+ },
+ {
+  "title": "Deep Reinforcement Learning-Based Computation Offloading for Mobile Edge Computing in 6G",
+  "year": 2024,
+  "type": "article",
+  "venue": "IEEE Transactions on Consumer Electronics",
+  "all_venues": [
+   "IEEE Transactions on Consumer Electronics"
+  ],
+  "doi": "https://doi.org/10.1109/tce.2024.3436824",
+  "cited": 17,
+  "oa_url": null,
+  "abstract": "The impending 6G network is envisioned to seamlessly interconnect a myriad of consumer electronics (CEs), facilitating a wide array of applications accessible from any location and at any time. To advance this objective, our paper proposes the integration of Mobile Edge Computing (MEC) with a multi-rotor Unmanned Aerial Vehicle (UAV), aiming to furnish computation offloading services for CEs of Ground Devices (GDs). Additionally, charging stations (CSs) are utilized to wirelessly charge the UAVs. Our objective is to minimize the UAV\u2019s energy consumption for the entire mission by jointly optimizing both resource allocation and the UAV\u2019s trajectory simultaneously. This entails solving a mixed-integer nonlinear programming (MINLP) optimization problem. Initially, we decompose the UAV\u2019s trajectory into discrete offloading and charging locations, guided by a decision matrix. we decompose the optimization problem into two sub-problems. The first one determines offloading locations and resource allocation using Particle Swarm Optimization (PSO). The second one optimizes the decision matrix by incorporating PSO outputs and employing Double Deep Q-Network (DDQN), a form of deep reinforcement learning. Simulation results demonstrate that the proposed solution significantly reduces energy consumption compared to baseline schemes.",
+  "id": "https://openalex.org/W4401211382"
+ },
+ {
+  "title": "Task Offloading and Resource Allocation Mechanism of Moving Edge Computing in Mining Environment",
+  "year": 2021,
+  "type": "article",
+  "venue": "IEEE Access",
+  "all_venues": [
+   "DOAJ (DOAJ: Directory of Open Access Journals)",
+   "IEEE Access"
+  ],
+  "doi": "https://doi.org/10.1109/access.2021.3129464",
+  "cited": 5,
+  "oa_url": "https://ieeexplore.ieee.org/ielx7/6287639/6514899/09622272.pdf",
+  "abstract": "The mine improves the response speed of the IoT control system by sinking computing services into the MEC Server. In this case, computing resources are scattered and it is difficult to cope with the changing computing requirements of mobile terminal devices. To solve this problem, we optimize from the supply side by build P.M.R (problem of maximum revenue) problem. In P.M.R, we comprehensively consider the air rate of wireless communication, network delay, computing resource demand and other factors that affect the offloading task of terminals. To obtain the relative optimal solution of P.M.R, we construct a task unloading algorithm based on particle swarm optimization. And we set up a simulation experiment environment according to the mine network parameters. The experimental results show that this task unloading algorithm can effectively improve the efficiency of computing facilities in the system and achieve load balancing.",
+  "id": "https://openalex.org/W3214821505"
+ },
+ {
+  "title": "Particle Swarm Optimization-Based Task Migration in Mobile-Edge Cloud Computing",
+  "year": 2023,
+  "type": "conference-paper",
+  "venue": "IEEE International Conference on Internet of Things (iThings) and IEEE Green Computing and Communications (GreenCom) and IEEE Cyber, Physical and Social Computing (CPSCom) and IEEE Smart Data (SmartData)",
+  "all_venues": [
+   "IEEE International Conference on Internet of Things (iThings) and IEEE Green Computing and Communications (GreenCom) and IEEE Cyber, Physical and Social Computing (CPSCom) and IEEE Smart Data (SmartData)"
+  ],
+  "doi": "https://doi.org/10.1109/ithings-greencom-cpscom-smartdata-cybermatics60724.2023.00113",
+  "cited": 0,
+  "oa_url": null,
+  "abstract": "As users increasingly rely on edge servers for computationally intensive tasks, the limitations of edge nodes become evident. While edge nodes indeed provide superior computing resources compared to mobile devices, they are not immune to constraints. To address these constraints, task migration emerges as a key solution, allowing computationally intensive tasks to be offloaded to other nodes over wireless networks. However, prior research often overlooked a critical aspect: user mobility, a crucial consideration in Mobile-Edge Cloud Computing (MECC). In response to the challenge of users moving out of edge server coverage, we propose a Particle Swarm Optimization (PSO)-Based approach. This approach leverages task migration to ensure uninterrupted service continuity while taking into account user mobility, latency constraints, and cost efficiency. Through extensive simulations, we demonstrate the effectiveness of our approach in significantly reducing task latency and costs.",
+  "id": "https://openalex.org/W4396542845"
+ },
+ {
+  "title": "A Hybrid DQN\u2013PSO Framework for Joint Task Offloading and Resource Allocation in Edge Computing",
+  "year": 2026,
+  "type": "conference-paper",
+  "venue": "International Conference on AI-Driven Smart Systems and Ubiquitous Computing (ICAUC)",
+  "all_venues": [
+   "International Conference on AI-Driven Smart Systems and Ubiquitous Computing (ICAUC)"
+  ],
+  "doi": "https://doi.org/10.1109/icauc68182.2026.11440989",
+  "cited": 0,
+  "oa_url": null,
+  "abstract": "Edge computing supports latency-sensitive and computation-intensive applications by offloading tasks from resource-constrained user devices to nearby edge servers. However, the effectiveness of task offloading is highly dependent on workload intensity, network conditions, and the availability of edge resources, making joint task offloading and resource allocation a complex optimization problem. This paper proposes a hybrid Deep Q-Network and Particle Swarm Optimization (DQN\u2013PSO) framework for intelligent task offloading in multi-user edge computing systems. In the proposed framework, a DQN agent learns adaptive offloading decisions using task characteristics, wireless channel conditions, and queueing delays, while PSO dynamically optimizes the allocation of edge computational resources for offloaded tasks. A queue-aware system model and an SLA-aware reward function are designed to reflect realistic workload dynamics. Simulation results demonstrate that under light workload conditions, local task execution achieves lower latency by avoiding transmission and queueing overheads. In contrast, under moderate to heavy workloads, the proposed DQN\u2013PSO framework significantly reduces task latency, mitigates edge congestion, and improves resource utilization compared to baseline approaches, including random, greedy, PSO-only, and DQN-only methods. The framework achieves up to a 25% latency reduction over learning-only approaches under heavy workloads. Sensitivity analysis across varyin",
+  "id": "https://openalex.org/W7140206534"
+ },
+ {
+  "title": "Cost-Aware Computation Offloading and Resource Allocation in Ultra-Dense Multi-Cell, Multi-User and Multi-Task MEC Networks",
+  "year": 2023,
+  "type": "article",
+  "venue": "IEEE Transactions on Vehicular Technology",
+  "all_venues": [
+   "IEEE Transactions on Vehicular Technology"
+  ],
+  "doi": "https://doi.org/10.1109/tvt.2023.3340647",
+  "cited": 25,
+  "oa_url": null,
+  "abstract": "When many users offload computation tasks to edge servers in mobile edge computing (MEC) networks, how to economically utilize edge nodes with limited computation resources to ensure users' quality of experiences (QoEs) is a vital issue, especially for an ultra-dense multi-cell, multi-user, and multi-task framework. To minimize the task processing cost of all users, we try jointly optimizing computational offloading decisions, task offloading proportion, and allocation of communication and computation resources in this paper. Herein, the task processing cost is mainly caused by local energy consumption, wireless communication, and edge computing. Although the proposed optimization problem is non-convex, we design an efficient algorithm to find its optimum solution. Specifically, by taking advantage of both the improved artificial fish swarm algorithm (IAFSA) and the improved particle swarm optimization (IPSO), a hierarchical algorithm used for computation offloading (HACO) is designed. Then, the convergence, complexity, and parallel implementation of such an algorithm are analyzed. Finally, compared with other existing algorithms through simulation experiments, it is verified that the designed algorithm may achieve better performance in reducing the task processing cost under strict delay constraints.",
+  "id": "https://openalex.org/W4389543038"
+ },
+ {
+  "title": "Multi-UAV-Assisted Task Offloading and Trajectory Optimization for Edge Computing via NOMA",
+  "year": 2025,
+  "type": "article",
+  "venue": "Sensors",
+  "all_venues": [
+   "DOAJ (DOAJ: Directory of Open Access Journals)",
+   "PubMed",
+   "PubMed Central",
+   "Sensors"
+  ],
+  "doi": "https://doi.org/10.3390/s25164965",
+  "cited": 21,
+  "oa_url": "https://doi.org/10.3390/s25164965",
+  "abstract": "Unmanned Aerial Vehicles (UAVs) exhibit significant potential in enhancing the wireless communication coverage and service quality of Mobile Edge Computing (MEC) systems due to their superior flexibility and ease of deployment. However, the rapid growth of tasks leads to transmission queuing in edge networks, while the uneven distribution of user nodes and services causes network load imbalance, resulting in increased user waiting delays. To address these issues, we propose a multi-UAV collaborative MEC network model based on Non-Orthogonal Multiple Access (NOMA). In this model, UAVs are endowed with the capability to dynamically offload tasks among one another, thereby fostering a more equitable load distribution across the UAV swarm. Furthermore, the integration of NOMA is strategically employed to alleviating the inherent queuing delays in the communication infrastructure. Considering delay and energy consumption constraints, we formulate a task offloading strategy optimization problem with the objective of minimizing the overall system delay. To solve this problem, we design a delay-optimized offloading strategy based on the Twin Delayed Deep Deterministic Policy Gradient (TD3) algorithm. By jointly optimizing task offloading decisions and UAV flight trajectories, the system delay is significantly reduced. Simulation results show that, compared to traditional approaches, the proposed algorithm achieves a delay reduction of 20.2%, 9.8%, 17.0%, 12.7%, 15.0%, and 11.6% under",
+  "id": "https://openalex.org/W4413218862"
+ },
+ {
+  "title": "Computation Scheduling of Multi-Access Edge Networks Based on the Artificial Fish Swarm Algorithm",
+  "year": 2021,
+  "type": "article",
+  "venue": "IEEE Access",
+  "all_venues": [
+   "DOAJ (DOAJ: Directory of Open Access Journals)",
+   "IEEE Access"
+  ],
+  "doi": "https://doi.org/10.1109/access.2021.3078539",
+  "cited": 20,
+  "oa_url": "https://ieeexplore.ieee.org/ielx7/6287639/9312710/09427075.pdf",
+  "abstract": "With the increasing requirements for computing in modern society, Multi-access Edge Computing (MEC) has received widespread attention for meeting low-latency. In MEC network, mobile devices can offload computing-intensive tasks to edge servers for computing. Wireless Power Transmission (WPT) provides initial energy for mobile devices, and the tasks of mobile devices consume energy when they are locally calculated or completely offloaded. The combination of the two technologies forms the Wireless Powered Mobile Edge Computing (WP-MEC) network. In this article, considering the impact of WPT transmission time \u03c40, we study the offloading and scheduling of tasks for multiple mobile devices in the WP-MEC network, which is an NP-hard problem. We formulate this scheduling problem to minimize the time delay under the constraint of WPT transmission energy. We regard our problem studied in this paper as a multidimensional knapsack problem (MKP). The difference is that the knapsack capacity in MKP is limited, while in our problem, the knapsack that one item can choose is limited. Therefore, we improve the Artificial Fish Swarm Algorithm (AFSA) and propose Computation Scheduling Based on the Artificial Fish Swarm Algorithm (CS-AFSA) to find the optimal scheduling. We encode a scheduling scheme as an artificial fish and regard the delay corresponding to the scheduling as the optimization object. The optimal artificial fish can be gradually approached and determined through the swarm, follo",
+  "id": "https://openalex.org/W3163035554"
+ },
+ {
+  "title": "Task Offloading in Multi-UAV Edge Computing Using an Improved Multi- Agent Proximal Policy Optimization Approach",
+  "year": 2026,
+  "type": "preprint",
+  "venue": "Research Square",
+  "all_venues": [
+   "Research Square"
+  ],
+  "doi": "https://doi.org/10.21203/rs.3.rs-10982608/v1",
+  "cited": 0,
+  "oa_url": "https://www.researchsquare.com/article/rs-10982608/latest.pdf",
+  "abstract": "With the rapid growth of UAV-enabled applications in inspection, logistics, and emergency communication, onboard computation and energy resources have become key bottlenecks for large-scale UAV swarms. Mobile edge computing (MEC) provides a practical way to relieve this pressure by offloading computation-intensive tasks to nearby edge and cloud servers. However, task offloading in multi-UAV environments remains challenging because of partial observability, time-varying wireless conditions, resource contention, and the need for coordinated decisions among multiple agents. To address these issues, this paper studies an energy-efficient task offloading problem for a heterogeneous UAV swarm and develops a three-layer computing architecture consisting of a UAV layer, an edge server layer, and a cloud layer. Based on this architecture, we propose an MAPPO-based framework, called SS-MAPPO, which combines a top-K sparse attention mechanism with a Gaussian-based latent policy representation. The problem is formulated as a decentralized partially observable Markov decision process (Dec-POMDP), where each UAV makes offloading decisions according to its local task attributes, queue states, and observable server conditions. Simulation results show that SS-MAPPO reduces energy consumption, accelerates convergence, and improves decision stability compared with the evaluated baselines under the tested settings. These results indicate that the proposed framework is a promising approach for en",
+  "id": "https://openalex.org/W7225656461"
+ }
+]

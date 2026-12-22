@@ -1,0 +1,95 @@
+[
+ {
+  "id": "https://openalex.org/W1986533639",
+  "title": "Cloud-based robot grasping with the google object recognition engine",
+  "year": 2013,
+  "type": "conference-paper",
+  "venue": "Proceedings - IEEE International Conference on Robotics and Automation/Proceedings",
+  "all_venues": [
+   "Proceedings - IEEE International Conference on Robotics and Automation/Proceedings"
+  ],
+  "doi": "https://doi.org/10.1109/icra.2013.6631180",
+  "cited": 263,
+  "abstract": "Rapidly expanding internet resources and wireless networking have potential to liberate robots and automation systems from limited onboard computation, memory, and software. \u201cCloud Robotics\u201d describes an approach that recognizes the wide availability of networking and incorporates open-source elements to greatly extend earlier concepts of \u201cOnline Robots\u201d and \u201cNetworked Robots\u201d. In this paper we consider how cloud-based data and computation can facilitate 3D robot grasping. We present a system architecture, implemented prototype, and initial experimental data for a cloud-based robot grasping system that incorporates a Willow Garage PR2 robot with onboard color and depth cameras, Google's proprietary object recognition engine, the Point Cloud Library (PCL) for pose estimation, Columbia University's GraspIt! toolkit and OpenRAVE for 3D grasping and our prior approach to sampling-based grasp analysis to address uncertainty in pose. We report data from experiments in recognition (a recall rate of 80% for the objects in our test set), pose estimation (failure rate under 14%), and grasping (failure rate under 23%) and initial results on recall and false positives in larger data sets using confidence measures."
+ },
+ {
+  "id": "https://openalex.org/W2930689967",
+  "title": "Gilbreth 2.0: An Industrial Cloud Robotics Pick-and-Sort Application",
+  "year": 2019,
+  "type": "conference-paper",
+  "venue": "IEEE International Conference on Robotic Computing (IRC)",
+  "all_venues": [
+   "IEEE International Conference on Robotic Computing (IRC)"
+  ],
+  "doi": "https://doi.org/10.1109/irc.2019.00015",
+  "cited": 7,
+  "abstract": "In prior work, we proposed an autonomous object pick-and-sort procedure for an industrial robotics application called Gilbreth. In this work, we developed improvements to two critical components of this application: object recognition and motion planning, integrated the new modules to create Gilbreth 2.0, and evaluated its performance. We used a Convolutional Neural Network (CNN) based object-recognition technique, which reduced object recognition time by a factor of 10 when compared to our previous solution, which used correspondence grouping. But this reduction in object recognition time came at a cost of requiring CNN model training time, which was 3 hours with just 13 object types. Our motion planning pipeline improvement was primarily to place constraints on the time threshold for each phase of the robot arm motion. This change enabled an improvement in the percentage of successful trajectories while keeping variance small. Finally, we evaluated the overall pick-and-sort performance of Gilbreth 2.0. We found that if the mean inter-object spawning time was 14 sec, while the mean service time for the robot arm to execute all phases of its motion was 13 sec, an overall pick-and-sort success rate of 71.3% could be achieved. We identified the causes of the failures, and found that further improvements are required to reduce motion-planning failure and grasping failure, and excess-load failure can be reduced further by increasing the inter-object spawning intervals."
+ },
+ {
+  "id": "https://openalex.org/W2215947430",
+  "title": "Cloud-based Methods and Architectures for Robot Grasping",
+  "year": 2014,
+  "type": "dissertation",
+  "venue": "eScholarship (California Digital Library)",
+  "all_venues": [
+   "eScholarship (California Digital Library)"
+  ],
+  "doi": null,
+  "cited": 7,
+  "abstract": "The Cloud has the potential to enhance a broad range of robotics and automation systems. Cloud Robotics and Automation systems can be broadly defined as follows: Any robotic or automation system that relies on either data or code from a network to support its operation, i.e., where not all sensing, computation, and memory is integrated into a single standalone system. We identify four potential benefits of Cloud Robotics and Automation: 1) Big Data: access to remote libraries of images, maps, trajectories, and object data, 2) Cloud Computing: access to parallel grid computing on demand for statistical analysis, learning, and motion planning, 3) Collective Robot Learning: robots sharing trajectories, control policies, and outcomes, and 4) Human computation: using crowdsourcing access to remote human expertise for analyzing images, classification, learning, and error recovery. We present four Cloud Robotics and Automation systems in this dissertation. First, we develop a system for Cloud-based grasping of 2D polygonal objects with uncertainty in shape using an analytic conservative estimate of the probability of force closure. Second, we develop a system for Cloud-based grasping of 2D polygonal objects with uncertainty in pose, using a quasi-static simulation that is less conservative than the approach for the first system. These two systems demonstrate the usefulness of Cloud-based parallelism for handling uncertainty. Third, we develop a system for recognizing and grasping household objects using the Google Object Recognition Engine as a web service and using Cloud storage of object and grasp information. Finally, we develop a system for providing algorithms as web services and integrating datasets with these services. These systems advance the understanding of the benefits the Cloud can provide for Robotics and Automation."
+ },
+ {
+  "id": "https://openalex.org/W2903364556",
+  "title": "Efficient Policy Learning for Robust Robot Grasping",
+  "year": 2018,
+  "type": "report",
+  "venue": "UC Berkeley",
+  "all_venues": [
+   "UC Berkeley",
+   "eScholarship (California Digital Library)"
+  ],
+  "doi": null,
+  "cited": 2,
+  "abstract": "While humans can grasp and manipulate novel objects with ease, rapid and reliable robot grasping of a wide variety of objects is highly challenging due to sensor noise, partial observability, imprecise control, and hardware limitations. Analytic approaches to robot grasping use models from physics to predict grasp success but require precise knowledge of the robot and objects in the environment, making them well-suited for controlled industrial applications but difficult to scale to many objects. On the other hand, deep neural networks trained on large datasets of grasps labeled with empirical successes and failures can rapidly plan grasps across a diverse set of objects, but data collection is tedious, robot-specific, and prone to mislabeling. To improve the efficiency of learning deep grasping policies, we propose a hybrid method to automate dataset collection by generating millions of synthetic 3D point clouds, robot grasps, and success metrics using analytic models of contact, collision geometry, and image formation. We present the Dexterity-Network (Dex-Net), a framework for generating training datasets by analyzing mechanical models of contact forces and torques under stochastic perturbations across thousands of 3D object CAD models. We describe dataset generation models for training policies to lift and transport novel objects from a tabletop or cluttered bin using a 3D depth sensor and a parallel-jaw (two-finger) or suction cup gripper. To study the effects of learning from massive amounts of training data, we generate datasets containing millions of training examples using distributed Cloud computing, simulations, and parallel GPU processing. We use these datasets to train robust grasping policies based on Grasp Quality Convolutional Neural Networks (GQ-CNNs) that take as input a depth image and a candidate grasp with up to five degrees of freedom and predict the probability of grasp success on an object in the image. To transfer from simulation to reality,"
+ },
+ {
+  "id": "https://openalex.org/W4289717637",
+  "title": "Obtaining an Object\u2019s 3D Model Using Dual-Arm Robotic Manipulation and Stationary Depth Sensing",
+  "year": 2022,
+  "type": "article",
+  "venue": "IEEE Transactions on Automation Science and Engineering",
+  "all_venues": [
+   "IEEE Transactions on Automation Science and Engineering"
+  ],
+  "doi": "https://doi.org/10.1109/tase.2022.3193691",
+  "cited": 16,
+  "abstract": "When humans want to understand an object\u2019s 3D shape, they watch the object from different viewpoints. Changing the viewpoint is either performed actively, i.e., moving eye sights or the human head, or passively, i.e., holding and reposing the object. Inspired by the humans\u2019 passive policy, we propose a method to plan the motion for a dual-arm robot to hold and repose an object, capture multiple views using a stationary depth sensor mounted on the robot head, and obtain the object\u2019s 3D shape from the multiple views. Primarily, we develop algorithms to determine the Next Best Configuration (NBC) for observation and Next Best Regrasp/Grasp (NBR/G) poses while considering elements like the confidence of captured partial point clouds, robotic manipulability, robotic motion distances, and sensing ranges. We study the necessity and influence of these elements on the time costs and surface coverage quality in the experimental section using several representative objects. The results show that the elements play essential roles in supporting specific actions or suppressing certain costs. They help to secure efficient robot motion and satisfactory 3D shape recovery quality. Note to Practitioners\u2014This paper is motivated by the difficulties in using commercial 3D scanners. A commercial 3D scanner set usually comprises a scanning sensor, a rotating table, and editing software. To scan the 3D shape of an object, a human needs to place the object on the rotating table with different poses, let the scanner obtain several partial point clouds, and use the editing software to merge them into a final model. The human must carefully design the different poses by considering both the object\u2019s self obstructions and stable placements, which is tiring and difficult to be applied to large-scale tasks like building 3D shape databases containing many objects. On the other hand, although several robotic solutions exist for automatic scanning, they either use an eye-in-hand scanner to scan a sta"
+ },
+ {
+  "id": "https://openalex.org/W7164831809",
+  "title": "Entropy, Topology, and the Execution Boundary: How Silent Failure, Communication Topology, Security Permeability, Governance Gaps, and Distributed Consensus Jointly Define a Candidate Framework for Multi-Agent System Reliability",
+  "year": 2026,
+  "type": "article",
+  "venue": "Zenodo (CERN European Organization for Nuclear Research)",
+  "all_venues": [
+   "Zenodo (CERN European Organization for Nuclear Research)"
+  ],
+  "doi": "https://doi.org/10.5281/zenodo.20700882",
+  "cited": 0,
+  "abstract": "Version 2 \u2014 revised in response to an external structural review and an automated critique pass. See \"Response to Review\" appendix in the PDF for the change log. Large Language Model (LLM)-based multi-agent systems (MAS) are rapidly being deployed in operational environments\u2014cloud networks, robotic control, radio access networks, clinical decision support, and autonomous software engineering\u2014where failures produce consequences beyond mere accuracy loss. Yet the reliability engineering of these systems remains fragmented: security researchers, coordination theorists, and distributed-systems practitioners each diagnose different failure modes without a shared vocabulary. This paper proposes a candidate heuristic framework (explicitly not a derivation) that reads five converging findings as aspects of a single structural problem: **the execution boundary between language generation and physical or irreversible action is systematically under-governed**. The corpus spans cs.MA, cs.DC, and cs.NI preprints from May\u2013June 2026. Five specific findings anchor the synthesis: (1) silent entropy accumulation in LLM agent lifecycles grows monotonically with interaction rounds [corpus:arxiv:2606.08162]; (2) communication topology and memory depth interact non-additively to determine whether consensus or fragmentation emerges [corpus:arxiv:2606.04197]; (3) architectural channel isolation silently prevents cross-agent memory delivery in production orchestration systems [corpus:arxiv:2606.04896]; (4) governance layers inserted at the execution boundary reduce unsafe action rates from 88% to near-zero without modifying the underlying generator [corpus:arxiv:2606.04306]; and (5) deliberative consensus in multi-agent oracle systems degrades accuracy below single-model baselines when confidently wrong agents flip correct ones [corpus:arxiv:2605.30802]. Two supporting findings address topology-conditioned security propagation [corpus:arxiv:2606.12474] and the cost structure of censored-fee"
+ },
+ {
+  "id": "https://openalex.org/W7203956816",
+  "title": "MoDex : En diffusionspolicy f\u00f6r sekventiell flerobjektsgreppning med dexter hand",
+  "year": 2026,
+  "type": "dissertation",
+  "venue": "KTH Publication Database DiVA (KTH Royal Institute of Technology)",
+  "all_venues": [
+   "Aaltodoc (Aalto University)",
+   "KTH Publication Database DiVA (KTH Royal Institute of Technology)"
+  ],
+  "doi": null,
+  "cited": 0,
+  "abstract": "Sequentially grasping multiple objects with a single dexterous hand is a challenging robot learning problem. The robot must grasp the current target object while maintaining stable control of all objects already held in the hand. This requires not only accurate hand-object contact, but also allocation of the hand\u2019s limited kinematic resources across a sequence of grasps. Most dexterous grasping methods use the full hand for one object, which underuses dexterity and leaves little redundancy for later grasps. This thesis presents MoDex, a diffusion-policy-based method for sequential multi-object dexterous grasping. The policy maps partial point clouds, robot proprioception, an opposition-space descriptor, and grasp history to action chunks for a Franka Emika Panda robot equipped with an Allegro Hand. The opposition-space condition specifies which fingers should participate in the current grasp, while the grasp history records which fingers have already been used by previous grasps. MoDex is trained in two stages: behavior cloning on automatically generated demonstrations, followed by reinforcement learning fine-tuning with a reward designed for sequential grasping, object maintenance, opposition-space compliance, and collision avoidance. The method is evaluated in simulation and on real robot hardware. In simulation, MoDex is compared with imitation-learning, reinforcement-learning, and grasp-generation baselines across three grasp stages and four opposition-space conditions. The results show that MoDex achieves the highest average success rate among the evaluated methods. Ablation studies indicate that opposition-space conditioning, grasp-history context, and reinforcement-learning fine-tuning each contribute to performance. Real-world experiments indicate promising zero-shot transfer, although failures remain in later grasp stages due to object slippage, perception uncertainty, and hand actuation limits."
+ }
+]

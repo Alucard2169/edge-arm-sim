@@ -1,0 +1,726 @@
+[
+ {
+  "title": "Analysis of AI Inference Performance Based on Edge GPU Power Modes",
+  "year": 2026,
+  "type": "article",
+  "venue": "The Journal of the Korean Institute of Information and Communication Engineering",
+  "all_venues": [
+   "The Journal of the Korean Institute of Information and Communication Engineering"
+  ],
+  "doi": "https://doi.org/10.6109/jkiice.2026.30.7.1168",
+  "cited": 1,
+  "oa_url": "https://doi.org/10.6109/jkiice.2026.30.7.1168",
+  "abstract": "\ucd5c\uadfc \ub18d\uc5c5 \ubd84\uc57c\uc5d0\uc11c\ub294 \ud53c\uc9c0\uceec AI \uae30\uc220\uc774 \ucc28\uc138\ub300 \ub18d\uc5c5 \ub85c\ubd07\uc758 \ud575\uc2ec \uacbd\uc7c1\ub825\uc73c\ub85c \uc8fc\ubaa9\ubc1b\uace0 \uc788\ub2e4. \uc5e3\uc9c0 GPU\uc758 \ucd94\ub860 \uc131\ub2a5\uc740 \uc5f0\uc0b0 \uc544\ud0a4\ud14d\ucc98, \uba54\ubaa8\ub9ac \ub300\uc5ed\ud3ed, \uc804\ub825 \ubaa8\ub4dc \ub4f1 \ubcf5\ud569\uc801\uc778 \uc694\uc18c\uc5d0 \uc758\ud574 \uacb0\uc815\ub41c\ub2e4. \uc774\ub97c \ube44\uad50\ud558\uae30 \uc704\ud574 \ubcf8 \ub17c\ubb38\uc5d0\uc11c\ub294 NVIDIA Jetson Orin Nano Super\uc640 Jetson Orin NX\uc758 \uc5e3\uc9c0 AI \ucd94\ub860 \uc131\ub2a5\uc744 \ub3d9\uc77c\ud55c TensorRT \ud30c\uc774\ud504\ub77c\uc778 \uc870\uac74\uc5d0\uc11c \ube44\uad50\ud558\uc600\ub2e4. \uac01 \ub514\ubc14\uc774\uc2a4\uc758 \uc804\ub825 \ubaa8\ub4dc\ubcc4\ub85c 1,000\ud504\ub808\uc784 \ucd94\ub860 \uc2e4\ud5d8\uc744 3\ud68c \ubc18\ubcf5\ud558\uc5ec End-to-End \uc9c0\uc5f0 \uc2dc\uac04(\ud3c9\uade0,IQR,P99)\uacfc \ucc98\ub9ac\ub7c9(FPS) \ubc0f \ud504\ub808\uc784\ub2f9 \uc5d0\ub108\uc9c0 \uc18c\ube44\ub7c9\uc744 \uce21\uc815\ud558\uc600\ub2e4. \uc2e4\ud5d8 \uacb0\uacfc, \ud3c9\uade0 \uc9c0\uc5f0 \uc2dc\uac04 \uce21\uba74\uc5d0\uc11c Orin NX MAXN \ubaa8\ub4dc\uac00 9.28ms\ub85c \uac00\uc7a5 \uc6b0\uc218\ud55c \uc131\ub2a5\uc744 \ubcf4\uc600\uace0, \uc5d0\ub108\uc9c0 \ud6a8\uc728 \uce21\uba74\uc5d0\uc11c\ub294 Orin Nano Super 7W \ubaa8\ub4dc\uac00 0.172J/frame\uc73c\ub85c \ucd5c\uace0 \ud6a8\uc728\uc744 \ub098\ud0c0\ub0c8\ub2e4. \ubcf8 \uc5f0\uad6c\ub294 \ud5a5\ud6c4 \ub18d\uc5c5 \uc790\uc728\uc8fc\ud589 \ub85c\ubd07 \uc124\uacc4\ub97c \uc704\ud55c \ucd5c\uc801\uc758 \uc5e3\uc9c0 GPU \uc120\uc815 \uae30\uc900\uc744 \uc81c\uc2dc\ud560 \uc218 \uc788\uc73c\uba70, \uc2e4\uc2dc\uac04 \uc81c\uc5b4 \uc2dc\uc2a4\ud15c\uc744 \uc704\ud55c \uae30\ucd08 \uc790\ub8cc\ub85c \ud65c\uc6a9\ub420 \uac83\uc73c\ub85c \uae30\ub300\ub41c\ub2e4.",
+  "id": "https://openalex.org/W7197023072"
+ },
+ {
+  "title": "TensorRT Optimization of YOLOv9 for Real-time Edge Inference Under Multiple Power Modes",
+  "year": 2025,
+  "type": "conference-paper",
+  "venue": "IEEE International Conference on Consumer Electronics - Taiwan (ICCE-Taiwan)",
+  "all_venues": [
+   "IEEE International Conference on Consumer Electronics - Taiwan (ICCE-Taiwan)"
+  ],
+  "doi": "https://doi.org/10.1109/icce-taiwan66881.2025.11207942",
+  "cited": 1,
+  "oa_url": null,
+  "abstract": "Deploying machine learning models on edge computing platforms requires optimizing performance within limited computational resources, reducing latency, and enhancing inference speed. This study proposes a lightweight inference model architecture, utilizing the Nvidia Jetson Orin NX as the edge computing device and leveraging the Nvidia TensorRT plugin to accelerate model inference and minimize latency. We evaluate the performance of the YOLOv9 model across different Power Modes on this device, testing three model sizes (tiny, small, and medium) with and without acceleration. The study analyzes the impact of different model sizes on inference speed and latency, providing an optimized deployment strategy.",
+  "id": "https://openalex.org/W4415593038"
+ },
+ {
+  "title": "Pagoda: Time and Energy Rooflines for DNN Workloads on Edge Accelerators Across Power Modes",
+  "year": 2026,
+  "type": "conference-paper",
+  "venue": "Proceedings of the International Conference on Parallel Processing",
+  "all_venues": [
+   "Proceedings of the International Conference on Parallel Processing",
+   "arXiv"
+  ],
+  "doi": "https://doi.org/10.1145/3832810.3832912",
+  "cited": 8,
+  "oa_url": "https://doi.org/10.1145/3832810.3832912",
+  "abstract": "Edge accelerators such as Nvidia Jetsons are an integral part of the computing continuum, and are used for DNN inference and training. Jetson edge devices have 2000+ CUDA cores within a 70W power envelope and offer 1000s of power modes to customize CPU, GPU and memory frequencies, enabling diverse power\u2013performance trade-offs for energy-constrained deployments. While data-driven methods exist to predict power and latency, there is limited principled understanding of why different power modes perform the way they do. We develop time and energy roofline characterizations for Orin AGX across power modes, coupled with analytical models of compute and memory for DNN inference. These reveal quantitative insights, e.g., the default power mode is not the most energy-efficient and time efficiency implies energy efficiency. We extend our models to DNN training, and demonstrate power-mode tuning that achieves up to \\(15\\%\\) lower energy with small inference-time impact for some workloads.",
+  "id": "https://openalex.org/W7212380330"
+ },
+ {
+  "title": "Performance\u2013Energy Trade-Off Analysis Across Power Modes on Heterogeneous Edge AI Platforms",
+  "year": 2026,
+  "type": "article",
+  "venue": "Electronics",
+  "all_venues": [
+   "Electronics"
+  ],
+  "doi": "https://doi.org/10.3390/electronics15245905",
+  "cited": 0,
+  "oa_url": "https://www.mdpi.com/2079-9292/15/24/5905/pdf",
+  "abstract": "Edge AI enables low-latency inference near data sources, but limited computing resources and power budgets require balancing performance and energy efficiency. On platforms with multiple power modes, higher power settings do not necessarily improve throughput or reduce energy consumption per image. We therefore examine whether the power mode with the highest throughput also yields the lowest reported energy per image for each evaluated model and platform. To examine this relationship, we evaluated YOLO11n, YOLO11m, and YOLO11l on CPU and GPU across three NVIDIA Jetson platforms: Xavier NX, Orin Nano, and AGX Orin. Processing time, FPS, average power, total energy, and energy per image were measured across power modes. On Xavier NX, the modes yielding maximum FPS and minimum energy per image differed for all three models. On Orin Nano, optimal modes varied by model; only YOLO11m achieved both at 25 W. On AGX Orin, MAXN achieved the highest FPS for all models under both GPU and CPU execution, whereas the minimum energy per image occurred at MAXN for YOLO11n and YOLO11m GPU inference, at 30 W for YOLO11l GPU inference, and at 15 W for all CPU configurations. Its idle power was 6.726 W at 15 W and 7.469 W at MAXN. The results support device- and model-specific evaluation of throughput and energy per image rather than selection by nominal power level alone.",
+  "id": "https://openalex.org/W7252421180"
+ },
+ {
+  "title": "Per-Request Paid Edge Inference for Unaffiliated Devices with Jetson Orin Nano",
+  "year": 2026,
+  "type": "conference-paper",
+  "venue": "ACM International Symposium on Theory, Algorithmic Foundations, and Protocol Design for Mobile Networks and Mobile Computing (MobiHoc)",
+  "all_venues": [
+   "ACM International Symposium on Theory, Algorithmic Foundations, and Protocol Design for Mobile Networks and Mobile Computing (MobiHoc)"
+  ],
+  "doi": "https://doi.org/10.1145/3842721.3850121",
+  "cited": 0,
+  "oa_url": "https://doi.org/10.1145/3842721.3850121",
+  "abstract": "Edge sites equipped with powerful on-device accelerators can serve low-latency inference services to IoT devices around them, and in a lot of cases, some of their capacity might be unused. In most cases, access to that unused computing power is impossible, as it would usually require a pre-created account, a dedicated API key, or a shared operator, which a lot of passing-by devices like delivery robots or inspection drones might not have. The aim of this paper is to evaluate whether an edge inference node can serve passing-by IoT devices that have no prior relationship with it, charging them for each request, without an explicit sign-up or enrollment, and to measure what that mechanism costs the edge site. For the purposes of this paper, we designed and built such a node, which can serve unknown devices, using unsettled request exposure as a resource, deployed on a three-board Jetson Orin Nano Super cluster, performing object detection on images using a YOLOv26 detector. It was tested with Raspberry Pi 5 serving as a client device, running up to 12 concurrent clients, with detailed measurements of latency and resource utilization, including an experiment with a 30-minute settlement outage. The experiments confirmed timely request processing and successful payment settlement, with reliable tracking of outstanding payments. Our findings show that per-request payment could be a practical way of opening idle edge accelerator computing capacity to stranger IoT devices.",
+  "id": "https://openalex.org/W7224949657"
+ },
+ {
+  "title": "Benchmarking Transformer-Based Transcription on Embedded GPUs for Space Applications",
+  "year": 2021,
+  "type": "conference-paper",
+  "venue": "IEEE International Conference on Electronics, Computing and Communication Technologies (CONECCT)",
+  "all_venues": [
+   "D-Scholarship@Pitt (University of Pittsburgh)",
+   "IEEE International Conference on Electronics, Computing and Communication Technologies (CONECCT)"
+  ],
+  "doi": "https://doi.org/10.1109/conecct52877.2021.9622586",
+  "cited": 2,
+  "oa_url": null,
+  "abstract": "Speech transcription is a necessary tool for backend applications commonly found in voice assistants. Transcription is typically performed using cloud-based servers or custom hardware, but those resources are not always amenable to space environments due to size, weight, power, and cost constraints. Therefore, it is important to determine the performance of and optimal conditions for running transcription on hardware that is feasible for deployment in a space application. This research investigates and evaluates the performance of the wav2vec2 speech transcription engine, the current state-of-the-art model for this domain with and without optimizations. The target hardware, the NVIDIA Xavier NX Jetson embedded GPU, was chosen for its modern GPU architecture and small form factor. In addition to examining the input scaling behavior, we evaluate the hyperparameters of the clustered attention optimization, and average power and energy for inference relative to the operating power mode of the device. The clustered attention model outperformed the improved-clustered model for large input sizes, but the wav2vec2 model without clustering performed better for small input sizes. The clustered model energy per inference (13.90 J) was less than energy per inference of the improved-cluster model (15.03 J) and the vanilla softmax model (15.85 J). All models meet real-time speech processing requirements necessary to perform onboard inference entirely on a space system.",
+  "id": "https://openalex.org/W4205779689"
+ },
+ {
+  "title": "Leveraging DVFS for Energy-Efficient and QoS-aware Edge Video Analytics",
+  "year": 2025,
+  "type": "conference-paper",
+  "venue": null,
+  "all_venues": [],
+  "doi": "https://doi.org/10.1145/3721889.3721925",
+  "cited": 3,
+  "oa_url": "https://dl.acm.org/doi/pdf/10.1145/3721889.3721925",
+  "abstract": "We present a novel scheduling framework for energy-efficient video analytics at the edge. The proposed approach dynamically adjusts GPU frequency and batch size to optimize inference execution while ensuring QoS compliance. It integrates a priority queue for QoS-aware scheduling and leverages offline profiling and ML-based estimation to select energy-optimal configurations. Based on these configurations, it employs a priority-based scheduler with greedy batching and adaptive waiting strategies to efficiently dispatch inference requests. Experimental evaluation conducted on an NVIDIA Jetson Xavier AGX device demonstrates a ~ 28% improvement in frames served per joule compared to a baseline with no scheduler. This outperforms a static batch scheduler (32 frames per batch) by ~ 15% and a time-triggered scheduler (batch formation every 200 ms) by ~ 29%, while introducing minimal increase in QoS violations (5%) relative to the best-performing policy.",
+  "id": "https://openalex.org/W4409727512"
+ },
+ {
+  "title": "Energy-Efficient GPU DVFS for Fine-Tuning of SLMs on Resource-constrained Embedded Devices",
+  "year": 2026,
+  "type": "preprint",
+  "venue": "arXiv",
+  "all_venues": [
+   "arXiv"
+  ],
+  "doi": "https://doi.org/10.48550/arxiv.2607.05933",
+  "cited": 1,
+  "oa_url": "https://arxiv.org/pdf/2607.05933",
+  "abstract": "Dynamic Voltage Frequency Scaling (DVFS) on resource-constrained embedded GPU platforms is essential for energy-efficient small language model (SLM) fine-tuning, as privacy- and personalization-driven adaptation increasingly requires local execution and involves repeated forward-backward optimization over many mini-batches, making it substantially more time- and energy-intensive than single-pass inference. To this end, 1) we first characterize the fine-tuning behavior of representative encoder-only SLMs of BERT variants, and autoregressive decoder-only SLMs of Pythia variants on GLUE benchmarks. In addition to the characterizations, 2) we propose a simple yet effective ML-based model selection that selects energy-optimal GPU DVFS settings on resource-constrained embedded platforms. Our results on NVIDIA Jetson AGX Orin demonstrate average 13.11% energy savings (up to 26.73%) over MAXN Mode 0, which has no explicit power cap.",
+  "id": "https://openalex.org/W7167726312"
+ },
+ {
+  "title": "Employing novel DeepBiLSTM framework on NVIDIA Jetson Nano edge platform for sleep apnea detection",
+  "year": 2026,
+  "type": "article",
+  "venue": "Neural Computing and Applications",
+  "all_venues": [
+   "Neural Computing and Applications"
+  ],
+  "doi": "https://doi.org/10.1007/s00521-026-12604-z",
+  "cited": 0,
+  "oa_url": null,
+  "abstract": "",
+  "id": "https://openalex.org/W7222793439"
+ },
+ {
+  "title": "Understanding the Performance and Power of LLM Inferencing on Edge Accelerators",
+  "year": 2025,
+  "type": "conference-paper",
+  "venue": "IEEE International Symposium on Parallel & Distributed Processing, Workshops and Phd Forum",
+  "all_venues": [
+   "IEEE International Symposium on Parallel & Distributed Processing, Workshops and Phd Forum",
+   "arXiv"
+  ],
+  "doi": "https://doi.org/10.1109/ipdpsw66978.2025.00173",
+  "cited": 29,
+  "oa_url": "https://arxiv.org/pdf/2506.09554",
+  "abstract": "Large Language Models (LLMs) have demonstrated exceptional benefits to a wide range of domains, for tasks as diverse as code generation and robot navigation. While LLMs are usually served from cloud data centers, mission critical and privacy sensitive applications may require local hosting of open LLM models. Given the large GPU memory footprint needed for LLMs, edge accelerators such as Nvidia Jetson Orin AGX with 64GB of shared GPU\u2013CPU RAM are a compelling choice. However, the feasibility and performance of LLM inference on edge accelerators is under-explored. This study presents a detailed evaluation of LLM inference on the NVIDIA Jetson Orin AGX, on four SOTA models ranging from 2.7B to 32.8B parameters, such as Meta Llama3.1, Microsoft-Phi2, Deepseek-R1-Qwen. We investigate the impact of varying batch sizes, sequence lengths, and quantization levels on latency, throughput and perplexity, and also explore various custom power modes on the Orin AGX to perform power and energy consumption analysis. Our findings offer interesting insights on the trade-offs between efficiency, inference speed and resource use, e.g., increasing the sequence length causes a decrease in token throughput and quantization causes smaller LLMs to be slower. These results can help optimize LLM serving on edge accelerators for practical applications.",
+  "id": "https://openalex.org/W4413144996"
+ },
+ {
+  "title": "EdgeBERT: Sentence-Level Energy Optimizations for Latency-Aware Multi-Task NLP Inference",
+  "year": 2021,
+  "type": "conference-paper",
+  "venue": "IEEE/ACM International Symposium on Microarchitecture (MICRO)",
+  "all_venues": [
+   "IEEE/ACM International Symposium on Microarchitecture (MICRO)",
+   "arXiv"
+  ],
+  "doi": "https://doi.org/10.1145/3466752.3480095",
+  "cited": 215,
+  "oa_url": "https://arxiv.org/pdf/2011.14203",
+  "abstract": "Transformer-based language models such as BERT provide significant accuracy improvement to a multitude of natural language processing (NLP) tasks. However, their hefty computational and memory demands make them challenging to deploy to resource-constrained edge platforms with strict latency requirements. We present EdgeBERT, an in-depth algorithm-hardware co-design for latency-aware energy optimizations for multi-task NLP. EdgeBERT employs entropy-based early exit predication in order to perform dynamic voltage-frequency scaling (DVFS), at a sentence granularity, for minimal energy consumption while adhering to a prescribed target latency. Computation and memory footprint overheads are further alleviated by employing a calibrated combination of adaptive attention span, selective network pruning, and floating-point quantization. Furthermore, in order to maximize the synergistic benefits of these algorithms in always-on and intermediate edge computing settings, we specialize a 12nm scalable hardware accelerator system, integrating a fast-switching low-dropout voltage regulator (LDO), an all-digital phase-locked loop (ADPLL), as well as, high-density embedded non-volatile memories (eNVMs) wherein the sparse floating-point bit encodings of the shared multi-task parameters are carefully stored. Altogether, latency-aware multi-task NLP inference acceleration on the EdgeBERT hardware system generates up to 7 \u00d7, 2.5 \u00d7, and 53 \u00d7 lower energy compared to the conventional inference with",
+  "id": "https://openalex.org/W3207622241"
+ },
+ {
+  "title": "Evaluating the energy impact of device parameters for DNN inference on edge",
+  "year": 2023,
+  "type": "conference-paper",
+  "venue": "International Green and Sustainable Computing Conference",
+  "all_venues": [
+   "International Green and Sustainable Computing Conference"
+  ],
+  "doi": "https://doi.org/10.1145/3634769.3634809",
+  "cited": 19,
+  "oa_url": "https://dl.acm.org/doi/pdf/10.1145/3634769.3634809",
+  "abstract": "With advancements in edge inference accelerating the shift from cloud to edge computing, there is a need for research on sustainable edge deployments of DNN workloads. However, the energy consumption of DNN workload execution is affected by numerous parameters and knobs. This paper studies the impact of hardware knobs (CPU and GPU frequency) across six different DNN inference workloads on two different Jetson edge devices. We find that default parameter settings need not be energy optimal; for example, tuning the CPU and GPU frequency can save as much as 19% energy over DVFS.",
+  "id": "https://openalex.org/W4399147210"
+ },
+ {
+  "title": "Characterizing the Performance of Accelerated Jetson Edge Devices for Training Deep Learning Models",
+  "year": 2022,
+  "type": "article",
+  "venue": "Proceedings of the ACM on Measurement and Analysis of Computing Systems",
+  "all_venues": [
+   "Proceedings of the ACM on Measurement and Analysis of Computing Systems",
+   "arXiv"
+  ],
+  "doi": "https://doi.org/10.1145/3570604",
+  "cited": 71,
+  "oa_url": "https://arxiv.org/pdf/2509.20160",
+  "abstract": "Deep Neural Networks (DNNs) have had a significant impact on domains like autonomous vehicles and smart cities through low-latency inferencing on edge computing devices close to the data source. However, DNN training on the edge is poorly explored. Techniques like federated learning and the growing capacity of GPU-accelerated edge devices like NVIDIA Jetson motivate the need for a holistic characterization of DNN training on the edge. Training DNNs is resource-intensive and can stress an edge's GPU, CPU, memory and storage capacities. Edge devices also have different resources compared to workstations and servers, such as slower shared memory and diverse storage media. Here, we perform a principled study of DNN training on individual devices of three contemporary Jetson device types: AGX Xavier, Xavier NX and Nano for three diverse DNN model--dataset combinations. We vary device and training parameters such as I/O pipelining and parallelism, storage media, mini-batch sizes and power modes, and examine their effect on CPU and GPU utilization, fetch stalls, training time, energy usage, and variability. Our analysis exposes several resource inter-dependencies and counter-intuitive insights, while also helping quantify known wisdom. Our rigorous study can help tune the training performance on the edge, trade-off time and energy usage on constrained devices, and even select an ideal edge hardware for a DNN workload, and, in future, extend to federated learning too. As an illustrat",
+  "id": "https://openalex.org/W4310887948"
+ },
+ {
+  "title": "CNN Workloads Characterization and Integrated CPU\u2013GPU DVFS Governors on Embedded Systems",
+  "year": 2023,
+  "type": "article",
+  "venue": "IEEE Embedded Systems Letters",
+  "all_venues": [
+   "IEEE Embedded Systems Letters",
+   "Nazarbayev University Repository (Nazarbayev University)"
+  ],
+  "doi": "https://doi.org/10.1109/les.2023.3299335",
+  "cited": 13,
+  "oa_url": null,
+  "abstract": "Dynamic power management (DPM) techniques on mobile systems are indispensable for deep learning (DL) inference optimization, which is mainly performed on battery-based mobile and/or embedded platforms with constrained resources. To this end, we characterize CNN workloads using object detection applications of YOLOv4/-tiny and YOLOv3/-tiny, and then propose integrated CPU\u2013GPU DVFS governor policies that scale integrated pairs of CPU and GPU frequencies to improve energy\u2013delay product (EDP) with negligible inference execution time degradation. Our results show up to 16.7% EDP improvements with negligible (mostly less than 2%) performance degradation using object detection applications on NVIDIA Jetson TX2.",
+  "id": "https://openalex.org/W4387010598"
+ },
+ {
+  "title": "Empirical Power-performance Analysis of Layer-wise CNN Inference on Single Board Computers",
+  "year": 2023,
+  "type": "article",
+  "venue": "Journal of Information Processing",
+  "all_venues": [
+   "Journal of Information Processing"
+  ],
+  "doi": "https://doi.org/10.2197/ipsjjip.31.478",
+  "cited": 0,
+  "oa_url": "https://www.jstage.jst.go.jp/article/ipsjjip/31/0/31_478/_pdf",
+  "abstract": "This paper analyzes the impact of input sparsity and DFS/DVFS configurations for single-board computers on the execution time, power, and energy of each VGG16 layer as the first step towards efficient CNN inference on single-board computers. For this purpose, we first develop a power and execution time measurement environment and perform experiments using Raspberry Pi 4 and NVIDIA Jetson Nano. Our results show that clock frequency strongly correlates with execution time and power. Inversely, input sparsity has a weak correlation with execution time and power. Then, we show that a coarse-grained DVFS model can explain over 96% of the variations in the power of each VGG16 layer even when sets of clock frequency and voltage on the single-board computer are unavailable.",
+  "id": "https://openalex.org/W4385820192"
+ },
+ {
+  "title": "A PID-Driven Dynamic Frequency Scaling (PID-DFS) for Reducing Energy in Edge AI Inference on Embedded Systems",
+  "year": 2026,
+  "type": "article",
+  "venue": "IEEE Embedded Systems Letters",
+  "all_venues": [
+   "IEEE Embedded Systems Letters"
+  ],
+  "doi": "https://doi.org/10.1109/les.2026.3731051",
+  "cited": 0,
+  "oa_url": "https://ieeexplore.ieee.org/ielx8/4563995/5170179/11682943.pdf?arnumber=11682943",
+  "abstract": "This letter presents a PID-based Dynamic Frequency Scaling (PID-DFS) framework for optimizing the energy-latency trade-off during AI inference on embedded edge platforms. Unlike conventional Dynamic Voltage and Frequency Scaling (DVFS) governors, which introduce non-deterministic behavior and latency jitter, the proposed approach operates in userspace and dynamically trades-off CPU, GPU, and Memory (EMC) frequencies using dual-band and PID control. Independent and cascaded PID loops are combined with optional latency feedback to balance energy efficiency and real-time constraints. GPU and EMC domains have been selected whilst CPU operates in race-to-idle mode due to oscillatory behaviour under direct PID control. Experimental validation on an NVIDIA Jetson Xavier AGX leverages representative DNN models and YOLOv4-tiny pipeline demonstrates significant power and energy reductions while maintaining stable inference latency > 78 ms achieving up to 25.03% improvement in energy\u2013delay product (EDP) compared to prior work and 57.7% compared to the fixed-clock baseline.",
+  "id": "https://openalex.org/W7211891622"
+ },
+ {
+  "title": "Precision Policies and Preprocessing Concurrency for EfficientAD-S on Jetson AGX Orin \u2014 Reproducibility Materials",
+  "year": 2026,
+  "type": "software",
+  "venue": "Zenodo (CERN European Organization for Nuclear Research)",
+  "all_venues": [
+   "Zenodo (CERN European Organization for Nuclear Research)"
+  ],
+  "doi": "https://doi.org/10.5281/zenodo.24414735",
+  "cited": 0,
+  "oa_url": "https://doi.org/10.5281/zenodo.24414735",
+  "abstract": "Reproducibility materials for \u201cPrecision Policies and Preprocessing Concurrency for EfficientAD-S on Jetson AGX Orin\u201d, version v0.4.0. This deposit concerns EfficientAD-S on one NVIDIA Jetson AGX Orin in MODE_30W, using four MVTec AD categories: Bottle, Carpet, Capsule and Grid. It covers precision-policy evaluation, numerical screening, preprocessing concurrency, queue capacity, synthetic arrival rates, latency and three-rail energy measurements. Explicit FP16 placement comparisons concern Bottle and Carpet. Contents and version history Version v0.4.0 retains the v0.1.0 repository source snapshot and all evidence and analysis archives included in v0.3.0. It adds STEP27A_REVIEW.zip, containing a complete normal-validation numerical-screen replay, and STEP27C_FULL_SCREEN_AUDIT.zip, containing its independent archive-based audit. The deposit contains thirteen files in total. The retained materials include closed-loop producer and queue-capacity experiments, fixed-rate and dense-arrival experiments, the accepted 24-run targeted open-loop capacity contrast, and the controlled inference-cost acquisition with independent trace reanalysis. Pilot and interrupted sessions are excluded from the corresponding accepted full-session estimates; recovery provenance is preserved where applicable. Complete numerical-screen replay The complete replay evaluated all 26 frozen engines on 98 normal validation images. It required 637 engine-image inferences and produced 490 image comparisons across",
+  "id": "https://openalex.org/W7237349391"
+ },
+ {
+  "title": "Impact of Edge Software Evolution on Audio Tagging Models: An Empirical Study on NVIDIA Jetson Orin Nano",
+  "year": 2026,
+  "type": "preprint",
+  "venue": "arXiv",
+  "all_venues": [
+   "arXiv"
+  ],
+  "doi": "https://doi.org/10.48550/arxiv.2611.26831",
+  "cited": 0,
+  "oa_url": "https://arxiv.org/pdf/2611.26831",
+  "abstract": "Audio tagging is a fundamental task in machine listening, enabling the automatic identification of acoustic events in applications such as intelligent monitoring, industrial inspection, environmental sensing, and smart environments. As these applications increasingly migrate to edge platforms, deployment-oriented metrics such as latency, energy consumption, and resource utilization become critical alongside predictive performance. However, most existing studies evaluate audio tagging models under a single software environment, overlooking the potential impact of software stack evolution on deployment efficiency. This paper investigates how software ecosystem updates affect the execution characteristics of state-of-the-art audio tagging architectures on edge devices. We evaluate representative convolutional and Transformer-based models, including PANNs (CNN and ResNet variants), AST, and PaSST, on an NVIDIA Jetson Orin Nano platform using two generations of NVIDIA's software ecosystem: JetPack 6.2 and JetPack 7.2. Under identical hardware conditions, we analyze inference latency, energy consumption, CPU/GPU utilization, and memory footprint across multiple inference backends and power modes. The results show that software stack evolution can substantially affect deployment performance. JetPack 7.2 reduces latency and energy consumption by more than 50% for several convolutional architectures when combined with TensorRT, while significantly increasing GPU utilization. In contra",
+  "id": "https://openalex.org/W7238873052"
+ },
+ {
+  "title": "High performance and energy efficient inference for deep learning on multicore ARM processors using general optimization techniques and BLIS",
+  "year": 2022,
+  "type": "article",
+  "venue": "Journal of Systems Architecture",
+  "all_venues": [
+   "Journal of Systems Architecture",
+   "Repositori UJI (Universitat Jaume I)",
+   "RiuNet (Universitat Polit\u00e8cnica de Val\u00e8ncia)",
+   "arXiv"
+  ],
+  "doi": "https://doi.org/10.1016/j.sysarc.2022.102459",
+  "cited": 19,
+  "oa_url": "https://doi.org/10.1016/j.sysarc.2022.102459",
+  "abstract": "We evolve PyDTNN, a framework for distributed parallel training of Deep Neural Networks (DNNs), into an efficient inference tool for convolutional neural networks. Our optimization process on multicore ARM processors involves several high-level transformations of the original framework, such as the development and integration of Cython routines to exploit thread-level parallelism; the design and development of micro-kernels for the matrix multiplication, vectorized with ARM\u2019s NEON intrinsics, that can accommodate layer fusion; and the appropriate selection of several cache configuration parameters tailored to the memory hierarchy of the target ARM processors. Our experiments evaluate both inference throughput (measured in processed images/s) and inference latency (i.e., time-to-response) as well as energy consumption per image when varying the level of thread parallelism and the processor power modes. The experiments with the new inference engine are reported for the ResNet50 v1.5 model on the ImageNet dataset from the MLPerf suite using the ARM v8.2 cores in the NVIDIA Jetson AGX Xavier board. These results show superior performance compared with the well-spread TFLite from Google and slightly inferior results when compared with ArmNN, the native library from ARM for DNN inference.",
+  "id": "https://openalex.org/W4220974972"
+ },
+ {
+  "title": "Energy-Aware Open-Vocabulary Detection Scheduling for Low-Power Robotic Autonomy",
+  "year": 2026,
+  "type": "preprint",
+  "venue": "arXiv",
+  "all_venues": [
+   "arXiv"
+  ],
+  "doi": "https://doi.org/10.48550/arxiv.2611.07663",
+  "cited": 0,
+  "oa_url": "https://arxiv.org/pdf/2611.07663",
+  "abstract": "Open-vocabulary object detection (OVD) lets robots search for run-time object queries, but fixed-rate inference spends embedded compute on low-value frames during idle motion, map revisits, or stable viewpoints. This paper presents an energy-aware OVD scheduler for low-power mobile robots. The scheduler uses odometry, map change, and detector confidence to switch among low-, mid-, and high-power YOLO-World-S modes on a Jetson Orin Nano. We evaluate the energy-quality trade-off on an AgileX LIMO using 40 real navigation trials: two target objects, five placements per target-policy pair, and four perception policies. Across bottle and cup trials, the scheduler records 8/10 mission success compared with 7/10 for each fixed-rate baseline, while reducing mean Jetson input power (a Jetson-side power-draw metric) by 5.2% relative to an 8 Hz high-rate baseline and lowering achieved OVD call rate by 34.0%. It does not minimize mission-window Jetson input energy because longer missions can erase instantaneous power savings. A separate 60 s stationary microbenchmark isolates the perception workload: the scheduler lowers mean power from 8.045 W to 7.301 W and energy from 484.7 J to 438.1 J relative to the 8 Hz baseline. These results support robot-state-aware OVD scheduling as a promising power-management mechanism with competitive task reliability, while showing that mission-window Jetson input energy must be read together with task progress and runtime.",
+  "id": "https://openalex.org/W7225408818"
+ },
+ {
+  "title": "Code and Records of Software-Only Fault Tolerance for TensorRT on a Jetson Payload Crossing the South Atlantic Anomaly",
+  "year": 2026,
+  "type": "dataset",
+  "venue": "IEEE DataPort",
+  "all_venues": [
+   "IEEE DataPort",
+   "Zenodo (CERN European Organization for Nuclear Research)"
+  ],
+  "doi": "https://doi.org/10.21227/szqj-by71",
+  "cited": 0,
+  "oa_url": "https://doi.org/10.21227/szqj-by71",
+  "abstract": "Code and raw records of a study of software-only fault tolerance for TensorRT inference on a Jetson Orin Nano Super payload, evaluated on alerts of illegal gold mining in the Amazon from Sentinel-2 chips. The code comprises the protection runtime (reference chips in every batch, diverse INT8 verification, activation bounds, repair by TensorRT refit from a golden copy, a Reed-Solomon store for engine files and a supervisor with a standby worker), the fault injectors, the campaigns run on the board, the orbit evaluation of a Phi-sat-2 orbit crossing the South Atlantic Anomaly, and the analysis. The records hold every fault-injection campaign on the board (persistent weight faults, flips at the bytes of the serialized engine, transient activation faults, damaged engine files, process and storage faults), the costs of the runtime and of the baselines in three power modes, the Monte Carlo of fourteen protection policies along the orbit with its sensitivity sweep, and a hardware-in-the-loop replay of the orbit on the board. Every number of the associated paper can be recomputed from the records with the included code.",
+  "id": "https://openalex.org/W7241607807"
+ },
+ {
+  "title": "A Preliminary Performance Analysis of LLM Inference on Edge Accelerators",
+  "year": 2024,
+  "type": "conference-paper",
+  "venue": "IEEE International Conference on High Performance Computing, Data and Analytics Workshop (HiPCW)",
+  "all_venues": [
+   "IEEE International Conference on High Performance Computing, Data and Analytics Workshop (HiPCW)"
+  ],
+  "doi": "https://doi.org/10.1109/hipcw63042.2024.00069",
+  "cited": 6,
+  "oa_url": null,
+  "abstract": "Large Language Models (LLMs) have revolutionized machine learning by efficiently handling tasks like translation, text generation, summarization, and classification, making them ideal for applications such as virtual assistants and agentic workflows. However, their substantial computational requirements limit their wide adoption, particularly for smaller organizations lacking the computing infrastructure. Current LLM serving is done on the cloud, which imposes cost, latency and privacy concerns. Cloud\u2013edge collaboration also struggles with network bottlenecks and model partitioning complexities. This work explores the potential for using edge accelerators, like Nvidia\u2019s Jetson, for LLM inference. These compact devices have 100\u20131000s of GPU cores and 10+GB of shared GPU memory, allowing real-time edge inference close to the data source. We analyze and evaluate the efficiency of edge devices for LLM inference for different models and power modes, and make a case for tuning power modes to reduce power usage by \u22484\u20136% while matching the throughput of the highest performance mode.",
+  "id": "https://openalex.org/W4408100910"
+ },
+ {
+  "title": "Detection Performance and Latency Characterization of YOLOv8-Based Closed-Set Masked Face Recognition on CPU, Google Colab GPU, and Jetson Nano",
+  "year": 2026,
+  "type": "conference-paper",
+  "venue": "FORTEI-International Conference on Electrical Engineering (FORTEI-ICEE)",
+  "all_venues": [
+   "FORTEI-International Conference on Electrical Engineering (FORTEI-ICEE)"
+  ],
+  "doi": "https://doi.org/10.1109/fortei-icee71580.2026.11792148",
+  "cited": 0,
+  "oa_url": null,
+  "abstract": "This paper evaluates standard objectdetection metrics and characterizes archived end-to-end inference latency for a YOLOv8n-based closedset masked face recognition system deployed on an Intel Core i5-8350U CPU, a Google Colab NVIDIA Tesla T4 GPU, and an NVIDIA Jetson Nano. The retained Google Colab experiment log identifies YOLOv8n as the trained model, with 3,014,748 parameters, 20 learned classes, a 640-pixel training and validation image-size setting, 100 epochs, and training batch size 16. Validation of the best checkpoint on 31 images containing 62 annotated instances yielded precision 0.939, recall 0.779, mAP@0.5 of 0.898, and mAP@0.5:0.95 of 0.595. The prediction command did not override the confidence threshold; therefore, the Ultralytics default threshold of 0.25 applied. Archived end-to-end system records report 1.62-1.66 FPS on the CPU, approximately 3.00 FPS on the Colab T4, and 0.51-0.52 FPS on Jetson Nano. Run-level timing sequences, the number of repetitions, warm-up handling, and the Jetson Nano power mode were not retained; consequently, these values are reported only as descriptive archived ranges and are not presented as mean \u00b1 standard deviation or as a hardware-only benchmark. The revised analysis separates instance-level confidence from aggregate detection metrics and identifies Jetson Nano as a functional but low-throughput baseline for subse-quent edge optimization.",
+  "id": "https://openalex.org/W7239417976"
+ },
+ {
+  "title": "ONBOARD SHIP CLASSIFICATION FOR MARITIME SURVEILLANCE: BENCHMARKING CONVOLUTIONAL NEURAL NETWORK-BASED TRANSFER LEARNING ON THE NVIDIA JETSON ORIN NANO 8GB",
+  "year": 2026,
+  "type": "dissertation",
+  "venue": "Calhoun: The Naval Postgraduate School Institutional Archive (Naval Postgraduate School)",
+  "all_venues": [
+   "Calhoun: The Naval Postgraduate School Institutional Archive (Naval Postgraduate School)"
+  ],
+  "doi": null,
+  "cited": 0,
+  "oa_url": null,
+  "abstract": "Modern satellites collect more imagery than they can downlink, and the absence of onboard processing capabilities introduces delays that can render observations operationally irrelevant by the time they reach ground operators. This thesis develops and benchmarks a transfer learning-based ship classification pipeline on the NVIDIA Jetson Orin Nano 8GB onboard computing module of the Naval Postgraduate School (NPS) Space Program\u2019s forthcoming satellite. Two pretrained convolutional neural network architectures, ResNet-50 and EfficientNet-B0, are fine-tuned on the ShipRSImageNet dataset across five ship classes: warship, cargo, tanker, fishing, and other. Both models are compared under baseline and improved training configurations, across 13 image degradation conditions, on an out-of-distribution (OOD) validation set from GEGD Pro and HRSC2016, and across three simulated power mode configurations corresponding to 8-bit integer (INT8), half-precision floating-point (FP16), and full-precision floating-point (FP32) inference precision. The improved configuration\u2014partial backbone unfreezing, weighted cross-entropy loss, and extended training\u2014increased ResNet-50 accuracy to 86.8% and EfficientNet-B0 to 81.0%, with the largest gains in the minority tanker and fishing classes. INT8 quantization results in no measurable penalty in accuracy. EfficientNet-B0 at the 7W INT8 configuration is recommended as the primary deployment configuration for the NPS Space Program satellite.",
+  "id": "https://openalex.org/W7209110252"
+ },
+ {
+  "title": "Dynamic DNNs and Runtime Management for Efficient Inference on Mobile/Embedded Devices",
+  "year": 2024,
+  "type": "preprint",
+  "venue": "arXiv",
+  "all_venues": [
+   "arXiv",
+   "ePrints Soton (University of Southampton)"
+  ],
+  "doi": "https://doi.org/10.48550/arxiv.2401.08965",
+  "cited": 2,
+  "oa_url": "https://arxiv.org/pdf/2401.08965",
+  "abstract": "Deep neural network (DNN) inference is increasingly being executed on mobile and embedded platforms due to several key advantages in latency, privacy and always-on availability. However, due to limited computing resources, efficient DNN deployment on mobile and embedded platforms is challenging. Although many hardware accelerators and static model compression methods were proposed by previous works, at system runtime, multiple applications are typically executed concurrently and compete for hardware resources. This raises two main challenges: Runtime Hardware Availability and Runtime Application Variability. Previous works have addressed these challenges through either dynamic neural networks that contain sub-networks with different performance trade-offs or runtime hardware resource management. In this thesis, we proposed a combined method, a system was developed for DNN performance trade-off management, combining the runtime trade-off opportunities in both algorithms and hardware to meet dynamically changing application performance targets and hardware constraints in real time. We co-designed novel Dynamic Super-Networks to maximise runtime system-level performance and energy efficiency on heterogeneous hardware platforms. Compared with SOTA, our experimental results using ImageNet on the GPU of Jetson Xavier NX show our model is 2.4x faster for similar ImageNet Top-1 accuracy, or 5.1% higher accuracy at similar latency. We also designed a hierarchical runtime resource mana",
+  "id": "https://openalex.org/W4391013239"
+ },
+ {
+  "title": "Edge-Inference Governors Need Memory-Clock State",
+  "year": 2026,
+  "type": "preprint",
+  "venue": "arXiv",
+  "all_venues": [
+   "arXiv"
+  ],
+  "doi": "https://doi.org/10.48550/arxiv.2606.16106",
+  "cited": 2,
+  "oa_url": "https://arxiv.org/pdf/2606.16106",
+  "abstract": "On integrated edge SoCs whose memory fabric is governed independently of the compute clocks, frequency-aware latency estimators let deadline-aware DVFS governors schedule ML inference by modeling latency over CPU and GPU clocks -- but they do not condition on the memory clock (EMC), a deployment state that decides whether a governor meets its deadlines and at what energy. We show this with a deployed, measured governor on Jetson Orin: an EMC-blind GPU-only fit misses 25-28% of cycles at tight deadlines, whereas an EMC-aware two-cell refit holds misses to <=0.9% under a 2% QoS budget -- selecting a budget-feasible operating point proactively, where latency-only reactive calibration cannot repair memory-clock-dependent slope error. Across six models on two Orin SKUs, the core MobileNetV2 and ViT-Small results replicate on both boards; detection and LLM deployments reproduce the failure on the NX. Sustained deployment requires two further state layers: decode horizon, where KV-cache growth erodes tight-deadline feasibility over long responses, and GPU co-tenancy, whose occupancy opens queueing tails. A contract-admission policy composes the three layers from bounded probes and deploys live, including a joint cell decoding 2,000 tokens against an active GPU co-tenant where tenancy-blind admission misses 32% of tokens. Under the reference-probe maximum-guard accounting, every accepted contract is decisively measured-feasible. Fresh-probe stress tests then expose a probe-variance f",
+  "id": "https://openalex.org/W7164917389"
+ },
+ {
+  "title": "Coral: Covariance-Guided Resource Adaptive Learning for Efficient Edge Inference",
+  "year": 2026,
+  "type": "conference-paper",
+  "venue": "IEEE International Conference on Fog and Edge Computing (ICFEC)",
+  "all_venues": [
+   "IEEE International Conference on Fog and Edge Computing (ICFEC)",
+   "arXiv"
+  ],
+  "doi": "https://doi.org/10.1109/icfec69006.2026.00012",
+  "cited": 0,
+  "oa_url": "https://arxiv.org/pdf/2603.14577",
+  "abstract": "For deep learning inference on edge devices, hardware configurations achieving the same throughput can differ by $2 \\times$ in power consumption, yet operators often struggle to find the efficient ones without exhaustive profiling. Existing approaches often rely on inefficient static presets or require expensive offline profiling that must be repeated for each new model or device. To address this problem, we present Coral, an online optimization method that discovers near-optimal configurations without offline profiling. Coral leverages distance covariance to statistically capture the non-linear dependencies between hardware settings, e.g., DVFS and concurrency levels, and performance metrics. Unlike prior work, we explicitly formulate the challenge as a throughput-power co-optimization problem to satisfy power budgets and throughput targets simultaneously. We evaluate Coral on two NVIDIA Jetson devices across three object detection models ranging from lightweight to heavyweight. In single-target scenarios, Coral achieves 96% - 100% of the optimal performance found by exhaustive search. In strict dual-constraint scenarios where baselines fail or exceed power budgets, Coral consistently finds proper configurations online with minimal exploration.",
+  "id": "https://openalex.org/W7171696346"
+ },
+ {
+  "title": "Probe traces for \"Edge-Inference Governors Need Memory-Clock State\"",
+  "year": 2026,
+  "type": "dataset",
+  "venue": "Zenodo (CERN European Organization for Nuclear Research)",
+  "all_venues": [
+   "Zenodo (CERN European Organization for Nuclear Research)"
+  ],
+  "doi": "https://doi.org/10.5281/zenodo.20694687",
+  "cited": 0,
+  "oa_url": "https://doi.org/10.5281/zenodo.20694687",
+  "abstract": "Bulk raw measurement traces underlying the paper \"Edge-Inference GovernorsNeed Memory-Clock State\" (Jaehoon Kang), arXiv:2606.16106. This archive holds the large raw traces kept out of the companion coderepository for size reasons. The measurement harness, campaign runners,analysis scripts, per-run summaries, and the deployed-governor result tableslive at https://github.com/dankang21/jetson-latency-lab \u2014 this datasetcomplements the repository with bulk per-cycle and per-transition tracesonly. SHA256SUMS is included for integrity verification. Contents of this version- partb_ext_nano.tar.gz \u2014 Part-B extension: 100,000-cycle tail cells on the Orin Nano (ViT-Small and L2-resident GEMM x EMC x adversary).- partb_nx.tar.gz \u2014 Orin NX Part-B burst-replication matrix (EMC 2133/3199 MHz x adversary) plus worst-cell repeats (nx_pb_*).- e4_replication_nano.tar.gz \u2014 Orin Nano root-protocol replication runs (nano_rep_*) for the independent burst replication.- e3_governor_nx.tar.gz \u2014 auxiliary clock-lock/readback traces for the Orin NX deployed-governor cells.- soak_power_1khz.csv.gz \u2014 INA3221 VDD_IN power trace of the one-hour saturated Qwen2.5 decode soak, sampled as fast as the driver allows (median interval 3.6 ms; the \"1khz\" in the file name is a misnomer).- nx_probe_emc_3199_2133.csv.gz, nx_probe_gpu_1173_816.csv.gz \u2014 Orin NX EMC/GPU frequency-transition probe traces (per-quantum, cycle-counted).- Carried over from the previous version: the Orin Nano per-pair frequency-transition pro",
+  "id": "https://openalex.org/W7223747074"
+ },
+ {
+  "title": "Energy-Efficient GPU Frequency Scaling Characterization for SLM Fine-Tuning on Embedded Platforms",
+  "year": 2026,
+  "type": "dissertation",
+  "venue": "Nazarbayev University Repository (Nazarbayev University)",
+  "all_venues": [
+   "Nazarbayev University Repository (Nazarbayev University)"
+  ],
+  "doi": null,
+  "cited": 0,
+  "oa_url": "https://nur.nu.edu.kz/bitstreams/5562658a-1246-4a22-9f74-58919aa529c9/download",
+  "abstract": "While embedded GPU dynamic voltage and frequency scaling (DVFS) is well-studied for inference workloads, fine-tuning exhibits different memory access patterns and runs 100\u20131000\u00d7 longer, making inference-derived policies inappropriate. We present the first per-frequency characterization of transformer fine-tuning across three model scales (BERT-tiny 14M, BERT-base 110M, DeBERTa-xlarge 900M) on the NVIDIA Jetson AGX Orin, sweeping GPU frequencies from 306 to 1300 MHz on SST-2 and QNLI benchmarks. Across 77 experiments, optimal frequencies fall consistently in the 612\u20131020 MHz range, with production-scale models achieving 22\u201332% energy savings over the default governor. We develop a GPU-utilization-guided frequency selection algorithm requiring only 30 profiling steps that achieves a 1.5% average gap from the true optimum across 13 validation workloads, versus 21% energy waste for the default governor.",
+  "id": "https://openalex.org/W7197175274"
+ },
+ {
+  "title": "An Energy-Efficient FPGA-Based Architecture for Real-Time Edge AI Applications",
+  "year": 2026,
+  "type": "article",
+  "venue": "SCCTS Transactions on Reconfigurable Computing",
+  "all_venues": [
+   "SCCTS Transactions on Reconfigurable Computing"
+  ],
+  "doi": null,
+  "cited": 7,
+  "oa_url": "https://ecejournals.in/index.php/rcc/article/download/327/522",
+  "abstract": "The proposed research offers the novel energy-efficient Field-Programmable Gate Arrays (FPGAs)-based architecture that is specifically designed to be energy efficient in the context of real-time Edge AI applications. The fast-growing distribution of smart edge devices in areas like smart surveillance, wearable health, and industrial IoT necessitates computing architectures, which entangle low-latency inference, high power-efficiency, and flexibility in limited environments. Conventional CPUs and GPUs usually cannot meet the demand because of power consumption and heart issues and insufficient flexibility to handle the changing workloads as required. In order to overcome these disparities the proposed system is based on a low power FPGA platform with highly optimized quantized neural network accelerator along with a simplified dataflow execution engine. The architecture facilitates 8-bit integer (INT8) quantized models and uses pipelined parallelism, on-chip memory reuse tactics as well as a hardware/software-co-design to reduce off-chip memory access and maximize its throughput. Moreover, dynamic voltage and frequency scaling (DVFS) and the clock gating techniques are incorporated in order to minimize the power consumption at idle phases or in a low load state. Patented hybrid inference model is employed, preprocessing, and other non-critical operations are offloaded to ARM Cortex cores, whereas compute-intensive layers are accelerated on the reconfigurable logic fabric. A wi",
+  "id": "https://openalex.org/W7220429645"
+ },
+ {
+  "title": "PowerTrain: Fast, generalizable time and power prediction models to optimize DNN training on accelerated edges",
+  "year": 2024,
+  "type": "article",
+  "venue": "Future Generation Computer Systems",
+  "all_venues": [
+   "Future Generation Computer Systems",
+   "arXiv"
+  ],
+  "doi": "https://doi.org/10.1016/j.future.2024.07.001",
+  "cited": 18,
+  "oa_url": "https://arxiv.org/pdf/2407.13944",
+  "abstract": "",
+  "id": "https://openalex.org/W4400386923"
+ },
+ {
+  "title": "A Scalable Framework for Deploying AI-Powered Wildlife Monitoring in Resource-Limited Field Environments",
+  "year": 2025,
+  "type": "article",
+  "venue": "IEEE Access",
+  "all_venues": [
+   "CINECA IRIS Institutial research information system (University of Pisa)",
+   "DOAJ (DOAJ: Directory of Open Access Journals)",
+   "IEEE Access"
+  ],
+  "doi": "https://doi.org/10.1109/access.2025.3598927",
+  "cited": 20,
+  "oa_url": "https://ieeexplore.ieee.org/ielx8/6287639/10820123/11124843.pdf?arnumber=11124843",
+  "abstract": "Wildlife monitoring in remote field environments presents significant challenges owing to energy constraints, limited network connectivity, and the need for real-time processing. This study proposes a scalable framework that integrates artificial intelligence (AI) and edge computing for autonomous wildlife detection, class-based object counting in frames, distance measurement, and geolocation estimation of key European wildlife species. The system leverages deep learning-based object detection models, specifically YOLOv8m and YOLOv10m trained by the European Animal Detection Dataset, deployed on power-efficient embedded platforms such as the NVIDIA Jetson Orin Nano and Raspberry Pi 5. The experimental evaluation assesses detection accuracy, computational efficiency, and energy consumption across different hardware configurations, ensuring an optimal trade-off between performance and resource utilization. Our findings demonstrate that the proposed approach enables real-time inference while maintaining high mean average precision (mAP) and minimizing power consumption, ensuring feasibility in resource-limited field conditions. A comprehensive cost-performance analysis highlights the Jetson Orin Nano as the optimal choice for balancing accuracy and efficiency, achieving 40.1 Frame Per Second (FPS) at just 8W in 25W power mode using a TensorRT-optimized YOLO model. Meanwhile, the Raspberry Pi 5 serves as a cost-effective alternative for lightweight models. Beyond technical perfor",
+  "id": "https://openalex.org/W4413465140"
+ },
+ {
+  "title": "Performance\u2013Energy Evaluation of Distributed Nanopore Basecalling for Mobile Edge Health Systems",
+  "year": 2026,
+  "type": "conference-paper",
+  "venue": null,
+  "all_venues": [],
+  "doi": "https://doi.org/10.1145/3842657.3842783",
+  "cited": 0,
+  "oa_url": "https://doi.org/10.1145/3842657.3842783",
+  "abstract": "Nanopore sequencing enables portable genomic analysis in field and mobile healthcare settings (e.g., rural areas), but real-time base-calling remains computationally demanding on low-power edge platforms. This paper investigates performance-energy trade-offs of distributed genomic basecalling on a Kubernetes-orchestrated cluster of NVIDIA Jetson Nano devices with node- and batch-level parallelism. Three basecalling models\u2014SACall, RODAN, and Chiron\u2014were evaluated across different batch sizes and power modes for throughput, energy consumption, resource utilization, and scalability. Experimental results show that SACall provides the best overall balance between throughput, scalability, and power efficiency, while RODAN achieves the highest throughput for small workloads and Chiron demonstrates near-linear scaling at the cost of high GPU utilization. The results confirm the feasibility of energy-efficient genomic inference on mobile edge infrastructures and highlight the importance of jointly optimizing AI workloads, power usage, and distributed execution in resource-constrained health applications.",
+  "id": "https://openalex.org/W7215092641"
+ },
+ {
+  "title": "Training-Free Inference-Budget Reduction in Flow-Matching Vision-Language-Action Models for Robot Manipulation: A Prespecified Evaluation Against a Fixed Task-Success Margin",
+  "year": 2026,
+  "type": "dataset",
+  "venue": "Zenodo (CERN European Organization for Nuclear Research)",
+  "all_venues": [
+   "Zenodo (CERN European Organization for Nuclear Research)"
+  ],
+  "doi": "https://doi.org/10.5281/zenodo.22857697",
+  "cited": 0,
+  "oa_url": "https://doi.org/10.5281/zenodo.22857697",
+  "abstract": "Companion archive for the manuscript Training-Free Inference-Budget Reduction in Flow-Matching Vision-Language-Action Models for Robot Manipulation. It contains every closed-loop evaluation cell, latency and energy measurement, protocol document and analysis script behind the paper's tables. Contents. 722 eval_info.json closed-loop grids carrying per-episode outcomes and task identity; two-platform latency artifacts (NVIDIA GB10 and NVIDIA Jetson AGX Thor) with full hardware, protocol, thermal and GPU co-tenancy metadata; Thor board-energy measurements across four nvpmodel power modes; the prespecified non-inferiority protocol including its amendments; and the measurement harness. Reproducibility. Each latency record stores all 30 raw timings, thermal samples at the cell boundaries, peak device memory, a dtype census and a platform snapshot taken before and after the run. Per-run directories are kept alongside aggregates so a median-of-three can be re-derived rather than trusted. A SHA-256 manifest covers every file. Measurement bounds. Latency is timed on a dummy zero-input batch of the declared observation shapes; a paired real-observation check covering every configuration behind the three headline reductions is included, and agrees within 0.33 percentage points. Board energy is the largest single hwmon rail on the Thor module; that rail carries no label, so its identification as module input is an inference from magnitude. Ratios between settings are insensitive to that c",
+  "id": "https://openalex.org/W7213759273"
+ },
+ {
+  "title": "EdgeCudaCoder: A Multi-Agent Framework to Generate Energy-Efficient CUDA Codes for Edge Computing Systems",
+  "year": 2026,
+  "type": "conference-paper",
+  "venue": "IEEE International Symposium on Parallel & Distributed Processing, Workshops and Phd Forum",
+  "all_venues": [
+   "IEEE International Symposium on Parallel & Distributed Processing, Workshops and Phd Forum"
+  ],
+  "doi": "https://doi.org/10.1109/ipdpsw71298.2026.00116",
+  "cited": 0,
+  "oa_url": null,
+  "abstract": "Edge devices such as NVIDIA Jetsons enable low-latency, privacy-preserving computation by processing data close to where it\u2019s captured, reducing round-trip delays and keeping raw sensor streams on-device. CUDA kernels are especially important on these devices because they execute the core vision, control, and inference workloads directly on the GPU. But these devices require carefully tuned kernels to meet tight performance and energy envelopes, which is often performed manually and is a labor-intensive process. We present EdgeCudaCoder, an end-to-end, closed-loop multi-agent framework that synthesizes, tests, deploys, and iteratively optimizes CUDA code directly on Jetson-class hardware. The system decomposes the development workflow across four agents\u2014CodeWriter, TestWriter, CodeExecutor, and SelfReflection\u2014that coordinate via natural-language directives and structured feedback. Beyond functional correctness, EdgeCuda-Coder integrates on-device energy measurements and power-mode controls to enforce user-specified constraints.",
+  "id": "https://openalex.org/W7203749602"
+ },
+ {
+  "title": "SAHABAT: An Interactive LLM-Powered Tour Guide Robot for IIUM Gallery",
+  "year": 2026,
+  "type": "conference-paper",
+  "venue": "International Conference on Mechatronics Engineering (ICOM)",
+  "all_venues": [
+   "International Conference on Mechatronics Engineering (ICOM)"
+  ],
+  "doi": "https://doi.org/10.1109/icom71159.2026.11726310",
+  "cited": 0,
+  "oa_url": null,
+  "abstract": "Autonomous robots can improve access to guided tours, but conversational interaction and physical navigation are often implemented as separate functions. This paper presents SAHABAT, an interactive large language model powered tour guide robot developed for the International Islamic University Malaysia Gallery. The platform integrates a touchscreen and voice interface, an NVIDIA Jetson Orin Nano, LiDAR and stereo vision sensors, a differential drive base, and a Robot Operating System 2 navigation stack. A FastAPI backend coordinates speech recognition, language model inference, speech synthesis, and a lightweight retrieval augmented generation mechanism that retrieves curated gallery records through deterministic station and keyword matching. Detected station references are also translated by the custom interface into navigation waypoints, allowing a spoken request to trigger both a grounded explanation and autonomous movement. Preliminary testing across ten consecutive voice interactions produced an average end-of-speech to audible-response latency of 1.24 seconds, with a mean language model time to first token of 434 milliseconds and text-to-speech time to first audio of 460 milliseconds. The robot consumed approximately 27 watts while idle and 35 watts during navigation, corresponding to an estimated practical mixed-operation runtime of 13 hours. These results demonstrate the feasibility of integrating responsive conversational guidance, curated domain knowledge, and auton",
+  "id": "https://openalex.org/W7222921625"
+ },
+ {
+  "title": "A Narrative Review of Sustainability Trade-Offs in Camera-Based ADAS Pedestrian Detection: Performance and Energy Consumption on Edge AI Platforms",
+  "year": 2026,
+  "type": "review",
+  "venue": "Sustainability",
+  "all_venues": [
+   "Sustainability"
+  ],
+  "doi": "https://doi.org/10.3390/su182312435",
+  "cited": 0,
+  "oa_url": "https://www.mdpi.com/2071-1050/18/23/12435/pdf",
+  "abstract": "Pedestrian detection is a safety-critical function of Advanced Driver-Assistance Systems (ADAS), and its deployment on edge AI platforms raises a sustainability question: how to balance detection accuracy and real-time responsiveness against energy consumption. This narrative (non-systematic) review synthesizes evidence on camera-based pedestrian detection on low-power embedded platforms. Pedestrian-specific studies are separated from platform-level benchmarks on other detection tasks, and each quantitative result is reported with its model, input resolution, numerical precision, software stack, hardware configuration, and energy-measurement boundary. Under their reported conditions, optimized lightweight detectors exceed 30 frames per second on Jetson-class embedded GPUs, whereas other configurations reach only 2\u20139 frames per second and would not meet typical ADAS latency budgets. Within one study, a lightweight detector matched the accuracy of Faster R-CNN with about one-fifth of the floating-point operations. Energy per inference differs by more than an order of magnitude across platforms, but measurement boundaries, idle-power treatment, and input sizes differ, and lower power draw does not imply lower energy per frame. Embodied carbon and life-cycle impacts are not measured in the reviewed experimental studies. We therefore propose a minimum reporting set, a practical framework for operational and embodied carbon accounting, and research directions on energy-aware benchm",
+  "id": "https://openalex.org/W7247711235"
+ },
+ {
+  "title": "Packet-Window Anomaly Detection at the Edge: Latency and Energy Trade-Offs of a Distilled Transformer",
+  "year": 2026,
+  "type": "article",
+  "venue": "Sensors",
+  "all_venues": [
+   "CINECA IRIS Institutial research information system (University of Pisa)",
+   "DOAJ (DOAJ: Directory of Open Access Journals)",
+   "PubMed",
+   "PubMed Central",
+   "Sensors"
+  ],
+  "doi": "https://doi.org/10.3390/s26227306",
+  "cited": 0,
+  "oa_url": "https://www.mdpi.com/1424-8220/26/22/7306/pdf",
+  "abstract": "Deploying Transformer-based anomaly detection at the network edge requires jointly configuring input representation and model execution under monitoring and resource constraints. We characterize the encoder-regressor component of a previously defined distilled MiniLM packet-window detector, linking token budget, packet-window stride, and device operating mode to detection quality, scoring capacity, and energy cost. Using 5GAD-2022 and NVIDIA Jetson Nano and Xavier NX, we characterize four token budgets across five device-power-mode configurations through detection metrics, mean inference latency from 14.2 to 466.6 ms, latency distributions, and internal input-rail energy from 0.265 to 2.840 J per evaluated window. The analysis reveals diminishing detection gains as token budget increases while execution cost continues to grow, making representation budget a practical deployment control. Power-mode scaling introduces a platform-dependent trade-off: faster execution increases energy per decision on Nano, whereas Xavier NX provides substantial latency reductions with comparatively small energy changes. We translate these measurements into operating envelopes and configuration-selection criteria that relate model scoring capacity to packet-window stride and monitoring demand. Detection quality supplies a task-specific reference; the separate supervised classification head is outside the execution boundary. The resulting analysis provides a quantitative framework for configuring a",
+  "id": "https://openalex.org/W7236800460"
+ },
+ {
+  "title": "System-Level Benchmarking of Edge AI Hardware for ROS 2 Mobile Robots : Latency and Energy of CPU, NPU and GPU Platforms in a ROS 2 Pipeline",
+  "year": 2026,
+  "type": "dissertation",
+  "venue": "Theseus (Ammattikorkeakoulujen)",
+  "all_venues": [
+   "Theseus (Ammattikorkeakoulujen)"
+  ],
+  "doi": null,
+  "cited": 0,
+  "oa_url": "https://www.theseus.fi/handle/11111/414194",
+  "abstract": "Mobile robots increasingly run AI-based perception on embedded computing platforms to support real-time control, which requires processing camera images fast enough within a tight power budget. Isolated inference benchmarks and metrics could not fully reflect the end-to-end timing and energy costs of a complete robot pipeline. This thesis provides a system-level comparative benchmark of a Raspberry Pi 5 CPU baseline, a Rasp-berry Pi 5 with a Hailo-8 neural processing unit (NPU), and an NVIDIA Jetson Orin Nano inside an end-to-end Robot Operating System 2 (ROS 2) pipeline. The pipeline ran YOLOv8 object detection on a 15 Hz camera stream, with and without background memory load. End-to-end latency was measured from timestamps in the pipeline, and whole-board power was measured with external sensors read by an ESP32 microcontroller. The results show that both accelerated platforms fulfill real-time throughput at 15 Hz, achieved 6\u201330 times lower end-to-end latency and 13\u201366 times lower energy per frame than the CPU baseline. The Raspberry Pi 5 with Hailo-8 performed the lowest latency, timing jitter, board power, and energy per frame, as well as the lowest platform cost in the conditions of this study, even though the Jetson has higher nominal compute. Under background memory load, all accelerated platforms met at least 99% of the deadlines. While isolated tests predicted the correct hardware ranking, they misjudged the performance and energy gaps between platforms in the real p",
+  "id": "https://openalex.org/W7252504048"
+ },
+ {
+  "title": "Benchmarking Deep Learning Models for Object Detection on Edge Computing Devices",
+  "year": 2024,
+  "type": "conference-paper",
+  "venue": "Lecture notes in computer science",
+  "all_venues": [
+   "Lecture notes in computer science"
+  ],
+  "doi": "https://doi.org/10.1007/978-981-96-0805-8_11",
+  "cited": 165,
+  "oa_url": null,
+  "abstract": "",
+  "id": "https://openalex.org/W4405094051"
+ },
+ {
+  "title": "Accuracy vs Efficiency: Benchmarking Graph Neural Networks on edge GPU hardware",
+  "year": 2026,
+  "type": "article",
+  "venue": "Journal of Computational Science",
+  "all_venues": [
+   "Journal of Computational Science"
+  ],
+  "doi": "https://doi.org/10.1016/j.jocs.2026.102990",
+  "cited": 2,
+  "oa_url": "https://doi.org/10.1016/j.jocs.2026.102990",
+  "abstract": "Graph Neural Networks (GNNs) are being increasingly explored in biomedical analysis, recommender systems, and scientific computing. Their deployment at the edge is attractive for latency, privacy, and bandwidth considerations, yet their behavior on resource-constrained hardware remains underexplored, especially regarding a systems and energy-efficiency perspective. To determine whether the benefits of reduced precision generalize across hardware platforms, workloads, and operating conditions, in this work, we compare single-precision floating point (FP32) and half-precision floating point (FP16) execution using five representative GNN architectures, namely GCN, GAT, GraphSAGE, GIN, and GraphGPS, on six graph datasets spanning node- and graph-level tasks. Experiments are performed on three NVIDIA Jetson power modes (15 W, 30 W, and 60 W) and on a desktop-class x86 system, while varying batch size and random seed. Efficiency is evaluated in terms of latency, throughput, energy consumption, energy per inference, and GPU memory usage, as well as predictive performance. The results show that reduced precision does not always act as an accelerator for edge GNN deployment. FP16 shows its clearest advantages during inference, particularly for selected compute-intensive configurations, whereas its effect on training energy and throughput remains mixed under constrained Jetson power modes. Dataset scale and workload structure further modulate these effects, however this interaction req",
+  "id": "https://openalex.org/W7171795412"
+ },
+ {
+  "title": "Edge AI for speech-based Alzheimer\u2019s disease detection: A cross-platform hardware\u2013software co-design using speech biomarkers",
+  "year": 2026,
+  "type": "article",
+  "venue": "Biomedical Engineering Advances",
+  "all_venues": [
+   "Biomedical Engineering Advances",
+   "DOAJ (DOAJ: Directory of Open Access Journals)"
+  ],
+  "doi": "https://doi.org/10.1016/j.bea.2026.100241",
+  "cited": 0,
+  "oa_url": "https://www.sciencedirect.com/science/article/pii/S2667099226000356/pdf",
+  "abstract": "Alzheimer\u2019s disease affects more than 35 million people worldwide, and conventional diagnosis via neuroimaging or invasive biomarkers limits early detection at scale. Speech carries acoustic and prosodic markers of cognitive decline, offering a language-independent, non-invasive alternative. The selected prior software-only studies summarized in Table 1 report accuracies of 64.58%\u201382.2%, but none demonstrate edge deployment or quantify system-level energy and latency. This paper presents an edge AI system for speech-based Alzheimer\u2019s detection, focusing on hardware\u2013software co-design, INT8 quantization, and cross-platform evaluation rather than clinical validation. The previously developed hybrid representation combining acoustic descriptors with YAMNet embeddings achieved 89.0% accuracy on a separate 70/30 software-development split. Since the complete hybrid model is not directly deployable on both target platforms under a common hardware pipeline, a lightweight CNN on log-Mel spectrograms achieves 87.5% accuracy (28/32) on CPU FP32. When quantized to INT8, the same lightweight CNN is deployed on the Xilinx Kria KV260 FPGA and NVIDIA Jetson AGX Orin under matched preprocessing and evaluation conditions. To the best of the authors\u2019 knowledge, this is the first matched FPGA\u2013embedded-GPU deployment comparison reported for speech-based AD detection. The FPGA achieves 84.4% accuracy (27/32), matching the aggregate accuracy of the INT8 CPU baseline, with 0.876 ms application-leve",
+  "id": "https://openalex.org/W7242277347"
+ },
+ {
+  "title": "Caveline Detection at the Edge for Autonomous Underwater Cave Exploration and Mapping",
+  "year": 2023,
+  "type": "conference-paper",
+  "venue": "International Conference on Machine Learning and Applications",
+  "all_venues": [
+   "International Conference on Machine Learning and Applications"
+  ],
+  "doi": "https://doi.org/10.1109/icmla58977.2023.00210",
+  "cited": 7,
+  "oa_url": null,
+  "abstract": "This paper explores the problem of deploying machine learning (ML)-based object detection and segmentation models on edge platforms to enable realtime caveline detection for Autonomous Underwater Vehicles (AUVs) used for under-water cave exploration and mapping. We specifically investigate three ML models, i.e., U-Net, Vision Transformer (ViT), and YOLOv8, deployed on three edge platforms: Raspberry Pi-4, Intel Neural Compute Stick 2 (NCS2), and NVIDIA Jetson Nano. The experimental results unveil clear tradeoffs between model accuracy, processing speed, and energy consumption. The most accurate model has shown to be U-Net with an 85.53 F1-score and 85.38 Intersection Over Union (IoU) value. Meanwhile, the highest inference speed and lowest energy consumption are achieved by the YOLOv8 model deployed on Jetson Nano operating in the high-power and low-power modes, respectively. The comprehensive quantitative analyses and comparative results provided in the paper highlight important nuances that can guide the deployment of caveline detection systems on underwater robots for ensuring safe and reliable AUV navigation during underwater cave exploration and mapping missions.",
+  "id": "https://openalex.org/W4392945509"
+ },
+ {
+  "title": "Benchmarking YOLOv8\u2013YOLOv12 for Real-Time Object Detection on Single-Board Computers",
+  "year": 2026,
+  "type": "article",
+  "venue": "Machine Learning and Knowledge Extraction",
+  "all_venues": [
+   "DOAJ (DOAJ: Directory of Open Access Journals)",
+   "Machine Learning and Knowledge Extraction",
+   "Preprints.org"
+  ],
+  "doi": "https://doi.org/10.3390/make8070204",
+  "cited": 17,
+  "oa_url": "https://www.mdpi.com/2504-4990/8/7/204/pdf?version=1783924413",
+  "abstract": "The YOLO (You Only Look Once) object detection models have undergone rapid evolution, with each version introducing architectural enhancements aiming to improve speed, accuracy, and deployment. Simultaneously, single-board computers (SBCs) have advanced to support increasingly complex AI models in edge environments. This study presents a comprehensive benchmarking of YOLO versions 8 through 12 across a range of SBCs, including Raspberry Pi4/5, NVIDIA Jetson Nano, Jetson Orin, and LattePanda, under different power modes. Key performance metrics, including inference speed (FPS), detection accuracy (mAP), RAM usage, and computational complexity (FLOPs), are evaluated. These findings offer practical insights for developers and researchers to select optimal YOLO variants and SBC configurations for real-time edge deployment.",
+  "id": "https://openalex.org/W7168152607"
+ },
+ {
+  "title": "Twill: Scheduling Compound AI Systems on Heterogeneous Mobile Edge Platforms",
+  "year": 2025,
+  "type": "conference-paper",
+  "venue": null,
+  "all_venues": [
+   "IRIS Politecnico di Milano",
+   "arXiv"
+  ],
+  "doi": "https://doi.org/10.1109/iccad66269.2025.11240767",
+  "cited": 4,
+  "oa_url": "https://arxiv.org/pdf/2507.00491",
+  "abstract": "Compound AI (cAI) systems chain multiple AI models to solve complex problems. cAI systems are typically composed of deep neural networks (DNNs), transformers, and large language models (LLMs), exhibiting a high degree of computational diversity and dynamic workload variation. Deploying cAI services on mobile edge platforms poses a significant challenge in scheduling concurrent DNN-transformer inference tasks, which arrive dynamically in an unknown sequence. Existing mobile edge AI inference strategies manage multi-DNN or transformer-only workloads, relying on design-time profiling, and cannot handle concurrent inference of DNNs and transformers required by cAI systems. In this work, we address the challenge of scheduling cAI systems on heterogeneous mobile edge platforms. We present Twill, a run-time framework to handle concurrent inference requests of cAI workloads through task affinity-aware cluster mapping and migration, priority-aware task freezing/unfreezing, and Dynamic Voltage/Frequency Scaling (DVFS), while minimizing inference latency within power budgets. We implement and deploy our Twill framework on the Nvidia Jetson Orin NX platform. We evaluate Twill against state-of-the-art edge AI inference techniques over contemporary DNNs and LLMs, reducing inference latency by 54% on average, while honoring power budgets.",
+  "id": "https://openalex.org/W4416429533"
+ },
+ {
+  "title": "VLA-ULAP: Interleaving Cloud VLA Calls with Ultra-Lightweight Local Action Prediction at the Edge",
+  "year": 2026,
+  "type": "preprint",
+  "venue": "arXiv",
+  "all_venues": [
+   "arXiv"
+  ],
+  "doi": "https://doi.org/10.48550/arxiv.2609.18663",
+  "cited": 5,
+  "oa_url": "https://arxiv.org/pdf/2609.18663",
+  "abstract": "Billion-parameter vision-language-action (VLA) policies run either onboard, consuming substantial power, or on remote servers, adding communication latency. To address these drawbacks and better balance latency and onboard energy consumption, we propose VLA-ULAP. It partitions inference across decision times, interleaving remote VLA calls with predictions from an Ultra-Lightweight Local Action Predictor (ULAP). A single ULAP has $\\sim$7.4M parameters including the frozen vision encoder. It combines current views, proprioception, and executed action history to predict chunks in one pass. Trained independently, it requires no VLA hidden states, online verification, or server round trips. On Jetson Orin Nano, ULAP takes 20.7 ms and 0.122 J of idle-subtracted energy per inference, versus 289.3 ms and 40.46 J for GR00T on RTX A6000. Across four simulated base-policy/benchmark pairs, VLA-ULAP removes 45.3-77.3% of VLA calls while retaining 95.0-98.5% of baseline success rates at selected operating points. On VLA-JEPA, VLA-ULAP also surpasses local acceleration alternatives, using an estimated 49.4% less inference time and 51.5% less GPU energy per successful episode than ACT, and 77.5% less time and 80.7% less energy than SP-VLA at higher success rates. In physical SO-101 trials, it similarly removes 70.3-71.9% of VLA calls without observed success-rate loss at seen or held-out placements. Measured device costs imply 64.6-66.4% less inference time and 70.1-71.7% less idle-subtracte",
+  "id": "https://openalex.org/W7213494763"
+ },
+ {
+  "title": "Hardware-Aware Acceleration of Open-Vocabulary Multi-Object Navigation on Edge GPUs",
+  "year": 2026,
+  "type": "article",
+  "venue": "Electronics",
+  "all_venues": [
+   "Electronics"
+  ],
+  "doi": "https://doi.org/10.3390/electronics15184127",
+  "cited": 0,
+  "oa_url": "https://doi.org/10.3390/electronics15184127",
+  "abstract": "Persistent open-vocabulary navigation enables robots to search for sequential language-specified objects using reusable visual semantic evidence. On edge GPUs, the pipeline is constrained by foundation-model inference, semantic projection, persistent map movement, frontier processing, and repeated target detection. Using OneMap as a controlled reference, we reorganize this workload through compiled mixed-precision perception, direct-to-map confidence-weighted feature aggregation, accelerator-resident semantic maps, compiled navigation operations, and language-conditioned detector scheduling. The resulting dataflow removes the dense image resolution feature intermediate and schedules target confirmation detection from current-view target similarity. On the complete Habitat-Matterport 3D benchmarks, our implementation retains 92.6% and 96.1% of the reproduced OneMap single- and multi-object success rates. Across 36 paired hardware-in-the-loop comparisons on a Jetson AGX Orin at four power modes, it achieves geometric mean speedups of 4.64\u00d7 for on-device computation and 3.55\u00d7 for the complete episode duration. It also reduces peak system random access memory (RAM) by 51.21% and a summed board-rail energy proxy by 75.32% on average while preserving every paired outcome. These results establish the coordinated dataflow and current-view target-conditioned execution as effective mechanisms for efficient persistent foundation-model navigation on power-constrained edge robots.",
+  "id": "https://openalex.org/W7212238387"
+ },
+ {
+  "title": "TetraRL: A Self-Adaptive Runtime for On-Device Deep Reinforcement Learning Systems",
+  "year": 2026,
+  "type": "preprint",
+  "venue": "arXiv",
+  "all_venues": [
+   "arXiv"
+  ],
+  "doi": "https://doi.org/10.48550/arxiv.2606.13891",
+  "cited": 1,
+  "oa_url": "https://arxiv.org/pdf/2606.13891",
+  "abstract": "Autonomous robotic systems, including autonomous vehicles, drones, and mobile robots, increasingly rely on on-device Deep Reinforcement Learning (DRL) to adapt to dynamic environments. Unlike cloud-based solutions, embedded DRL must perform training and inference directly on resource-constrained hardware while maintaining timely decision-making. This creates a fundamental challenge: balancing four tightly coupled objectives, real-time performance, task reward, memory utilization, and energy consumption. Optimizing these objectives independently often leads to suboptimal behavior, while conventional multi-objective methods may violate resource constraints and compromise reliability. This paper presents TetraRL, a self-adaptive runtime framework for tetra-objective on-device DRL. TetraRL formulates embedded DRL as a unified optimization problem over real-time, reward, RAM, and reserve (energy) objectives, and employs a preference-conditioned reinforcement learning controller to dynamically navigate the resulting trade-off space. The framework integrates a unified resource-management abstraction, hardware-aware DVFS control, and a runtime Override Layer for robust constraint enforcement. We implement TetraRL on NVIDIA Jetson AGX Orin and Orin Nano platforms and evaluate it across diverse DRL environments. Results show that TetraRL effectively balances all four objectives, achieves competitive trade-offs under varying runtime preferences, and incurs negligible overhead. Moreover,",
+  "id": "https://openalex.org/W7164811637"
+ },
+ {
+  "title": "Advancing multi-class object detection from LEO/VLEO: model evaluation and onboard deployment tailored for a 16U CubeSat",
+  "year": 2026,
+  "type": "article",
+  "venue": "CEAS Space Journal",
+  "all_venues": [
+   "CEAS Space Journal",
+   "DiVA (Lule\u00e5 University of Technology)",
+   "OPUS Publication Server of the University of Stuttgart (University of Stuttgart)",
+   "Research Square",
+   "Universit\u00e4tsbibliothek Stuttgart"
+  ],
+  "doi": "https://doi.org/10.1007/s12567-025-00697-6",
+  "cited": 3,
+  "oa_url": "https://link.springer.com/content/pdf/10.1007/s12567-025-00697-6.pdf",
+  "abstract": "On-board AI-based image recognition for Very Low Earth Orbit (VLEO) and Low Earth Orbit (LEO) missions is crucial for enabling timely Earth Observation while minimizing data transmission. This paper presents a proof-of-concept study for autonomous object detection, including the creation of a novel EO dataset and deployment on a 16U CubeSat's target hardware. The custom IceBrain-EO dataset contains 25,675 images across 12 classes. In this study, two models were benchmarked, with the fine-tuned YOLOv11m model achieving a mean Average Precision (mAP@.50) of 0.843. On the target NVIDIA Jetson Orin Nano edge device, this model demonstrated real-time performance, achieving an inference speed of 11.94 FPS on 640 \u00d7 640 images while consuming just 2.6W in its 15W power mode. These results validate the feasibility of autonomous payload operations and demonstrate a viable pathway for significantly reducing data downlink for future EO missions.",
+  "id": "https://openalex.org/W4410417328"
+ },
+ {
+  "title": "Optimizing Survivor Detection Models on Thermal Imagery for UAV-Assisted Search and Rescue",
+  "year": 2026,
+  "type": "conference-paper",
+  "venue": "International Congress on Human-Computer Interaction, Optimization and Robotic Applications (ICHORA)",
+  "all_venues": [
+   "Hacettepe University - AVESIS",
+   "International Congress on Human-Computer Interaction, Optimization and Robotic Applications (ICHORA)"
+  ],
+  "doi": "https://doi.org/10.1109/ichora69329.2026.11537125",
+  "cited": 1,
+  "oa_url": null,
+  "abstract": "This study presents a systematic hardware-aware optimization and deployment analysis of deep neural networks for human detection in disaster areas using thermal imaging in Search and Rescue (SAR) operations. The study specifically targets real-time inference on AI-mounted UAVs, particularly the NVIDIA Jetson Orin Nano. Various state-of-the-art object detection architectures are evaluated, including YOLO models (YOLO v5-v11, v26) and transformer-based detectors (RT-DETR, RFDETR). In 278 experimental configurations, combinations of post-training quantization (FP16/INT8 via TensorRT), unstructured pruning $(30-85 \\%$ sparsity), power mode scaling $(7 ~\\mathrm{W}-25 ~\\mathrm{W})$ and input resolution reduction (160-512 px) were applied. Models are trained and validated on the WiSARD wilderness thermal UAV dataset to reflect realistic SAR deployment conditions. The contributions of the project are overall comparative analysis of detection methods and a scalable/optimized deep learning framework capable of real-time survivor detection from thermal images on edge AI devices.",
+  "id": "https://openalex.org/W7163336125"
+ }
+]

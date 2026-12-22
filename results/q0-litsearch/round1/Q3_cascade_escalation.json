@@ -1,0 +1,730 @@
+[
+ {
+  "title": "Early-exit deep neural networks for distorted images: providing an efficient edge offloading",
+  "year": 2021,
+  "type": "conference-paper",
+  "venue": "Globecom",
+  "all_venues": [
+   "Globecom",
+   "arXiv"
+  ],
+  "doi": "https://doi.org/10.1109/globecom46510.2021.9685469",
+  "cited": 29,
+  "oa_url": "https://arxiv.org/pdf/2108.09343",
+  "abstract": "Edge offloading for deep neural networks (DNNs) can be adaptive to the input's complexity by using early-exit DNNs. These DNNs have side branches throughout their architecture, allowing the inference to end earlier in the edge. The branches estimate the accuracy for a given input. If this estimated accuracy reaches a threshold, the inference ends on the edge. Otherwise, the edge offloads the inference to the cloud to process the remaining DNN layers. However, DNNs for image classification deals with distorted images, which negatively impact the branches' estimated accuracy. Consequently, the edge offloads more inferences to the cloud. This work introduces expert side branches trained on a particular distortion type to improve robustness against image distortion. The edge detects the distortion type and selects appropriate expert branches to perform the inference. This approach increases the estimated accuracy on the edge, improving the offloading decisions. We validate our proposal in a realistic scenario, in which the edge offloads DNN inference to Amazon EC2 instances.",
+  "id": "https://openalex.org/W3195052657"
+ },
+ {
+  "title": "Uncertainty-Aware Collaborative Task Offloading in Mobile Edge Computing",
+  "year": 2026,
+  "type": "article",
+  "venue": "IEEE Transactions on Computers",
+  "all_venues": [
+   "IEEE Transactions on Computers"
+  ],
+  "doi": "https://doi.org/10.1109/tc.2026.3758633",
+  "cited": 0,
+  "oa_url": null,
+  "abstract": "Mobile Edge Computing (MEC) enables latency-sensitive and computation-intensive applications by offloading tasks to network edge servers. However, existing deterministic offloading strategies that optimize latency and energy consumption may generate highly predictable decision patterns, exposing users\u2019 offloading behaviors to offloading-behavior-based user identification threats. To address this issue, we propose a privacy-aware multi-objective optimization framework for MEC task offloading. Specifically, we model a dynamic MEC system with adaptive resource allocation, introduce Uncertainty Decision Entropy (UDE) to quantify the uncertainty of offloading decisions, and jointly optimize latency, energy consumption, and decision uncertainty through a Dual-Agent Policy Optimization (DAPO) algorithm. The proposed DAPO framework integrates an exploratory agent to search for optimal performance\u2013privacy trade-offs and a stable agent to ensure reliable policy training. Experimental results demonstrate that our approach reduces latency by 16.9% and energy consumption by 52.1% compared with conventional deep reinforcement learning methods, while significantly improving the unpredictability of offloading behaviors and maintaining training stability.",
+  "id": "https://openalex.org/W7240251368"
+ },
+ {
+  "title": "Joint Accuracy and Latency Uncertainty-Aware Offloading for Edge Video Analytics",
+  "year": 2026,
+  "type": "article",
+  "venue": "IEEE Transactions on Cloud Computing",
+  "all_venues": [
+   "IEEE Transactions on Cloud Computing"
+  ],
+  "doi": "https://doi.org/10.1109/tcc.2026.3745559",
+  "cited": 0,
+  "oa_url": null,
+  "abstract": "Edge-end collaborative architectures equipped with neural processing units (NPUs) provide an effective paradigm for real-time video analytics, where the end device performs low-latency NPU inference and selectively offloads frames to an edge server for accuracy enhancement. However, excessive offloading may violate latency service-level objectives (SLOs), whereas overly conservative offloading may sacrifice potential accuracy gains. Balancing this trade-off under joint accuracy and latency uncertainties is a key challenge. Unlike prior approaches that assume fixed edge latency or rely on heuristics, we pro pose a joint accuracy and latency uncertainty-aware offloading framework to maximize the expected long-term average accuracy gain under latency SLOs. We experimentally verify that frame level inference accuracy exhibits a Markov property under the same deep neural network (DNN). By jointly characterizing accuracy and latency uncertainties, we formulate the online offloading problem as a finite Markov decision process (MDP). We theoretically prove that the MDP is unichain and that its induced Markov chains are aperiodic, ensuring the convergence of relative value iteration (RVI). We then apply RVI to obtain an optimal stationary offloading strategy under the undiscounted average-reward criterion. Extensive experiments on real-world video workloads demonstrate that our approach outperforms state-of-the-art strategies and remains robust under edge service rate mismatches.",
+  "id": "https://openalex.org/W7223130521"
+ },
+ {
+  "title": "Uncertainty-aware Task Offloading for Multi-vehicle Perception Fusion over Vehicular Edge Computing",
+  "year": 2023,
+  "type": "article",
+  "venue": "IEEE Transactions on Vehicular Technology",
+  "all_venues": [
+   "IEEE Transactions on Vehicular Technology"
+  ],
+  "doi": "https://doi.org/10.1109/tvt.2023.3284369",
+  "cited": 30,
+  "oa_url": null,
+  "abstract": "Multi-vehicle perception fusion is an emerging advanced vehicular application providing Vehicle Users (VUs) with comprehensive driving assistance. This involves each VU's individual vehicular perception tasks and additional fusion tasks at the end. However, performing these perception fusion applications on some VUs may not be feasible due to the applications' high computing complexity. Vehicular Edge Computing (VEC) server, which is collocated with a Road-side Unit, together with VUs' Vehicular Local Computing (VLC) units can be used to support these perception fusion applications through task offloading. Achieving this edge-collaborated perception fusion with task offloading involves multiple challenges: (i) frequently varying uplink channel conditions, (ii) sequential and parallel task dependencies, and (iii) uncertain task composition induced by unknown object detection outputs in the dynamic driving environment. In this paper, a real-time mechanism is proposed to minimize the end-to-end delay of an edge-collaborated multi-vehicle perception fusion application by addressing these challenges. Based on the real-time channel conditions, VEC and VLC server capacities, and number of detected objects, this algorithm jointly determines the bandwidth allocation, task partitioning, offloading, and execution scheduling for all the involved tasks of the multi-vehicle perception fusion application. Numerical results show that the proposed approach can significantly reduce the end-to-",
+  "id": "https://openalex.org/W4379874879"
+ },
+ {
+  "title": "Distributional Reinforcement Learning for task offloading, resource allocation and early exit selection at the edge",
+  "year": 2026,
+  "type": "article",
+  "venue": "Computer Networks",
+  "all_venues": [
+   "Archivio Istituzionale della Ricerca - Universit\u00e0 degli Studi dell Aquila",
+   "Computer Networks",
+   "PORTO@Iris",
+   "TechRxiv"
+  ],
+  "doi": "https://doi.org/10.1016/j.comnet.2026.112652",
+  "cited": 0,
+  "oa_url": "https://doi.org/10.1016/j.comnet.2026.112652",
+  "abstract": "Early Exiting (EE) is an emerging paradigm in deep learning that equips Deep Neural Networks (DNNs) with intermediate classifiers, enabling a trade-off between inference accuracy and latency. In this work, we investigate the integration of EE mechanisms into edge computing architectures, focusing on a representative use case involving task execution in resource-constrained computing and communications environments for connected and automated vehicles (CAVs). We develop a detailed system model that captures the complex interplay among time-varying system components, including wireless channel coherence and the dynamic availability of computational and communication resources. Building on this model, we formulate a joint optimization problem encompassing task offloading, resource allocation, and early exit selection. We demonstrate how EE enhances system adaptability under stringent constraints, such as limited bandwidth, computing capacity, or delay requirements. To tackle the complexity of the proposed optimization, we adopt a novel solution approach based on the distributional Soft Actor-Critic (SAC) Deep Reinforcement Learning (DRL) algorithm, which quantifies the uncertainty of the learned policy. Simulation results confirm that integrating EE with edge computing significantly improves the trade-off between inference accuracy and latency, achieving up to 212% improvement in the average task completion ratio compared to edge computing systems without EE, under the considere",
+  "id": "https://openalex.org/W7201878956"
+ },
+ {
+  "title": "Collaborative Inference for Large Models with Task Offloading and Early Exiting",
+  "year": 2024,
+  "type": "preprint",
+  "venue": "arXiv",
+  "all_venues": [
+   "arXiv"
+  ],
+  "doi": "https://doi.org/10.48550/arxiv.2412.08284",
+  "cited": 2,
+  "oa_url": "https://arxiv.org/pdf/2412.08284",
+  "abstract": "In 5G smart cities, edge computing is employed to provide nearby computing services for end devices, and the large-scale models (e.g., GPT and LLaMA) can be deployed at the network edge to boost the service quality. However, due to the constraints of memory size and computing capacity, it is difficult to run these large-scale models on a single edge node. To meet the resource constraints, a large-scale model can be partitioned into multiple sub-models and deployed across multiple edge nodes. Then tasks are offloaded to the edge nodes for collaborative inference. Additionally, we incorporate the early exit mechanism to further accelerate inference. However, the heterogeneous system and dynamic environment will significantly affect the inference efficiency. To address these challenges, we theoretically analyze the coupled relationship between task offloading strategy and confidence thresholds, and develop a distributed algorithm, termed DTO-EE, based on the coupled relationship and convex optimization. DTO-EE enables each edge node to jointly optimize its offloading strategy and the confidence threshold, so as to achieve a promising trade-off between response delay and inference accuracy. The experimental results show that DTO-EE can reduce the average response delay by 21%-41% and improve the inference accuracy by 1%-4%, compared to the baselines.",
+  "id": "https://openalex.org/W4405301319"
+ },
+ {
+  "title": "Privacy-Preserving Edge Intelligence for Speaker Verification via Uncertainty-Aware Adaptive Feature Offloading",
+  "year": 2026,
+  "type": "article",
+  "venue": "Computers, Materials & Continua",
+  "all_venues": [
+   "Computers, Materials & Continua"
+  ],
+  "doi": "https://doi.org/10.32604/cmc.2026.088561",
+  "cited": 0,
+  "oa_url": "https://www.techscience.com/cmc/online/detail/28199/pdf",
+  "abstract": "Speaker verification on phones, wearables, and voice-enabled Internet-of-Things gateways must balance local privacy with reliable decisions under adverse audio. Existing privacy-preserving verification schemes generally protect a fixed representation, whereas edge-offloading policies usually adapt computation without attaching an explicit feature-disclosure budget; neither line alone coordinates trial uncertainty, communication state, and privacy expenditure. This paper presents privacy-preserving uncertainty-aware adaptive feature offloading (P-UAFO), an edge-intelligence framework that keeps raw audio local and transmits only clipped, projected, quantized, and Gaussian-perturbed intermediate features when their expected benefit justifies resource cost. Its online pipeline first estimates decision uncertainty and resource state, filters infeasible actions, selects local, low-tier, or high-tier processing, and fuses the returned score only when cloud evidence is sufficiently reliable. We establish a feature-level differential-privacy guarantee, an uncertainty threshold for offloading, a variance-optimal fusion rule, and a bounded-regret result under prediction error. The evaluation uses reproducible controlled events covering clean/noisy conditions, 0.4\u201312 Mb/s uplinks, 20\u201390 ms round-trip delay, and perturbed resource predictions. The results validate the controller logic and its practical ability to avoid unnecessary feature transmission; they do not constitute a public-cor",
+  "id": "https://openalex.org/W7211885115"
+ },
+ {
+  "title": "Decision Early-Exit: An Efficient Approach to Hasten Offloading in BranchyNets",
+  "year": 2022,
+  "type": "conference-paper",
+  "venue": "IEEE Latin-American Conference on Communications",
+  "all_venues": [
+   "IEEE Latin-American Conference on Communications"
+  ],
+  "doi": "https://doi.org/10.1109/latincom56090.2022.10000430",
+  "cited": 2,
+  "oa_url": null,
+  "abstract": "Many works study partitioning and early exits in Deep Neural Networks (DNNs) to improve the inference time. Early exits allow the inference of samples in advance, based on the fact that some features are learned at DNNs\u2019 initial layers. However, usage of early exits can slightly decrease performance. Partitioning enables the shallowest part of the model to reside at the edge while the deeper layers reside in the cloud. Deciding whether samples must be sent to the cloud at each early exit is time consuming, increasing the total inference time. Hence, reducing this time while maintaining the model performance is currently an open challenge. In this paper, we propose a Decision Early Exit (DEEx), implemented at the first early exit, aiming to reduce the total inference time by skipping unnecessary evaluations at early exits, which may not able to improve the model\u2019s performance. To this end, the DEEx compares a predefined decision threshold with the prediction confidence level for each sample and decides whether the sample must be offloaded. We assess DEEx through a comparative analysis that investigates the influence of different values for the decision threshold on the inference time. Our results show that there is a cost benefit between the inference time and the threshold. Using DEEx in a simulated BranchyNet, we can reduce the inference time by around 20% while maintaining the same accuracy achieved when the samples are offloaded.",
+  "id": "https://openalex.org/W4313526199"
+ },
+ {
+  "title": "Offloading-driven Calibration Optimization for Early-Exit Deep Neural Networks",
+  "year": 2026,
+  "type": "preprint",
+  "venue": "SSRN Electronic Journal",
+  "all_venues": [
+   "SSRN Electronic Journal"
+  ],
+  "doi": "https://doi.org/10.2139/ssrn.7091044",
+  "cited": 0,
+  "oa_url": "https://doi.org/10.2139/ssrn.7091044",
+  "abstract": "",
+  "id": "https://openalex.org/W7167822621"
+ },
+ {
+  "title": "PLUTO: Platooning through Uncertainty-aware Task Offloading",
+  "year": 2026,
+  "type": "article",
+  "venue": "Future Generation Computer Systems",
+  "all_venues": [
+   "Future Generation Computer Systems",
+   "SSRN Electronic Journal"
+  ],
+  "doi": "https://doi.org/10.1016/j.future.2026.108613",
+  "cited": 0,
+  "oa_url": "https://doi.org/10.2139/ssrn.5335272",
+  "abstract": "",
+  "id": "https://openalex.org/W4411854794"
+ },
+ {
+  "title": "Early-Exit Meets Model-Distributed Inference at Edge Networks",
+  "year": 2024,
+  "type": "conference-paper",
+  "venue": "IEEE International Symposium on Local and Metropolitan Area Networks (LANMAN)",
+  "all_venues": [
+   "IEEE International Symposium on Local and Metropolitan Area Networks (LANMAN)",
+   "arXiv"
+  ],
+  "doi": "https://doi.org/10.1109/lanman61958.2024.10621887",
+  "cited": 13,
+  "oa_url": "https://arxiv.org/pdf/2408.05247",
+  "abstract": "Distributed inference techniques can be broadly classified into data-distributed and model-distributed schemes. In data-distributed inference (DDI), each worker carries the entire deep neural network (DNN) model but processes only a subset of the data. However, feeding the data to workers results in high communication costs, especially when the data is large. An emerging paradigm is model-distributed inference (MDI), where each worker carries only a subset of DNN layers. In MDI, a source device that has data processes a few layers of DNN and sends the output to a neighboring device, i.e., offloads the rest of the layers. This process ends when all layers are processed in a distributed manner. In this paper, we investigate the design and development of MDI with early-exit, which advocates that there is no need to process all the layers of a model for some data to reach the desired accuracy, i.e., we can exit the model without processing all the layers if target accuracy is reached. We design a framework MDI-Exit that adaptively determines early-exit and offloading policies as well as data admission at the source. Experimental results on a real-life testbed of NVIDIA Nano edge devices show that MDI-Exit processes more data when accuracy is fixed and results in higher accuracy for the fixed data rate.",
+  "id": "https://openalex.org/W4401538101"
+ },
+ {
+  "title": "DNN Inference Acceleration with Partitioning and Early Exiting in Edge Computing",
+  "year": 2021,
+  "type": "conference-paper",
+  "venue": "Lecture notes in computer science",
+  "all_venues": [
+   "Lecture notes in computer science"
+  ],
+  "doi": "https://doi.org/10.1007/978-3-030-85928-2_37",
+  "cited": 10,
+  "oa_url": null,
+  "abstract": "",
+  "id": "https://openalex.org/W3198042046"
+ },
+ {
+  "title": "Uncertainty-Aware Constrained DDPG for Joint Trajectory Control and Computation Offloading in AUV-Assisted Underwater Mobile Edge Computing",
+  "year": 2026,
+  "type": "conference-paper",
+  "venue": "IEEE International Conference on Electronic Technology, Communication and Information (ICETCI)",
+  "all_venues": [
+   "IEEE International Conference on Electronic Technology, Communication and Information (ICETCI)"
+  ],
+  "doi": "https://doi.org/10.1109/icetci68937.2026.11610799",
+  "cited": 0,
+  "oa_url": null,
+  "abstract": "Underwater mobile edge computing (UMEC) aims to provide low-latency, low-energy task processing for marine sensor nodes by pushing computing capability to autonomous underwater vehicles (AUVs). Existing deep deterministic policy gradient (DDPG) approaches suffer from two limitations under acoustic channel volatility and tight energy budgets: systematic value over-estimation due to singlecritic bootstrapping, and the absence of any explicit feasibility guarantee when delay and energy are merged into a single scalar reward. This paper proposes an Uncertainty-Aware Constrained DDPG (UAC-DDPG) method that introduces twin reward critics whose disagreement serves as an epistemicuncertainty penalty, twin cost critics with target maximization yielding a pessimistic cumulative cost, and an exponential-moving-average smoothed Lagrangian update with asymmetric positive/negative scaling. To handle strict-budget regimes, a moderate-to-strict two-stage training scheme is further introduced. Multi-seed experiments on a multi-cluster AUVassisted UMEC scenario show that under a strict energy budget the two-stage UAC-DDPG-Strict reaches a constraint cost of 0.0004 and a step-wise feasible ratio of 0.999 while maintaining a reward of \u22125.1020, attaining the best Lagrangian comprehensive score of \u22125.1024 and substantially outperforming DDPG, TD3-DDPG and AC baselines.",
+  "id": "https://openalex.org/W7170065888"
+ },
+ {
+  "title": "IoT-Edge Splitting With Pruned Early-Exit CNNs for Adaptive Inference",
+  "year": 2025,
+  "type": "article",
+  "venue": "IEEE Transactions on Very Large Scale Integration (VLSI) Systems",
+  "all_venues": [
+   "IEEE Transactions on Very Large Scale Integration (VLSI) Systems"
+  ],
+  "doi": "https://doi.org/10.1109/tvlsi.2025.3543445",
+  "cited": 12,
+  "oa_url": null,
+  "abstract": "Deep neural networks (DNNs) are driving the Internet of Things (IoT) revolution. To manage latency and privacy concerns in this domain, IoT devices may offload partial or full DNN processing to nearby edge servers rather than relying only on the cloud. In this scenario, while field-programmable gate arrays (FPGAs) are efficient and provide flexibility for these resource-constrained IoT and edge devices, runtime optimizations like pruning and early exit can deliver further improvements. However, they need to be applied with careful design, since offloading and split computing may require constant synchronization of such dynamic DNN models. With that in mind, this article introduces a framework that automatically constructs inference platforms combining pruning and early exit with FPGA-based offloading. It addresses the latency-power-accuracy tradeoff, adapting inference to the unpredictable conditions of IoT-edge environments. Using convolutional neural networks (CNNs) as a case study, it achieves a reduction of up to $1.6\\times $ in latency and a $3.9\\times $ improvement in power efficiency, with minimal accuracy loss.",
+  "id": "https://openalex.org/W4408144859"
+ },
+ {
+  "title": "Real-World Modeling of Computation Offloading for Neural Networks with Early Exits and Splits",
+  "year": 2026,
+  "type": "conference-paper",
+  "venue": "IEEE Vehicular Technology Conference",
+  "all_venues": [
+   "IEEE Vehicular Technology Conference",
+   "arXiv"
+  ],
+  "doi": "https://doi.org/10.1109/vtc2026-spring68026.2026.11757250",
+  "cited": 1,
+  "oa_url": "https://arxiv.org/pdf/2505.22149",
+  "abstract": "In this paper, we target offloading of computer vision-like applications based on convolutional neural network (CNN) from moving devices, such as mobile robots or autonomous vehicles, to Multi-Access Edge Computing (MEC) servers via a mobile network. In order to reduce overall CNN inference time, we design and implement CNN with early exits and splits, allowing partial or full offloading of CNN inference. Through real-world experiments, we analyze the impact of the CNN inference offloading on the total processing delay of CNN, energy consumption, and classification accuracy in a practical road sign recognition task. The results confirm that early exits and splits for CNN offloading can significantly reduce both total processing delay and energy consumption compared to full local processing while not impairing classification accuracy. Based on the results of the real-world experiments, we derive realistic models for energy consumption and total processing delay of CNN with early exits and splits. The derived models along with our open-source implementation of the offloading provide a foundation for future optimization of the computation offloading of computer vision-like applications with practical real-world aspects taken into account.",
+  "id": "https://openalex.org/W4416047891"
+ },
+ {
+  "title": "Fault-Resilient Adaptive Offloading with Priority Buffers for Early-Exit Deep Neural Networks",
+  "year": 2025,
+  "type": "conference-paper",
+  "venue": "IEEE International Symposium on Software Reliability Engineering Workshops (ISSREW)",
+  "all_venues": [
+   "IEEE International Symposium on Software Reliability Engineering Workshops (ISSREW)"
+  ],
+  "doi": "https://doi.org/10.1109/issrew67781.2025.00074",
+  "cited": 0,
+  "oa_url": null,
+  "abstract": "Early-exit Deep Neural Networks (EE-DNNs) embed intermediate classifiers along the model architecture, enabling local inference when the confidence of an early exit surpasses a threshold. While this design reduces dependence on cloud processing, fixed thresholds are unable to adapt to performance degradation caused by transient software faults or hardware-software interaction faults. Such faults may manifest as latency spikes, processing slowdowns, or increased drop rates, especially in edge-cloud collaborative inference scenarios. This work proposes a fault-resilient adaptive offloading framework that combines multi-armed bandit (MAB) threshold selection with a priority-based input buffer. The adaptive controller responds to varying conditions, including simulated network degradation, cloud-side slowdowns, and burst overloads, by jointly optimizing the accuracy-latency trade-off and ensuring timely processing of high-priority inputs. We evaluate three buffer policies-FIFO, Strict Priority, and a Hybrid PriorityAdmission FIFO-in a simulation-based environment using MobileNetV2 with a single early exit. Results show that the hybrid policy consistently achieves higher goodput and lower drop rates under fault-injection scenarios, demonstrating the benefits of combining adaptive thresholding with priority-aware buffering for robust EE-DNN operation in fault-prone edge-cloud systems.",
+  "id": "https://openalex.org/W4416873749"
+ },
+ {
+  "title": "Uncertainty-Aware Reinforcement Learning for Hierarchical Viewport Prediction Under Offloading Constraints",
+  "year": 2026,
+  "type": "article",
+  "venue": "Arabian Journal for Science and Engineering",
+  "all_venues": [
+   "Arabian Journal for Science and Engineering"
+  ],
+  "doi": "https://doi.org/10.1007/s13369-026-11607-1",
+  "cited": 0,
+  "oa_url": null,
+  "abstract": "",
+  "id": "https://openalex.org/W7204568730"
+ },
+ {
+  "title": "Early exit deep neural networks for distorted images on edge environments",
+  "year": 2024,
+  "type": "article",
+  "venue": "ITU Journal on Future and Evolving Technologies",
+  "all_venues": [
+   "ITU Journal on Future and Evolving Technologies"
+  ],
+  "doi": "https://doi.org/10.52953/fohp3741",
+  "cited": 0,
+  "oa_url": "https://www.itu.int/dms_pub/itu-s/opb/jnl/S-JNL-VOL5.ISSUE3-2024-A25-PDF-E.pdf",
+  "abstract": "Deep Neural Networks (DNNs) are widely used for image classification but can struggle with distorted images, leading to reduced accuracy. Moreover, these applications often demand meeting a strict deadline. To this end, an alternative involves employing an adaptive offloading based on early exit NNs(EE-DNNs). EE-DNNs have branches inserted into their middle layers at the edge device. These branches provide confidence estimates. If the classification is sufficiently confident, the inference terminates at the edge device. Otherwise, the edge offloads the inference task to the cloud which runs the remaining layer. Moreover, multiple branches can compose an ensemble that collectively produces a more accurate inference. This work analyzes whether EE-DNN-based solutions can make DNN inference more robust against image distortion, while also satisfying deadline requirements in an adaptive offloading. Our results show that, in terms of accuracy, EE-DNNs and the ensemble approach are as sensitive as conventional DNNs for blurred images. However, given the edge usage, these EE-DNNs approaches can reduce the inference time, enabling them to better fulfill deadline requirements compared to conventional DNNs (i.e., with no branches).",
+  "id": "https://openalex.org/W4402414972"
+ },
+ {
+  "title": "Energy and Delay Optimized Task Offloading Framework in Edge Computing Using DDPG with Dual Critic Attention and Uncertainty-Aware Experience Replay",
+  "year": 2026,
+  "type": "article",
+  "venue": "Cybernetics and Information Technologies",
+  "all_venues": [
+   "Cybernetics and Information Technologies",
+   "DOAJ (DOAJ: Directory of Open Access Journals)"
+  ],
+  "doi": "https://doi.org/10.2478/cait-2026-0004",
+  "cited": 0,
+  "oa_url": "https://reference-global.com/download/article/10.2478/cait-2026-0004.pdf",
+  "abstract": "The increase in Internet of Things (IoT) devices has increased demand for effective and reliable task offloading strategies in edge-computing environments. These systems struggle to balance limited computational resources, varying network conditions, and complex dependencies between subtasks. To address these challenges, this article developed a task offloading framework using the Deep Deterministic Policy Gradient (DDPG) algorithm with Uncertainty-aware Prioritized Experience Replay (UPER) and Dual Critic Attention (DCA) mechanism. The task offloading issue is modeled as a Markov Decision Process (MDP), in which agents learn optimal policies to minimize delay and energy consumption while ensuring high task success rates. The UPER module enhances learning efficacy by sampling transitions with high epistemic uncertainty and temporal difference errors, allowing the DCA component to dynamically balance energy and latency objectives using dual-critic networks. The simulation results show that the proposed model outperforms existing algorithms in terms of offload success rate and minimization of average delay and energy consumption.",
+  "id": "https://openalex.org/W7139992223"
+ },
+ {
+  "title": "Replication code for: Lightweight Subspace-Pruned 3D CNN With Uncertainty-Aware Edge-Cloud Offloading for Chairside CBCT Odontogenic Lesion Recognition",
+  "year": 2026,
+  "type": "software",
+  "venue": "Zenodo (CERN European Organization for Nuclear Research)",
+  "all_venues": [
+   "Zenodo (CERN European Organization for Nuclear Research)"
+  ],
+  "doi": "https://doi.org/10.5281/zenodo.25368628",
+  "cited": 0,
+  "oa_url": "https://doi.org/10.5281/zenodo.25368628",
+  "abstract": "Overview Chairside cone-beam computed tomography (CBCT) produces volumetric scans that are too large to offload over a clinic wireless link within a few seconds and too demanding for an unpruned 3D network on an embedded edge node, while offloading intermediate features still exposes craniofacial anatomy. This paper studies split inference for odontogenic lesion recognition under these constraints. We prune a 3D residual U-Net (OCSP-Net) with a channel score that contrasts lesion and background activation subspaces and place a fixed projection at the split layer that removes a pre-estimated background subspace from the transmitted features. Projected region-of-interest features are encoded as a rank-progressive, 8-bit-quantized singular value decomposition (SVD), and an uncertainty- and bandwidth-aware controller (OCSP-VoI) decides per scan whether to answer locally, offload once, or request a second refinement round. In a retrospective evaluation on the public DOLCHID cohort (262 patients) over emulated 0.5-50 Mb/s links, OCSP-VoI transmits 0.107 MB per scan on average, completes in 1.11 s at 5 Mb/s, and achieves 82.41% lesion Dice at 65% edge FLOPs pruning--2.5 points below an unpruned nnU-Net and non-inferior to TransUNet--with 88.25% binary triage accuracy and 84.10% task completion. A learned linkage attack succeeds on 15.58% (black-box) to 24.76% (defense-aware adaptive) of cases, compared with 97.71% for lossless raw-ROI transmission. On the ToothFairy3 held-out Set C ",
+  "id": "https://openalex.org/W7252939719"
+ },
+ {
+  "title": "Uncertainty-aware multi-objective modelling and optimization framework for coupled production scheduling and computation offloading in cloud\u2013edge\u2013terminal intelligent workshops",
+  "year": 2026,
+  "type": "preprint",
+  "venue": "SSRN Electronic Journal",
+  "all_venues": [
+   "SSRN Electronic Journal"
+  ],
+  "doi": "https://doi.org/10.2139/ssrn.6949561",
+  "cited": 0,
+  "oa_url": "https://doi.org/10.2139/ssrn.6949561",
+  "abstract": "",
+  "id": "https://openalex.org/W7164884456"
+ },
+ {
+  "title": "Uncertainty-Aware Task Offloading via Federated PDNNs in Multi-Tier Fog Networks",
+  "year": 2025,
+  "type": "conference-paper",
+  "venue": "IEEE International Conference on Industrial Informatics (INDIN)",
+  "all_venues": [
+   "IEEE International Conference on Industrial Informatics (INDIN)"
+  ],
+  "doi": "https://doi.org/10.1109/indin64977.2025.11279489",
+  "cited": 1,
+  "oa_url": null,
+  "abstract": "Task offloading in multi-tier fog computing networks presents significant challenges due to dynamic resource availability, fluctuating network conditions, and the inherent uncertainty in task execution outcomes. To address these issues, we propose an uncertainty-aware task offloading framework based on Federated Probabilistic Deep Neural Networks (Fed-PDNNs). In our approach, edge devices independently train local PDNNs to estimate both the expected reward and predictive uncertainty for offloading tasks to candidate fog nodes. These models provide a principled way to quantify epistemic uncertainty and enable effective decision-making through Thompson Sampling. To enhance generalization and maintain data privacy, the PDNNs are periodically synchronized via federated learning at the fog tier, where fog nodes aggregate model updates from connected edge devices without requiring access to raw data. Our framework naturally supports decentralized control, adapts to heterogeneous environments, and balances exploration and exploitation during offloading. Extensive experiments on synthetic and real-world workloads demonstrate that Fed-PDNN significantly outperforms baseline methods in terms of task completion delay, offloading success rate, and robustness under dynamic network conditions, offering a scalable, intelligent, and privacy-preserving solution for next-generation edge-fog-cloud systems.",
+  "id": "https://openalex.org/W7118481385"
+ },
+ {
+  "title": "BranchySplit: Runtime-Adaptable Partitioning and Early Exits for Accelerated Edge Inference",
+  "year": 2026,
+  "type": "article",
+  "venue": "IEEE Access",
+  "all_venues": [
+   "DOAJ (DOAJ: Directory of Open Access Journals)",
+   "IEEE Access",
+   "Publications (Mid Sweden University)"
+  ],
+  "doi": "https://doi.org/10.1109/access.2026.3651845",
+  "cited": 0,
+  "oa_url": "https://ieeexplore.ieee.org/ielx8/6287639/11323511/11339502.pdf?arnumber=11339502",
+  "abstract": "Deploying deep neural networks (DNNs) in real-time, resource-constrained edge environments remains a significant challenge due to the increasing depth and computational demand of state-of-the-art models. While state-of-the-art split computing and early-exit architectures independently offer solutions to reduce inference latency and offloading overhead, they are rarely integrated in a unified framework. This paper introduces BranchySplit, a novel architecture that combines dynamic state-of-the-art split computing with early exit mechanisms to accelerate inference in edge-cloud systems. Our method employs a shared dynamic autoencoder to support multiple partitioning points, enabling runtime adaptability based on varying system conditions. By integrating early exit branches at intermediate layers, the model can terminate inference early when confidence is sufficient, further reducing computation and communication. Extensive experiments on Caltech-256 and Tiny-ImageNet dataset using four backbone models (VGG-16, ResNet-50, Efficientformerv2-S2, and ConvNeXT-small) show that our approach consistently outperforms the traditional split computing approaches, achieving up to 2.7x latency speed-up compared to an all-in-server solution, while maintaining comparable or even improved accuracy. In addition, our proposed dynamic compression pipeline achieves a higher speed-up compared to the pipeline in similar work, i.e. SPINN, with up to 10x for ResNet50 on caltech-256. These results demo",
+  "id": "https://openalex.org/W7123356680"
+ },
+ {
+  "title": "Distributed Inference on Mobile Edge and Cloud: An Early Exit Based Clustering Approach",
+  "year": 2025,
+  "type": "conference-paper",
+  "venue": "International Conference on Communications",
+  "all_venues": [
+   "International Conference on Communications",
+   "arXiv"
+  ],
+  "doi": "https://doi.org/10.1109/icc52391.2025.11161749",
+  "cited": 7,
+  "oa_url": "https://arxiv.org/pdf/2410.05338",
+  "abstract": "Recent advances in Deep Neural Networks (DNNs) have demonstrated outstanding performance across various domains. However, their large size is a challenge for deployment on resource-constrained devices such as mobile, edge, and IoT platforms. To overcome this, a distributed inference setup can be used where a small-sized DNN (initial few layers) can be deployed on mobile, a bigger version on the edge, and the full-fledged DNN on the cloud. A sample that has less complexity (easy) could be then inferred on mobile, that has moderate complexity (medium) on edge, and higher complexity (hard) on the cloud. As the complexity of each sample is not known beforehand, the following question arises in distributed inference: how to decide complexity so that it is processed by enough layers of DNNs. We develop a novel approach named DIMEE that utilizes Early Exit (EE) strategies developed to minimize inference latency in DNNs. DIMEE aims to improve the accuracy, taking into account the offloading cost from mobile to edge/cloud. Experimental validation on GLUE datasets, encompassing various NLP tasks, shows that our method significantly reduces the inference cost ($>43 \\%$) while maintaining a minimal drop in accuracy ($<0.3 \\%$) compared to the case where all the inference is made in the cloud.11The source code is available at https://github.com/Div290/DIMEE",
+  "id": "https://openalex.org/W4414538815"
+ },
+ {
+  "title": "DNN task computation offloading and resource allocation optimization strategy based on probabilistic early exit",
+  "year": 2026,
+  "type": "article",
+  "venue": "The Journal of Supercomputing",
+  "all_venues": [
+   "The Journal of Supercomputing"
+  ],
+  "doi": "https://doi.org/10.1007/s11227-026-08777-y",
+  "cited": 0,
+  "oa_url": null,
+  "abstract": "",
+  "id": "https://openalex.org/W7202214807"
+ },
+ {
+  "title": "Split Computing and Early Exiting for Deep Learning Applications: Survey and Research Challenges",
+  "year": 2022,
+  "type": "article",
+  "venue": "ACM Computing Surveys",
+  "all_venues": [
+   "ACM Computing Surveys",
+   "arXiv"
+  ],
+  "doi": "https://doi.org/10.1145/3527155",
+  "cited": 515,
+  "oa_url": "https://dl.acm.org/doi/pdf/10.1145/3527155",
+  "abstract": "Mobile devices such as smartphones and autonomous vehicles increasingly rely on deep neural networks (DNNs) to execute complex inference tasks such as image classification and speech recognition, among others. However, continuously executing the entire DNN on mobile devices can quickly deplete their battery. Although task offloading to cloud/edge servers may decrease the mobile device\u2019s computational burden, erratic patterns in channel quality, network, and edge server load can lead to a significant delay in task execution. Recently, approaches based on split computing (SC) have been proposed, where the DNN is split into a head and a tail model, executed respectively on the mobile device and on the edge server. Ultimately, this may reduce bandwidth usage as well as energy consumption. Another approach, called early exiting (EE), trains models to embed multiple \u201cexits\u201d earlier in the architecture, each providing increasingly higher target accuracy. Therefore, the tradeoff between accuracy and delay can be tuned according to the current conditions or application demands. In this article, we provide a comprehensive survey of the state of the art in SC and EE strategies by presenting a comparison of the most relevant approaches. We conclude the article by providing a set of compelling research challenges.",
+  "id": "https://openalex.org/W3134255974"
+ },
+ {
+  "title": "Risk-Calibrated Uncertainty-Aware Edge\u2013Cloud Scheduling for Reliable Multi-Tenant Ml Inference",
+  "year": 2026,
+  "type": "conference-paper",
+  "venue": "International Conference on Electronics, Circuits and Information Engineering (ECIE)",
+  "all_venues": [
+   "International Conference on Electronics, Circuits and Information Engineering (ECIE)"
+  ],
+  "doi": "https://doi.org/10.1109/ecie69549.2026.11565531",
+  "cited": 14,
+  "oa_url": null,
+  "abstract": "Edge-cloud collaborative inference has emerged as a practical paradigm for deploying machine learning models under resource and latency constraints. However, most existing offloading strategies rely on raw softmax confidence or static thresholds to decide whether a sample should be processed locally or forwarded to the cloud, ignoring both the calibration quality of the edge model and the heterogeneous reliability requirements of different tenants. In this paper, we propose RCUAS, a RiskCalibrated Uncertainty-Aware Scheduler that integrates post-hoc uncertainty calibration with a dynamic, risk-budget-driven offloading policy. RCUAS first applies temperature scaling on the edge model to obtain calibrated predictive uncertainty, then combines this uncertainty score with real-time system state\u2013including WAN latency, cloud queue length, and per-tenant risk budgets-to make offloading decisions. An online calibration feedback loop refines the edge calibrator using cloud-side predictions as pseudo-labels. Experiments on four public benchmarks (AG News, SST-2, CIFAR-10, CIFAR-100) under varying network conditions and three tenant profiles demonstrate that RCUAS reduces risk violation rates by $\\mathbf{3 4 - 6 3 \\%}$ relative to confidence-threshold baselines while keeping cloud offloading rates $\\mathbf{1 8}-\\mathbf{2 7 \\%}$ lower, achieving a favorable trade-off among accuracy, latency, reliability, and cost.",
+  "id": "https://openalex.org/W7165756850"
+ },
+ {
+  "title": "Joint Resource Allocation and Computation Offloading for DNN Inference with Model Partition and Early Exit in MEC Networks",
+  "year": 2026,
+  "type": "article",
+  "venue": "Chinese Journal of Electronics",
+  "all_venues": [
+   "Chinese Journal of Electronics",
+   "University of Twente Research Information"
+  ],
+  "doi": "https://doi.org/10.23919/cje.2024.00.344",
+  "cited": 2,
+  "oa_url": "https://research.utwente.nl/en/publications/7b364db3-dae7-42d8-896d-eb276cb8531e",
+  "abstract": "The development of artificial intelligence and edge computing gives rise to the edge intelligence, where the intelligent tasks such as deep neural network (DNN) based inference can be cooperatively performed by edge server and devices. Existing methods often treat DNN based tasks as indivisible units, optimizing computation offloading and resource allocation without exploiting the structural flexibility of DNN models. In this work, we investigate the joint optimization problem of resource allocation and computation offloading in the multi-access edge computing (MEC) network for DNN inference tasks. The objective is to maximize the inference accuracy while minimizing the task latency, through the joint design of DNN model partition, early exiting selection, device association, bandwidth and computation resource allocation. In addition, we consider the long-term optimization so the random generation of tasks and queue stability at devices and servers are also taken into account. Since the formulated problem is hard to solve, we opt to the deep reinforcement learning approach and leverage the transformer aided deep deterministic policy gradient algorithm to find the solution. Simulations confirm the promising performance of the proposed algorithm, which outperforms the other benchmark schemes.",
+  "id": "https://openalex.org/W7154043109"
+ },
+ {
+  "title": "Video Offloading in Mobile Edge Computing: Dealing With Uncertainty",
+  "year": 2024,
+  "type": "article",
+  "venue": "IEEE Transactions on Mobile Computing",
+  "all_venues": [
+   "IEEE Transactions on Mobile Computing"
+  ],
+  "doi": "https://doi.org/10.1109/tmc.2024.3369685",
+  "cited": 26,
+  "oa_url": null,
+  "abstract": "Videos are projected to account for roughly 80% of global mobile data traffic by 2028. Many camera-equipped mobile devices, such as surveillance drones, require realtime video analytics, encompassing tasks like object detection and action recognition. These devices, restricted by limited resource constraints, need to offload videos to Mobile Edge Computing (MEC) to simultaneously optimize video analytics performance and minimize delay. However, MEC is facing significant challenges in providing efficient video offloading solutions, especially due to uncertainties caused by dynamic device mobility and the associated trade offs in selecting video quality for offloading. Offloading high-quality videos enhances video analytics performance, such as object detection accuracy. Yet, as a mobile device relocates, lower video quality or serving by a different MEC cloudlet may be required (triggering a service migration) to maintain a satisfactory service performance. In this paper, we study the Video Offloading Problem (VOP) in MEC to address these challenges. We propose two uncertainty-aware approaches that model the uncertainties in the environment to solve VOP. Our first approach, focusing on system side, is based on Two-stage Stochastic Program and proposing a unique clustering-based Sample Average Approximation to effectively solve TSP-VOP. The second approach, focusing on device side, employs an online learning algorithm based on a multi-armed bandit to learn and select the optima",
+  "id": "https://openalex.org/W4392173874"
+ },
+ {
+  "title": "Adaptive and Offloaded CNNs for IoT-Edge FPGAs",
+  "year": 2024,
+  "type": "conference-paper",
+  "venue": "IEEE Computer Society Annual Symposium on VLSI",
+  "all_venues": [
+   "IEEE Computer Society Annual Symposium on VLSI"
+  ],
+  "doi": "https://doi.org/10.1109/isvlsi61997.2024.00024",
+  "cited": 3,
+  "oa_url": null,
+  "abstract": "Deep Neural Networks drive the IoT revolution. To address latency and privacy in this new domain, IoT devices offload part of or all DNN processing to local edge servers rather than to the cloud. On one hand, FPGAs offer flexibility and efficiency levels for the resource-limited IoT and edge devices. On the other, runtime optimizations like pruning and early-exit can further improve the efficiency. However, those become incompatible with offloading and split computing if used naively. Such a scenario would require handling dynamic DNNs across far-located nodes, synchronizing their constantly changing model parameters. This work presents AOI to address this issue. AOI is a framework for automatically building inference platforms that dynamically combine pruning and early-exit on top of FPGA-based offloaded inferences. AOI targets the latency-power-accuracy trade-off while adapting the inference to the highly unpredictable IoT-edge environment. Using CNNs as a case study, AOI improves latency (up to 1.6x) and power efficiency (up to 3.9x) at no major accuracy losses.",
+  "id": "https://openalex.org/W4402835950"
+ },
+ {
+  "title": "Design Space Exploration for CNN Offloading to FPGAs at the Edge",
+  "year": 2023,
+  "type": "conference-paper",
+  "venue": "IEEE Computer Society Annual Symposium on VLSI",
+  "all_venues": [
+   "IEEE Computer Society Annual Symposium on VLSI"
+  ],
+  "doi": "https://doi.org/10.1109/isvlsi59464.2023.10238644",
+  "cited": 12,
+  "oa_url": null,
+  "abstract": "AI-based IoT applications relying on heavy-load deep learning algorithms like CNNs challenge IoT devices that are restricted in energy or processing capabilities. Edge computing offers an alternative by allowing the data to get offloaded to so-called edge servers with hardware more powerful than IoT devices and physically closer than the cloud. However, the increasing complexity of data and algorithms and diverse conditions make even powerful devices, such as those equipped with FPGAs, insufficient to cope with the current demands. In this case, optimizations in the algorithms, like pruning and early-exit, are mandatory to reduce the CNNs computational burden and speed up inference processing. With that in mind, we propose ExpOL, which combines the pruning and early-exit CNN optimizations in a system-level FPGA-based IoT-Edge design space exploration. Based on a user-defined multi-target optimization, ExpOL delivers designs tailored to specific application environments and user needs. When evaluated against state-of-the-art FPGA-based accelerators (either local or offloaded), designs produced by ExpOL are more power-efficient (by up to 2$\\times$) and process inferences at higher user quality of experience (by up to 12.5%).",
+  "id": "https://openalex.org/W4386474849"
+ },
+ {
+  "title": "Computing Tasks Saving Schemes Through Early Exit in Edge Intelligence-Assisted Systems",
+  "year": 2025,
+  "type": "article",
+  "venue": "IEEE Transactions on Computers",
+  "all_venues": [
+   "IEEE Transactions on Computers"
+  ],
+  "doi": "https://doi.org/10.1109/tc.2025.3533098",
+  "cited": 4,
+  "oa_url": "https://ieeexplore.ieee.org/ielx8/12/10957749/10854688.pdf?arnumber=10854688",
+  "abstract": "Edge intelligence (EI) is a promising paradigm where end devices collaborate with edge servers to provide artificial intelligence services to users. In most realistic scenarios, end devices often move unconsciously, resulting in frequent computing migrations. Moreover, a surge in computing tasks offloaded to edge servers significantly prolongs queuing latency. These two issues obstruct the timely completion of computing tasks in EI-assisted systems. In this paper, we formulate an optimization problem aiming to maximize computing task completion under latency constraints. To address this issue, we first categorize computing tasks into new computing tasks (NCTs) and partially completed computing tasks (PCTs). Subsequently, based on model partitioning, we design a new computing task saving scheme (NSS) to optimize early exit points for NCTs and computing tasks in the queuing queue. Furthermore, we propose a partially completed computing task saving scheme (PSS) to set early exit points for PCTs during computing migrations. Numerous experiments show that computing saving schemes can achieve at least 90% computing task completion rate and up to 61.81% latency reduction compared to other methods.",
+  "id": "https://openalex.org/W4406858437"
+ },
+ {
+  "title": "Distributed Multi-Fidelity Optimization Models for Wind Farm Micro-Siting with Uncertainty-Aware Computation Offloading",
+  "year": 2025,
+  "type": "article",
+  "venue": "Transactions on Internet Security, Cloud Services, and Distributed Applications",
+  "all_venues": [
+   "Transactions on Internet Security, Cloud Services, and Distributed Applications"
+  ],
+  "doi": null,
+  "cited": 1,
+  "oa_url": "https://fsrap.com/index.php/TICDA/article/download/135/129",
+  "abstract": "The micro-siting of wind farms is an optimization problem, which is critical and directly depends on energy yield, the interaction of awks, the use of land, and the long-term operational costs. Although high-fidelity computational fluid dynamics (CFD) resolutions can give precise assumptions of the wake, they are costly (prohibitively) preventing their scalability and real time implementations. Engagingly, low-fidelity analytical wake models, despite the speed of assessment, are also less accurate in convoluted topography, variability in the atmosphere, and random wind actions. In an attempt to overcome these drawbacks, this paper will introduce a new distributed multi-fidelity optimization theory of wind farm micro-siting, which entails the consideration of uncertainty-based computation offloading among heterogeneous edge-fog-cloud computing devices. The proposed method brings together three types of wake models of low, medium and high-fidelity using Bayesian uncertainty quantification, which allows choosing adaptively the fidelity and effectively fusing the results of the simulation. A distributed optimization strategy is used in solving the global micro-siting problem using spatial de-escalation into subregions, which has the benefits of allowing parallel processing and a much higher scalability of large-scale wind farms. To minimise the computational overhead and maintain the accuracy of the solutions, an uncertainty-aware offloading algorithm assigns computational tasks ",
+  "id": "https://openalex.org/W7220151673"
+ },
+ {
+  "title": "PUMA-Former: Uncertainty-Aware Agentic Computation Offloading in MEO-LEO Satellite Networks With Incomplete Information",
+  "year": 2026,
+  "type": "preprint",
+  "venue": "arXiv",
+  "all_venues": [
+   "arXiv"
+  ],
+  "doi": "https://doi.org/10.48550/arxiv.2611.18139",
+  "cited": 0,
+  "oa_url": "https://arxiv.org/pdf/2611.18139",
+  "abstract": "Satellite edge computing distributes mobile workloads across moving processors whose service capacity must be coordinated over time. In medium Earth orbit (MEO)--low Earth orbit (LEO) networks, periodic reports leave CPU states stale or missing, making offloading sensitive to uncertain capacity and shared-destination congestion. We propose PUMA-Former, an uncertainty-aware agentic framework for cooperative offloading under incomplete information that balances completed work, service delay, and execution cost. A MEO coordinator maintains distinct-report memory and closes the loop between available evidence, capacity estimates, allocation commands, and execution feedback. Latent-delay attention weights plausible measurement-age hypotheses, and historical innovations refine CPU estimates around the latest received report. Queue-error-aware fusion incorporates auxiliary pressure while accounting for backlog uncertainty. The inferred resource moments condition a structured Transformer allocator for joint destination, partition, bandwidth, CPU, and power decisions. Bounded risk-aware calibration then adjusts workload splits to reflect uncertainty and shared destination load. In traffic-driven development evaluation, PUMA-Former increases admitted compute-work completion by 8.62%, reduces mean modeled service delay by 34.78%, and reduces mean episode-P95 delay by 71.08% relative to ATLA-adapt. It also improves completion and normalized energy over fixed-half round-robin offloading. ",
+  "id": "https://openalex.org/W7233928978"
+ },
+ {
+  "title": "An Energy-Efficient Intrusion Detection Offloading Based on DNN for Edge Computing",
+  "year": 2025,
+  "type": "article",
+  "venue": "IEEE Internet of Things Journal",
+  "all_venues": [
+   "Anais do Concurso de Teses e Disserta\u00e7\u00f5es da SBC (CTD-SBC)",
+   "IEEE Internet of Things Journal",
+   "LA Referencia (Red Federada de Repositorios Institucionales de Publicaciones Cient\u00edficas)"
+  ],
+  "doi": "https://doi.org/10.5753/ctd.2026.19705",
+  "cited": 33,
+  "oa_url": "https://doi.org/10.1109/jiot.2025.3544060",
+  "abstract": "To address the computational limitations associated with implementing Deep Neural Network (DNN)\u2013based intrusion detection on resource-constrained devices, this work proposes an energy-efficient edge architecture that integrates distributed early-exit DNN models to minimize processing overhead while preserving detection performance. Our approach employs multi-objective optimization to dynamically offload complex tasks to the cloud, thereby balancing the trade-off between accuracy and energy consumption under operator constraints. Furthermore, it incorporates a rejection mechanism and confidence calibration via temperature scaling to ensure reliability as network traffic evolves. Experiments on a 7TB year-long dataset demonstrate that the system reduces edge energy consumption to only 1% while offloading only 10% of events, all without compromising detection accuracy and even improving the F1-Score by 0.02 compared to traditional approaches.",
+  "id": "https://openalex.org/W4407782446"
+ },
+ {
+  "title": "On the impact of deep neural network calibration on adaptive edge offloading for image classification",
+  "year": 2023,
+  "type": "article",
+  "venue": "Journal of Network and Computer Applications",
+  "all_venues": [
+   "Journal of Network and Computer Applications"
+  ],
+  "doi": "https://doi.org/10.1016/j.jnca.2023.103679",
+  "cited": 29,
+  "oa_url": null,
+  "abstract": "",
+  "id": "https://openalex.org/W4379615676"
+ },
+ {
+  "title": "Dynamic hierarchical intrusion detection task offloading in IoT edge networks",
+  "year": 2024,
+  "type": "article",
+  "venue": "Software: Practice and Experience",
+  "all_venues": [
+   "Software: Practice and Experience"
+  ],
+  "doi": "https://doi.org/10.1002/spe.3338",
+  "cited": 10,
+  "oa_url": null,
+  "abstract": "The Internet of Things (IoT) has gained widespread importance in recent time. However, the related issues of security and privacy persist in such IoT networks. Owing to device limitations in terms of computational power and storage, standard protection approaches cannot be deployed. In this article, we propose a lightweight distributed intrusion detection system (IDS) framework, called FCAFE\u2010BNET (Fog based Context Aware Feature Extraction using Branchy NET). The proposed FCAFE\u2010BNET approach considers versatile network conditions, such as varying bandwidths and data loads, while allocating inference tasks to cloud/edge resources. FCAFE\u2010BNET is able to adjust to dynamic network conditions. This can be advantageous for applications with particular quality of service requirements, such as video streaming or real\u2010time communication, ensuring a steady and reliable performance. Early exit deep neural networks (DNNs) have been employed for faster inference generation at the edge. Often, the weights that the model learns in the initial layer may be sufficiently qualified to perform the required classification tasks. Instead of using subsequent layers of DNNs for generating the inference, we have employed the early\u2010exit mechanism in the DNNs. Such DNNs help to predict a wide range of testing samples through these early\u2010exit branches, upon crossing a threshold. This method maintains the confidence values corresponding to the inference. Employing this approach, we achieved a faster infe",
+  "id": "https://openalex.org/W4396557969"
+ },
+ {
+  "title": "Graph Reinforcement Learning-based CNN Inference Offloading in Dynamic Edge Computing",
+  "year": 2022,
+  "type": "conference-paper",
+  "venue": "Globecom",
+  "all_venues": [
+   "Globecom",
+   "Scopus (Elsevier)",
+   "arXiv"
+  ],
+  "doi": "https://doi.org/10.1109/globecom48099.2022.10001067",
+  "cited": 16,
+  "oa_url": "https://arxiv.org/pdf/2210.13464",
+  "abstract": "This paper studies the computational offloading of CNN inference in dynamic multi-access edge computing (MEC) networks. To address the uncertainties in communication time and Edge servers' available capacity, we use early-exit mechanism to terminate the computation earlier to meet the deadline of inference tasks. We design a reward function to trade off the communication, computation and inference accuracy, and formu-late the offloading problem of CNN inference as a maximization problem with the goal of maximizing the average inference accuracy and throughput in long term. To solve the maxi-mization problem, we propose a graph reinforcement learning-based early-exit mechanism (GRLE), which outperforms the state-of-the-art work, deep reinforcement learning-based online offloading (DROO) and its enhanced method, DROO with early-exit mechanism (DROOE), under different dynamic scenarios. The experimental results show that G RLE achieves the average accuracy up to 3.41 x over graph reinforcement learning (GRL) and 1.45x over DROOE, which shows the advantages of GRLE for offloading decision-making in dynamic MEC.",
+  "id": "https://openalex.org/W4315630159"
+ },
+ {
+  "title": "Proportional-Fair Resource Allocation and Dual-Threshold Early-Exit Inference for Secure Cooperative Multi-Layer Edge Intelligence",
+  "year": 2026,
+  "type": "preprint",
+  "venue": "arXiv",
+  "all_venues": [
+   "arXiv"
+  ],
+  "doi": "https://doi.org/10.48550/arxiv.2609.15847",
+  "cited": 0,
+  "oa_url": "https://arxiv.org/pdf/2609.15847",
+  "abstract": "This paper proposes FREDI (Fair Resource Allocation for Edge Dual-Threshold Inference), a secure wireless edge-intelligence framework for event-triggered inference in a cooperative user equipment (UE)--edge server (ES)--cloud system. Each UE performs early-exit convolutional neural network (CNN) screening using dual confidence thresholds, while critical events are securely offloaded to an edge server for detailed classification. We formulate a proportionally-fair utility maximization problem that jointly optimizes UE--ES association, wireless and processing resources, and confidence thresholds. FREDI decomposes the problem into proportional-fair resource allocation and dual-threshold inference optimization. We prove that the detected-critical event set is set-monotone non-increasing in both thresholds, and exploit the finite empirical confidence domain for exact threshold optimization. An empirical resource--utility response envelope yields a computable global suboptimality bound and a sufficient condition for global optimality. By pre-eliminating infeasible UE--ES pairs and exactly projecting out bandwidth and transmit-power variables, the resource-allocation subproblem is reduced to a mixed-integer exponential-cone program solvable to the certified global optimality within a prescribed gap. Numerical results with early-exit MobileNetV2 and ShuffleNetV2 demonstrate near-perfect UE fairness with aggregate utility close to a Sum-Utility benchmark, reveal security-induced resou",
+  "id": "https://openalex.org/W7213359968"
+ },
+ {
+  "title": "Calibration-Aided Edge Inference Offloading via Adaptive Model Partitioning of Deep Neural Networks",
+  "year": 2021,
+  "type": "conference-paper",
+  "venue": "International Conference on Communications",
+  "all_venues": [
+   "International Conference on Communications",
+   "Research Portal (King's College London)",
+   "arXiv"
+  ],
+  "doi": "https://doi.org/10.1109/icc42927.2021.9500760",
+  "cited": 38,
+  "oa_url": "https://arxiv.org/pdf/2010.16335",
+  "abstract": "Mobile devices can offload deep neural network (DNN)-based inference to the cloud, overcoming local hardware and energy limitations. However, offloading adds communication delay, thus increasing the overall inference time, and hence it should be used only when needed. An approach to address this problem consists of the use of adaptive model partitioning based on early-exit DNNs. Accordingly, the inference starts at the mobile device, and an intermediate layer estimates the accuracy: If the estimated accuracy is sufficient, the device takes the inference decision; Otherwise, the remaining layers of the DNN run at the cloud. Thus, the device offloads the inference to the cloud only if it cannot classify a sample with high confidence. This offloading requires a correct accuracy prediction at the device. Nevertheless, DNNs are typically miscalibrated, providing overconfident decisions. This work shows that the employment of a miscalibrated early-exit DNN for offloading via model partitioning can significantly decrease inference accuracy. In contrast, we argue that implementing a calibration algorithm prior to deployment can solve this problem, allowing for more reliable offloading decisions.",
+  "id": "https://openalex.org/W3096311235"
+ },
+ {
+  "title": "SplitEE: Early Exit in Deep Neural Networks with Split Computing",
+  "year": 2023,
+  "type": "conference-paper",
+  "venue": "International Conference on AI-ML Systems (AIMLSystems)",
+  "all_venues": [
+   "International Conference on AI-ML Systems (AIMLSystems)",
+   "arXiv"
+  ],
+  "doi": "https://doi.org/10.1145/3639856.3639873",
+  "cited": 29,
+  "oa_url": "https://dl.acm.org/doi/pdf/10.1145/3639856.3639873",
+  "abstract": "Deep Neural Networks (DNNs) have drawn attention because of their outstanding performance on various tasks. However, deploying full-fledged DNNs in resource-constrained devices (edge, mobile, IoT) is difficult due to their large size. To overcome the issue, various approaches are considered, like offloading part of the computation to the cloud for final inference (split computing) or performing the inference at an intermediary layer without passing through all layers (early exits). In this work, we propose combining both approaches by using early exits in split computing. In our approach, we decide up to what depth of DNNs computation to perform on the device (splitting layer) and whether a sample can exit from this layer or need to be offloaded. The decisions are based on a weighted combination of accuracy, computational, and communication costs. We develop an algorithm named SplitEE to learn an optimal policy. Since pre-trained DNNs are often deployed in new domains where the ground truths may be unavailable, and samples arrive in a streaming fashion, SplitEE works in an online and unsupervised setup. We extensively perform experiments on five different datasets. SplitEE achieves a significant cost reduction (50%) with a slight drop in accuracy (< 2%) as compared to the case when all samples are inferred at the final layer. The anonymized source code is available at https://github.com/Div290/SplitEE.",
+  "id": "https://openalex.org/W4396988537"
+ },
+ {
+  "title": "An Energy-Efficient Intrusion Detection Offloading Based on DNN for Edge Computing",
+  "year": 2026,
+  "type": "conference-paper",
+  "venue": "Simp\u00f3sio Brasileiro de Ciberseguran\u00e7a (SBSeg)",
+  "all_venues": [
+   "Simp\u00f3sio Brasileiro de Ciberseguran\u00e7a (SBSeg)"
+  ],
+  "doi": "https://doi.org/10.5753/sbseg_estendido.2026.31770",
+  "cited": 0,
+  "oa_url": "https://sol.sbc.org.br/index.php/sbseg_estendido/article/download/44445/44208",
+  "abstract": "To address the computational limitations associated with implementing Deep Neural Network (DNN)\u2013based intrusion detection on resource-constrained devices, this work proposes an energy-efficient edge architecture that integrates distributed early-exit DNN models to minimize processing overhead while preserving detection performance. Our approach employs multi-objective optimization to dynamically offload complex tasks to the cloud, thereby balancing the trade-off between accuracy and energy consumption under operator constraints. Furthermore, it incorporates a rejection mechanism and confidence calibration via temperature scaling to ensure reliability as network traffic evolves. Experiments on a 7TB year-long dataset demonstrate that the system reduces edge energy consumption to only 1% while offloading only 10% of events, all without compromising detection accuracy and even improving the F1-Score by 0.02 compared to traditional approaches.",
+  "id": "https://openalex.org/W7221871561"
+ },
+ {
+  "title": "Communication Efficient Cooperative Edge AI via Event-Triggered Computation Offloading",
+  "year": 2025,
+  "type": "article",
+  "venue": "IEEE Transactions on Communications",
+  "all_venues": [
+   "IEEE Transactions on Communications",
+   "arXiv"
+  ],
+  "doi": "https://doi.org/10.1109/tcomm.2025.3649672",
+  "cited": 13,
+  "oa_url": "https://arxiv.org/pdf/2501.02001",
+  "abstract": "rare-events, despite their infrequency, often carry critical information and require immediate attentions in mission-critical applications such as autonomous driving, healthcare, and industrial automation. The data-intensive nature of these tasks and their need for prompt responses, combined with designing edge AI (or edge inference), pose significant challenges in systems and techniques. Existing edge inference approaches often suffer from communication bottlenecks due to high-dimensional data transmission and fail to provide timely responses to rare-events, limiting their effectiveness for mission-critical applications in the sixth-generation (6G) mobile networks. To overcome these challenges, we propose a channel-adaptive, event-triggered edge-inference framework that prioritizes efficient rare-event processing. Central to this framework is a dual-threshold, multi-exit architecture, which enables early local inference for rare-events detected locally while offloading more complex rare-events to edge servers for detailed classification. To further enhance the system\u2019s performance, we developed an online algorithm to dynamically determine the optimal confidence thresholds for controlling offloading decisions. The associated optimization problem is solved by reformulating the original non-convex function into an equivalent strongly convex one. Using deep neural network classifiers and real medical datasets, our experiments demonstrate that the proposed framework not only achi",
+  "id": "https://openalex.org/W7117564335"
+ },
+ {
+  "title": "Event-Triggered Offloading: Enabling Communication-Efficient Cooperative Edge AI",
+  "year": 2025,
+  "type": "conference-paper",
+  "venue": "IEEE International Conference on Communications workshops",
+  "all_venues": [
+   "IEEE International Conference on Communications workshops"
+  ],
+  "doi": "https://doi.org/10.1109/iccworkshops67674.2025.11162193",
+  "cited": 0,
+  "oa_url": null,
+  "abstract": "Rare events, despite their infrequency, often carry critical information and require immediate attention in mission-critical applications such as autonomous driving, healthcare, and industrial automation. Existing edge inference approaches often suffer from communication bottlenecks due to high-dimensional data transmission and fail to provide timely responses to rare events, limiting their effectiveness for mission-critical applications in the sixth-generation (6G) mobile networks. To overcome these challenges, we propose a channel-adaptive, event-triggered edge-inference framework that prioritizes efficient rare-event processing. Central to this framework is a dual-threshold, multi-exit architecture, which enables early local inference for rare events detected locally while offloading more complex rare events to edge servers for detailed classification. To further enhance the system\u2019s performance, we developed an online algorithm to dynamically determine the optimal confidence thresholds for controlling offloading decisions. The associated optimization problem is solved by reformulating the original non-convex function into an equivalent strongly convex one.",
+  "id": "https://openalex.org/W4414405730"
+ },
+ {
+  "title": "I-SplitEE: Image Classification in Split Computing DNNs with Early Exits",
+  "year": 2024,
+  "type": "conference-paper",
+  "venue": "International Conference on Communications",
+  "all_venues": [
+   "International Conference on Communications",
+   "arXiv"
+  ],
+  "doi": "https://doi.org/10.1109/icc51166.2024.10622954",
+  "cited": 20,
+  "oa_url": "https://arxiv.org/pdf/2401.10541",
+  "abstract": "The recent advances in Deep Neural Networks (DNNs) stem from their exceptional performance across various domains. However, deploying these networks on resource-constrained devices-like edge, mobile, and IoT platforms-is hindered by their inherent large size. Strategies have emerged, from partial cloud computation offloading (split computing) to integrating early exits within DNN layers. Our work presents an innovative unified approach merging early exits and split computing. We determine the \u2018splitting layer\u2019, the optimal depth in the DNN for edge device computations, and whether to infer on edge device or be offloaded to the cloud for inference considering accuracy, computational efficiency, and communication costs. Also, Image classification faces diverse environmental distortions, influenced by factors like time of day, lighting, and weather. To adapt to these distortions, we introduce I-SplitEE, an online unsupervised algorithm ideal for scenarios lacking ground truths and with sequential data. Experimental validation using Caltech-256 and Cifar-10 datasets subjected to varied distortions showcases I-SplitEE's ability to reduce costs by a minimum of 55% with marginal performance degradation of at most 5%. 1",
+  "id": "https://openalex.org/W4402159316"
+ },
+ {
+  "title": "DeepET-SOD: Adaptive Confidence Threshold Re-Detection for Small Object Detection in High-Altitude Drone Imagery on Embedded Edge Device",
+  "year": 2026,
+  "type": "conference-paper",
+  "venue": "Communications in computer and information science",
+  "all_venues": [
+   "Communications in computer and information science"
+  ],
+  "doi": "https://doi.org/10.1007/978-981-92-1546-1_32",
+  "cited": 0,
+  "oa_url": null,
+  "abstract": "",
+  "id": "https://openalex.org/W7172535891"
+ },
+ {
+  "title": "Unlocking Early-Exiting Semantic Segmentation with Branched Networks",
+  "year": 2023,
+  "type": "conference-paper",
+  "venue": "IEEE Latin-American Conference on Communications",
+  "all_venues": [
+   "IEEE Latin-American Conference on Communications"
+  ],
+  "doi": "https://doi.org/10.1109/latincom59467.2023.10361853",
+  "cited": 3,
+  "oa_url": null,
+  "abstract": "Early-exit Deep Neural Networks (DNNs) and DNNs partitioning are valuable options to ease DNN implementation for image classification in resource-constrained devices and latency-sensitive applications. By inserting side branches into the usual DNN architecture, the resulting model can perform early classification attempts, using features extracted in layers that come before the model's output. DNN partitioning spreads DNN layers subsets across devices, the edge, and the cloud, bringing branches closer to the device. Offloading to the cloud is limited to hard-to-classify data. Given the success in image classification, it is natural to try to replicate these results with semantic segmentation. In this direction, we propose Branched-DeepLabV3 (BranDeepLabV3) as an early attempt to breach the gap between early-exit DNNs and semantic segmentation. Our results show that, by adding side branches to a semantic segmentation DNN, we can deliver adequate outputs without traversing the whole network. Moreover, our qualitative results show the usefulness of early-exits in semantic segmentation, as even coarse segmentations can be good enough to supply time-sensitive applications.",
+  "id": "https://openalex.org/W4390188649"
+ },
+ {
+  "title": "PORTEND: A Joint Performance Model for Partitioned Early-Exiting DNNs",
+  "year": 2023,
+  "type": "conference-paper",
+  "venue": "IEEE International Conference on Parallel and Distributed Systems (ICPADS)",
+  "all_venues": [
+   "IEEE International Conference on Parallel and Distributed Systems (ICPADS)"
+  ],
+  "doi": "https://doi.org/10.1109/icpads60453.2023.00330",
+  "cited": 3,
+  "oa_url": null,
+  "abstract": "The computation and storage requirements of Deep Neural Networks (DNNs) make them challenging to deploy on edge devices, which often have limited resources. Conversely, offloading DNNs to cloud servers incurs high communication overheads. Partitioning and early exiting are attractive solutions for reducing computational costs and improving inference speed. However, current work often addresses these approaches separately and/or ignores common communication intricacies on edge networks such as de(serialization) and data transmission overheads. We present PORTEND, a novel performance model that jointly optimizes partitioning, early exiting, and multi-tier network placement. PORTEND\u2019S novel approach outperforms the state-of-the-art solutions in edge computing setups, reducing the DNN inference latency by 29%.",
+  "id": "https://openalex.org/W4393186053"
+ },
+ {
+  "title": "FairEdge360: Distributed Multi-Agent Reinforcement Learning for QoE-Fair 360\u00b0 Video Streaming with Uncertainty-Aware Edge Coordination",
+  "year": 2026,
+  "type": "article",
+  "venue": "Journal of Imaging",
+  "all_venues": [
+   "DOAJ (DOAJ: Directory of Open Access Journals)",
+   "Journal of Imaging",
+   "PubMed",
+   "PubMed Central",
+   "Strathprints: The University of Strathclyde institutional repository (University of Strathclyde)"
+  ],
+  "doi": "https://doi.org/10.3390/jimaging12060234",
+  "cited": 1,
+  "oa_url": "https://www.mdpi.com/2313-433X/12/6/234/pdf",
+  "abstract": "Shared immersive environment sports venues, virtual classrooms, and collaborative workspaces require multiple users to stream 360\u00b0 videos simultaneously over the same edge network, yet every existing adaptive bitrate system optimises each viewer in isolation. This self-interested behaviour triggers a bandwidth auction that chronically starves the most uncertain viewers: Jain's Fairness Index for ten independently optimised agents routinely falls below 0.85. We present FairEdge360, a hierarchical multi-agent reinforcement learning framework that reformulates multi-user 360\u00b0 streaming as a Decentralised Partially Observable Markov Decision Process (Dec-POMDP) and proves, formally, that fairness and quality are complementary rather than competing objectives. Three tightly coupled innovations make this possible. First, a Lightweight Uncertainty Estimator (LUE) a compact 8385-parameter four-layer MLP evaluates per-device viewport prediction confidence cti=\u03c3(w4\u22a4h3) in under approximately 2.1 ms on commodity smartphones (95th percentile, iPhone 12 A14 Bionic), enabling selective edge offloading that reduces device energy consumption by 38.9%. Second, a variational Graph Neural Network compresses each agent's 256-dimensional GRU state into a 32-byte INT8 latent, transmitted over a dynamic RTT-gated neighbourhood graph at 96 bytes per agent per 500 ms 75% less overhead than competing approaches. Third, the edge coordinator maximises the Nash social welfare objective NSW=(\u220fi=1NQi)1/N, ",
+  "id": "https://openalex.org/W7162789475"
+ },
+ {
+  "title": "Goal-Oriented Communications Based on Recursive Early Exit Neural Networks",
+  "year": 2024,
+  "type": "conference-paper",
+  "venue": "Asilomar Conference on Signals, Systems and Computers (ACSSC)",
+  "all_venues": [
+   "Asilomar Conference on Signals, Systems and Computers (ACSSC)",
+   "HAL",
+   "arXiv"
+  ],
+  "doi": "https://doi.org/10.1109/ieeeconf60004.2024.10942792",
+  "cited": 4,
+  "oa_url": "https://arxiv.org/pdf/2412.19587",
+  "abstract": "This paper presents a novel framework for goal-oriented semantic communications leveraging recursive early exit models. The proposed approach is built on two key components. First, we introduce an innovative early exit strategy that dynamically partitions computations, enabling samples to be offloaded to a server based on layer-wise recursive prediction dynamics that detect samples for which the confidence is not increasing fast enough over layers. Second, we develop a Rein-forcement Learning-based online optimization framework that jointly determines early exit points, computation splitting, and offloading strategies, while accounting for wireless conditions, inference accuracy, and resource costs. Numerical evaluations in an edge inference scenario demonstrate the method's adaptability and effectiveness in striking an excellent trade-off between performance, latency, and resource efficiency.",
+  "id": "https://openalex.org/W4409156495"
+ }
+]

@@ -1,0 +1,201 @@
+[
+ {
+  "title": "Deep learning driven edge inference for pest detection in potato crops using the AgriScout robot",
+  "year": 2026,
+  "type": "article",
+  "venue": "Computers and Electronics in Agriculture",
+  "all_venues": [
+   "Computers and Electronics in Agriculture"
+  ],
+  "doi": "https://doi.org/10.1016/j.compag.2026.111492",
+  "cited": 13,
+  "oa_url": "https://doi.org/10.1016/j.compag.2026.111492",
+  "abstract": "Early field-scale surveillance of Colorado potato beetle remains a persistent bottleneck for sustainable potato production because conventional scouting is labor-intensive and provides limited spatial resolution for timely intervention. Here, we present AgriScout, a battery-powered autonomous scouting robot equipped with RGB imaging, controlled lighting, and RTK-GPS geotagging for continuous row-to-row data collection. Using AgriScout, we curated a field dataset of 832 georeferenced images and manually annotated adult beetles with tight bounding boxes to support tiny-object detection under real canopy conditions. We benchmarked six YOLO object detectors (YOLOv5s, YOLOv8s, YOLOv9s, YOLOv10s, YOLOv11s, and YOLOv12s) using transfer learning, high-resolution inputs (1280 \u00d7 1280), and an augmentation strategy tailored to small targets (including mosaic, scaling, and translation). To address training variability on the modest dataset, models were evaluated across multiple random seeds (7, 42, 123, 999, and 2024) and compared using precision, recall, mAP, F1, confidence behavior, and statistical tests of between-model differences. Across runs, YOLOv11s provided the most reliable overall balance for deployment, exhibiting strong precision and robust localization performance. For edge deployment, inference throughput was measured on an NVIDIA Jetson Orin Nano across multiple export formats; TensorRT consistently delivered the highest FPS, reaching 46.5 FPS (YOLOv5s) and exceeding 40 F",
+  "id": "https://openalex.org/W7126115360"
+ },
+ {
+  "title": "Perceptual Compute Offloading: A Hypothesis for Sub-Millisecond Robotic Perception via Hash-Indexed Spatial Kinematic Blueprints",
+  "year": 2026,
+  "type": "preprint",
+  "venue": "Zenodo (CERN European Organization for Nuclear Research)",
+  "all_venues": [
+   "Zenodo (CERN European Organization for Nuclear Research)"
+  ],
+  "doi": "https://doi.org/10.5281/zenodo.18667748",
+  "cited": 3,
+  "oa_url": "https://zenodo.org/records/24662600/files/paper-04-perceptual-compute-offloading-v2.0.pdf",
+  "abstract": "Vision-Language-Action (VLA) models represent a breakthrough in robotic generalization, enabling robots to ground semantic instructions directly into physical actions using internet-scale knowledge. However, state-of-the-art VLA architectures impose a latency tax that renders them incompatible with high-frequency robotic control: RT-2 infers at 1\u20133 Hz, Octo at 2.5 Hz, and even optimized architectures such as OpenVLA achieve only 5\u201310 Hz\u2014while industrial manipulation demands 50\u20131000 Hz update rates. We term this the Inference-Control Discrepancy. We hypothesize that Perceptual Compute Offloading (PCO) via a dual-process architecture can reduce robotic perception-to-action latency by \u226590% for known environmental states while preserving VLA-level generalization for novel encounters. System 1 (Fast Path) isolates the target object via depth-gated kinematic ROI extraction, computes a composite perceptual hash, and retrieves a pre-computed Spatial Kinematic Blueprint (SKB)\u2014a four-layer action schema encoding provenance, physical properties, manipulation primitives, and safety constraints\u2014from a hash-indexed registry in sub-millisecond time. System 2 (Slow Path) activates only on hash miss or low-confidence states, invoking full VLA inference to generate new SKBs that are promoted to the registry via Write-Back Augmentation, which pre-computes hashes for geometric, photometric, and occlusion variations to ensure robustness. Safety is enforced through Control Barrier Functions derive",
+  "id": "https://openalex.org/W7130448156"
+ },
+ {
+  "title": "Learning-Based Control and Tactile Perception for Robotic Systems",
+  "year": 2026,
+  "type": "dissertation",
+  "venue": "ResearchWorks at the University of Washington (University of Washington)",
+  "all_venues": [
+   "ResearchWorks at the University of Washington (University of Washington)"
+  ],
+  "doi": null,
+  "cited": 0,
+  "oa_url": null,
+  "abstract": "Robots deployed alongside people, whether humanoids, mobile vehicles, or manipulator arms, must close three feedback loops simultaneously. A perception loop reports what is happening in the surrounding scene and at the points of contact between the robot and the world. A planning loop converts task-level goals into trajectories that the robot's mechanism can actually execute. A control loop drives the robot to track those trajectories under disturbances, modeling errors, and embodiment constraints. The reliability of the overall system is bounded by the weakest of these three loops, yet the corresponding research communities have, by and large, developed their methods in isolation. This dissertation develops three contributions, each targeted at one of these loops, and unifies them under a recurring methodological theme: physics-grounded learning for robotic perception and control, in which the underlying physical structure of the task is exposed to the learning machinery rather than treated as a black-box input. The first contribution addresses the perception loop. It introduces a learning-based tactile slip-detection framework built on the Shannon entropy of the marker displacement field of a GelSight Mini optical tactile sensor. The choice of feature is deliberate: contact information is spatially inhomogeneous, and the entropy of the displacement field captures the physical signature of incipient slip rather than an object-specific texture cue. Across a dataset of ten eve",
+  "id": "https://openalex.org/W7213489613"
+ },
+ {
+  "title": "Cloud-coordinated dual-robot system for greenhouse strawberry harvesting with single-pass perception",
+  "year": 2026,
+  "type": "article",
+  "venue": "Industrial Robot the international journal of robotics research and application",
+  "all_venues": [
+   "Industrial Robot the international journal of robotics research and application"
+  ],
+  "doi": "https://doi.org/10.1108/ir-02-2026-0081",
+  "cited": 1,
+  "oa_url": null,
+  "abstract": "Purpose Robotic harvesting systems for greenhouse agriculture are often designed as monolithic platforms that tightly couple perception, planning and actuation, requiring repeated real-time sensing and high-performance onboard computing. This study aims to develop and validate a cloud-coordinated harvesting architecture that separates perception and harvesting across independent robotic platforms, enabling single-pass plant-level data collection, reduced onboard computation and scalable multirobot operation in structured greenhouse environments. Design/methodology/approach A cloud-coordinated dual-robot harvesting system was developed consisting of a data collector robot for perception, a harvesting robot for execution and a cloud server for perception processing and coordination. Analytical models characterize perception-side and execution-side errors, cloud latency constraints and a system-level harvesting feasibility condition. Experimental validation was conducted in a controlled greenhouse environment, including world-frame localization accuracy evaluation, cloud latency testing, execution-side positioning accuracy assessment and harvesting trials under varying fruit configurations. Findings Results show a mean world-frame localization error of 2.6 mm and a mean execution-side positioning error of 3.0 mm. Cloud-based perception offloading remained robust under network degradation, while lightweight cloud-to-robot data retrieval enabled responsive harvesting execution. Ha",
+  "id": "https://openalex.org/W7167681051"
+ },
+ {
+  "title": "Deep Reinforcement Learning and Computer Vision for Developing Autonomous Robots with Adaptive Navigation, Intelligent Manipulation, and Human-Robot Collaboration",
+  "year": 2026,
+  "type": "article",
+  "venue": "Research Consortium Archive",
+  "all_venues": [
+   "Research Consortium Archive",
+   "Zenodo (CERN European Organization for Nuclear Research)"
+  ],
+  "doi": "https://doi.org/10.5281/zenodo.25437904",
+  "cited": 0,
+  "oa_url": "https://rcresearcharchive.com/index.php/Journal/article/view/1259",
+  "abstract": "The development of robotics engineering has been revolutionized through the integration of Computer Vision (CV) and Advanced Deep Reinforcement Learning (DRL), allowing autonomous systems to function efficiently in unstructured, human-rich settings. We review advances from 2023\u20132026 across three interconnected domains: adaptive navigation, intelligent manipulation, and human-robot collaboration. We begin by exploring the computational fundamentals underlying state-of-the-art visuomotor policies that compare highly scalable, near real-time physics simulators (e.g., Isaac Lab vs MuJoCo/MJX vs ManiSkill3 vs Genesis vs GS-Playground) in terms of throughput, constraint scalability and determinism trade-offs. We evaluate sim-to-real pipelines comprised of domain randomization, privileged distillation, differentiable sim, 3D Gaussian Splatting digital twins, and LLM assisted reward synthesis, alongside edge inference constraints on Jetson Orin, Jetson Thor, and workstation GPUs, where memory bandwidth and dual-phase VLA computational imbalance limit real-time control. Similarly, second, we examine adaptive navigation through 3DGS SLAM, an explicit representation that eliminates the need for an implicit NeRF representation in lieu of editable Gaussian primitives giving rise to sub-centimeter tracking and multi-robot map merging; learnable anchor-based control (PPO-based ObjectNav, DreamerV3, ViNT, NoMaD), foundation model approaches, and socially aware policies (SAC, TD3) for travers",
+  "id": "https://openalex.org/W7253664143"
+ },
+ {
+  "title": "Grasp-HGN: Grasping the Unexpected",
+  "year": 2025,
+  "type": "article",
+  "venue": "ACM Transactions on Embedded Computing Systems",
+  "all_venues": [
+   "ACM Transactions on Embedded Computing Systems",
+   "arXiv"
+  ],
+  "doi": "https://doi.org/10.1145/3762657",
+  "cited": 3,
+  "oa_url": "https://dl.acm.org/doi/pdf/10.1145/3762657",
+  "abstract": "For transradial amputees, robotic prosthetic hands promise to regain the capability to perform daily living activities. To advance next-generation prosthetic hand control design, it is crucial to address current shortcomings in robustness to out of lab artifacts, and generalizability to new environments. Due to the fixed number of object to interact with in existing datasets, contrasted with the virtually infinite variety of objects encountered in the real world, current grasp models perform poorly on unseen objects, negatively affecting users\u2019 independence and quality of life. To address this: (i) we define semantic projection, the ability of a model to generalize to unseen object types and show that conventional models like YOLO, despite 80% training accuracy, drop to 15% on unseen objects. (ii) We propose Grasp-LLaVA, a Grasp Vision Language Model enabling human-like reasoning to infer the suitable grasp type estimate based on the object\u2019s physical characteristics resulting in a significant 50.2% accuracy over unseen object types compared to 36.7% accuracy of an SOTA grasp estimation model. Lastly, to bridge the performance-latency gap, we propose Hybrid Grasp Network (HGN), an edge-cloud deployment infrastructure enabling fast grasp estimation on edge and accurate cloud inference as a fail-safe, effectively expanding the latency vs. accuracy Pareto. HGN with confidence calibration (DC) enables dynamic switching between edge and cloud models, improving semantic projection ",
+  "id": "https://openalex.org/W4413761343"
+ },
+ {
+  "title": "Neuromorphic and Photonic Intelligence for Low-Power Robotics, Edge AI and Autonomous Sensing",
+  "year": 2026,
+  "type": "reference-entry",
+  "venue": null,
+  "all_venues": [],
+  "doi": "https://doi.org/10.62311/nesx/rb-95sep-978-81-68314-05-4",
+  "cited": 0,
+  "oa_url": "https://content.jdmagicbox.com/quickquotes/images_main/-5es6drftugihgg-atth-coaf3hg1.pdf",
+  "abstract": "This research monograph develops an integrated framework for neuromorphic and photonic intelligence in energy-limited robotic systems, edge inference and autonomous sensing. It treats energy use as a system property shaped by sensing thresholds, optical conversion losses, memory movement, scheduling, actuator demands and safety fallback procedures. Across five chapters, the study connects event-driven representation, physical hardware constraints, statistical measurement models, causal evaluation, spiking and optical learning, multimodal uncertainty, safety-preserving control, reproducible data engineering and public-interest governance. Twenty-five context-specific mathematical formulations articulate testable mechanisms rather than reusing generic prediction equations. Ten research themes clarify the intellectual boundaries between sparse perception, photonic operations, embodied adaptation, mission reliability and the assessment of life-cycle impacts. Proposed experimental designs use paired hardware comparisons, calibrated power measurements, task-equivalent outcome checks, systematic fault injection and deployment-shift evaluation. Applications cover assistive robotics, industrial inspection, remote environmental observation and infrastructure response, with explicit attention to transfer across South Asia, Europe, Africa and the Americas. The result is a research-oriented monograph that offers formal models, measurement protocols, reproducible evaluation designs and gov",
+  "id": "https://openalex.org/W7237345453"
+ },
+ {
+  "title": "Deployable and multimodal human grasp intent inference in prosthetic hand control",
+  "year": 2025,
+  "type": "dissertation",
+  "venue": "Digital Repository Service (Northeastern University)",
+  "all_venues": [
+   "Digital Repository Service (Northeastern University)"
+  ],
+  "doi": "https://doi.org/10.17760/d20741517",
+  "cited": 5,
+  "oa_url": null,
+  "abstract": "For transradial amputees, robotic prosthetic hands promise to regain the capability to perform daily living activities. Among robotic control methods for prosthetic hand's actuators, coarse-grained grasp types are a common means of an effortless yet effective control. However, to advance next-generation prosthetic hand control design, it is crucial to address current shortcomings in robustness to out of lab artifacts, generalizability to new environments and deployment of such compute-intensive grasp estimators. First and foremost, current control methods based on physiological modality such as electromyography (EMG) are prone to yielding poor inference outcomes due to motion artifacts, muscle fatigue, and many more. Similarly, methods based on visual modality are also susceptible to its own artifacts, most often due to object occlusion, lighting changes, etc. To address such drawbacks of single modality approaches, we present a multimodal evidence fusion framework for grasp intent inference using eye-view video, eye-gaze, and EMG from the forearm processed by neural network models. Given the lack of a synchronized multimodal dataset for evaluating multimodal grasp estimation, we propose our own customized HANDSv2 dataset with the most complete EMG profile and visual data synchronized in time. Our experimental results indicate that fusing both modalities, on average, improves the instantaneous upcoming grasp type classification accuracy while in the reaching phase by 13.66% a",
+  "id": "https://openalex.org/W7116904171"
+ },
+ {
+  "title": "Uncertainty-Aware Fine-Tuning for Safe End-to-End Autonomous Navigation",
+  "year": 2026,
+  "type": "article",
+  "venue": "Journal of Advanced Artificial Intelligence Research",
+  "all_venues": [
+   "Journal of Advanced Artificial Intelligence Research"
+  ],
+  "doi": null,
+  "cited": 0,
+  "oa_url": "https://www.jaair.org/index.php/home/article/download/263/263",
+  "abstract": "End-to-end autonomous navigation systems increasingly rely on large neural models that map raw sensor streams to driving decisions, yet their deployment in safety-critical settings remains constrained by opaque uncertainty, distribution shift, and brittle post-training adaptation. This paper examines uncertainty-aware fine-tuning as a socio-technical capability rather than a narrow model optimization technique. It argues that safe end-to-end navigation requires uncertainty representations to be embedded across data curation, model adaptation, runtime assurance, fleet operations, governance, and sustainability planning. The analysis begins by distinguishing aleatoric and epistemic uncertainty and explaining why calibration, ensembles, and Bayesian approximations matter for vehicular perception and planning. It then considers fine-tuning architectures that balance task specialization with safety preservation, including simulation-based adaptation, conditional imitation, and post-training procedures that can erode or enhance robustness. The paper discusses infrastructure requirements for continuous validation, over-the-air updates, edge inference, and human oversight, emphasizing that uncertainty-aware fine-tuning changes the economics of testing and the distribution of liability. Cross-domain comparisons with aviation, medical artificial intelligence, and industrial robotics clarify how assurance cases, operational design domains, and fairness audits can be adapted to autonomou",
+  "id": "https://openalex.org/W7220092760"
+ },
+ {
+  "title": "Machine Learning and Deep Learning Techniques for Weed Detection in Agricultural Fields: Recent Advances, Challenges, and Future Directions",
+  "year": 2026,
+  "type": "article",
+  "venue": "International Journal of Computer Information Systems and Industrial Management Applications",
+  "all_venues": [
+   "International Journal of Computer Information Systems and Industrial Management Applications"
+  ],
+  "doi": "https://doi.org/10.70917/ijcisim-2026-5034",
+  "cited": 1,
+  "oa_url": "https://cspub-ijcisim.org/index.php/ijcisim/article/download/5034/4156",
+  "abstract": "Weed infestation is a key biotic limitation on agricultural productivity. Weeds compete with crops for light, water, nutrients and space, while increasing production costs and, in many instances, functioning as reservoirs for pests. Traditional weed management is mainly dependent on manual, mechanical and blanket chemical control. Herbicides are effective; yet, indiscriminate use increases input cost, accelerates herbicide resistance development, and raises environment and food safety problems. Precision agriculture so increasingly relies on computer vision, machine learning (ML), deep learning (DL), unmanned aerial vehicles (UAVs) and agricultural robotics to detect weeds and to assist site-specific treatment. This critical review summarizes the evolution of handcrafted color, texture, shape, spatial and spectral features with support vector machines, random forests, k-nearest neighbors and artificial neural networks to modern convolutional neural networks, YOLO-family object detectors, encoder-decoder segmentation models, transformers and hybrid architectures. The entire operational pipeline is investigated, including sensing, picture pre-processing, augmentation, feature representation, classification, detection, segmentation, model evaluation, edge deployment, and closed-loop actuation. Recent literature demonstrates that in the real-time object identification, YOLO versions are leading the way while U-Net and other networks are still dominating in the semantic segmentati",
+  "id": "https://openalex.org/W7204182659"
+ },
+ {
+  "title": "Federated Data Analytics Framework for Distributed Sound Source Localization Using Wireless Microphone Networks and TinyViT Learning",
+  "year": 2023,
+  "type": "article",
+  "venue": "Data Engineering and Applications",
+  "all_venues": [
+   "Data Engineering and Applications"
+  ],
+  "doi": "https://doi.org/10.64972/dea.2023.v2i4.3806d:66-79",
+  "cited": 0,
+  "oa_url": "http://www.wpias.edu.pl/ojs/index.php/dea/article/download/380/434",
+  "abstract": "Wireless microphone node arrays offer a flexible sensing layer for acoustic monitoring, emergency perception, conference-room interaction, and mobile robot audition, but their localization accuracy is often affected by non-identical node placement, packet-level instability, and acoustic-domain non-IID data. This paper proposes an improved FedProx-TinyViT model for distributed sound source localization in wireless microphone node arrays. Multichannel short-time spectra, phase-difference cues, and node confidence descriptors are transformed into compact acoustic tokens, and a TinyViT backbone with local-window attention and cross-node fusion is trained through FedProx under heterogeneous reverberation and signal-to-noise conditions. A simulated and replayed wireless array dataset with 8 node layouts, 12 source azimuths, 5 reverberation settings, and 6 noise conditions was used for evaluation. Compared with centralized CNN, local TinyViT, FedAvg-TinyViT, and FedNova-TinyViT baselines, the proposed model achieved a mean angular error of 3.84 degrees, a within-5-degree localization rate of 91.6%, a 38.7% reduction in uplink payload, and 18.4 ms edge inference latency on an ARM-class node. Under 20% packet loss, the method obtained a mean error of 5.21 degrees, whereas FedAvg-TinyViT reached 7.46 degrees. These results indicate that proximal federated optimization and lightweight attention can jointly improve accuracy, communication efficiency, and deployment tolerance for distribu",
+  "id": "https://openalex.org/W7225105695"
+ },
+ {
+  "title": "ARTO: Efficient Execution Integrity Attestation for Real-Time Operation of Cyber-Physical Systems",
+  "year": 2026,
+  "type": "conference-paper",
+  "venue": "USENIX Security Symposium",
+  "all_venues": [
+   "USENIX Security Symposium"
+  ],
+  "doi": null,
+  "cited": 1,
+  "oa_url": "https://www.usenix.org/system/files/usenixsecurity26-zhao-ruizhe.pdf",
+  "abstract": "Real-time embedded systems are prevalent in cyber-physical applications such as drones and autonomous vehicles. Due to their high complexity, the environmental uncertainties, and the openness to remote control, these systems are vulnerable to control-flow hijacking and data-only attacks that compromise runtime integrity and reliability. Traditional control-flow integrity (CFI) and data-flow integrity (DFI) approaches impose excessive overhead, while the control-flow attestation (CFA) allows detection latency incompatible with real-time constraints. This paper presents ARTO, the first control-flow and data-flow protection approach that integrates the control-flow attestation to provide strong security with competitive runtime overhead. Through the prover-side path segmentation and hash-based validation result caching, ARTO provides partial context-sensitive protection at minimal runtime cost, offloading complete context-sensitive detection to the remote verifier. Furthermore, ARTO implements an equivalence-class-based data-flow protection that combines the address-based target check for memory reads with the value-based checks to protect critical variables, stronger than the SOTA operation integrity enforcement in validating the read source for critical variables. Extensive evaluations on robotic vehicle autopilots confirm ARTO's efficacy in mitigating both control-flow and data-only attacks while maintaining runtime overhead within real-time limits, outperforming SOTA CFA and",
+  "id": "https://openalex.org/W7242719197"
+ },
+ {
+  "title": "An Exploration of Effects of Dark Mode on University Students: A Human Computer Interface Analysis",
+  "year": 2024,
+  "type": "preprint",
+  "venue": "TechRxiv",
+  "all_venues": [
+   "TechRxiv"
+  ],
+  "doi": "https://doi.org/10.36227/techrxiv.172684041.18809686/v1",
+  "cited": 1,
+  "oa_url": "https://www.techrxiv.org/doi/pdf/10.36227/techrxiv.172684041.18809686",
+  "abstract": "The time spent by students using digital devices for learning is increasing rapidly with the development of new, portable and instantly accessible technology, such as smartphones and digital tablets. Furthermore, during the pandemic, online learning has dramatically increased. This explosion in e-Learning which is traditionally different from pen and paper has brought a difficult situation because screen and paper have different natures. Although the screen has some advantages over paper, the screen glows and emits blue light to show the content, while paper doesn\u2019t. The emission of bright lights, especially blue light during night from a screen has many negative consequences for a user in the long term. [1] While studying online, students have to view the screen for a longer period of time. The brightness of the screen can be a bottleneck for students to study for a longer period of time. So, to reduce the emission of blue light, dark mode is a simple but a great option to have. [2] Implementing dark mode is not just about making the background darker, but also about balancing the color combination, contrast between background and items such as icons, text, images and many more UI elements. [3] Dark mode provides a great relief on minimizing the dry and painful eyes syndrome that are caused due to studying on a bright blue screen all night long. Bright lights also affect secretion of melatonin, a hormone needed for sleep. [4] Besides the health benefits, dark mode on various",
+  "id": "https://openalex.org/W4402678811"
+ },
+ {
+  "title": "Editorial: The convergence of AI, LLMs, and industry 4.0: enhancing BCI, HMI, and neuroscience research",
+  "year": 2026,
+  "type": "editorial",
+  "venue": "Frontiers in Computational Neuroscience",
+  "all_venues": [
+   "DOAJ (DOAJ: Directory of Open Access Journals)",
+   "Frontiers in Computational Neuroscience",
+   "PubMed",
+   "PubMed Central"
+  ],
+  "doi": "https://doi.org/10.3389/fncom.2026.1780276",
+  "cited": 4,
+  "oa_url": "https://public-pages-files-2025.frontiersin.org/journals/computational-neuroscience/articles/10.3389/fncom.2026.1780276/pdf",
+  "abstract": "models that infer and adapt to human state, moving beyond static prediction toward neuroadaptive control: models must handle non-stationary signals, inter-subject variability, and context dependence, and must deliver uncertainty-aware outputs that can be used for safe adaptation. Second, it requires LLM-centric interaction layers that serve as the cognitive interface between humans and complex systems supporting explanation, decision support, and interactive reasoning but also introducing new variables into the socio-technical system (trust calibration, cognitive offloading, overreliance, and changes in attentional allocation). Third, it requires Industry 4.0grade deployment substrates: integration into cyber-physical systems with latency and reliability constraints; continuous monitoring for drift and failure modes; and governance mechanisms that are implementable, auditable, and resilient. The four published articles (Ref: i,ii,iii,iv) instantiate this convergence agenda from four complementary entry points that, when viewed together, form a coherent research mosaic. Edwards (2024) provides a conceptual and architectural argument that safe AI, especially when embedded in interactive settings that requires explicit computational machinery for perspective taking and value-grounded behavior, shifting alignment from a post-hoc constraint to a designed system layer. Jiang et al. (2025) bring the convergence into measurable neuroergonomics by framing LLM interaction as a modulato",
+  "id": "https://openalex.org/W7127134078"
+ }
+]

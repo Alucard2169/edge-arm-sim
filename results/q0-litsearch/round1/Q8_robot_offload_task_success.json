@@ -1,0 +1,722 @@
+[
+ {
+  "title": "Offloading Robot Control with 5G",
+  "year": 2022,
+  "type": "conference-paper",
+  "venue": "IEEE Consumer Communications and Networking Conference",
+  "all_venues": [
+   "IEEE Consumer Communications and Networking Conference"
+  ],
+  "doi": "https://doi.org/10.1109/ccnc49033.2022.9700709",
+  "cited": 22,
+  "oa_url": null,
+  "abstract": "Simultaneous Localization and Mapping (SLAM), among other critical functions of mobile robots, such as navigation, are computationally expensive. When deployed at the robot, those functions demand high energy consumption and result in shorter operation time. Offloading SLAM to an Edge Cloud (EC) can significantly reduce the robot\u2019s computing demand and resources, subsequently reducing energy consumption. We offload intelligence of mobile robot control functionality, i.e., navigation, localization, and control to an EC. The EC processes sensor data and sends the robot the directional velocities. Meanwhile, a 5G wireless connection ensures the necessary low latencies and high throughputs. We demonstrate the feasibility of offloading SLAM and navigation in an EC based on a use case in automotive production. Additionally, we developed a digital twin of the robot and visualized its current sensor data.",
+  "id": "https://openalex.org/W4211041727"
+ },
+ {
+  "title": "Robot Rover Intelligence Offloading Through a 5G Network",
+  "year": 2024,
+  "type": "conference-paper",
+  "venue": "IEEE Conference on Engineering Informatics (ICEI)",
+  "all_venues": [
+   "IEEE Conference on Engineering Informatics (ICEI)"
+  ],
+  "doi": "https://doi.org/10.1109/icei64305.2024.10912111",
+  "cited": 1,
+  "oa_url": null,
+  "abstract": "Network Slicing (NS) and Software Defined Networking (SDN) are network virtualization technologies that optimize the utilization of infrastructure and resource allocation to make the Beyond 5G (B5G) network more flexible. The software-defined control in mobile networks, especially in the Radio Access Network (RAN) \u2014 enables a broader range of use cases and new services, as well as easier future evolution via programmability. At the same time, developing a software-defined RAN (SD-RAN) is difficult due to the unique nature of the wireless resources to be managed and the strict timing constraints associated with certain key RAN control operations like resource scheduling. This paper explores the scheduling mechanisms that cover both the downlink and the uplink to slash the latency for UltraReliable Low Latency Communications (URLLC) slices even in the situation where the radio resources are being shared among multiple users with different scheduling algorithms such as round-robin, fair proportion, and maximum throughput. In addition, this paper demonstrates the effect of static as well as dynamic resource allocation on the key performance indicators (i.e., latency and throughput) of individual users under various network loads and network configurations.",
+  "id": "https://openalex.org/W4408359533"
+ },
+ {
+  "title": "Evaluating Distributed Computation Offloading Scalability for Multiple Robots",
+  "year": 2023,
+  "type": "conference-paper",
+  "venue": "International Conference on Fog and Mobile Edge Computing (FMEC)",
+  "all_venues": [
+   "International Conference on Fog and Mobile Edge Computing (FMEC)",
+   "Maynooth University ePrints and eTheses Archive (Maynooth University)"
+  ],
+  "doi": "https://doi.org/10.1109/fmec59375.2023.10306061",
+  "cited": 1,
+  "oa_url": "https://mural.maynoothuniversity.ie/id/eprint/18049/2/Evaluating_Distributed_Computation_Offloading_Scalability_for_Multiple_Robots_Revised.pdf",
+  "abstract": "Perception in robotics using modern deep learning approaches is often computationally expensive. Cloud robotics and edge robotics provide possible solutions to this. In particular, computation offloading permits compute-constrained robots to offload compute tasks from the robot itself to more capable servers (the remote brain). However, the scalability of computation offloading for robots sharing a WiFi network has typically not been considered. In this work, we investigated the scalability of offloading to the cloud and edge for deployments of multiple robots in real-world settings and network conditions. We interpret typical network performance metrics such as latency, throughput, and packet loss in terms of their effect on robot computations to help to understand this question. To characterize the problem further, we introduce three different static offloading profiles based on the sensing capabilities of currently available robot platforms and examined these in a number of experiments on both simulated and physical wireless networks. Our results show that WiFi network capacity is much less than advertised when subjected to offloading data traffic and indicates limitations on the number of robots that can concurrently use computation offloading in a given space and the amount of data that they can transfer. This has significant implications for the dense deployment of robots that depend on computation offloading to meet their required service level.",
+  "id": "https://openalex.org/W4388483114"
+ },
+ {
+  "title": "NPU Offloading of a Frozen Visual Encoder for Robot Policy Training",
+  "year": 2026,
+  "type": "preprint",
+  "venue": "arXiv",
+  "all_venues": [
+   "arXiv"
+  ],
+  "doi": "https://doi.org/10.48550/arxiv.2608.15002",
+  "cited": 0,
+  "oa_url": "https://arxiv.org/pdf/2608.15002",
+  "abstract": "When a robot policy is trained for a new task or dataset, its visual encoder can be frozen and only its action generation module trained, reducing training cost. Freezing removes the encoder's backward pass, but its forward pass must still run at every training step because the input images change, so it keeps consuming GPU compute. We therefore ask whether moving this computation to a low power AI accelerator such as an NPU can reduce total energy despite the added data transfer and longer training time, and how it affects policy performance. We built an asynchronous training pipeline that uses both a GPU and an NPU for the AR-Actor specialist. The frozen visual encoder runs in A8W8 INT8 on a Mobilint Aries2 NPU, while the FP32 action expert is trained on an NVIDIA GeForce RTX 5060 Ti GPU. We compared a GPU-only baseline with four conditions, L1 to L4, which gradually extend NPU offloading from one to four Transformer encoder layers. Each condition was trained for 30,000 steps with three random seeds. We measured GPU board power for the GPU-only condition and combined GPU and NPU board power for the NPU conditions. Energy per sample decreased by 17.1% in L1, which offloaded ResNet18 and the first encoder layer, and by 27.9% in L4, which offloaded ResNet18 and all four encoder layers. In contrast, training time per sample increased by 15.2% in L1 and 37.7% in L4, and peak allocated GPU memory decreased by 19.8 to 20.7%. The 15 resulting policies were each evaluated with the s",
+  "id": "https://openalex.org/W7203667437"
+ },
+ {
+  "title": "A Scalable Offloading Method for Simultaneous Localization and Mapping Processing in Multi-Robot Environments",
+  "year": 2026,
+  "type": "conference-paper",
+  "venue": "International Conference on Artificial Intelligence, Computer, Data Sciences and Applications (ACDSA)",
+  "all_venues": [
+   "International Conference on Artificial Intelligence, Computer, Data Sciences and Applications (ACDSA)"
+  ],
+  "doi": "https://doi.org/10.1109/acdsa67686.2026.11467803",
+  "cited": 0,
+  "oa_url": null,
+  "abstract": "In recent years, the application of multiple autonomous mobile robots has become widespread for tasks such as logistics and facility cleaning. Many of these robots utilize Simultaneous Localization and Mapping (SLAM) for autonomous navigation. However, SLAM processes are typically computationally intensive, which raises concerns about degraded throughput on robots with limited computational resources. One proposed solution is to offload the SLAM process to external computational resources. Previous studies have proposed methods for offloading SLAM processing using edge computing, as well as approaches that enable failover between gateways to which the SLAM process is offloaded. However, these approaches have the limitation that they do not enable server switching that accounts for the load balancing of the computational resources performing SLAM processing. This research, therefore, implements a serverswitching mechanism for the purpose of load balancing the SLAM process. To achieve this objective, we enabled horizontal scaling of the SLAM process by decoupling its components. Specifically, Cartographer, a SLAM algorithm, was deployed on edge servers, while the robot's structural information and the map data generated by the SLAM process were stored in a separate database. This architecture is expected to contribute to the realization of efficient load balancing via a load balancer.",
+  "id": "https://openalex.org/W7154577307"
+ },
+ {
+  "title": "CadenceKV: Efficient Long-Horizon Robotic World Modeling via Predictive KV Cache Offloading",
+  "year": 2026,
+  "type": "preprint",
+  "venue": "arXiv",
+  "all_venues": [
+   "arXiv"
+  ],
+  "doi": null,
+  "cited": 0,
+  "oa_url": "https://arxiv.org/pdf/2612.31771",
+  "abstract": "Robotic world models support planning by predicting how a scene will change as a robot acts. A longer attention window lets the model use earlier observations to keep its predictions consistent over time. It also requires a larger key-value (KV) cache. Offloading older KV states to host memory saves GPU memory, but fetching them only after each layer computes its attention query can stall generation. We introduce CadenceKV, a training-free framework for predictive KV offloading in autoregressive video diffusion. Its multi-timescale predictor uses attention scores from the preceding chunk to prefetch relevant history. Within the current chunk, it predicts each layer's query from an earlier activation and the target layer's own conditioning. Existing query-aware selectors can thus identify changes in demand before the target query is available. The model reuses the refined selection across denoising steps, giving a deadline-aware scheduler multiple opportunities to incorporate newly retrieved KV states without blocking generation. On 34 s MiniWorld rollouts from held-out DROID episodes, CadenceKV achieves a 1.90x speedup over long-window inference. In the final 17 s, it improves three-view PSNR against recorded observations by 0.28 dB over the short window. On RoboTwin 2.0, CadenceKV reduces LingBot-VA's peak GPU history KV memory by 64% with similar task success.",
+  "id": "https://openalex.org/W7253927980"
+ },
+ {
+  "title": "Quantum-enhanced digital twin IoT for efficient healthcare task offloading",
+  "year": 2025,
+  "type": "article",
+  "venue": "Discover Applied Sciences",
+  "all_venues": [
+   "Brunel University Research Archive (BURA) (Brunel University London)",
+   "DOAJ (DOAJ: Directory of Open Access Journals)",
+   "Discover Applied Sciences"
+  ],
+  "doi": "https://doi.org/10.1007/s42452-025-07101-2",
+  "cited": 17,
+  "oa_url": "https://link.springer.com/content/pdf/10.1007/s42452-025-07101-2.pdf",
+  "abstract": "Task offloading frameworks play a crucial role in modern healthcare by optimizing resource utilization, reducing computational burdens, and enabling real-time medical decision-making. However, existing Digital Twin (DT)-based healthcare models suffer from high latency, inefficient resource allocation, cybersecurity vulnerabilities, and computational limitations when processing large-scale patient data. These constraints pose significant risks in time-sensitive applications such as ICU monitoring, robotic-assisted surgeries, and telemedicine. To address these limitations, this paper introduces a Quantum-Enhanced DT-IoT framework, integrating Artificial Intelligence (AI), Quantum Computing (QC), DT, and the Internet of Things (IoT) for real-time, secure, and efficient healthcare task offloading. The proposed system introduces two key optimization algorithms: (1) DTH-ATB-MAPPO, which dynamically adjusts task scheduling and resource distribution, and (2) AQDT-IoT, which enhances computational efficiency and cybersecurity compliance in 6 G-enabled IoT networks. By leveraging Approximate Amplitude Encoding (AAE) and Grover\u2019s search, the framework enhances task offloading efficiency, enabling faster decision-making and optimized resource distribution across 6 G-enabled IoT networks. Empirical evaluations show that quantum preprocessing improved Task Offloading Success Rate (TOSR) by 32% and reduced the Error Rate (ER) by 80%, significantly outperforming traditional DT-based healthca",
+  "id": "https://openalex.org/W4410700484"
+ },
+ {
+  "title": "A Testbed for Enabling Intelligence Offloading in Edge Computing for Object Detection",
+  "year": 2026,
+  "type": "conference-paper",
+  "venue": "Escola Regional de Alto Desempenho de S\u00e3o Paulo (ERAD-SP)",
+  "all_venues": [
+   "Escola Regional de Alto Desempenho de S\u00e3o Paulo (ERAD-SP)"
+  ],
+  "doi": "https://doi.org/10.5753/eradsp.2026.30828",
+  "cited": 0,
+  "oa_url": "https://sol.sbc.org.br/index.php/eradsp/article/download/45832/45593",
+  "abstract": "The use of Machine Learning models and IoT devices for low-latency and energy-efficient decision-making continues to grow. This paper presents and evaluates a ROS 2-based edge computing framework for distributed You Only Look Once (YOLO) object detection on heterogeneous Single Board Computers for autonomous mobile robotics. Experimental results show that performance depends on hardware roles and scheduling decisions rather than computational power alone. Offloading inference to a GPU server reduced inference latency by approximately 30% and increased throughput by more than one order of magnitude, while the proposed Random Weighted scheduler improved load balancing and increased successful object detections in heterogeneous environments.",
+  "id": "https://openalex.org/W7222200095"
+ },
+ {
+  "title": "D2D-Assisted MEC Bidirectional Task Offloading and Resource Allocation in IIoT",
+  "year": 2025,
+  "type": "conference-paper",
+  "venue": "IEEE Data Driven Control and Learning Systems Conference (DDCLS)",
+  "all_venues": [
+   "IEEE Data Driven Control and Learning Systems Conference (DDCLS)"
+  ],
+  "doi": "https://doi.org/10.1109/ddcls66240.2025.11065830",
+  "cited": 2,
+  "oa_url": null,
+  "abstract": "Mobile Edge Computing (MEC) and Device-to-Device (D2D) communication show remarkable effects in solving the problem of insufficient device computing resources in Industrial Internet of Things (IIoT). Tasks can be offloaded to MEC servers or idle robots to reduce computation delay and avoid network congestion. However, with D2D communication, the dimensionality explosion problem arises due to complex offloading strategies in real-world scenarios. To address this concern, we design a Bidirectional Task Offloading and Resource Allocation (BTORA) algorithm based on multi-agent deep reinforcement learning. The BTORA algorithm employs an action mask mechanism to dynamically limit the offloading action space of the task generating device to fully utilize the computational resources. In addition, Transformer is utilized to allow Mixing network to focus on the key informations of task offloading, thus optimizing the task offloading decision. Simulation results show that the BTORA algorithm outperforms existing algorithms in terms of cumulative reward, average processing delay, and average offloading success rate while maintaining a lightweight model.",
+  "id": "https://openalex.org/W4412345802"
+ },
+ {
+  "title": "Towards the Advanced Data Processing for Medical Applications Using Task Offloading Strategy",
+  "year": 2022,
+  "type": "conference-paper",
+  "venue": "IEEE International Conference on Wireless and Mobile Computing, Networking and Communications (WiMob)",
+  "all_venues": [
+   "IEEE International Conference on Wireless and Mobile Computing, Networking and Communications (WiMob)",
+   "Tampere University Institutional Repository (Tampere University)"
+  ],
+  "doi": "https://doi.org/10.1109/wimob55322.2022.9941708",
+  "cited": 7,
+  "oa_url": null,
+  "abstract": "Broad adoption of resource-constrained devices for medical use has additional limitations in terms of execution of delay-sensitive medical applications. As one of the solutions, new ways of computational offloading could be developed and integrated. The recently emerged Mobile Edge Computing (MEC) and Mobile Cloud Computing (MCC) paradigms attempt to address this problem by offloading tasks to a the resource-rich server. In the context of the availability of eHealth services for all patients, independently of the location, the implementation of MEC and MCC could help ensure a high availability of medical services. Remote medical examination, robotic surgery, and cardiac telemetry require efficient computing solutions. This work discusses three alternative computing models: local computing, MEC, and MCC. We have designed a Matlab-based tool to calculate and compare the response time and energy efficiency. We show that local computing demands 48 times more power than MEC/MCC with increasing packet workload. On the other hand, the throughput of MEC/MCC highly depends on the parameters of the communication channel. Finding an optimal trade-off between the response time and energy consumption is an important research question that could not be solved without investigating the system's bottlenecks.",
+  "id": "https://openalex.org/W4309156651"
+ },
+ {
+  "title": "SHARP: Supercomputing for High-speed Avoidance and Reactive Planning for Robots",
+  "year": 2026,
+  "type": "conference-paper",
+  "venue": "Proceedings - IEEE International Conference on Robotics and Automation/Proceedings",
+  "all_venues": [
+   "Proceedings - IEEE International Conference on Robotics and Automation/Proceedings",
+   "arXiv"
+  ],
+  "doi": "https://doi.org/10.1109/icra57385.2026.11696233",
+  "cited": 1,
+  "oa_url": "https://arxiv.org/pdf/2509.19486",
+  "abstract": "This paper presents SHARP (Supercomputing for High-speed Avoidance and Reactive Planning), a proof-of-concept study demonstrating how high-performance computing (HPC) can enable millisecond-scale responsiveness in robotic control. While modern robots face increasing demands for reactivity in human\u2013robot shared workspaces, onboard processors are constrained by size, power, and cost. Offloading to HPC offers massive parallelism for trajectory planning, but its feasibility for real-time robotics remains uncertain due to network latency and jitter. We evaluate SHARP in a stress-test scenario where a 7-DOF manipulator must dodge high-speed foam projectiles. Using a hash-distributed multi-goal A* search implemented with MPI on both local and remote HPC clusters, the system achieves mean planning latencies of 22.9 ms (local) and 30.0 ms (remote, 300 km away), with avoidance success rates of 84% and 88%, respectively. These results show that when round-trip latency remains within the tens-of-milliseconds regime, HPC-side computation is no longer the bottleneck, enabling avoidance well below human reaction times. The SHARP results motivate hybrid control architectures: low-level reflexes remain onboard for safety, while bursty, high-throughput planning tasks are offloaded to HPC for scalability. By reporting per-stage timing and success rates, this study provides a reproducible template for assessing the real-time feasibility of HPC-driven robotics. Collectively, SHARP reframes HPC of",
+  "id": "https://openalex.org/W7220843343"
+ },
+ {
+  "title": "Model inference over 5G networks for robotics",
+  "year": 2025,
+  "type": "report",
+  "venue": "Zenodo (CERN European Organization for Nuclear Research)",
+  "all_venues": [
+   "Zenodo (CERN European Organization for Nuclear Research)"
+  ],
+  "doi": "https://doi.org/10.5281/zenodo.17973508",
+  "cited": 0,
+  "oa_url": "https://zenodo.org/records/17973509/files/Model%20inference%20over%205G%20networks%20for%20robotics.pdf",
+  "abstract": "This work studies compute offloading for mobile-robotics perception by abstracting CNN inference from the robot to edge and remote servers within a ROS 2 pipeline. The OMZ person-detection-0200 model is executed using OpenVINO, with video streamed via GStreamer over a private 5G network. Three deployments are compared: on-board inference, edge inference, and remote server inference. Average inference time decreases from 5.177 ms (on-board) to 4.998 ms (edge) and 1.291 ms (remote), while recommended throughput increases from 35.088 FPS to 41.858 FPS and 83.612 FPS. Results confirm that compute placement strongly impacts both latency and achievable frame rate, and that tail behaviour must be considered alongside central tendency when selecting an execution locus.",
+  "id": "https://openalex.org/W7116106739"
+ },
+ {
+  "title": "Analog Twin Framework for Human and AI Supervisory Control and Teleoperation of Robots",
+  "year": 2022,
+  "type": "article",
+  "venue": "IEEE Transactions on Systems, Man, and Cybernetics: Systems",
+  "all_venues": [
+   "IEEE Transactions on Systems, Man, and Cybernetics: Systems",
+   "arXiv"
+  ],
+  "doi": "https://doi.org/10.1109/tsmc.2022.3216206",
+  "cited": 22,
+  "oa_url": "https://arxiv.org/pdf/2210.16703",
+  "abstract": "Resource-constrained mobile robots that lack the capability to be completely autonomous can rely on a human or artificial intelligence (AI) supervisor acting at a remote site (e.g., control station or cloud) for their control. Such a supervised autonomy or cloud-based control of a robot poses high networking and computing capabilities requirements at both sites, which are not easy to achieve. This article introduces and analyzes a new analog twin (AT) framework by synchronizing mobility between two mobile robots, where one robot acts as an AT to the other robot. We devise a novel priority-based supervised bilateral teleoperation strategy for goal navigation tasks to validate the proposed framework. The practical implementation of a supervised control strategy on this framework entails a mobile robot system divided into a Master\u2013Client scheme over a communication channel where the Client robot resides on the site of operation guided by the Master robot through an agent (human or AI) from a remote location. The Master robot controls the Client robot with its autonomous navigation algorithm, which reacts to the predictive force received from the Client robot. We analyze the proposed strategy in terms of network performance (throughput and delay), task performance (tracking error and goal reach accuracy), and computing efficiency (memory and CPU utilization). Extensive simulations and real-world experiments demonstrate the method\u2019s novelty, flexibility, and versatility in realizi",
+  "id": "https://openalex.org/W4312675763"
+ },
+ {
+  "title": "Jamming-Resistant Task Offloading Optimization in MEC-Enabled VIC: A Mean-Field Game based Stochastic Network Calculus Approach",
+  "year": 2025,
+  "type": "preprint",
+  "venue": "SSRN Electronic Journal",
+  "all_venues": [
+   "SSRN Electronic Journal"
+  ],
+  "doi": "https://doi.org/10.2139/ssrn.5765966",
+  "cited": 0,
+  "oa_url": "https://doi.org/10.2139/ssrn.5765966",
+  "abstract": "",
+  "id": "https://openalex.org/W4416332270"
+ },
+ {
+  "title": "VTP: A Task-Aware Transmission Protocol for Edge Vision-Language-Action Robotic Systems",
+  "year": 2026,
+  "type": "conference-paper",
+  "venue": "IEEE/CIC International Conference on Communications in China (ICCC)",
+  "all_venues": [
+   "IEEE/CIC International Conference on Communications in China (ICCC)"
+  ],
+  "doi": "https://doi.org/10.1109/iccc70295.2026.11680263",
+  "cited": 0,
+  "oa_url": null,
+  "abstract": "Vision-Language-Action (VLA) models are increasingly offloaded to edge servers, making visual transmission critical for continuous robotic execution. Under packet-loss conditions, delayed or incomplete visual delivery may postpone the generation of subsequent action chunks. However, visual transmission in edge-assisted VLA systems is task-dependent: large-motion phases are relatively tolerant of incomplete historical visual information, whereas fine-grained manipulation phases require more complete visual inputs. Meanwhile, different visual frames contribute unequally to VLA inference results. Conventional transport protocols treat packets uniformly and do not consider VLA task requirements. Based on these observations, we propose the Task-Aware VLA Transmission Protocol (VTP), a customized transmission protocol for edgeassisted VLA systems. VTP estimates task phase from inter-frame visual activity and adapts packet-level transmission according to task phase and frame importance. Specifically, VTP prioritizes packets of critical anchor frames while selectively aborting delayed recovery of prior-frame packets. At the edge server, VTP reconstructs unavailable prior frames through interpolation to maintain continuous visual inputs for the VLA model. Extensive experiments show that VTP reduces visual delivery delay and improves deadline-bounded task success, achieving an 85.0% task success rate under a 10% packet loss rate.",
+  "id": "https://openalex.org/W7213406950"
+ },
+ {
+  "title": "Consensus-based Resource Scheduling for Collaborative Multi-Robot Tasks",
+  "year": 2023,
+  "type": "conference-paper",
+  "venue": "IEEE International Conference on Robotic Computing (IRC)",
+  "all_venues": [
+   "IEEE International Conference on Robotic Computing (IRC)",
+   "arXiv"
+  ],
+  "doi": "https://doi.org/10.1109/irc59093.2023.00059",
+  "cited": 5,
+  "oa_url": "https://arxiv.org/pdf/2311.10194",
+  "abstract": "We propose integrating the edge-computing paradigm into the multi-robot collaborative scheduling to maximize resource utilization for complex collaborative tasks, which many robots must perform together. Examples include collaborative map-merging to produce a live global map during exploration instead of traditional approaches that schedule tasks on centralized cloud-based systems to facilitate computing. Our decentralized approach to a consensus-based scheduling strategy benefits a multi-robot-edge collaboration system by adapting to dynamic computation needs and communication-changing statistics as the system tries to optimize resources while maintaining overall performance objectives. Before col-laborative task offloading, continuous device, and network profiling are performed at the computing resources, and the distributed scheduling scheme then selects the resource with maximum utility derived using a utility maximization approach. Thorough evaluations with and without edge servers on simu-lation and real-world multi-robot systems demonstrate that a lower task latency, a large throughput gain, and better frame rate processing may be achieved compared to the conventional edge-based systems.",
+  "id": "https://openalex.org/W4393141269"
+ },
+ {
+  "title": "Motion estimation from video for high-throughput lens-less 3D millimeter-wave imaging",
+  "year": 2021,
+  "type": "conference-paper",
+  "venue": "Passive and Active Millimeter-Wave Imaging",
+  "all_venues": [
+   "Passive and Active Millimeter-Wave Imaging"
+  ],
+  "doi": "https://doi.org/10.1117/12.2586032",
+  "cited": 1,
+  "oa_url": null,
+  "abstract": "Lens-less millimeter-wave (mmWave) imaging of moving objects using a sparse array relies on knowledge of the relative positions between the moving object and the imaging system to enable coherent image reconstruction. However, accurate object position information is rarely available in commercial applications where the moving object, e.g. a conveyor belt or a robot, is controlled independently of the imaging system, or where the imaged objects move autonomously. This poses a significant hurdle for many commercial mmWave imaging applications. We present a video-based motion extraction approach for active mmWave imaging. The object velocity is extracted in real time from motion vectors obtained from a compressed video. This information is combined with readouts from a distance sensor to infer the position of the object at each time instant. Leveraging video-derived motion vectors enables the offloading of computational complexity of 2-D spatial correlations to highly optimized algorithms operating on camera frames. We show experimentally that the image quality of a commercial high-throughput 3-D mmWave imaging system prototype is improved significantly by this approach when the velocity of the target is unknown and time-varying. We furthermore show that image quality is also improved compared to known average motion profiles of the imaged objects. Using a lab setup with known ground truth, we show that the RMS position error is 2.5 mm over a travel length of 0.52 m. This is bet",
+  "id": "https://openalex.org/W3156643451"
+ },
+ {
+  "title": "SM2: Towards Reliable and Scalable Robotics Middleware Beyond ROS2",
+  "year": 2026,
+  "type": "conference-paper",
+  "venue": "IEEE International Conference on Communications workshops",
+  "all_venues": [
+   "IEEE International Conference on Communications workshops",
+   "PORTO@Iris"
+  ],
+  "doi": "https://doi.org/10.1109/iccworkshops63917.2026.11586491",
+  "cited": 1,
+  "oa_url": "https://iris.polito.it/bitstream/11583/3009278/1/2026003079.pdf",
+  "abstract": "Modern robotic systems increasingly rely on modular software frameworks such as Robot Operating System 2 (ROS2) to support real-time, high-throughput communication across distributed components. However, as the demand for specialized hardware capabilities (e.g., GPUs or FPGAs for inference) increases, delivering self-contained robots equipped with all the necessary components is becoming increasingly challenging. The simplest and most adopted solution is to rely on dedicated edge devices with all the necessary components to perform offloading of (part of) the computation. In this regard, ROS2\u2019s reliance on Data Distribution Service (DDS) introduces significant performance degradation when networked communication is involved, often impacting even local intra-process exchanges under adverse network conditions. To address this limitation, we present Scalable Middleware 2 (SM2), a lightweight and deterministic middleware for intra- and inter-robot communication. SM2 separates local inter-process communication from network transport, ensuring that local performance remains predictable and unaffected by remote disruptions. Experimental results demonstrate that SM2 achieves comparable throughput to state-of-the-art alternatives such as Zenoh, while requiring significantly fewer system resources. Moreover, SM2 supports higher communication frequencies and lower latency, especially as the number of communicating ROS2 nodes increases. These results highlight SM2 as a scalable and resou",
+  "id": "https://openalex.org/W7168401128"
+ },
+ {
+  "title": "ARROW: Energy-Aware Real-Time Navigation of Mobile Robots with Edge-Cloud Orchestration",
+  "year": 2026,
+  "type": "conference-paper",
+  "venue": "Pan-Hellenic Conference on Progress in Computing and Informatics (PCI)",
+  "all_venues": [
+   "Pan-Hellenic Conference on Progress in Computing and Informatics (PCI)"
+  ],
+  "doi": "https://doi.org/10.1145/3829216.3829284",
+  "cited": 0,
+  "oa_url": "https://dl.acm.org/doi/pdf/10.1145/3829216.3829284?download=true",
+  "abstract": "The domain of autonomous navigation is rapidly evolving. This paper focuses on Unmanned Ground Vehicles (UGV) by employing Deep Learning models for perception tasks such as arrow-marking recognition for navigation. The devices operate under resource constraints because they are implemented on embedded hardware platforms where processing capacity and system metrics must be carefully managed. In parallel, fluctuations in wireless network conditions, affect the feasibility of offloading computationally demanding tasks to the cloud. In this paper, we investigate a framework that dynamically determines whether to perform deep neural network inference locally or to offload it, taking into account both network bandwidth availability and system resources. The framework monitors real-time parameters including network quality, latency, and onboard resource utilization, and applies an adaptive decision policy to successful navigation while respecting resource constraints. The feasibility of this approach is evaluated through a TurtleBot navigation scenario that employs convolutional neural networks, such as VGG-16 and VGG-19, for arrow-marking classification. The experimental results demonstrate that the proposed bandwidth- and energy-aware strategy achieves a balanced trade-off between latency, task success rate, and energy efficiency, outperforming static local-only and cloud-only baselines.",
+  "id": "https://openalex.org/W7222998154"
+ },
+ {
+  "title": "Quadrupped-Legged Robot Movement Plan Generation using Large Language Model",
+  "year": 2025,
+  "type": "conference-paper",
+  "venue": "International Conference on Computer Engineering, Network, and Intelligent Multimedia (CENIM)",
+  "all_venues": [
+   "International Conference on Computer Engineering, Network, and Intelligent Multimedia (CENIM)",
+   "arXiv"
+  ],
+  "doi": "https://doi.org/10.1109/cenim67940.2025.11326112",
+  "cited": 2,
+  "oa_url": "https://arxiv.org/pdf/2512.21293",
+  "abstract": "Traditional control interfaces for quadruped robots often impose a high barrier to entry, requiring specialized technical knowledge for effective operation. To address this, this paper presents a novel control framework that integrates Large Language Models (LLMs) to enable intuitive, natural language-based navigation. We propose a distributed architecture where high-level instruction processing is offloaded to an external server to overcome the onboard computational constraints of the DeepRobotics Jueying Lite 3 platform. The system grounds LLM-generated plans into executable ROS navigation commands using real-time sensor fusion (LiDAR, IMU, and Odometry). Experimental validation was conducted in a structured indoor environment across four distinct scenarios, ranging from singleroom tasks to complex cross-zone navigation. The results demonstrate the system\u2019s robustness, achieving an aggregate success rate of over 90% across all scenarios, validating the feasibility of offloaded LLM-based planning for autonomous quadruped deployment in real-world settings.",
+  "id": "https://openalex.org/W7123801975"
+ },
+ {
+  "title": "RoVA: Robotic Video Analytics With Neural Augmented Configuration Adaptation",
+  "year": 2025,
+  "type": "article",
+  "venue": "IEEE Transactions on Vehicular Technology",
+  "all_venues": [
+   "IEEE Transactions on Vehicular Technology"
+  ],
+  "doi": "https://doi.org/10.1109/tvt.2025.3638795",
+  "cited": 1,
+  "oa_url": null,
+  "abstract": "In this paper, we propose a robotic video analytics (RoVA) system to tackle the challenges of shifting video targets and fluctuating channel conditions arising from robot mobility, which have been overlooked in previous static camera-based research. To address the gap, we first design a joint computation offloading and configuration adaptation framework to maximize analytics accuracy under strict long-term latency constraints. Lyapunov optimization is applied to address the coupling in decisions across time slots and to decompose the original problem into manageable per-time interval subproblems. Given the inherent complexity of the mixed- integer nonlinear programming (MINLP) formulation, the subproblem is reformulated as a Markov Decision Process (MDP) to facilitate a data-driven solution. RoVA trains a deep reinforcement learning (DRL) model built on a double deep Q-network (DDQN) to capture and adapt to system dynamics. By integrating real-time throughput information and sensor observations, the model adjusts configurations to effectively mitigate the challenges posed by camera mobility and unpredictable bandwidth conditions. Experimental evaluations with real-world data demonstrate that RoVA stabilizes system queues and outperforms the state-of-the-art approaches.",
+  "id": "https://openalex.org/W7108245376"
+ },
+ {
+  "title": "A cloud robotics architecture for greenhouse strawberry harvesting with single-pass data collection",
+  "year": 2026,
+  "type": "article",
+  "venue": "Industrial Robot the international journal of robotics research and application",
+  "all_venues": [
+   "Industrial Robot the international journal of robotics research and application"
+  ],
+  "doi": "https://doi.org/10.1108/ir-09-2025-0306",
+  "cited": 4,
+  "oa_url": null,
+  "abstract": "Purpose This paper presents a cloud robotics architecture for greenhouse strawberry harvesting, designed as a two-phase workflow that decouples perception from actuation. This study aims to demonstrate the feasibility and scalability of cloud-based perception offloading in structured agricultural environments. Design/methodology/approach In Phase 1, the robot performs single-pass data collection, capturing red, blue, green, and depth images and transmitting them to a cloud server for processing. In Phase 2, harvesting is executed based on cloud-computed localization results. Three models are developed: error propagation for localization accuracy, cloud latency for permissible delays and probabilistic harvest success linking detection, localization and gripping reliability. Findings Experiments confirmed localization repeatability of 0.6 mm root-mean-square within the 11 mm tolerance of the cutter\u2013gripper, harvesting success rates of 97.9% in open/cluttered arrangements and 81.7% in overlapping clusters and average cycle times of 1.6 s per plant for data collection and 7.8 s per fruit for harvesting. Cloud latency tests yielded delays from 1.6 to 13.8 s depending on network condition, validating the latency model. Cost analysis showed that lightweight robots using low-cost processors (e.g. Raspberry Pi 4) can leverage cloud resources, avoiding expensive onboard graphical processing units and enabling scalable multi-robot deployment. Originality/value To the best of the authors",
+  "id": "https://openalex.org/W7127635807"
+ },
+ {
+  "title": "An LLM-powered Natural-to-Robotic Language Translation Framework with Correctness Guarantees",
+  "year": 2025,
+  "type": "conference-paper",
+  "venue": "International Joint Conference on Neural Networks (IJCNN)",
+  "all_venues": [
+   "International Joint Conference on Neural Networks (IJCNN)"
+  ],
+  "doi": "https://doi.org/10.1109/ijcnn64981.2025.11227927",
+  "cited": 2,
+  "oa_url": null,
+  "abstract": "The Large Language Models (LLM) are increasingly being deployed in robotics to generate robot control programs for specific user tasks, enabling embodied intelligence. Existing methods primarily focus on LLM training and prompt design that utilize LLMs to generate executable programs directly from user tasks in natural language. However, due to the inconsistency of the LLMs and the high complexity of the tasks, such best-effort approaches often lead to tremendous programming errors in the generated code, which significantly undermines the effectiveness especially when the light-weight LLMs are applied. This paper introduces a natural-robotic language translation framework that (i) provides correctness verification for generated control programs and (ii) enhances the performance of LLMs in program generation via feedback-based fine-tuning for the programs. To achieve this, a Robot Skill Language (RSL) is proposed to abstract away from the intricate details of the control programs, bridging the natural language tasks with the underlying robot skills. Then, the RSL compiler and debugger are constructed to verify RSL programs generated by the LLM and provide error feedback to the LLM for refining the outputs until being verified by the compiler. This provides correctness guarantees for the LLM-generated programs before being offloaded to the robots for execution, significantly enhancing the effectiveness of LLM-powered robotic applications. Experiments demonstrate NRTrans outperf",
+  "id": "https://openalex.org/W4416252392"
+ },
+ {
+  "title": "5G-Enabled, Time-Critical Robotic Systems: Communication-Control Co-Design",
+  "year": 2025,
+  "type": "dissertation",
+  "venue": "DiVA (Lule\u00e5 University of Technology)",
+  "all_venues": [
+   "DiVA (Lule\u00e5 University of Technology)"
+  ],
+  "doi": null,
+  "cited": 0,
+  "oa_url": "https://ltu.diva-portal.org/smash/get/diva2:2005906/FULLTEXT01",
+  "abstract": "This thesis proposes a selection of methods essential for deploying 5G-enabled robotic applications, particularly emphasizing time-critical applications and services dependent on communication system performance, such as cloud offloaded algorithms and radio-based positioning. The proposed methods constitute a comprehensive framework that spans 5G dynamic Quality of Service, rate adaptation, and co-design of the robotic application and 5G network, with emphasis on experimental evaluation conducted using aerial and ground robotic platforms. A central focus of this work involves evaluating how communication system Key Performance Indicators (KPIs) influence robotic-specific KPIs. As a characteristic use-case and a comparison basis, this research employs real-time trajectory control using computationally intensive Non-linear Model Predictive Control (NMPC) for Unmanned Aerial Vehicles (UAVs) offloaded to edge-cloud infrastructure. This paradigm effectively demonstrates the causal relationships between communication and robotics KPIs, facilitating the identification of critical communication-control co-design principles, bottlenecks, and challenges within complex 5G-enabled robotic systems. Additionally, various 5G architectures and their roles in enabling time-critical offloading of NMPC trajectory control for UAVs to the cloud were evaluated, along with the necessary underlying communication protocols and algorithms. This evaluation provides empirical performance benchmarks and ",
+  "id": "https://openalex.org/W7113058347"
+ },
+ {
+  "title": "ST-VLA: Enabling 4D-Aware Spatiotemporal Understanding for General Robot Manipulation",
+  "year": 2026,
+  "type": "preprint",
+  "venue": "arXiv",
+  "all_venues": [
+   "arXiv"
+  ],
+  "doi": "https://doi.org/10.48550/arxiv.2603.13788",
+  "cited": 3,
+  "oa_url": "https://arxiv.org/pdf/2603.13788",
+  "abstract": "Robotic manipulation in open-world environments requires reasoning across semantics, geometry, and long-horizon action dynamics. Existing hierarchical Vision-Language-Action (VLA) frameworks typically use 2D representations to connect high-level reasoning with low-level control, but lack depth awareness and temporal consistency, limiting robustness in complex 3D scenes. We propose ST-VLA, a hierarchical VLA framework using a unified 3D-4D representation to bridge perception and action. ST-VLA converts 2D guidance into 3D trajectories and generates smooth spatial masks that capture 4D spatio-temporal context, providing a stable interface between semantic reasoning and continuous control. To enable effective learning of such representations, we introduce ST-Human, a large-scale human manipulation dataset with 14 tasks and 300k episodes, annotated with 2D, 3D, and 4D supervision via a semi-automated pipeline. Using ST-Human, we train ST-VLM, a spatio-temporal vision-language model that generates spatially grounded and temporally coherent 3D representations to guide policy execution. The smooth spatial masks focus on task-relevant geometry and stabilize latent representations, enabling online replanning and long-horizon reasoning. Experiments on RLBench and real-world manipulation tasks show that \\method significantly outperforms state-of-the-art baselines, improving zero-shot success rates by 44.6% and 30.3%. These results demonstrate that offloading spatio-temporal reasoning to",
+  "id": "https://openalex.org/W7137929582"
+ },
+ {
+  "title": "Real-time Point Cloud Data Transmission via L4S for 5G-Edge-Assisted Robotics",
+  "year": 2025,
+  "type": "preprint",
+  "venue": "arXiv",
+  "all_venues": [
+   "arXiv"
+  ],
+  "doi": "https://doi.org/10.48550/arxiv.2511.15677",
+  "cited": 5,
+  "oa_url": "https://arxiv.org/pdf/2511.15677",
+  "abstract": "This article presents a novel framework for real-time Light Detection and Ranging (LiDAR) data transmission that leverages rate-adaptive technologies and point cloud encoding methods to ensure low-latency, and low-loss data streaming. The proposed framework is intended for, but not limited to, robotic applications that require real-time data transmission over the internet for offloaded processing. Specifically, the Low Latency, Low Loss, Scalable Throughput L4S-enabled SCReAM v2 transmission framework is extended to incorporate the Draco geometry compression algorithm, enabling dynamic compression of high-bitrate 3D LiDAR data according to the sensed channel capacity and network load. The low-latency 3D LiDAR streaming system is designed to maintain minimal end-to-end delay while constraining encoding errors to meet the accuracy requirements of robotic applications. We demonstrate the effectiveness of the proposed method through real-world experiments conducted over a public 5G network across multi-kilometer urban environments. The low-latency and low-loss requirements are preserved, while real-time offloading and evaluation of 3D SLAM algorithms are used to validate the framework's performance in practical use cases.",
+  "id": "https://openalex.org/W7106254523"
+ },
+ {
+  "title": "Evaluation of Combined Network Slicing and MEC Toward Mobile Robot Applications in 5G Networks",
+  "year": 2025,
+  "type": "article",
+  "venue": "IEEE Communications Standards Magazine",
+  "all_venues": [
+   "IEEE Communications Standards Magazine",
+   "RiuNet (Universitat Polit\u00e8cnica de Val\u00e8ncia)"
+  ],
+  "doi": "https://doi.org/10.1109/mcomstd.2025.3633077",
+  "cited": 1,
+  "oa_url": "https://doi.org/10.1109/mcomstd.2025.3633077",
+  "abstract": "Wireless communications have been used widely for monitoring purposes in different applications such as smart metering, environmental sensing, industrial asset tracking or healthcare monitoring. However, the enhancement of wireless technologies such as Wi-Fi and 5G NR provides new opportunities for innovative applications. Especially in robotics, improvements in terms of throughput, latency, and reliability are enabling new use cases that vary from remote teleoperation of mobile robots to edge processing of multi-robot fleet systems. These scenarios target the increase of energy efficiency, productivity and security of automated processes for industry. Verticals such as manufacturing are demanding due to the co-existence of humans and machines. These shared locations are sensitive to productivity issues such as deadlocks and bottlenecks for mobile robots, and security matters such as labor accidents. In this sense, mobile robots require the processing of sensor data to detect humans on time to avoid accidents. This application is limited by the computational costs to process data in robots using intelligent algorithms. Therefore, it is necessary to offload data from mobile robots to high-performance servers located in the network at lowest latency. From a communications perspective, this application provides a challenge to ensure that safety information, intended to avoid accidents, is transmitted properly while many elements are connected to the wireless network. Hence, the ",
+  "id": "https://openalex.org/W7108227818"
+ },
+ {
+  "title": "Edge AI-Enabled Person Detection and LiDAR-Only SLAM for a Low-Cost SAR Robot",
+  "year": 2026,
+  "type": "conference-paper",
+  "venue": "International Conference on Mechatronics Engineering (ICOM)",
+  "all_venues": [
+   "International Conference on Mechatronics Engineering (ICOM)"
+  ],
+  "doi": "https://doi.org/10.1109/icom71159.2026.11726303",
+  "cited": 0,
+  "oa_url": null,
+  "abstract": "Autonomous search and rescue (SAR) robots offer a way to reduce risk to human search teams during disaster first response. However, commercial platforms are too costly for widespread deployment, while low-cost alternatives fail due to wheel odometry errors on debris and insufficient computing power for parallel navigation and person detection. This paper presents a \u00a3431.68 prototype built on a Raspberry Pi 5, using only commercial off-the-shelf components and open-source software. Two design choices resolve the computational bottleneck. First, the SLAM-Toolbox is configured for odometry-less operation, using LiDAR scan matching alone for position estimation. Second, YOLOv8n inference is offloaded to the Sony IMX500 on-sensor Digital Signal Processor, freeing the CPU for simultaneous SLAM and Nav2 navigation. A Foxglove operator dashboard integrates the live map, detection camera, and battery telemetry into a single interface. Over ten indoor test runs, the system achieved a 100% success rate in six consecutive runs after parameter tuning (runs 4\u20139), with an average Time to Detection of 2\u20133 minutes in a 55 m2 three-room course.",
+  "id": "https://openalex.org/W7222955830"
+ },
+ {
+  "title": "Cloud-coordinated dual-robot system for greenhouse strawberry harvesting with single-pass perception",
+  "year": 2026,
+  "type": "article",
+  "venue": "Industrial Robot the international journal of robotics research and application",
+  "all_venues": [
+   "Industrial Robot the international journal of robotics research and application"
+  ],
+  "doi": "https://doi.org/10.1108/ir-02-2026-0081",
+  "cited": 1,
+  "oa_url": null,
+  "abstract": "Purpose Robotic harvesting systems for greenhouse agriculture are often designed as monolithic platforms that tightly couple perception, planning and actuation, requiring repeated real-time sensing and high-performance onboard computing. This study aims to develop and validate a cloud-coordinated harvesting architecture that separates perception and harvesting across independent robotic platforms, enabling single-pass plant-level data collection, reduced onboard computation and scalable multirobot operation in structured greenhouse environments. Design/methodology/approach A cloud-coordinated dual-robot harvesting system was developed consisting of a data collector robot for perception, a harvesting robot for execution and a cloud server for perception processing and coordination. Analytical models characterize perception-side and execution-side errors, cloud latency constraints and a system-level harvesting feasibility condition. Experimental validation was conducted in a controlled greenhouse environment, including world-frame localization accuracy evaluation, cloud latency testing, execution-side positioning accuracy assessment and harvesting trials under varying fruit configurations. Findings Results show a mean world-frame localization error of 2.6 mm and a mean execution-side positioning error of 3.0 mm. Cloud-based perception offloading remained robust under network degradation, while lightweight cloud-to-robot data retrieval enabled responsive harvesting execution. Ha",
+  "id": "https://openalex.org/W7167681051"
+ },
+ {
+  "title": "IoRT ROS 2 Applications: Evaluating Zenoh and VPN for Robotic Networking in the Edge-Cloud Continuum",
+  "year": 2025,
+  "type": "conference-paper",
+  "venue": "IEEE Symposium on Computers and Communications (ISCC)",
+  "all_venues": [
+   "IEEE Symposium on Computers and Communications (ISCC)",
+   "Zenodo (CERN European Organization for Nuclear Research)",
+   "Z\u00fcrcher Hochschule f\u00fcr Angewandte Wissenschaften digital collection (Zurich University of Applied Sciences)"
+  ],
+  "doi": "https://doi.org/10.1109/iscc65549.2025.11326186",
+  "cited": 5,
+  "oa_url": "https://zenodo.org/records/15297492/files/1571126109%20paper.pdf",
+  "abstract": "Applications in the Internet of Robotic Things (IoRT) add an additional layer of complexity over traditional robotics, namely, networking and communication with the edge and the cloud. The field of cloud robotics has already revolutionized robotic systems, among others, by offloading computationally intensive tasks to the cloud. However, existing approaches are not necessarily suitable for real-time communication and distributed computing, and are not natively supported by widespread robotic middlewares such as ROS 2. Traditional Virtual Private Networks (VPNs) have been widely adopted for secure communication, but often introduce complexity in the setup and latency that can hinder real-time performance. Zenoh, an emerging data-centric networking framework, offers an alternative with low-latency, efficient data dissemination optimized for edge-to-cloud scenarios. Zenoh also integrates seamlessly with ROS 2, enabling lower overhead communication. This paper presents a comparative study of VPN and Zenoh in edge-cloud robotics, focusing mainly on communication latency, data throughput, and fault tolerance within a real-world robotic use case. Through experimental analysis, we highlight the strengths and limitations of both approaches and provide insight into their suitability for distributed robotic applications. The findings contribute to understanding the trade-offs between security, latency, and scalability in networking solutions for the IoRT.",
+  "id": "https://openalex.org/W7123822400"
+ },
+ {
+  "title": "RoboCon: A Modular Robotic Containerization, Orchestration, and Load Balancing Technique for Mixed Hierarchy Task Handling Across Computing Platforms",
+  "year": 2023,
+  "type": "conference-paper",
+  "venue": "International Conference on Control and Robotics (ICCR)",
+  "all_venues": [
+   "International Conference on Control and Robotics (ICCR)"
+  ],
+  "doi": "https://doi.org/10.1109/iccr60000.2023.10444794",
+  "cited": 4,
+  "oa_url": null,
+  "abstract": "This paper introduces an innovative edge-cloud-based modular architecture to enhance the capabilities of multi-robot systems operating in resource-constrained environments. This architecture addresses the limitations often encountered in resource-constrained platforms with lightweight microprocessors by enabling efficient offloading of computationally intensive tasks to hybrid edge-cloud clusters, thereby augmenting computational prowess. Through a comprehensive experimental evaluation, we substantiate the effectiveness of our approach by offloading a rover's perception system to a hybrid edge-cloud cluster, enabling efficient object detection. Our findings highlight the architecture's adaptability, showcasing cloud clusters' speed advantages and local edge clusters' robustness in handling higher network throughput. This insight informs the recommendation to deploy high-throughput applications on edge clusters and computationally intensive tasks with storage and reduced network demands on cloud clusters. Furthermore, this work emphasizes the benefits of containerization and load balancing in modular robotics, facilitating platform-independent development, resource optimization, and enhanced software distribution security. Containerization's minimal impact on CPU and RAM usage has gained prominence in mobile robotic applications. However, supporting mixed-criticality software jobs remains a challenge. This paper presents performance results in federated and adaptive edge-fog-c",
+  "id": "https://openalex.org/W4392313220"
+ },
+ {
+  "title": "End-to-End O-RAN Testbed for Edge-AI-Enabled 5G/6G Connected Industrial Robotics",
+  "year": 2026,
+  "type": "conference-paper",
+  "venue": "Global 6G Conference (Global 6G)",
+  "all_venues": [
+   "Global 6G Conference (Global 6G)",
+   "arXiv"
+  ],
+  "doi": "https://doi.org/10.1109/global6g69473.2026.11566781",
+  "cited": 3,
+  "oa_url": "https://arxiv.org/pdf/2603.13567",
+  "abstract": "Connected robotics is one of the principal use cases driving the transition towards more intelligent and capable 6G mobile cellular networks. Replacing wired connections with highly reliable, high-throughput, and low-latency $5 \\mathrm{G} / 6 \\mathrm{G}$ radio interfaces enables robotic system mobility and the offloading of compute-intensive artificial intelligence (AI) models for robotic perception and control to servers located at the network edge. The transition towards Edge AI as a Service (E-AIaaS) simplifies on-site maintenance of robotic systems and reduces operational costs in industrial environments, while supporting flexible AI model life-cycle management and seamless upgrades of robotic functionalities over time. In this paper, we present a $5 \\mathrm{G} / 6 \\mathrm{G}$ O-RAN-based end-to-end testbed that integrates E-AIaaS for connected industrial robotic applications. The objective is to design and deploy a generic experimental platform based on open technologies and interfaces, demonstrated through an E-AIaaSenabled autonomous welding scenario. Within this scenario, the testbed is used to investigate trade-offs among different data acquisition, edge processing, and real-time streaming approaches for robotic perception, while supporting emerging paradigms such as semantic and goal-oriented communications.",
+  "id": "https://openalex.org/W7165632592"
+ },
+ {
+  "title": "Design of a Domain-Specific Fixed-Point Accelerator for 6\u00d76 Linear System Solving in Robotic Control",
+  "year": 2026,
+  "type": "report",
+  "venue": "Zenodo (CERN European Organization for Nuclear Research)",
+  "all_venues": [
+   "Zenodo (CERN European Organization for Nuclear Research)"
+  ],
+  "doi": "https://doi.org/10.5281/zenodo.21420855",
+  "cited": 0,
+  "oa_url": "https://zenodo.org/records/21420856/files/Design%20of%20a%20Domain-Specific%20Fixed-Point.pdf",
+  "abstract": "Real-time robotic systems such as autonomous manipulators and aerial vehicles rely on high-frequency control loops that repeatedly solve small, dense linear systems. These computations are typically executed in software on general-purpose microcontrollers using IEEE-754 floating-point units, leading to non-deterministic execution latency and unnecessary power consumption relative to the required numerical precision. This paper proposes a domain-specific hardware accelerator for solving fixed-dimension 6x6 linear systems of the form Ax = b using Cholesky factorization followed by forward and backward substitution. The accelerator is designed as a memory-mapped component within a system-on-chip (SoC) and employs fixed-point arithmetic to efficiently support Damped Least Squares (DLS) formulations commonly used in inverse kinematics and impedance control. A deterministic finite-state machine (FSM) and local scratchpad memory ensure constant-cycle execution and predictable memory access patterns. By offloading these structured linear algebra operations to specialized hardware, the proposed solution achieves strict timing determinism, improved throughput, and reduced power consumption for embedded robotic control applications.",
+  "id": "https://openalex.org/W7169591484"
+ },
+ {
+  "title": "WPT-JCCO: Co-Optimisation of Communication and Computation Cost Through Advanced Wireless-Power Transfer Strategies for Swarm Robotics",
+  "year": 2026,
+  "type": "article",
+  "venue": "Electronics",
+  "all_venues": [
+   "Electronics",
+   "UTUPub (University of Turku)"
+  ],
+  "doi": "https://doi.org/10.3390/electronics15132818",
+  "cited": 0,
+  "oa_url": "https://www.mdpi.com/2079-9292/15/13/2818/pdf?version=1782475697",
+  "abstract": "Wireless-power mobile edge computing, SWIPT-MEC, priority-aware WPT scheduling and swarm resource allocation already solve important parts of the energy-management problem. The novelty of WPT-JCCO is not any one of those elements; it is a single swarm-supervisory feasible set that couples decisions which the three adjacent method classes normally separate. Each epoch-level action jointly selects the robot to charge and one of three physically distinct WPT modalities: far-field radio-frequency, resonant near-field and directional lightwave transfer, together with the SWIPT split, local/edge task placement, CPU frequency, bandwidth and transmit power. Relative to SWIPT-MEC, the formulation adds discrete recipient\u2013modality selection with pose, alignment, blockage and dwell-dependent feasibility. Relative to conventional WPT scheduling, charging is not a separate priority or routing stage but is solved jointly with computation and radio allocation. Relative to swarm resource-allocation methods, energy replenishment is endogenous and an individual minimum-battery constraint protects the weakest robot. A fourth coupling makes the centrally generated resource vector admissible only when the complete sense\u2013compute\u2013actuate age fits the one-second supervisory epoch; otherwise a previously feasible or local-safe action is applied. Nonlinear harvesting, partial offloading, priority scoring and augmented-Lagrangian primal\u2013dual updates are treated as established techniques. This paper deri",
+  "id": "https://openalex.org/W7166532266"
+ },
+ {
+  "title": "Lightweight Semantic-Aware Route Planning on Edge Hardware for Indoor Mobile Robots: Monocular Camera\u20132D LiDAR Fusion with Penalty-Weighted Nav2 Route Server Replanning",
+  "year": 2026,
+  "type": "article",
+  "venue": "Sensors",
+  "all_venues": [
+   "DOAJ (DOAJ: Directory of Open Access Journals)",
+   "PubMed",
+   "PubMed Central",
+   "Sensors"
+  ],
+  "doi": "https://doi.org/10.3390/s26072232",
+  "cited": 3,
+  "oa_url": "https://www.mdpi.com/1424-8220/26/7/2232/pdf?version=1775285582",
+  "abstract": "The paper introduces a computationally efficient semantic-aware route planning framework for indoor mobile robots, designed for real-time execution on resource-constrained edge hardware (Raspberry Pi 5, CPU-only). The proposed architecture fuses monocular object detection with 2D LiDAR-based range estimation and integrates the resulting semantic annotations into the Nav2 Route Server for penalty-weighted route selection. Object localization in the map frame is achieved through the Angular Sector Fusion (ASF) pipeline, a deterministic geometric method requiring no parameter tuning. The ASF projects YOLO bounding boxes onto LiDAR angular sectors and estimates the object range using a 25th-percentile distance statistic, providing robustness to sparse returns and partial occlusions. All intrinsic and extrinsic sensor parameters are resolved at runtime via ROS 2 topic introspection and the URDF transform tree, enabling platform-agnostic deployment. Detected entities are classified according to mobility semantics (dynamic, static, and minor) and persistently encoded in a GeoJSON-based semantic map, with these annotations subsequently propagated to navigation graph edges as additive penalties and velocity constraints. Route computation is performed by the Nav2 Route Server through the minimization of a composite cost functional combining geometric path length with semantic penalties. A reactive replanning module monitors semantic cost updates during execution and triggers route inva",
+  "id": "https://openalex.org/W7150216658"
+ },
+ {
+  "title": "Real-Time Multi-Modal 3D Perception and Bird's-Eye-View (BEV) Sensor Fusion for Autonomous Robotics: Empirical Benchmarking of LiDAR-Camera Deep Architectures on Embedded Edge Compute Substrates (NVIDIA Jetson AGX Orin, Xavier, and Xavier NX)",
+  "year": 2026,
+  "type": "article",
+  "venue": "Zenodo (CERN European Organization for Nuclear Research)",
+  "all_venues": [
+   "Zenodo (CERN European Organization for Nuclear Research)"
+  ],
+  "doi": "https://doi.org/10.5281/zenodo.22898176",
+  "cited": 0,
+  "oa_url": "https://zenodo.org/records/22898177/files/Research_Paper_Robotics_BEV.pdf",
+  "abstract": "Autonomous mobile robots (AMRs), self-driving vehicles, and industrial automated guided vehicles (AGVs) operating in dynamic, unconstrained physical environments demand real-time, highly accurate, and robust 3D perception. While unimodal sensory perception\u2014relying solely on dense RGB cameras or sparse Light Detection and Ranging (LiDAR) point clouds\u2014suffers from severe environmental failure modes (such as camera degradation in zero-lux nighttime illumination or lens flare, and LiDAR point cloud attenuation during adverse rain, fog, and snow), modern sensor fusion architectures synthesize complementary multi-modal geometric and semantic streams into a unified Bird's-Eye-View (BEV) representation space. However, deploying compute-intensive multi-view camera transformations (e.g., Lift-Splat-Shoot / LSS, cross-view deformable attention) alongside 3D sparse voxel convolutions onto embedded edge hardware introduces critical execution bottlenecks governed by memory bandwidth limits, shared unified memory contention, and stringent latency budgets (<=50 ms) mandated by ISO 26262 Automotive Safety Integrity Level D (ASIL-D) functional safety standards. To resolve these architectural and microarchitectural challenges, this paper presents an exhaustive empirical benchmark evaluating contemporary multi-modal 3D perception paradigms across three prominent embedded robotic edge computing substrates: the NVIDIA Jetson AGX Orin 64GB (Ampere microarchitecture, 275 TOPS INT8, 204.8 GB/s unifie",
+  "id": "https://openalex.org/W7214057878"
+ },
+ {
+  "title": "Remote Object Pose Estimation for Agile Grasping: Leveraging Cloud Computing through Wireless Communication",
+  "year": 2025,
+  "type": "dissertation",
+  "venue": "UWSpace (University of Waterloo)",
+  "all_venues": [
+   "UWSpace (University of Waterloo)"
+  ],
+  "doi": null,
+  "cited": 0,
+  "oa_url": "https://uwspace.uwaterloo.ca/bitstreams/62bf5917-3127-4fb7-93db-c92f5adfb02d/download",
+  "abstract": "As industry transitions toward Industry 4.0, the demand for agile robotic systems capable of vision-guided manipulation is rapidly increasing. However, the computational limitations of onboard hardware make it challenging to support advanced perception pipelines, particularly those based on deep learning. Offloading perception to the cloud presents a promising alternative but introduces latency and reliability challenges that can compromise the real-time performance required for closed-loop robotic control. This thesis presents a robotic grasping system capable of agile, 6D pose-aware manipulation of moving objects by offloading perception to a remote inference server. RGB-D data is continuously streamed over a wireless link to the server, where a deep learning model estimates the object's 6D pose. The estimated pose is then sent back to the robot, which uses it to generate a trajectory for executing the grasp. The system was evaluated on a conveyor-based pick-and-place task under four different wireless network types: Wi-Fi at 60 GHz, Wi-Fi 5 at 5 GHz, 5G NSA at 24 GHz, and 5G NSA at 3.5 GHz. A total of 392 trials were conducted to analyze grasping success rates and the impact of network latency and reliability on performance. The results demonstrate the feasibility of performing agile, closed-loop robotic grasping with cloud-offloaded 6D pose estimation over wireless networks. They also reveal limitations of current wireless infrastructure and deep learning models. The find",
+  "id": "https://openalex.org/W7235818395"
+ },
+ {
+  "title": "A Multi-Objective Approach for Optimizing Edge-Based Resource Allocation Using TOPSIS",
+  "year": 2022,
+  "type": "article",
+  "venue": "Electronics",
+  "all_venues": [
+   "Electronics",
+   "OSTI OAI (U.S. Department of Energy Office of Scientific and Technical Information)"
+  ],
+  "doi": "https://doi.org/10.3390/electronics11182888",
+  "cited": 28,
+  "oa_url": "https://www.mdpi.com/2079-9292/11/18/2888/pdf?version=1663043935",
+  "abstract": "Existing approaches for allocating resources on edge environments are inefficient and lack the support of heterogeneous edge devices, which in turn fail to optimize the dependency on cloud infrastructures or datacenters. To this extent, we propose in this paper OpERA, a multi-layered edge-based resource allocation optimization framework that supports heterogeneous and seamless execution of offloadable tasks across edge, fog, and cloud computing layers and architectures. By capturing offloadable task requirements, OpERA is capable of identifying suitable resources within nearby edge or fog layers, thus optimizing the execution process. Throughout the paper, we present results which show the effectiveness of our proposed optimization strategy in terms of reducing costs, minimizing energy consumption, and promoting other residual gains in terms of processing computations, network bandwidth, and task execution time. We also demonstrate that by optimizing resource allocation in computation offloading, it is then possible to increase the likelihood of successful task offloading, particularly for computationally intensive tasks that are becoming integral as part of many IoT applications such robotic surgery, autonomous driving, smart city monitoring device grids, and deep learning tasks. The evaluation of our OpERA optimization algorithm reveals that the TOPSIS MCDM technique effectively identifies optimal compute resources for processing offloadable tasks, with a 96% success rate. ",
+  "id": "https://openalex.org/W4295538083"
+ },
+ {
+  "title": "Edge Computing in Autonomous and Collaborative Assembly Lines",
+  "year": 2022,
+  "type": "conference-paper",
+  "venue": "IEEE International Conference on Emerging Technologies and Factory Automation (ETFA)",
+  "all_venues": [
+   "IEEE International Conference on Emerging Technologies and Factory Automation (ETFA)",
+   "UPCommons institutional repository (Universitat Polit\u00e8cnica de Catalunya)"
+  ],
+  "doi": "https://doi.org/10.1109/etfa52439.2022.9921621",
+  "cited": 4,
+  "oa_url": "https://upcommons.upc.edu/bitstream/2117/381070/1/Edge%20Computing%20in%20Autonomous%20and%20Collaborative%20Assembly%20Lines.pdf",
+  "abstract": "Industry 4.0 demands interconnected production lines that consist of modular assets. Recent advances of wireless communication technologies allow a large connectivity of devices and approach the performance of wireline communication, specifically regarding throughput, latency and reliability. As a result, more and more time critical connections can be performed wirelessly. Both attributes foster the emergence of edge computing, a concept that can efficiently utilize distributed computational resources. This is particularly beneficial for modular assets that have limited energy supply and capacity of computation hardware. Autonomous mobile robots offer high potential for object transportation, inspection and manipulation in shared workspaces with human operators. With edge computing, heavy computations can then be offloaded to more powerful computers or edge data centers to speed up the decision-making process and increase the productivity. For an efficient orchestration strategy of computation and communication resources, various task requirements in terms of latency, bandwidth, cost and energy must be considered. To this end, we aim at evaluating the requirements in autonomous and collaborative assembly lines, a use case that comprises diverse tasks including latency-sensitive ones in dynamic, uncertain, multi-agent environments. This work focuses on discussing latency requirements on the basis of a collaborative safety mode and autonomous robotic insertion.",
+  "id": "https://openalex.org/W4313030889"
+ },
+ {
+  "title": "Neuromorphic Computing Assisted Ultra-Low-Latency Inference at the Wireless Network Edge",
+  "year": 2026,
+  "type": "article",
+  "venue": "Journal of Wireless Mobile Networks, Ubiquitous Computing, and Dependable Applications",
+  "all_venues": [
+   "Journal of Wireless Mobile Networks, Ubiquitous Computing, and Dependable Applications"
+  ],
+  "doi": "https://doi.org/10.58346/jowua.2026.i4.177",
+  "cited": 0,
+  "oa_url": "https://doi.org/10.58346/jowua.2026.i4.177",
+  "abstract": "At the wireless network edge, increasing the number of low-latency sensitive applications such as autonomous robotics, Augmented and Virtual Reality (AR/VR), and industrial controls requires on-device inference with a stringent budget on the computation, i.e., within a few milliseconds, and energy efficiency. Traditional neural network inference procedures, whether on-device or offloaded to the cloud, involve dense computations and are clock-driven, which does not well match with the event-driven, bursty sensor signals from sensors. This causes waste in latency, duplicated computation and wasted energy. Inspired by the biological neural systems where spikes are generated and processed asynchronously only when important information is delivered, the Neuromorphic Computing Assisted Ultra-Low-Latency Inference (NC-ULLI) framework, where the event-driven spike encoder and SNN-based inference core are Directly connected to a PHY-aware network scheduler to make dynamic offload decisions in accord with channel state and QoS. The architecture NC-ULLI is verified experimentally with comparisons to three state-of-the-art baselines: cloud-offloaded conventional neural network (CNN) inference, on-device non-spiking deep neural network (DNN) inference, and other existing network-unaware neuromorphic edge inference platforms, and an ML-based low-latency edge inference framework that does not use event-based encoding. Experimental results confirm that NC-ULLI can achieve 96.4% classificatio",
+  "id": "https://openalex.org/W7248872921"
+ },
+ {
+  "title": "MATRIX: Manipulator Avoidance Trajectories via Reactive, Integrated eXtreme-scale computing",
+  "year": 2026,
+  "type": "dissertation",
+  "venue": "QSpace (Queen's University Library)",
+  "all_venues": [
+   "QSpace (Queen's University Library)",
+   "Queen's"
+  ],
+  "doi": "https://doi.org/10.83197/6146",
+  "cited": 0,
+  "oa_url": "https://queensu.scholaris.ca/bitstreams/6ef5a081-e514-4f47-8f1a-f7f2252a2ee1/download",
+  "abstract": "As physical artificial intelligence becomes increasingly prevalent, the demand for robotic systems that are reactive, adaptive, and capable of operating safely alongside humans continues to grow. However, advances in artificial intelligence and machine learning are rapidly outpacing onboard robotic computation, creating a widening gap between algorithmic potential and real-time execution. This thesis investigates the integration of high-performance computing (HPC) with robotics as a means of bridging this gap, evaluating the extent to which distributed compute resources can support real-time robotic operation. To enable this integration, this work develops HPC-compatible motion planning algorithms using parallel graph search techniques. Two progressively refined implementations are introduced, each designed to balance computational efficiency with manipulator compatibility. Building on this foundation, a hash-distributed multi-goal graph search algorithm is implemented using the MPI library to generate collision-free trajectories. To assess real-world feasibility, the system is evaluated in a dynamic avoidance task in which a 7-degree-of-freedom manipulator reacts to high-speed projectiles. Experiments on both local and geographically remote HPC clusters demonstrate mean planning latencies of 22.9~ms and 30.0~ms respectively, while maintaining avoidance success rates above 84%. These results indicate that under typical network conditions, communication latency becomes the pri",
+  "id": "https://openalex.org/W7206576917"
+ },
+ {
+  "title": "Split Federated Learning-Enabled Deep Q-Networks for Generalized Path Planning in Distributed IoT Edge Platform",
+  "year": 2026,
+  "type": "article",
+  "venue": "IEEE Internet of Things Journal",
+  "all_venues": [
+   "IEEE Internet of Things Journal"
+  ],
+  "doi": "https://doi.org/10.1109/jiot.2026.3670351",
+  "cited": 1,
+  "oa_url": null,
+  "abstract": "Internet of Things (IoT) devices and edge-platform robots require privacy-aware path planning under strict compute and bandwidth constraints, where continual on-device learning from real-world data is desirable but costly. We propose and evaluate Split Federated Learning (SFL)\u2013enabled Deep Q-Networks (DQN), termed SFL-DQN, which partitions the Q-network into a lightweight on-device encoder and a shared server-side action\u2013value head with online/target stabilization. Devices keep raw observations local and exchange only intermediate feature representations and their gradients; periodic Federated Averaging (FedAvg) realigns client encoders to mitigate representation drift under heterogeneous, non-independent and identically distributed (non-IID) experience. In grid-world navigation with one moving obstacle, SFL-DQN matches a non-federated, non-split DQN baseline in episodic return and task success and attains Breadth-First Search (BFS)\u2013equivalent shortest-path optimality on held-out maps. With K clients, each device uses only 1/K of the single-device interaction budget (e.g., 1,000 vs. 4,000 episodes when K=4), reducing the client-side training burden by offloading the value-learning head to the server. Split\u2013federated training introduces feature-level communication overhead and does not necessarily reduce system-wide energy under all network conditions; instead, SFL-DQN enables a practical edge\u2013cloud learning loop without raw-data aggregation.",
+  "id": "https://openalex.org/W7133502573"
+ },
+ {
+  "title": "A Scalable Computing Continuum Framework for Ambient Assisted Living",
+  "year": 2026,
+  "type": "conference-paper",
+  "venue": "IEEE International Symposium on Cluster, Cloud and Internet Computing Workshops (CCGridW)",
+  "all_venues": [
+   "IEEE International Symposium on Cluster, Cloud and Internet Computing Workshops (CCGridW)"
+  ],
+  "doi": "https://doi.org/10.1109/ccgridw69005.2026.00024",
+  "cited": 1,
+  "oa_url": null,
+  "abstract": "This paper presents a scalable computingcontinuum framework for Ambient Assisted Living (AAL)-based IoT applications. It incorporates diverse Internet of Things (IoT) data sources, including environmental sensors, facial-recognitionenabled indoor drones, depth cameras, and monitoring robots. These devices operate across a continuum comprising edge devices, an edge server, and a cloud layer. The framework is evaluated through a Large Language Model (LLM)-based web application that accepts natural-language queries and retrieves data from IoT sources connected to the continuum. Experimental results demonstrate that latency-sensitive and privacy-critical data is stored and processed at the edge, while computation-intensive or non-sensitive data are offloaded to cloud. This Quality of Service (QoS)-aware data placement and query-routing strategy enables scalable operation across heterogeneous compute units. This approach sustains throughput under concurrent workloads while delivering near real-time responses. Evaluation results for data retrieval and delivery for up to 150 simultaneous queries show end-to-end response times of under 3.5 seconds at the edge layer and under 10 seconds at the cloud layer, demonstrating the framework's scalability.",
+  "id": "https://openalex.org/W7171655806"
+ },
+ {
+  "title": "5G-Powered Industrial Automation: Opportunities and Challenges",
+  "year": 2026,
+  "type": "article",
+  "venue": "International Journal of Modern Innovations and Emerging Trends",
+  "all_venues": [
+   "International Journal of Modern Innovations and Emerging Trends"
+  ],
+  "doi": "https://doi.org/10.67228/30715628/ijmiet-v9i1p103",
+  "cited": 0,
+  "oa_url": "https://worldcometresearchgroup.com/index.php/ijmiet/article/download/78/64",
+  "abstract": "The field of industrial automation experiences a revolutionary evolution due to the combination of 5G communication technologies with the systems of cyber-physics, artificial intelligence (AI), and Industrial Internet of Things (IIoT). 5G will present unprecedented possibilities, such as increased mobile broadband (eMBB), ultra-reliable low-latency communication (URLLC), and massive machine-type communication (mMTC) all of which result in entirely new possibilities in smart factories, predictive maintenance, autonomous robotics, and real-time process control. The paper discusses the present situation, underlying technology, architectural needs, the latest innovations and obstacles in the development of fully automated 5G-powered industrial ecosystems. The deterministic communication, scalable density of devices, computational offloading based on mobile edge computing (MEC), and manufacturing flexibility are the most significant opportunities. Nevertheless, studies find that there are serious barriers that are impediments to it; cybersecurity threat, interoperability, spectrum management, physical propagation, and economic barricade of the industry. The paper provides a holistic insight into 5G-powered industrial automation through an extensive literature review, comparative analysis, and well-calculated approach to future research by offering strategic solutions to the research issue. The findings demonstrate the potential of the 5G in the system of mission-critical manufactu",
+  "id": "https://openalex.org/W7171301686"
+ },
+ {
+  "title": "Performance Analysis of Cloud-Based Architectures for Real-Time Processing of Biomedical and Sensor Data",
+  "year": 2022,
+  "type": "article",
+  "venue": "International Journal of Science Engineering and Technology",
+  "all_venues": [
+   "International Journal of Science Engineering and Technology"
+  ],
+  "doi": "https://doi.org/10.5281/zenodo.18228278",
+  "cited": 0,
+  "oa_url": "https://zenodo.org/records/18228279/files/IJSET_V10_issue5_322.pdf",
+  "abstract": "The rapid expansion of the Internet of Medical Things (IoMT) has necessitated a transition from localized medical monitoring to high-throughput, cloud-integrated analytical frameworks. However, the inherent \"best-effort\" nature of traditional cloud computing often conflicts with the stringent requirements of real-time biomedical applications, where processing delays can jeopardize patient safety. This review article provides a comprehensive performance analysis of various cloud-based architectures\u2014centralized, edge-fog, and serverless\u2014tailored for the continuous processing of high-frequency sensor data such as ECG, EEG, and PPG signals. We evaluate these architectures against a rigorous set of performance metrics, including end-to-end latency, jitter, packet loss ratio, and signal-to-noise ratio (SNR) preservation. The analysis highlights the critical role of the edge-fog-cloud hierarchy in mitigating network congestion and reducing the computational overhead of data security and interoperability protocols (e.g., HL7 FHIR). We explore specialized optimization strategies, such as lightweight virtualization using Docker, hardware acceleration through cloud-based GPUs, and adaptive task-offloading policies. Furthermore, we examine the performance impact of emerging communication standards like 5G URLLC (Ultra-Reliable Low-Latency Communications) and their potential to enable tactile internet applications like remote robotic surgery. By synthesizing empirical benchmarking data an",
+  "id": "https://openalex.org/W7123624388"
+ },
+ {
+  "title": "Aloca\u00e7\u00e3o de Tarefas Baseada em Capacidades funcionais na Montagem Colaborativa Humano-Rob\u00f4 Considerando Trabalhadores com Defici\u00eancias F\u00edsicas",
+  "year": 2026,
+  "type": "dissertation",
+  "venue": "Portuguese National Funding Agency for Science, Research and Technology (RCAAP Project by FCT)",
+  "all_venues": [
+   "Portuguese National Funding Agency for Science, Research and Technology (RCAAP Project by FCT)"
+  ],
+  "doi": null,
+  "cited": 0,
+  "oa_url": "https://hdl.handle.net/10316/124592",
+  "abstract": "This dissertation addresses the challenge of inclusive industrial scheduling by developing a quantitative decision-support framework for collaborative task allocation involving operators with upper-limb physical impairments. While traditional manufacturing models prioritize throughput or treat workforce capacity as uniform, this research proposes an optimization model that simultaneously evaluates cycle-time performance and multi-dimensional worker-task compatibility. Operational task demands and individual functional capacities are mapped using a discrete three-level ordinal scale across five physical criteria: reach, strength, dexterity, precision, and bimanual coordination. Within this matching logic, the collaborative robot is introduced as a targeted compensatory resource capable of offloading specific physical demands from the operator based on the layout of the specific workstation. The optimization problem is tackled through a hybrid simulated annealing metaheuristic that embeds a constructive probabilistic mode-assignment heuristic. The framework was applied to a pneumatic cylinder assembly workstation at LISPEN, ENSAM Lille, and executed across five distinct worker profiles under a wide spectrum of the trade-off parameter \u03b1. Experimental results show that the model effectively groups continuous numerical variations into a limited set of stable, discrete schedule blocks. Even under the penalizing assumption that functional limitations reduce execution speeds by a uni",
+  "id": "https://openalex.org/W7239937411"
+ },
+ {
+  "title": "Learning and shaping the wireless environment: an integrated view of sensing, computing and communication",
+  "year": 2022,
+  "type": "dissertation",
+  "venue": "Digital Repository Service (Northeastern University)",
+  "all_venues": [
+   "Digital Repository Service (Northeastern University)"
+  ],
+  "doi": "https://doi.org/10.17760/d20467272",
+  "cited": 0,
+  "oa_url": null,
+  "abstract": "The explosive growth in Internet of Things (IoT) deployments and anticipated data volumes that will be generated within future autonomous devices require collecting and processing large amounts of data, generally transmitted over the wireless channel. Rigid infrastructure deployment that does not adapt to the changing wireless environment is not well suited to handle these new demands. To address this limitation, this dissertation takes a hands-on approach to equip communication systems with technology to learn from, interact with and actuate within the environment. Specifically, we build (i) accurate physics-based predictive models and multimodal sensing techniques to gain awareness of the existing channel, as well as (ii) novel multidisciplinary approaches to intelligently shape the wireless channel toward enhancing the communication link. We first prove that combining wireless channel modeling, multimodal sensing and robotics provides significant link performance gains. To this extent, we adopt a systems approach to study how millimeter wave (mmWave) radio transmitters on Unmanned Aerial Vehicles (UAVs) provide high throughput links under typical hovering conditions. Based on sensing and modeling efforts, we propose techniques to exploit the information contained in the spatial and angular domains of empirically collected data from GPS, cameras and RF signals. We demonstrate how to mitigate the impact of hovering by (i) selecting near-to-optimum transmission parameters as ",
+  "id": "https://openalex.org/W4319951261"
+ },
+ {
+  "title": "Enhancing multi-view, multi-modal sensing, perception and actuation for edge intelligence",
+  "year": 2025,
+  "type": "dissertation",
+  "venue": "Singapore Management University Institutional Knowledge (InK) (Singapore Management University)",
+  "all_venues": [
+   "Singapore Management University Institutional Knowledge (InK) (Singapore Management University)"
+  ],
+  "doi": null,
+  "cited": 0,
+  "oa_url": "https://ink.library.smu.edu.sg/etd_coll/816",
+  "abstract": "Artificial Intelligence of Things (AIoT) technologies have ushered in exciting new advances in intelligent sensing, perception, and actuation for many real-world cyberphysical systems (CPS) applications. These technologies have had a formidable impact in domains such as large-scale video surveillance, autonomous transportation and robotics, precision healthcare, and industrial automation. In these applications, sensors and actuators are often collocated with processing nodes, and such nodes are typically interconnected via wireless networks. Vision-based machine intelligence, exemplified by tasks such as object detection, object tracking, and activity analysis, is a very common enabler of such CPS applications. Efficient execution of Deep Neural Network (DNN) model inference for such machine vision perception tasks on resource-constrained edge devices is a critical need, especially as wirelessly transmitting high-bandwidth data streams from large numbers of geographically co-located sensors to a centralized cloud infrastructure is often impractical. Enhancing the computational efficiency of such edge-based DNN inference is especially challenging, given that DNNs have very high complexity and smaller/lightweight DNN models typically sacrifice perception accuracy to achieve adequate processing throughput. This thesis explores a paradigm of \u201ccollaborative DNN inference\u201d, among peer IoT nodes (with relatively modest computational capabilities) that are collectively engaged in vis",
+  "id": "https://openalex.org/W7134098205"
+ },
+ {
+  "title": "Information Synchronization in Networked Visual SLAM",
+  "year": 2025,
+  "type": "dissertation",
+  "venue": "Qucosa (Saxon State and University Library Dresden)",
+  "all_venues": [
+   "Qucosa (Saxon State and University Library Dresden)"
+  ],
+  "doi": null,
+  "cited": 0,
+  "oa_url": "https://tud.qucosa.de/id/qucosa%3A101528",
+  "abstract": "Simultaneous Localization and Mapping (SLAM) Systeme erstellen hochpr\u00e4zise Darstellungen ihrer Umgebung und lokalisieren sich gleichzeitig innerhalb dieser. Die Bedeutung solcher L\u00f6sungen wird in Zukunft erheblich zunehmen, da Roboter und XR Anwendungen voraussichtlich in zahlreiche Bereiche unseres t\u00e4glichen Lebens Einzug halten werden. Da SLAM ausschlie\u00dflich auf die eigenen Sensoren angewiesen ist, l\u00e4sst es sich in nahezu allen Einsatzbereichen nutzen. Allerdings ergibt sich durch die hohe Rechenkomplexit\u00e4t von SLAM Verfahren eine erhebliche Herausforderung. In kleinen mobilen Robotern oder Ger\u00e4ten mit begrenztem Platz und Energiespeicher ist es h\u00e4ufig nicht m\u00f6glich, SLAM Systeme in Echtzeit direkt an Bord auszuf\u00fchren. Insbesondere Visuelle SLAM (V-SLAM) Systeme, die Kameras als prim\u00e4re Sensoren verwenden, sind sehr rechenintensiv, was die Ausf\u00fchrung auf mobilen Robotern erschwert. Zudem operieren oft mehrere Ger\u00e4te gleichzeitig am selben Ort, wodurch eine effiziente Zusammenarbeit und ein verbesserter Betrieb nur durch Informationsaustausch erm\u00f6glicht werden k\u00f6nnen. Vernetzte V-SLAM Systeme bieten hierf\u00fcr eine L\u00f6sung. Sie erm\u00f6glichen es, Rechenaufgaben auszulagern und Informationen effizient zwischen mehreren Ger\u00e4ten zu teilen. Da diese Systeme jedoch oft in echtzeitkritischen Anwendungen eingesetzt werden, spielt die Kommunikationslatenz eine zentrale Rolle. Die Systeme m\u00fcssen deshalb \u00e4u\u00dferst robust und flexibel gegen\u00fcber verschiedenen Netzwerkbedingungen sein. Diese Diss",
+  "id": "https://openalex.org/W7164450296"
+ },
+ {
+  "title": "Eve's Hyper Edge Xiy-I Dispersion-Engineered Tungsten Diselenide for Terabaud Optical Temporal Computation, Intrinsic Echo Suppression and Ultra-Low-Energy Post-Silicon Signal Processing",
+  "year": 2026,
+  "type": "article",
+  "venue": "Zenodo (CERN European Organization for Nuclear Research)",
+  "all_venues": [
+   "Zenodo (CERN European Organization for Nuclear Research)"
+  ],
+  "doi": "https://doi.org/10.5281/zenodo.24843740",
+  "cited": 0,
+  "oa_url": "https://zenodo.org/records/24843741/files/Eves_Hyper_Edge_Xiy-I_Blueprint.pdf",
+  "abstract": "Eve\u2019s Hyper Edge Xiy-I introduces a materials-centric approach to ultrafast optical computation in which the intrinsic anisotropy, birefringence and group-velocity dispersion of crystalline matter perform part of the computational operation before electronic digitization. The research proposes an experimentally testable, room-temperature semiconductor architecture based on natural-isotope, bulk 2H tungsten diselenide (WSe\u2082), engineered to perform passive, single-pass temporal correlation at approximately one-picosecond symbol intervals. Rather than relying on increasingly complex transistor architectures, lithographic miniaturization or high-frequency electronic switching, Xiy-I investigates whether the electromagnetic propagation properties of a semiconductor crystal can directly implement computational primitives with substantial reductions in electronic conversion requirements and energy consumption. 1. Fundamental material mechanism The central mechanism exploits the difference between the ordinary and extraordinary optical group velocities of edge-oriented 2H-WSe\u2082. Two orthogonal polarization components propagate through the same crystal at different velocities, creating a controlled temporal displacement between consecutive coherent optical symbols. The resulting fields are recombined through complementary polarization outputs, enabling direct evaluation of adjacent-symbol phase correlations. The proposed material architecture incorporates: A 191.564 \u00b5m edge-oriented WS",
+  "id": "https://openalex.org/W7242630999"
+ }
+]

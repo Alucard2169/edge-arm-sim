@@ -1,0 +1,666 @@
+[
+ {
+  "title": "Benchmarking of a Camera-less Random Bin Picking Strategy",
+  "year": 2024,
+  "type": "article",
+  "venue": "Procedia CIRP",
+  "all_venues": [
+   "Procedia CIRP"
+  ],
+  "doi": "https://doi.org/10.1016/j.procir.2024.07.019",
+  "cited": 1,
+  "oa_url": "http://dx.doi.org/10.1016/j.procir.2024.07.019",
+  "abstract": "This paper addresses the limitations of camera-based random bin picking (RBP) strategies by proposing an innovative strategy that relies solely on a 6-axis load cell instead of cameras and image processing algorithms. Specific applications of RBP include loading and unloading industrial assembly machines, transferring objects between industrial workstations, and picking objects to be assembled directly. Camera-based RBP systems are limited in industrial settings due to challenges related to image processing robustness, high costs of hardware and software, the need for 3D models and extensive training datasets. These limitations are inherently tied to the reliance on camera-based technology and image processing AI. This paper presents a novel camera-less RBP strategy, eliminating the need for visual information processing altogether and circumventing these limitations. The strategy is largely agnostic to factors such as bin size, object material and gripper size, and as such can be modularly configured to the user's needs. This strategy is demonstrated using a collaborative robot, highlighting the advantages in a collaborative environment. The proposed strategy is evaluated through feasibility case studies on several objects of different geometries, namely navel oranges, cardboard boxes and resin bottles, and performance metrics are benchmarked. The strategy has an average success rate of 99%, average cycle time of 26.08 seconds per object and an average grip success rate of 4",
+  "id": "https://openalex.org/W4403299397"
+ },
+ {
+  "title": "End-to-end deep learning-based framework for path planning and collision checking: bin-picking application",
+  "year": 2024,
+  "type": "article",
+  "venue": "Robotica",
+  "all_venues": [
+   "Robotica",
+   "arXiv"
+  ],
+  "doi": "https://doi.org/10.1017/s0263574724000109",
+  "cited": 29,
+  "oa_url": "https://www.cambridge.org/core/services/aop-cambridge-core/content/view/D68F8B21FDA8DC6DC3E1D5D312C3178B/S0263574724000109a.pdf/div-class-title-end-to-end-deep-learning-based-framework-for-path-planning-and-collision-checking-bin-picking-application-div.pdf",
+  "abstract": "Real-time and efficient path planning is critical for all robotic systems. In particular, it is of greater importance for industrial robots since the overall planning and execution time directly impact the cycle time and automation economics in production lines. While the problem may not be complex in static environments, classical approaches are inefficient in high-dimensional environments in terms of planning time and optimality. Collision checking poses another challenge in obtaining a real-time solution for path planning in complex environments. To address these issues, we propose an end-to-end learning-based framework viz., Path Planning and Collision checking Network (PPCNet). The PPCNet generates the path by computing waypoints sequentially using two networks: the first network generates a waypoint, and the second one determines whether the waypoint is on a collision-free segment of the path. The end-to-end training process is based on imitation learning that uses data aggregation from the experience of an expert planner to train the two networks, simultaneously. We utilize two approaches for training a network that efficiently approximates the exact geometrical collision checking function. Finally, the PPCNet is evaluated in two different simulation environments and a practical implementation on a robotic arm for a bin-picking application. Compared to the state-of-the-art path-planning methods, our results show significant improvement in performance by greatly reducin",
+  "id": "https://openalex.org/W4391780217"
+ },
+ {
+  "title": "Robotic Bin-Picking of Raw Salmon Fillets Using Deep Instance Segmentation and Stereo Vision",
+  "year": 2025,
+  "type": "preprint",
+  "venue": "SSRN Electronic Journal",
+  "all_venues": [
+   "SSRN Electronic Journal"
+  ],
+  "doi": "https://doi.org/10.2139/ssrn.5517081",
+  "cited": 2,
+  "oa_url": "https://doi.org/10.2139/ssrn.5517081",
+  "abstract": "",
+  "id": "https://openalex.org/W4414408563"
+ },
+ {
+  "title": "An integrated 3D vision sensor system with adaptive point cloud processing for robotic workpiece localization in industrial bin picking",
+  "year": 2026,
+  "type": "article",
+  "venue": "Discover Computing",
+  "all_venues": [
+   "DOAJ (DOAJ: Directory of Open Access Journals)",
+   "Discover Computing"
+  ],
+  "doi": "https://doi.org/10.1007/s10791-026-10410-8",
+  "cited": 1,
+  "oa_url": "https://link.springer.com/content/pdf/10.1007/s10791-026-10410-8.pdf",
+  "abstract": "The transition from automated to intelligent manufacturing increasingly relies on three-dimensional (3D) machine vision for robot guidance. Nevertheless, existing 3D vision systems still suffer from long processing delays, poor adaptability to changing environments, and inadequate pose accuracy in real industrial settings. To address these issues, this paper proposes a real-time point cloud processing and workpiece localization system that integrates multi-module optimization with a dynamic adaptive framework. The system acquires data through binocular stereo vision and incorporates optimized spatial filtering, PCA-based dimensionality reduction, and a machine learning-enhanced FAST feature detector. A hand-eye calibration model that includes distortion compensation achieves sub-millimeter mapping from image coordinates to the robot workspace. Experimental results on the public LineMOD dataset and a custom industrial bin-picking dataset show that the proposed system attains a 99% grasping success rate under favorable lighting and 96% under challenging conditions, with an average cycle time of 520 ms. Translation error reaches 0.38 mm under good lighting (rotation error: 0.61\u00b0, ADD: 0.47 mm). Comparative evaluations confirm substantial gains in speed, accuracy, and environmental robustness relative to existing commercial and academic systems. Furthermore, the system sustains reliable performance under Gaussian noise up to 0.6 mm and occlusion levels up to 40%, confirming its v",
+  "id": "https://openalex.org/W7201974541"
+ },
+ {
+  "title": "RGB-D Bin-Picking System for Ergonomic Automotive Clip Assembly: 3D Annotation, Deep Learning, and 6-DOF Pose",
+  "year": 2026,
+  "type": "article",
+  "venue": "International Journal of Advanced Computer Science and Applications",
+  "all_venues": [
+   "International Journal of Advanced Computer Science and Applications"
+  ],
+  "doi": "https://doi.org/10.14569/ijacsa.2026.0170576",
+  "cited": 0,
+  "oa_url": "https://thesai.org/Downloads/Volume17No5/Paper_76-RGB_D_Bin_Picking_System.pdf",
+  "abstract": "Automotive seat cover assembly entails the manual collection of plastic J-shaped clips from boxes located at a non-ergonomic distance from the sewing stations. Operators are compelled to inadvertently pick up multiple components at once, and make actions that involve repetitive stretching. The daily, consistent repetition leads to misassembly of the critical seat to frame connectors, and adds on to physical stress. This study showcases a fully integrated RGB-D bin-picking solution that uses depth-dependent grasp planning and deep learning object detection for interlocked plastic clip handling. GraspAnnotator Pro, a dual-modality bespoke software solution developed for this work, allows for model training on point cloud and RGB data for cluttered environment 6D pose estimation. This is achieved through a custom integrated annotation tool that simplifies the labeling of grasp pose and object boundary assignments. The system reduces strain on operators by automatically positioning parts within ergonomic zones and using fault-tolerant handling integrated with assembly verification. Real-world deployment validation over 6 weeks of continuous operation accumulated 3,000 pick-and-place cycles across 10 distinct J-shaped wire harness components, achieving a 93.7% first-attempt success rate with an average cycle time of 10.6 seconds. The system demonstrates a 42% reduction in cycle time compared to manual methods (18.3 seconds) with significant ergonomic improvements.",
+  "id": "https://openalex.org/W7163700504"
+ },
+ {
+  "title": "Effect of 6-Axis Robot Speed on Cycle Time and Accuracy as Pick and Place Media on Dummy CNC",
+  "year": 2025,
+  "type": "article",
+  "venue": "Journal of Industrial Automation and Electrical Engineering",
+  "all_venues": [
+   "Journal of Industrial Automation and Electrical Engineering"
+  ],
+  "doi": null,
+  "cited": 0,
+  "oa_url": "https://jiaee.ppj.unp.ac.id/index.php/jiaee/article/view/65",
+  "abstract": "This study investigates the impact of a 6-axis robot's speed on cycle time and accuracy in pick-and-place operations integrated with CNC machines. As Industry 4.0 emphasizes automation and efficiency, optimizing robotic performance in manufacturing processes is critical. The experiment tested five speed variations (20%, 40%, 60%, 80%, and 100%) to analyze their effects on cycle time and placement accuracy. Results demonstrated a significant reduction in cycle time as speed increased: from an average of 66.45 seconds at 20% speed to 26.83 seconds at 100%. However, maximum speed (100%) introduced vibrations, causing placement errors and robot failures due to excessive force detection. In contrast, 80% speed achieved an optimal balance, maintaining high accuracy (no errors) with a cycle time of 29.07 second, only 2.24 seconds slower than 100%. The study concludes that while higher speeds enhance productivity, 80% is recommended as the default setting to ensure precision and operational reliability. The integration of sensors, grippers, and automated door control further validated the system's effectiveness in industrial CNC applications.",
+  "id": "https://openalex.org/W7219787758"
+ },
+ {
+  "title": "Safe Corridor Motion Planning for Dynamic Pick and Place Applications",
+  "year": 2026,
+  "type": "article",
+  "venue": "IEEE Control Systems Letters",
+  "all_venues": [
+   "IEEE Control Systems Letters",
+   "Uppsala University Publications (Uppsala University)"
+  ],
+  "doi": "https://doi.org/10.1109/lcsys.2026.3705981",
+  "cited": 1,
+  "oa_url": null,
+  "abstract": "Robotic pick and place solutions in workspaces shared with humans provide a challenge in obtaining high throughput while at the same time guaranteeing safety. A common simplification in motion planning is to decouple the spatial and temporal dimension, which works well in static settings. However, in dynamic environments this is no longer true since these two dimensions now exhibit strong dependencies. Here, we develop a model predictive control (MPC) solution capable of performing the required joint spatial and temporal planning. We use a recent construction, a configuration space corridor capable of representing a collision-free region in the configuration space. We show how the predicted future movement of the obstacles can be incorporated in the planning, by rapidly reshaping this corridor along the prediction horizon. We also propose a novel corridor planner that guides our MPC to the goal in a safe and efficient manner. From the numerical experiments, we observe higher success rates compared to decoupled motion planning, while also being faster and safer. Finally, we present statistics of our computation time, demonstrating real-time capability at a control rate of 20 Hz.",
+  "id": "https://openalex.org/W7165574550"
+ },
+ {
+  "title": "Automation of a pick-and-place process based on ROS 2 framework",
+  "year": 2025,
+  "type": "dissertation",
+  "venue": "Repositorio del Tecnol\u00f3gico de Monterrey (Tecnol\u00f3gico de Monterrey)",
+  "all_venues": [
+   "Repositorio del Tecnol\u00f3gico de Monterrey (Tecnol\u00f3gico de Monterrey)"
+  ],
+  "doi": null,
+  "cited": 0,
+  "oa_url": "https://hdl.handle.net/11285/705539",
+  "abstract": "This thesis presents the development and implementation of an automated pick-and-place system for aluminum profiles in an unstructured environment using the ROS 2 framework. The proposed architecture integrates perception, control, and monitoring through a set of ROS 2 packages that coordinate the robotic arm, the RealSense D456 camera, and the deep-learning model for profile detection and pose estimation. A human\u2013machine interface (HMI) based on a graphical user interface (GUI) was implemented to provide real-time monitoring and operational control. The system detects, grasps, aligns, and transfers disorganized aluminum profiles while incorporating error-handling routines to increase reliability. Experimental results showed that setting the acceleration to 30% provided the best performance, achieving a 91.7% success rate and an average cycle time of 17.24 s (191 pieces per hour). When tasks were executed sequentially, the cycle time increased to 22.28 s, confirming the efficiency of the parallel and modular ROS 2 architecture. These results demonstrate that ROS 2 significantly improves communication performance, reduces processing latency, and enhances operational productivity in automated manufacturing systems.",
+  "id": "https://openalex.org/W7225554063"
+ },
+ {
+  "title": "A Self-Recovering Behavior Tree for Reliable Multi-Object Pick-and-Place",
+  "year": 2026,
+  "type": "conference-paper",
+  "venue": "International Conference on Control, Automation and Systems (ICCAS)",
+  "all_venues": [
+   "International Conference on Control, Automation and Systems (ICCAS)"
+  ],
+  "doi": "https://doi.org/10.23919/iccas71419.2026.11813803",
+  "cited": 0,
+  "oa_url": null,
+  "abstract": "Task-level pick-and-place controllers are typically forward scripts; a fixed sequence of perceive, grasp, transport, and place that halts on the first deviation. In multi-object operation deviations are routine: empty grasps, midtransport slips, and stale planner attachment state. We reformulate the controller around a continuously checked object-secured invariant, realized as a behavior tree whose memoryless root re-derives the invariant on every tick (10Hz) and re-enters the pick phase whenever it fails; the pick branch is memory-enabled so committed picks run atomically. Recovery is therefore not a scripted handler but a structural property of the tree. Two complementary proprioceptive checks, a stall-at-close flag and a transport position-jump, both route to a single re-pick branch, tolerating either check\u2019s failure mode. We validate on an Indy7 V2+RG6 cell in NVIDIA Isaac Sim and on hardware, with RT-DETR to FoundationPose perception and cuMotion planning. The controller recovers from all injected empty grasps, recovers from injected slips when the displaced object remains perceivable, adds \u2248 8% throughput overhead on the failure-free path relative to the stock NVIDIA BT, and places 72/84 objects across 12 physical whole-scene runs with no slip and no bad pick.",
+  "id": "https://openalex.org/W7250384191"
+ },
+ {
+  "title": "Design and Development of a Low-Cost Robotic Arm for Pick-and-Place Operations",
+  "year": 2026,
+  "type": "other",
+  "venue": "Zenodo (CERN European Organization for Nuclear Research)",
+  "all_venues": [
+   "Zenodo (CERN European Organization for Nuclear Research)"
+  ],
+  "doi": "https://doi.org/10.5281/zenodo.23442632",
+  "cited": 0,
+  "oa_url": "https://doi.org/10.5281/zenodo.23442632",
+  "abstract": "In this study, design of low cost pick and place robotic arm is introduced and developed. The system is composed of a small mechanical system, articulated joints, servo motors, a gripper mechanism and a control system based on a microcontroller. The design targets low-cost alternative to traditional industrial robotic systems to handle material at small scale, for demonstration for educational use and laboratory application. The robotic arm is controlled by pre-programmed movement instructions to pick up, move and drop light objects at specific points without the need for camera recognition of objects. The performance is to be measured by task success rate, cycle time, payload capacity, positioning accuracy and repeatability. The proposed system proves the potential of using easily available components for realizing the basic robotic automation, which would help to reduce the use of manual handling methods. However, it has a restriction in terms of the controlled environment and fixed positions of the objects.",
+  "id": "https://openalex.org/W7222816113"
+ },
+ {
+  "title": "Advanced Robotic System for Efficient Pick-and-Place of Deformable Poultry in Cluttered Bin: A Comprehensive Evaluation Approach",
+  "year": 2024,
+  "type": "article",
+  "venue": "IEEE Transactions on AgriFood Electronics",
+  "all_venues": [
+   "Figshare",
+   "IEEE Transactions on AgriFood Electronics",
+   "Radboud Repository (Radboud University)",
+   "TechRxiv",
+   "Wageningen University & Research Publications"
+  ],
+  "doi": "https://doi.org/10.1109/tafe.2024.3379190",
+  "cited": 13,
+  "oa_url": "https://www.techrxiv.org/articles/preprint/Advanced_Robotic_System_for_Efficient_Pick-and-Place_of_Deformable_Poultry_in_Cluttered_Bin_A_Comprehensive_Evaluation_Approach/23823117/1/files/41803365.pdf",
+  "abstract": "This research article presents an advanced robotic system designed for efficient pick-and-place of deformable poultry pieces from cluttered bins. The system incorporates a novel architecture with seamless integration of various modules, enabling the robot to handle deformable poultry with precision. It introduces a comprehensive evaluation approach to assess the system's performance, considering perception, state modeling, planning and control, gripping and manipulation. The experiments were conducted on two different samples of chicken pieces with varying weights and shapes, under complex and simple scenarios. Performance indicators, failure categories, and cycle time were used for evaluation. The evaluation revealed an overall success rate of 49.4% for picking and placing chicken pieces, with failure rates of 21.8% for perception, 30.7% for gripping, and 11% for manipulation modules. These results highlight areas of improvement, particularly in object detection, grasp pose estimation in clutter, and gripper designs for deformable products, to create a robust pick-and-place solution. The proposed robotic system and evaluation method hold immense potential for revolutionizing the meat processing industry and other food processing sectors, making automation more efficient and adaptable to meet the increasing demand in the food industry.",
+  "id": "https://openalex.org/W4394711304"
+ },
+ {
+  "title": "High-Accuracy Pick-and-Place of Multiple Dies in Parallel Assisted by Capillary Self-Alignment",
+  "year": 2021,
+  "type": "conference-paper",
+  "venue": "International Symposium on Microelectronics",
+  "all_venues": [
+   "Fraunhofer-Publica (Fraunhofer-Gesellschaft)",
+   "International Symposium on Microelectronics"
+  ],
+  "doi": "https://doi.org/10.4071/1085-8024-2021.1.000074",
+  "cited": 1,
+  "oa_url": null,
+  "abstract": "Self-assembly of components driven by liquid surface tension is an attractive complement and even alternative to traditional high-accuracy pick-and-place as it offers high accuracy despite inaccurate robotic part placement. While capillary self-alignment through liquid solder is the standard technology for flip-chip processes, this work presents self-alignment of dies on wetted receptors on a temporary carrier: Low-viscosity liquid is jetted on each receptor where the liquid is contained through generation of hydrophilic and hydrophobic sections on the temporary carrier by plasma treatment. Deterministic die feeding by low-accuracy pick-and-place is conducted for single dies, as well as for batches of three dies and nine dies optimizing the equipment for best throughput to achieve both high accuracy and high productivity. The industry-ready and fully automated chip-to-wafer pick-and-place process is implemented into a fan-out wafer-level packaging production flow proving that self-alignment is capable of easing the stringent requirement for robotic alignment capability for pick-and-place systems in fan-out packaging for the single die-level step in this production chain. The self-alignment process is optimized, and failure modes such as poor liquid confinement, surface contamination, or excess force are identified and eliminated. Post-bond accuracy of <3 \u03bcm @ 3 \u03c3 at each point of the die is reached for dies of 3.1 mm x 3.1 mm in size. Using parallel die handling, high speeds ",
+  "id": "https://openalex.org/W4213331875"
+ },
+ {
+  "title": "A deterministic coordinate-based closed-loop robotic manipulator for reliable low-cost pick-and-place automation",
+  "year": 2026,
+  "type": "article",
+  "venue": "World Journal of Engineering",
+  "all_venues": [
+   "World Journal of Engineering"
+  ],
+  "doi": "https://doi.org/10.1108/wje-04-2026-0243",
+  "cited": 0,
+  "oa_url": null,
+  "abstract": "Purpose This study aims to design, fabricate and experimentally validate a low-cost robotic manipulator capable of executing flexible point-to-point pick-and-place operations based on user-defined motion. This study focuses on improving the positioning accuracy and operational reliability of affordable robotic platforms through closed-loop joint control. Design/methodology/approach The proposed system consists of a robotic arm controlled using an Arduino Mega platform and driven by a stepper-servo actuation architecture. Closed-loop joint position feedback was implemented using rotary encoders integrated at each joint, enabling the accurate execution of the commanded end-effector motions. The mechanical design, kinematic modelling, joint-level proportional-integral-derivative control strategy, and experimental procedures for command-based point-to-point motion and pick-and-place tasks are described in detail. The system performance was evaluated through repeated experimental trials using pre-defined motion commands. Findings Experimental results demonstrate that the proposed closed-loop robotic manipulator achieves positioning repeatability within \u00b1 0.2 mm during point-to-point motion. Pick-and-place experiments confirmed the reliable execution of the commanded trajectories, with a grasp success rate exceeding 95% for the representative test objects evaluated in this study. Compared with the baseline open-loop configuration, the proposed closed-loop system exhibited improved ",
+  "id": "https://openalex.org/W7171802353"
+ },
+ {
+  "title": "Human-in-the-Loop Federated Digital Twin Optimization for Real-Time Adaptive Pick-and Place Robotics",
+  "year": 2026,
+  "type": "article",
+  "venue": "Minimax Theory and its Applications",
+  "all_venues": [
+   "Minimax Theory and its Applications"
+  ],
+  "doi": null,
+  "cited": 0,
+  "oa_url": "https://journalmta.com/index.php/jmta/article/download/770/607",
+  "abstract": "Industrial pick-and-place robots frequently encounter inefficiencies due to grip instability, delayed corrective responses, and dynamic object positioning. It leads to repetitive scrap and reduced throughput. Conventional robotic control architectures relay on static grasp planning and isolated learning models limiting their adaptability in rapidly changing production environments. This paper proposes a hybrid optimization framework which integrates Digital Twin (DT) simulation, federated reinforcement learning (FRL), and human-in-the-loop corrective learning for enabling continuous improvement in industrial pick-and-place operations. Termed as H FEDORA, Human-in-the loop Federated Digital Optimization Robotics Adaptive Gasping model, the model first utilizes a real-time synchronized digital twin to simulate grasp feasibility and trajectory optimization before execution. A RL policy is then applied for selecting optimal gripping parameters and motion trajectories. Then, a federated learning mechanism allows multiple robots to share policy updates without transferring raw production data. In the event of task failure or suboptimal execution, a human operator can intervene through a corrective input interface. The system logs or corrections are taken as labeled feedback for incremental model retraining. The framework is designed for deployment on industrial robot controllers such as Yaskawa YRC1000 Robot Controller for real-time adaptability without interrupting production cycl",
+  "id": "https://openalex.org/W7242350429"
+ },
+ {
+  "title": "DRL-EnSave: energy-aware deep reinforcement learning for variable- payload robotic pick-and-place under tact constraints",
+  "year": 2026,
+  "type": "preprint",
+  "venue": "Research Square",
+  "all_venues": [
+   "Research Square"
+  ],
+  "doi": "https://doi.org/10.21203/rs.3.rs-10936773/v1",
+  "cited": 0,
+  "oa_url": "https://www.researchsquare.com/article/rs-10936773/latest.pdf",
+  "abstract": "Industrial pick-and-place robots consume a large share of manufacturing electricity, and the energy of a single transfer depends strongly on payload mass and on the tact budget set by the production line. Most existing studies optimize either energy or cycle time, and they usually treat payload and deadline as fixed inputs. Reported savings disagree across the literature, in part because energy is measured with different proxies, actuator models, and payload treatments. We address that disagreement with a physics-realistic MuJoCo suite of a six-degree-of-freedom UR5e arm carrying variable payloads from 0.5 to 3.0 kg over sixteen pick-to-place transfers under nine tact budgets. We measure the full energy-tact frontier and show that cycle energy falls monotonically as the deadline widens, reaching 25 to 30 percent below time-optimal control depending on mass and budget. A closed-form deadline-feasible scheduler, CF-DS, rescales joint-speed references from the remaining time margin and consumes on average 8.83 percent less energy than time-optimal control across 576 in-distribution cells, and 8.13 percent across 480 held-out cells built from unseen payload masses and from evaluation budgets, with full deadline feasibility and a mean gap of about 2.5 percent to the measured frontier. Learned policies warm-started from frontier-filtered demonstrations reproduce these savings when deadlines are loose, but they collapse near tight budgets. We trace that collapse to margin erosion at",
+  "id": "https://openalex.org/W7214317995"
+ },
+ {
+  "title": "Vision-guided robotic pick-and-place with variable focal length optics: mathematical modelling, illumination optimisation, and sub-millimetre accuracy assessment",
+  "year": 2026,
+  "type": "article",
+  "venue": "Scientific Reports",
+  "all_venues": [
+   "DOAJ (DOAJ: Directory of Open Access Journals)",
+   "Scientific Reports"
+  ],
+  "doi": "https://doi.org/10.1038/s41598-026-66638-3",
+  "cited": 0,
+  "oa_url": "https://www.nature.com/articles/s41598-026-66638-3_reference.pdf",
+  "abstract": "The application of robot-based visual pick-and-place technology entails the simultaneous optimization of optics and lighting systems to ensure sub-millimetre accuracy for high throughput flexible manufacturing processes. This paper explores the development, mathematical modeling, and practical application of a unified framework of a robotic manipulator with a modular machine vision system using interchangeable C-mount lenses over a focal length of 3\u201335 mm. An analytical model is formulated for the field of view, depth of focus, resolution, and radial distortion of optics. The performance of six lighting modes, namely ambient, low intensity ring LED, high intensity ring LED, dome diffuse, coaxial, and structured light, is compared based on detection ratio, Michelson contrast ratio, and positional error for 4,200 samples. The combined optical-photometric model for performance optimization regarding both focal length and illumination under variable operating conditions is presented. The hand-eye calibration procedure based on the Tsai-Lenz method results in a reprojection error of 0.12 pixels. The RMS error propagation model predicts a total positional uncertainty of 0.450 mm, which compares closely with the experimentally measured value, the 0.090 mm difference being well within the \u00b1 0.19 mm (1\u03c3) positional precision of the system. The optimum (f = 25 mm, structured illumination) yields an accuracy of 0.54 mm in position and 0.76\u00b0 in orientation, with a precision of \u00b1 0.19 mm ",
+  "id": "https://openalex.org/W7203771259"
+ },
+ {
+  "title": "Preventing Corrosion-Related Failures in Electronic Assembly: A Multicase Study Analysis",
+  "year": 2023,
+  "type": "article",
+  "venue": "IEEE Transactions on Components, Packaging and Manufacturing Technology",
+  "all_venues": [
+   "IEEE Transactions on Components, Packaging and Manufacturing Technology"
+  ],
+  "doi": "https://doi.org/10.1109/tcpmt.2023.3285776",
+  "cited": 14,
+  "oa_url": null,
+  "abstract": "Corrosion is a prevalent failure mode in electronic products. The initiation of failure often stems from preexisting corrosion contamination on soldering terminations prior to assembly. This corrosion is further accelerated by environmental factors such as humidity, temperature, and acidity, ultimately leading to the degradation of the board and failure during both postassembly testing and the product\u2019s lifespan. This study presents a method for the real-time, early detection of corrosion contamination on electronic components during the mounting process using pick-and-place (PNP) technology. The method utilizes the correlation between light reflectance from soldering terminations during placement photography and the degree of corrosion present. Corroded terminations possess a rougher surface and pitting spots which result in different light reflectance compared to pristine terminations. This difference can be detected through artificial inteligence (AI) forensic analysis of component images. This study presents an AI model that correlates termination finish with corrosion content and progression, and evaluates its performance on large-scale data. This study also presents a real-world case where corroded components were identified during the PNP process, but later failed during in-circuit testing (ICT). The postfailure analysis, using scanning electron microscopy/energy-dispersive spectroscopy (SEM/EDS) and cross-sectional analysis, confirms the accuracy of the AI failure pre",
+  "id": "https://openalex.org/W4380607253"
+ },
+ {
+  "title": "Task failure prediction for wafer-handling robotic arms by using various machine learning algorithms",
+  "year": 2021,
+  "type": "article",
+  "venue": "Measurement and Control",
+  "all_venues": [
+   "DOAJ (DOAJ: Directory of Open Access Journals)",
+   "Measurement and Control"
+  ],
+  "doi": "https://doi.org/10.1177/00202940211003938",
+  "cited": 14,
+  "oa_url": "https://journals.sagepub.com/doi/pdf/10.1177/00202940211003938",
+  "abstract": "Industries are increasingly adopting automatic and intelligent manufacturing in production lines, such as those of semiconductor wafers, optoelectronic devices, and light-emitting diodes. For example, automatic robot arms have been used for pick-and-place workpiece applications. However, repairing automatic robot arms is time-consuming and increases the downtime of equipment and the cycle time of manufacturing. In this study, various machine learning (ML) models, such as the general linear model (GLM), random forest, extreme gradient boosting, gradient boosting machine, and stacked ensemble, were used to predict the maximum Cartesian positioning shift (i.e. the maximum eccentric distance) in the next handling time period (e.g. 1 min). A charge-coupled-device-based fault diagnostic system was developed to measure the critical positions of the robotic arm when transferring wafers. A novel data augmentation method was used to determine the correlation parameters in the dataset for the ML models. The prediction error for each algorithm was determined using the root mean square error (RMSE). The results revealed that the GLM exhibited the lowest prediction errors. The RMSEs of the GLM were 0.024, 0.032, and 0.046 mm for 3421 pickups, the last 1000 pickups, and 100 pickups, respectively, for the prediction target. Thus, the GLM is a promising model for predicting the task failure of wafer-handling robotic arms.",
+  "id": "https://openalex.org/W3152507879"
+ },
+ {
+  "title": "A Structured Conceptual Framework for Predictive Maintenance on an SMT Assembly Line: Failure Modes, Sensor Mapping, and Algorithm Selection",
+  "year": 2026,
+  "type": "conference-paper",
+  "venue": "International Conference on Diagnostics in Electrical Engineering (Diagnostika)",
+  "all_venues": [
+   "International Conference on Diagnostics in Electrical Engineering (Diagnostika)"
+  ],
+  "doi": "https://doi.org/10.1109/diagnostika70212.2026.11717796",
+  "cited": 0,
+  "oa_url": null,
+  "abstract": "Unplanned downtime in Surface Mount Technology (SMT) manufacturing is recognised as a significant source of production inefficiency and cost. While Predictive Maintenance (PdM) has been identified as a key Industry 4.0 strategy to mitigate these failures, the existing scientific literature remains highly fragmented. Research predominantly focuses on isolated components or single machines, lacking a holistic perspective of the production line as an interconnected system. The primary objective of this paper is to bridge this gap by proposing a unified PdM framework designed for the entire SMT assembly process. Methodologically, the study first establishes a generalised model of the SMT assembly line, representing a standard industrial configuration. Based on this model, the Solder Paste Printer, Pick-and-Place machine, and Reflow oven are identified as the critical assets governing throughput. A systematic analysis links specific failure modes of their sub-components (e.g., squeegees, vacuum nozzles, and convection fans) to a required set of sensor data. Furthermore, by analysing analogous problems in other industrial domains, such as CNC tool wear, the most suitable predictive algorithms are determined. It is argued, by analogy with established applications in comparable industrial domains, that hybrid deep learning models such as CNN-LSTM are well-suited for Remaining Useful Life (RUL) prediction from complex sensor fusion, while methods such as Gaussian Process Regression (G",
+  "id": "https://openalex.org/W7220830532"
+ },
+ {
+  "title": "Izbolj\u0161anje robotskega komisioniranja s pomo\u010djo strojnega vida: preu\u010devanje vpliva zaznave objektov ob razli\u010dno napolnjenih zabojih",
+  "year": 2025,
+  "type": "dissertation",
+  "venue": "University of Maribor digital library (University of Maribor)",
+  "all_venues": [
+   "University of Maribor digital library (University of Maribor)"
+  ],
+  "doi": null,
+  "cited": 0,
+  "oa_url": "https://dk.um.si/Dokument.php?id=194050&dn=",
+  "abstract": "Robotic bin-picking systems have become important in modern intralogistics as warehouses automate to address labour shortages and rising e-commerce demands. These systems operate through the coordinated use of (a) a robotic manipulator, (b) a 3D machine vision system, and (c) robotic grippers. When integrated with Automated Storage and Retrieval Systems (AS/RS), these systems offer an efficient approach to improving the order-picking performance. In this study, the performance of a selected 3D machine vision system was evaluated based on two key parameters: detection mode and bin fill levels. A series of structured laboratory experiments was conducted using a UR5e collaborative robot equipped with three types of robotic grippers and a Pickit M-HD2 3D vision system. Objects of varying shapes and orientations were tested under different detection modes and bin fill levels. Faster detection modes reduced the processing time but resulted in more detection failures, especially with complex shapes or densely populated bins. In contrast, slower modes improved accuracy but increased the cycle time. Normal mode offered the best balance. The detection reliability decreased at higher bin fill levels and with irregularly shaped objects, due to occlusion and limited visibility. By analysing the detection time and successful detection, insights were gained into how appropriate detection configurations can improve both reliability and throughput in robotic bin-picking systems integrated wit",
+  "id": "https://openalex.org/W7219399923"
+ },
+ {
+  "title": "Reinforcement Learning\u2013Driven Autonomous Decision-Making and Path Optimization for Industrial Robots",
+  "year": 2025,
+  "type": "conference-paper",
+  "venue": "International Conference on Machine Learning, Computational Intelligence and Pattern Recognition (MLCIPR)",
+  "all_venues": [
+   "International Conference on Machine Learning, Computational Intelligence and Pattern Recognition (MLCIPR)"
+  ],
+  "doi": "https://doi.org/10.1109/mlcipr68329.2025.11407294",
+  "cited": 0,
+  "oa_url": null,
+  "abstract": "Industrial robot cells increasingly operate in high-mix, low-volume settings where fixtures, object poses, and human co-presence vary from shift to shift. Classical pipelines\u2014sampling-based planning plus tracking control\u2014still anchor many deployments, but they struggle to sustain throughput when perception is noisy, clearances are tight, or the scene changes mid-cycle. We present a safety-first hybrid autonomy stack that couples a constrained model predictive controller (MPC) and a state-wise safety shield with deep reinforcement learning (DRL) and learning-from-demonstration (LfD) priors. The policy proposes task-level waypoints and timing; a graph-based MPC enforces kinematic, jerk, and distance buffers; and DMP-style motion primitives warm-start trajectories for smoothness. We train at scale in GPU simulators with curriculum learning and domain randomization, then transfer to two representative cells (bin-picking and palletizing). Compared with strong baselines (A*+MPC, PPO, and SAC+RRT*), the hybrid approach raises success rates under clutter, reduces cycle time by 18\u201322%, and cuts contact events by more than half.",
+  "id": "https://openalex.org/W7133236775"
+ },
+ {
+  "title": "Hyper\u2010Versatile Gripping: Synergizing Mechanical and Machine Intelligence of a Hybrid Robotic Gripper",
+  "year": 2024,
+  "type": "article",
+  "venue": "Advanced Intelligent Systems",
+  "all_venues": [
+   "Advanced Intelligent Systems",
+   "DOAJ (DOAJ: Directory of Open Access Journals)"
+  ],
+  "doi": "https://doi.org/10.1002/aisy.202300533",
+  "cited": 10,
+  "oa_url": "https://onlinelibrary.wiley.com/doi/pdfdirect/10.1002/aisy.202300533",
+  "abstract": "Integration of robotic solutions in manufacturing sector is growing. However, it is still concentrated in certain industries (i.e., electronics and automotive) where standardization of product physical form is high. Current state\u2010of\u2010the\u2010art gripping solutions fall short when they need to accommodate items with high variability in physical form. This challenging scenario for automation can be found in a few industries (i.e., e\u2010commerce). Automation of pick\u2010and\u2010place processes in this area requires a more versatile gripping solution. To resolve this challenge, this article proposes a novel way to improve grip\u2010versatility by synergizing the mechanical and machine intelligence of a hybrid robotic gripper (HRG). Comparative analysis with commercial grippers shows that HRG can pick a more diverse range of items with success rate 94.78%. Visual perception\u2010based picking strategy is developed to automate the reconfiguration of HRG into a stable grasp pose for different objects. Using the proposed reconfigurable picking strategy, the efficacy of HRG in pick\u2010and\u2010place tasks is evaluated using three parameters\u2014mean pick per hour (MPPH), successful execution over total attempts (SETA), and average cycle time (AVGCT). HRG can effectively pick items in cluttered workspace with MPPH of 98.54 \u00b1 15.49, SETA of 0.93 \u00b1 0.11, and AVGCT of 34.76 \u00b1 3.31 s.",
+  "id": "https://openalex.org/W4391896914"
+ },
+ {
+  "title": "Vision-guided unordered robotic sorting system for industrial applications",
+  "year": 2026,
+  "type": "conference-abstract",
+  "venue": null,
+  "all_venues": [],
+  "doi": "https://doi.org/10.1117/12.3142741",
+  "cited": 0,
+  "oa_url": null,
+  "abstract": "The problem of disordered sorting for randomly stacked industrial parts in factory automation is still unsolved because of continuous variations in the pose, occlusion and material reflectance of objects within the bin. This paper introduces a vision-guided robotic sorting system that integrates a dual-head convolutional network for instance segmentation and six-dimensional grasp pose regression, a grasp quality scoring function based on fused geometric and learned cues, and a collision-aware motion planner driven by an optimisation-based cost model. A six-degree-of-freedom manipulator equipped with an eye-in-hand RGB-D camera and an adaptive two-finger gripper was used as the system for evaluation, and 4200 grasp trials were carried out across four types of objects: rigid metal parts, deformable packaging, reflective components, and mixed clutter. The overall grasp success rate of the proposed system was raised from 81.6 per cent and the mean cycle time reduced from 3.42 seconds to 2.18 seconds, and the false detection rate dropped from 9.7 per cent to 2.6 per cent compared with a template matching baseline. Ablation studies have also shown that the channel attention module and the active re-sensing loop individually provide improvements in the presence of high-clutter density. Based on the above analysis, the proposed architecture has been proven feasible and practicable for unstructured bin picking in industrial logistics and manufacturing.",
+  "id": "https://openalex.org/W7253700938"
+ },
+ {
+  "title": "Collaborative robots for precision assembly",
+  "year": 2025,
+  "type": "report",
+  "venue": "DR-NTU (Nanyang Technological University)",
+  "all_venues": [
+   "DR-NTU (Nanyang Technological University)"
+  ],
+  "doi": null,
+  "cited": 0,
+  "oa_url": null,
+  "abstract": "This project presents the design and implementation of a dual-cobot precision assembly system. Traditional single-robot pick-and-place systems struggle with components of varying shapes, sizes, and orientations, especially in cluttered environments. To overcome these limitations, the proposed system integrates two Universal Robots (UR) collaborative arms, advanced computer vision techniques, and a real-time object separation strategy to perform high-precision pick-and-place and assembly tasks. The system features a modular vision pipeline combining Mask R-CNN for object detection and segmentation with an enhanced ResNet-50 classifier for fine-grained object classification. A ray-casting-based object separation algorithm was developed to autonomously manage clustered components, enabling effective singulation without requiring complex learning-based methods. Homographic projection ensures accurate transformation from image to robot coordinates for reliable manipulation. Experimental results demonstrate high success rates in object detection (~86%), classification (~99%), and pick-and-place operations. In clustered scenarios, the object separation strategy maintained over 90% success with minimal cycle time impact. Coordinated dual-arm operations, managed by mutex-inspired synchronization, ensured collision-free execution and improved assembly throughput. The system offers a scalable, adaptable solution for precision robotic assembly. Future improvements include integrating 3D ",
+  "id": "https://openalex.org/W7225943632"
+ },
+ {
+  "title": "An Architecture for Reactive Mobile Manipulation On-The-Move",
+  "year": 2023,
+  "type": "conference-paper",
+  "venue": "Proceedings - IEEE International Conference on Robotics and Automation/Proceedings",
+  "all_venues": [
+   "Proceedings - IEEE International Conference on Robotics and Automation/Proceedings",
+   "arXiv"
+  ],
+  "doi": "https://doi.org/10.1109/icra48891.2023.10161021",
+  "cited": 49,
+  "oa_url": "https://arxiv.org/pdf/2212.06991",
+  "abstract": "We present a generalised architecture for reactive mobile manipulation while a robot's base is in motion toward the next objective in a high-level task. By performing tasks on-the-move, overall cycle time is reduced compared to methods where the base pauses during manipulation. Reactive control of the manipulator enables grasping objects with unpredictable motion while improving robustness against perception errors, environmental disturbances, and inaccurate robot control compared to open-loop, trajectory-based planning approaches. We present an example implementation of the architecture and investigate the performance on a series of pick and place tasks with both static and dynamic objects and compare the performance to baseline methods. Our method demonstrated a real-world success rate of over 99%, failing in only a single trial from 120 attempts with a physical robot system. The architecture is further demonstrated on other mobile manipulator platforms in simulation. Our approach reduces task time by up to 48%, while also improving reliability, gracefulness, and predictability compared to existing architectures for mobile manipulation. See benburgesslimerick.github.io/ManipulationOnTheMove for supplementary materials.",
+  "id": "https://openalex.org/W4383108995"
+ },
+ {
+  "title": "Design and Implementation of an Eye-in-Hand Vision-Guided QR Sorting System on Dobot MG400",
+  "year": 2026,
+  "type": "article",
+  "venue": "International Journal of Robotics and Control Systems",
+  "all_venues": [
+   "International Journal of Robotics and Control Systems"
+  ],
+  "doi": "https://doi.org/10.31763/ijrcs.v6i2.2556",
+  "cited": 1,
+  "oa_url": "https://pubs2.ascee.org/index.php/IJRCS/article/viewFile/2556/pdf",
+  "abstract": "This research presents a self-developed programming framework using Python and OpenCV, without manufacturer-provided software, to control a Dobot MG400 for automated pick-and-place tasks. The system handles mock workpieces labeled with QR code stickers. Custom algorithms were developed for QR code detection and edge-preserving image enhancement, while manual planar homography calibration was applied to accurately convert image-plane coordinates into real-world robot coordinates. An eye-in-hand camera mounted on the robot captures images and sends them to a computer for processing. The calculated coordinates are transmitted back to the robot to perform pick-and-place operations at predefined locations. Experimental validation included 22 cycles under varying object positions and lighting conditions, achieving a 100% success rate. The average QR code detection confidence reached 99.34% \u00b1 0.32%, demonstrating highly consistent identification. The average positioning error was 0.20 \u00b1 0.12 mm, with deviations between 0.057 mm and 0.397 mm, indicating sub-millimeter accuracy and strong repeatability. The average cycle time was approximately 6.8 seconds per operation. Real-time trajectory visualization enabled quantitative motion analysis. Results confirm the system\u2019s reliability, precision, and scalability for modern manufacturing applications.",
+  "id": "https://openalex.org/W7237351116"
+ },
+ {
+  "title": "From 3D Printing to Automation: Arduino-Controlled Educational Manipulator with Sensor \u041codules Integration",
+  "year": 2025,
+  "type": "conference-paper",
+  "venue": "International Conference on Communications, Information, Electronic and Energy Systems (CIEES)",
+  "all_venues": [
+   "International Conference on Communications, Information, Electronic and Energy Systems (CIEES)"
+  ],
+  "doi": "https://doi.org/10.1109/ciees66347.2025.11300134",
+  "cited": 0,
+  "oa_url": null,
+  "abstract": "This paper presents the design, fabrication, and autonomous control of a low-cost educational manipulator developed using Fused Deposition Modeling (FDM). The mechanical structure was optimized for rapid prototyping, while the system integrates an embedded control unit based on an Arduino UNO board, four servo motors, and two complementary sensor modules \u2013 infrared and ultrasonic \u2013 enabling object detection, grip-ping, and positioning in a fully automated work cycle. The study provides a detailed description of the 3D printing process, assembly stages, and structural modifications, including the implementation of a bearing base and an improved gripper. Experimental tests demonstrated an average cycle time of 8.6 s, positioning accuracy of \u00b12.4 mm, and a 94% success rate in repeated pick-and-place operations. The results confirm the applicability of the system as an affordable and reliable educational platform for robotics, bridging theoretical knowledge with practical skills and providing a foundation for future advanced developments.",
+  "id": "https://openalex.org/W7117260634"
+ },
+ {
+  "title": "Real-Time Hand Gesture Control of a Robotic Arm with Programmable Motion Memory",
+  "year": 2025,
+  "type": "conference-paper",
+  "venue": "International Conference on Informatics in Control, Automation and Robotics (ICINCO)",
+  "all_venues": [
+   "International Conference on Informatics in Control, Automation and Robotics (ICINCO)"
+  ],
+  "doi": "https://doi.org/10.5220/0013717800003982",
+  "cited": 3,
+  "oa_url": "https://doi.org/10.5220/0013717800003982",
+  "abstract": "The programming of industrial robots is traditionally a complex task that requires specialized knowledge, limiting the flexibility and adoption of automation in various sectors. This paper presents the development and validation of a programming by demonstration system to simplify this process, allowing an operator to intuitively teach a task to a robotic arm. The methodology employs the MediaPipe library for real-time hand gesture tracking, using a conventional camera to translate human movements into a robot-executable trajectory. The system is designed to learn a manipulation task, such as \u2019pick and place\u2019, and store it for autonomous reproduction. The experimental validation, conducted through 50 consecutive cycles of the task, demonstrated the high robustness and effectiveness of the approach, achieving a 98% success rate. Additionally, the results confirmed the excellent precision and repeatability of the method, evidenced by a standard deviation of only 0.0126 seconds in the cycle time. A video demonstrating the system\u2019s functionality is available for illustrative purposes, separate from the quantitative validation data. It is concluded that the proposed approach is a viable and effective solution for bridging the gap between human intention and robotic execution, contributing to the democratization of automation by offering a more intuitive, accessible, and flexible programming method.",
+  "id": "https://openalex.org/W4415531065"
+ },
+ {
+  "title": "Design of a ROS- and Computer-Vision-Based Intelligent Sorting System for a Six-Degree-of-Freedom Robotic Arm",
+  "year": 2026,
+  "type": "conference-paper",
+  "venue": "International Conference on Computer Intelligence and Software Engineering (CICSE)",
+  "all_venues": [
+   "International Conference on Computer Intelligence and Software Engineering (CICSE)"
+  ],
+  "doi": "https://doi.org/10.1109/cicse70286.2026.11620961",
+  "cited": 0,
+  "oa_url": null,
+  "abstract": "Flexible small-batch manufacturing and warehouse sorting require robotic systems that can detect heterogeneous objects, estimate grasp poses, and execute collision-free pick-and-place motions with limited engineering reconfiguration. This paper presents an intelligent sorting system for a six-degree-of-freedom (6-DOF) manipulator based on Robot Operating System 2 (ROS 2) and computer vision. The system integrates an RGB-D camera, a conveyor encoder, an object-detection network, depth-aware pose estimation, MoveIt 2-based motion planning, and a safety-supervised execution layer. A calibrated camera-to-base transformation is used to convert image detections into graspable 3-D targets, while a task manager generates bin assignments and priority queues according to object class, confidence, reachability, and conveyor motion. Experiments on four representative object categories show that the proposed pipeline achieves 96.8% sorting accuracy, an average perception-to-grasp cycle time of 82 ms before robot motion, and a pick success rate of 94.5% under moderate occlusion. The results indicate that combining ROS 2 modularity with compact vision and grasp-planning modules provides a practical design route for low-cost, reconfigurable robotic sorting.",
+  "id": "https://openalex.org/W7171468245"
+ },
+ {
+  "title": "Automated robot movement for sorting (ARMS)",
+  "year": 2025,
+  "type": "article",
+  "venue": "UiTM Institutional Repositories (Universiti Teknologi MARA)",
+  "all_venues": [
+   "UiTM Institutional Repositories (Universiti Teknologi MARA)"
+  ],
+  "doi": null,
+  "cited": 0,
+  "oa_url": "https://ir.uitm.edu.my/id/eprint/144696/1/144696.pdf",
+  "abstract": "Manual sorting of packages remains a labour-intensive and error-prone process in logistics operations. With increasing demand for efficient material handling, industries are seeking lowcost automation solutions that can enhance throughput and reduce reliance on manual labour. This paper presents the design and implementation of an Automated Robotic Movement for Sorting (ARMS) prototype, developed with affordable components totalling approximately RM 564.75. The system integrates embedded electronics, dual-microcontroller communication, and sensor technology to automate the sorting of packages based on attributes such as colour and height. A conveyor belt system works in tandem with a robotic arm to classify and place objects into designated bins, with real-time status feedback displayed on an LCD interface. The ARMS system achieves reliable pick-and-place operations, demonstrating a 95% success rate. The low cost and versatility of the system make it an ideal solution for higher learning institutions for hands-on training in robotics and automation. It also offers small-to-medium enterprises (SMEs) an affordable entry point into automation, promoting increased productivity without significant financial investment. Troubleshooting and iterative design improvements were crucial in addressing sensor calibration, servo misalignment, and communication issues. Overall, ARMS presents a scalable, cost-effective solution with significant potential for both educational and industrial a",
+  "id": "https://openalex.org/W7212095691"
+ },
+ {
+  "title": "AI-Driven Delta Robot System for Automated Loose Fruitlet Collection",
+  "year": 2025,
+  "type": "conference-paper",
+  "venue": null,
+  "all_venues": [],
+  "doi": "https://doi.org/10.1109/icrai68431.2025.11396727",
+  "cited": 0,
+  "oa_url": null,
+  "abstract": "Loose fruitlet collection in oil palm plantations remains a labor-intensive process that contributes to significant yield losses when fruitlets are left uncollected. This work presents an AI-driven delta robot system that capable of real-time detection, localization, and collection of loose fruitlets. A monocular camera captures tray images, which are rectified using homography and processed with a convolutional detector trained on a curated oil palm fruitlets dataset. Detected centroids are transformed into robot coordinates through a zone-based calibration scheme, enabling precise targeting within the robot\u2019s workspace. The delta robot executes a simplified pick-and-place sequence with fixed vertical states for approach and retraction, combined with a vacuum end-effector ensure reliable pickup. A verification stage provides an accurate fruitlet counting and failure handling. The system operates entirely on an embedded platform, achieving detection to actuation latencies under 0.5s and pick cycles within 2s. Experimental evaluation demonstrates practical accuracy more than 85% accuracy, robustness under variable lighting, and throughput exceeding 50 fruitlets per minute, indicating a strong potential for deployment in plantation environments.",
+  "id": "https://openalex.org/W7131071328"
+ },
+ {
+  "title": "Robotic cell transportation system based on micropipette resistance modeling",
+  "year": 2026,
+  "type": "article",
+  "venue": "Microsystems & Nanoengineering",
+  "all_venues": [
+   "DOAJ (DOAJ: Directory of Open Access Journals)",
+   "Microsystems & Nanoengineering",
+   "PubMed",
+   "PubMed Central"
+  ],
+  "doi": "https://doi.org/10.1038/s41378-026-01193-5",
+  "cited": 0,
+  "oa_url": "https://www.nature.com/articles/s41378-026-01193-5.pdf",
+  "abstract": "Cell transportation, using a micropipette to pick and place cells from one droplet to another, is a key step in many cell engineering applications. However, most of the current cell transportation operations rely on microscope vision guidance, unsuitable for the future integrated and automated cell engineering applications where microscopic views are usually missed. The presenting microscopic view-free cell transportation systems are only applicable for special giant cells due to the bilayer structure of operation micropipettes. In this paper, a robotic cell transportation system based on micropipette resistance modeling was developed to transport common-sized cells without a microscopic view. First, a narrow-necked micropipette (NNM) was fabricated for holding the target cell inside the micropipette during transportation. Then, a gap resistance model, an aspiration resistance model, and an injection resistance model of the micropipette were developed to land on the cell plane, pick and release the cell without a microscopic view, respectively. Based on the above work, a robotic transportation process was established to transport the common-sized cells without a microscopic view. Finally, experimental results demonstrate that the proposed system can land on the cell plane with 100% success rate. It can transport 10 \u03bcm-level sized HeLa cells and 100 \u03bcm-level sized porcine oocytes with efficiencies comparable to common microscopic view-based methods and without harm to cell sur",
+  "id": "https://openalex.org/W7131792672"
+ },
+ {
+  "title": "Development of a small batch flexible station for packaging waste sorting in circular economy applications",
+  "year": 2026,
+  "type": "article",
+  "venue": "Frontiers in Robotics and AI",
+  "all_venues": [
+   "DOAJ (DOAJ: Directory of Open Access Journals)",
+   "Frontiers in Robotics and AI",
+   "PubMed",
+   "PubMed Central"
+  ],
+  "doi": "https://doi.org/10.3389/frobt.2026.1870171",
+  "cited": 0,
+  "oa_url": "https://www.frontiersin.org/journals/robotics-and-ai/articles/10.3389/frobt.2026.1870171/pdf",
+  "abstract": "Introduction: Efficient packaging waste sorting is an important requirement for implementing circular economy strategies, yet many automated sorting solutions are designed for large-scale, high-throughput recycling facilities and are not well suited to small-batch industrial environments characterized by limited waste volumes, frequent material changes, and the need for rapid system reconfiguration. Methods: This paper presents the design, implementation, and laboratory validation of a modular collaborative robotic workstation for small-batch packaging waste sorting. The proposed system integrates a collaborative robot, RGB-D vision system, conveyor-based material flow, and a ROS2-based control architecture within a unified perception-decision-manipulation framework. The perception pipeline combines class-agnostic segmentation using the Segment Anything Model (SAM) with lightweight MobileNetV2-based classification for material recognition and is extended with optional modules for geometric reasoning and damage assessment. The proposed architecture reduces dependence on task-specific segmentation training and provides semantic information relevant to grasp planning, safety-aware task allocation, and human-robot collaboration. Results: The workstation was validated under controlled laboratory conditions using three representative packaging waste categories: plastic bottles, aluminium cans, and Tetra Pak containers. The SAM + MobileNetV2 perception pipeline achieved an accuracy ",
+  "id": "https://openalex.org/W7221133347"
+ },
+ {
+  "title": "Contactless drop-attach adhesive bonding: An experimental study of mounting-pressure effects in microchip assembly",
+  "year": 2026,
+  "type": "article",
+  "venue": "Journal of Materials Research and Technology",
+  "all_venues": [
+   "DOAJ (DOAJ: Directory of Open Access Journals)",
+   "Journal of Materials Research and Technology",
+   "Research Repository (Delft University of Technology)",
+   "SSRN Electronic Journal"
+  ],
+  "doi": "https://doi.org/10.1016/j.jmrt.2026.06.226",
+  "cited": 0,
+  "oa_url": "https://doi.org/10.1016/j.jmrt.2026.06.226",
+  "abstract": "This work presents an experimental investigation of adhesive-based die attachment using the Drop-Attach technique, compared with the conventional pick-and-place method. Drop-Attach is a contactless process that eliminates the mechanical stresses inherent to force-assisted placement. In this method, dies are optically aligned and released\u2014via a short air pulse\u2014from a height of 100\u2013300 \u03bcm above a substrate coated with a flat adhesive layer, enabling pressure-free, contactless placement. The process achieves smaller cycle times, potentially improving the throughput over conventional methods that require additional time for deceleration and bonding-force buildup. To assess feasibility and performance, a silver-filled bismaleimide/acrylate adhesive was printed on ENIG-finished pads, and dummy silicon dies with Au-, Ag-, and Cu-coated surfaces were assembled using both techniques. Bond quality was comprehensively analysed through measurements of bond line thickness, die tilt, void formation, die-shear strength, failure mechanisms, and electrical performance. Drop-Attach achieved minimal die tilt (\u22640.1\u00b0) and uniform BLTs, though higher voiding and \u223c9.55% increased electrical resistance were observed. The lower shear strength was primarily attributed to the absence of adhesive fillet formation rather than the lack of applied pressure. While trade-offs remain, this study demonstrates the feasibility of adhesive-based die attachment using the Drop-Attach method, which enables faster cy",
+  "id": "https://openalex.org/W7165771348"
+ },
+ {
+  "title": "Development of an Adaptive Mechatronic System for Artificial Intelligence-Based Sorting of Silk Cocoons: Multi-Modal Sensor Fusion, Ensemble Deep Learning, and Model Reference Adaptive Control",
+  "year": 2026,
+  "type": "preprint",
+  "venue": "SSRN Electronic Journal",
+  "all_venues": [
+   "SSRN Electronic Journal"
+  ],
+  "doi": "https://doi.org/10.2139/ssrn.6732046",
+  "cited": 0,
+  "oa_url": "https://doi.org/10.2139/ssrn.6732046",
+  "abstract": "",
+  "id": "https://openalex.org/W7160561928"
+ },
+ {
+  "title": "Adaptive Mechatronic System for Intelligent Silk Cocoon Sorting Based on Multi-Modal Sensor Fusion and Ensemble Deep Learning",
+  "year": 2026,
+  "type": "preprint",
+  "venue": "SSRN Electronic Journal",
+  "all_venues": [
+   "SSRN Electronic Journal"
+  ],
+  "doi": "https://doi.org/10.2139/ssrn.7096806",
+  "cited": 0,
+  "oa_url": "https://doi.org/10.2139/ssrn.7096806",
+  "abstract": "",
+  "id": "https://openalex.org/W7167934480"
+ },
+ {
+  "title": "Developing flexible automation for mushroom harvesting (Agaricus bisporus) : innovation report",
+  "year": 2026,
+  "type": "dissertation",
+  "venue": "Warwick Research Archive Portal (University of Warwick)",
+  "all_venues": [
+   "OpenGrey (Institut de l'Information Scientifique et Technique)",
+   "University of Warwick",
+   "Warwick Research Archive Portal (University of Warwick)"
+  ],
+  "doi": "https://doi.org/10.82444/warw.33603268",
+  "cited": 13,
+  "oa_url": "https://wrap.warwick.ac.uk/36893/1/WRAP_THESIS_Rowley_2009.pdf",
+  "abstract": "A framework for analysing crop processes and their suitability to automation was developed in order to address the challenges of labour costs and skills availability that UK growers face. Harvesting was found to be the function of greatest potential labour resource savings. The framework compared those crops with the highest Home Production Marketed value, in terms of target detection, target removal, seasonality and environmental factors. Agaricus bisporus (common mushroom) was the crop that was identified as the best candidate for automation. Therefore a laboratory demonstration of a robot arm was designed and developed and experiments conducted showed that the cycle time to pick and place three mushrooms was 20 seconds (compared to a typical human pick rate of 12 seconds (HDC 1996)). The model could in theory, be operated 24 hours a day, giving a picking strategy advantage over a current single day-shift operation. The pick efficiency rate (i.e. success rate) was found to be 69% and if all biological factors are eliminated (e.g. elimination of air conditioning which dried out compost and fruiting bodies), the results suggest a 92% pick success rate is theoretically feasible using the model within optimum environmental conditions. Additionally, 85% of these mushrooms successfully picked had no bruising damage; this results in an overall 78.2% success rate, or 21.8% scrap rate, compared to a 5-10% scrap rate produced by human pickers (Noble 2004), (Komatsu 2005), (Howard 200",
+  "id": "https://openalex.org/W1573709840"
+ },
+ {
+  "title": "Phase-aware 3D safety planning and recovery for collaborative robot transport under dynamic human interference",
+  "year": 2026,
+  "type": "dissertation",
+  "venue": "Espace \u00c9TS (ETS)",
+  "all_venues": [
+   "Espace \u00c9TS (ETS)"
+  ],
+  "doi": null,
+  "cited": 0,
+  "oa_url": "https://espace.etsmtl.ca/id/eprint/4079/1/MESGAR_Reza.pdf",
+  "abstract": "This thesis investigates how safe and efficient collaborative robot transport can be achieved in a conveyor-to-basket pick-and-place task under dynamic human interference. The proposed system follows a planner-centered architecture that combines layered three-dimensional workspace certification, posture-aware occupancy modeling, post-grasp safety expansion, explicit recovery supervision, comfort-aware execution, and a local XY/Z command-shaping layer that acts as a safety filter. Rather than treating safety as simple stop-and-wait behavior, the thesis addresses the more difficult problem of safe recovery when a route that was previously valid becomes invalid during transport. The approach is strongly motivated by industrial practicality. Existing robot cells often rely on vendor-provided safety zones, speed limits, and controller-level supervision, but they do not usually reason at the planning level about how a task should continue when a path becomes blocked, or about the implementation cost of adding different safety and comfort features. This thesis implements those capabilities and evaluates their cost in detail in order to identify a practical operating point. In contrast, learning-heavy pipelines require extensive training, careful reward design, and more difficult debugging in exactly the part of the system where transparent safety assurances are most important. For that reason, reinforcement learning is reserved for future high-level route preference rather than bein",
+  "id": "https://openalex.org/W7212411937"
+ },
+ {
+  "title": "Automation of Multi-Robot Choreography Planning in Automotive Production",
+  "year": 2026,
+  "type": "dissertation",
+  "venue": "Leibniz Universit\u00e4t Hannover",
+  "all_venues": [
+   "Leibniz Universit\u00e4t Hannover"
+  ],
+  "doi": "https://doi.org/10.15488/21629",
+  "cited": 0,
+  "oa_url": "https://repo.uni-hannover.de/bitstreams/cd95a95b-5560-4eab-9d9f-5489270e0c75/download",
+  "abstract": "In the automotive industry, complex processes involving the choreography of multiple robots must be defined and optimized to improve the cycle time and energy consumption. MultiRobot Choreography Planning (MRCP) is a complex but mostly manual, labor-intensive, and error-prone task. Moreover, due to the increasing complexity of requirements in production lines, the design and commissioning of robot cells are challenging. There exist approaches for the automation of these tasks, for example, using (online) motion planning algorithms for collision-free trajectories. However, when taking into account dynamic environments, e.g., mechanical failures and human intervention, these approaches do not allow us to efficiently optimize the cycle time and energy consumption to find a close-to-optimal solution. In this thesis, we present how synthesis-based methods can be combined with motion planning techniques and AI-based methods for robot cells, such as spot-welding robot cells, to significantly reduce the human complexity of motion planning and task scheduling under uncertainties and increase the flexibility of robot cell planning and execution. This thesis presents tool-based approaches based on synthesis, model checking, and safe reinforcement learning (RL) methods for MRCP. We illustrate and evaluate the proposed approach using case studies such as spot welding and pick-and-place robot cells. To plan and execute multi-robot choreography, we designed techniques and tools to support r",
+  "id": "https://openalex.org/W7166674228"
+ },
+ {
+  "title": "Process Optimization in Electronic Manufacturing: Leveraging AI for Advanced PCB Assembly AND System Integration",
+  "year": 2025,
+  "type": "article",
+  "venue": "American Journal of Technology Advancement",
+  "all_venues": [
+   "American Journal of Technology Advancement",
+   "Neliti"
+  ],
+  "doi": null,
+  "cited": 1,
+  "oa_url": "https://semantjournals.org/index.php/AJTA/article/download/3104/2477",
+  "abstract": "Electronic manufacturing is undergoing a profound transformation driven by increasing product complexity, shrinking component geometries, shorter product lifecycles, and the demand for near-zero defect rates. In this context, process optimization in Printed Circuit Board (PCB) assembly and system integration has become a strategic imperative rather than an operational preference. This article explores how Artificial Intelligence (AI) is redefining advanced PCB manufacturing by enabling data-driven, adaptive, and predictive production environments. The study examines the integration of machine learning, computer vision, predictive analytics, and intelligent automation across key stages of PCB assembly, including solder paste inspection, component placement, reflow profiling, automated optical inspection (AOI), and final system-level testing. AI-powered models enhance defect detection accuracy, predict equipment failures before downtime occurs, optimize pick-and-place sequencing, and dynamically adjust process parameters in real time. By leveraging large volumes of manufacturing data from sensors, production logs, and inspection systems, AI facilitates continuous process refinement and closed-loop quality control. Beyond defect reduction, AI-driven optimization significantly improves yield rates, throughput efficiency, supply chain coordination, and energy consumption management. The article also highlights the role of digital twins and edge AI in achieving real-time decision-m",
+  "id": "https://openalex.org/W7161666879"
+ },
+ {
+  "title": "Robotisch manipuleren en sorteren van afvalstromen",
+  "year": 2025,
+  "type": "dissertation",
+  "venue": "Lirias",
+  "all_venues": [
+   "Lirias"
+  ],
+  "doi": null,
+  "cited": 0,
+  "oa_url": "https://lirias.kuleuven.be/handle/20.500.12942/773348",
+  "abstract": "Technological, social and economic advancements have led to new mass production and production technologies which resulted in products and packaging that are often harder to repair or recycle. To prevent depletion and material quality degradation, sorting and recycling are required. In an effort towards improving automated sorting processes, this work focuses on two aspects of robotic waste sorting: first, the selection and development of robotic gripper technologies for the manipulation of waste materials are investigated, and second, the scheduling of the robot sorting process. These aspects are implemented and evaluated within two industrial use cases. One, focussing on the sorting of metal scrap originating from the automotive and construction sector. The other, focussing on the manipulation and sorting of plastics and packaging waste. The first aspect of this work started with gripper selection. An elaborate literature review was performed to evaluate the state of the art in gripper technologies. This review is performed specifically for the manipulation of waste and the identified technologies are evaluated based on their technological characteristics, technological readiness, safety and material compatibility. Additionally, methods to support the actual gripper selection and design are proposed and demonstrated. After identifying potential technology gaps and interesting gripper technologies, three gripper technologies are further developed. The first gripper is a two ",
+  "id": "https://openalex.org/W7112108059"
+ },
+ {
+  "title": "A smart perception module for robotic manipulation using deep learning and foundational models",
+  "year": 2025,
+  "type": "dissertation",
+  "venue": "UPCommons institutional repository (Universitat Polit\u00e8cnica de Catalunya)",
+  "all_venues": [
+   "UPCommons institutional repository (Universitat Polit\u00e8cnica de Catalunya)"
+  ],
+  "doi": null,
+  "cited": 0,
+  "oa_url": "https://hdl.handle.net/2117/444114",
+  "abstract": "This report presents the design, implementation, and validation of a novel framework called Vision Intelligent System for Task Awareness (VISTA). The VISTA module is a complete smart perception system built with deep learning methods and ROS 2. The framework is designed to detect, estimate, and track the pose of household objects from the Yale-CMU-Berkeley (YCB) dataset. It is considered smart because it interfaces with entities called state reasoners that interact with a knowledge base, transforming perception data into structured knowledge that external agents can use for informed decision-making in manipulative tasks. At the core of this novel architecture are the new presented state reasoners, which infer knowledge by combining raw perception data with information from the knowledge base in a fast manner. The proposed methodology is structured around an object detection and segmentation algorithm based on a You Only Look Once (YOLO) model (version 11). Its output feeds into a pose estimation and tracking algorithm using FoundationPose in its model-based version, extended with replanning capabilities to recover from tracking failures. The FoundationPose output is then passed to the state reasoner module, which builds geometric and color knowledge of detected objects to update the knowledge base. The methodology also includes a transfer learning pipeline for the YOLO model, adapted to detect a selected subset of YCB objects. For this purpose, a synthetic dataset was generat",
+  "id": "https://openalex.org/W7113111744"
+ },
+ {
+  "title": "A predictive maintenance framework for data analysis and resource optimization in industrial IoT",
+  "year": 2022,
+  "type": "dissertation",
+  "venue": "DR-NTU (Nanyang Technological University)",
+  "all_venues": [
+   "DR-NTU (Nanyang Technological University)"
+  ],
+  "doi": "https://doi.org/10.32657/10356/163043",
+  "cited": 0,
+  "oa_url": "https://doi.org/10.32657/10356/163043",
+  "abstract": "Ubiquitous sensors and networks are critical elements that seamlessly integrate into our daily lives and enable diverse commercial and engineering applications, including the Internet-of-Things (IoT). By extension, the Industrial IoT (IIoT) entails continuously monitoring revenue-generating assets, such as wafer dicing, robotic pick and place, and industrial washing machines, for anomalous patterns and minimizing unplanned breakdowns of critical machines via predictive maintenance (PdM). However, PdM must grow beyond equipment maintenance to achieve prescriptive maintenance, and we identified several research gaps, which we highlight and address in the following paragraphs. In the first study, we consider that unplanned breakdown of critical equipment interrupts production throughput in IIoT, and data-driven PdM becomes increasingly important for companies seeking a competitive business advantage. Manufacturers must manually allocate competent manpower resources in the event of machine failure. Furthermore, human errors have a negative rippling impact on both overall equipment downtime and production schedules. To address these issues, we formulate the complex resource management of humans and machines as a resource optimization problem. We developed a maintenance repair simulator (MRS) game and conducted real-world experiments to support our findings. These results are contrasted against our proposed deep reinforcement learning (DRL) method to evaluate the efficacy of AI-bas",
+  "id": "https://openalex.org/W4310797909"
+ },
+ {
+  "title": "Learning Paradigms for Data-driven Fault Diagnosis in Parallel Delta Robots: A Review",
+  "year": 2026,
+  "type": "article",
+  "venue": "Sensors and Materials",
+  "all_venues": [
+   "Sensors and Materials"
+  ],
+  "doi": "https://doi.org/10.18494/sam6515",
+  "cited": 0,
+  "oa_url": "https://sensors.myu-group.co.jp/sm_pdf/SM4593.pdf",
+  "abstract": "In this paper, we present a comprehensive analysis of intelligent fault diagnosis techniques for parallel Delta machines, with a particular focus on challenges related to data scarcity and distribution shifts. The primary objective of this review is to provide a systematic analysis of data-driven learning paradigms for sensor-based fault diagnosis in parallel Delta robots under limited labeled data and changing operating conditions. Unlike previous reviews that mainly summarize machine learning algorithms, in this work, we emphasize how heterogeneous sensor signals, multi-sensor information fusion, and intelligent sensing concepts improve diagnostic reliability and predictive maintenance in smart manufacturing environments. The overall framework of intelligent fault diagnosis is first outlined. Different learning paradigms-namely, supervised learning, semi-supervised learning, few-shot learning, and transfer learning-are then evaluated, with emphasis on their applicability under limited annotation conditions, diverse fault detection requirements, and varying operational environments. Hybrid deep learning models and ensemble learning strategies are further examined, demonstrating their effectiveness in capturing complex spatiotemporal dependencies. The role of gradient-based optimization methods and automated hyperparameter tuning is also analyzed in enhancing model robustness and performance. In addition, performance metrics and evaluation methodologies for both classificatio",
+  "id": "https://openalex.org/W7204494727"
+ },
+ {
+  "title": "Industrial IoT(IIoT)-Enabled Robotics-as-a-Service (RaaS)",
+  "year": 2026,
+  "type": "article",
+  "venue": "Zenodo (CERN European Organization for Nuclear Research)",
+  "all_venues": [
+   "Zenodo (CERN European Organization for Nuclear Research)"
+  ],
+  "doi": "https://doi.org/10.5281/zenodo.19790056",
+  "cited": 0,
+  "oa_url": null,
+  "abstract": "Abstract The integration of the Industrial Internet of Things (IIoT) with advanced robotics has catalyzed the emergence of Robotics-as-a-Service (RaaS), a transformative subscription-based business model. Traditionally, industrial automation required substantial Capital Expenditure (CapEx), creating a high entry barrier for small and medium-sized enterprises (SMEs). RaaS addresses this by shifting robotics into an Operational Expenditure (OpEx) framework, allowing businesses to lease or rent robotic systems including hardware, software, and maintenance\u2014on a pay-as-you-go basis. IIoT serves as the \u201cdigital backbone\u201d of this model, utilizing pervasive sensors and cloud-based platforms to enable real time performance monitoring, predictive maintenance, and seamless software updates. This connectivity ensures that robotic fleets remain technologically current through continuous AI and machine learning enhancements delivered via the cloud. Key benefits of RaaS include rapid scalability to meet seasonal demand, reduced technical risk due to outsourced maintenance, and significant democratized access to cutting-edge automation. Keywords: Robotics-as-a-Service , Predictive Maintenance, Scalability 1. Introduction Industrial IoT (IIoT)-enabled Robotics-as-a-Service (RaaS) represents a transformative fusion of connectivity, automation, and subscription economics in modern manufacturing. This model allows businesses to deploy advanced robotic systems without massive upfront capital, lev",
+  "id": "https://openalex.org/W7155703628"
+ },
+ {
+  "title": "Boosting productivity with tech",
+  "year": 2022,
+  "type": "article",
+  "venue": "Food Science and Technology",
+  "all_venues": [
+   "Food Science and Technology"
+  ],
+  "doi": "https://doi.org/10.1002/fsat.3604_13.x",
+  "cited": 0,
+  "oa_url": "https://onlinelibrary.wiley.com/doi/pdfdirect/10.1002/fsat.3604_13.x",
+  "abstract": "Food Science and TechnologyVolume 36, Issue 4 p. 50-52 FeaturesFree Access Boosting productivity with tech First published: 01 December 2022 https://doi.org/10.1002/fsat.3604_13.xAboutSectionsPDF ToolsExport citationAdd to favoritesTrack citation ShareShare Give accessShare full text accessShare full-text accessPlease review our Terms and Conditions of Use and check box below to share full-text version of article.I have read and accept the Wiley Online Library Terms and Conditions of UseShareable LinkUse the link below to share a full-text version of this article with your friends and colleagues. Learn more. Copy URL Share a linkShare onFacebookTwitterLinkedInRedditWechat Richard Weston of SMC UK examines some of the technologies that food manufacturers can harness to maintain or even increase productivity through difficult times. Background The original positive predictions of growth in the food processing sector have held up post-COVID and post-Brexit with an increase of 4.1% in 2021 and an expected 3%+ rise in 20221. Nevertheless, businesses are facing significant barriers \u2013 some of which are attributable to the war in Ukraine \u2013 including a sharp increase in costs for commodities, energy, fertilisers, transportation and packaging across all segments. In addition, sanitation protocols and absenteeism have added to cost pressures. Whilst the EU-UK non-tariff agreement is largely positive, there are additional costs associated with customs declarations and local content audit",
+  "id": "https://openalex.org/W4311058632"
+ }
+]

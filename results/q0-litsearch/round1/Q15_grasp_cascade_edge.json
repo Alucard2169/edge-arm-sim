@@ -1,0 +1,280 @@
+[
+ {
+  "title": "Grasp-HGN: Grasping the Unexpected",
+  "year": 2025,
+  "type": "article",
+  "venue": "ACM Transactions on Embedded Computing Systems",
+  "all_venues": [
+   "ACM Transactions on Embedded Computing Systems",
+   "arXiv"
+  ],
+  "doi": "https://doi.org/10.1145/3762657",
+  "cited": 3,
+  "oa_url": "https://dl.acm.org/doi/pdf/10.1145/3762657",
+  "abstract": "For transradial amputees, robotic prosthetic hands promise to regain the capability to perform daily living activities. To advance next-generation prosthetic hand control design, it is crucial to address current shortcomings in robustness to out of lab artifacts, and generalizability to new environments. Due to the fixed number of object to interact with in existing datasets, contrasted with the virtually infinite variety of objects encountered in the real world, current grasp models perform poorly on unseen objects, negatively affecting users\u2019 independence and quality of life. To address this: (i) we define semantic projection, the ability of a model to generalize to unseen object types and show that conventional models like YOLO, despite 80% training accuracy, drop to 15% on unseen objects. (ii) We propose Grasp-LLaVA, a Grasp Vision Language Model enabling human-like reasoning to infer the suitable grasp type estimate based on the object\u2019s physical characteristics resulting in a significant 50.2% accuracy over unseen object types compared to 36.7% accuracy of an SOTA grasp estimation model. Lastly, to bridge the performance-latency gap, we propose Hybrid Grasp Network (HGN), an edge-cloud deployment infrastructure enabling fast grasp estimation on edge and accurate cloud inference as a fail-safe, effectively expanding the latency vs. accuracy Pareto. HGN with confidence calibration (DC) enables dynamic switching between edge and cloud models, improving semantic projection ",
+  "id": "https://openalex.org/W4413761343"
+ },
+ {
+  "title": "GraspMixer: Hybrid of Contact Surface Sampling and Grasp Feature Mixing for Grasp Synthesis",
+  "year": 2025,
+  "type": "article",
+  "venue": "IEEE Transactions on Automation Science and Engineering",
+  "all_venues": [
+   "IEEE Transactions on Automation Science and Engineering"
+  ],
+  "doi": "https://doi.org/10.1109/tase.2025.3530795",
+  "cited": 6,
+  "oa_url": "https://doi.org/10.1109/tase.2025.3530795",
+  "abstract": "The capability of robots to rapidly adapt to new tasks without extensive reprogramming offers significant flexibility in reconfiguration of manufacturing processes to cope with unforeseen events. In modern manufacturing environments where numerous hardware and software systems exchange data with each other to perform a myriad of tasks, modularizing sub-systems and reusing commonly available information like product CAD models can increase robustness and efficiency of the reconfiguration. Yet, current approaches for robotic grasping tend to focus on standalone vision-based learning that often require either retraining to adapt to new object categories or massive dataset not available in manufacturing environments, making generalization challenging. This paper addresses the problem of exploiting available information, like CAD models, in manufacturing settings to efficiently generate a tractable set of grasps for known rigid objects, which can be directly applied to a wide class of robotic manipulations. In order to quickly produce diverse grasp configurations for arbitrary geometric models, we present GraspMixer, a combination of (1) an efficient offline sampler that utilizes specifications of a parallel-jaw gripper, and (2) a mapping function that fuses multiple features of a grasp to output a binary quality metric. During evaluation using physics-based simulations, a robotic gripper successfully executes 92.9% of all grasp configurations for 12 novel objects selected by Gras",
+  "id": "https://openalex.org/W4406495677"
+ },
+ {
+  "title": "High-Stability Grasp Pose Estimation Method for Unknown Objects Based on Hybrid Constraint Mechanism",
+  "year": 2026,
+  "type": "article",
+  "venue": "IEEE Robotics and Automation Letters",
+  "all_venues": [
+   "IEEE Robotics and Automation Letters"
+  ],
+  "doi": "https://doi.org/10.1109/lra.2026.3699237",
+  "cited": 1,
+  "oa_url": null,
+  "abstract": "High-stability grasp pose estimation for unknown objects in real-world environments is a vital yet challenging task in visual measurement. However, most existing methods predominantly focus on grasp success rates while neglecting stability, which is a crucial factor for ensuring smooth subsequent operations. This paper proposes a high-stability grasp pose estimation method based on adaptive skeleton sampling and a hybrid constraint mechanism. Specifically, a pose generation algorithm based on adaptive skeleton extraction is first proposed. This algorithm analyzes the geometric information of object point cloud to determine grasp points and generate diverse grasp candidates without relying on a priori models. To select stable candidates, a three-stage physical stability filtering method incorporating force closure, form closure, and force balance is designed to analyze and filter out physically unstable candidates, thereby retaining high-stability alternatives, and eliminating uncertainty. Furthermore, to determine the final execution pose, a grasp pose evaluation and decision-making strategy considering stability, reachability, and safety is proposed. By integrating multiple metrics to further enhance stability and safety, an evaluation function is constructed to screen the candidates and output the optimal grasp pose. The effectiveness of the proposed method is verified through both simulation and real-world grasping experiments. Experimental results demonstrate that, compar",
+  "id": "https://openalex.org/W7163000293"
+ },
+ {
+  "title": "A Hybrid 2D\u20133D RGB-D Method for Growth Axis Estimation and Robotic Grasp Pose Generation of Phalaenopsis Orchid Buds",
+  "year": 2026,
+  "type": "article",
+  "venue": "MethodsX",
+  "all_venues": [
+   "MethodsX",
+   "PubMed",
+   "PubMed Central"
+  ],
+  "doi": "https://doi.org/10.1016/j.mex.2026.104104",
+  "cited": 0,
+  "oa_url": "https://www.sciencedirect.com/science/article/pii/S2215016126003201/pdf",
+  "abstract": "This article presents a reproducible hybrid 2D-3D RGB-D method for estimating the growth axis of Phalaenopsis orchid buds and converting it into a robotic grasp pose. Synchronized RGB images and depth maps are used as input. Instance segmentation first isolates individual buds, and the resulting masks are used for 2D skeleton extraction and mask-constrained 3D point cloud reconstruction. After point cloud denoising, background plane removal, and coordinate normalization, branch-wise Principal Component Analysis estimates local geometric direction candidates. These candidates are fused with skeleton-derived branch topology to determine the final growth axis. The estimated axis is then used to construct a local grasp-oriented coordinate frame and generate a 6-DoF grasp pose in the robot base frame through camera-robot calibration. The method was evaluated on 520 RGB-D samples of Phalaenopsis orchid buds and compared with 2D skeleton-only and global 3D PCA-only baselines. The hybrid method achieved a mean angular error of 5.1\u00b0 \u00b1 3.3\u00b0 (mean \u00b1 standard deviation), compared with 9.3\u00b0 \u00b1 4.2\u00b0 for global 3D PCA and 14.2\u00b0 \u00b1 6.1\u00b0 for the 2D skeleton method. It processed each sample in 65 ms on average and achieved a 94.0% grasp success rate (47/50) under controlled laboratory conditions. \u2022 The method integrates 2D skeleton topology and 3D point cloud geometry in a reproducible RGB-D processing pipeline. \u2022 Branch-wise PCA and skeleton-guided fusion improve growth-axis estimation for mult",
+  "id": "https://openalex.org/W7203753230"
+ },
+ {
+  "title": "Geometric Feature Extraction for Robust Grasp Modeling in 3D Environments",
+  "year": 2025,
+  "type": "conference-paper",
+  "venue": "International Symposium on Wireless Personal Multimedia Communications (WPMC)",
+  "all_venues": [
+   "International Symposium on Wireless Personal Multimedia Communications (WPMC)"
+  ],
+  "doi": "https://doi.org/10.1109/wpmc67460.2025.11351270",
+  "cited": 0,
+  "oa_url": null,
+  "abstract": "With the development of technology and the increasing desire for transition from the real world to the virtual environments, the need for more realistic and accurate humanobject interactions emerges. One such process is the embedding of objects in the virtual world, which in turn requires the need to bridge the gap between the analytical synthesis of grasping and data-driven approaches. Although geometric descriptors capture fundamental shape properties, they are often not adaptive to real-world uncertainties, where learning-based methods excel. In this article, we propose a hybrid approach that combines classical feature extraction based on curvature with data-driven neural network refinement to compute stable contact points on 3D object networks under partial or noisy observations. First, we identify candidate grasping locations by analyzing the local surface curvature of uniformly sampled point clouds. Then, a multilayer perceptron trained on synthetically perturbed ground contacts predicts small, geometrically tailored corrections that increase force closure and reduce sensitivity to sampling error. We validate our approach in household objects from the YCB dataset, demonstrating a 20-35% improvement in grip stability.",
+  "id": "https://openalex.org/W7126104121"
+ },
+ {
+  "title": "Deployable and multimodal human grasp intent inference in prosthetic hand control",
+  "year": 2025,
+  "type": "dissertation",
+  "venue": "Digital Repository Service (Northeastern University)",
+  "all_venues": [
+   "Digital Repository Service (Northeastern University)"
+  ],
+  "doi": "https://doi.org/10.17760/d20741517",
+  "cited": 5,
+  "oa_url": null,
+  "abstract": "For transradial amputees, robotic prosthetic hands promise to regain the capability to perform daily living activities. Among robotic control methods for prosthetic hand's actuators, coarse-grained grasp types are a common means of an effortless yet effective control. However, to advance next-generation prosthetic hand control design, it is crucial to address current shortcomings in robustness to out of lab artifacts, generalizability to new environments and deployment of such compute-intensive grasp estimators. First and foremost, current control methods based on physiological modality such as electromyography (EMG) are prone to yielding poor inference outcomes due to motion artifacts, muscle fatigue, and many more. Similarly, methods based on visual modality are also susceptible to its own artifacts, most often due to object occlusion, lighting changes, etc. To address such drawbacks of single modality approaches, we present a multimodal evidence fusion framework for grasp intent inference using eye-view video, eye-gaze, and EMG from the forearm processed by neural network models. Given the lack of a synchronized multimodal dataset for evaluating multimodal grasp estimation, we propose our own customized HANDSv2 dataset with the most complete EMG profile and visual data synchronized in time. Our experimental results indicate that fusing both modalities, on average, improves the instantaneous upcoming grasp type classification accuracy while in the reaching phase by 13.66% a",
+  "id": "https://openalex.org/W7116904171"
+ },
+ {
+  "title": "EAGA-Net: a novel simulation-based grasping detection dataset and network with efficient adaptability of gripper attribute",
+  "year": 2025,
+  "type": "article",
+  "venue": "Advanced Engineering Informatics",
+  "all_venues": [
+   "Advanced Engineering Informatics",
+   "SSRN Electronic Journal"
+  ],
+  "doi": "https://doi.org/10.1016/j.aei.2025.103600",
+  "cited": 5,
+  "oa_url": "https://doi.org/10.2139/ssrn.5203067",
+  "abstract": "",
+  "id": "https://openalex.org/W4411847941"
+ },
+ {
+  "title": "VLM-integrated 3D perception model for robust robotic grasping adapted to deformable sacks with arbitrary shapes",
+  "year": 2026,
+  "type": "article",
+  "venue": "Robotics and Autonomous Systems",
+  "all_venues": [
+   "Robotics and Autonomous Systems"
+  ],
+  "doi": "https://doi.org/10.1016/j.robot.2026.105372",
+  "cited": 4,
+  "oa_url": null,
+  "abstract": "",
+  "id": "https://openalex.org/W7126093984"
+ },
+ {
+  "title": "Expert witness testimony in medical malpractice litigation: Minutiae and methods \u2013 In credence and credibility",
+  "year": 2022,
+  "type": "article",
+  "venue": "Ethics, Medicine and Public Health",
+  "all_venues": [
+   "Ethics, Medicine and Public Health"
+  ],
+  "doi": "https://doi.org/10.1016/j.jemep.2022.100755",
+  "cited": 2,
+  "oa_url": null,
+  "abstract": "",
+  "id": "https://openalex.org/W4213377544"
+ },
+ {
+  "title": "WEBINARS & WORKSHOPS INTRODUCTION TO COMPUTER VISION: UNRAVELING THE WONDERS OF COMPUTER VISION",
+  "year": 2024,
+  "type": "article",
+  "venue": "Jurnal Pengabdian Kolaborasi dan Inovasi IPTEKS",
+  "all_venues": [
+   "Jurnal Pengabdian Kolaborasi dan Inovasi IPTEKS"
+  ],
+  "doi": "https://doi.org/10.59407/jpki2.v2i1.494",
+  "cited": 0,
+  "oa_url": "https://journal.ppmi.web.id/index.php/JPKI2/article/download/494/348",
+  "abstract": "The computer vision workshop is a crucial platform addressing the escalating demands of this rapidly evolving field within computer science. In today's era, visual data processing is integral across diverse sectors such as healthcare, security, and industry, making the workshop a guiding beacon for participants navigating the complex terrain of computer vision. Central to its agenda is the dissemination of practical insights into training data for object recognition, a cornerstone for unleashing the full potential of computer vision applications. Participants delve into fundamental concepts, encompassing nuances of deep learning alongside the intricacies of data training and object detection. Employing Google Colab and Python programming language, the workshop emphasizes practical application, equipping participants with cutting-edge tools. Expected outcomes encompass participants fostering a profound grasp of underlying principles, refining proficiency in data training for nuanced object detection, and bolstering confidence through hands-on exercises. Designed holistically, the workshop integrates elements such as deep learning, computer vision, interactive Q&A sessions, and practical exercises, ensuring participants acquire a robust skill set ready for real-world challenges in the dynamic realm of computer vision.",
+  "id": "https://openalex.org/W4391919025"
+ },
+ {
+  "title": "Loading of the Automatic Screen Printing Press Autonomously using a Sensor Fusion Robotic Approach Integrating Force and Wrinkle Detection Feedback",
+  "year": 2026,
+  "type": "dissertation",
+  "venue": "University of Liverpool",
+  "all_venues": [
+   "University of Liverpool"
+  ],
+  "doi": "https://doi.org/10.17638/03199045",
+  "cited": 0,
+  "oa_url": "https://livrepository.liverpool.ac.uk/3199045/1/201182076_Jun2026.pdf",
+  "abstract": "This thesis presents the first validated robotic system developed to automate the loading of the automatic screen printing press, integrating force and wrinkle detection feedback into a hybrid sequential architecture that integrates closed-loop feedback systems in stages; a task that has not been previously addressed in either literature or industry. The hybrid sequential control architecture takes the form where feedback is implemented as staged and gated subsystems rather than as a continuous closed-loop controller. The system is evaluated across three configurations: An open-loop controller acted as the baseline, it executed a trajectory based on human motion capture achieving a success rate of 82% (95% Confidence Interval (CI): 0.69-0.91); A hybrid sequential control system with force feedback addresses the requirements of Gate 1 (successful loading), achieving a success rate of 100\\% (95% CI: 0.93-1.00); A subsequent hybrid sequential control system with force feedback and wrinkle detection, integrating computer vision feedback as a second stage after the loading stage to detect and resolve wrinkling and print-readiness, this met the requirements of Gate 2 (Wrinkle-free and print-ready) and achieved a success rate of 100% (95% CI: 0.94-1.00) in laboratory conditions. A representative Model of the Automatic Screen Printing press was designed and constructed with an integrated RGB-D camera used for wrinkle detection and three-axis load cells for force measurement. Human lo",
+  "id": "https://openalex.org/W7166724750"
+ },
+ {
+  "title": "Optical Illumination Adaption and Real-Time Kinetic Orientation in Industrial Robotic Sorting A Systematic Review and Algorithmic Taxonomy",
+  "year": 2026,
+  "type": "report",
+  "venue": "Zenodo (CERN European Organization for Nuclear Research)",
+  "all_venues": [
+   "Zenodo (CERN European Organization for Nuclear Research)"
+  ],
+  "doi": "https://doi.org/10.5281/zenodo.22999713",
+  "cited": 0,
+  "oa_url": "https://github.com/CODE-ROBO/Vision-Guided-Robotic-Sorting",
+  "abstract": "High-throughput flexible manufacturing cells increasingly rely on vision-guided robotic manipulators for part singulation, dimension inspection, and planar orientation sorting along high-velocity linear conveyors. However, maintaining deterministic sub-second cycle times below 1 second alongside tight spatial grasp tolerances within plus or minus 2 millimeters presents substantial engineering challenges on industrial shop floors. Machined, cold-finished, and polished metallic workpieces reflect light anisotropically, generating intense specular highlights that saturate CMOS sensor planes, extinguish local image gradient vectors, and disrupt sub-pixel edge detection kernels. Compounding these optical barriers, proprietary, vendor-locked vision controllers restrict direct access to extrinsic transformation matrices, impeding rapid line reconfiguration and seamless virtual commissioning. To resolve these coupled physical, algorithmic, and architectural bottlenecks, this technical review presents a systematic comparative evaluation across the complete physical-to-computational sorting pipeline. At the sensing tier, optical conditioning techniques\u2014including physical isolation shrouds, active diffuse dome strobing, and hardware-level cross-polarization filter arrays\u2014are evaluated to determine their ability to eliminate glare without introducing multi-frame exposure latencies. At the computational tier, an algorithmic taxonomy categorizes and benchmarks established orientation estim",
+  "id": "https://openalex.org/W7214559306"
+ },
+ {
+  "title": "Long-term analysis of Raman lidar water vapour profiles over the ACTRIS AGORA Granada station",
+  "year": 2026,
+  "type": "conference-abstract",
+  "venue": "EGU General Assembly Conference Abstracts",
+  "all_venues": [
+   "EGU General Assembly Conference Abstracts"
+  ],
+  "doi": "https://doi.org/10.5194/egusphere-egu26-8018",
+  "cited": 0,
+  "oa_url": "https://doi.org/10.5194/egusphere-egu26-8018",
+  "abstract": "Water vapour is a crucial and highly variable greenhouse gas in the Earth's atmosphere that plays a major role in the radiative balance, energy transport and photochemical processes. It can also affect the radiative budget indirectly through cloud formation and by altering the size, shape, and chemical composition of aerosol particles. Moreover, monitoring water vapour remains challenging due to its high temporal and spatial variability. Consequently, systematic and accurate observations of water vapour are essential to improve our understanding of its role at both local and global scales and for enhancing climate projections. Advances in remote sensing techniques have enabled continuous acquisition of precipitable water vapour (PWV) measurements using sun/star photometry, microwave radiometry and the Global Navigation Satellite System (GNSS). Nevertheless, none of these instruments provides information on the vertical distribution of water vapour, a critical information considering that water vapour concentrations typically vary by up to three orders of magnitude between the surface and the upper troposphere. In this context, Raman lidar has demonstrated its ability to capture the spatial and temporal evolution of water vapour in the troposphere. Accurate retrievals of the water vapour mixing ratio from Raman lidar measurements rely on robust and well-characterised calibration procedures as well as on an accurate estimation of the differential atmospheric transmission term, ",
+  "id": "https://openalex.org/W7135243690"
+ },
+ {
+  "title": "Image Processing: a Review on Industrial Applications",
+  "year": 2026,
+  "type": "article",
+  "venue": "H\u00edrad\u00e1stechnika/Infocommunications journal",
+  "all_venues": [
+   "H\u00edrad\u00e1stechnika/Infocommunications journal",
+   "Repository of the Academy's Library (Library of the Hungarian Academy of Sciences)"
+  ],
+  "doi": "https://doi.org/10.36244/icj.2026.5.2",
+  "cited": 0,
+  "oa_url": "https://infocommunications.hu/documents/d/infocommunications/aims_speciss_icj_2026_1_2",
+  "abstract": "Image processing has become a key technology in industrial automation, supporting quality control, robotic manipulation, and process monitoring. However, deploying deep learning-based vision systems on the factory floor remains challenging. Industrial datasets are often small, imbalanced, and expensive to annotate, while production environments differ substantially from the everyday imagery used to pretrain most vision models. This paper reviews recent advances in industrial image processing and summarizes practical experience from several use cases developed within the AIMS5.0 project. We examine methods for synthetic data generation, multi-camera tracking, and continual learning, with particular attention to their role in data-scarce and evolving production settings. The presented applications cover robotic manipulation, quality inspection, assembly monitoring, and data annotation. For robotic grasping, a hybrid pose estimation pipeline combines AI-based detection and segmentation with Iterative Closest Point fitting. It achieves accuracy comparable to state-of-the-art approaches while requiring only an object point cloud instead of a textured CAD model and offers substantially faster execution. A segmentationbased method for bottle socket detection also provides promising localization accuracy, although further improvements are needed to meet strict mechanical tolerances. For industrial inspection, we show that class balancing, moderate augmentation, and transfer learning ",
+  "id": "https://openalex.org/W7221895336"
+ },
+ {
+  "title": "Beyond net effects: why fuzzy-set qualitative comparative analysis is the future for modeling social media artrepreneurial success",
+  "year": 2026,
+  "type": "article",
+  "venue": "Frontiers in Research Metrics and Analytics",
+  "all_venues": [
+   "DOAJ (DOAJ: Directory of Open Access Journals)",
+   "Frontiers in Research Metrics and Analytics",
+   "PubMed",
+   "PubMed Central"
+  ],
+  "doi": "https://doi.org/10.3389/frma.2025.1719638",
+  "cited": 1,
+  "oa_url": "https://public-pages-files-2025.frontiersin.org/journals/research-metrics-and-analytics/articles/10.3389/frma.2025.1719638/pdf",
+  "abstract": "Artrepreneurship is the process of combining an artist's creative abilities with the marketplace for commercial success. It is the practice of bringing artistic endeavours to translate them into money (Hoffmann et al., 2021). Success of present world artrepreneurs is rarely a straight line-artrepreneurs rely significantly on social media, but it cannot be justly regarded that there is a direct relationship between artrepreneurship and social media mastery. The notion of entrepreneurial success itself is multifaceted, encompassing financial achievement, personal satisfaction, innovation, and social contribution, yet it has also faced criticism for being conceptually ambiguous and overly focused on economic outcomes (Fisher et al., 2014). A digital artist who masters algorithms and networking may thrive just as much as a talented painter who gains followers through genuine art creation and storytelling. Both succeed-but in entirely different ways. Most of the available models, however, simply simplify these complex, contextspecific results into single-variable measures, or additive measures, as though success can be reduced to net effects of independent factors. With social media-based artrepreneurship, this simplification is what clouds the dynamism of the artistic creativity, the technological involvement and contextual flexibility that, in fact, are the qualities that determine success within the digital creative economies. These artistic, technological and algorithmic inter",
+  "id": "https://openalex.org/W7119491046"
+ },
+ {
+  "title": "Collective Narration and the Politicization of Climate Distress",
+  "year": 2026,
+  "type": "article",
+  "venue": "ISLE Interdisciplinary Studies in Literature and Environment",
+  "all_venues": [
+   "Archivio istituzionale della ricerca (Alma Mater Studiorum Universit\u00e0 di Bologna)",
+   "ISLE Interdisciplinary Studies in Literature and Environment"
+  ],
+  "doi": "https://doi.org/10.1093/isle/isag038",
+  "cited": 2,
+  "oa_url": "https://doi.org/10.1093/isle/isag038",
+  "abstract": "A few pages into Lydia Millet\u2019s 2020 novel A Children\u2019s Bible, the narrator Evie, a teenage girl spending the summer in a spacious rented house with her parents, her younger brother, and several other families, finds herself confronting, in deeply personal terms, the end of the world as she knows it\u2014\u201c[t]he familiar world, anyway\u201d (27). Such experiences of ecological precarity and intergenerational political failure, experienced by young people confronting the climate crisis, have become a driving force behind the global youth climate movement, fueled by a profound sense of indignation and urgent anger. A particularly striking example comes from Greta Thunberg\u2019s speech at the 2019 UN Climate Action Summit, which reveals the \u201cmoral outrage\u201d (Antadze) of an entire generation: This is all wrong. I shouldn\u2019t be up here. I should be back in school on the other side of the ocean. Yet you all come to us young people for hope. How dare you! You have stolen my dreams and my childhood with your empty words. And yet I\u2019m one of the lucky ones. People are suffering. People are dying. Entire ecosystems are collapsing. We are in the beginning of a mass extinction, and all you can talk about is money and fairy tales of eternal economic growth. How dare you! Her final exclamation\u2014\u201cHow dare you?\u201d\u2014functions as a direct political accusation, transforming personal fear and grief into a collective ethical claim and holding those in power accountable for the futures they have jeopardized. Moral outr",
+  "id": "https://openalex.org/W7169680864"
+ },
+ {
+  "title": "Correction: Deep learning neural networks-based traffic predictors for V2X communication networks",
+  "year": 2026,
+  "type": "erratum",
+  "venue": "Frontiers in Artificial Intelligence",
+  "all_venues": [
+   "DOAJ (DOAJ: Directory of Open Access Journals)",
+   "Frontiers in Artificial Intelligence",
+   "PubMed",
+   "PubMed Central"
+  ],
+  "doi": "https://doi.org/10.3389/frai.2025.1768205",
+  "cited": 0,
+  "oa_url": "https://public-pages-files-2025.frontiersin.org/journals/artificial-intelligence/articles/10.3389/frai.2025.1768205/pdf",
+  "abstract": "Confirm that the details in the \"Author Contributions\" section are correct. If any contributions need to be added/edited, choose the appropriate CRedIT roles from the list available here and indicate which one(s) apply. Please be aware that writing roles (\"Writing -original draft\" and/or \"Writing -review & editing\") are a requirement for authorship. Ensure all grant numbers and funding information are included and accurate (after publication it is not possible to change this information). All funders should be credited, and all grant numbers should be correctly included in this section. Note that if you add any commercial funding, please ensure that the funders involvement/non-involvement in the manuscript is declared. If you provided a positive funding statement but don't provide funding details, then the statement will be updated to say no funding was received. Confirm if the text included in the Conflict of Interest statement is correct. Please do not suggest edits to the wording of the final sentence, as this is standard for Frontiers' journal style, per our guidelines: The authors/remaining authors declare that the research was conducted in the absence of any commercial or financial relationships that could be construed as a potential conflict of interest. There is a discrepancy between the styling of the author names in the submission system and the manuscript. We have used [Marina Magdy Saady] instead of [Marina Magdy]. Please confirm that it is correct. The abstract s",
+  "id": "https://openalex.org/W7123507647"
+ },
+ {
+  "title": "Interview with Phan Nh\u1eadt Nam",
+  "year": 2024,
+  "type": "editorial",
+  "venue": "Journal of Vietnamese Studies",
+  "all_venues": [
+   "Journal of Vietnamese Studies"
+  ],
+  "doi": "https://doi.org/10.1525/vs.2024.19.2.97",
+  "cited": 0,
+  "oa_url": null,
+  "abstract": "Phan Nh\u1eadt Nam is both my name and my pen name. I go by R\u1ed1c at home. I was born on September 8, 1943 (although my birth certificate says December 28, 1942), in Ph\u00f9 C\u00e1t Ward, H\u01b0\u01a1ng Tr\u00e0 District, Th\u1eeba Thi\u00ean-Hu\u1ebf Province. My ancestral village is N\u1ea1i C\u1eedu located in Tri\u1ec7u Phong District, Qu\u1ea3ng Tr\u1ecb Province.I attended Mai Kh\u00f4i Elementary School in Hu\u1ebf, then Saint Joseph Middle School, then Phan Ch\u00e2u Trinh High School in \u0110\u00e0 N\u1eb5ng.I enrolled in the Vietnamese National Military Academy of \u0110\u00e0 L\u1ea1t in 1961. After graduating from the eighteenth class in 1963, I enlisted in the Paratrooper Corps. From 1963 to 1975, I served in the following units: the Seventh, Ninth, and Second Battalions and the Second Paratrooper Division, Ph\u01b0\u1edbc Tuy Subregion, Long An. I also served in the Vietnamese Rangers. During the Paris Peace Talks, I was assigned to both the Central Four-Party Joint Military Commission and the Central Two-Party Joint Military Commission. During the fourteen years between 1975 and 1989, I was incarcerated in various prisons and reeducation camps in northern Vietnam. This included eight years in solitary confinement (from February 1979 to August 1980 and from September 1981 to May 1988). Following release, I remained under formal police surveillance and was compelled to live in L\u00e1i Thi\u00eau Ward, B\u00ecnh D\u01b0\u01a1ng Province. In 1993, I immigrated to the United States. I initially lived in San Jos\u00e9 before moving to Washington, DC; Houston; Minnesota; Arizona; and Colorado. I\u2019ve lived and worked i",
+  "id": "https://openalex.org/W4399164311"
+ },
+ {
+  "title": "Lost in Translation: Vietnam, the Paris Talks, and the Chennault Affair",
+  "year": 2024,
+  "type": "article",
+  "venue": "Diplomatic History",
+  "all_venues": [
+   "Diplomatic History"
+  ],
+  "doi": "https://doi.org/10.1093/dh/dhae055",
+  "cited": 0,
+  "oa_url": "http://dx.doi.org/10.1093/dh/dhae055",
+  "abstract": "The Republican effort to delay South Vietnamese participation in the Paris peace talks and thereby help Richard Nixon win the 1968 U.S. presidential election has become one of the Vietnam War\u2019s most notorious episodes\u2014the Anna Chennault affair. Officials then and historians later concluded that \u201cthe devastatingly beautiful\u201d and decidedly anticommunist widow of Major General Claire Chennault had passed messages between the Nixon campaign and the Republic of Vietnam (RVN), precipitating the latter\u2019s boycott of the negotiations.1 That foreign and domestic actors colluded to sway an election and foil a breakthrough that might have ended a divisive and lengthy war, was, as President Lyndon Johnson put it, \u201ctreason.\u201d2 RVN President Nguy\u1ec5n V\u0103n Thi\u1ec7u\u2019s defiant November 2 declaration that the \u201cRVN will not attend\u201d the talks\u2019 formal opening washed over Washington like a tsunami and became the Chennault affair\u2019s defining moment.3 In an instant, Thi\u1ec7u had seemingly thwarted peace and arrested U.S. Vice President Hubert Humphrey\u2019s political momentum just as the election turned into a dead heat. It was the most dramatic rupture in U.S.-South Vietnamese relations since the 1963 Ng\u00f4 \u0110\u00ecnh Di\u1ec7m coup. Journalists, pundits, and scholars would claim that only Chennault and tricky Dick Nixon\u2019s interference could explain Thi\u1ec7u\u2019s stand. Drawing on Vietnamese sources, this article shows otherwise. To be sure, U.S. political considerations were important.4 Who won the presidential election mattered a ",
+  "id": "https://openalex.org/W4402817539"
+ }
+]

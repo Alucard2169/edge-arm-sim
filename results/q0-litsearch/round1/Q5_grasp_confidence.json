@@ -1,0 +1,729 @@
+[
+ {
+  "title": "Adversarial Differentiable Rendering for Grasp Quality Convolutional Neural Networks",
+  "year": 2026,
+  "type": "article",
+  "venue": "Journal of Autonomous Vehicles and Systems",
+  "all_venues": [
+   "Journal of Autonomous Vehicles and Systems"
+  ],
+  "doi": "https://doi.org/10.1115/1.4072120",
+  "cited": 0,
+  "oa_url": null,
+  "abstract": "Adversarial example generation helps to determine the robustness of any given artificial neural network (ANN) dependent system, especially perception-dependent systems due to their large and complex input space, such as those with LiDAR or camera sensors. We develop a new attack based on differentiable rendering to find 3D adversarial inputs that mislead an artificial neural network commonly used in robotics, a grasp quality neural network. This neural network predicts the quality of hypothetical robotic parallel-jaw grasps. Our generated inputs are in the form of physically realizable 3D objects. Previous work either generated objects that were not necessarily feasible or relied on hand-crafted rules. We optimize the shape of existing 3D objects such that the model makes an incorrect prediction of the quality of a particular grasp on that object. Our attack is built on both a novel differentiable implementation of the physics-based Canny-Ferrari grasp quality and a novel self-collision avoidance strategy. With a thorough ablation study of grasps on 79 individual objects, we demonstrate that our attack generates the strongest adversarial objects (i.e., makes the model prediction furthest from ground truth).",
+  "id": "https://openalex.org/W7164409819"
+ },
+ {
+  "title": "VGQ-CNN: Moving Beyond Fixed Cameras and Top-Grasps for Grasp Quality Prediction",
+  "year": 2022,
+  "type": "conference-paper",
+  "venue": "International Joint Conference on Neural Networks (IJCNN)",
+  "all_venues": [
+   "International Joint Conference on Neural Networks (IJCNN)",
+   "Maynooth University ePrints and eTheses Archive (Maynooth University)",
+   "arXiv"
+  ],
+  "doi": "https://doi.org/10.1109/ijcnn55064.2022.9892763",
+  "cited": 6,
+  "oa_url": "https://arxiv.org/pdf/2203.04874",
+  "abstract": "We present the Versatile Grasp Quality Convolutional Neural Network (VGQ-CNN), a grasp quality prediction network for 6-DOF grasps. VGQ-CNN can be used when evaluating grasps for objects seen from a wide range of camera poses or mobile robots without the need to retrain the network. By defining the grasp orientation explicitly as an input to the network, VGQ-CNN can evaluate 6-DOF grasp poses, moving beyond the 4-DOF grasps used in most image-based grasp evaluation methods like GQ-CNN. To train VGQ-CNN, we generate the new Versatile Grasp dataset (VG-dset) containing 6-DOF grasps observed from a wide range of camera poses. VGQ-CNN achieves a balanced accuracy of 82.1% on our test-split while generalising to a variety of camera poses. Meanwhile, it achieves competitive performance for overhead cameras and top-grasps with a balanced accuracy of 74.2% compared to GQ-CNN's 76.6%. We also propose a modified network architecture, Fast-VGQ-CNN, that speeds up inference using a shared encoder architecture and can make 128 grasp quality predictions in 12ms on a CPU. Code and data are available at https://aucoroboticsmu.github.io/vgq-cnn/.",
+  "id": "https://openalex.org/W4221167377"
+ },
+ {
+  "title": "Scrap Steel Grabbing Robot System Based on Grasp Quality Convolutional Neural Network",
+  "year": 2023,
+  "type": "conference-paper",
+  "venue": "Chinese Control Conference (CCC)",
+  "all_venues": [
+   "Chinese Control Conference (CCC)"
+  ],
+  "doi": "https://doi.org/10.23919/ccc58697.2023.10240917",
+  "cited": 2,
+  "oa_url": null,
+  "abstract": "With the rapid development of the steel industry, the output of scrap steel has increased greatly which raises the necessity of promoting the recycling of scrap steel resources. In the traditional scrap steel detection and sampling scheme, workers are needed to operate the grasping machine, and then experts are required to manually sample scrap steel, which is more manpower and time consuming. In scrap steel inspection involving mechanical arm, due to similar physical and chemical properties of scrap steel samples, similar surface texture, unstructured stacking mode, specialized samples to be tested and other factors, the traditional grasping solution has the characteristics of long time and low generalization ability in the occasion of scrap steel inspection. In this paper, based on deep learning algorithm, the object capture detection in scrap quality inspection scene image is studied. Firstly, the surface point cloud information and image information of the target scrap heap are obtained by using linear structured light sensor, and preprocessing operations such as filtering and denoising are carried out. Secondly, aiming at the complex structure of scrap mixed stack, OTSU algorithm is used to segment the foreground and background to determine the actual boundary of the target in the scene and obtain the location information of the object. Then, according to the obtained point cloud information, several grasp candidates are generated and ranked by the trained grasp quality ",
+  "id": "https://openalex.org/W4386822270"
+ },
+ {
+  "title": "Deep Learning\u2010Based Grasp Quality Prediction Using Shadow Robot Kinematic Data",
+  "year": 2026,
+  "type": "book-chapter",
+  "venue": "Wiley eBooks",
+  "all_venues": [
+   "Wiley eBooks"
+  ],
+  "doi": "https://doi.org/10.1002/9781394360963.ch21",
+  "cited": 0,
+  "oa_url": null,
+  "abstract": "Robotic grasping is an essential skill for autonomous systems, notably in advanced industrial automation, warehousing, and assistive robotics. This chapter provides a new grasp-learning approach predicting grasp quality using deep learning (DL) on proprioceptive joint-level kinematic data from the Shadow Robot Grasping Dataset. Unlike conventional approaches that use visual or tactile feedback, our approach uses joint position, velocity, and effort measurements to determine whether a grasp is successful or not. The dataset consists of approximately 53,000 simulated experiments conducted using 30 unique robots, yielding more than 992,000 measurements across the experiments. Regarding the experiments, the data goes through a normalization process, class balancing, and feature extraction, after which training is conducted on two DL architectures: a fully connected neural network (FCNN) and a long short-term memory (LSTM) network. The FCNN model reached a test accuracy of 97.8% with batch normalization and rectified linear unit (ReLU) activations on three hidden layers. The model was able to capture temporal dependencies within sequentially ordered measured data and provided 87.6% grasp accuracy while offering insight into the evolution of time-dependent grasping dynamics. Cross-sectional analyses with varying angles of the robot and sequential time-ordered data were highlighted by this research, revealing that using only proprioceptive sensing is accurate enough for grasp evalua",
+  "id": "https://openalex.org/W7242571788"
+ },
+ {
+  "title": "VGQ-CNN: Moving Beyond Fixed Cameras and Top-Grasps for Grasp Quality Prediction",
+  "year": 2022,
+  "type": "dataset",
+  "venue": "Zenodo (CERN European Organization for Nuclear Research)",
+  "all_venues": [
+   "Zenodo (CERN European Organization for Nuclear Research)"
+  ],
+  "doi": "https://doi.org/10.5281/zenodo.6606332",
+  "cited": 0,
+  "oa_url": "https://zenodo.org/record/6606333",
+  "abstract": "This dataset includes all the data and trained models to replicate our work for VGQ-CNN (accepted for IJCNN 2022). You can find the code to use this dataset on github. To replicate the work done for VGQ-CNN, use the data in vgq-dset.zip. Trained models of VGQ-CNN, Fast-VGQ-CNN and GQ-CNN are available in VGQ-CNN_models.zip. To create your own, subsampled training and testing data, adjust our code on github to your subsampling constraints and use full_rendered_dset (created by unpacking full_rendered_dset_tensors.zip and full_rendered_dset_images.zip into the unpacked directory of full_rendered_dset_info.zip).",
+  "id": "https://openalex.org/W4393620066"
+ },
+ {
+  "title": "Learning Suction Graspability Considering Grasp Quality and Robot Reachability for Bin-Picking",
+  "year": 2022,
+  "type": "article",
+  "venue": "Frontiers in Neurorobotics",
+  "all_venues": [
+   "DOAJ (DOAJ: Directory of Open Access Journals)",
+   "Frontiers in Neurorobotics",
+   "PubMed",
+   "PubMed Central",
+   "arXiv"
+  ],
+  "doi": "https://doi.org/10.3389/fnbot.2022.806898",
+  "cited": 28,
+  "oa_url": "https://www.frontiersin.org/articles/10.3389/fnbot.2022.806898/pdf",
+  "abstract": "Deep learning has been widely used for inferring robust grasps. Although human-labeled RGB-D datasets were initially used to learn grasp configurations, preparation of this kind of large dataset is expensive. To address this problem, images were generated by a physical simulator, and a physically inspired model (e.g., a contact model between a suction vacuum cup and object) was used as a grasp quality evaluation metric to annotate the synthesized images. However, this kind of contact model is complicated and requires parameter identification by experiments to ensure real world performance. In addition, previous studies have not considered manipulator reachability such as when a grasp configuration with high grasp quality is unable to reach the target due to collisions or the physical limitations of the robot. In this study, we propose an intuitive geometric analytic-based grasp quality evaluation metric. We further incorporate a reachability evaluation metric. We annotate the pixel-wise grasp quality and reachability by the proposed evaluation metric on synthesized images in a simulator to train an auto-encoder-decoder called suction graspability U-Net++ (SG-U-Net++). Experiment results show that our intuitive grasp quality evaluation metric is competitive with a physically-inspired metric. Learning the reachability helps to reduce motion planning computation time by removing obviously unreachable candidates. The system achieves an overall picking speed of 560 PPH (pieces per",
+  "id": "https://openalex.org/W3209834782"
+ },
+ {
+  "title": "Measuring Uncertainty in Shape Completion to Improve Grasp Quality",
+  "year": 2025,
+  "type": "conference-paper",
+  "venue": "IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS)",
+  "all_venues": [
+   "IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS)",
+   "arXiv"
+  ],
+  "doi": "https://doi.org/10.1109/iros60139.2025.11245992",
+  "cited": 4,
+  "oa_url": "https://arxiv.org/pdf/2504.16183",
+  "abstract": "Shape completion networks have been used recently in real-world robotic experiments to complete the missing/hidden information in environments where objects are only observed in one or few instances where self-occlusions are bound to occur. Nowadays, most approaches rely on deep neural networks that handle rich 3D point cloud data that lead to more precise and realistic object geometries. However, these models still suffer from inaccuracies due to its nondeterministic/stochastic inferences which could lead to poor performance in grasping scenarios where these errors compound to unsuccessful grasps. We present an approach to calculate the uncertainty of a 3D shape completion model during inference of single view point clouds of an object on a table top. In addition, we propose an update to grasp pose algorithms quality score by introducing the uncertainty of the completed point cloud present in the grasp candidates. To test our full pipeline we perform real world grasping with a 7dof robotic arm with a 2 finger gripper on a large set of household objects and compare against previous approaches that do not measure uncertainty. Our approach ranks the grasp quality better, leading to higher grasp success rate for the rank 5 grasp candidates compared to state of the art. Project Page: https://nunoduarte.github.io/pages.3dsgrasp++",
+  "id": "https://openalex.org/W4416750693"
+ },
+ {
+  "title": "Deep Learning Reactive Robotic Grasping With a Versatile Vacuum Gripper",
+  "year": 2022,
+  "type": "article",
+  "venue": "IEEE Transactions on Robotics",
+  "all_venues": [
+   "Document Server@UHasselt (UHasselt)",
+   "IEEE Transactions on Robotics",
+   "Lirias (KU Leuven)"
+  ],
+  "doi": "https://doi.org/10.1109/tro.2022.3226148",
+  "cited": 34,
+  "oa_url": "https://lirias.kuleuven.be/retrieve/b06da789-fa74-4a78-a08c-7c8a88027ee9",
+  "abstract": "In this article, a six-step approach is proposed to simulate the grasp and evaluate the grasp quality for a versatile vacuum gripper by tracking the deformation and force-torque wrench of the gripping pad. Over 100 K synthetic grasps are generated for neural network training. Furthermore, a gripping attention convolutional neural network (GA-CNN) is developed to predict the grasp quality for real-world grasp, running by 15 Hz closed-loop control with the real-time robotic observation and force-torque feedback. Various experiments in both the simulation and physical grasps indicate that our GA-CNN can focus on the crucial region of the soft gripping pad to predict grasp qualities and perform a lower average error compared with a same-scale traditional CNN. In addition, the complexity of grasping clutters is defined from Level 1 to Level 9. The proposed grasping method achieves an average success rate of 90.2% for static clutters at Level 1 to Level 8 and an average success rate of >80.0% for dynamic grasping at Level 1 to Level 7, which outperforms state-of-the-art grasping methods.",
+  "id": "https://openalex.org/W4312826119"
+ },
+ {
+  "title": "Light-Weight Convolutional Neural Networks for Generative Robotic Grasping",
+  "year": 2024,
+  "type": "article",
+  "venue": "IEEE Transactions on Industrial Informatics",
+  "all_venues": [
+   "IEEE Transactions on Industrial Informatics"
+  ],
+  "doi": "https://doi.org/10.1109/tii.2024.3353841",
+  "cited": 39,
+  "oa_url": null,
+  "abstract": "Grasp planning with high-performance and efficiency in unstructured environments is a critical problem that intelligent robots need to solve urgently to complete picking tasks. To solve this problem, a quantized grasp quality generative neural network is proposed to generate pixel-level grasps. A light-weight convolutional neural network is first used to generate initial grasp configurations. Aiming at the degradation of grasping performance caused by the light-weight design, a decoupled grasp quality network is designed to generate a pixel-wise grasp quality. To improve the robustness and generalization of the model, an adaptive filtering method is proposed to filter the grasp configurations. Then, an ellipse fitting-based grasp pose optimization method is proposed to obtain the final grasp configuration. On the public Cornell dataset, the state-of-the-art grasp accuracy of 98.9% and the efficiency of 15 ms are achieved, with approximately 564\u00d7 fewer parameters compared to comparable performance. In the grasping experiments on the robotic platform, grasp success rates of 99% and 93.4% can be achieved in single object and cluttered scenes, respectively. Finally, the model is deployed on an embedded artificial intelligence (AI) computing device to verify its practicality.",
+  "id": "https://openalex.org/W4391128357"
+ },
+ {
+  "title": "ECNNs: Ensemble Learning Methods for Improving Planar Grasp Quality Estimation",
+  "year": 2021,
+  "type": "conference-paper",
+  "venue": "Proceedings - IEEE International Conference on Robotics and Automation/Proceedings",
+  "all_venues": [
+   "Proceedings - IEEE International Conference on Robotics and Automation/Proceedings",
+   "arXiv"
+  ],
+  "doi": "https://doi.org/10.1109/icra48506.2021.9561038",
+  "cited": 3,
+  "oa_url": "https://arxiv.org/pdf/2105.00329",
+  "abstract": "We present an ensemble learning methodology that combines multiple existing robotic grasp synthesis algorithms and obtain a success rate that is significantly better than the individual algorithms. The methodology treats the grasping algorithms as \"experts\" providing grasp \"opinions\". An Ensemble Convolutional Neural Network (ECNN) is trained using a Mixture of Experts (MOE) model that integrates these opinions and determines the final grasping decision. The ECNN introduces minimal computational cost overhead, and the network can virtually run as fast as the slowest expert. We test this architecture using open-source algorithms in the literature by adopting GQCNN 4.0, GGCNN and a custom variation of GGCNN as experts and obtained a 6% increase in the grasp success on the Cornell Dataset compared to the best-performing individual algorithm. The performance of the method is also demonstrated using a Franka Emika Panda arm.",
+  "id": "https://openalex.org/W3158410418"
+ },
+ {
+  "title": "Enhancing robotic grasping with attention mechanism and advanced UNet architectures in generative grasping convolutional neural networks",
+  "year": 2024,
+  "type": "article",
+  "venue": "Alexandria Engineering Journal",
+  "all_venues": [
+   "Alexandria Engineering Journal",
+   "DOAJ (DOAJ: Directory of Open Access Journals)"
+  ],
+  "doi": "https://doi.org/10.1016/j.aej.2024.05.082",
+  "cited": 24,
+  "oa_url": "https://www.sciencedirect.com/science/article/pii/S1110016824005520/pdf",
+  "abstract": "This research presents a novel approach to robotic grasping by integrating an attention mechanism and advanced U-Net architectures, specifically UNet and UNet++, into the Generative Grasping Convolutional Neural Network (GG-CNN). The proposed method, Attention UNet++ GG-CNN, aims to improve the performance and accuracy of robotic grasping predictions significantly. The attention mechanism allows the model to focus on the most relevant features in the depth image, enhancing the quality of grasp predictions. The UNet and UNet++ structures, renowned for their efficiency in semantic segmentation tasks , are adapted to generate a pixel-wise grasp quality map, providing a one-to-one mapping from depth images. The UNet++ structure, with its nested and dense skip pathways, further improves the model's ability to capture and propagate low-level details to higher-level features. This approach overcomes the limitations of traditional deep learning grasping techniques by avoiding discrete sampling of grasp candidates and reducing computation times . Preliminary results indicate that the Attention UNet++ GG-CNN significantly improves the accuracy and performance of robotic grasping,with the Attention UNet++ GG-CNN achieving Intersection over Union (IoU) scores up to 95.86%, and average performance metrics across 25%, 50%, and 75% thresholds reaching as high as 88.29%, confirming its potential for more effective and reliable robotic manipulation in various settings, paving the way for more",
+  "id": "https://openalex.org/W4399432486"
+ },
+ {
+  "title": "Robotic Objects Detection and Grasping in Clutter Based on Cascaded Deep Convolutional Neural Network",
+  "year": 2021,
+  "type": "article",
+  "venue": "IEEE Transactions on Instrumentation and Measurement",
+  "all_venues": [
+   "IEEE Transactions on Instrumentation and Measurement"
+  ],
+  "doi": "https://doi.org/10.1109/tim.2021.3129875",
+  "cited": 67,
+  "oa_url": null,
+  "abstract": "The complex and changeable robotic operating environment will often cause the low success rate or failure of the robot grasping. This article proposes a grasp pose detection method based on the cascaded convolutional neural network, which can be applied to grasp unknown irregular objects under unstructured environment. The grasping feature and the grasp position candidate bounding-boxes of objects are extracted by Mask-RCNN. To guarantee the generalization and improve the detection rate, grasp angle estimation network Y-Net is proposed to accurately obtain the grasp angle. To solve the problem of insufficient accuracy of grasping position, grasping feasibility evaluation network Q-Net is proposed for acquiring the grasp quality distribution. Finally, the optimal grasp posture is obtained for the robotic object grasping task in cluttered scenes. Experiments are validated in Cornell datasets, Jacquard datasets, and real environments, respectively. The experimental results show that the proposed method can quickly calculate the robot posture for irregular objects with random poses and different shapes. Compared to the previous methods, it has considerable improvement in grasp accuracy and speed. The method can be applied to object grasping scenarios in cluttered scenes and has strong stability and robustness.",
+  "id": "https://openalex.org/W3217480528"
+ },
+ {
+  "title": "DGGCNN: An Improved Generative Grasping Convolutional Neural Networks",
+  "year": 2022,
+  "type": "conference-paper",
+  "venue": "Asia Conference on Advanced Robotics, Automation, and Control Engineering (ARACE)",
+  "all_venues": [
+   "Asia Conference on Advanced Robotics, Automation, and Control Engineering (ARACE)"
+  ],
+  "doi": "https://doi.org/10.1109/arace56528.2022.00019",
+  "cited": 2,
+  "oa_url": null,
+  "abstract": "The traditional robot grasping detection methods suffer from unstable grasping accuracy and slow convergence rate of training. In this paper, a depth generative grasping convolutional neural networks (DGGCNN) is proposed. A modified convolutional neural network architecture is designed to output the grasp quality, angle and width of the target. A novel loss function is also defined to further optimize the training quality of the network. The Cornell dataset is then used to train the network. The results of the simulation show that the proposed method has a superior success rate of grasping compared with original generative grasping convolutional neural networks (GGCNN).",
+  "id": "https://openalex.org/W4312806325"
+ },
+ {
+  "title": "Optimizing Grasping in Legged Robots: A Deep Learning Approach to Loco-Manipulation",
+  "year": 2025,
+  "type": "conference-paper",
+  "venue": "Latin American Robotics Symposium, Brazilian Symposium on Robotics and Workshop on Robotics in Education (LARS/SBR/WRE)",
+  "all_venues": [
+   "Latin American Robotics Symposium, Brazilian Symposium on Robotics and Workshop on Robotics in Education (LARS/SBR/WRE)",
+   "arXiv"
+  ],
+  "doi": "https://doi.org/10.1109/lars69345.2025.11272962",
+  "cited": 1,
+  "oa_url": "https://arxiv.org/pdf/2508.17466",
+  "abstract": "This paper presents a deep learning framework designed to enhance the grasping capabilities of quadrupeds equipped with arms, with a focus on improving precision and adaptability. Our approach centers on a sim-to-real methodology that minimizes reliance on physical data collection. We developed a pipeline within the Genesis simulation environment to generate a synthetic dataset of grasp attempts on common objects. By simulating thousands of interactions from various perspectives, we created pixel-wise annotated grasp-quality maps to serve as the ground truth for our model. This dataset was used to train a custom CNN with a U-Net-like architecture that processes multi-modal input from an onboard RGB and depth cameras, including RGB images, depth maps, segmentation masks, and surface normal maps. The trained model outputs a grasp-quality heatmap to identify the optimal grasp point. We validated the complete framework on a four-legged robot. The system successfully executed a full locomanipulation task: autonomously navigating to a target object, perceiving it with its sensors, predicting the optimal grasp pose using our model, and performing a precise grasp. This work proves that leveraging simulated training with advanced sensing offers a scalable and effective solution for object handling.",
+  "id": "https://openalex.org/W4417052110"
+ },
+ {
+  "title": "Online kinematic calibration of robot manipulator based on neural network",
+  "year": 2024,
+  "type": "article",
+  "venue": "Measurement",
+  "all_venues": [
+   "Measurement"
+  ],
+  "doi": "https://doi.org/10.1016/j.measurement.2024.115281",
+  "cited": 62,
+  "oa_url": null,
+  "abstract": "",
+  "id": "https://openalex.org/W4400620900"
+ },
+ {
+  "title": "Stable Robotic Grasping with Center-Guided Grasp Pose Estimation",
+  "year": 2024,
+  "type": "conference-paper",
+  "venue": "International Conference on Control, Robotics and Cybernetics (CRC)",
+  "all_venues": [
+   "International Conference on Control, Robotics and Cybernetics (CRC)"
+  ],
+  "doi": "https://doi.org/10.1109/crc60659.2023.10488656",
+  "cited": 2,
+  "oa_url": null,
+  "abstract": "Robotic grasp pose estimation in unstructured environments remains a critical challenge in the field of robotics. Existing methods, like GraspNet, while effective, often overlook pivotal aspects such as an object\u2019s weight distribution and inherent frictional forces. This oversight can lead to unstable grasping, especially evident when handling delicate items. To address this, this paper introduces a novel approach: center-guided grasp pose estimation. By leveraging deep learning techniques, the proposed method predicts an object\u2019s center even in scenarios where point clouds from a single viewpoint are incomplete. This methodology prioritizes the object\u2019s center, promoting more stable and precise grasps. Preliminary results indicate a marked improvement in grasp quality, underscoring the potential for safer and more effective robotic interactions in complex environments.",
+  "id": "https://openalex.org/W4394597824"
+ },
+ {
+  "title": "A Deep Learning-Based Method for Object Workpiece Recognition and Grasp Detection",
+  "year": 2025,
+  "type": "article",
+  "venue": "IEEE Access",
+  "all_venues": [
+   "DOAJ (DOAJ: Directory of Open Access Journals)",
+   "IEEE Access",
+   "Research Square"
+  ],
+  "doi": "https://doi.org/10.1109/access.2025.3578454",
+  "cited": 3,
+  "oa_url": "https://doi.org/10.1109/access.2025.3578454",
+  "abstract": "Accurate and stable target detection is crucial for robotic grasping tasks under uneven lighting conditions. To address this, this paper proposes a target object detection network (YOLO-Net) that integrates feature fusion and attention mechanisms. First, a deep learning-based object detection model is developed to effectively mitigate the interference caused by uneven lighting, accurately extracting the features of the target objects. Next, the pose of the target object in the world coordinate system is obtained through hand-eye calibration. Finally, robot modeling and control are implemented within the ROS system to guide the robot in precisely grasping and placing the target object. Experimental results demonstrate that the proposed method effectively handles the interference caused by uneven lighting, achieving a recognition accuracy of 92.2% and an overall average grasping success rate of 93.75%, confirming the feasibility and effectiveness of the approach.",
+  "id": "https://openalex.org/W4411172026"
+ },
+ {
+  "title": "A CNN-Based Grasp Planning Method for Random Picking of Unknown Objects with a Vacuum Gripper",
+  "year": 2021,
+  "type": "article",
+  "venue": "Journal of Intelligent & Robotic Systems",
+  "all_venues": [
+   "Document Server@UHasselt (UHasselt)",
+   "Journal of Intelligent & Robotic Systems",
+   "Lirias (KU Leuven)"
+  ],
+  "doi": "https://doi.org/10.1007/s10846-021-01518-8",
+  "cited": 39,
+  "oa_url": "https://lirias.kuleuven.be/retrieve/425579b7-646d-4ba4-904c-ba85f72f7481",
+  "abstract": "",
+  "id": "https://openalex.org/W3211681094"
+ },
+ {
+  "title": "Robot grasping system based on deep learning target detection",
+  "year": 2023,
+  "type": "conference-paper",
+  "venue": "Journal of Physics: Conference Series",
+  "all_venues": [
+   "Journal of Physics: Conference Series"
+  ],
+  "doi": "https://doi.org/10.1088/1742-6596/2450/1/012071",
+  "cited": 4,
+  "oa_url": "https://doi.org/10.1088/1742-6596/2450/1/012071",
+  "abstract": "The traditional robot grasping system often uses fixed point grasping or demonstrative grasping, but with the increase in the diversity of grasping targets and the randomness of poses, the traditional grasping method is no longer sufficient. A robot grasping method based on deep learning target detection is proposed for a high error rate of target recognition and low success rate of grasping in the robot grasping process. The method investigates the robotic arm hand-eye calibration and the deep learning-based target detection and poses estimation algorithm. The Basler camera is used as the visual perception tool of the robot arm, the AUBO i10 robot arm is used as the main body of the experiment, and the PP-YOLO deep learning algorithm performs target detection and poses estimation on the object. Through the collection of experimental data, several grasping experiments were conducted on the diversity of targets randomly placed in the poses under real scenes. The results showed that the success rate of grasping target detection was 94.93% and the robot grasping success rate was 93.37%.",
+  "id": "https://openalex.org/W4323357150"
+ },
+ {
+  "title": "Hand\u2013Eye Calibration Algorithm Based on an Optimized Neural Network",
+  "year": 2021,
+  "type": "article",
+  "venue": "Actuators",
+  "all_venues": [
+   "Actuators",
+   "DOAJ (DOAJ: Directory of Open Access Journals)"
+  ],
+  "doi": "https://doi.org/10.3390/act10040085",
+  "cited": 26,
+  "oa_url": "https://www.mdpi.com/2076-0825/10/4/85/pdf?version=1618919780",
+  "abstract": "A robot can identify the position of a target and complete a grasping based on the hand\u2013eye calibration algorithm, through which the relationship between the robot coordinate system and the camera coordinate system can be established. The accuracy of the hand\u2013eye calibration algorithm affects the real-time performance of the visual servo system and the robot manipulation. The traditional calibration technique is based on a perfect mathematical model AX = XB, in which the X represents the relationship of (A) the camera coordinate system and (B) the robot coordinate system. The traditional solution to the transformation matrix has a certain extent of limitation and instability. To solve this problem, an optimized neural-network-based hand\u2013eye calibration method was developed to establish a non-linear relationship between robotic coordinates and pixel coordinates that can compensate for the nonlinear distortion of the camera lens. The learning process of the hand\u2013eye calibration model can be interpreted as B=fA, which is the coordinate transformation relationship trained by the neural network. An accurate hand\u2013eye calibration model can finally be obtained by continuously optimizing the network structure and parameters via training. Finally, the accuracy and stability of the method were verified by experiments on a robot grasping system.",
+  "id": "https://openalex.org/W3155771585"
+ },
+ {
+  "title": "SGG-Net: Skeleton and Graph-Based Neural Network Approaches for Grasping Objects",
+  "year": 2025,
+  "type": "conference-paper",
+  "venue": null,
+  "all_venues": [],
+  "doi": "https://doi.org/10.1109/icee67339.2025.11213553",
+  "cited": 1,
+  "oa_url": null,
+  "abstract": "Efficient and robust robotic grasping in cluttered, unstructured environments remains a critical challenge. Existing 6-DoF grasping techniques often process the entire observed point cloud, which can lead to high computational overhead and reduced precision. This paper introduces the Skeleton and GraphBased Grasping Network (SGG-Net), an integrated framework which combines geometric skeletonization, implemented through the 3D-StSkel algorithm, with a Graph Neural Network to effectively identify optimal grasp poses for robotic manipulation. This work consists of two main components: the 3DStSkel algorithm, which generates initial grasp pose candidates by extracting geometrically salient regions, and the Heatmap Graph Grasp Quality Network, a graph neural network which evaluates and ranks these candidates based on their quality. The proposed method significantly reduces the search space, enabling faster and more reliable 6-DoF grasp pose estimation. Evaluations on grasping benchmarks demonstrate the approach's strong performance across available datasets, achieving grasp success rates of $\\mathbf{9 0. 7 4 \\%}$ on DexNet, 81.63% on EGAD, and 97.30 % on YCB objects. Furthermore, the method outperformed state-of-the-art approaches on the GraspNet-1Billion dataset, achieving the highest Average Precision scores for both seen and novel objects. Experimental evaluations on multiple benchmark datasets, including DexNet, EGAD, YCB, and GraspNet-1Billion, show that the proposed techniqu",
+  "id": "https://openalex.org/W4415969260"
+ },
+ {
+  "title": "Robotic Grasp Detection for Medical Test Tubes Based on Convolutional Neural Network",
+  "year": 2023,
+  "type": "conference-paper",
+  "venue": "International Conference on Automation, Robotics and Computer Engineering (ICARCE)",
+  "all_venues": [
+   "International Conference on Automation, Robotics and Computer Engineering (ICARCE)"
+  ],
+  "doi": "https://doi.org/10.1109/icarce59252.2024.10492537",
+  "cited": 1,
+  "oa_url": null,
+  "abstract": "Visual-based robot grasping detection is a significant challenge in the field of robotics. With the widespread application of convolutional neural networks, significant progress has been made in this field in recent years. However, most of these methods only perform well on general objects, while their effectiveness is significantly reduced for small, smooth, and transparent medical test tube containers in medical scenarios. We propose a medical test tube dataset that specifically focuses on medical scenarios to address this issue. The dataset consists of 9 different types of medical test tubes, and over 200 sets of images were captured using a depth camera from various positions of the test tubes. Each set of images contains RGB information as well as depth information. Manual annotation was performed to label the grasping of the medical test tubes in the later stage. Furthermore, we introduce an end-to-end parallel feature fusion network that takes either RGB or depth maps as inputs and generates pixel-level grasp quality. Through experiments, our method achieves accuracies of 97.22%, 88.89%, and 83.33% on RGB images, depth images, and RGB-D images, respectively. These results validate the efficacy of our proposed approach for handling medical test tube containers.",
+  "id": "https://openalex.org/W4394897936"
+ },
+ {
+  "title": "Research on the Key Technologies of Robot Grasping Based on Deep Learning",
+  "year": 2025,
+  "type": "conference-paper",
+  "venue": "International Conference on Computing, Robotics and System Sciences (ICRSS)",
+  "all_venues": [
+   "International Conference on Computing, Robotics and System Sciences (ICRSS)"
+  ],
+  "doi": "https://doi.org/10.1109/icrss67786.2025.00010",
+  "cited": 0,
+  "oa_url": null,
+  "abstract": "Compared with the traditional manual teaching robot grasping technology, the deep learning-based robot grasping technology demonstrates a high level in intelligence, automation, and self-adaptation. Moreover, by establishing a precise object capture system model, the key technology of robot grasping based on deep learning can effectively reduce the positioning error of the robot. Simultaneously, the use of HD cameras to collect geometric model information of the capture scene enhances the machine's autonomous detection capability in multiple scenarios. Thus, this study categorizes the key technologies of robot grasping based on deep learning into three aspects: visual system calibration method, target detection and grasping method, and manipulator flexible grasping control method. The research results indicate that the key technology of robot grasping based on deep learning exhibits strong flexibility and autonomy in terms of intelligence, automation, and adaptation, and can adjust its grasping behavior in different scenarios, thereby effectively improving its application value.",
+  "id": "https://openalex.org/W7147487981"
+ },
+ {
+  "title": "Research on the Key Technologies of Robot Grasping Based on Deep Learning",
+  "year": 2024,
+  "type": "conference-paper",
+  "venue": "International Conference on Quantum Information and Quantum Computing (QIQC)",
+  "all_venues": [
+   "International Conference on Quantum Information and Quantum Computing (QIQC)"
+  ],
+  "doi": "https://doi.org/10.1109/qiqc63873.2024.00049",
+  "cited": 0,
+  "oa_url": null,
+  "abstract": "The robot grasping technology based on deep learning, compared with the traditional manual teaching robot grasping technology, intelligence, automation and self-adaptation degree, all reflect a high level. Furthermore, the key technology of robot capture based on deep learning can effectively improve the positioning error of the robot itself by establishing an accurate object capture system model. At the same time, using the HD camera to collect the geometric model information of the capture scene and improve the multi-scene autonomous detection ability of the machine. Therefore, in this study, the key technologies of robot grasping based on deep learning are subdivided into visual system calibration method, target detection and grasping method, manipulator flexible grasping control method, and three key technologies. On the surface of the research results, the key technology of robot grasping based on deep learning shows strong flexibility and autonomy in intelligence, automation, adaptation and other aspects, and can adjust their own grasping behavior in different scenarios, so as to effectively improve their own application value.",
+  "id": "https://openalex.org/W7170376299"
+ },
+ {
+  "title": "A DEEP LEARNING- BASED METHOD FOR OBJECT WORKPIECE RECOGNITION AND GRASP DETECTION",
+  "year": 2026,
+  "type": "article",
+  "venue": "International Journal of Engineering Development and Research",
+  "all_venues": [
+   "International Journal of Engineering Development and Research"
+  ],
+  "doi": "https://doi.org/10.56975/ijedr.v14i2.307276",
+  "cited": 0,
+  "oa_url": "https://rjwave.org/ijedr/papers/IJEDRA003015.pdf",
+  "abstract": "Object recognition and strong grip detection are essential for intelligent robotic manipulation systems to function. They are especially important in factories and other places where the lighting is often complex and constantly changing. Shadows, reflections, glare and low light conditions can cause failure in traditional computer vision and simple deep learning-based methods, resulting in false object detection, false pose estimation and false robot grasp. So, the purpose of this project is to develop an object piece recognition and grip detection system from the deep learning. This is done by combining an improved YOLO Net with a feature fusion and attention module and the pose is obtained by using ROS based robotic controlThe proposed system consists of a YOLO based object detection network in the first part which employs improved feature fusion to integrate features of different sizes to be able to detect small and complex workpieces. The network has an embedded attention mechanism to highlight the features of the object and reduce noise from a non-uniformly lit environment. This leads to a more accurate and robust detection. Once the target object is found in the picture, the hand and eye calibration can be performed to find the exact change from camera frame to the robot hand frame. This allows us to find the exact location of the object in the world coordinate frame. Accurate pose information about the object may be very important to avoid mistakes in positioning while",
+  "id": "https://openalex.org/W7161136672"
+ },
+ {
+  "title": "Grasp Force Optimization as a Bilinear Matrix Inequality Problem: A Deep Learning Approach",
+  "year": 2025,
+  "type": "conference-paper",
+  "venue": "Lecture notes in mechanical engineering",
+  "all_venues": [
+   "Lecture notes in mechanical engineering",
+   "arXiv"
+  ],
+  "doi": "https://doi.org/10.1007/978-981-96-1158-4_25",
+  "cited": 0,
+  "oa_url": "https://arxiv.org/pdf/2312.05034",
+  "abstract": "",
+  "id": "https://openalex.org/W4410604780"
+ },
+ {
+  "title": "Research on Intelligent Grasping System for General Objects Based on Deep Learning",
+  "year": 2022,
+  "type": "conference-paper",
+  "venue": "International Conference on Computer, Control and Robotics (ICCCR)",
+  "all_venues": [
+   "International Conference on Computer, Control and Robotics (ICCCR)"
+  ],
+  "doi": "https://doi.org/10.1109/icccr54399.2022.9790276",
+  "cited": 1,
+  "oa_url": null,
+  "abstract": "Aiming at the traditional mechanical arm grasping limited to fixed poses, specific shapes of objects, and non-real-time recognition, general object recognition and intelligent grasping system based on deep learning is designed. The system applies the YOLO-V4 object detection model and uses the Intel RealSense D435i depth camera to collect color images of different postures and positions of the general target object, which is used to train the target detection model, and proposes an adaptive labeling best capture the method of location improves the accuracy of crawling. Then, according to the hand-eye calibration result of the robot grasping system and the homogeneous transformation matrix of each joint of the robotic arm, the three-dimensional coordinates of the best grasping point in the image coordinate system are returned; the system then performs inverse kinematics to solve the obtained coordinate information to determine the pending Grasping the position of the object, and finally using the proposed improved RRT-Connect multi-stage motion planning optimization algorithm for motion planning, after obtaining the planned path, the robot arm is guided to efficiently grasp the target object.",
+  "id": "https://openalex.org/W4282926044"
+ },
+ {
+  "title": "GKNet: Grasp keypoint network for grasp candidates detection",
+  "year": 2022,
+  "type": "article",
+  "venue": "The International Journal of Robotics Research",
+  "all_venues": [
+   "The International Journal of Robotics Research",
+   "arXiv"
+  ],
+  "doi": "https://doi.org/10.1177/02783649211069569",
+  "cited": 63,
+  "oa_url": "https://arxiv.org/pdf/2106.08497",
+  "abstract": "Contemporary grasp detection approaches employ deep learning to achieve robustness to sensor and object model uncertainty. The two dominant approaches design either grasp-quality scoring or anchor-based grasp recognition networks. This paper presents a different approach to grasp detection by treating it as keypoint detection in image-space. The deep network detects each grasp candidate as a pair of keypoints, convertible to the grasp representation g = { x, y, w, \u03b8} T, rather than a triplet or quartet of corner points. Decreasing the detection difficulty by grouping keypoints into pairs boosts performance. To promote capturing dependencies between keypoints, a non-local module is incorporated into the network design. A final filtering strategy based on discrete and continuous orientation prediction removes false correspondences and further improves grasp detection performance. GKNet, the approach presented here, achieves a good balance between accuracy and speed on the Cornell and the abridged Jacquard datasets (96.9% and 98.39% at 41.67 and 23.26 fps). Follow-up experiments on a manipulator evaluate GKNet using four types of grasping experiments reflecting different nuisance sources: static grasping, dynamic grasping, grasping at varied camera angles, and bin picking. GKNet outperforms reference baselines in static and dynamic grasping experiments while showing robustness to varied camera viewpoints and moderate clutter. The results confirm the hypothesis that grasp keypoin",
+  "id": "https://openalex.org/W3169622581"
+ },
+ {
+  "title": "Research on robotic grasp detection using improved generative convolution neural network with Gaussian representation",
+  "year": 2025,
+  "type": "article",
+  "venue": "Robotica",
+  "all_venues": [
+   "Robotica"
+  ],
+  "doi": "https://doi.org/10.1017/s0263574725102750",
+  "cited": 3,
+  "oa_url": null,
+  "abstract": "Grasp detection is a significant research direction in the field of robotics. Traditional analysis methods typically require prior knowledge of the object parameters, limiting grasp detection to structured environments and resulting in suboptimal performance. In recent years, the generative convolutional neural network (GCNN) has gained increasing attention, but they suffer from issues such as insufficient feature extraction capabilities and redundant noise. Therefore, we proposed an improved method for the GCNN, aimed at enabling fast and accurate grasp detection. First, a two-dimensional (2D) Gaussian kernel was introduced to re-encode grasp quality to address the issue of false positives in grasp rectangular metrics, emphasizing high-quality grasp poses near the central point. Additionally, to address the insufficient feature extraction capabilities of the shallow network, a receptive field module was added at the neck to enhance the network\u2019s ability to extract distinctive features. Furthermore, the rich feature information in the decoding phase often contains redundant noise. To address this, we introduced a global-local feature fusion module to suppress noise and enhance features, enabling the model to focus more on target information. Finally, relevant evaluation experiments were conducted on public grasping datasets, including Cornell, Jacquard, and GraspNet-1 Billion, as well as in real-world robotic grasping scenarios. All results showed that the proposed method per",
+  "id": "https://openalex.org/W4416196945"
+ },
+ {
+  "title": "Calibration of tactile/force sensors for grasping with the PRISMA Hand II",
+  "year": 2021,
+  "type": "conference-paper",
+  "venue": "IEEE/ASME International Conference on Advanced Intelligent Mechatronics",
+  "all_venues": [
+   "Archivio Istituzionale della Ricerca - Universit\u00e0 degli Studi della Campania \"Luigi Vanvitelli\"",
+   "IEEE/ASME International Conference on Advanced Intelligent Mechatronics",
+   "Istanbul Technical University Academic Open Archive (Istanbul Technical University)"
+  ],
+  "doi": "https://doi.org/10.1109/aim46487.2021.9517508",
+  "cited": 7,
+  "oa_url": null,
+  "abstract": "The PRISMA Hand II is a mechanically robust anthropomorphic hand developed at PRISMA Lab, University of Naples Federico II. The hand is highly underactuated, three motors drive 19 joints via elastic tendons. Thanks to its particular mechanical design, the hand can perform not only adaptive grasps but also in-hand manipulation. Each fingertip integrates a tactile/force sensor, based on optoelectronic technology, to provide tactile/force feedback during grasping and manipulation, particularly useful with deformable objects. The paper briefly describes the mechanical design and sensor technology of the hand and proposes a calibration procedure for tactile/force sensors. A comparison between different models of Neural Networks architectures, suitable for sensors calibration, is shown. Experimental tests are provided to choose the optimal tactile sensing suite. Finally, experiments for the regulation of the forces are made to show the effectiveness of calibrated sensors.",
+  "id": "https://openalex.org/W3193604801"
+ },
+ {
+  "title": "Physics simulation based downstream filtering of neural network grasp pose hypotheses of unknown objects",
+  "year": 2024,
+  "type": "report",
+  "venue": "elib (German Aerospace Center)",
+  "all_venues": [
+   "elib (German Aerospace Center)"
+  ],
+  "doi": null,
+  "cited": 0,
+  "oa_url": null,
+  "abstract": "This work investigates physics simulation-based grasp evaluation as an alternative to ContactGraspNet\u2019s (CGN) native grasp ranking for unknown objects. A pipeline was developed for grasping unknown objects, combining multi-camera and depth sensing, point cloud processing, shape completion, grasp generation, and physics-based evaluation using four grasp quality metrics. The study compared three evaluation methods: DrakeStatic, which combines MIT Drake physics simulation with grasp quality metrics; DrakeDynamic, which measures grasp stability through dynamic force application; and AltCGNOnlyStatic, which calculates contact forces using the mesh geometry and the generated grasp from CGN only. Results showed that physics-based evaluation (DrakeStatic) improved upon CGN\u2019s native rankings in both best grasp selection and overall grasp quality correlation. However, DrakeStatic\u2019s advantage over AltCGNOnlyStatic was smaller than expected. While DrakeStatic showed higher correlation with ground truth measurements, AltCGNOnlyStatic performed better at identifying single best grasps per object. DrakeDynamic, initially developed as an evaluation method, became the ground truth standard for the experiments. The experiment\u2019s main limitation was the edge bleeding removal process, which created unwanted differences in simulation setup and asymmetric grasp filtering across objects. Additional limitations included shape completion artefacts and limited dataset size. The finding that DrakeStatic",
+  "id": "https://openalex.org/W7110605136"
+ },
+ {
+  "title": "A Multimodal Deep Learning Framework for Continuous Grasp Score Prediction from 2D Images",
+  "year": 2025,
+  "type": "conference-paper",
+  "venue": "International Conference on Signal Processing and Intelligent Systems (ICSPIS)",
+  "all_venues": [
+   "International Conference on Signal Processing and Intelligent Systems (ICSPIS)"
+  ],
+  "doi": "https://doi.org/10.1109/icspis68676.2025.11551766",
+  "cited": 1,
+  "oa_url": null,
+  "abstract": "Predicting the physical stability of a robotic grasp from 2D visual data is a significant challenge. This paper presents a deep learning framework to regress a continuous grasp quality score by processing both visual and geometric data. A multimodal network, featuring a pre-trained ResNet-18 backbone and a dedicated MLP for encoding grasp parameters, is trained on a diverse subset of Dex-Net dataset where grasp quality is quantified by object stability. The grasp candidates for this dataset were generated using a geometric-based algorithm. To ensure robustness to label noise and effectively leverage transfer learning, a two-stage co-teaching training regimen is utilized. While the model achieves a Mean Absolute Error of 0.0922, its practical utility is best demonstrated through a classification-style analysis. By discretizing scores into operational categories, the model achieves a tolerant accuracy of 89% on an unseen test set. The model\u2019s effectiveness and successful sim-to-real transfer are validated on a physical Delta parallel robot, where predicted scores correlate strongly with real-world grasp outcomes.",
+  "id": "https://openalex.org/W7164137915"
+ },
+ {
+  "title": "Research on Robot Grasping Strategy Based on Deep Learning and K-Means Algorithm",
+  "year": 2024,
+  "type": "conference-paper",
+  "venue": "IEEE International Conference on Power, Electronics and Computer Applications (ICPECA)",
+  "all_venues": [
+   "IEEE International Conference on Power, Electronics and Computer Applications (ICPECA)"
+  ],
+  "doi": "https://doi.org/10.1109/icpeca60615.2024.10471121",
+  "cited": 0,
+  "oa_url": null,
+  "abstract": "In order to effectively improve the robot grasping accuracy and sorting efficiency of the valve body on the butterfly valve automated assembly line, a butterfly valve body grasping strategy based on machine vision and YOLOv3 deep learning algorithm is proposed. Based on the YOLOv3 algorithm, the visual inspection model of the valve body is generated. According to the depth image information and distance between the camera and the valve body is obtained by using the K-Means++ clustering algorithm, then the pose of robot grasping the valve body are estimated. Finally by using the hand-eye calibration method, it obtains the mapping matrix between the valve body coordinate system and the camera coordinate system. Experiments are carried out rapid self-identification detection, positioning and grasping for the butterfly valve body being arbitrarily placed, they prove that the strategies effectively avoided the influence of uncertain factors such as the position and posture of the butterfly valve body in the actual working environment, and the grasping accuracy is high. It provides a reference for the efficient and automated sorting of components in automated production lines.",
+  "id": "https://openalex.org/W4393146764"
+ },
+ {
+  "title": "Dynamic Grasping with Reachability and Motion Awareness",
+  "year": 2021,
+  "type": "conference-paper",
+  "venue": "IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS)",
+  "all_venues": [
+   "IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS)",
+   "arXiv"
+  ],
+  "doi": "https://doi.org/10.1109/iros51168.2021.9636057",
+  "cited": 91,
+  "oa_url": "https://arxiv.org/pdf/2103.10562",
+  "abstract": "Grasping in dynamic environments presents a unique set of challenges. A stable and reachable grasp can become unreachable and unstable as the target object moves, motion planning needs to be adaptive and in real time, the delay in computation makes prediction necessary. In this paper, we present a dynamic grasping framework that is reachability-aware and motion-aware. Specifically, we model the reachability space of the robot using a signed distance field which enables us to quickly screen unreachable grasps. Also, we train a neural network to predict the grasp quality conditioned on the current motion of the target. Using these as ranking functions, we quickly filter a large grasp database to a few grasps in real time. In addition, we present a seeding approach for arm motion generation that utilizes solution from previous time step. This quickly generates a new arm trajectory that is close to the previous plan and prevents fluctuation. We implement a recurrent neural network (RNN) for modelling and predicting the object motion. Our extensive experiments demonstrate the importance of each of these components and we validate our pipeline on a real robot.",
+  "id": "https://openalex.org/W3138061234"
+ },
+ {
+  "title": "Failure Prediction with Statistical Guarantees for Vision-Based Robot Control",
+  "year": 2022,
+  "type": "conference-paper",
+  "venue": "Robotics: Science and Systems",
+  "all_venues": [
+   "Robotics: Science and Systems",
+   "arXiv"
+  ],
+  "doi": "https://doi.org/10.15607/rss.2022.xviii.042",
+  "cited": 43,
+  "oa_url": "https://doi.org/10.15607/rss.2022.xviii.042",
+  "abstract": "We are motivated by the problem of performing failure prediction for safety-critical robotic systems with highdimensional sensor observations (e.g., vision). Given access to a black-box control policy (e.g., in the form of a neural network) and a dataset of training environments, we present an approach for synthesizing a failure predictor with guaranteed bounds on false-positive and false-negative errors. In order to achieve this, we utilize techniques from Probably Approximately Correct (PAC)-Bayes generalization theory. In addition, we present novel class-conditional bounds that allow us to trade-off the relative rates of false-positive vs. false-negative errors. We propose algorithms that train failure predictors (that take as input the history of sensor observations) by minimizing our theoretical error bounds. We demonstrate the resulting approach using extensive simulation and hardware experiments for vision-based navigation with a drone and grasping objects with a robotic manipulator equipped with a wrist-mounted RGB-D camera. These experiments illustrate the ability of our approach to (1) provide strong bounds on failure prediction error rates (that closely match empirical error rates), and (2) improve safety by predicting failures.",
+  "id": "https://openalex.org/W4283787279"
+ },
+ {
+  "title": "A Collision-Aware Cable Grasping Method in Cluttered Environment",
+  "year": 2024,
+  "type": "conference-paper",
+  "venue": "Proceedings - IEEE International Conference on Robotics and Automation/Proceedings",
+  "all_venues": [
+   "Proceedings - IEEE International Conference on Robotics and Automation/Proceedings",
+   "arXiv"
+  ],
+  "doi": "https://doi.org/10.1109/icra57147.2024.10610559",
+  "cited": 8,
+  "oa_url": "https://arxiv.org/pdf/2402.14498",
+  "abstract": "We introduce a Cable Grasping-Convolutional Neural Network (CG-CNN) designed to facilitate robust cable grasping in cluttered environments. Utilizing physics simulations, we generate an extensive dataset that mimics the intricacies of cable grasping, factoring in potential collisions between cables and robotic grippers. We employ the Approximate Convex Decomposition technique to dissect the non-convex cable model, with grasp quality autonomously labeled based on simulated grasping attempts. The CG-CNN is refined using this simulated dataset and enhanced through domain randomization techniques. Subsequently, the trained model predicts grasp quality, guiding the optimal grasp pose to the robot\u2019s controller for execution. Grasping efficacy is assessed across both synthetic and real-world settings. Given our model\u2019s implicit collision sensitivity, we achieved commendable success rates of 92.3% for known cables and 88.4% for unknown cables, surpassing contemporary state-of-the-art approaches. Supplementary materials can be found at https://leizhang-public.github.io/cg-cnn/.",
+  "id": "https://openalex.org/W4401417202"
+ },
+ {
+  "title": "Temporal Force Synergies in Human Grasping",
+  "year": 2021,
+  "type": "conference-paper",
+  "venue": "IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS)",
+  "all_venues": [
+   "IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS)"
+  ],
+  "doi": "https://doi.org/10.1109/iros51168.2021.9636223",
+  "cited": 5,
+  "oa_url": null,
+  "abstract": "Humans can intuitively grasp objects of different shape and weight. Throughout the grasp execution they control and coordinate the grasp forces at all contact points between the hand and the object to achieve a stable grasp. Dexterous grasping with humanoid hands relies on the perfect coordination between grasp posture and force balance at the contact points in a high dimensional space and remains a challenge. In this paper, we present temporal force synergies describing the change in human grasp forces during the grasp execution in a low-dimensional space based on two new grasp synergy models: 1) static force synergies that are derived by a Principal Component Analysis and represent temporal grasp forces as a sequence of time-independent synergy configurations and 2) dynamic force synergies that are learned by a recurrent neural network and encode the temporal change of grasp forces throughout grasp execution in a latent synergy space clustered by grasp types. We show that both synergy spaces encode human grasp forces with an error of less than 2% and allow the generation of human-like grasp force patterns. Grasp forces for stable grasps described by the dynamic force synergies achieve a grasp quality comparable to demonstrated human grasps in simulation.",
+  "id": "https://openalex.org/W4200233285"
+ },
+ {
+  "title": "Robot failure mode prediction with deep learning sequence models",
+  "year": 2024,
+  "type": "article",
+  "venue": "Neural Computing and Applications",
+  "all_venues": [
+   "Neural Computing and Applications"
+  ],
+  "doi": "https://doi.org/10.1007/s00521-024-10856-1",
+  "cited": 8,
+  "oa_url": null,
+  "abstract": "",
+  "id": "https://openalex.org/W4405620487"
+ },
+ {
+  "title": "Generative Robotic Grasping Using Depthwise Separable Convolution",
+  "year": 2021,
+  "type": "article",
+  "venue": "Computers & Electrical Engineering",
+  "all_venues": [
+   "Computers & Electrical Engineering"
+  ],
+  "doi": "https://doi.org/10.1016/j.compeleceng.2021.107318",
+  "cited": 26,
+  "oa_url": null,
+  "abstract": "",
+  "id": "https://openalex.org/W3179504572"
+ },
+ {
+  "title": "MTGrasp: Multiscale 6-DoF Robotic Grasp Detection",
+  "year": 2024,
+  "type": "article",
+  "venue": "IEEE/ASME Transactions on Mechatronics",
+  "all_venues": [
+   "IEEE/ASME Transactions on Mechatronics"
+  ],
+  "doi": "https://doi.org/10.1109/tmech.2024.3391917",
+  "cited": 13,
+  "oa_url": null,
+  "abstract": "The actual grasping scenarios are often complex, and achieving reliable and stable robot grasping in complex scenes is an important problem. Due to its high flexibility, 6-DoF grasping methods are well-suited for representing grasping poses in complex scenes. In order to achieve more accurate 6-DoF grasping, this article proposes a new multiscale 6-DoF grasp pose detection method. First, based on the object model, we can generate multiple grasp poses on the object model. Evaluating the quality of the grasps in a reasonable and effective way is a key issue. To achieve more accurate grasp pose evaluation, we propose a multimetric grasp pose evaluation algorithm to assess grasp poses more accurately and assign a grasp quality score. The neural network learns and detects the best grasp poses based on the grasp quality score. Next, considering the existence of objects at multiple scales in practical scenes, we propose a multiscale grasp pose search algorithm to detect grasp candidate regions and search for multiscale grasp poses. Based on the proposed algorithms, we construct a new 6-DoF grasp pose detection network called MTGrasp and train/test it on a large-scale grasp dataset, GraspNet-1Billion dataset. Experimental results show that our proposed algorithm achieves state-of-the-art performance on the dataset. Finally, we apply MTGrasp to actual grasping experiments with the UR3 robot, resulting in a higher grasp success rate.",
+  "id": "https://openalex.org/W4396782833"
+ },
+ {
+  "title": "Task-Oriented Grasping with Point Cloud Representation of Objects",
+  "year": 2023,
+  "type": "conference-paper",
+  "venue": "IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS)",
+  "all_venues": [
+   "IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS)",
+   "arXiv"
+  ],
+  "doi": "https://doi.org/10.1109/iros55552.2023.10342318",
+  "cited": 9,
+  "oa_url": "https://arxiv.org/pdf/2309.11689",
+  "abstract": "In this paper, we study the problem of task-oriented grasp synthesis from partial point cloud data using an eye-in-hand camera configuration. In task-oriented grasp synthesis, a grasp has to be selected so that the object is not lost during manipulation, and it is also ensured that adequate force/moment can be applied to perform the task. We formalize the notion of a gross manipulation task as a constant screw motion (or a sequence of constant screw motions) to be applied to the object after grasping. Using this notion of task, and a corresponding grasp quality metric developed in our prior work, we use a neural network to approximate a function for predicting the grasp quality metric on a cuboid shape. We show that by using a bounding box obtained from the partial point cloud of an object, and the grasp quality metric mentioned above, we can generate a good grasping region on the bounding box that can be used to compute an antipodal grasp on the actual object. Our algorithm does not use any manually labeled data or grasping simulator, thus making it very efficient to implement and integrate with screw linear interpolation-based motion planners. We present simulation as well as experimental results that show the effectiveness of our approach. Website: https://irsl-sbu.github.io/Task-Oriented-Grasping-from-Point-Cloud-Representation/.",
+  "id": "https://openalex.org/W4389666125"
+ },
+ {
+  "title": "Visual\u2013Tactile Fusion for Transparent Object Grasping in Complex Backgrounds",
+  "year": 2023,
+  "type": "article",
+  "venue": "IEEE Transactions on Robotics",
+  "all_venues": [
+   "IEEE Transactions on Robotics",
+   "arXiv"
+  ],
+  "doi": "https://doi.org/10.1109/tro.2023.3286071",
+  "cited": 101,
+  "oa_url": "https://arxiv.org/pdf/2211.16693",
+  "abstract": "The grasping of transparent objects is challenging but of significance to robots. In this article, a visual\u2013tactile fusion framework for transparent object grasping in complex backgrounds is proposed, which synergizes the advantages of vision and touch, and greatly improves the grasping efficiency of transparent objects. First, we propose a multiscene synthetic grasping dataset named SimTrans12 K together with a Gaussian-mask annotation method. Next, based on the TaTa gripper, we propose a grasping network named transparent object-grasping convolutional neural network for grasping position detection, which shows good performance in both synthetic and real scenes. Inspired by human grasping, a tactile calibration method and a visual\u2013tactile fusion classification method are designed, which improve the grasping success rate by 36.7% compared with direct grasping and the classification accuracy by 39.1%. Furthermore, the tactile height sensing module and the tactile position exploration module are added to solve the problem of grasping transparent objects in irregular and visually undetectable scenes. The experimental results demonstrate the validity of the framework.",
+  "id": "https://openalex.org/W4383337613"
+ },
+ {
+  "title": "Model-Free Grasping with Multi-Suction Cup Grippers for Robotic Bin Picking",
+  "year": 2023,
+  "type": "conference-paper",
+  "venue": "IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS)",
+  "all_venues": [
+   "IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS)",
+   "arXiv"
+  ],
+  "doi": "https://doi.org/10.1109/iros55552.2023.10341555",
+  "cited": 23,
+  "oa_url": "https://arxiv.org/pdf/2307.16488",
+  "abstract": "This paper presents a novel method for model-free prediction of grasp poses for suction grippers with multiple suction cups. Our approach is agnostic to the design of the gripper and does not require gripper-specific training data. In particular, we propose a two-step approach, where first, a neural network predicts pixel-wise grasp quality for an input image to indicate areas that are generally graspable. Second, an optimization step determines the optimal gripper selection and corresponding grasp poses based on configured gripper layouts and activation schemes. In addition, we introduce a method for automated labeling for supervised training of the grasp quality network. Experimental evaluations on a real-world industrial application with bin picking scenes of varying difficulty demonstrate the effectiveness of our method.",
+  "id": "https://openalex.org/W4389665437"
+ },
+ {
+  "title": "Learning Grasp Ability Enhancement Through Deep Shape Generation",
+  "year": 2022,
+  "type": "conference-paper",
+  "venue": "Lecture notes in computer science",
+  "all_venues": [
+   "Lecture notes in computer science"
+  ],
+  "doi": "https://doi.org/10.1007/978-3-031-13841-6_66",
+  "cited": 3,
+  "oa_url": null,
+  "abstract": "",
+  "id": "https://openalex.org/W4283322297"
+ },
+ {
+  "title": "Formulation and Validation of an Intuitive Quality Measure for Antipodal Grasp Pose Evaluation",
+  "year": 2021,
+  "type": "article",
+  "venue": "IEEE Robotics and Automation Letters",
+  "all_venues": [
+   "IEEE Robotics and Automation Letters"
+  ],
+  "doi": "https://doi.org/10.1109/lra.2021.3096192",
+  "cited": 11,
+  "oa_url": null,
+  "abstract": "This letter describes a novel grasp quality measure that we developed for evaluating antipodal grasp poses in real-time. To quantify the grasp quality, we compute a set of object movement features from analyzing the interaction between the gripper and the object's projections in the image space. The normalization and weights of the features are tuned to make practical and intuitive grasp quality predictions. To evaluate our grasp quality measure, we conducted a real robot grasping experiment with 1000 robot grasp trials on 10 household objects to examine the relationship between our grasp scores and the actual robot grasping results. The results show that the average grasp success rate increases, and the average amount of undesired object movement decreases as the calculated grasp score increases. We achieved a 100% grasp success rate from 100 grasps of the 10 objects when using our grasp quality measure in planning top quality grasps. In addition, we compared our quality measure with the Q measure and deep learning-based quality measures.",
+  "id": "https://openalex.org/W3185931263"
+ },
+ {
+  "title": "Robot Learning of 6 DoF Grasping using Model-based Adaptive Primitives",
+  "year": 2021,
+  "type": "conference-paper",
+  "venue": "Proceedings - IEEE International Conference on Robotics and Automation/Proceedings",
+  "all_venues": [
+   "Proceedings - IEEE International Conference on Robotics and Automation/Proceedings",
+   "arXiv"
+  ],
+  "doi": "https://doi.org/10.1109/icra48506.2021.9560901",
+  "cited": 35,
+  "oa_url": "https://arxiv.org/pdf/2103.12810",
+  "abstract": "Robot learning is often simplified to planar manipulation due to its data consumption. Then, a common approach is to use a fully-convolutional neural network (FCNN) to estimate the reward of grasp primitives. In this work, we extend this approach by parametrizing the two remaining, lateral degrees of freedom (DoFs) of the primitives. We apply this principle to the task of 6 DoF bin picking: We introduce a model-based controller to calculate angles that avoid collisions, maximize the grasp quality while keeping the uncertainty small. As the controller is integrated into the training, our hybrid approach is able to learn about and exploit the model-based controller. After real-world training of 27 000 grasp attempts, the robot is able to grasp known objects with a success rate of over 92 % in dense clutter. Grasp inference takes less than 50 ms. In further real-world experiments, we evaluate grasp rates in a range of scenarios including its ability to generalize to unknown objects. We show that the system is able to avoid collisions, enabling grasps that would not be possible without primitive adaption.",
+  "id": "https://openalex.org/W3138077574"
+ },
+ {
+  "title": "Grasp and Inspection of Mechanical Parts based on Visual Image Recognition Technology",
+  "year": 2023,
+  "type": "article",
+  "venue": "Journal of Theory and Practice of Engineering Science",
+  "all_venues": [
+   "Journal of Theory and Practice of Engineering Science"
+  ],
+  "doi": "https://doi.org/10.53469/jtpes.2023.03(12).04",
+  "cited": 38,
+  "oa_url": "https://centuryscipub.com/index.php/jtpes/article/download/388/330",
+  "abstract": "In the process of industrial production, whether the machine can work stably is an important issue related to production efficiency and production safety. The cleaning of mechanical parts is an important factor affecting the stable operation of mechanical equipment, so the cleaning of mechanical parts is one of the important manufacturing links before assembly and manufacturing. The important value of the application of image recognition technology in the quality inspection of mechanical parts is briefly analyzed, and then the common problems in the quality inspection of mechanical parts are studied, the relevant measures of the application of image recognition technology in the quality inspection of mechanical parts are discussed, and finally the case analysis of the quality inspection of mechanical parts is carried out. The main purpose is to rationally use image recognition technology to complete the quality inspection of mechanical parts, so as to improve the overall level of production automation and give full play to the maximum role of this technology. At present, a variety of mechanical parts classification methods based on deep learning are studied. According to the demand of industrial machine parts, the corresponding machine parts data set is created. According to the production requirements, the SPP structure in the traditional YOLOV5 network is improved, and a new SPC structure is proposed: The YOLOv5 network with SPC structure is characterized by no pooling laye",
+  "id": "https://openalex.org/W4390405371"
+ },
+ {
+  "title": "Anthropomorphic Grasp Motion Planning for Humanoid Robots via Learned Riemannian Metric and Dextrous Grasp Evaluator",
+  "year": 2025,
+  "type": "article",
+  "venue": "IEEE/ASME Transactions on Mechatronics",
+  "all_venues": [
+   "IEEE/ASME Transactions on Mechatronics"
+  ],
+  "doi": "https://doi.org/10.1109/tmech.2025.3593513",
+  "cited": 3,
+  "oa_url": null,
+  "abstract": "In this work, we tackle the challenge of generating human-like grasp motions on humanoid robots\u2014a task that remains difficult for traditional methods due to the complexity of modeling human arm joint preferences and synthesizing dexterous grasps for novel objects. Our approach, termed anthropomorphic grasp motion planning (AGMP), integrates deep learning models by leveraging on human demonstrations and annotated grasps. Specifically, we learn a Riemannian metric in the joint space from human data to capture the directional preferences of upper limb movements, and formulate a quadratic Riemannian distance function as the optimization objective. To assess the grasp quality, we propose a dexterous grasp evaluator that accepts candidate grasps and object as inputs, returning scalar costs. By exploiting the differentiable nature of these networks, we iteratively solve the problem through approximations to both the learned Riemannian distance and the grasp constraint. Simulation results demonstrate that our approach reduces trajectory errors by up to 40% compared to the minimum-jerk model. Moreover, our approach improves the success rate by 11% and significantly reduces planning time relative to existing methods. We further validate our method on a humanoid robot prototype in realworld experiments, achieving a 73.3% success rate.",
+  "id": "https://openalex.org/W4413157143"
+ },
+ {
+  "title": "RoboticGrasp: A Computer Vision Enabled Object Grasping in Robotic Arm",
+  "year": 2026,
+  "type": "conference-paper",
+  "venue": "Procedia Computer Science",
+  "all_venues": [
+   "Procedia Computer Science"
+  ],
+  "doi": "https://doi.org/10.1016/j.procs.2026.06.359",
+  "cited": 1,
+  "oa_url": "https://www.sciencedirect.com/science/article/pii/S1877050926019915/pdf",
+  "abstract": "Robotic grasping faces significant difficulty in reliably recognizing and handling objects which differ widely in shape, size, and surface texture. Recent advancements in computer vision have substantially improved perception for manipulation tasks, and the adoption of deep learning has enabled robots to learn richer visual features and more robust grasping policies from data. Despite these developments, achieving consistently successful grasps across a broad diversity of object geometries remains an open challenge. To mitigate the above challenge, a novel robotic object grasping approach that combines the state-of-the-art object detection CNN network for grasp-pose prediction pipeline is proposed. The system is implemented on a UR5 manipulator in a Gazebo simulation environment with MoveIt! motion planning. First, an advanced anchor-free one-stage detector provides realtime object detection. The detected object regions are then fed into a custom dataset, which generates grasp quality and orientation heatmaps. In experiments with simulated household objects, the proposed method achieves high performance: object detection accuracy exceeds 95%, grasp success rates approach 93% and inference runs at over 30 FPS. Furthermore, exhaustive experiments has been performed on wide spectrum of multiple object. The technical foundations of this paradigm include models of object detection, and grasp stability.",
+  "id": "https://openalex.org/W7167694915"
+ },
+ {
+  "title": "A CNN-Based Fast Picking Method for WEEE Recycling",
+  "year": 2022,
+  "type": "article",
+  "venue": "Procedia CIRP",
+  "all_venues": [
+   "Lirias",
+   "Procedia CIRP"
+  ],
+  "doi": "https://doi.org/10.1016/j.procir.2022.02.189",
+  "cited": 18,
+  "oa_url": "https://www.sciencedirect.com/science/article/pii/S2212827122001901/pdf",
+  "abstract": "Recycling of Waste Electrical and Electronic Equipment (WEEE) is challenging due to the high variety in both the design and composition of the products in this waste stream. Therefore, targeted demanufacturing and appropriate material sorting processes are crucial, but remain often a manual and thus labor-intensive and costly activity. Despite first steps towards the automation of these sorting processes can be noticed, many of them are in material sorting, but very few in the sorting at product level. In this perspective, one of the key tasks is the automated classification, picking and manipulation of WEEE products. In the presented research, a closed-loop grasp planning method is proposed for the random picking of WEEE products. The presented grasping method combines a Convolutional Neural Network-based quality prediction and Closed-Loop control, named CNNB-CL, to find the optimized grasp region for unknown objects in a dense clutter. A large-scale dataset is generated for the CNN training, containing over 2.3 million synthetic grasps, and their corresponding grasp qualities evaluated by grasp simulations using 3D models. The proposed 7-layer light-weighted CNN quantitatively estimates the grasp quality of each grasp candidate. In addition, the CNNB-CL utilizes the feedback from a force-torque sensor to detect the optimized grasp and to adjust the grasp strategy. Various empirical experiments prove that the CNNB-CL method finds an optimized grasp for a WEEE clutter from 2,",
+  "id": "https://openalex.org/W4226450419"
+ }
+]

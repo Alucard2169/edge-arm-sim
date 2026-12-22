@@ -1,0 +1,715 @@
+[
+ {
+  "title": "Research on Task Offloading Strategies in Edge Computing Environments",
+  "year": 2024,
+  "type": "conference-paper",
+  "venue": "International Conference on Electronic Information Engineering and Computer Communication (EIECC)",
+  "all_venues": [
+   "International Conference on Electronic Information Engineering and Computer Communication (EIECC)"
+  ],
+  "doi": "https://doi.org/10.1109/eiecc64539.2024.10929159",
+  "cited": 1,
+  "oa_url": null,
+  "abstract": "Edge computing fulfills the urgent need of users for low-latency and high-quality computing services by transferring tasks from end devices to the edge side of the network for processing through task offloading techniques. However, edge computing still faces many challenges during task offloading. Considering that most task offloading strategies only optimize a single objective, this paper constructs a multi-objective optimization task offloading model, which integrates multiple metrics such as task offloading failure rate, task processing time, and load balancing. In order to solve the optimal solution of this model, this paper proposes a hybrid meta-heuristic algorithm based on greedy random adaptive search procedure (GRASP) and genetic algorithm (GA), called GAGRA. experimental results show that compared with genetic algorithm, ant colony algorithm, and simulated annealing algorithm, GAGRA enhances the task offloading failure rate, the task processing time, and load balancing respectively by 4.28%, 4.94% and 5.02%. These results validate the effectiveness of the task offloading strategy proposed in this paper.",
+  "id": "https://openalex.org/W4408853890"
+ },
+ {
+  "title": "Memory Efficient Deep Learning-Based Grasping Point Detection of Nontrivial Objects for Robotic Bin Picking",
+  "year": 2024,
+  "type": "article",
+  "venue": "Journal of Intelligent & Robotic Systems",
+  "all_venues": [
+   "Digitalni Knihovna (Univerzita Pardubice)",
+   "Journal of Intelligent & Robotic Systems"
+  ],
+  "doi": "https://doi.org/10.1007/s10846-024-02153-9",
+  "cited": 8,
+  "oa_url": "https://link.springer.com/content/pdf/10.1007/s10846-024-02153-9.pdf",
+  "abstract": "Picking up non-trivial objects from a bin with a robotic arm is a common task of modern industrial processes. Here, an efficient data-driven method of grasping point detection, based on an attention squeeze parallel U-shaped neural network (ASP U-Net) for the bin picking task, is proposed. The method directly provides all necessary information about the feasible grasping points of objects, which are randomly or regularly arranged in a bin with side walls. Moreover, the method is able to evaluate and select the optimal grasping point among the feasible ones for two types of end effectors, i.e., a vacuum cup and a parallel gripper. The key element of the utilized ASP U-Net neural network is the transformation of a single RGB-Depth image of the bin containing nontrivial objects into a schematic grey-scale frame, where the positions and poses of the grasping points are coded into gradient geometric shapes. The experiments carried out in this study include a comprehensive set of scenes with randomly scattered, ordered, and semi-ordered objects arranged in impeccable or deformed bins. The results indicate outstanding accuracy with more than acceptable computational requirements. Additionally, the scaling possibilities of the method can offer extremely lightweight implementations, applicable, for example, to battery-powered edge-computing devices with low RAM capacity.",
+  "id": "https://openalex.org/W4401028776"
+ },
+ {
+  "title": "Cloud robotic grasping of Gaussian mixture model based on point cloud projection under occlusion",
+  "year": 2021,
+  "type": "article",
+  "venue": "Assembly Automation",
+  "all_venues": [
+   "Assembly Automation"
+  ],
+  "doi": "https://doi.org/10.1108/aa-11-2020-0170",
+  "cited": 12,
+  "oa_url": null,
+  "abstract": "Purpose In multi-robot cooperation, the cloud can share sensor data, which can help robots better perceive the environment. For cloud robotics, robot grasping is an important ability that must be mastered. Usually, the information source of grasping mainly comes from visual sensors. However, due to the uncertainty of the working environment, the information acquisition of the vision sensor may encounter the situation of being blocked by unknown objects. This paper aims to propose a solution to the problem in robot grasping when the vision sensor information is blocked by sharing the information of multi-vision sensors in the cloud. Design/methodology/approach First, the random sampling consensus algorithm and principal component analysis (PCA) algorithms are used to detect the desktop range. Then, the minimum bounding rectangle of the occlusion area is obtained by the PCA algorithm. The candidate camera view range is obtained by plane segmentation. Then the candidate camera view range is combined with the manipulator workspace to obtain the camera posture and drive the arm to take pictures of the desktop occlusion area. Finally, the Gaussian mixture model (GMM) is used to approximate the shape of the object projection and for every single Gaussian model, the grabbing rectangle is generated and evaluated to get the most suitable one. Findings In this paper, a variety of cloud robotic being blocked are tested. Experimental results show that the proposed algorithm can capture th",
+  "id": "https://openalex.org/W3140626300"
+ },
+ {
+  "title": "A Hybrid GRASP-GA based collaborative task offloading technique in fog computing",
+  "year": 2023,
+  "type": "article",
+  "venue": "Multimedia Tools and Applications",
+  "all_venues": [
+   "Multimedia Tools and Applications"
+  ],
+  "doi": "https://doi.org/10.1007/s11042-023-15526-3",
+  "cited": 8,
+  "oa_url": null,
+  "abstract": "",
+  "id": "https://openalex.org/W4376139812"
+ },
+ {
+  "title": "FogROS: An Adaptive Framework for Automating Fog Robotics Deployment",
+  "year": 2021,
+  "type": "conference-paper",
+  "venue": "IEEE International Conference on Automation Science and Engineering (CASE)",
+  "all_venues": [
+   "IEEE International Conference on Automation Science and Engineering (CASE)",
+   "arXiv"
+  ],
+  "doi": "https://doi.org/10.1109/case49439.2021.9551628",
+  "cited": 69,
+  "oa_url": "https://arxiv.org/pdf/2108.11355",
+  "abstract": "As many robot automation applications increasingly rely on multi-core processing or deep-learning models, cloud computing is becoming an attractive and economically viable resource for systems that do not contain high computing power onboard. Despite its immense computing capacity, it is often underused by the robotics and automation community due to lack of expertise in cloud computing and cloud-based infrastructure. Fog Robotics balances computing and data between cloud edge devices. We propose a software framework, FogROS, as an extension of the Robot Operating System (ROS), the defacto standard for creating robot automation applications and components. It allows researchers to deploy components of their software to the cloud with minimal effort, and correspondingly gain access to additional computing cores, GPUs, FPGAs, and TPUs, as well as predeployed software made available by other researchers. FogROS allows a researcher to specify which components of their software will be deployed to the cloud and to what type of computing hardware. We evaluate FogROS on 3 examples: (1) simultaneous localization and mapping (ORB-SLAM2), (2) Dexterity Network (Dex-Net) GPU-based grasp planning, and (3) multi-core motion planning using a 96-core cloud-based server. In all three examples, a component is deployed to the cloud and accelerated with a small change in system launch configuration, while incurring additional latency of 1.2 s, 0.6 s, and 0.5 s due to network communication, the ",
+  "id": "https://openalex.org/W3202885516"
+ },
+ {
+  "title": "RoboTwin Metaverse Platform for Robotic Random Bin Picking",
+  "year": 2023,
+  "type": "article",
+  "venue": "Applied Sciences",
+  "all_venues": [
+   "Applied Sciences",
+   "DOAJ (DOAJ: Directory of Open Access Journals)"
+  ],
+  "doi": "https://doi.org/10.3390/app13158779",
+  "cited": 4,
+  "oa_url": "https://www.mdpi.com/2076-3417/13/15/8779/pdf?version=1690624128",
+  "abstract": "Although vision-guided robotic picking systems are commonly used in factory environments, achieving rapid changeover for diverse workpiece types can still be challenging because the manual redefinition of vision software and tedious collection and annotation of datasets consistently hinder the automation process. In this paper, we present a novel approach for rapid workpiece changeover in a vision-guided robotic picking system using the proposed RoboTwin and FOVision systems. The RoboTwin system offers a realistic metaverse scene that enables tuning robot movements and gripper reactions. Additionally, it automatically generates annotated virtual images for each workpiece\u2019s pickable point. These images serve as training datasets for an AI model and are deployed to the FOVision system, a platform that includes vision and edge computing capabilities for the robotic manipulator. The system achieves an instance segmentation mean average precision of 70% and a picking success rate of over 80% in real-world detection scenarios. The proposed approach can accelerate dataset generation by 80 times compared with manual annotation, which helps to reduce simulation-to-real gap errors and enables rapid line changeover within flexible manufacturing systems in factories.",
+  "id": "https://openalex.org/W4385420724"
+ },
+ {
+  "title": "Feedback-Driven Relay-Assisted Parking Edge Computing for Dynamic Resource Organization and Task Offloading",
+  "year": 2026,
+  "type": "preprint",
+  "venue": "SSRN Electronic Journal",
+  "all_venues": [
+   "SSRN Electronic Journal"
+  ],
+  "doi": "https://doi.org/10.2139/ssrn.7589321",
+  "cited": 0,
+  "oa_url": "https://papers.ssrn.com/sol3/Delivery.cfm/73f8c2e2-a1ef-421b-bb4c-8ddb7d46202d-MECA.pdf?abstractid=7589321&mirid=1",
+  "abstract": "",
+  "id": "https://openalex.org/W7221120945"
+ },
+ {
+  "title": "FogROS2: An Adaptive Platform for Cloud and Fog Robotics Using ROS 2",
+  "year": 2023,
+  "type": "conference-paper",
+  "venue": "Proceedings - IEEE International Conference on Robotics and Automation/Proceedings",
+  "all_venues": [
+   "Proceedings - IEEE International Conference on Robotics and Automation/Proceedings",
+   "arXiv"
+  ],
+  "doi": "https://doi.org/10.1109/icra48891.2023.10161307",
+  "cited": 117,
+  "oa_url": "https://arxiv.org/pdf/2205.09778",
+  "abstract": "Mobility, power, and price points often dictate that robots do not have sufficient computing power on board to run contemporary robot algorithms at desired rates. Cloud computing providers such as AWS, GCP, and Azure offer immense computing power and increasingly low latency on demand, but tapping into that power from a robot is non-trivial. We present FogROS2, an open-source platform to facilitate cloud and fog robotics that is included in the Robot Operating System 2 (ROS 2) distribution. FogROS2 is distinct from its predecessor FogROS1 in 9 ways, including lower latency, overhead, and startup times; improved usability, and additional automation, such as region and computer type selection. Additionally, FogROS2 gains performance, timing, and additional improvements associated with ROS 2. In common robot applications, FogROS2 reduces SLAM latency by 50 %, reduces grasp planning time from 14 s to 1.2 s, and speeds up motion planning 45x. When compared to FogROS1, FogROS2 reduces network utilization by up to 3.8x, improves startup time by 63 %, and network round-trip latency by 97 % for images using video compression. The source code, examples, and documentation for FogROS2 are available at https://github.com/BerkeleyAutomation/FogROS2, and is available through the official ROS 2 repository at https://index.ros.org/p/FogROS2/.",
+  "id": "https://openalex.org/W4383108367"
+ },
+ {
+  "title": "Optimization for Edge Computing",
+  "year": 2024,
+  "type": "book-chapter",
+  "venue": "SpringerBriefs in computer science",
+  "all_venues": [
+   "SpringerBriefs in computer science"
+  ],
+  "doi": "https://doi.org/10.1007/978-981-97-6998-8_6",
+  "cited": 0,
+  "oa_url": null,
+  "abstract": "",
+  "id": "https://openalex.org/W4403171677"
+ },
+ {
+  "title": "Adaptive Vision-Language Grasping via Composable Foundation Priors and Generalizable Grasp Synthesis",
+  "year": 2026,
+  "type": "preprint",
+  "venue": "arXiv",
+  "all_venues": [
+   "arXiv"
+  ],
+  "doi": "https://doi.org/10.48550/arxiv.2609.04096",
+  "cited": 2,
+  "oa_url": "https://arxiv.org/pdf/2609.04096",
+  "abstract": "This paper proposes AdaRoboVLG, a task-adaptive Vision-Language-Grasp (VLG) framework that supports generalizable grasp synthesis across different robotic hands. Unlike existing VLG methods that tightly couple foundation models with end-to-end grasp policies, AdaRoboVLG learns an efficient generalizable base policy that generates and evaluates physically feasible grasp candidates through explicit kinematic mapping and force-closure-based stability estimation, while offloading task-dependent understanding to specialized foundation-model modules. These modules provide composable priors that are integrated into the grasp synthesis process, enabling contextually adaptive grasp synthesis without retraining the underlying grasp policy. Through extensive simulation and real-world experiments, we demonstrate that (i) the base policy exhibits efficient learning and strong cross-hand generalization, (ii) the framework effectively incorporates spatial, cognitive, and temporal priors to address three representative grasping challenges without compromising grasp synthesis performance compared to state-of-the-art methods, and (iii) these priors can operate jointly to enable functional grasping in cluttered and dynamic environments. These results indicate that decoupling physical grasp synthesis from task-dependent understanding provides a scalable paradigm for robotic grasping, allowing future advances in foundation models to be directly translated into improved grasp capabilities without ",
+  "id": "https://openalex.org/W7208770330"
+ },
+ {
+  "title": "Edge Computing Technology: Revolutionizing Daily Existence",
+  "year": 2024,
+  "type": "article",
+  "venue": "International Research Journal of Modernization in Engineering Technology and Science",
+  "all_venues": [
+   "International Research Journal of Modernization in Engineering Technology and Science"
+  ],
+  "doi": "https://doi.org/10.56726/irjmets52305",
+  "cited": 1,
+  "oa_url": "https://doi.org/10.56726/irjmets52305",
+  "abstract": "As the need for real-time data processing and low-latency applications continues to rise, edge computing has emerged as a critical option that is revolutionizing the traditional centralized approach to computing. This article provides a thorough introduction to edge computing, exploring its underlying theories, structural models, and diverse range of uses. Edge computing reduces latency and maximizes bandwidth utilization at the network edge by enabling quick data processing and analysis due to its decentralized structure and close proximity to data sources. Numerous architectural models, such as mobile edge computing and fog computing, provide adaptable deployment choices for a range of use cases and infrastructure needs. We investigate the numerous applications of edge computing in sectors such as smart cities, healthcare, and the Internet of Things (IoT) by fusing theoretical knowledge with real-world examples. In a range of applications, such as real-time healthcare monitoring, traffic management in urban settings, and improved IoT device connectivity, edge computing has the potential to unleash new heights of efficiency, scalability, and creativity. The purpose of this article is to give researchers, practitioners, and stakeholders a thorough grasp of the revolutionary potential of edge computing and how it will influence distributed computing and data-driven decision-making in the future.",
+  "id": "https://openalex.org/W4394820965"
+ },
+ {
+  "title": "Semi-Autonomous Prosthesis Control Empowered by 5G and Mobile Edge Computing",
+  "year": 2026,
+  "type": "preprint",
+  "venue": "arXiv",
+  "all_venues": [
+   "VBN Forskningsportal (Aalborg Universitet)",
+   "arXiv"
+  ],
+  "doi": "https://doi.org/10.48550/arxiv.2608.31021",
+  "cited": 0,
+  "oa_url": "https://arxiv.org/pdf/2608.31021",
+  "abstract": "Prosthetic hands equipped with cameras can use computer vision to plan grasps automatically, reducing cognitive effort. However, running modern vision models on wearable devices is impractical due to power and processing constraints. We present the first prototype of a 5G-connected mobile edge computing (MEC)-enabled semi-autonomous prosthetic hand, which streams RGB-D images to an edge server for real-time grasp planning. Thirteen able-bodied participants performed pick-and-place tasks under six conditions: manual EMG control, on-device inference, wired Ethernet connectivity, and three 5G connectivity configurations (private 20 MHz network, private 100 MHz network, and a commercial 5G link) to the server. All network-based conditions performed similarly, achieving task times around 8.6 s (34% faster than manual control), failure rates of 20-38%, and 62% lower overall workload. On-device processing performed the worst with 10.3 s task time and a 76% failure rate due to slow embedded inference (3 fps vs. 6-20 fps over the network). Network latencies remained below 180 ms for private 5G and 270 ms for commercial 5G. All 5G configurations, including bandwidth-constrained and commercially variable networks, matched wired Ethernet performance while significantly outperforming both manual control and local processing, establishing 5G edge-offloading as a practical path to deploying compute-intensive prosthesis control.",
+  "id": "https://openalex.org/W7204884091"
+ },
+ {
+  "title": "Design of Gearbox Monitoring System Based on Edge Computing",
+  "year": 2022,
+  "type": "conference-paper",
+  "venue": "International Conference on Artificial Intelligence and Advanced Manufacture (AIAM)",
+  "all_venues": [
+   "International Conference on Artificial Intelligence and Advanced Manufacture (AIAM)"
+  ],
+  "doi": "https://doi.org/10.1109/aiam57466.2022.00074",
+  "cited": 2,
+  "oa_url": null,
+  "abstract": "With the advent of Industry 4.0 and the Industrial Internet, the Internet of Things (IoT) development of applications is booming, the mining machinery working environment is extremely harsh, therefore, the requirements of the performance, quality, durability, reliability of its gearbox is pretty high, to meet these requirements, real-time monitoring is becoming a demanded task. For this purpose, a gearbox monitoring system based on edge computing is established. In the paper at hand, a novel Jacobi-type data parallel processing method is proposed, with which, the efficiency and life of the gearbox are calculated through the edge service APP. Traditional methods by solely utilizing cloud computing cannot effectively accomplish this task. Using cloud-edge collaboration technology, the Web application in scenarios such as intelligent mining is designed, which can grasp the operating status of equipment in the entire mining area, unify scheduling and orchestration of computing resources, update the monitoring model on edge computing nodes, and process and generate effective data of machinery and equipment in real-time at the edge computing device. It reduces the operation and maintenance cost, solves the problem of monitoring data congestion caused by insufficient data bandwidth, and ensures a stable and safe operation of mining machinery.",
+  "id": "https://openalex.org/W4360996938"
+ },
+ {
+  "title": "A Survey of Cloud-Enabled GIS Solutions Toward Edge Computing: Challenges and Perspectives",
+  "year": 2023,
+  "type": "article",
+  "venue": "IEEE Open Journal of the Communications Society",
+  "all_venues": [
+   "Archivio Istituzionale della Ricerca - Universit\u00e0 degli Studi dell Aquila",
+   "DOAJ (DOAJ: Directory of Open Access Journals)",
+   "IEEE Open Journal of the Communications Society"
+  ],
+  "doi": "https://doi.org/10.1109/ojcoms.2023.3344198",
+  "cited": 40,
+  "oa_url": "https://ieeexplore.ieee.org/ielx7/8782661/8901158/10365404.pdf",
+  "abstract": "Geographical Information System (GIS), as an Information System (IS), helps public/private organizations represent changes in natural/human context and discover patterns/relationships for social and economic progress through the examination of spatial/non-spatial data. In GIS applications, like smart communities services, rapid updating of great amount of data and expenditure of resources (hardware, human, financial) are significant, making traditional analysis on a single computer impractical due to computing limitations. Over the years, GIS has transformed from a tool that merely visualizes data to one that can model future scenarios. So, at first Cloud Computing (CC) emerged as an Internet-based paradigm offering dynamic and scalable solutions. Then, a new ecosystem has been defined Multi-Access Edge Computing (MEC), enabling CC capabilities and Information Technology (IT) services environment to the edge of the network, running applications, and performing related processing tasks closer to the customers. In this way network congestion is reduced and applications perform better. Therefore, a transition from CC to MEC is recommended for GIS. In this survey we provide a clear and structured overview of GIS applications proposed to date, who is using GIS and for what, to take advantage of its capabilities from integration with emerging technologies, CC first and MEC later, critically considering the problems, strengths and challenges inherent in these approaches, to support ",
+  "id": "https://openalex.org/W4389934615"
+ },
+ {
+  "title": "An In-vehicle Edge Computing System for Monitoring Nighttime Winter Road Visibility",
+  "year": 2023,
+  "type": "conference-paper",
+  "venue": "IEEE Global Conference on Consumer Electronics (GCCE)",
+  "all_venues": [
+   "IEEE Global Conference on Consumer Electronics (GCCE)"
+  ],
+  "doi": "https://doi.org/10.1109/gcce59613.2023.10315444",
+  "cited": 0,
+  "oa_url": null,
+  "abstract": "In Hokkaido, Japan, poor visibility on roads due to snowstorms often results in hazardous driving conditions. Road administrators and managers of various transportation services need to grasp poor visibility immediately. Various studies for road visibility monitoring using images/videos have been conducted. However, the realization of monitoring nighttime road visibility is the issue to be solved. Therefore, this paper proposes an in-vehicle edge computing system for monitoring nighttime road visibility. This system is designed to be installed in vehicles such as road patrol vehicles. Specifically, the proposed system is constructed on a small-sized computer, a camera, and a GPS receiver. The visibility estimation algorithm is based on late fusion of tentative estimation results from multiple machine learning models. Our system is expected to support road administrators and managers of various transportation services for grasping nighttime poor visibility immediately.",
+  "id": "https://openalex.org/W4388737399"
+ },
+ {
+  "title": "Attitude Perception of Badminton Players Based on Mobile Edge Computing",
+  "year": 2021,
+  "type": "article",
+  "venue": "Scientific Programming",
+  "all_venues": [
+   "Scientific Programming"
+  ],
+  "doi": "https://doi.org/10.1155/2021/2436635",
+  "cited": 3,
+  "oa_url": "https://downloads.hindawi.com/journals/sp/2021/2436635.pdf",
+  "abstract": "In order to help badminton players make reasonable training plans and realize a comprehensive grasp of the training process, this paper mainly recognizes and perceives the posture of badminton athletes based on the method of moving edge calculation. Firstly, from the perspective of moving edge motion analysis, considering the vector field formed by moving edge vector as movable spatial distribution information, the spatial distribution model of moving edge field is realized. Secondly, while athletes interact with the computer through limb movement, the overall posture of athletes is divided into several parts, and each part is perceived separately. Finally, in the human posture evaluation module, an algorithm for human posture evaluation in the image pixel plane is proposed. Through comparative experiments, the motion recognition algorithm can effectively recognize the three typical swing movements of badminton players in the video and improve the overall performance of the existing recognition algorithms.",
+  "id": "https://openalex.org/W3204984296"
+ },
+ {
+  "title": "A 5G-enabled fog framework for real-time robotic grasping",
+  "year": 2026,
+  "type": "article",
+  "venue": "Pattern Recognition Letters",
+  "all_venues": [
+   "Pattern Recognition Letters"
+  ],
+  "doi": "https://doi.org/10.1016/j.patrec.2026.02.006",
+  "cited": 1,
+  "oa_url": null,
+  "abstract": "",
+  "id": "https://openalex.org/W7128368769"
+ },
+ {
+  "title": "FogROS2-Config: A Toolkit for Choosing Server Configurations for Cloud Robotics",
+  "year": 2024,
+  "type": "conference-paper",
+  "venue": "Proceedings - IEEE International Conference on Robotics and Automation/Proceedings",
+  "all_venues": [
+   "Proceedings - IEEE International Conference on Robotics and Automation/Proceedings",
+   "arXiv"
+  ],
+  "doi": "https://doi.org/10.1109/icra57147.2024.10611367",
+  "cited": 6,
+  "oa_url": "https://arxiv.org/pdf/2311.05600",
+  "abstract": "Cloud service providers provide over 50,000 distinct and dynamically changing set of cloud server options. To help roboticists make cost-effective decisions, we present FogROS2-Config, an open toolkit that takes ROS2 nodes as input and automatically runs relevant benchmarks to quickly return a menu of cloud compute services that tradeoff latency and cost. Because it is infeasible to try every hardware configuration, FogROS2-Config quickly samples tests a small set of edge-case servers. We evaluate FogROS2-Config on three robotics application tasks: visual SLAM, grasp planning. and motion planning. FogROS2-Config can reduce the cost by up to 20x. By comparing with a Pareto frontier for cost and latency by running the application task on feasible server configurations, we evaluate cost and latency models and confirm that FogROS2-Config selects efficient hardware configurations to balance cost and latency. Videos and code are available on the website https://sites.google.com/view/fogros2-config",
+  "id": "https://openalex.org/W4401416372"
+ },
+ {
+  "title": "Visual Inspection Method of Lightweight YOLO Robot Based on Edge Computing",
+  "year": 2026,
+  "type": "conference-paper",
+  "venue": "International Conference on Cloud Computing, Big Data Application and Software Engineering (CBASE)",
+  "all_venues": [
+   "International Conference on Cloud Computing, Big Data Application and Software Engineering (CBASE)"
+  ],
+  "doi": "https://doi.org/10.1109/cbase71970.2026.11797402",
+  "cited": 0,
+  "oa_url": null,
+  "abstract": "To address the contradiction between limited edge computing power, tight memory, and strict real-time requirements in industrial robot visual inspection, this paper proposes a lightweight YOLO robot visual inspection method based on edge computing. The method innovates at four levels: model architecture, feature fusion, detection head design, and quantitative deployment. A lightweight convolution module reduces computational redundancy through channel splitting and depthwise separable convolution, with a reparameterization mechanism for training and single-path inference. An adaptive multi-scale feature fusion neck dynamically adjusts fusion weights via a lightweight attention module, enhancing small and occluded target perception through bidirectional feature pyramids and cross-scale alignment. A lightweight decoupled detection head introduces task-aligned assignment and optimized loss. A collaborative optimization strategy combines a quantization-aware training framework with an edge inference engine, compensating low-bit quantization errors via learnable scaling factors, operator fusion, and memory reuse. Experiments show 5.28M parameters, 11.6G FLOPs, 22.7ms inference delay, 75.1% average accuracy, 88.3 FPS after INT8 quantization, 124MB peak memory, and 6.4W power consumption. Compared with YOLOv5s, YOLOv8n, MobileNet SSD, and NanoDet under identical settings, the proposed method achieves the best accuracy-delay balance, with $\\mathbf{1. 6 - 4. 0} \\times$ lower latency t",
+  "id": "https://openalex.org/W7239734801"
+ },
+ {
+  "title": "Safety Assurance Mechanism of Athletes in Ice and Snow Sports based on Edge Computing",
+  "year": 2024,
+  "type": "article",
+  "venue": "International Journal of Business Intelligence and Data Mining",
+  "all_venues": [
+   "International Journal of Business Intelligence and Data Mining"
+  ],
+  "doi": "https://doi.org/10.1504/ijbidm.2024.139460",
+  "cited": 3,
+  "oa_url": null,
+  "abstract": "The development and application of information and communication technology is expected to reduce the fatality rate of sports-induced sudden death through remote monitoring of biological signals. This paper proposes an athlete safety assurance system based on edge computing suitable for ice and snow sports. By monitoring the physiological index information of athletes in real-time, and integrating random forest algorithm for data analysis and decision-making, it provides real-time analysis of athletes' status for coaches and logistics teams. To verify the effectiveness of the proposed system in this paper, the performance of the data processing module is evaluated using public datasets. Compared with the experimental results of related work, the method in this paper can effectively monitor the physiological index information of athletes and realise real-time grasp of the physical state of athletes. The method proposed in this paper can provide a guarantee for the safety of athletes.",
+  "id": "https://openalex.org/W4390589082"
+ },
+ {
+  "title": "A Secure Satellite-Edge Computing Framework for Collaborative Line Outage Identification in Smart Grid",
+  "year": 2023,
+  "type": "article",
+  "venue": "IEEE Transactions on Services Computing",
+  "all_venues": [
+   "IEEE Transactions on Services Computing"
+  ],
+  "doi": "https://doi.org/10.1109/tsc.2023.3322432",
+  "cited": 16,
+  "oa_url": null,
+  "abstract": "The low Earth orbit (LEO) satellite edge computing paradigm provides remote sites with flexible, reliable, and scalable edge computing capabilities. Characterized by the orbital motion patterns and harsh space environments, the LEO satellite edge computing faces unique security challenges in terms of the secure collaboration of multiple satellites and the intellectual property protection of models. Under the unique space environment and security demands, we propose a secure satellite edge computing framework in this paper. By taking a remote electricity line outage identification use case as an example, our framework first achieves the secure delegation of the line outage identification task among multiple satellites, which is realized through a secure query $(\\mathsf {SQuery})$ scheme to check the availability of the target time slot. Meanwhile, we also design a SHE-enabled secure inner-product encryption ($\\mathsf {SSIPE}$) protocol, to achieve the secure multinomial logistic regression (MLR) based line outage identification on-orbit. To reduce the complexity brought by the computationally intensive homomorphic multiplication between two ciphertexts, we further grasp the idea and design a \u201cdivide-and-conquer\u201d based secure query ($\\mathsf {DSQuery}$) scheme, which converts this homomorphic multiplication operation between ciphertexts into the homomorphic addition operation. As far as we know, this is the first scheme investigating the secure task delegation among different s",
+  "id": "https://openalex.org/W4387415142"
+ },
+ {
+  "title": "Two Hybrid Heuristic Algorithms for Optimizing Data Processing Schedules in Distributed Edge Computing",
+  "year": 2024,
+  "type": "conference-paper",
+  "venue": "International Conference on Wireless Networks and Mobile Communications (WINCOM)",
+  "all_venues": [
+   "International Conference on Wireless Networks and Mobile Communications (WINCOM)"
+  ],
+  "doi": "https://doi.org/10.1109/wincom62286.2024.10658464",
+  "cited": 7,
+  "oa_url": null,
+  "abstract": "In recent years, edge computing has emerged as a promising solution in the field of network computing. This architecture ensures the availability of distributed computing resources located closer to end-users and IoT devices. However, resource scheduling remains a significant challenge in edge computing, requiring effective strategies to optimize resource utilization and ensure efficient task allocation. In this paper, we propose two hybrid approaches that combine the Nawaz-Enscore-Ham (NEH) algorithm with local search and Greedy Random Adaptive Search Procedure (GRASP) algorithm with local search for modeling and solving data traffic in distributed edge computing environments (DPSDEC). Through extensive evaluations, we consistently observe that the NEH algorithm outperforms GRASP, delivering minimized makespan and generating efficient schedules. Moreover, the NEH algorithm performs very well in less complex situations and maintains this advantage even in larger and more complex problems.",
+  "id": "https://openalex.org/W4402262191"
+ },
+ {
+  "title": "Security and Privacy-Preserving Techniques of Federated Learning in Edge Computing: A Comparative Study",
+  "year": 2024,
+  "type": "conference-paper",
+  "venue": "International Conference on Innovative Research in Applied Science, Engineering and Technology (IRASET)",
+  "all_venues": [
+   "International Conference on Innovative Research in Applied Science, Engineering and Technology (IRASET)"
+  ],
+  "doi": "https://doi.org/10.1109/iraset60544.2024.10549292",
+  "cited": 2,
+  "oa_url": null,
+  "abstract": "Edge Computing (EC) is an innovative architecture that aims to provide cloud computing services near data sources. In conventional deep learning systems that use edge computing, data producers frequently need to transmit and exchange data with other entities, such as edge or cloud servers, to train their models. Federated Learning (FL) has recently emerged as a potential remedy for the problems of undesired bandwidth use, data confidentiality, and legal compliance. To enhance the status of research in this field and effectively implement the federated learning strategy, it is essential to identify and analyze its security and privacy issues first. Federated learning (FL) is the optimal method for addressing security and privacy concerns in edge computing. A profound grasp of risk factors allows FL implementers to create a secure environment while researchers benefit from a clear understanding of prospective research areas. The primary objective of this study is to evaluate previous contemporary studies in relevant disciplines to understand the issues and subjects covered in recent surveys. Furthermore, FL research is categorized into architectures, applications, and issues. Moreover, we analyze substantial security and privacy risks and propose new mitigation strategies.",
+  "id": "https://openalex.org/W4399621004"
+ },
+ {
+  "title": "Online Data Driven Scheduling for Deadline-Sensitive Tasks of Mobile Edge Computing Enabled Consumer Electronics",
+  "year": 2024,
+  "type": "article",
+  "venue": "IEEE Transactions on Consumer Electronics",
+  "all_venues": [
+   "IEEE Transactions on Consumer Electronics"
+  ],
+  "doi": "https://doi.org/10.1109/tce.2024.3362350",
+  "cited": 9,
+  "oa_url": null,
+  "abstract": "With the remarkable prosperity in smart consumer electronics (CEs), Mobile Edge Computing (MEC) has emerged as a pivotal technology to tackle the prevalent latency issues faced by smart CEs. Consequently, this has produced multiple deadline-sensitive tasks, imposing stringent computational time requirements on the infrastructure of 6G wireless communication systems. To meet the deadline demands of tasks when offloading, research efforts have focused on improving the scheduling mode. However, a majority of modes are offline, which is unrealistic for MEC servers to schedule tasks or reserve resources according to the global information (i.e., the time and quantity of tasks released by CEs) grasped in advance. To address this concern, we propose an online data-driven scheduling mechanism maximizing the revenue of deadline-sensitive tasks in the MEC-enabled consumer electronics system. Given that the released time and deadline time are fixed, but the execution process are flexible and the execution process involves two network resources, we design a two-step online resource allocation (TORA) algorithm comprising an online spectrum allocation sub-algorithm and an online computing resource allocation sub-algorithm. Moreover, we derive a precise competitive ratio to evaluate the performance of our TORA algorithm. Finally, through extensive simulations, we demonstrate its superiority in improving system revenue.",
+  "id": "https://openalex.org/W4391547516"
+ },
+ {
+  "title": "Enhancing Fog/Edge Computing Education Using Extended Network Simulator Omnet++ (xFogSim)",
+  "year": 2024,
+  "type": "conference-paper",
+  "venue": "IEEE Global Engineering Education Conference (EDUCON)",
+  "all_venues": [
+   "IEEE Global Engineering Education Conference (EDUCON)"
+  ],
+  "doi": "https://doi.org/10.1109/educon60312.2024.10578734",
+  "cited": 5,
+  "oa_url": null,
+  "abstract": "Fog computing is a technology that brings computing, storage, and networking services closer to devices and systems, aiming to improve speed, efficiency, and data processing capabilities for various applications. The growing importance of fog and edge computing technologies means we need new and better ways to teach students about these areas. This paper offers a detailed guide on how to use xFogSim, an extended version of the Omnet++ network simulator, for teaching fog and edge computing. We give students a clear path to follow, starting with simple network designs and moving to more complex ones, helping them understand how federated learning works. We tested xFogSim with a group of students and found that it really helps them grasp fog and edge computing ideas better than traditional teaching methods. xFogSim also gives practical information about important performance metrics, helping bridge the gap between what students learn in class and what they need to know in the real world. This paper shows that using xFogSim in classrooms gives students a strong base in distributed computing systems, getting them ready for future tech challenges.",
+  "id": "https://openalex.org/W4400410042"
+ },
+ {
+  "title": "An AI Edge Computing-Based Robotic Arm Automated Guided Vehicle System for Harvesting Pitaya",
+  "year": 2022,
+  "type": "conference-paper",
+  "venue": "International Conference on Consumer Electronics",
+  "all_venues": [
+   "International Conference on Consumer Electronics"
+  ],
+  "doi": "https://doi.org/10.1109/icce53296.2022.9730442",
+  "cited": 8,
+  "oa_url": null,
+  "abstract": "This paper proposes an intelligent agricultural robotic arm automated guided vehicle (AGV) system, which is based on AI edge computing for harvesting pitaya. The proposed system is used to detect the growth of pitaya fruit in the natural environment. The proposed system uses computer vision technology to recognize the position of the ripe pitaya fruit in real-time. The robotic arm can grasp the pitaya accurately. Furthermore, the YOLO v3-tiny model is adopted to analyze mature and unripe pitaya. Since the color of the immature fruit and the stem are similar, it produces high variability detection, which brings some challenges in this work.",
+  "id": "https://openalex.org/W4220783359"
+ },
+ {
+  "title": "Voice Detection and Music Smart Classroom Teaching Application Based on Mobile Edge Computing",
+  "year": 2022,
+  "type": "article",
+  "venue": "Computational Intelligence and Neuroscience",
+  "all_venues": [
+   "Computational Intelligence and Neuroscience",
+   "PubMed",
+   "PubMed Central"
+  ],
+  "doi": "https://doi.org/10.1155/2022/4718421",
+  "cited": 1,
+  "oa_url": "https://downloads.hindawi.com/journals/cin/2022/4718421.pdf",
+  "abstract": "Audio monitoring information technology plays an important role in the application of monitoring systems, and it is an indispensable and important link. Whether intelligent audio monitoring management can be successfully realized, the key is to successfully detect abnormal sounds from a variety of external environment background sounds. The core technology of abnormal sound detection is a pattern classification task. The dimension of features is fixed in the traditional abnormal sound detection model. Such an ordinary solution will lead to a long time-consuming detection process and increase the boundary error. Traditional speech detection is not good enough for sound discrimination in a noisy environment, so this paper proposes an abnormal speech detection technology based on moving edge computing. Aiming at the noisy environment of the music classroom, the determination of objective function should be further optimized. Through the related technology, a certain sound can be quickly identified and analyzed in the music classroom to promote the development of the music wisdom classroom, and music wisdom classrooms can be used as a computer-aided system to help music teachers better grasp the learning situation of students, put forward relevant guidance strategies, improve students' learning enthusiasm, and enhance teachers' teaching efficiency so as to promote the progress of music teaching.",
+  "id": "https://openalex.org/W4296986492"
+ },
+ {
+  "title": "MCS-ResNet: A Generative Robot Grasping Network Based on RGB-D Fusion",
+  "year": 2024,
+  "type": "article",
+  "venue": "IEEE Transactions on Instrumentation and Measurement",
+  "all_venues": [
+   "IEEE Transactions on Instrumentation and Measurement"
+  ],
+  "doi": "https://doi.org/10.1109/tim.2024.3522430",
+  "cited": 19,
+  "oa_url": null,
+  "abstract": "RGB and Depth (RGB-D) modalities are widely used in planar grasp detection methods. However, most previous grasp detection approaches fail to fully exploit the distinct information contained in these two modalities and simply regard depth information as part of RGB information. To better integrate RGB-D information and improve the accuracy of planar grasp detection, a novel generative multimodal fusion with channel and spatial attention residual network (MCS-ResNet) is developed, which is specifically designed for 2-D planar grasping. The proposed network has two newly designed modules and a distinctive input method that expands depth information into three channels. First, we propose a novel RGB-D fusion module to fully extract information from both RGB-D modalities by disregarding secondary information and enhancing channel and spatial sensitivity. Then, we convert single-channel depth images into three-channel images to enable the network to capture richer depth features. Finally, a novel residual module is designed to make the model pay more attention to channel-wise information. Besides, to equip the model with classification capabilities, a multiobject solid waste grasp dataset with class information is created. In the comparison experiments, MCS-ResNet obtains 95.9% grasping accuracy and 97.8% classification accuracy (CA) on the solid waste grasping dataset with classification information (SWC) dataset and 98.5% grasping accuracy on the Cornell dataset, which reflects ",
+  "id": "https://openalex.org/W4405785294"
+ },
+ {
+  "title": "An Efficient Generative Intelligent Multiobjective Grasping Model for Kitchen Waste Sorting",
+  "year": 2025,
+  "type": "article",
+  "venue": "IEEE Transactions on Instrumentation and Measurement",
+  "all_venues": [
+   "IEEE Transactions on Instrumentation and Measurement"
+  ],
+  "doi": "https://doi.org/10.1109/tim.2025.3555698",
+  "cited": 13,
+  "oa_url": null,
+  "abstract": "The key challenge in automated kitchen waste sorting on conveyor belts is how robots execute grasping tasks. Current methods, dependent on object detection, struggle to adopt generative architectures due to data scarcity and algorithmic inefficiency. To solve these issues, this article proposes solutions in three aspects: dataset construction, annotation data processing, and generative model lightweighting. First, we built the KWG2024 dataset, which includes 3116 RGB-D images, 18231 standard annotations, and three new evaluation metrics. Second, we proposed two novel annotation processing methods to address the issue of excessive and incorrect grasps generated by generative networks in single-attempt grasp planning of multiobjects. Third, we constructed an efficient network with classification capabilities, AMI-LiteNet, by integrating the advantages of PP-LiteSeg and AMI-NanoNet. On the public Cornell dataset, AMI-LiteNet achieved a grasping accuracy of 98.3% and an efficiency of 118 frames per second (FPS). In extensive comparative experiments on KWG2024, our model reached a leading computational efficiency compared with recent state-of-the-art methods. It acquired a grasp planning generation accuracy of 87.96% while only requiring a computational effort of 2.79 GFLOPs. Finally, our model was deployed on an edge computing device and achieved a maximum grasping accuracy of 90.91% and a classification accuracy (CA) of 97.48% in our actual robotic system. To our knowledge, this",
+  "id": "https://openalex.org/W4409014884"
+ },
+ {
+  "title": "Grasp Control Method for Robotic Manipulator Based on Federated Reinforcement Learning",
+  "year": 2024,
+  "type": "conference-paper",
+  "venue": "International Conference on Advanced Algorithms and Control Engineering (ICAACE)",
+  "all_venues": [
+   "International Conference on Advanced Algorithms and Control Engineering (ICAACE)"
+  ],
+  "doi": "https://doi.org/10.1109/icaace61206.2024.10549724",
+  "cited": 7,
+  "oa_url": null,
+  "abstract": "With development of mobile edge computing (MEC) and the Artificial Intelligent Internet of Things (AIoT), how to use intelligent devices to better apply to industrial scenarios has become a critical factor in promoting industry to reduce costs, increase efficiency, and enable development. In this paper, we analysis the problem of robotic manipulators working in dynamic environments and propose a model based on federated reinforcement learning (FRL) to control robotic manipulator grasping. In the proposed FRL framework, the optimal control policy is learned independently by multiple agents on their respective AIoT devices. Also, we use federated learning to ensure the safety of data and improve the reward function to accelerate the learning of model. We evaluate the performance of the proposed method and compare it with the traditional method based on RL. The experimental results show that proposed algorithm significantly improves the model training convergence speed by about 64% and the task average reward performance index by about 36% compared with baseline.",
+  "id": "https://openalex.org/W4399770067"
+ },
+ {
+  "title": "A Reservation-Based Multi-Source Distributed Offloading Strategy in Dynamic Environments",
+  "year": 2023,
+  "type": "article",
+  "venue": "IEEE Transactions on Consumer Electronics",
+  "all_venues": [
+   "IEEE Transactions on Consumer Electronics"
+  ],
+  "doi": "https://doi.org/10.1109/tce.2023.3338745",
+  "cited": 12,
+  "oa_url": null,
+  "abstract": "Intelligent Cyber-Physical Transportation Systems (ICTS) provide various services through interaction and integration with vehicles, which can improve the safety and efficiency of the transportation system. This is achieved by leveraging Vehicle Edge Computing (VEC) for processing compute-intensive and latency-sensitive tasks in ICTS. However, most studies make offloading decisions by greedily using all available computing resources in the current network, without fully taking into account the impact of the dynamics of resource occupation on offloading decisions. In this paper, a new Reservation-Based Multi-Source Distributed Offloading (ReMuDO) strategy is proposed. With the goal of minimizing the long-term average task completion latency of the system, this strategy employs a Greedy Randomized Adaptive Search Procedures (GRASP) framework in dealing with the problem of multi-source tasks competing for limited computing resources, and uses the reservation-based Sequential Quadratic Programming (SQP) algorithm to achieve unequal task segmentation to maximize system performance. Extensive experimental results show that the proposed ReMuDO strategy can significantly outperform other classical strategies for different parameters.",
+  "id": "https://openalex.org/W4389297233"
+ },
+ {
+  "title": "Grasp Control Method for Robotic Manipulator Based on Federated Reinforcement Learning",
+  "year": 2023,
+  "type": "preprint",
+  "venue": "SSRN Electronic Journal",
+  "all_venues": [
+   "SSRN Electronic Journal"
+  ],
+  "doi": "https://doi.org/10.2139/ssrn.4687810",
+  "cited": 1,
+  "oa_url": "https://doi.org/10.2139/ssrn.4687810",
+  "abstract": "",
+  "id": "https://openalex.org/W4388629330"
+ },
+ {
+  "title": "Active Visual Sampling for Resource Reduction in Robotic Grasping",
+  "year": 2026,
+  "type": "conference-abstract",
+  "venue": "The Proceedings of Conference of Kanto Branch",
+  "all_venues": [
+   "The Proceedings of Conference of Kanto Branch"
+  ],
+  "doi": "https://doi.org/10.1299/jsmekanto.2026.32.gs1504",
+  "cited": 0,
+  "oa_url": null,
+  "abstract": "This paper proposes an \"Active Visual Sampling\" system that utilizes deep reinforcement learning, specifically Dueling Double Deep Q-Networks, to optimize the timing of object recognition for robotic grasping tasks. In resource-constrained edge computing environments, performing continuous high-frequency inference inevitably leads to excessive processing loads and increased power consumption. To address this critical issue, our proposed method empowers an intelligent agent to autonomously decide whether to execute computationally expensive object detection (RUN) or rely on low-cost state estimation (SKIP) based on the immediate task context. Extensive simulation experiments demonstrated that the system maintained a grasping success rate of approximately 54%, which is comparable to a conventional fixed-rate baseline, while significantly reducing the inference frequency by approximately 72%. Furthermore, this strategic selection of SKIP actions decreased GPU utilization by approximately 68% and overall power consumption by 10.8%. These results indicate that adaptive sensing strategies contribute significantly to efficient resource management in autonomous robotics, successfully balancing robust task performance with computational efficiency, making them highly suitable for deployment on mobile robots with limited battery capacity.",
+  "id": "https://openalex.org/W7214155643"
+ },
+ {
+  "title": "Preliminary Implementation of Grasping Operation by a Collaborative Robot Arm: Using a Ball as Example",
+  "year": 2021,
+  "type": "conference-paper",
+  "venue": "Conference on Technologies and Applications of Artificial Intelligence (TAAI)",
+  "all_venues": [
+   "Conference on Technologies and Applications of Artificial Intelligence (TAAI)"
+  ],
+  "doi": "https://doi.org/10.1109/taai54685.2021.00062",
+  "cited": 1,
+  "oa_url": null,
+  "abstract": "Grasping objects is one of the basic functions of a robot arm. This study completed the implementation of the process in which a collaborative robot (cobot) arm grasps an object. Hardware components included a depth camera, cobot arm, and artificial intelligence equipment for edge computing. Software components included computer visualization techniques, deep learning, and robot operating system. To complete the preliminary implementation of the system, the grasping operation of the robot arm was set to target a ball. This system implementation sheds light on how robot arms and deep learning techniques are applied to real-life problems. Experiments verified that the preliminary system implemented was able to correctly complete the ball-grasping operation and achieve the pragmatic goal.",
+  "id": "https://openalex.org/W4285334768"
+ },
+ {
+  "title": "A transferable lightweight YOLO pipeline for embodied robotic data collection and grasping",
+  "year": 2026,
+  "type": "conference-abstract",
+  "venue": "International Conference on Machine Learning, Neural Networks, and Computer Software (MLNNCS)",
+  "all_venues": [
+   "International Conference on Machine Learning, Neural Networks, and Computer Software (MLNNCS)"
+  ],
+  "doi": "https://doi.org/10.1117/12.3139595",
+  "cited": 0,
+  "oa_url": null,
+  "abstract": "Edge computing scenarios demand lightweight models yet maintaining high detection accuracy for embodied intelligent robotic arms remains challenging. Existing algorithms typically sacrifice small-object detection when reducing parameters, and vision systems are often decoupled from robotic motion control. To address these limitations, this paper proposes YOLO26-Fused, a synergistic lightweight optimization framework integrating three coordinated improvements: a P2 small-object detection branch for enhanced feature resolution, FasterNet partial convolutions for computational reduction, and EMA (Efficient Multi-Scale Attention) cross-spatial attention for context enhancement, unified within a novel C2f_Faster_EMA module. The model reduces parameters to 1.84 M (\u221222.4%) and size to 4.7 MB (\u221213.0%), while achieving precision of 0.88 and mAP50(mean Average Precision at IoU=0.50) of 0.90. Deployed on a Galaxea R1 Lite 6DOF(Six Degrees of Freedom) robotic arm with Intel RealSense D455f, the system achieved 94% grasping success across 50 physical trials, validating the full perception\u2013decision\u2013execution pipeline. The framework is transferable to platforms such as RoboDriver for automated embodied intelligence training set construction.",
+  "id": "https://openalex.org/W7237801468"
+ },
+ {
+  "title": "A Vision-Based Recognition and Navigation Method for Autonomous Underwater Robot Grasping",
+  "year": 2024,
+  "type": "conference-paper",
+  "venue": "IEEE International Conference on Robotics and Biomimetics (ROBIO)",
+  "all_venues": [
+   "IEEE International Conference on Robotics and Biomimetics (ROBIO)"
+  ],
+  "doi": "https://doi.org/10.1109/robio64047.2024.10907390",
+  "cited": 1,
+  "oa_url": null,
+  "abstract": "The development of underwater robotic systems with autonomous grasping capabilities is challenging due to the complexity of the operation environment, limited sensing performance, and computation load. This paper proposes a fast recognition and navigation method for underwater robot grasping. In detail, we theoretically demonstrate the feasibility of underwater robots that can quickly identify and localize targets at a long distance through a monocular camera, thus navigating the robot to approach the target in real-time and then generate accurate grasping points at short-range through stereo-vision cameras to help the robot complete autonomous grasping. Experiment results show that our constructed system can recognize and determine the target's position within 0.03 seconds, then detect and generate an accurate grasping point within 1 second at a distance of 50 cm from the target with the error of 2~3 cm. Our research proves that underwater robots equipped with low-cost devices such as commercial stereo-vision cameras and edge computing devices can identify targets and generate accurate grasping points in real-time, promoting research in the field of autonomous underwater grasping.",
+  "id": "https://openalex.org/W4408222967"
+ },
+ {
+  "title": "Network Convergence Indicator for Efficient Robot Grasping Pose Detection Under Limited Computation Resource",
+  "year": 2024,
+  "type": "article",
+  "venue": "IEEE Transactions on Instrumentation and Measurement",
+  "all_venues": [
+   "IEEE Transactions on Instrumentation and Measurement"
+  ],
+  "doi": "https://doi.org/10.1109/tim.2024.3379049",
+  "cited": 18,
+  "oa_url": null,
+  "abstract": "Industrial edge computing devices typically have limited computational performance. Current high-precision grasping pose detection models are often over-parameterized, resulting in computational inefficiency and making it difficult to be deployed on industrial robots. Existing efficient network design methods rely on constructing, training, and validating a large number of new networks to obtain the final target network, which also require significant computing resources. To address this issue, the Network Convergence Indicator (NCI) is proposed to realize the prediction of network accuracy before training. NCI can evaluate convergence based on the evasion of flat regions and saddle points theory. It is used to control the width and depth of the network model and optimize its innner layers. Based on these principles, NCIGrasp is proposed, which is a high-precision lightweight grasping network achieving outstanding performance on the Cornell and Jacquard datasets with only 10% of the parameters of previous advanced models. NCIGrasp has a small size of 0.69 MB and fast inference speed on server (~8ms), making it suitable for edge computing. Experimental results show that NCIGrasp has real-time grasping pose detection ability (~21ms) for unknown objects on an ordinary laptop with limited computation capability.",
+  "id": "https://openalex.org/W4393034671"
+ },
+ {
+  "title": "Deep Learning for Grasp-and-Lift Movement Forecasting Based on Electroencephalography by Brain-Computer Interface",
+  "year": 2021,
+  "type": "conference-paper",
+  "venue": "Lecture notes on data engineering and communications technologies",
+  "all_venues": [
+   "Lecture notes on data engineering and communications technologies"
+  ],
+  "doi": "https://doi.org/10.1007/978-3-030-80475-6_1",
+  "cited": 10,
+  "oa_url": null,
+  "abstract": "",
+  "id": "https://openalex.org/W3185430927"
+ },
+ {
+  "title": "Remote Object Pose Estimation for Agile Grasping: Leveraging Cloud Computing through Wireless Communication",
+  "year": 2025,
+  "type": "dissertation",
+  "venue": "UWSpace (University of Waterloo)",
+  "all_venues": [
+   "UWSpace (University of Waterloo)"
+  ],
+  "doi": null,
+  "cited": 0,
+  "oa_url": "https://uwspace.uwaterloo.ca/bitstreams/62bf5917-3127-4fb7-93db-c92f5adfb02d/download",
+  "abstract": "As industry transitions toward Industry 4.0, the demand for agile robotic systems capable of vision-guided manipulation is rapidly increasing. However, the computational limitations of onboard hardware make it challenging to support advanced perception pipelines, particularly those based on deep learning. Offloading perception to the cloud presents a promising alternative but introduces latency and reliability challenges that can compromise the real-time performance required for closed-loop robotic control. This thesis presents a robotic grasping system capable of agile, 6D pose-aware manipulation of moving objects by offloading perception to a remote inference server. RGB-D data is continuously streamed over a wireless link to the server, where a deep learning model estimates the object's 6D pose. The estimated pose is then sent back to the robot, which uses it to generate a trajectory for executing the grasp. The system was evaluated on a conveyor-based pick-and-place task under four different wireless network types: Wi-Fi at 60 GHz, Wi-Fi 5 at 5 GHz, 5G NSA at 24 GHz, and 5G NSA at 3.5 GHz. A total of 392 trials were conducted to analyze grasping success rates and the impact of network latency and reliability on performance. The results demonstrate the feasibility of performing agile, closed-loop robotic grasping with cloud-offloaded 6D pose estimation over wireless networks. They also reveal limitations of current wireless infrastructure and deep learning models. The find",
+  "id": "https://openalex.org/W7235818395"
+ },
+ {
+  "title": "Efficient End-to-End 6-Dof Grasp Detection Framework for Edge Devices with Hierarchical Heatmaps and Feature Propagation",
+  "year": 2025,
+  "type": "conference-paper",
+  "venue": "IEEE International Symposium on Circuits and Systems proceedings",
+  "all_venues": [
+   "IEEE International Symposium on Circuits and Systems proceedings",
+   "arXiv"
+  ],
+  "doi": "https://doi.org/10.1109/iscas56072.2025.11044282",
+  "cited": 8,
+  "oa_url": "https://arxiv.org/pdf/2410.22980",
+  "abstract": "6-DoF grasp detection is important for the advancement of intelligent embodied systems, as it provides feasible robot poses for object grasping. Various methods have been proposed to detect 6-DoF grasps through the extraction of 3D geometric features from RGBD or point cloud data. However, most of these approaches encounter challenges during real robot deployment due to their significant computational demands, which can be particularly problematic for mobile robot platforms, especially those reliant on edge computing devices. This paper presents an Efficient End-to-End Grasp Detection Network (E3GNet) for 6-DoF grasp detection utilizing hierarchical heatmap representations. E3GNet effectively identifies high-quality and diverse grasps in cluttered real-world environments. Benefiting from our end-to-end methodology and efficient network design, our approach surpasses previous methods in model inference efficiency and achieves real-time 6-Dof grasp detection on edge devices. Furthermore, real-world experiments validate the effectiveness of our method, achieving a satisfactory 94% object grasping success rate. More details can be found on our project page.",
+  "id": "https://openalex.org/W4411724871"
+ },
+ {
+  "title": "codex-lab-kit: Open-Source Validation Protocol for Perceptual Compute Offloading",
+  "year": 2026,
+  "type": "software",
+  "venue": "Zenodo (CERN European Organization for Nuclear Research)",
+  "all_venues": [
+   "Zenodo (CERN European Organization for Nuclear Research)"
+  ],
+  "doi": "https://doi.org/10.5281/zenodo.18667809",
+  "cited": 2,
+  "oa_url": "https://doi.org/10.5281/zenodo.18667809",
+  "abstract": "codex-lab-kit v1.0.1 \u2014 Day 1 Patch release. Changes from v1.0.0: Added comprehensive pytest test suite (54 tests covering protocol generation, data collection CSV/JSON roundtrip, and all four analysis phases) Tests for hash robustness, grasp correlation, convergence dynamics, and latency profiling analysis Fixed CONTRIBUTING.md test command Four-phase validation protocol: Hash Robustness, Hash-to-Grasp Correlation, Loop Closure Convergence, and Latency Profiling.",
+  "id": "https://openalex.org/W7129423122"
+ },
+ {
+  "title": "Hardware-Software Co-Design of a Dual-Vision, Infinite-Roll Hand for Edge-Native Grasping",
+  "year": 2026,
+  "type": "conference-paper",
+  "venue": "International Conference on Advanced Robotics and Mechatronics (ICARM)",
+  "all_venues": [
+   "International Conference on Advanced Robotics and Mechatronics (ICARM)"
+  ],
+  "doi": "https://doi.org/10.1109/icarm69740.2026.11774682",
+  "cited": 0,
+  "oa_url": null,
+  "abstract": "Conventional robotic grasping in semi-structured service and workstation environments is often constrained by two physical bottlenecks: visual blind spots in rearward coverage and the bounded rotational range of traditional wrists. This paper presents an edge-native hand-wrist platform that addresses these coupled limitations through electromechanical co-design. We integrate a dorsal-ventral dual-camera relay for complementary front-rear perception with a directdrive slip-ring mechanism enabling infinite continuous wrist roll. To support real-time operation on resource-constrained edge processors, the system features a reparameterized zeroshot detector that supports language-guided grasping while removing online text-encoding overhead via offline feature reparameterization. Kinematic and spatial validations in a predefined workstation-style setup indicate that the integrated platform can execute task-prior-driven grasp acquisitions for both forward and rearward targets entirely on the edge, without additional task-specific fine-tuning or cloud offloading.",
+  "id": "https://openalex.org/W7234816868"
+ },
+ {
+  "title": "Skill-Based Edge-Brain Smart Manufacturing: A Case of Grasp Pose Selection Skill",
+  "year": 2025,
+  "type": "conference-paper",
+  "venue": "Procedia Computer Science",
+  "all_venues": [
+   "Procedia Computer Science"
+  ],
+  "doi": "https://doi.org/10.1016/j.procs.2025.02.002",
+  "cited": 0,
+  "oa_url": "https://doi.org/10.1016/j.procs.2025.02.002",
+  "abstract": "The edge-brain framework (EBF) is a S/W framework that allows manufacturers to easily integrate AI-empowered robot work skills into a legacy production system in an edge computing environment with minimal time and effort. For EBF-based smart manufacturing, is a skill-based task-level robot programming environment that plays a key role. In this paper, we present the grasp pose selection skill as a case study to demonstrate the proposed skill-based edge-brain smart manufacturing. The proposed grasp-pose selection skill determines the optimal 6D grasp pose associated with the target object in a cluttered workspace by taking into consideration grasp stability, object manipulability, and collision-free path efficacy. To achieve a real-time operation of optimal grasp pose selection skill, deep learning networks are designed to compute, in particular, the manipulability and collision-free path efficacy indices. Experiments demonstrate the effectiveness of the proposed real-time grasp pose selection skill developed for EBF-based smart manufacturing.",
+  "id": "https://openalex.org/W4407919306"
+ },
+ {
+  "title": "Machine Vision-Based Positioning and Grasping System for Industrial Robots in Automatic Production Lines",
+  "year": 2026,
+  "type": "conference-paper",
+  "venue": "International Symposium on AI-Driven Engineering Systems (ISADES)",
+  "all_venues": [
+   "International Symposium on AI-Driven Engineering Systems (ISADES)"
+  ],
+  "doi": "https://doi.org/10.1109/isades69945.2026.11608240",
+  "cited": 0,
+  "oa_url": null,
+  "abstract": "In response to the challenges faced by industrial robots in complex assembly lines under the multi-variety and small-batch flexible manufacturing mode, such as background interference, target occlusion, and dynamic tracking delay, this study proposes a comprehensive positioning and grasping system. This system integrates lightweight visual models, real-time sixdimensional pose estimation, Kalman filter trajectory prediction, and deep reinforcement learning (SAC) technologies. The system ensures real-time performance of edge computing through the lightweight YOLOv8-OBB algorithm; achieves sub-millimeter high-precision sixdimensional pose acquisition by combining the ICP alignment algorithm; and solves the problem of motion target grasping delay through hand-eye calibration without calibration plates and Kalman filter prediction. Experimental results show that in a dynamic conveyor belt scenario of $20 \\mathrm{~mm} / \\mathrm{s}$, the average absolute precision (mAP) of target detection of this system reaches 95.54%, the dynamic grasping success rate exceeds 92.5%, and the trajectory tracking error is less than 1.5 mm. This research effectively bridges the gap between visual algorithms in industrial dynamic grasping and real-world scenarios (the gap between simulation and reality), providing a reliable paradigm for intelligent sorting and precise assembly.",
+  "id": "https://openalex.org/W7169879343"
+ },
+ {
+  "title": "Deep Learning-Empowered Robot Vision for Efficient Robotic Grasp Detection and Defect Elimination in Industry 4.0",
+  "year": 2023,
+  "type": "conference-paper",
+  "venue": "International Electronic Conference on Sensors and Applications (ECSA)",
+  "all_venues": [
+   "DOAJ (DOAJ: Directory of Open Access Journals)",
+   "International Electronic Conference on Sensors and Applications (ECSA)"
+  ],
+  "doi": "https://doi.org/10.3390/ecsa-10-16079",
+  "cited": 10,
+  "oa_url": "https://www.mdpi.com/2673-4591/58/1/63/pdf?version=1704791498",
+  "abstract": "Robot vision, enabled by deep learning breakthroughs, is gaining momentum in the industry 4.0 digitization process. The present investigation describes a robotic grasp detection application that makes use of a two-finger gripper and an RGB-D camera linked to a collaborative robot. The visual recognition system, which is integrated with edge computing units, conducts image recognition for faulty items and calculates the position of the robot arm. Identifying deformities in object photos, training and testing the images with a modified version of the You Only Look Once (YOLO) method, and establishing defect borders are all part of the process. Signals are subsequently sent to the robotic manipulator to remove the faulty components. The adopted technique used in this system is trained on custom data and has demonstrated a high accuracy and low latency performance as it reached a detection accuracy of 96% with 96.6% correct grasp accuracy.",
+  "id": "https://openalex.org/W4391491018"
+ },
+ {
+  "title": "Multi-Sensory Digital Twin Teleoperation System with Haptic Glove-Based Tactile Feedback for Robotic Grasping",
+  "year": 2025,
+  "type": "conference-paper",
+  "venue": "IEEE Conference on Telepresence",
+  "all_venues": [
+   "IEEE Conference on Telepresence"
+  ],
+  "doi": "https://doi.org/10.1109/telepresence66096.2025.11521525",
+  "cited": 5,
+  "oa_url": null,
+  "abstract": "With the widespread application of remote robotic operations in fields such as healthcare and industry, achieving safe and precise multimodal haptic feedback has become a critical challenge. This study presents a robotic grasping multi-sensory teleoperation system based on a haptic glove and film-based piezoelectric sensors, which enhances remote operation immersion and control accuracy by integrating visual, force, and vibration feedback. The system hardware includes a wearable haptic glove, a robotic arm gripper (integrated with film-based piezoelectric sensors), and a digital-twin platform based on ROS-Unity. Edge computing is employed to achieve lowlatency physical-virtual state synchronization. The experiment selects two types of objects, a soft ball and a wooden block, for grasping tests, comparing three modes: no feedback, single pressure feedback, and multi-sensory feedback. The results show that the multi-sensory feedback group reduced the task completion time by 37%, decreased the grasping error rate to below 5%, and significantly improved contact force stability. NASA-TLX results confirm that integrated visual-haptic feedback significantly reduced mental workload. This study bridges the sensory-motor gap in remote manipulation through collaborative DT modeling, physics-based force simulation, and adaptive haptic encoding.",
+  "id": "https://openalex.org/W7161695194"
+ },
+ {
+  "title": "Real-Time Instance Segmentation for Low-Cost Mobile Robot Systems Based on Computation Offloading",
+  "year": 2021,
+  "type": "conference-paper",
+  "venue": "International Conference on Communications, Computing, Cybersecurity, and Informatics (CCCI)",
+  "all_venues": [
+   "International Conference on Communications, Computing, Cybersecurity, and Informatics (CCCI)"
+  ],
+  "doi": "https://doi.org/10.1109/ccci52664.2021.9583186",
+  "cited": 1,
+  "oa_url": null,
+  "abstract": "Instance segmentation can enable mobile robots to obtain the environmental semantic information and accomplish more complex interaction with environments, such as navigation, grasping, and virtual reality. However, low-cost mobile robots have limited onboard resources, and can not afford the massive computation of instance segmentation methods. This paper proposes a real-time instance segmentation framework for mobile robot systems based on computation offloading, which offloads part of computation of the instance segmentation network to the cloud, and leverages the powerful computation resources and sufficient memories on the cloud platform to accelerate the network. First, we formulate the instance segmentation network as the directed acyclic graph, and present its time cost model and energy consumption model. Then, a computation offloading strategy is proposed to reduce the time cost of the whole instance segmentation and the energy consumption on the mobile robot. Our framework has been verified on the representative one-stage method, Yolact, and two-stage method, Mask R-CNN. The results show that our framework can accelerate the execution of instance segmentation network on mobile robots, and achieve the speed of around one second per frame.",
+  "id": "https://openalex.org/W3209546500"
+ },
+ {
+  "title": "MoDex : En diffusionspolicy f\u00f6r sekventiell flerobjektsgreppning med dexter hand",
+  "year": 2026,
+  "type": "dissertation",
+  "venue": "KTH Publication Database DiVA (KTH Royal Institute of Technology)",
+  "all_venues": [
+   "Aaltodoc (Aalto University)",
+   "KTH Publication Database DiVA (KTH Royal Institute of Technology)"
+  ],
+  "doi": null,
+  "cited": 0,
+  "oa_url": "http://urn.kb.se/resolve?urn=urn:nbn:se:kth:diva-391069",
+  "abstract": "Sequentially grasping multiple objects with a single dexterous hand is a challenging robot learning problem. The robot must grasp the current target object while maintaining stable control of all objects already held in the hand. This requires not only accurate hand-object contact, but also allocation of the hand\u2019s limited kinematic resources across a sequence of grasps. Most dexterous grasping methods use the full hand for one object, which underuses dexterity and leaves little redundancy for later grasps. This thesis presents MoDex, a diffusion-policy-based method for sequential multi-object dexterous grasping. The policy maps partial point clouds, robot proprioception, an opposition-space descriptor, and grasp history to action chunks for a Franka Emika Panda robot equipped with an Allegro Hand. The opposition-space condition specifies which fingers should participate in the current grasp, while the grasp history records which fingers have already been used by previous grasps. MoDex is trained in two stages: behavior cloning on automatically generated demonstrations, followed by reinforcement learning fine-tuning with a reward designed for sequential grasping, object maintenance, opposition-space compliance, and collision avoidance. The method is evaluated in simulation and on real robot hardware. In simulation, MoDex is compared with imitation-learning, reinforcement-learning, and grasp-generation baselines across three grasp stages and four opposition-space conditions. T",
+  "id": "https://openalex.org/W7203956816"
+ },
+ {
+  "title": "Edge/Fog Computing Technologies for IoT Infrastructure",
+  "year": 2021,
+  "type": "book",
+  "venue": "MDPI eBooks",
+  "all_venues": [
+   "MDPI eBooks"
+  ],
+  "doi": "https://doi.org/10.3390/books978-3-0365-1455-0",
+  "cited": 1,
+  "oa_url": "https://doi.org/10.3390/books978-3-0365-1455-0",
+  "abstract": "The prevalence of smart devices and cloud computing has led to an explosion in the amount of data generated by IoT devices. Moreover, emerging IoT applications, such as augmented and virtual reality (AR/VR), intelligent transportation systems, and smart factories require ultra-low latency for data communication and processing. Fog/edge computing is a new computing paradigm where fully distributed fog/edge nodes located nearby end devices provide computing resources. By analyzing, filtering, and processing at local fog/edge resources instead of transferring tremendous data to the centralized cloud servers, fog/edge computing can reduce the processing delay and network traffic significantly. With these advantages, fog/edge computing is expected to be one of the key enabling technologies for building the IoT infrastructure. Aiming to explore the recent research and development on fog/edge computing technologies for building an IoT infrastructure, this book collected 10 articles. The selected articles cover diverse topics such as resource management, service provisioning, task offloading and scheduling, container orchestration, and security on edge/fog computing infrastructure, which can help to grasp recent trends, as well as state-of-the-art algorithms of fog/edge computing technologies.",
+  "id": "https://openalex.org/W4205310783"
+ },
+ {
+  "title": "Underwater Target Location via Depth-Adaptive Unsupervised Learning",
+  "year": 2026,
+  "type": "conference-paper",
+  "venue": "Lecture notes in electrical engineering",
+  "all_venues": [
+   "Lecture notes in electrical engineering"
+  ],
+  "doi": "https://doi.org/10.1007/978-981-95-6825-3_30",
+  "cited": 0,
+  "oa_url": null,
+  "abstract": "",
+  "id": "https://openalex.org/W7203820579"
+ }
+]

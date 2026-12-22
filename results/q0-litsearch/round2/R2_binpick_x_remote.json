@@ -1,0 +1,1357 @@
+[
+ {
+  "id": "https://openalex.org/W4223431326",
+  "title": "FPCC: Fast point cloud clustering-based instance segmentation for industrial bin-picking",
+  "year": 2022,
+  "type": "article",
+  "venue": "Neurocomputing",
+  "all_venues": [
+   "Neurocomputing",
+   "arXiv"
+  ],
+  "doi": "https://doi.org/10.1016/j.neucom.2022.04.023",
+  "cited": 71,
+  "abstract": ""
+ },
+ {
+  "id": "https://openalex.org/W2043690242",
+  "title": "Probabilistic approach for object bin picking approximated by cylinders",
+  "year": 2013,
+  "type": "conference-paper",
+  "venue": "Proceedings - IEEE International Conference on Robotics and Automation/Proceedings",
+  "all_venues": [
+   "Proceedings - IEEE International Conference on Robotics and Automation/Proceedings"
+  ],
+  "doi": "https://doi.org/10.1109/icra.2013.6631103",
+  "cited": 50,
+  "abstract": "This paper proposes a method for bin-picking for objects without assuming the precise geometrical model of objects. We consider the case where the shape of objects are not uniform but are similarly approximated by cylinders. By using the point cloud of a single object, we extract the probabilistic properties with respect to the difference between an object and a cylinder and consider applying the probabilistic properties to the pick-and-place motion planner of an object stacked on a table. By using the probabilistic properties, we can also realize the contact state where a finger maintain contact with the target object while avoiding contact with other objects. We further consider approximating the region occupied by fingers by a rectangular parallelepiped. The pick-and-place motion is planned by using a set of regions in combination with the probabilistic properties. Finally, the effectiveness of the proposed method is confirmed by some numerical examples and experimental result."
+ },
+ {
+  "id": "https://openalex.org/W2781207732",
+  "title": "Bin-Picking - New Approaches for a Classical Problem",
+  "year": 2015,
+  "type": "book",
+  "venue": null,
+  "all_venues": [
+   "CERN Document Server (European Organization for Nuclear Research)",
+   "Digital Access to Libraries (Universit\u00e9 catholique de Louvain (UCL), l'Universit\u00e9 de Namur (UNamur) and the Universit\u00e9 Saint-Louis (USL-B))",
+   "Digitale Bibliothek Braunschweig (Verbundzentrale G\u00f6ttingen (VZG))",
+   "LeoPARD - TU Braunschweig Publications And Research Data"
+  ],
+  "doi": "https://doi.org/10.24355/dbbs.084-201507161018-0",
+  "cited": 28,
+  "abstract": "The automation of handling tasks has been an important scientific topic since the development of the first industrial robots. The first step in the chain of scientific challenges to be solved is the automatic grasping of objects. One of the most famous examples in this context is the well known \u201dbin-picking\u201d problem. To pick up objects, scrambled in a box is an easy task for humans, but its automation is very complex. Besides the localization of the object, meaning the estimation of the object\u2019s pose (orientation and position), it has to be ensured that a collision free path can be found to safely grasp the objects. For over 50 years, researchers have published approaches towards generic solutions to this problem, but unfortunately no industry applicable, generic system has been developed yet. In this thesis, three different approaches to solve the bin-picking problem are described. More precisely, different solutions to the pose estimation problem are introduced, each paired with additional functionalities to complete it for application in a bin-picking station. It is described, how modern sensors can be used for efficient bin-picking as well as how classic sensor concepts can be applied for novel bin-picking techniques. Three complete systems are described and compared. First, 3D point clouds, generated using a laser scanner, are used as basis. Employing the known Random Sample Matching algorithm and modifications of it, paired with a very efficient depth map based collision avoidance mechanism results in a very robust bin-picking approach. In the second approach, all computations are done on depth maps. This allows the use of 2D image analysis techniques to fulfill the tasks and results in real time data analysis. Combined with force/torque and acceleration sensors, a near time optimal bin-picking system emerges. As a third option, surface normal maps are employed as a basis for pose estimation. In contrast to known approaches, the normal maps are not used for 3D"
+ },
+ {
+  "id": "https://openalex.org/W3015057420",
+  "title": "An Analysis of Factors Affecting Point Cloud Registration for Bin Picking",
+  "year": 2020,
+  "type": "conference-paper",
+  "venue": "International Conference on Electronics, Information, and Communication (ICEIC)",
+  "all_venues": [
+   "International Conference on Electronics, Information, and Communication (ICEIC)"
+  ],
+  "doi": "https://doi.org/10.1109/iceic49074.2020.9051361",
+  "cited": 5,
+  "abstract": "The robotic bin picking system is commonly used to automate processes in the manufacturing industry, by estimating the six degree-of-freedom (6-DoF) pose of an object. In particular, in vision-based systems, the pose of an object is estimated by registering a 3D point cloud acquired from a computer-aided design (CAD) model with a 2.5D point cloud acquired from a depth map. The registration process requires the correspondence points between 3D point cloud and 2.5D point cloud. Unfortunately, since the 3D point cloud and the 2.5D point cloud have different dimensions, performing registration is more challenging than with equivalent dimensions. In this paper, therefore, we analyze the process of 3D point cloud to 2.5D point cloud registration through the experiments to perform stable bin picking task. For the experiments, 2.5D point cloud is synthesized from 3D CAD model and uniformly adjusted for density and depth noise. By registering 3D point cloud to adjusted 2.5D point cloud, we quantitatively analyze how the adjusted density and depth noise affect the registration process."
+ },
+ {
+  "id": "https://openalex.org/W4391131178",
+  "title": "Filtering Organized 3D Point Clouds for Bin Picking Applications",
+  "year": 2024,
+  "type": "article",
+  "venue": "Applied Sciences",
+  "all_venues": [
+   "Applied Sciences",
+   "DOAJ (DOAJ: Directory of Open Access Journals)",
+   "PubMed",
+   "PubMed Central"
+  ],
+  "doi": "https://doi.org/10.3390/app14030961",
+  "cited": 2,
+  "abstract": "In robotic bin-picking applications, autonomous robot action is guided by a perception system integrated with the robot. Unfortunately, many perception systems output data contaminated by spurious points that have no correspondence to the real physical objects. Such spurious points in 3D data are the outliers that may spoil obstacle avoidance planning executed by the robot controller and impede the segmentation of individual parts in the bin. Thus, they need to be removed. Many outlier removal procedures have been proposed that work very well on unorganized 3D point clouds acquired for different, mostly outdoor, scenarios, but these usually do not transfer well to the manufacturing domain. This paper presents a new filtering technique specifically designed to deal with the organized 3D point cloud acquired from a cluttered scene, which is typical for a bin-picking task. The new procedure was tested on six different datasets (bins filled with different parts) and its performance was compared with the generic statistical outlier removal procedure. The new method outperforms the general procedure in terms of filtering efficacy, especially on datasets heavily contaminated by numerous outliers."
+ },
+ {
+  "id": "https://openalex.org/W3013504435",
+  "title": "Detecting and Solving Tube Entanglement in Bin Picking Operations",
+  "year": 2020,
+  "type": "article",
+  "venue": "Applied Sciences",
+  "all_venues": [
+   "Applied Sciences",
+   "DOAJ (DOAJ: Directory of Open Access Journals)",
+   "Portuguese National Funding Agency for Science, Research and Technology (RCAAP Project by FCT)"
+  ],
+  "doi": "https://doi.org/10.3390/app10072264",
+  "cited": 35,
+  "abstract": "Manufacturing and production industries are increasingly turning to robots to carry out repetitive picking operations in an efficient manner. This paper focuses on tackling the novel challenge of automating the bin picking process for entangled objects, for which there is very little research. The chosen case study are sets of freely curved tubes, which are prone to occlusions and entanglement. The proposed algorithm builds a representation of the tubes as an ordered list of cylinders and joints using a point cloud acquired by a 3D scanner. This representation enables the detection of occlusions in the tubes. The solution also performs grasp planning and motion planning, by evaluating post-grasp trajectories via simulation using Gazebo and the ODE physics engine. A force/torque sensor is used to determine how many items were picked by a robot gripper and in which direction it should rotate to solve cases of entanglement. Real-life experiments with sets of PVC tubes and rubber radiator hoses showed that the robot was able to pick a single tube on the first try with success rates of 99% and 93%, respectively. This study indicates that using simulation for motion planning is a promising solution to deal with entangled objects."
+ },
+ {
+  "id": "https://openalex.org/W1991975684",
+  "title": "Automated Bin-Picking with Active Vision",
+  "year": 2014,
+  "type": "article",
+  "venue": "Key engineering materials",
+  "all_venues": [
+   "Key engineering materials"
+  ],
+  "doi": "https://doi.org/10.4028/www.scientific.net/kem.625.496",
+  "cited": 2,
+  "abstract": "In this research, an automated robotic bin-picking system employing active vision for picking up randomly distributed plumbing parts is presented. This system employs an actively-controlled single eye-in-hand system to observe structured light projected onto a set of plumbing parts in a bin. By using image processing and iterative closest point (ICP) algorithms, a single plumbing part that could possibly be taken from the bin is detected. Specifically, by projecting stationary structured light patterns onto the set of plumbing objects, the features on the surfaces of plumbing parts can be reconstructed by actively moving the eye-in-hand camera while performing visual tracking of those features. An effective 3D segmentation technique is employed to extract the point cloud of a single plumbing part that can possibly be grasped successfully. Once the object point cloud is obtained, one needs to determine the coordinate transformation from the end-effector to the selected plumbing part for grasping motion. With the point cloud matching result based on utilizing the ICP algorithm, the position and orientation of the selected plumbing part can be correctly estimated if the deviation of the object point cloud from the model point cloud is small. The control command can thus be given to the robotic manipulator to accomplish the automated bin-picking task. To effectively expand the allowed deviation of the object point cloud, an approximate pose estimation algorithm is employed before performing the ICP algorithm. The proposed approach can virtually estimate any pose of the plumbing part and has been successfully experimented with an industrial manipulator equipped with eye-in-hand single-camera vision and a LCD projector fixed in the work space demonstrating the feasibility and effectiveness. The proposed automated bin-picking system appears to be cost-effective and have great potentials in industrial factory automation applications."
+ },
+ {
+  "id": "https://openalex.org/W2971843855",
+  "title": "Deep Workpiece Region Segmentation for Bin Picking",
+  "year": 2019,
+  "type": "conference-paper",
+  "venue": "IEEE International Conference on Automation Science and Engineering (CASE)",
+  "all_venues": [
+   "Fraunhofer-Publica (Fraunhofer-Gesellschaft)",
+   "IEEE International Conference on Automation Science and Engineering (CASE)",
+   "Publikationsdatenbank der Fraunhofer-Gesellschaft (Fraunhofer-Gesellschaft)",
+   "arXiv"
+  ],
+  "doi": "https://doi.org/10.1109/coase.2019.8843050",
+  "cited": 13,
+  "abstract": "For most industrial bin picking solutions, the pose of a workpiece is localized by matching a CAD model to point cloud obtained from 3D sensor. Distinguishing flat workpieces from bottom of the bin in point cloud imposes challenges in the localization of workpieces that lead to wrong or phantom detections. In this paper, we propose a framework that solves this problem by automatically segmenting workpiece regions from non-workpiece regions in a point cloud data. It is done in real time by applying a fully convolutional neural network trained on both simulated and real data. The real data has been labelled by our novel technique which automatically generates ground truth labels for real point clouds. Along with real time workpiece segmentation, our framework also helps in improving the number of detected workpieces and estimating the correct object poses. Moreover, it decreases the computation time by approximately 1s due to a reduction of the search space for the object pose estimation."
+ },
+ {
+  "id": "https://openalex.org/W2789294017",
+  "title": "Recognition of the Stacked Objects for Bin Picking",
+  "year": 2016,
+  "type": "article",
+  "venue": "International Journal on Smart Sensing and Intelligent Systems",
+  "all_venues": [
+   "International Journal on Smart Sensing and Intelligent Systems"
+  ],
+  "doi": "https://doi.org/10.21307/ijssis-2017-913",
+  "cited": 1,
+  "abstract": "In this paper, we propose recognition method of the stacked objects for pick-and-place motion. The situation that the objects are stacked miscellaneously in the home is assumed. In the home, the equipment to arrange the objects doesn\u2019t exist. Therefore it\u2019s necessary to recognize the stacked objects respectively. In this paper, Information on the objects are measured by a laser range finder (LRF). Those information is used as 3-D point cloud, and the objects are recognized by model-base. A local minimum problem exists in recognition of the objects. We propose the method to recognize the stacked objects statistically using multiple recognition result. Avoidance of the local minimum problem and the segmentation of each objects are performed by recognizing statistically."
+ },
+ {
+  "id": "https://openalex.org/W3017291014",
+  "title": "Robotic Bin Picking of Entangled Tubes",
+  "year": 2020,
+  "type": "dissertation",
+  "venue": "Portuguese National Funding Agency for Science, Research and Technology (RCAAP Project by FCT)",
+  "all_venues": [
+   "Portuguese National Funding Agency for Science, Research and Technology (RCAAP Project by FCT)",
+   "Universidade do Porto"
+  ],
+  "doi": "https://doi.org/10.34626/sxj6-s915",
+  "cited": 2,
+  "abstract": "Bin picking is a problem from Computer Vision and Robotics that involves taking an object from an unorganized heap using a robotic manipulator. This problem is present in many industrial processes, so its automation will enable an increase in productivity in many manufacturing systems, such as in the automotive and aircraft industries. In spite of the vast and mature body of research on bin picking, there are very few works that focus on entangled objects, where items are not easily separable, that is, cases where it is difficult for a robotic manipulator to pick a single item at a time. The work associated with this dissertation focused on curved tubes, which are highly prone to occlusions and entanglement. This case study is highly relevant in manufacturing and production industries. The goal was to develop a system that enabled a robot arm (Yaskawa) with a parallel jaw gripper (Robotiq) to perform the picking operation in a heap of tubes, for which no predefined model was provided. The proposed solution began by constructing a model of the tubes by processing a point cloud acquired by a 3D scanner (Zivid or Photoneo). This representation of the heap of tubes allowed the detection of occlusions, and thus the identification of more easily pickable tubes. Grasp and motion planning were then performed to determine suitable grasping poses for the gripper and post-grasp trajectories that allowed a single object to be successfully picked. In cases where all the tubes have occlusions, the Gazebo simulator and ODE physics engine were used to evaluate the candidate trajectories and choose the one with the most potential for disentanglement.A force/torque sensor (ATI) was used to confirm whether a single tube was picked. If multiple (entangled) tubes were picked, then the manipulator performed a rotation based on the torque data in an attempt to make the inadvertently picked tubes drop back into the bin. Results showed that the modeling algorithm was able to accurately desc"
+ },
+ {
+  "id": "https://openalex.org/W2990092388",
+  "title": "Perception of Entangled Tubes for Automated Bin Picking",
+  "year": 2019,
+  "type": "conference-paper",
+  "venue": "Advances in intelligent systems and computing",
+  "all_venues": [
+   "Advances in intelligent systems and computing",
+   "Portuguese National Funding Agency for Science, Research and Technology (RCAAP Project by FCT)"
+  ],
+  "doi": "https://doi.org/10.1007/978-3-030-35990-4_50",
+  "cited": 12,
+  "abstract": ""
+ },
+ {
+  "id": "https://openalex.org/W2997188771",
+  "title": "Large-scale 6D Object Pose Estimation Dataset for Industrial Bin-Picking",
+  "year": 2019,
+  "type": "conference-paper",
+  "venue": "IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS)",
+  "all_venues": [
+   "Fraunhofer-Publica (Fraunhofer-Gesellschaft)",
+   "IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS)",
+   "Publikationsdatenbank der Fraunhofer-Gesellschaft (Fraunhofer-Gesellschaft)",
+   "arXiv"
+  ],
+  "doi": "https://doi.org/10.1109/iros40897.2019.8967594",
+  "cited": 117,
+  "abstract": "In this paper, we introduce a new public dataset for 6D object pose estimation and instance segmentation for industrial bin-picking. The dataset comprises both synthetic and real-world scenes. For both, point clouds, depth images, and annotations comprising the 6D pose (position and orientation), a visibility score, and a segmentation mask for each object are provided. Along with the raw data, a method for precisely annotating real-world scenes is proposed. To the best of our knowledge, this is the first public dataset for 6D object pose estimation and instance segmentation for bin-picking containing sufficiently annotated data for learning-based approaches. Furthermore, it is one of the largest public datasets for object pose estimation in general. The dataset is publicly available at http://www.bin-picking.ai/en/ dataset.html."
+ },
+ {
+  "id": "https://openalex.org/W4319301291",
+  "title": "Instance segmentation based 6D pose estimation of industrial objects using point clouds for robotic bin-picking",
+  "year": 2023,
+  "type": "article",
+  "venue": "Robotics and Computer-Integrated Manufacturing",
+  "all_venues": [
+   "Robotics and Computer-Integrated Manufacturing"
+  ],
+  "doi": "https://doi.org/10.1016/j.rcim.2023.102541",
+  "cited": 94,
+  "abstract": "3D object pose estimation for robotic grasping and manipulation is a crucial task in the manufacturing industry. In cluttered and occluded scenes, the 6D pose estimation of the low-textured or textureless industrial object is a challenging problem due to the lack of color information. Thus, point cloud that is hardly affected by the lighting conditions is gaining popularity as an alternative solution for pose estimation. This article proposes a deep learning-based pose estimation using point cloud as input, which consists of instance segmentation and instance point cloud pose estimation. The instance segmentation divides the scene point cloud into multiple instance point clouds, and each instance point cloud pose is accurately predicted by fusing the depth and normal feature maps. In order to reduce the time consumption of the dataset acquisition and annotation, a physically-simulated engine is constructed to generate the synthetic dataset. Finally, several experiments are conducted on the public, synthetic and real datasets to verify the effectiveness of the pose estimation network. The experimental results show that the point cloud based pose estimation network can effectively and robustly predict the poses of objects in cluttered and occluded scenes."
+ },
+ {
+  "id": "https://openalex.org/W2908831568",
+  "title": "Planar Object Recognition For Bin Picking Application",
+  "year": 2018,
+  "type": "conference-paper",
+  "venue": "NAFOSTED Conference on Information and Computer Science (NICS)",
+  "all_venues": [
+   "NAFOSTED Conference on Information and Computer Science (NICS)"
+  ],
+  "doi": "https://doi.org/10.1109/nics.2018.8606884",
+  "cited": 5,
+  "abstract": "This paper aims to present a vision-based bin picking system for assembly line in industry. The objects are flat, unique color and occluded each other inside a bin. The whole picking process is divided into two stages. At 3D localization stage, an estimation process using 3D data segment by Euclidean algorithm and calculating surface normal are proposed to estimate angle and position of an object. To reduce the burden time of 3D pose estimation, a voxel grid filter is implemented to reduce the number of points for the 3D cloud of the objects. As known the 3D image in bin often involves both heavy noise and edge distortions, so to prepare for the assembly a 5DOF robot will pick and place it in 2D table then an 2D camera is used to estimate the pose of the object correctly. To prove the efficiency of proposed system that can pick up all objects in the bin a series of experiments on a 6-axis robot are implemented."
+ },
+ {
+  "id": "https://openalex.org/W1952341332",
+  "title": "Localization of freely curved pipes for bin picking",
+  "year": 2015,
+  "type": "conference-paper",
+  "venue": "IEEE International Conference on Emerging Technologies and Factory Automation (ETFA)",
+  "all_venues": [
+   "IEEE International Conference on Emerging Technologies and Factory Automation (ETFA)"
+  ],
+  "doi": "https://doi.org/10.1109/etfa.2015.7301507",
+  "cited": 4,
+  "abstract": "A method for detecting the position and orientation of freely curved pipes is proposed for the purpose of bin picking. We assume that the geometrical model of the object of interest is given and the bin of objects can be observed using a widely available low-cost 3D sensor. As freely curved pipes do not have distinguishable feature points, typical feature-based matching methods cannot be applied directly in this case. Although the iterative closest point (ICP) algorithm [1] is a suitable strategy for registering a 3D model with free-form surfaces to its observed 3D data, two difficulties arise when applying the ICP algorithm in the case where the background is filled with objects with the same shape. One of these is the initial estimation of the position and orientation of an object from among similar shaped point clouds. The other difficulty is robust point matching between the 3D model and the observed data belonging to a single object. To solve these issues, we investigated two key ideas: 1) estimation of pipe orientation by checking the shape of the cross-section of the observed 3D data while changing cutting directions of the sections; and 2) point matching based on ridge lines with respect to the camera direction. Experiments using actual observed data show the effectiveness of the proposed method."
+ },
+ {
+  "id": "https://openalex.org/W2030526128",
+  "title": "Optoranger: A 3D pattern matching method for bin picking applications",
+  "year": 2013,
+  "type": "article",
+  "venue": "Optics and Lasers in Engineering",
+  "all_venues": [
+   "Institutional Research Information System (Universit\u00e0 degli Studi di Brescia)",
+   "Optics and Lasers in Engineering"
+  ],
+  "doi": "https://doi.org/10.1016/j.optlaseng.2013.07.014",
+  "cited": 29,
+  "abstract": ""
+ },
+ {
+  "id": "https://openalex.org/W2549338759",
+  "title": "Fast visual part inspection for bin picking",
+  "year": 2016,
+  "type": "conference-paper",
+  "venue": "IEEE International Conference on Imaging Systems and Techniques (IST)",
+  "all_venues": [
+   "IEEE International Conference on Imaging Systems and Techniques (IST)",
+   "Lund University Publications (Lund University)",
+   "Technical University of Denmark, DTU Orbit (Technical University of Denmark, DTU)",
+   "VBN Forskningsportal (Aalborg Universitet)"
+  ],
+  "doi": "https://doi.org/10.1109/ist.2016.7738261",
+  "cited": 1,
+  "abstract": "In this paper we present a novel 3D sensing approach for industrial bin-picking applications that is low-cost, fast and precise. The system uses a simple laser-line emitter. While a robot arm moves the object through the laser light, a synchronized camera captures the laser line image on the object. A full point cloud as well as an edge point cloud suitable for subsequent pose estimation is generated by the developed system. The aim of this work is to deliver an accurate point cloud based on which an object pose can be generated to support a manufacturing robot to deliver an object with high precision. The experimental evaluation of our system shows robust and accurate scanning results."
+ },
+ {
+  "id": "https://openalex.org/W4389666788",
+  "title": "Domain Adaptation on Point Clouds for 6D Pose Estimation in Bin-Picking Scenarios",
+  "year": 2023,
+  "type": "conference-paper",
+  "venue": "IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS)",
+  "all_venues": [
+   "IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS)"
+  ],
+  "doi": "https://doi.org/10.1109/iros55552.2023.10341920",
+  "cited": 8,
+  "abstract": "Training with simulated data is a common approach in pose estimation research. However, a sim-to-real gap between clean simulated data and noisy real data will seriously weaken the generalization ability of the algorithm, especially for point clouds. To address this problem, this paper proposes a domain adaptive pose estimation network (DAPE-Net). For the feature extracted from the backbone, the network will conduct the real and simulation discrimination based on a feature discriminator, and complete the pose estimation by adversarial training. This makes the network pay more attention to the domain invariant features of simulation and real point clouds to complete domain adaptation. In our experiment, DAPE-Net improved the performance of pose estimation by 10%. To solve the problem that domain adaptation requires a small amount of real data, we propose a scheme that can semi-automatically collect real data in bin-picking scenarios for 6D pose estimation."
+ },
+ {
+  "id": "https://openalex.org/W2950301291",
+  "title": "Object recognition and pose estimation for bin-picking",
+  "year": 2019,
+  "type": "report",
+  "venue": "DR-NTU (Nanyang Technological University)",
+  "all_venues": [
+   "DR-NTU (Nanyang Technological University)"
+  ],
+  "doi": null,
+  "cited": 0,
+  "abstract": "3D object localization and pose estimation have been studied extensively in bin-picking problems. To solve these problems, the vision system plays an important role. In this report, the author proposes an approach of vision system that is implemented on the Robot Operating System (ROS) platform. It incorporates GMS Feature Correspondence Method, K-Means clustering and Line Segment Detector (LSD) to identify the objects inside a bin and obtain the pose estimation of the objects. In this approach, 2D images are processed with Open Source Computer Vision Library (OpenCV) and the 3D point clouds are processed with Point Cloud Library (PCL). The aim of this approach is to detect the objects and find the 6-Degree of Freedom (6-DoF) pose. The estimated pose information is essential for motion planning and robot execution. This approach is designed for random bin-picking of multiple identical circular objects and is robust in complex environments. The experiments show that this approach is efficient and fast and is applicable in real-time bin-picking task inside a warehouse. Different from the current solutions, this approach does not require any CAD data or 3D modelling of the objects. In this approach, only a dataset of 2D images of the objects is necessary for object detection. Therefore, this approach provides a simple and efficient solution to the vision system of the bin picking problem. The testing results prove the reliability and robustness of this approach."
+ },
+ {
+  "id": "https://openalex.org/W2333259307",
+  "title": "Robot bin picking: 3D pose retrieval based on Point Cloud Library",
+  "year": 2012,
+  "type": "dissertation",
+  "venue": "Padova Digital University Archive (Ateneo di Padova)",
+  "all_venues": [
+   "Padova Digital University Archive (Ateneo di Padova)"
+  ],
+  "doi": null,
+  "cited": 3,
+  "abstract": "This work covers the problem of object recognition and 6 DOF pose estimation in a point cloud data structure, using PCL (Point Cloud Library). The result of the computation will be used for bin picking purposes, but it can also be applied to any context that require to find and align a specific pattern. The goal is to align an object model to all the visible instances of it in an input cloud. The algorithm that will be presented is based on local geometry FPFH descriptors that are computed on a set of uniform keypoints of the point clouds. Correspondences (best match) between such features will be filtered with RANSAC procedure: from this data comes a rough alignment, that will be refined by ICP algorithm. Robust dedicated validation functions will guide the entire process with a greedy approach. Parallelism has also been implemented using OpenMP API. Time and effectiveness will be deeply discussed, since the target industrial application imposes strict constraints of performance and robustness. The result of the proposed solution is really appreciable, since the algorithm is able to recognize almost all the present objects, with a minimal percentage of false negatives and an almost zero false positives rate. Experiments have been conducted on a large dataset, that was acquired with a triangulation system made up by one camera and two intersecting lasers as structured light sources. Such vision system has been mounted first on a fixed position over a conveyor belt, then on a moving robotic arm, in order to cover a larger are"
+ },
+ {
+  "id": "https://openalex.org/W4309490624",
+  "title": "Object Segmentation for Bin Picking Using Deep Learning",
+  "year": 2022,
+  "type": "conference-paper",
+  "venue": "Lecture notes in networks and systems",
+  "all_venues": [
+   "Lecture notes in networks and systems",
+   "Zenodo (CERN European Organization for Nuclear Research)"
+  ],
+  "doi": "https://doi.org/10.1007/978-3-031-21062-4_5",
+  "cited": 5,
+  "abstract": ""
+ },
+ {
+  "id": "https://openalex.org/W4385420724",
+  "title": "RoboTwin Metaverse Platform for Robotic Random Bin Picking",
+  "year": 2023,
+  "type": "article",
+  "venue": "Applied Sciences",
+  "all_venues": [
+   "Applied Sciences",
+   "DOAJ (DOAJ: Directory of Open Access Journals)"
+  ],
+  "doi": "https://doi.org/10.3390/app13158779",
+  "cited": 4,
+  "abstract": "Although vision-guided robotic picking systems are commonly used in factory environments, achieving rapid changeover for diverse workpiece types can still be challenging because the manual redefinition of vision software and tedious collection and annotation of datasets consistently hinder the automation process. In this paper, we present a novel approach for rapid workpiece changeover in a vision-guided robotic picking system using the proposed RoboTwin and FOVision systems. The RoboTwin system offers a realistic metaverse scene that enables tuning robot movements and gripper reactions. Additionally, it automatically generates annotated virtual images for each workpiece\u2019s pickable point. These images serve as training datasets for an AI model and are deployed to the FOVision system, a platform that includes vision and edge computing capabilities for the robotic manipulator. The system achieves an instance segmentation mean average precision of 70% and a picking success rate of over 80% in real-world detection scenarios. The proposed approach can accelerate dataset generation by 80 times compared with manual annotation, which helps to reduce simulation-to-real gap errors and enables rapid line changeover within flexible manufacturing systems in factories."
+ },
+ {
+  "id": "https://openalex.org/W2888293167",
+  "title": "Distributed Motion Planning for Industrial Random Bin Picking",
+  "year": 2018,
+  "type": "article",
+  "venue": "Procedia CIRP",
+  "all_venues": [
+   "Fraunhofer-Publica (Fraunhofer-Gesellschaft)",
+   "Procedia CIRP",
+   "Publikationsdatenbank der Fraunhofer-Gesellschaft (Fraunhofer-Gesellschaft)"
+  ],
+  "doi": "https://doi.org/10.1016/j.procir.2018.01.039",
+  "cited": 5,
+  "abstract": "The task of bin picking is to automatically unload objects from a container using a robotic manipulator. A widely used solution is to organize the objects into a predictable pattern, e.g., a workpiece carrier, in order to simplify all integral subtasks like object recognition, motion planning and grasping. In such a case, motion planning can even be solved offline as it is ensured that the objects are always at the same positions. However, there is a growing demand for non-structured bin picking, where the objects can be placed randomly in the bins. This arises from recent trends of transforming classical factories into smart production facilities allowing small lot sizes at the efficiency of mass production. Due to unknown positions of the objects in the non-structured bin picking scenario, trajectories for the manipulator cannot be precomputed, but they have to be computed online. Sampling-based motion planning methods like Rapidly Exploring Random Tree (RRT) can be used to plan the trajectories. In this paper, we propose a modification of RRT for distributed motion planning aiming to reduce the runtime. The planning task is first simplified by computing several guiding waypoints. The waypoints are distributed to a set of planners running in parallel and each planner computes a short trajectory between two given waypoints. Connecting the waypoints is easier than solving the original task, therefore each planner runs fast. In comparison to other parallel motion planning techniques, the proposed approach does not require any communication among the computational nodes, which is more suitable for cloud-based computing. The proposed work has been verified both in simulation and on a prototype of a bin picking system."
+ },
+ {
+  "id": "https://openalex.org/W2220727987",
+  "title": "Gripping Point Determination and Collision Prevention in a Bin- Picking application",
+  "year": 2012,
+  "type": "conference-paper",
+  "venue": "Publikationsdatenbank der Fraunhofer-Gesellschaft (Fraunhofer-Gesellschaft)",
+  "all_venues": [
+   "Fraunhofer-Publica (Fraunhofer-Gesellschaft)",
+   "German Conference on Robotics",
+   "Publikationsdatenbank der Fraunhofer-Gesellschaft (Fraunhofer-Gesellschaft)"
+  ],
+  "doi": null,
+  "cited": 15,
+  "abstract": "Bin-Picking is a complex subject. Attempts of industrial realizations are often too slow or too unreliable. Many approaches strongly focus on detecting the pose of objects inside the bin. While this is an essential part of bin-picking, industrial realizations also need to have a robust strategy to pick the detected objects out of the bin, even in complex situations. We address this issue by separating the object pose detection from the task of finding an appropriate gripping position. Our goal is to find a suitable position for the gripper and avoid collisions with the bin or other objects. This collision-free and fast gripping point determination will be presented in this paper. The basic idea is to generate several potential gripping configurations and to rate them, primarily based on the probability of collisions with any obstacles inside the sensor point cloud. The implemented approach has produced good results in experiments and industrial applications."
+ },
+ {
+  "id": "https://openalex.org/W2499320907",
+  "title": "Motion Planning System for Bin Picking Using 3-D Point Cloud",
+  "year": 2016,
+  "type": "article",
+  "venue": "Intelligent Control and Automation",
+  "all_venues": [
+   "Intelligent Control and Automation"
+  ],
+  "doi": "https://doi.org/10.4236/ica.2016.73008",
+  "cited": 0,
+  "abstract": "In this paper, we propose a motion planning system for bin picking using 3-D point cloud. The situation that the objects are put miscellaneously like the inside in a house is assumed. In the home, the equipment which makes an object stand in line doesn\u2019t exist. Therefore the motion planning system which considered a collision problem becomes important. In this paper, Information on the objects is measured by a laser range finder (LRF). The information is used as 3-D point cloud, and the objects are recognized by model-base. We propose search method of a grasping point for two-fingered robotic hand, and propose search method of a path to approach the grasping point without colliding with other objects."
+ },
+ {
+  "id": "https://openalex.org/W4401975331",
+  "title": "Sparse Convolution-Based 6D Pose Estimation for Robotic Bin-Picking With Point Clouds",
+  "year": 2024,
+  "type": "article",
+  "venue": "Journal of Mechanisms and Robotics",
+  "all_venues": [
+   "Journal of Mechanisms and Robotics"
+  ],
+  "doi": "https://doi.org/10.1115/1.4066281",
+  "cited": 8,
+  "abstract": "Estimating the orientation and position of objects is a crucial step in robotic bin-picking tasks. The challenge lies in the fact that, in real-world scenarios, a diverse array of objects is often randomly stacked, resulting in significant occlusion. This study introduces an innovative approach aimed at predicting 6D poses by processing point clouds through a two-stage neural network. In the initial stage, a network for scenes with low-textured environments is designed. Its purpose is to perform instance segmentation and provide an initial pose estimation. Entering the second stage, a pose refinement network is suggested. This network is intended to enhance the precision of pose prediction, building upon the output from the first stage. To tackle the challenge of resource-intensive annotation, a simulation technique is employed to generate a synthetic dataset. Additionally, a dedicated software tool has been developed to annotate real point cloud datasets. In practical experiments, our method demonstrated superior performance compared to baseline methods such as PointGroup and Iterative Closest Point. This superiority is evident in both segmentation accuracy and pose refinement. Moreover, practical grasping experiments have underscored the method's efficacy in real-world industrial robot bin-picking applications. The results affirm its capability to successfully address the challenges produced by occluded and randomly stacked objects."
+ },
+ {
+  "id": "https://openalex.org/W3195649359",
+  "title": "Data Generation for Learning to Grasp in a Bin-picking Scenario",
+  "year": 2021,
+  "type": "preprint",
+  "venue": "arXiv",
+  "all_venues": [
+   "arXiv"
+  ],
+  "doi": "https://doi.org/10.48550/arxiv.2108.06532",
+  "cited": 1,
+  "abstract": "The rise of deep learning has greatly transformed the pipeline of robotic grasping from model-based approach to data-driven stream. Along this line, a large scale of grasping data either collected from simulation or from real world examples become extremely important. In this paper, we present our recent work on data generation in simulation for a bin-picking scene. 77 objects from the YCB object data sets are used to generate the dataset with PyBullet, where different environment conditions are taken into account including lighting, camera pose, sensor noise and so on. In all, 100K data samples are collected in terms of ground truth segmentation, RGB, 6D pose and point cloud. All the data examples including the source code are made available online."
+ },
+ {
+  "id": "https://openalex.org/W4226116443",
+  "title": "Using Simulation to Evaluate a Tube Perception Algorithm for Bin Picking",
+  "year": 2022,
+  "type": "article",
+  "venue": "Robotics",
+  "all_venues": [
+   "DOAJ (DOAJ: Directory of Open Access Journals)",
+   "Robotics"
+  ],
+  "doi": "https://doi.org/10.3390/robotics11020046",
+  "cited": 7,
+  "abstract": "Bin picking is a challenging problem that involves using a robotic manipulator to remove, one-by-one, a set of objects randomly stacked in a container. In order to provide ground truth data for evaluating heuristic or machine learning perception systems, this paper proposes using simulation to create bin picking environments in which a procedural generation method builds entangled tubes that can have curvatures throughout their length. The output of the simulation is an annotated point cloud, generated by a virtual 3D depth camera, in which the tubes are assigned with unique colors. A general metric based on micro-recall is proposed to compare the accuracy of point cloud annotations with the ground truth. The synthetic data is representative of a high quality 3D scanner, given that the performance of a tube modeling system when given 640 simulated point clouds was similar to the results achieved with real sensor data. Therefore, simulation is a promising technique for the automated evaluation of solutions for bin picking tasks."
+ },
+ {
+  "id": "https://openalex.org/W2283507421",
+  "title": "Eye-in-hand vision-based robotic bin-picking with active laser projection",
+  "year": 2015,
+  "type": "article",
+  "venue": "The International Journal of Advanced Manufacturing Technology",
+  "all_venues": [
+   "The International Journal of Advanced Manufacturing Technology"
+  ],
+  "doi": "https://doi.org/10.1007/s00170-015-8120-0",
+  "cited": 37,
+  "abstract": ""
+ },
+ {
+  "id": "https://openalex.org/W4410628939",
+  "title": "Robotic manipulation via the assisted 3D point cloud of an object in the bin-picking application",
+  "year": 2025,
+  "type": "article",
+  "venue": "FME Transaction",
+  "all_venues": [
+   "DOAJ (DOAJ: Directory of Open Access Journals)",
+   "FME Transaction"
+  ],
+  "doi": "https://doi.org/10.5937/fme2502290p",
+  "cited": 2,
+  "abstract": "In the field of robot control, manipulation or object handling is one of the most critical tasks. The existing techniques reveal some challenges such as the unstructured nature of objects or their random orientations within cluttered environments. Our method has emerged as a promising solution, providing detailed spatial information that enhances object detection and pose estimation in this study. Initially, several mechanical computations are carried out to indicate the user-defined tool of robotic end-effector. Then, the image processing techniques, for instance HSV filter, are deployed to identify the center of target object. After that, the coordinates of an object can be obtained using the 3D point cloud data. This information is transmitted to our embedded computer via TCP/IP communication protocol. The outcome of the proposed approach is to properly enable the grasping operation without the human intervention. From these results, it can be seen obviously that our approach is feasible and can be applied in many industrial fields."
+ },
+ {
+  "id": "https://openalex.org/W3097884183",
+  "title": "Effective Bin Picking Approach by Combining Deep Learning and Point Cloud Processing Techniques",
+  "year": 2020,
+  "type": "conference-paper",
+  "venue": "Lecture notes in computer science",
+  "all_venues": [
+   "Lecture notes in computer science"
+  ],
+  "doi": "https://doi.org/10.1007/978-3-030-61705-9_44",
+  "cited": 4,
+  "abstract": ""
+ },
+ {
+  "id": "https://openalex.org/W4317426011",
+  "title": "Bin Picking for Ship-Building Logistics Using Perception and Grasping Systems",
+  "year": 2023,
+  "type": "article",
+  "venue": "Robotics",
+  "all_venues": [
+   "DOAJ (DOAJ: Directory of Open Access Journals)",
+   "Portuguese National Funding Agency for Science, Research and Technology (RCAAP Project by FCT)",
+   "Robotics",
+   "Zenodo (CERN European Organization for Nuclear Research)"
+  ],
+  "doi": "https://doi.org/10.3390/robotics12010015",
+  "cited": 20,
+  "abstract": "Bin picking is a challenging task involving many research domains within the perception and grasping fields, for which there are no perfect and reliable solutions available that are applicable to a wide range of unstructured and cluttered environments present in industrial factories and logistics centers. This paper contributes with research on the topic of object segmentation in cluttered scenarios, independent of previous object shape knowledge, for textured and textureless objects. In addition, it addresses the demand for extended datasets in deep learning tasks with realistic data. We propose a solution using a Mask R-CNN for 2D object segmentation, trained with real data acquired from a RGB-D sensor and synthetic data generated in Blender, combined with 3D point-cloud segmentation to extract a segmented point cloud belonging to a single object from the bin. Next, it is employed a re-configurable pipeline for 6-DoF object pose estimation, followed by a grasp planner to select a feasible grasp pose. The experimental results show that the object segmentation approach is efficient and accurate in cluttered scenarios with several occlusions. The neural network model was trained with both real and simulated data, enhancing the success rate from the previous classical segmentation, displaying an overall grasping success rate of 87.5%."
+ },
+ {
+  "id": "https://openalex.org/W4401416245",
+  "title": "Sim-to-real Object Pose Estimation for Random Bin Picking",
+  "year": 2024,
+  "type": "conference-paper",
+  "venue": "Proceedings - IEEE International Conference on Robotics and Automation/Proceedings",
+  "all_venues": [
+   "Proceedings - IEEE International Conference on Robotics and Automation/Proceedings"
+  ],
+  "doi": "https://doi.org/10.1109/icra57147.2024.10611240",
+  "cited": 5,
+  "abstract": "In industry, random bin picking is a complex and difficult task where instance segmentation and object pose estimation based on point clouds are key processes. Recently, learning-based segmentation and pose estimation methods for 3D point clouds have been proposed. However, many of them require supervised learning with datasets with annotations of objects. Since it is difficult to annotate all stacked instances in bin picking dataset, learning without real-world datasets has become a major interest. In this paper, we introduce an instance-level object pose estimation method for bin picking, which is trained using only simulated data and seamlessly applied to real-world scenarios without additional adaptation. To enable this, we introduce a method for generating a comprehensive synthetic dataset using a physics simulator, which incorporates 3D CAD models of objects and automatically generates annotations for both segmentation and pose estimation. Our experiments, conducted on synthetic datasets, highlight the competitive performance of our method in terms of recall and accuracy. Furthermore, we demonstrate the successful integration of our approach with real robot random bin picking, resulting in significantly improved picking success rates."
+ },
+ {
+  "id": "https://openalex.org/W3117571665",
+  "title": "Computer Vision for Industrial Robot in Planar Bin Picking Application",
+  "year": 2020,
+  "type": "article",
+  "venue": "Advances in Science Technology and Engineering Systems Journal",
+  "all_venues": [
+   "Advances in Science Technology and Engineering Systems Journal"
+  ],
+  "doi": "https://doi.org/10.25046/aj0506148",
+  "cited": 8,
+  "abstract": "This research presents an effectively autonomous method that can save time and increases productivity for an assembly line in industry by using a 6DOF manipulator and computer vision. The objects are flat, aluminum type and randomly stacked in a box. Firstly, 2D color image processing is performed to label the object, then using 3D pose estimating algorithm, the surface normal, angle and position of an object are calculated. To reduce the burden time of 3D pose estimation, a voxel grid filter is implemented to reduce the number of points for the 3D cloud of the objects. As known the 3D image object was obtained by camera in bin often involves both heavy noise and edge distortions, so to prepare for the assembly a manipulator will pick and place it at sub position then a 2D camera is used to estimate the pose of the object correctly. Through implement experiment, the system proved that it is stable and have good precision. Installing time and maintaining is fast and not complicated. It is applicable in production line where mass product is produced. It is also the good foundation for other deep researches."
+ },
+ {
+  "id": "https://openalex.org/W7167343381",
+  "title": "Efficient 3D Point Cloud Segmentation for Industrial Bin-Picking Using Hybrid Algorithms",
+  "year": 2026,
+  "type": "conference-paper",
+  "venue": "Smart innovation, systems and technologies",
+  "all_venues": [
+   "Smart innovation, systems and technologies"
+  ],
+  "doi": "https://doi.org/10.1007/978-3-032-22114-8_32",
+  "cited": 0,
+  "abstract": ""
+ },
+ {
+  "id": "https://openalex.org/W4409964083",
+  "title": "A Robust Pose Estimation Method for Robot Grasping in Bin\u2010Picking Scenarios Using Point Cloud",
+  "year": 2025,
+  "type": "article",
+  "venue": "Journal of Field Robotics",
+  "all_venues": [
+   "Journal of Field Robotics"
+  ],
+  "doi": "https://doi.org/10.1002/rob.22571",
+  "cited": 8,
+  "abstract": "Industrial robot grasping in bin\u2010picking scenarios is challenging. This is mainly due to the need for robots to extract individual parts and find suitable grasping poses accurately and efficiently. This paper addresses this challenge by focusing on the complex morphology of injection\u2010molded corner pieces and proposing a noise\u2010robust pose detection model (NRP\u2010Net) for suction\u2010based grasping. We introduce a directional encoding module to enhance the perception of local structures. We also present an instance segmentation method based on differential features, which we integrate with pose space and visibility attention mechanisms to improve the accuracy of pose estimation. To ensure the correctness of the suction area, we design a sealing detection algorithm suitable for cluttered scenes. Validation in practical scenarios shows an 87.4% success rate in grasping. This demonstrates the effectiveness of our method in bin\u2010picking scenarios and offers a viable solution for industrial robot grasping tasks."
+ },
+ {
+  "id": "https://openalex.org/W2804394435",
+  "title": "Experiments on learning-based industrial bin-picking with iterative visual recognition",
+  "year": 2018,
+  "type": "article",
+  "venue": "Industrial Robot the international journal of robotics research and application",
+  "all_venues": [
+   "Industrial Robot the international journal of robotics research and application",
+   "arXiv"
+  ],
+  "doi": "https://doi.org/10.1108/ir-01-2018-0013",
+  "cited": 12,
+  "abstract": "Purpose This paper aims to automate the picking task needed in robotic assembly. Parts supplied to an assembly process are usually randomly staked in a box. If randomized bin-picking is introduced to a production process, we do not need any part-feeding machines or human workers to once arrange the objects to be picked by a robot. The authors introduce a learning-based method for randomized bin-picking. Design/methodology/approach The authors combine the learning-based approach on randomized bin-picking (Harada et al., 2014b) with iterative visual recognition (Harada et al., 2016a) and show additional experimental results. For learning, we use random forest explicitly considering the contact between a finger and a neighboring object. The iterative visual recognition method iteratively captures point cloud to obtain more complete point cloud of piled object by using 3D depth sensor attached at the wrist. Findings Compared with the authors\u2019 previous research (Harada et al., 2014b) (Harada et al., 2016a), their new finding is as follows: by using random forest, the number of training data becomes extremely small. By adding penalty to occluded area, the learning-based method predicts the success after point cloud with less occluded area. We analyze the calculation time of the iterative visual recognition. We furthermore make clear the cases where a finger contacts neighboring objects. Originality/value The originality exists in the part where the authors combined the learning-based approach with the iterative visual recognition and supplied additional experimental results. After obtaining the complete point cloud of the piled object, prediction becomes effective."
+ },
+ {
+  "id": "https://openalex.org/W4401470448",
+  "title": "Recognition and pose estimation method for random bin picking considering incomplete point cloud scene",
+  "year": 2024,
+  "type": "article",
+  "venue": "Robotic Intelligence and Automation",
+  "all_venues": [
+   "Robotic Intelligence and Automation"
+  ],
+  "doi": "https://doi.org/10.1108/ria-07-2023-0089",
+  "cited": 6,
+  "abstract": "Purpose This paper aims to propose a stable and precise recognition and pose estimation method to deal with the difficulties that industrial parts often present, such as incomplete point cloud data due to surface reflections, lack of color texture features and limited availability of effective three-dimensional geometric information. These challenges lead to less-than-ideal performance of existing object recognition and pose estimation methods based on two-dimensional images or three-dimensional point cloud features. Design/methodology/approach In this paper, an image-guided depth map completion method is proposed to improve the algorithm's adaptability to noise and incomplete point cloud scenes. Furthermore, this paper also proposes a pose estimation method based on contour feature matching. Findings Through experimental testing on real-world and virtual scene dataset, it has been verified that the image-guided depth map completion method exhibits higher accuracy in estimating depth values for depth map hole pixels. The pose estimation method proposed in this paper was applied to conduct pose estimation experiments on various parts. The average recognition accuracy in real-world scenes was 88.17%, whereas in virtual scenes, the average recognition accuracy reached 95%. Originality/value The proposed recognition and pose estimation method can stably and precisely deal with the difficulties that industrial parts present and improve the algorithm's adaptability to noise and incomplete point cloud scenes."
+ },
+ {
+  "id": "https://openalex.org/W4405785377",
+  "title": "PS6D: Point Cloud Based Symmetry-Aware 6D Object Pose Estimation in Robot Bin-Picking",
+  "year": 2024,
+  "type": "conference-paper",
+  "venue": "IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS)",
+  "all_venues": [
+   "IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS)",
+   "arXiv"
+  ],
+  "doi": "https://doi.org/10.1109/iros58592.2024.10802046",
+  "cited": 14,
+  "abstract": "6D object pose estimation holds essential roles in various fields, particularly in the grasping of industrial workpieces. Given challenges like rust, high reflectivity, and absent textures, this paper introduces a point cloud based pose estimation framework (PS6D). PS6D centers on slender and multi-symmetric objects. It extracts multi-scale features through an attention-guided feature extraction module, designs a symmetry-aware rotation loss and a center distance sensitive translation loss to regress the pose of each point to the centroid of the instance, and then uses a two-stage clustering method to complete instance segmentation and pose estimation. Objects from the Sil\u00e9ane and IPA datasets and typical workpieces from industrial practice are used to generate data and evaluate the algorithm. In comparison to the state-of-the-art approach, PS6D demonstrates an 11.5% improvement in ${{\\text{F}}_{{1_{inst}}}}$ and a 14.8% improvement in Recall. The main part of PS6D has been deployed to the software of Mech-Mind, and achieves a 91.7% success rate in bin-picking experiments, marking its application in industrial pose estimation tasks."
+ },
+ {
+  "id": "https://openalex.org/W2071811916",
+  "title": "3D visual perception system for bin picking in automotive sub-assembly automation",
+  "year": 2012,
+  "type": "conference-paper",
+  "venue": "IEEE International Conference on Automation Science and Engineering (CASE)",
+  "all_venues": [
+   "IEEE International Conference on Automation Science and Engineering (CASE)"
+  ],
+  "doi": "https://doi.org/10.1109/coase.2012.6386359",
+  "cited": 24,
+  "abstract": "Industries are being swept up by the tide of market innovations originated from pervasive application of Robotics and Automation (RA). Given the critical role of RA in industry, it has become relevant for RA to have human-like decision making capabilities. Such enablers intrinsically require the use of flexible and robust 3D perception and control systems. In the process of automating complex automotive sub-assemblies, 3D vision-based recognition as well as grasping of complex objects is required not only for detection and categorization but also for pose estimation and robotic pick-and-place operations. In this paper, we propose a novel 3D visual perception system for sub-assembly automation based on a structured light 3D vision system. We use a novel geometric surface primitive patch segmentation approach based on Hough transforms to obtain accurate surface normal estimations from 3D point clouds for the identification of patch primitives. The most relevant primitives for our application include planar, cylindrical, conic and spherical surface patches. We extract primitive surface patches from automotive CAD models in DXF format. The models are then decomposed to simple entities such as planar polygons, vertexes and lines. Our resulting models based on the 3D point clouds are composed only by simple planes and cylinders. Our system takes advantage of the available CAD data for both object recognition and for pose estimation. Our experimental results demonstrate that we can achieve, in only a few seconds, a highly accurate pose and object class estimation."
+ },
+ {
+  "id": "https://openalex.org/W3126646116",
+  "title": "Fast and Robust Bin-picking System for Densely Piled Industrial Objects",
+  "year": 2020,
+  "type": "conference-paper",
+  "venue": "Chinese Automation Congress",
+  "all_venues": [
+   "Chinese Automation Congress",
+   "arXiv"
+  ],
+  "doi": "https://doi.org/10.1109/cac51589.2020.9327193",
+  "cited": 9,
+  "abstract": "Objects grasping, that is, bin-picking, is an area that almost all operating robots in the industry are ought to perform in. Although a lot of related approaches in this field have been proposed, due to the poor robustness or high resource consumption of many existing works, grasping densely piled objects still faces some huge challenges. In this work, we develop a bin-picking system for safely and adaptively grasping intensively piled objects. For the challenge of the occlusion scene, the system leverages Improved DBSCAN to first segment the point cloud of the objects, which is improved by the combination of region growing algorithm and Octree algorithm to accelerate calculation. After that, the system utilizes PCA and ICP algorithms for coarse and fine registration respectively. At the same time, we also developed the GRS, which evaluates the grasping risk through the possibility of collision and the stability of the object as well as the entire pile of objects. We also conduct actual experiments on the Anno robot, verifying the speed and robustness of the system."
+ },
+ {
+  "id": "https://openalex.org/W2590453059",
+  "title": "CAD-based Pose Estimation Design for Random Bin Picking using a RGB-D Camera",
+  "year": 2017,
+  "type": "article",
+  "venue": "Journal of Intelligent & Robotic Systems",
+  "all_venues": [
+   "Journal of Intelligent & Robotic Systems"
+  ],
+  "doi": "https://doi.org/10.1007/s10846-017-0501-1",
+  "cited": 53,
+  "abstract": ""
+ },
+ {
+  "id": "https://openalex.org/W4400727815",
+  "title": "Efficient 3D Object Recognition for Unadjusted Bin Picking Automation",
+  "year": 2024,
+  "type": "conference-paper",
+  "venue": "International Wireless Communications and Mobile Computing Conference (IWCMC)",
+  "all_venues": [
+   "International Wireless Communications and Mobile Computing Conference (IWCMC)"
+  ],
+  "doi": "https://doi.org/10.1109/iwcmc61514.2024.10592455",
+  "cited": 0,
+  "abstract": "In light of burgeoning technological progress and burgeoning labor deficits, the adoption of industrial robots has markedly intensified. These sophisticated automatons are pivotal in addressing the growing trend of high-mix, low-volume production, catering to the heterogeneous requisites of end-users. In this domain, it is imperative for industrial robots to facilitate automated bin picking, ensuring versatility and continuity in production workflows. Despite this, extant bin picking modalities fall short in discerning and orienting designated parts accurately. Our study introduces an avant-garde 3D object recognition framework, underpinned by deep learning algorithms, to streamline the bin picking process, obviating the necessity for human intervention. Moreover, while annotated data remains the cornerstone of deep learning paradigms, its procurement through conventional annotation is fraught with challenges. Addressing this bottleneck, we put forth a strategy that exploits training data autonomously generated within a simulation milieu, laying the groundwork for an object recognition model that eschews manual calibration. This model adeptly harnesses both bi-dimensional imagery and tri-dimensional point clouds to refine its recognition capabilities. Our empirical investigation, straddling simulated and authentic settings, substantiates the precision of our proposed methodology."
+ },
+ {
+  "id": "https://openalex.org/W7225123661",
+  "title": "WaveletkAN Pose Refinement for Robot Bin Picking Driven by Cluttered RGB-D Point Clouds",
+  "year": 2026,
+  "type": "article",
+  "venue": "Data Engineering and Applications",
+  "all_venues": [
+   "Data Engineering and Applications"
+  ],
+  "doi": "https://doi.org/10.64972/dea.2026.v5i3.4524d:41-53",
+  "cited": 0,
+  "abstract": "Grasping cluttered boxes is still limited by the gap between rough 6-degree-of-freedom perception and the millimeter-level alignment required for robot execution. WaveletkAN is a pose-refinement model based on RGB-D point clouds proposed in this paper to correct object pose hypotheses for dense bins with occlusion, specular depth noise, and self-similar industrial parts. The method represents each candidate as a local observed point set, a CAD-derived canonical set, and a compact bin-context tensor, then predicts a residual rigid motion via Kolmogorov-Arnold network layers parametrized by learnable wavelet atoms. A confidence-weighted correspondence field and a residual SE (3) update can be used with the traditional proposal generator and grasp planner. WaveletkAN reduced the median translation error from 7.8 mm to 2.9 mm and the median rotation error from 5.6 degrees to 1.9 degrees after refinement in a simulated-real mixed benchmark with 18 object categories and 42,600 evaluated hypotheses. The successful pick rate in dense clutter rose to 93.1 per cent, and the mean refinement latency of the industrial GPU was still 11.6 ms. Ablation experiments showed that removing the wavelet basis increased ADD-S by 31.7%, and omitting context gating reduced top-1 executable pose recall by 6.8 per cent. Based on the above experiments, multi-scale functional parameterization can achieve robust and deployable pose correction for RGB-D robotic bin-picking systems."
+ },
+ {
+  "id": "https://openalex.org/W2968635090",
+  "title": "Bin-Picking for Planar Objects Based on a Deep Learning Network: A Case Study of USB Packs",
+  "year": 2019,
+  "type": "article",
+  "venue": "Sensors",
+  "all_venues": [
+   "DOAJ (DOAJ: Directory of Open Access Journals)",
+   "PubMed",
+   "PubMed Central",
+   "Sensors"
+  ],
+  "doi": "https://doi.org/10.3390/s19163602",
+  "cited": 55,
+  "abstract": "Random bin-picking is a prominent, useful, and challenging industrial robotics application. However, many industrial and real-world objects are planar and have oriented surface points that are not sufficiently compact and discriminative for those methods using geometry information, especially depth discontinuities. This study solves the above-mentioned problems by proposing a novel and robust solution for random bin-picking for planar objects in a cluttered environment. Different from other research that has mainly focused on 3D information, this study first applies an instance segmentation-based deep learning approach using 2D image data for classifying and localizing the target object while generating a mask for each instance. The presented approach, moreover, serves as a pioneering method to extract 3D point cloud data based on 2D pixel values for building the appropriate coordinate system on the planar object plane. The experimental results showed that the proposed method reached an accuracy rate of 100% for classifying two-sided objects in the unseen dataset, and 3D appropriate pose prediction was highly effective, with average translation and rotation errors less than 0.23 cm and 2.26\u00b0, respectively. Finally, the system success rate for picking up objects was over 99% at an average processing time of 0.9 s per step, fast enough for continuous robotic operation without interruption. This showed a promising higher successful pickup rate compared to previous approaches to random bin-picking problems. Successful implementation of the proposed approach for USB packs provides a solid basis for other planar objects in a cluttered environment. With remarkable precision and efficiency, this study shows significant commercialization potential."
+ },
+ {
+  "id": "https://openalex.org/W7203822788",
+  "title": "WaveletkAN Pose Refinement for Robot Bin Picking Driven by Cluttered RGB-D Point Clouds",
+  "year": 2026,
+  "type": "article",
+  "venue": "Journal of Applied Automation Technologies",
+  "all_venues": [
+   "Journal of Applied Automation Technologies"
+  ],
+  "doi": "https://doi.org/10.64972/jaat.2026v4.391p36e:484-496",
+  "cited": 0,
+  "abstract": "Grasping cluttered boxes is still limited by the gap between rough 6-degree-of-freedom perception and the millimeter-level alignment required for robot execution. WaveletkAN is a pose-refinement model based on RGB-D point clouds proposed in this paper to correct object pose hypotheses for dense bins with occlusion, specular depth noise, and self-similar industrial parts. The method represents each candidate as a local observed point set, a CAD-derived canonical set, and a compact bin-context tensor, then predicts a residual rigid motion via Kolmogorov-Arnold network layers parametrized by learnable wavelet atoms. A confidence-weighted correspondence field and a residual SE (3) update can be used with the traditional proposal generator and grasp planner. WaveletkAN reduced the median translation error from 7.8 mm to 2.9 mm and the median rotation error from 5.6 degrees to 1.9 degrees after refinement in a simulated-real mixed benchmark with 18 object categories and 42,600 evaluated hypotheses. The successful pick rate in dense clutter rose to 93.1 %, and the mean refinement latency of the industrial GPU was still 11.6 ms. Ablation experiments showed that removing the wavelet basis increased ADD-S by 31.7%, and omitting context gating reduced top-1 executable pose recall by 6.8 %. Based on the above experiments, multi-scale functional parameterization can achieve robust and deployable pose correction for RGB-D robotic bin-picking systems."
+ },
+ {
+  "id": "https://openalex.org/W4396523660",
+  "title": "Robotic Bin-Picking System Based on Voice Recognition, Deep Learning, and Point Cloud Processing",
+  "year": 2024,
+  "type": "conference-paper",
+  "venue": "Lecture notes in mechanical engineering",
+  "all_venues": [
+   "Lecture notes in mechanical engineering"
+  ],
+  "doi": "https://doi.org/10.1007/978-3-031-57460-3_38",
+  "cited": 0,
+  "abstract": ""
+ },
+ {
+  "id": "https://openalex.org/W3134345330",
+  "title": "Deep Learning Based 6D Pose Estimation for Bin-Picking Using 3D Point Clouds",
+  "year": 2021,
+  "type": "article",
+  "venue": "World Academy of Science, Engineering and Technology, International Journal of Computer and Information Engineering",
+  "all_venues": [
+   "World Academy of Science, Engineering and Technology, International Journal of Computer and Information Engineering"
+  ],
+  "doi": null,
+  "cited": 0,
+  "abstract": ""
+ },
+ {
+  "id": "https://openalex.org/W2887931612",
+  "title": "Simulation of Industrial Bin Picking: An Application of Laser Range Finder Simulation",
+  "year": 2018,
+  "type": "conference-paper",
+  "venue": "IEEE International Conference on Computational Intelligence and Virtual Environments for Measurement Systems and Applications (CIVEMSA)",
+  "all_venues": [
+   "IEEE International Conference on Computational Intelligence and Virtual Environments for Measurement Systems and Applications (CIVEMSA)"
+  ],
+  "doi": "https://doi.org/10.1109/civemsa.2018.8439959",
+  "cited": 6,
+  "abstract": "In bin picking, robots manipulate randomized objects placed in a bin. For that, the objects have to be located before picking. The procedure of localization relies heavily on data from visual sensors, i.e., laser range finders. Development and testing of robot cells with optical localization is time-consuming because realistic sensor data is hardly available. This paper addresses this problem by presenting a framework for simulating robotic bin picking cells. The framework includes a representation of a virtual sensor model for laser range finders, which considers different sources of noise. Well-known ray tracing methods are used to generate synthetic three-dimensional point clouds representing the virtual scene realistically by applying an additive Gaussian Error model. Encouraging results for the simulation of bins filled with gear shafts are presented."
+ },
+ {
+  "id": "https://openalex.org/W4385580947",
+  "title": "Autonomous Robotic Bin Picking Platform Generated From Human Demonstration and YOLOv5",
+  "year": 2023,
+  "type": "article",
+  "venue": "Journal of Manufacturing Science and Engineering",
+  "all_venues": [
+   "Journal of Manufacturing Science and Engineering"
+  ],
+  "doi": "https://doi.org/10.1115/1.4063107",
+  "cited": 13,
+  "abstract": "Vision-based robots have been utilized for pick-and-place operations by their ability to find object poses. As they progress into handling a variety of objects with cluttered state, more flexible and lightweight operations have been presented. In this paper, an autonomous robotic bin-picking platform is proposed. It combines human demonstration with a collaborative robot for the flexibility of the objects and YOLOv5 neural network model for faster object localization without prior computer-aided design models or dataset in the training. After a simple human demonstration of which target object to pick and place, the raw color and depth images were refined, and the one on top of the bin was utilized to create synthetic images and annotations for the YOLOv5 model. To pick up the target object, the point cloud was lifted using the depth data corresponding to the result of the trained YOLOv5 model, and the object pose was estimated by matching them with Iterative Closest Points (ICP) algorithm. After picking up the target object, the robot placed it where the user defined it in the previous human demonstration stage. From the result of experiments with four types of objects and four human demonstrations, it took a total of 0.5 s to recognize the target object and estimate the object pose. The success rate of object detection was 95.6%, and the pick-and-place motion of all the found objects was successful."
+ },
+ {
+  "id": "https://openalex.org/W4409098210",
+  "title": "Complex Scene Random Bin Picking Algorithm Based on YOLOv8-TripletAttention",
+  "year": 2024,
+  "type": "conference-paper",
+  "venue": "IEEE International Conference on Computer and Communications (ICCC)",
+  "all_venues": [
+   "IEEE International Conference on Computer and Communications (ICCC)"
+  ],
+  "doi": "https://doi.org/10.1109/iccc62609.2024.10942109",
+  "cited": 2,
+  "abstract": "In the fields of robotic operations and automated manufacturing, random bin picking is a challenging and crucial task. This paper proposes a method for workpiece pose estimation based on the combination of YOLOv8 and the Triplet Attention module, designed for random bin picking in complex scenarios. The method utilizes an RGB-D camera to capture color and depth images of the workpiece. By introducing the efficient and lightweight Triplet Attention module, the model achieves a significant improvement in detection and segmentation accuracy without compromising the running speed. Specifically, the Triplet Attention module enhances the spatial attention mechanism by employing three-way rotational convolutions, leading to notable improvements in detection and segmentation precision. The segmented mask is applied to the depth image to extract the corresponding point cloud data, and a six-degree-of-freedom pose estimation is performed using the Normal Distributions Transform (NDT) algorithm, which excels in the presence of noise and partial occlusions. Experimental results show that, compared to the original YOLOv8 model, the model with the Triplet Attention module demonstrates improvements in segmentation precision and recognition accuracy. This method exhibits high accuracy and robustness in workpiece recognition and pose estimation, making it suitable for real-time industrial applications."
+ },
+ {
+  "id": "https://openalex.org/W3014137162",
+  "title": "2D Orientation and Grasp Point Computation for Bin Picking in Overhaul Processes",
+  "year": 2020,
+  "type": "conference-paper",
+  "venue": "International Conference on Pattern Recognition Applications and Methods",
+  "all_venues": [
+   "International Conference on Pattern Recognition Applications and Methods"
+  ],
+  "doi": "https://doi.org/10.5220/0008970604930500",
+  "cited": 3,
+  "abstract": "During industrial overhauling processes, several small parts and fasteners must be sorted and packed into different containers for reuse. Most industrial bin picking solutions use either a CAD model of the objects for comparison with the obtained 3D point clouds or complementary approaches, such as stereo cameras and laser sensors. However, obtaining CAD models may be infeasible for all types of small parts. In addition, industrial small parts have characteristics (e.g., light reflections in ambient light) that make the picking task even more challenging even when using laser and stereo cameras. In this paper, we propose an approach that solves these problems by automatically segmenting small parts and classifying their orientation and obtaining a grasp point using 2D images. The proposed approach obtained segmentation accuracy of 80% by applying a Mask R-CNN model trained on 10 annotated images. Moreover, it computes the orientation and grasp point of the pickable objects using Mask R-CNN or a combination of PCA and Image Moment. The proposed approach is a first step towards an automated bin picking system in overhaul processes that reduces costs and time by segmenting pickable small parts to be picked by a robot."
+ },
+ {
+  "id": "https://openalex.org/W4416749184",
+  "title": "Collision-Free Trajectory Planning in Cluttered Environments for Efficient Bin Picking",
+  "year": 2025,
+  "type": "conference-paper",
+  "venue": "IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS)",
+  "all_venues": [
+   "IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS)"
+  ],
+  "doi": "https://doi.org/10.1109/iros60139.2025.11247342",
+  "cited": 1,
+  "abstract": "In cluttered, reconfigurable environments with varied objects, materials, and sizes\u2014where obstacles can be added, removed, or moved\u2014planning robot arm actions between grasps is a key challenge for traditional bin picking. We propose a trajectory planner that quickly determines how to grasp and precisely assemble customized products in reconfigurable environment. Inspired by voting and global registration methods, our strategy reduces false positives and enhances object identification accuracy, even with vastly different point cloud scales. We present an image processing technique combining best-fit and iterative closest point methods to improve system robustness, adaptability, and stability for objects of varying shapes, sizes, and materials, achieving millimeter-level 3D localization with millions of scene points. An enhanced tree method manages uneven 3D space distribution, enabling fast collision-free planning. A space configuration algorithm minimizes computational load, supporting complex tasks like liquid handling. After digital twin verification of collision-free paths, the robotic arm executes assembly tasks. This approach is validated through Lego assembly and other industrial use cases."
+ },
+ {
+  "id": "https://openalex.org/W2903325937",
+  "title": "Fast and Robust Pose Estimation Algorithm for Bin Picking Using Point Pair Feature",
+  "year": 2018,
+  "type": "conference-paper",
+  "venue": "Proceedings - International Conference on Pattern Recognition/Proceedings/International Conference on Pattern Recognition",
+  "all_venues": [
+   "Proceedings - International Conference on Pattern Recognition/Proceedings/International Conference on Pattern Recognition"
+  ],
+  "doi": "https://doi.org/10.1109/icpr.2018.8545432",
+  "cited": 18,
+  "abstract": "Bin picking refers to picking up the objects randomly piled in the container (bin) and robotic bin picking is always used to improve the industrial production efficiency. A pose estimation algorithm is necessary to tell the poses of the objects to the robot. This paper proposes a pose estimation algorithm for bin picking using 3D point cloud data. Point Pair Feature algorithm is performed in a fast way to propose possible poses and the poses are verified by a voxel-based verification method. Iterative Closest Point is used to refine the result poses. Our algorithm is proved to be more accurate and faster than Curve Set Feature algorithm and Point Pair Feature algorithm, robust to occlusion and able to detect multiple poses in one scene."
+ },
+ {
+  "id": "https://openalex.org/W3103544346",
+  "title": "Semantic part segmentation method based 3D object pose estimation with RGB-D images for bin-picking",
+  "year": 2020,
+  "type": "article",
+  "venue": "Robotics and Computer-Integrated Manufacturing",
+  "all_venues": [
+   "Robotics and Computer-Integrated Manufacturing"
+  ],
+  "doi": "https://doi.org/10.1016/j.rcim.2020.102086",
+  "cited": 75,
+  "abstract": "3D object pose estimation for grasping and manipulation is a crucial task in robotic and industrial applications. Robustness and efficiency for robotic manipulation are desirable properties that are still very challenging in complex and cluttered scenes, because 3D objects have different appearances, illumination and occlusion when seen from different viewpoints. This article proposes a Semantic Point Pair Feature (PPF) method for 3D object pose estimation, which combines the semantic image segmentation using deep learning with the voting-based 3D object pose estimation. The Part Mask RCNN ispresented to obtain the semantic object-part segmentation related to the point cloud of object, which is combined with the PPF method for 3D object pose estimation. In order to reduce the cost of collecting datasets in cluttered scenes, a physically-simulated environment is constructed to generate labeled synthetic semantic datasets. Finally, two robotic bin-picking experiments are demonstrated and the Part Mask RCNN for scene segmentation is evaluated through the constructed 3D object datasets. The experimental results show that the proposed Semantic PPF methodimproves the robustness and efficiency of 3D object pose estimation in cluttered scenes with partial occlusions."
+ },
+ {
+  "id": "https://openalex.org/W4387431644",
+  "title": "AttentionVote: A coarse-to-fine voting network of anchor-free 6D pose estimation on point cloud for robotic bin-picking application",
+  "year": 2023,
+  "type": "article",
+  "venue": "Robotics and Computer-Integrated Manufacturing",
+  "all_venues": [
+   "Robotics and Computer-Integrated Manufacturing"
+  ],
+  "doi": "https://doi.org/10.1016/j.rcim.2023.102671",
+  "cited": 27,
+  "abstract": ""
+ },
+ {
+  "id": "https://openalex.org/W3125305403",
+  "title": "Affordance-Based Grasping Point Detection Using Graph Convolutional Networks for Industrial Bin-Picking Applications",
+  "year": 2021,
+  "type": "article",
+  "venue": "Sensors",
+  "all_venues": [
+   "Communities in ADDI (University of the Basque Country)",
+   "DOAJ (DOAJ: Directory of Open Access Journals)",
+   "Europe PMC (PubMed Central)",
+   "PubMed",
+   "PubMed Central",
+   "Sensors"
+  ],
+  "doi": "https://doi.org/10.3390/s21030816",
+  "cited": 42,
+  "abstract": "Grasping point detection has traditionally been a core robotic and computer vision problem. In recent years, deep learning based methods have been widely used to predict grasping points, and have shown strong generalization capabilities under uncertainty. Particularly, approaches that aim at predicting object affordances without relying on the object identity, have obtained promising results in random bin-picking applications. However, most of them rely on RGB/RGB-D images, and it is not clear up to what extent 3D spatial information is used. Graph Convolutional Networks (GCNs) have been successfully used for object classification and scene segmentation in point clouds, and also to predict grasping points in simple laboratory experimentation. In the present proposal, we adapted the Deep Graph Convolutional Network model with the intuition that learning from n-dimensional point clouds would lead to a performance boost to predict object affordances. To the best of our knowledge, this is the first time that GCNs are applied to predict affordances for suction and gripper end effectors in an industrial bin-picking environment. Additionally, we designed a bin-picking oriented data preprocessing pipeline which contributes to ease the learning process and to create a flexible solution for any bin-picking application. To train our models, we created a highly accurate RGB-D/3D dataset which is openly available on demand. Finally, we benchmarked our method against a 2D Fully Convolutional Network based method, improving the top-1 precision score by 1.8% and 1.7% for suction and gripper respectively."
+ },
+ {
+  "id": "https://openalex.org/W4389118702",
+  "title": "C-LFNet: Central-Local Feature 3D point cloud instance segmentation Network for robot bin-picking",
+  "year": 2023,
+  "type": "article",
+  "venue": "Measurement",
+  "all_venues": [
+   "Measurement",
+   "SSRN Electronic Journal"
+  ],
+  "doi": "https://doi.org/10.1016/j.measurement.2023.113916",
+  "cited": 5,
+  "abstract": ""
+ },
+ {
+  "id": "https://openalex.org/W3086967011",
+  "title": "A CAD-Free Random Bin Picking System for Fast Changeover on Multiple Objects",
+  "year": 2020,
+  "type": "conference-paper",
+  "venue": "ASME Conference on Information Storage and Processing Systems (ISPS)",
+  "all_venues": [
+   "ASME Conference on Information Storage and Processing Systems (ISPS)"
+  ],
+  "doi": "https://doi.org/10.1115/isps2020-1911",
+  "cited": 3,
+  "abstract": "Random bin picking (RBP) has been a popular research topic due to the demand of industry 4.0, techniques like object detection, picking strategies and robot motion planning are more and more important. Much of the existing research uses the CAD model of the workpiece as the database. However, building CAD models is time-consuming and not all objects have CAD models. In this paper, a CAD-free random bin picking system is proposed to pick miscellaneous objects. By using Mask-RCNN instance segmentation, the object\u2019s category and pickable area can be determined within a 2D image captured from RGB-D camera. Then, the pixels of pickable area can be converted into point clouds for picking tasks with the depth data of RGB-D camera. Compared with traditional RBP systems, a system with the Mask-RCNN doesn\u2019t need to create CAD models, and it only requires fewer images of stacked objects (less than 50) and heuristic picking points labelling as the training data. Thus, the RBP systems which proposed in this paper can lowers the barriers to introduce the random bin picking system into factories. Through this scheme, a fast changeover for different objects could be made within 10 hours. The experiment results show that this system could pick two different objects with high success rate and acceptable cycle time. This system provides a useful and efficient solution for the industrial automation implementations that require bin picking."
+ },
+ {
+  "id": "https://openalex.org/W4290017975",
+  "title": "Pose prediction of textureless objects for robot bin picking with deep learning approach",
+  "year": 2022,
+  "type": "article",
+  "venue": "Proceedings of the Institution of Mechanical Engineers, Part C: Journal of Mechanical Engineering Science",
+  "all_venues": [
+   "Proceedings of the Institution of Mechanical Engineers, Part C: Journal of Mechanical Engineering Science"
+  ],
+  "doi": "https://doi.org/10.1177/09544062221113262",
+  "cited": 4,
+  "abstract": "Six dimensional pose prediction of objects for robotic manipulation has received much attention in industrial applications. Despite considerable research on improving the performance of pose estimation, the problem remains challenging for industrial objects because of their textureless and mostly homogeneous properties in the presence of clutter and occlusion. This article proposes deep learning-based pose estimation by jointly detecting, segmenting and pose predicting. The binary classification branch as an attention module is suggested to improve the accuracy of instance segmentation. Using the instance information, the initial pose estimation network is designed by fusing the depth information into the grayscale image to strengthen the geometric features. Then, to obtain a highly accurate pose, an iterative network is constructed with point clouds as inputs to refine the initial pose. The networks are implemented to predict the pose of textureless object on the synthetic and real scenes. Experimental results indicate the pose estimation method is efficient and robust to pose prediction of textureless objects in cluttered and occluded scenes."
+ },
+ {
+  "id": "https://openalex.org/W3004356397",
+  "title": "PPR-Net:Point-wise Pose Regression Network for Instance Segmentation and 6D Pose Estimation in Bin-picking Scenarios",
+  "year": 2019,
+  "type": "conference-paper",
+  "venue": "IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS)",
+  "all_venues": [
+   "IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS)"
+  ],
+  "doi": "https://doi.org/10.1109/iros40897.2019.8967895",
+  "cited": 88,
+  "abstract": "Accurate object 6D pose estimation is a core task for robot bin-picking applications, especially when objects are randomly stacked with heavy occlusion. To address this problem, this paper proposes a simple but novel Point-wise Pose Regression Network (PPR-Net). For each point in the point cloud, the network regresses a 6D pose of the object instance that the point belongs to. We argue that the regressed poses of points from the same object instance should be located closely in pose space. Thus, these points can be clustered into different instances and their corresponding objects' 6D poses can be estimated simultaneously. In our experiments, PPR-Net outperforms the state-of-the-art approach by 15% - 41% in average precision when evaluated on the benchmark Sil\u00e9ane dataset. In addition, it also works well in real world robot bin-picking tasks."
+ },
+ {
+  "id": "https://openalex.org/W2247582247",
+  "title": "Point Cloud Based Bin Picking: Object Recognition and Pose Estimation Using Region Growing Segmentation Algorithm",
+  "year": 2015,
+  "type": "article",
+  "venue": "Applied Mechanics and Materials",
+  "all_venues": [
+   "Applied Mechanics and Materials"
+  ],
+  "doi": "https://doi.org/10.4028/www.scientific.net/amm.791.189",
+  "cited": 3,
+  "abstract": "Presented paper describes experimental bin picking using Kinect sensor, region-growing algorithm, latest ROS-Industrial drivers and dual arm manipulator Motoman SDA10f.As well known if manipulation with objects of regular shapes by suction cup is required, it is sufficient to estimate only 5DoF for successful pick. In such a case simpler region growing algorithm may be used instead of complicated 3D object recognition and pose estimation techniques, resulting in shorter processing time and decrease of computational load. Experimental setup for such a scenario, manipulated objects and results using region growing segmentation algorithm are explained in detail. Video and link to open-source code of described application are provided as well."
+ },
+ {
+  "id": "https://openalex.org/W2905318407",
+  "title": "Scattered Parts for Robot Bin-Picking Based on the Universal V-REP Platform",
+  "year": 2018,
+  "type": "conference-paper",
+  "venue": "Lecture notes in electrical engineering",
+  "all_venues": [
+   "Lecture notes in electrical engineering"
+  ],
+  "doi": "https://doi.org/10.1007/978-981-13-2375-1_22",
+  "cited": 1,
+  "abstract": ""
+ },
+ {
+  "id": "https://openalex.org/W2210838083",
+  "title": "CAD-based pose estimation for random bin-picking of multiple objects using a RGB-D camera",
+  "year": 2015,
+  "type": "conference-paper",
+  "venue": "International Conference on Control, Automation and Systems (ICCAS)",
+  "all_venues": [
+   "International Conference on Control, Automation and Systems (ICCAS)"
+  ],
+  "doi": "https://doi.org/10.1109/iccas.2015.7364621",
+  "cited": 36,
+  "abstract": "In this paper, we propose a CAD-based 6-DOF pose estimation design for random bin-picking of multiple different objects using a Kinect RGB-D sensor. 3D CAD models of objects are constructed via a virtual camera, which generates a point cloud database for object recognition and pose estimation. A voxel grid filter is suggested to reduce the number of 3D point cloud of objects for reducing computing time of pose estimation. A voting-scheme method was adopted for the 6-DOF pose estimation a swell as object recognition of different type objects in the bin. Furthermore, an outlier filter is designed to filter out bad matching poses and occluded ones, so that the robot arm always picks up the upper object in the bin to increase pick up success rate. A series of experiments on a Kuka 6-axis robot revels that the proposed system works satisfactorily to pick up all random objects in the bin. The average recognition rate of three different type objects is 93.9% and the pickup success rate is 89.7%."
+ },
+ {
+  "id": "https://openalex.org/W2970447251",
+  "title": "3D object recognition and pose estimation for random bin-picking using Partition Viewpoint Feature Histograms",
+  "year": 2019,
+  "type": "article",
+  "venue": "Pattern Recognition Letters",
+  "all_venues": [
+   "Pattern Recognition Letters"
+  ],
+  "doi": "https://doi.org/10.1016/j.patrec.2019.08.016",
+  "cited": 35,
+  "abstract": ""
+ },
+ {
+  "id": "https://openalex.org/W2888526011",
+  "title": "Point Pair Feature-Based Pose Estimation with Multiple Edge Appearance Models (PPF-MEAM) for Robotic Bin Picking",
+  "year": 2018,
+  "type": "article",
+  "venue": "Sensors",
+  "all_venues": [
+   "DOAJ (DOAJ: Directory of Open Access Journals)",
+   "Europe PMC (PubMed Central)",
+   "PubMed",
+   "PubMed Central",
+   "Sensors"
+  ],
+  "doi": "https://doi.org/10.3390/s18082719",
+  "cited": 71,
+  "abstract": "Automation of the bin picking task with robots entails the key step of pose estimation, which identifies and locates objects so that the robot can pick and manipulate the object in an accurate and reliable way. This paper proposes a novel point pair feature-based descriptor named Boundary-to-Boundary-using-Tangent-Line (B2B-TL) to estimate the pose of industrial parts including some parts whose point clouds lack key details, for example, the point cloud of the ridges of a part. The proposed descriptor utilizes the 3D point cloud data and 2D image data of the scene simultaneously, and the 2D image data could compensate the missing key details of the point cloud. Based on the descriptor B2B-TL, Multiple Edge Appearance Models (MEAM), a method using multiple models to describe the target object, is proposed to increase the recognition rate and reduce the computation time. A novel pipeline of an online computation process is presented to take advantage of B2B-TL and MEAM. Our algorithm is evaluated against synthetic and real scenes and implemented in a bin picking system. The experimental results show that our method is sufficiently accurate for a robot to grasp industrial parts and is fast enough to be used in a real factory environment."
+ },
+ {
+  "id": "https://openalex.org/W7128430002",
+  "title": "High-Precision Multi-Instance Registration for Stacked Objects in Bin-Picking Scenes",
+  "year": 2026,
+  "type": "article",
+  "venue": "IEEE Transactions on Circuits and Systems for Video Technology",
+  "all_venues": [
+   "IEEE Transactions on Circuits and Systems for Video Technology"
+  ],
+  "doi": "https://doi.org/10.1109/tcsvt.2026.3662392",
+  "cited": 1,
+  "abstract": "In industrial bin-picking, robotic systems must estimate the poses of multiple object instances, where accurate pose estimation is essential for reliable downstream manipulation and grasping. Most existing multi-instance registration methods primarily establish point correspondences based on local features to alleviate the challenges posed by occlusion and clutter. However, local features are easily disturbed by neighboring instances and lack global context, leading to unreliable correspondences and degraded registration accuracy. In addition, the absence of rotational invariance further reduces correspondence accuracy in scenes with stacked instances and highly varying object orientations. To address these challenges, we present a one-stage multi-instance point cloud registration framework for stacked-object scenes. Our framework incorporates a rotation-invariant operator to enhance the robustness of feature representations under arbitrary orientations. Then, we propose a Center-Aware Res-Masked Transformer module, which incorporates an object center embedding to enrich global instance-level context and a center-aware residual mask prediction module to balance weight distribution across objects of varying sizes during training. Extensive experiments on the challenging ROBI dataset demonstrate that our method outperforms the competitive baseline MIRETR by more than 10% in mean precision, highlighting its effectiveness in complex bin-picking scenes. Furthermore, evaluations on the unstacked Scan2CAD dataset confirm the generalizability of the proposed framework across different application scenarios."
+ },
+ {
+  "id": "https://openalex.org/W4387464335",
+  "title": "Realtime 3D Reconstruction at Scale and Object Pose Estimation for Bin Picking System",
+  "year": 2023,
+  "type": "conference-paper",
+  "venue": "Lecture notes in computer science",
+  "all_venues": [
+   "Lecture notes in computer science"
+  ],
+  "doi": "https://doi.org/10.1007/978-981-99-6486-4_2",
+  "cited": 0,
+  "abstract": ""
+ },
+ {
+  "id": "https://openalex.org/W4310874879",
+  "title": "Structured-Light-Based 3D Scanning System for Industrial Manipulator in Bin Picking Application",
+  "year": 2022,
+  "type": "conference-paper",
+  "venue": "Australian & New Zealand Control Conference (ANZCC)",
+  "all_venues": [
+   "Australian & New Zealand Control Conference (ANZCC)"
+  ],
+  "doi": "https://doi.org/10.1109/anzcc56036.2022.9966979",
+  "cited": 7,
+  "abstract": "This paper developed an industrial manipulator integrated with a structured-light-based 3D scanning system using Gray code and phase-shifting patterns, implementing the bin-picking problem. The procedure of the vision-based robotic system developed in this paper is described as follows: First, the object is reconstructed in point cloud format by projecting a series of Gray code patterns followed by four-phase shift patterns. Point clouds of the object from different views are filtered and concatenated to obtain the full cloud. The full clouds, altogether with partial clouds, then are fed to PointNet neural network as a training dataset, whose estimated grasping pose can be used to pick up the objects from a bin. By using the estimated grasping pose, the robotic arm can reach the desired position and pick the object. Experimental results indicate that the developed vision-based system can reconstruct objects and grasp different-sized objects in the bin."
+ },
+ {
+  "id": "https://openalex.org/W7202285910",
+  "title": "Diffusion-Driven Point Cloud Adaption for Depth-Only 6D Pose Estimation in Cluttered Robotics Bin-Picking",
+  "year": 2026,
+  "type": "conference-paper",
+  "venue": "International Conference on Electrical, Computer and Energy Technologies (ICECET)",
+  "all_venues": [
+   "International Conference on Electrical, Computer and Energy Technologies (ICECET)"
+  ],
+  "doi": "https://doi.org/10.1109/icecet65726.2026.11632335",
+  "cited": 0,
+  "abstract": "D pose estimation in densely-packed, industrial environments remains a challenging perception problem due to severe occlusions, sensor noise, and the fragmentary nature of reconstructed 3D observations. To this end, we present a generative module for holistic, depth-only 6D pose estimation in cluttered bin-picking that integrates a conditioned Denoising Diffusion Probabilistic Model (DDPM) as a learned data-centric inference adaptor for point cloud segments. Building on a holistic staged-heatmap fusion backbone that produces focused, memoryefficient point cloud fragments around candidate objects, we show that sharpening and completing these fragments with a diffusion-based point cloud autoencoder substantially improves downstream per-point voting pose estimation. Our method integrates a velocity-targeted DDPM, implemented via a Point Transformer V3 (PTv3) backbone, to reconstruct sharper and more complete object-level geometry from imperfect scene fragments. The denoiser is trained to explicitly align geometric completion with the 6D pose objective. At inference we apply a lightweight sampling schedule to produce a single sharpened segment per object candidate, preserving time-efficiency for robotics bin-picking. With pilot experiments on the IPD dataset, we demonstrate that diffusion-based completion reduces pose error and increases robustness to occlusion, sensor noise, and severe fragmentation, while retaining the holistic advantages of scene-level reasoning. We argue that diffusion models are a promising direction for scene denoising and completion in 6D pose estimation and provide a practical integration strategy for robotic perception systems."
+ },
+ {
+  "id": "https://openalex.org/W4206543510",
+  "title": "Bin-picking for objects have high possibility of entanglement and constructed of different materials",
+  "year": 2021,
+  "type": "conference-paper",
+  "venue": "The Proceedings of JSME annual Conference on Robotics and Mechatronics (Robomec)",
+  "all_venues": [
+   "The Proceedings of JSME annual Conference on Robotics and Mechatronics (Robomec)"
+  ],
+  "doi": "https://doi.org/10.1299/jsmermd.2021.1p1-j08",
+  "cited": 0,
+  "abstract": "When we pick up one object in bulk, there is a possibility that tangles occur due to the shape of the object. In this research, we propose a method to select an object that has no or few possibilities of tangle and grasp it. We consider the case of multiple objects composed of a single material. In this study, we segment the hyperspectral images, convert them into fine lines and point clouds, and interpolate the 3D information. Based on these information, the GLI is used to quantitatively understand the entanglement of each object and the grasp position is determined using the Graspability. By applying this method, we confirmed that the robot can grasp one object in bulk which is difficult to be recognized by the conventional camera without tangling."
+ },
+ {
+  "id": "https://openalex.org/W4313492239",
+  "title": "A concept to solve Bin Picking problem in the robotics based on CAD Model and Measurement data",
+  "year": 2022,
+  "type": "conference-paper",
+  "venue": "International Conference on Systems and Control (ICSC)",
+  "all_venues": [
+   "International Conference on Systems and Control (ICSC)"
+  ],
+  "doi": "https://doi.org/10.1109/icsc57768.2022.9993919",
+  "cited": 6,
+  "abstract": "Bin picking is one of the core tasks in robotics. In terms of automating industrial processes, bin-picking shows to be a fundamental step. Although highly researched, it is still a challenging task as it combines 3D object recognition and pose estimation, handling and path planning. This paper focuses on recognition and pose estimation. Here a concept for picking Lego blocks laying randomly in a bin using CAD models of objects to be handles and 3D point cloud is presented. The approach relies on aligning the point cloud captured by a Cognex camera with the CAD models, then uses a best-fit method to determine the gripping position and orientation of the object. The concept has been validated in an experimental setup and compared to a state-of-the-art tool. Results demonstrate the efficiency and robustness of the proposed approach."
+ },
+ {
+  "id": "https://openalex.org/W1541819259",
+  "title": "Development of a structured-light sensor based bin-picking system using ICP algorithm",
+  "year": 2010,
+  "type": "conference-paper",
+  "venue": "International Conference on Control, Automation and Systems (ICCAS)",
+  "all_venues": [
+   "International Conference on Control, Automation and Systems (ICCAS)"
+  ],
+  "doi": "https://doi.org/10.1109/iccas.2010.5669661",
+  "cited": 8,
+  "abstract": "This paper proposes a general-purpose structured-light sensor based bin-picking system. At first, to determine the workpiece to be picked, a geometric pattern matching (GPM) method with respect to the 2D image is applied. A structured-light sensor with gray-coded patterns is employed to get the reliable 3D range image for the pick-up candidate. The pose of the object is acquired by just comparing the 3D point cloud between models in database and a range image acquired from the structured-light sensor through iterative closest point (ICP) algorithm in contrast with the conventional bin-picking systems which require complete knowledge of the object. Through experiments on an industrial workpiece, we validate that the proposed vision system accurately measures the 3D pose of complex objects."
+ },
+ {
+  "id": "https://openalex.org/W4416252983",
+  "title": "3D Object Detection and Pose Estimation for Bin-Picking by Integrating Point Cloud Deep Learning and LTM Estimation",
+  "year": 2025,
+  "type": "article",
+  "venue": "Interdisciplinary Information Sciences",
+  "all_venues": [
+   "Interdisciplinary Information Sciences"
+  ],
+  "doi": "https://doi.org/10.4036/iis.2025.a.05",
+  "cited": 0,
+  "abstract": "Bin-picking is a problem of an object to be automatically picked up from a randomly stacked pile. When considering the complex light reflection scenes, Light Transport Matrix (LTM) estimation based 3D measurement method achieves high accuracy and robustness; however, it is computationally expensive. To achieve the bin-picking such a real-time application for complex light reflection scenes, we propose a new learning-based 3D object recognition and pose estimation method. We leverage a neural network for learning features of point clouds in order to detect and estimate 3D position of the object. We develop a deep learning model which is trained by using the synthetic point cloud data. The key idea of our method is to separate translation estimation and rotation estimation, and introduce the attention mechanism to aggregate the pair-wise feature and the point-wise feature. We train the network using the dataset from a simulation, and test this trained network on the real scene. We also integrate the LTM estimation-based 3D measurement and proposed object detection and pose estimaition with a robot system to achieve the bin-picking task."
+ },
+ {
+  "id": "https://openalex.org/W4206275423",
+  "title": "Fast and Robust Object Pose Estimation Based on Point Pair Feature for Bin Picking",
+  "year": 2021,
+  "type": "conference-paper",
+  "venue": "International Conference on Mechatronics and Machine Vision in Practice (M2VIP)",
+  "all_venues": [
+   "International Conference on Mechatronics and Machine Vision in Practice (M2VIP)"
+  ],
+  "doi": "https://doi.org/10.1109/m2vip49856.2021.9664997",
+  "cited": 5,
+  "abstract": "Random bin picking of industrial application is a complex and challenging task, where 3D object pose estimation based on point cloud is a key process. Recently, fast and robust object pose estimation algorithms have become an important concern for robotic bin picking. In this paper, an improved pose estimation pipeline for random bin picking is proposed based on point pair feature. In the improved pipeline, the point clouds are downsampled in an efficient way and a weight voting scheme is performed. A postprocessing for pose verification and multiple selection is also applied in bin picking application. Experiments on several synthetic datasets and real scenes demonstrate that the proposed method outperformed the original method and achieved competitive results in both recognition rate and time performance. The method in this paper can be applied to robotic random bin picking tasks with higher robustness and accuracy."
+ },
+ {
+  "id": "https://openalex.org/W3006246134",
+  "title": "Real Time and Robust 6D Pose Estimation of RGBD Data for Robotic Bin Picking",
+  "year": 2019,
+  "type": "conference-paper",
+  "venue": "Chinese Automation Congress",
+  "all_venues": [
+   "Chinese Automation Congress"
+  ],
+  "doi": "https://doi.org/10.1109/cac48633.2019.8996450",
+  "cited": 4,
+  "abstract": "In this paper, we propose a real time and robust method to address the issues of 6D pose estimation for robot bin picking utilizing a low cost 3D sensor. RGB-D data have been widely in industrial applications to deal with 6D pose estimation problems. Different from previous methods of registration-based with time-consuming and point cloud information only with poor accuracy, our approach uses a pinhole camera model and the geometric relationship to correlate the point cloud data and RGB pixels, which is faster and almost same accurate compared with registration based methods. Experimental results show that our method is computationally efficient and can reach an approximate centimeter accuracy. Furthermore, it is also much lower cost and easier to implement when Compared with anterior methods."
+ },
+ {
+  "id": "https://openalex.org/W4319318908",
+  "title": "Object Detection and Pose Estimation with RGB-D Camera for Supporting Robotic Bin-Picking",
+  "year": 2023,
+  "type": "article",
+  "venue": "ELKOMIKA: Jurnal Teknik Energi Elektrik, Teknik Telekomunikasi, & Teknik Elektronika",
+  "all_venues": [
+   "DOAJ (DOAJ: Directory of Open Access Journals)",
+   "ELKOMIKA: Jurnal Teknik Energi Elektrik, Teknik Telekomunikasi, & Teknik Elektronika"
+  ],
+  "doi": "https://doi.org/10.26760/elkomika.v11i1.128",
+  "cited": 3,
+  "abstract": "This study aims to detect objects and estimate the object's pose using an RGB-D camera. In this study, we proposed data processing on RGB images and depth images only, without using point clouds, as in general. The proposed method detected the object's position and orientation using the DRBox-v2 from the Region of Interest (ROI), which was previously obtained from detecting ArUco markers. The object detection results were then scaled and used in the depth image to get the object's approximate position and orientation. In object detection, the proposed method obtained an Average Precision (AP) value of 0.740. As for the pose estimator, our method generated an average position error of 13.36 mm and an average orientation error of 0.75 degrees. Therefore, this method can be an alternative object detection and pose estimation system on an RGB-D camera that does not require point cloud processing and an object reference model."
+ },
+ {
+  "id": "https://openalex.org/W4382065052",
+  "title": "Development of an FPGA-Based Robotic Anti-Electromagnetic Interference Unsorted Bin-Picking System",
+  "year": 2023,
+  "type": "article",
+  "venue": "Electronics",
+  "all_venues": [
+   "Electronics"
+  ],
+  "doi": "https://doi.org/10.3390/electronics12132810",
+  "cited": 2,
+  "abstract": "In response to the problem of robots needing to perform bin-picking in many industries, a small robot system was developed with a workpiece-position-detection system based on Field-Programmable Gate Array (FPGA) technology. The system integrated object detection and feature matching techniques, bolstered by optimization methods, to enhance its functionality on the FPGA platform. Furthermore, a two-wire control bus was designed specifically for reliable operation in environments characterized by strong interference, drawing inspiration from the Controller Area Network (CAN) bus. The experimental results demonstrated that the system\u2019s performance was comparable to that of the point-cloud-algorithm-based bin-picking system, while also exhibiting greater stability. Notably, the cost of the controller was significantly reduced, and the embedded hardware and software design ensured stability and adaptability for deployment in demanding settings, such as small-scale heavy industry factories."
+ },
+ {
+  "id": "https://openalex.org/W4214701976",
+  "title": "A 6D Pose Estimation for Robotic Bin-Picking Using Point-Pair Features with Curvature (Cur-PPF)",
+  "year": 2022,
+  "type": "article",
+  "venue": "Sensors",
+  "all_venues": [
+   "DOAJ (DOAJ: Directory of Open Access Journals)",
+   "PubMed",
+   "PubMed Central",
+   "Sensors"
+  ],
+  "doi": "https://doi.org/10.3390/s22051805",
+  "cited": 23,
+  "abstract": "Pose estimation is a particularly important link in the task of robotic bin-picking. Its purpose is to obtain the 6D pose (3D position and 3D posture) of the target object. In real bin-picking scenarios, noise, overlap, and occlusion affect accuracy of pose estimation and lead to failure in robot grasping. In this paper, a new point-pair feature (PPF) descriptor is proposed, in which curvature information of point-pairs is introduced to strengthen feature description, and improves the point cloud matching rate. The proposed method also introduces an effective point cloud preprocessing, which extracts candidate targets in complex scenarios, and, thus, improves the overall computational efficiency. By combining with the curvature distribution, a weighted voting scheme is presented to further improve the accuracy of pose estimation. The experimental results performed on public data set and real scenarios show that the accuracy of the proposed method is much higher than that of the existing PPF method, and it is more efficient than the PPF method. The proposed method can be used for robotic bin-picking in real industrial scenarios."
+ },
+ {
+  "id": "https://openalex.org/W4281287717",
+  "title": "Development of robotic bin picking platform with cluttered objects using human guidance and convolutional neural network (CNN)",
+  "year": 2022,
+  "type": "article",
+  "venue": "Journal of Manufacturing Systems",
+  "all_venues": [
+   "Journal of Manufacturing Systems"
+  ],
+  "doi": "https://doi.org/10.1016/j.jmsy.2022.05.011",
+  "cited": 40,
+  "abstract": ""
+ },
+ {
+  "id": "https://openalex.org/W4221090587",
+  "title": "Combining 3D matching and image moment based visual servoing for bin picking application",
+  "year": 2022,
+  "type": "article",
+  "venue": "International Journal on Interactive Design and Manufacturing (IJIDeM)",
+  "all_venues": [
+   "International Journal on Interactive Design and Manufacturing (IJIDeM)"
+  ],
+  "doi": "https://doi.org/10.1007/s12008-022-00870-9",
+  "cited": 3,
+  "abstract": ""
+ },
+ {
+  "id": "https://openalex.org/W4405491050",
+  "title": "YOLO-ICP: Deep Learning Integrated Pose Estimation for Bin-Picking of Multiple Objects",
+  "year": 2024,
+  "type": "conference-paper",
+  "venue": "Proceedings of IEEE Sensors/Proceedings of IEEE Sensors ...",
+  "all_venues": [
+   "Fraunhofer-Publica (Fraunhofer-Gesellschaft)",
+   "Proceedings of IEEE Sensors/Proceedings of IEEE Sensors ..."
+  ],
+  "doi": "https://doi.org/10.1109/sensors60989.2024.10784539",
+  "cited": 2,
+  "abstract": "In this paper, we present a novel deep learning-integrated pipeline called YOLO-ICP that aims to estimate the six degree of freedom (6-DoF) pose of objects using RGB-D sensors and does not require pose labels to train deep learning networks. YOLO-ICP integrates a real-time object detection algorithm with a point cloud registration method to estimate the pose of multiple objects. We evaluated our approach by quantitatively comparing it with baseline models on the OccludedLINEMOD dataset. Experimental results illustrate that our approach outperforms baseline models in challenging scenarios with textureless and occluded objects. In particular, our pipeline shows superior performance when dealing with small and symmetric objects in terms of the ADD(-S) metric."
+ },
+ {
+  "id": "https://openalex.org/W7201974541",
+  "title": "An integrated 3D vision sensor system with adaptive point cloud processing for robotic workpiece localization in industrial bin picking",
+  "year": 2026,
+  "type": "article",
+  "venue": "Discover Computing",
+  "all_venues": [
+   "DOAJ (DOAJ: Directory of Open Access Journals)",
+   "Discover Computing"
+  ],
+  "doi": "https://doi.org/10.1007/s10791-026-10410-8",
+  "cited": 1,
+  "abstract": "The transition from automated to intelligent manufacturing increasingly relies on three-dimensional (3D) machine vision for robot guidance. Nevertheless, existing 3D vision systems still suffer from long processing delays, poor adaptability to changing environments, and inadequate pose accuracy in real industrial settings. To address these issues, this paper proposes a real-time point cloud processing and workpiece localization system that integrates multi-module optimization with a dynamic adaptive framework. The system acquires data through binocular stereo vision and incorporates optimized spatial filtering, PCA-based dimensionality reduction, and a machine learning-enhanced FAST feature detector. A hand-eye calibration model that includes distortion compensation achieves sub-millimeter mapping from image coordinates to the robot workspace. Experimental results on the public LineMOD dataset and a custom industrial bin-picking dataset show that the proposed system attains a 99% grasping success rate under favorable lighting and 96% under challenging conditions, with an average cycle time of 520 ms. Translation error reaches 0.38 mm under good lighting (rotation error: 0.61\u00b0, ADD: 0.47 mm). Comparative evaluations confirm substantial gains in speed, accuracy, and environmental robustness relative to existing commercial and academic systems. Furthermore, the system sustains reliable performance under Gaussian noise up to 0.6 mm and occlusion levels up to 40%, confirming its viability for high-throughput industrial applications."
+ },
+ {
+  "id": "https://openalex.org/W7240260876",
+  "title": "Fast and reliable robotic three-dimensional unknown-object bin picking in unstructured environments",
+  "year": 2026,
+  "type": "article",
+  "venue": "Engineering Applications of Artificial Intelligence",
+  "all_venues": [
+   "Engineering Applications of Artificial Intelligence"
+  ],
+  "doi": "https://doi.org/10.1016/j.engappai.2026.116581",
+  "cited": 0,
+  "abstract": ""
+ },
+ {
+  "id": "https://openalex.org/W7161571948",
+  "title": "A Feature-Region-Based Recognition Method for Diverse Parts and Its Application to Bin Picking",
+  "year": 2026,
+  "type": "conference-paper",
+  "venue": "IIAE International Conference on Industrial Application Engineering (ICIAE)",
+  "all_venues": [
+   "IIAE International Conference on Industrial Application Engineering (ICIAE)"
+  ],
+  "doi": "https://doi.org/10.12792/iciae2026.011",
+  "cited": 0,
+  "abstract": "This paper presents a landmark-consistency approach to 6D pose estimation for industrial bin picking that remains robust without per-pixel segmentation. In cluttered environment, bounding boxes of parts often overlap, and landmark detections are numerous. We first gate candidate landmarks by each box and then confirm valid groups by matching their pairwise distances to CAD-defined landmark distances, which prunes spurious combinations efficiently. Coarse pose is estimated by Wahba SVD for more than three consistent landmarks. For ICP refinement, we crop the scene point cloud using image-plane ROIs induced by the detected landmarks and apply visibility-aware masking to the model, excluding back/occluded surfaces to reduce mismatches. We also prioritize grasp targets by the number of visible landmarks and a simple top/bottom test from box coverage. On multiple real parts\u2014including a gear-like round symmetrical shape that defeats local-feature methods\u2014the method achieves 100% recognition (N=100 per part) under a strict criterion: a pose that enables insertion into a 1 mm clearance jig. It outperforms state-of-the-art 6D methods, while running fast enough for practical cells."
+ },
+ {
+  "id": "https://openalex.org/W4402569127",
+  "title": "An Accurate Instance Segmentation Method for Point Clouds of Metallic Objects with Remarkable Pose Variations in Robotic Bin-Picking Scenes",
+  "year": 2024,
+  "type": "conference-paper",
+  "venue": "Chinese Control Conference (CCC)",
+  "all_venues": [
+   "Chinese Control Conference (CCC)"
+  ],
+  "doi": "https://doi.org/10.23919/ccc63176.2024.10661839",
+  "cited": 0,
+  "abstract": "This paper introduces a novel approach to instance segmentation tailored for industrial scenarios, focusing on the application to stackable aluminum alloy corner connectors in point cloud data. The proposed DEGCN (graph convolution network with directional encoding) employs directional encoding and region-growing techniques to address challenges posed by the unique characteristics of the industrial context. Extensive experiments conducted on a custom dataset and performance comparisons on the IPA dataset demonstrate the efficacy of DEGCN in achieving stable and accurate instance segmentation."
+ },
+ {
+  "id": "https://openalex.org/W3217315928",
+  "title": "An accurate box localization method based on rotated-RPN with weighted edge attention for bin picking",
+  "year": 2021,
+  "type": "article",
+  "venue": "Neurocomputing",
+  "all_venues": [
+   "Neurocomputing"
+  ],
+  "doi": "https://doi.org/10.1016/j.neucom.2021.11.070",
+  "cited": 7,
+  "abstract": ""
+ },
+ {
+  "id": "https://openalex.org/W4412353105",
+  "title": "Multiple-category, Multiple-instance Segmentation from RGB-D Data for Industrial Bin-picking",
+  "year": 2025,
+  "type": "conference-paper",
+  "venue": "IEEE Data Driven Control and Learning Systems Conference (DDCLS)",
+  "all_venues": [
+   "IEEE Data Driven Control and Learning Systems Conference (DDCLS)"
+  ],
+  "doi": "https://doi.org/10.1109/ddcls66240.2025.11065770",
+  "cited": 0,
+  "abstract": "Bin-picking is a significant task in industrial scenes, with a challenging problem of segmentation. However, industrial scenes usually involve textureless objects with clutter and occlusion, further complicating recognition and segmentation. In this article, a new method is proposed to segment multiple-category, multiple-instance textureless objects with clutter and occlusion from RGB-D data for industrial bin-picking. The pipeline consists of a 2-D detector and a point cloud network. YOLOv3 is used as the 2-D detector to generate 2-D proposal and local point cloud. The modified RandLA-Net is proposed as the point cloud network to segment the local point cloud. A dataset of industrial pipes is labeled and used to train and test the proposed method. Ablation experiments show the effectiveness of the designs. Bin-picking experiments validate the capability of the method to apply in real-world systems."
+ },
+ {
+  "id": "https://openalex.org/W3183851032",
+  "title": "Machine Learning Based Real-Time Industrial Bin-Picking: Hybrid and Deep Learning Approaches",
+  "year": 2021,
+  "type": "conference-paper",
+  "venue": "Design, Automation, and Test in Europe",
+  "all_venues": [
+   "Design, Automation, and Test in Europe"
+  ],
+  "doi": "https://doi.org/10.23919/date51398.2021.9474223",
+  "cited": 1,
+  "abstract": "The real-time pick and place of 3D industrial parts randomly filed in a part-bin plays an important role for manufacturing automation. Approaches based solely on the conventional engineering discipline have been shown limitations in terms of handling multiple parts of arbitrary 3D geometries in real-time. In this paper, we present a machine learning approach to the real-time bin picking of randomly filed 3D industrial parts based on deep learning with/without hybridizing conventional engineering approaches. The proposed hybrid approach, first, makes use of deep learning-based object detectors configured in a cascaded form to detect parts in a bin and extract features of the parts detected. Then, the part features and their positions are fed to the engineering approach to the estimation of their 3D poses in a bin. On the other hand, the proposed sole deep learning approach is based on, first, extracting the partial 3D point cloud of the object from its 2D image with the background removed and then transforming the extracted partial 3D point cloud to its full 3D point cloud representation. Or, it may be based on directly transforming the object 2D image with its background removed to the 3D point cloud representation. The experimental results demonstrate that the proposed approaches are able to perform a real-time multiple part bin picking operation for multiple 3D parts of arbitrary geometries with a high precision."
+ },
+ {
+  "id": "https://openalex.org/W4383503796",
+  "title": "Deep Learning Based 6-DoF Antipodal Grasp Planning From Point Cloud in Random Bin-Picking Task Using Single-View",
+  "year": 2023,
+  "type": "article",
+  "venue": "IEEE Robotics and Automation Letters",
+  "all_venues": [
+   "IEEE Robotics and Automation Letters"
+  ],
+  "doi": "https://doi.org/10.1109/lra.2023.3293314",
+  "cited": 17,
+  "abstract": "Random bin picking is a crucial task in logistic centers, which is driven by E-Commerce growth. In this letter, we present an end-to-end method for 6-DoF antipodal grasps from cluttered scenes. Our approach includes two main steps: finding Potential Grasp Areas (PGAs) from depth image of the bin and detecting suitable parallel grasps in PGAs from point cloud data. To support our work, the training datasets are generated automatically in Pybullet simulation environment including 5000 depth images and above 30 000 point clouds of cluttered scenes with different number of objects, which save time significantly for collecting and labeling. We implemented real grasping experiments with a robot arm UR10, 2-finger gripper, depth camera L515, and 10 objects arranged randomly in the bin to evaluate the efficiency of this method. It is simple, fast, and efficient to deal with many kinds of object which are random in shape, dimension, pose, and material."
+ },
+ {
+  "id": "https://openalex.org/W7167514335",
+  "title": "A Synthetic-Data-Enhanced 2D\u20133D Perception and Point Cloud Completion Framework for Bin Picking of Highly Reflective Metallic Workpieces",
+  "year": 2026,
+  "type": "preprint",
+  "venue": "SSRN Electronic Journal",
+  "all_venues": [
+   "SSRN Electronic Journal"
+  ],
+  "doi": "https://doi.org/10.2139/ssrn.7067366",
+  "cited": 0,
+  "abstract": ""
+ },
+ {
+  "id": "https://openalex.org/W4401028776",
+  "title": "Memory Efficient Deep Learning-Based Grasping Point Detection of Nontrivial Objects for Robotic Bin Picking",
+  "year": 2024,
+  "type": "article",
+  "venue": "Journal of Intelligent & Robotic Systems",
+  "all_venues": [
+   "Digitalni Knihovna (Univerzita Pardubice)",
+   "Journal of Intelligent & Robotic Systems"
+  ],
+  "doi": "https://doi.org/10.1007/s10846-024-02153-9",
+  "cited": 8,
+  "abstract": "Picking up non-trivial objects from a bin with a robotic arm is a common task of modern industrial processes. Here, an efficient data-driven method of grasping point detection, based on an attention squeeze parallel U-shaped neural network (ASP U-Net) for the bin picking task, is proposed. The method directly provides all necessary information about the feasible grasping points of objects, which are randomly or regularly arranged in a bin with side walls. Moreover, the method is able to evaluate and select the optimal grasping point among the feasible ones for two types of end effectors, i.e., a vacuum cup and a parallel gripper. The key element of the utilized ASP U-Net neural network is the transformation of a single RGB-Depth image of the bin containing nontrivial objects into a schematic grey-scale frame, where the positions and poses of the grasping points are coded into gradient geometric shapes. The experiments carried out in this study include a comprehensive set of scenes with randomly scattered, ordered, and semi-ordered objects arranged in impeccable or deformed bins. The results indicate outstanding accuracy with more than acceptable computational requirements. Additionally, the scaling possibilities of the method can offer extremely lightweight implementations, applicable, for example, to battery-powered edge-computing devices with low RAM capacity."
+ },
+ {
+  "id": "https://openalex.org/W3029936351",
+  "title": "Stereo Vision Based Single-Shot 6D Object Pose Estimation for Bin-Picking by a Robot Manipulator",
+  "year": 2020,
+  "type": "preprint",
+  "venue": "arXiv",
+  "all_venues": [
+   "arXiv"
+  ],
+  "doi": "https://doi.org/10.48550/arxiv.2005.13759",
+  "cited": 10,
+  "abstract": "We propose a fast and accurate method of 6D object pose estimation for bin-picking of mechanical parts by a robot manipulator. We extend the single-shot approach to stereo vision by application of attention architecture. Our convolutional neural network model regresses to object locations and rotations from either a left image or a right image without depth information. Then, a stereo feature matching module, designated as Stereo Grid Attention, generates stereo grid matching maps. The important point of our method is only to calculate disparity of the objects found by the attention from stereo images, instead of calculating a point cloud over the entire image. The disparity value is then used to calculate the depth to the objects by the principle of triangulation. Our method also achieves a rapid processing speed of pose estimation by the single-shot architecture and it is possible to process a 1024 x 1024 pixels image in 75 milliseconds on the Jetson AGX Xavier implemented with half-float model. Weakly textured mechanical parts are used to exemplify the method. First, we create original synthetic datasets for training and evaluating of the proposed model. This dataset is created by capturing and rendering numerous 3D models of several types of mechanical parts in virtual space. Finally, we use a robotic manipulator with an electromagnetic gripper to pick up the mechanical parts in a cluttered state to verify the validity of our method in an actual scene. When a raw stereo image is used by the proposed method from our stereo camera to detect black steel screws, stainless screws, and DC motor parts, i.e., cases, rotor cores and commutator caps, the bin-picking tasks are successful with 76.3%, 64.0%, 50.5%, 89.1% and 64.2% probability, respectively."
+ },
+ {
+  "id": "https://openalex.org/W4405963830",
+  "title": "SYN-PBOX: A large-scale benchmark dataset of box-shaped objects for scene understanding of bin picking",
+  "year": 2025,
+  "type": "article",
+  "venue": "Neurocomputing",
+  "all_venues": [
+   "Neurocomputing"
+  ],
+  "doi": "https://doi.org/10.1016/j.neucom.2024.129215",
+  "cited": 7,
+  "abstract": ""
+ },
+ {
+  "id": "https://openalex.org/W7249477520",
+  "title": "Boundary-Tolerant Mask Voting for Task-Decoupled Perception in Dense Small-Part Bin Picking",
+  "year": 2026,
+  "type": "preprint",
+  "venue": "Research Square",
+  "all_venues": [
+   "Research Square"
+  ],
+  "doi": "https://doi.org/10.21203/rs.3.rs-11409325/v1",
+  "cited": 0,
+  "abstract": "Randomly piled screws are a case where point-cloud bin picking breaks down: dense occlusion and specular metallic surfaces corrupt the depth map. We present PSPE, an RGB-only architecture in which instance segmentation and four-keypoint regression run as two fully independent full-image branches, reconciled only by a confidence-weighted mask-voting stage. Instrumenting that stage over 923 annotated instances, we find that it discards 44.4% of raw pose candidates, of which 90.9% are genuine false positives: instance precision rises from 54.7% to 91.4% and the duplicate rate falls from 39.9% to 6.2%, for 6.18 points of instance recall, against a keypoint-mAP movement of 3.34 points on a scale that does not convert into a count of recovered screws. A failure-cause taxonomy splits the residual loss across three mechanisms of comparable size; the largest (37.3%) is unreported: an adequate mask exists, but keypoints annotated on the object contour fall marginally outside it under strict containment. We correct this with a scale-normalized boundary tolerance \\(\\:\\varvec{r}=\\varvec{\\delta\\:}/{\\varvec{h}}_{\\varvec{I}}\\), fixed per image before adjudication, which cuts erroneous suppression from 59 instances to 27 and raises instance recall 3.35 points for 0.90 points of duplicate rate, retraining neither branch; 29 of the 31 new matches are spatially verified. Neither pose confidence nor globally optimal bipartite matching improves on the greedy rule. Retrained on a de-duplicated split, the same backbones lead YOLOv8s and YOLOv11s by 13.3 and 22.5 points of \\(\\:{\\text{mAP}}_{50}\\). PSPE runs at 75.9 ms per frame and reaches a 94.7% grasp success rate over 150 trials on a Dobot Magician v2."
+ },
+ {
+  "id": "https://openalex.org/W4411358482",
+  "title": "Collision-Free Trajectory Planning with Digital Twin Support for Robotic Bin Picking from Unstructured Bins",
+  "year": 2025,
+  "type": "article",
+  "venue": "Procedia CIRP",
+  "all_venues": [
+   "Procedia CIRP"
+  ],
+  "doi": "https://doi.org/10.1016/j.procir.2025.03.053",
+  "cited": 2,
+  "abstract": "Bin-picking tasks involve multiple steps, including object detection, 3D pose estimation, and trajectory planning. Handling unstructured and cluttered bins is challenging due to potential overlaps and part misidentification. We introduce a novel approach for achieving highly accurate 3D pose estimation at the millimeter level. Our method captures a point-cloud image of the bin parts and smooths it in a post processing step. We then align a CAD model of the desired part with the smoothed point-cloud surface. Finally, we identify gripping points to facilitate collision-free trajectory planning with compromising K-d-Tree (k dimensional-Tree) and RRT (Rapidly-exploring Random Trees) method. After the digital twin tool verifies that the planned trajectory is collision-free, the robotic arm performs the assembly task. This concept is validated through a use case involving Lego assembly and is compared with an industrial tool for performance evaluation."
+ },
+ {
+  "id": "https://openalex.org/W4415334787",
+  "title": "RGBSQGrasp: Inferring Local Superquadric Primitives from Single RGB Image for Graspability-Aware Bin Picking",
+  "year": 2025,
+  "type": "preprint",
+  "venue": "arXiv",
+  "all_venues": [
+   "arXiv"
+  ],
+  "doi": "https://doi.org/10.48550/arxiv.2503.02387",
+  "cited": 1,
+  "abstract": "Bin picking is a challenging robotic task due to occlusions and physical constraints that limit visual information for object recognition and grasping. Existing approaches often rely on known CAD models or prior object geometries, restricting generalization to novel or unknown objects. Other methods directly regress grasp poses from RGB-D data without object priors, but the inherent noise in depth sensing and the lack of object understanding make grasp synthesis and evaluation more difficult. Superquadrics (SQ) offer a compact, interpretable shape representation that captures the physical and graspability understanding of objects. However, recovering them from limited viewpoints is challenging, as existing methods rely on multiple perspectives for near-complete point cloud reconstruction, limiting their effectiveness in bin-picking. To address these challenges, we propose \\textbf{RGBSQGrasp}, a grasping framework that leverages superquadric shape primitives and foundation metric depth estimation models to infer grasp poses from a monocular RGB camera -- eliminating the need for depth sensors. Our framework integrates a universal, cross-platform dataset generation pipeline, a foundation model-based object point cloud estimation module, a global-local superquadric fitting network, and an SQ-guided grasp pose sampling module. By integrating these components, RGBSQGrasp reliably infers grasp poses through geometric reasoning, enhancing grasp stability and adaptability to unseen objects. Real-world robotic experiments demonstrate a 92% grasp success rate, highlighting the effectiveness of RGBSQGrasp in packed bin-picking environments."
+ },
+ {
+  "id": "https://openalex.org/W4302774977",
+  "title": "A CNN-enhanced Stereo Matching Method and its Application to Bin Picking Problem for Tiny Cubic Workpieces",
+  "year": 2022,
+  "type": "conference-paper",
+  "venue": "Annual Conference of the Society of Instrument and Control Engineers of Japan (SICE)",
+  "all_venues": [
+   "Annual Conference of the Society of Instrument and Control Engineers of Japan (SICE)"
+  ],
+  "doi": "https://doi.org/10.23919/sice56594.2022.9905795",
+  "cited": 1,
+  "abstract": "This paper proposes a stereo matching method enhanced by instance segmentation results obtained by a deep convolutional neural network. The system configuration and bin picking process flow are newly suggested by using the proposed method and it is applied to the bin picking problem for tiny cubic workpieces. The picking plan is generated by applying Harris corner detector to the point-cloud in the 3-dimensional map. In the experiments, two kinds of piles consisting of cubes with a side of 10 [mm] or 5 [mm] are tested for bin picking. In these bin picking problems, all cubes are successfully picked up and the results show the feasibility of proposed method. As future work, not only cubes but also other arbitrarily shaped workpieces should be recognized."
+ },
+ {
+  "id": "https://openalex.org/W4320802636",
+  "title": "A High Accuracy and Recall Rate 6D Pose Estimation Method Using Point Pair Features for Bin-picking",
+  "year": 2022,
+  "type": "conference-paper",
+  "venue": "Chinese Control and Decision Conference (CCDC)",
+  "all_venues": [
+   "Chinese Control and Decision Conference (CCDC)"
+  ],
+  "doi": "https://doi.org/10.1109/ccdc55256.2022.10034147",
+  "cited": 2,
+  "abstract": "Bin-picking is one of the most common tasks for robot applications in industry, while point cloud registration is the most important part of it. Although much research has been done in the related field and obtained considerable achievement, it is still a difficult challenge since multiple target instances locate in the scene. In addition to higher recognition accuracy, it is also necessary to recall as many target instances as possible. In this paper, we improve Point Pair Feature (PPF) matching method and propose a new 6D target pose estimation method for point cloud registration. We adjust the computation of feature and the voting scheme of the original PPF method. Besides, we add a post-processing step after pose clustering to remove the wrong and overlapped poses. Furthermore, we test our method on sileane dataset and real data. The final experiments show that our method greatly improve the recall rate and accuracy, and can effectively remove the poses which overlap with each other or are mismatched."
+ },
+ {
+  "id": "https://openalex.org/W2914018674",
+  "title": "An Object Segmentation Method Based on Image Contour and Local Convexity for 3D Vision Guided Bin-Picking Applications",
+  "year": 2018,
+  "type": "conference-paper",
+  "venue": "IEEE International Conference on Real-time Computing and Robotics (RCAR)",
+  "all_venues": [
+   "IEEE International Conference on Real-time Computing and Robotics (RCAR)"
+  ],
+  "doi": "https://doi.org/10.1109/rcar.2018.8621715",
+  "cited": 1,
+  "abstract": "Segmentation of targets from a set of disordered objects is always plays a significant role in the field of computer vision. In this paper, a novel method of object segmentation of scattered parts, of which dense and accurate 3D point cloud can be obtained by visual measurement technology of the structured light, is proposed and confirmed to be valid without training large datasets. The randomly placed parts are almost separated completely after two dimensional image processing and point cloud segmentation using local convex convexity connections. The segmentation results can guide the grabbing work of robot arms in the bin-picking system."
+ }
+]
