@@ -2,7 +2,7 @@
 
 Version 0.3, written 2026-12-22. The owner approved v0.2 on condition of the changes below; the first grasp trial waits for the owner's "go". No grasp trial has been run.
 
-**Frozen at commit:** FROZEN_COMMIT_PLACEHOLDER (this file, `docs/phase2/`, the `scripts/q*` scripts and `results/q*`).
+**Frozen at commit:** `31baa947ce72ea1e41ef994b0cf31074fe6b432a` on branch `phase2-c1-pilot` (this file, `docs/phase2/`, the `scripts/q*` scripts and `results/q*`).
 
 **Changes in 0.3** (owner's review of v0.2):
 1. The Step 3 gate tests the ceiling model two ways, after a failure and on every attempt, in one Holm family.
