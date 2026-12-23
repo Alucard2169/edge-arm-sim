@@ -1,0 +1,3427 @@
+{
+ "all_ok": true,
+ "restore": "fork",
+ "done": 60,
+ "scenes": [
+  {
+   "object": "YcbBanana",
+   "placement_seed": 1800,
+   "ok": true,
+   "errors": {
+    "A": 0,
+    "B": 0,
+    "U": 0
+   },
+   "counts": {
+    "trials": 13,
+    "after_failure": 0,
+    "attempt3": 0,
+    "masked_after_failure": 0,
+    "exact_A_B": 13,
+    "exact_A_U": 13
+   },
+   "checks": {
+    "i_fork_twice_attempt1": {
+     "ok": true,
+     "same_trials": true,
+     "n": 13,
+     "failed": [],
+     "exact_rows": 13,
+     "max_dpos_mm": 0.0,
+     "max_drot_deg": 0.0
+    },
+    "ii_fork_twice_after_failure": {
+     "ok": true,
+     "same_trials": true,
+     "n": 0,
+     "failed": [],
+     "exact_rows": 0,
+     "max_dpos_mm": 0.0,
+     "max_drot_deg": 0.0
+    },
+    "iii_fork_vs_uninterrupted_after_failure": {
+     "ok": true,
+     "same_trials": true,
+     "n": 0,
+     "failed": [],
+     "exact_rows": 0,
+     "max_dpos_mm": 0.0,
+     "max_drot_deg": 0.0
+    },
+    "iv_fork_vs_uninterrupted_attempt1": {
+     "ok": true,
+     "same_trials": true,
+     "n": 13,
+     "failed": [],
+     "exact_rows": 13,
+     "max_dpos_mm": 0.0,
+     "max_drot_deg": 0.0
+    }
+   },
+   "seconds": 163.3
+  },
+  {
+   "object": "YcbBanana",
+   "placement_seed": 1801,
+   "ok": true,
+   "errors": {
+    "A": 0,
+    "B": 0,
+    "U": 0
+   },
+   "counts": {
+    "trials": 13,
+    "after_failure": 0,
+    "attempt3": 0,
+    "masked_after_failure": 0,
+    "exact_A_B": 13,
+    "exact_A_U": 13
+   },
+   "checks": {
+    "i_fork_twice_attempt1": {
+     "ok": true,
+     "same_trials": true,
+     "n": 13,
+     "failed": [],
+     "exact_rows": 13,
+     "max_dpos_mm": 0.0,
+     "max_drot_deg": 0.0
+    },
+    "ii_fork_twice_after_failure": {
+     "ok": true,
+     "same_trials": true,
+     "n": 0,
+     "failed": [],
+     "exact_rows": 0,
+     "max_dpos_mm": 0.0,
+     "max_drot_deg": 0.0
+    },
+    "iii_fork_vs_uninterrupted_after_failure": {
+     "ok": true,
+     "same_trials": true,
+     "n": 0,
+     "failed": [],
+     "exact_rows": 0,
+     "max_dpos_mm": 0.0,
+     "max_drot_deg": 0.0
+    },
+    "iv_fork_vs_uninterrupted_attempt1": {
+     "ok": true,
+     "same_trials": true,
+     "n": 13,
+     "failed": [],
+     "exact_rows": 13,
+     "max_dpos_mm": 0.0,
+     "max_drot_deg": 0.0
+    }
+   },
+   "seconds": 158.6
+  },
+  {
+   "object": "YcbBanana",
+   "placement_seed": 1802,
+   "ok": true,
+   "errors": {
+    "A": 0,
+    "B": 0,
+    "U": 0
+   },
+   "counts": {
+    "trials": 38,
+    "after_failure": 25,
+    "attempt3": 0,
+    "masked_after_failure": 16,
+    "exact_A_B": 38,
+    "exact_A_U": 38
+   },
+   "checks": {
+    "i_fork_twice_attempt1": {
+     "ok": true,
+     "same_trials": true,
+     "n": 13,
+     "failed": [],
+     "exact_rows": 13,
+     "max_dpos_mm": 0.0,
+     "max_drot_deg": 0.0
+    },
+    "ii_fork_twice_after_failure": {
+     "ok": true,
+     "same_trials": true,
+     "n": 25,
+     "failed": [],
+     "exact_rows": 25,
+     "max_dpos_mm": 0.0,
+     "max_drot_deg": 0.0
+    },
+    "iii_fork_vs_uninterrupted_after_failure": {
+     "ok": true,
+     "same_trials": true,
+     "n": 25,
+     "failed": [],
+     "exact_rows": 25,
+     "max_dpos_mm": 0.0,
+     "max_drot_deg": 0.0
+    },
+    "iv_fork_vs_uninterrupted_attempt1": {
+     "ok": true,
+     "same_trials": true,
+     "n": 13,
+     "failed": [],
+     "exact_rows": 13,
+     "max_dpos_mm": 0.0,
+     "max_drot_deg": 0.0
+    }
+   },
+   "seconds": 442.4
+  },
+  {
+   "object": "YcbBanana",
+   "placement_seed": 1803,
+   "ok": true,
+   "errors": {
+    "A": 0,
+    "B": 0,
+    "U": 0
+   },
+   "counts": {
+    "trials": 13,
+    "after_failure": 0,
+    "attempt3": 0,
+    "masked_after_failure": 0,
+    "exact_A_B": 13,
+    "exact_A_U": 13
+   },
+   "checks": {
+    "i_fork_twice_attempt1": {
+     "ok": true,
+     "same_trials": true,
+     "n": 13,
+     "failed": [],
+     "exact_rows": 13,
+     "max_dpos_mm": 0.0,
+     "max_drot_deg": 0.0
+    },
+    "ii_fork_twice_after_failure": {
+     "ok": true,
+     "same_trials": true,
+     "n": 0,
+     "failed": [],
+     "exact_rows": 0,
+     "max_dpos_mm": 0.0,
+     "max_drot_deg": 0.0
+    },
+    "iii_fork_vs_uninterrupted_after_failure": {
+     "ok": true,
+     "same_trials": true,
+     "n": 0,
+     "failed": [],
+     "exact_rows": 0,
+     "max_dpos_mm": 0.0,
+     "max_drot_deg": 0.0
+    },
+    "iv_fork_vs_uninterrupted_attempt1": {
+     "ok": true,
+     "same_trials": true,
+     "n": 13,
+     "failed": [],
+     "exact_rows": 13,
+     "max_dpos_mm": 0.0,
+     "max_drot_deg": 0.0
+    }
+   },
+   "seconds": 159.5
+  },
+  {
+   "object": "YcbBanana",
+   "placement_seed": 1804,
+   "ok": true,
+   "errors": {
+    "A": 0,
+    "B": 0,
+    "U": 0
+   },
+   "counts": {
+    "trials": 70,
+    "after_failure": 57,
+    "attempt3": 32,
+    "masked_after_failure": 32,
+    "exact_A_B": 70,
+    "exact_A_U": 70
+   },
+   "checks": {
+    "i_fork_twice_attempt1": {
+     "ok": true,
+     "same_trials": true,
+     "n": 13,
+     "failed": [],
+     "exact_rows": 13,
+     "max_dpos_mm": 0.0,
+     "max_drot_deg": 0.0
+    },
+    "ii_fork_twice_after_failure": {
+     "ok": true,
+     "same_trials": true,
+     "n": 57,
+     "failed": [],
+     "exact_rows": 57,
+     "max_dpos_mm": 0.0,
+     "max_drot_deg": 2.9575586669421963e-06
+    },
+    "iii_fork_vs_uninterrupted_after_failure": {
+     "ok": true,
+     "same_trials": true,
+     "n": 57,
+     "failed": [],
+     "exact_rows": 57,
+     "max_dpos_mm": 0.0,
+     "max_drot_deg": 2.9575586669421963e-06
+    },
+    "iv_fork_vs_uninterrupted_attempt1": {
+     "ok": true,
+     "same_trials": true,
+     "n": 13,
+     "failed": [],
+     "exact_rows": 13,
+     "max_dpos_mm": 0.0,
+     "max_drot_deg": 0.0
+    }
+   },
+   "seconds": 845.5
+  },
+  {
+   "object": "YcbBanana",
+   "placement_seed": 1805,
+   "ok": true,
+   "errors": {
+    "A": 0,
+    "B": 0,
+    "U": 0
+   },
+   "counts": {
+    "trials": 13,
+    "after_failure": 0,
+    "attempt3": 0,
+    "masked_after_failure": 0,
+    "exact_A_B": 13,
+    "exact_A_U": 13
+   },
+   "checks": {
+    "i_fork_twice_attempt1": {
+     "ok": true,
+     "same_trials": true,
+     "n": 13,
+     "failed": [],
+     "exact_rows": 13,
+     "max_dpos_mm": 0.0,
+     "max_drot_deg": 1.7075472925031877e-06
+    },
+    "ii_fork_twice_after_failure": {
+     "ok": true,
+     "same_trials": true,
+     "n": 0,
+     "failed": [],
+     "exact_rows": 0,
+     "max_dpos_mm": 0.0,
+     "max_drot_deg": 0.0
+    },
+    "iii_fork_vs_uninterrupted_after_failure": {
+     "ok": true,
+     "same_trials": true,
+     "n": 0,
+     "failed": [],
+     "exact_rows": 0,
+     "max_dpos_mm": 0.0,
+     "max_drot_deg": 0.0
+    },
+    "iv_fork_vs_uninterrupted_attempt1": {
+     "ok": true,
+     "same_trials": true,
+     "n": 13,
+     "failed": [],
+     "exact_rows": 13,
+     "max_dpos_mm": 0.0,
+     "max_drot_deg": 1.7075472925031877e-06
+    }
+   },
+   "seconds": 160.4
+  },
+  {
+   "object": "YcbBanana",
+   "placement_seed": 1806,
+   "ok": true,
+   "errors": {
+    "A": 0,
+    "B": 0,
+    "U": 0
+   },
+   "counts": {
+    "trials": 13,
+    "after_failure": 0,
+    "attempt3": 0,
+    "masked_after_failure": 0,
+    "exact_A_B": 13,
+    "exact_A_U": 13
+   },
+   "checks": {
+    "i_fork_twice_attempt1": {
+     "ok": true,
+     "same_trials": true,
+     "n": 13,
+     "failed": [],
+     "exact_rows": 13,
+     "max_dpos_mm": 0.0,
+     "max_drot_deg": 0.0
+    },
+    "ii_fork_twice_after_failure": {
+     "ok": true,
+     "same_trials": true,
+     "n": 0,
+     "failed": [],
+     "exact_rows": 0,
+     "max_dpos_mm": 0.0,
+     "max_drot_deg": 0.0
+    },
+    "iii_fork_vs_uninterrupted_after_failure": {
+     "ok": true,
+     "same_trials": true,
+     "n": 0,
+     "failed": [],
+     "exact_rows": 0,
+     "max_dpos_mm": 0.0,
+     "max_drot_deg": 0.0
+    },
+    "iv_fork_vs_uninterrupted_attempt1": {
+     "ok": true,
+     "same_trials": true,
+     "n": 13,
+     "failed": [],
+     "exact_rows": 13,
+     "max_dpos_mm": 0.0,
+     "max_drot_deg": 0.0
+    }
+   },
+   "seconds": 145.8
+  },
+  {
+   "object": "YcbBanana",
+   "placement_seed": 1807,
+   "ok": true,
+   "errors": {
+    "A": 0,
+    "B": 0,
+    "U": 0
+   },
+   "counts": {
+    "trials": 13,
+    "after_failure": 0,
+    "attempt3": 0,
+    "masked_after_failure": 0,
+    "exact_A_B": 13,
+    "exact_A_U": 13
+   },
+   "checks": {
+    "i_fork_twice_attempt1": {
+     "ok": true,
+     "same_trials": true,
+     "n": 13,
+     "failed": [],
+     "exact_rows": 13,
+     "max_dpos_mm": 0.0,
+     "max_drot_deg": 0.0
+    },
+    "ii_fork_twice_after_failure": {
+     "ok": true,
+     "same_trials": true,
+     "n": 0,
+     "failed": [],
+     "exact_rows": 0,
+     "max_dpos_mm": 0.0,
+     "max_drot_deg": 0.0
+    },
+    "iii_fork_vs_uninterrupted_after_failure": {
+     "ok": true,
+     "same_trials": true,
+     "n": 0,
+     "failed": [],
+     "exact_rows": 0,
+     "max_dpos_mm": 0.0,
+     "max_drot_deg": 0.0
+    },
+    "iv_fork_vs_uninterrupted_attempt1": {
+     "ok": true,
+     "same_trials": true,
+     "n": 13,
+     "failed": [],
+     "exact_rows": 13,
+     "max_dpos_mm": 0.0,
+     "max_drot_deg": 0.0
+    }
+   },
+   "seconds": 156.6
+  },
+  {
+   "object": "YcbBanana",
+   "placement_seed": 1808,
+   "ok": true,
+   "errors": {
+    "A": 0,
+    "B": 0,
+    "U": 0
+   },
+   "counts": {
+    "trials": 13,
+    "after_failure": 0,
+    "attempt3": 0,
+    "masked_after_failure": 0,
+    "exact_A_B": 13,
+    "exact_A_U": 13
+   },
+   "checks": {
+    "i_fork_twice_attempt1": {
+     "ok": true,
+     "same_trials": true,
+     "n": 13,
+     "failed": [],
+     "exact_rows": 13,
+     "max_dpos_mm": 0.0,
+     "max_drot_deg": 0.0
+    },
+    "ii_fork_twice_after_failure": {
+     "ok": true,
+     "same_trials": true,
+     "n": 0,
+     "failed": [],
+     "exact_rows": 0,
+     "max_dpos_mm": 0.0,
+     "max_drot_deg": 0.0
+    },
+    "iii_fork_vs_uninterrupted_after_failure": {
+     "ok": true,
+     "same_trials": true,
+     "n": 0,
+     "failed": [],
+     "exact_rows": 0,
+     "max_dpos_mm": 0.0,
+     "max_drot_deg": 0.0
+    },
+    "iv_fork_vs_uninterrupted_attempt1": {
+     "ok": true,
+     "same_trials": true,
+     "n": 13,
+     "failed": [],
+     "exact_rows": 13,
+     "max_dpos_mm": 0.0,
+     "max_drot_deg": 0.0
+    }
+   },
+   "seconds": 125.8
+  },
+  {
+   "object": "YcbBanana",
+   "placement_seed": 1809,
+   "ok": true,
+   "errors": {
+    "A": 0,
+    "B": 0,
+    "U": 0
+   },
+   "counts": {
+    "trials": 13,
+    "after_failure": 0,
+    "attempt3": 0,
+    "masked_after_failure": 0,
+    "exact_A_B": 13,
+    "exact_A_U": 13
+   },
+   "checks": {
+    "i_fork_twice_attempt1": {
+     "ok": true,
+     "same_trials": true,
+     "n": 13,
+     "failed": [],
+     "exact_rows": 13,
+     "max_dpos_mm": 0.0,
+     "max_drot_deg": 0.0
+    },
+    "ii_fork_twice_after_failure": {
+     "ok": true,
+     "same_trials": true,
+     "n": 0,
+     "failed": [],
+     "exact_rows": 0,
+     "max_dpos_mm": 0.0,
+     "max_drot_deg": 0.0
+    },
+    "iii_fork_vs_uninterrupted_after_failure": {
+     "ok": true,
+     "same_trials": true,
+     "n": 0,
+     "failed": [],
+     "exact_rows": 0,
+     "max_dpos_mm": 0.0,
+     "max_drot_deg": 0.0
+    },
+    "iv_fork_vs_uninterrupted_attempt1": {
+     "ok": true,
+     "same_trials": true,
+     "n": 13,
+     "failed": [],
+     "exact_rows": 13,
+     "max_dpos_mm": 0.0,
+     "max_drot_deg": 0.0
+    }
+   },
+   "seconds": 141.2
+  },
+  {
+   "object": "YcbFoamBrick",
+   "placement_seed": 1800,
+   "ok": true,
+   "errors": {
+    "A": 0,
+    "B": 0,
+    "U": 0
+   },
+   "counts": {
+    "trials": 46,
+    "after_failure": 33,
+    "attempt3": 8,
+    "masked_after_failure": 20,
+    "exact_A_B": 46,
+    "exact_A_U": 46
+   },
+   "checks": {
+    "i_fork_twice_attempt1": {
+     "ok": true,
+     "same_trials": true,
+     "n": 13,
+     "failed": [],
+     "exact_rows": 13,
+     "max_dpos_mm": 0.0,
+     "max_drot_deg": 1.7075472925031877e-06
+    },
+    "ii_fork_twice_after_failure": {
+     "ok": true,
+     "same_trials": true,
+     "n": 33,
+     "failed": [],
+     "exact_rows": 33,
+     "max_dpos_mm": 0.0,
+     "max_drot_deg": 1.7075472925031877e-06
+    },
+    "iii_fork_vs_uninterrupted_after_failure": {
+     "ok": true,
+     "same_trials": true,
+     "n": 33,
+     "failed": [],
+     "exact_rows": 33,
+     "max_dpos_mm": 0.0,
+     "max_drot_deg": 1.7075472925031877e-06
+    },
+    "iv_fork_vs_uninterrupted_attempt1": {
+     "ok": true,
+     "same_trials": true,
+     "n": 13,
+     "failed": [],
+     "exact_rows": 13,
+     "max_dpos_mm": 0.0,
+     "max_drot_deg": 1.7075472925031877e-06
+    }
+   },
+   "seconds": 514.7
+  },
+  {
+   "object": "YcbFoamBrick",
+   "placement_seed": 1801,
+   "ok": true,
+   "errors": {
+    "A": 0,
+    "B": 0,
+    "U": 0
+   },
+   "counts": {
+    "trials": 62,
+    "after_failure": 49,
+    "attempt3": 24,
+    "masked_after_failure": 28,
+    "exact_A_B": 62,
+    "exact_A_U": 62
+   },
+   "checks": {
+    "i_fork_twice_attempt1": {
+     "ok": true,
+     "same_trials": true,
+     "n": 13,
+     "failed": [],
+     "exact_rows": 13,
+     "max_dpos_mm": 0.0,
+     "max_drot_deg": 1.7075472925031877e-06
+    },
+    "ii_fork_twice_after_failure": {
+     "ok": true,
+     "same_trials": true,
+     "n": 49,
+     "failed": [],
+     "exact_rows": 49,
+     "max_dpos_mm": 0.0,
+     "max_drot_deg": 2.4148365394514667e-06
+    },
+    "iii_fork_vs_uninterrupted_after_failure": {
+     "ok": true,
+     "same_trials": true,
+     "n": 49,
+     "failed": [],
+     "exact_rows": 49,
+     "max_dpos_mm": 0.0,
+     "max_drot_deg": 2.4148365394514667e-06
+    },
+    "iv_fork_vs_uninterrupted_attempt1": {
+     "ok": true,
+     "same_trials": true,
+     "n": 13,
+     "failed": [],
+     "exact_rows": 13,
+     "max_dpos_mm": 0.0,
+     "max_drot_deg": 1.7075472925031877e-06
+    }
+   },
+   "seconds": 590.1
+  },
+  {
+   "object": "YcbFoamBrick",
+   "placement_seed": 1802,
+   "ok": true,
+   "errors": {
+    "A": 0,
+    "B": 0,
+    "U": 0
+   },
+   "counts": {
+    "trials": 111,
+    "after_failure": 98,
+    "attempt3": 48,
+    "masked_after_failure": 56,
+    "exact_A_B": 111,
+    "exact_A_U": 111
+   },
+   "checks": {
+    "i_fork_twice_attempt1": {
+     "ok": true,
+     "same_trials": true,
+     "n": 13,
+     "failed": [],
+     "exact_rows": 13,
+     "max_dpos_mm": 0.0,
+     "max_drot_deg": 1.7075472925031877e-06
+    },
+    "ii_fork_twice_after_failure": {
+     "ok": true,
+     "same_trials": true,
+     "n": 98,
+     "failed": [],
+     "exact_rows": 98,
+     "max_dpos_mm": 0.0,
+     "max_drot_deg": 2.4148365394514667e-06
+    },
+    "iii_fork_vs_uninterrupted_after_failure": {
+     "ok": true,
+     "same_trials": true,
+     "n": 98,
+     "failed": [],
+     "exact_rows": 98,
+     "max_dpos_mm": 0.0,
+     "max_drot_deg": 2.4148365394514667e-06
+    },
+    "iv_fork_vs_uninterrupted_attempt1": {
+     "ok": true,
+     "same_trials": true,
+     "n": 13,
+     "failed": [],
+     "exact_rows": 13,
+     "max_dpos_mm": 0.0,
+     "max_drot_deg": 1.7075472925031877e-06
+    }
+   },
+   "seconds": 1063.9
+  },
+  {
+   "object": "YcbFoamBrick",
+   "placement_seed": 1803,
+   "ok": true,
+   "errors": {
+    "A": 0,
+    "B": 0,
+    "U": 0
+   },
+   "counts": {
+    "trials": 95,
+    "after_failure": 82,
+    "attempt3": 32,
+    "masked_after_failure": 48,
+    "exact_A_B": 95,
+    "exact_A_U": 95
+   },
+   "checks": {
+    "i_fork_twice_attempt1": {
+     "ok": true,
+     "same_trials": true,
+     "n": 13,
+     "failed": [],
+     "exact_rows": 13,
+     "max_dpos_mm": 0.0,
+     "max_drot_deg": 1.7075472925031877e-06
+    },
+    "ii_fork_twice_after_failure": {
+     "ok": true,
+     "same_trials": true,
+     "n": 82,
+     "failed": [],
+     "exact_rows": 82,
+     "max_dpos_mm": 0.0,
+     "max_drot_deg": 2.4148365394514667e-06
+    },
+    "iii_fork_vs_uninterrupted_after_failure": {
+     "ok": true,
+     "same_trials": true,
+     "n": 82,
+     "failed": [],
+     "exact_rows": 82,
+     "max_dpos_mm": 0.0,
+     "max_drot_deg": 2.4148365394514667e-06
+    },
+    "iv_fork_vs_uninterrupted_attempt1": {
+     "ok": true,
+     "same_trials": true,
+     "n": 13,
+     "failed": [],
+     "exact_rows": 13,
+     "max_dpos_mm": 0.0,
+     "max_drot_deg": 1.7075472925031877e-06
+    }
+   },
+   "seconds": 878.9
+  },
+  {
+   "object": "YcbFoamBrick",
+   "placement_seed": 1804,
+   "ok": true,
+   "errors": {
+    "A": 0,
+    "B": 0,
+    "U": 0
+   },
+   "counts": {
+    "trials": 70,
+    "after_failure": 57,
+    "attempt3": 32,
+    "masked_after_failure": 32,
+    "exact_A_B": 70,
+    "exact_A_U": 70
+   },
+   "checks": {
+    "i_fork_twice_attempt1": {
+     "ok": true,
+     "same_trials": true,
+     "n": 13,
+     "failed": [],
+     "exact_rows": 13,
+     "max_dpos_mm": 0.0,
+     "max_drot_deg": 2.4148365394514667e-06
+    },
+    "ii_fork_twice_after_failure": {
+     "ok": true,
+     "same_trials": true,
+     "n": 57,
+     "failed": [],
+     "exact_rows": 57,
+     "max_dpos_mm": 0.0,
+     "max_drot_deg": 2.4148365394514667e-06
+    },
+    "iii_fork_vs_uninterrupted_after_failure": {
+     "ok": true,
+     "same_trials": true,
+     "n": 57,
+     "failed": [],
+     "exact_rows": 57,
+     "max_dpos_mm": 0.0,
+     "max_drot_deg": 2.4148365394514667e-06
+    },
+    "iv_fork_vs_uninterrupted_attempt1": {
+     "ok": true,
+     "same_trials": true,
+     "n": 13,
+     "failed": [],
+     "exact_rows": 13,
+     "max_dpos_mm": 0.0,
+     "max_drot_deg": 2.4148365394514667e-06
+    }
+   },
+   "seconds": 647.9
+  },
+  {
+   "object": "YcbFoamBrick",
+   "placement_seed": 1805,
+   "ok": true,
+   "errors": {
+    "A": 0,
+    "B": 0,
+    "U": 0
+   },
+   "counts": {
+    "trials": 13,
+    "after_failure": 0,
+    "attempt3": 0,
+    "masked_after_failure": 0,
+    "exact_A_B": 13,
+    "exact_A_U": 13
+   },
+   "checks": {
+    "i_fork_twice_attempt1": {
+     "ok": true,
+     "same_trials": true,
+     "n": 13,
+     "failed": [],
+     "exact_rows": 13,
+     "max_dpos_mm": 0.0,
+     "max_drot_deg": 0.0
+    },
+    "ii_fork_twice_after_failure": {
+     "ok": true,
+     "same_trials": true,
+     "n": 0,
+     "failed": [],
+     "exact_rows": 0,
+     "max_dpos_mm": 0.0,
+     "max_drot_deg": 0.0
+    },
+    "iii_fork_vs_uninterrupted_after_failure": {
+     "ok": true,
+     "same_trials": true,
+     "n": 0,
+     "failed": [],
+     "exact_rows": 0,
+     "max_dpos_mm": 0.0,
+     "max_drot_deg": 0.0
+    },
+    "iv_fork_vs_uninterrupted_attempt1": {
+     "ok": true,
+     "same_trials": true,
+     "n": 13,
+     "failed": [],
+     "exact_rows": 13,
+     "max_dpos_mm": 0.0,
+     "max_drot_deg": 0.0
+    }
+   },
+   "seconds": 122.0
+  },
+  {
+   "object": "YcbFoamBrick",
+   "placement_seed": 1806,
+   "ok": true,
+   "errors": {
+    "A": 0,
+    "B": 0,
+    "U": 0
+   },
+   "counts": {
+    "trials": 70,
+    "after_failure": 57,
+    "attempt3": 32,
+    "masked_after_failure": 32,
+    "exact_A_B": 70,
+    "exact_A_U": 70
+   },
+   "checks": {
+    "i_fork_twice_attempt1": {
+     "ok": true,
+     "same_trials": true,
+     "n": 13,
+     "failed": [],
+     "exact_rows": 13,
+     "max_dpos_mm": 0.0,
+     "max_drot_deg": 0.0
+    },
+    "ii_fork_twice_after_failure": {
+     "ok": true,
+     "same_trials": true,
+     "n": 57,
+     "failed": [],
+     "exact_rows": 57,
+     "max_dpos_mm": 0.0,
+     "max_drot_deg": 2.4148365394514667e-06
+    },
+    "iii_fork_vs_uninterrupted_after_failure": {
+     "ok": true,
+     "same_trials": true,
+     "n": 57,
+     "failed": [],
+     "exact_rows": 57,
+     "max_dpos_mm": 0.0,
+     "max_drot_deg": 2.4148365394514667e-06
+    },
+    "iv_fork_vs_uninterrupted_attempt1": {
+     "ok": true,
+     "same_trials": true,
+     "n": 13,
+     "failed": [],
+     "exact_rows": 13,
+     "max_dpos_mm": 0.0,
+     "max_drot_deg": 0.0
+    }
+   },
+   "seconds": 665.7
+  },
+  {
+   "object": "YcbFoamBrick",
+   "placement_seed": 1807,
+   "ok": true,
+   "errors": {
+    "A": 0,
+    "B": 0,
+    "U": 0
+   },
+   "counts": {
+    "trials": 63,
+    "after_failure": 50,
+    "attempt3": 0,
+    "masked_after_failure": 32,
+    "exact_A_B": 63,
+    "exact_A_U": 63
+   },
+   "checks": {
+    "i_fork_twice_attempt1": {
+     "ok": true,
+     "same_trials": true,
+     "n": 13,
+     "failed": [],
+     "exact_rows": 13,
+     "max_dpos_mm": 0.0,
+     "max_drot_deg": 2.4148365394514667e-06
+    },
+    "ii_fork_twice_after_failure": {
+     "ok": true,
+     "same_trials": true,
+     "n": 50,
+     "failed": [],
+     "exact_rows": 50,
+     "max_dpos_mm": 0.0,
+     "max_drot_deg": 2.4148365394514667e-06
+    },
+    "iii_fork_vs_uninterrupted_after_failure": {
+     "ok": true,
+     "same_trials": true,
+     "n": 50,
+     "failed": [],
+     "exact_rows": 50,
+     "max_dpos_mm": 0.0,
+     "max_drot_deg": 2.4148365394514667e-06
+    },
+    "iv_fork_vs_uninterrupted_attempt1": {
+     "ok": true,
+     "same_trials": true,
+     "n": 13,
+     "failed": [],
+     "exact_rows": 13,
+     "max_dpos_mm": 0.0,
+     "max_drot_deg": 2.4148365394514667e-06
+    }
+   },
+   "seconds": 638.0
+  },
+  {
+   "object": "YcbFoamBrick",
+   "placement_seed": 1808,
+   "ok": true,
+   "errors": {
+    "A": 0,
+    "B": 0,
+    "U": 0
+   },
+   "counts": {
+    "trials": 111,
+    "after_failure": 98,
+    "attempt3": 48,
+    "masked_after_failure": 56,
+    "exact_A_B": 111,
+    "exact_A_U": 111
+   },
+   "checks": {
+    "i_fork_twice_attempt1": {
+     "ok": true,
+     "same_trials": true,
+     "n": 13,
+     "failed": [],
+     "exact_rows": 13,
+     "max_dpos_mm": 0.0,
+     "max_drot_deg": 2.4148365394514667e-06
+    },
+    "ii_fork_twice_after_failure": {
+     "ok": true,
+     "same_trials": true,
+     "n": 98,
+     "failed": [],
+     "exact_rows": 98,
+     "max_dpos_mm": 0.0,
+     "max_drot_deg": 2.9575586669421963e-06
+    },
+    "iii_fork_vs_uninterrupted_after_failure": {
+     "ok": true,
+     "same_trials": true,
+     "n": 98,
+     "failed": [],
+     "exact_rows": 98,
+     "max_dpos_mm": 0.0,
+     "max_drot_deg": 2.9575586669421963e-06
+    },
+    "iv_fork_vs_uninterrupted_attempt1": {
+     "ok": true,
+     "same_trials": true,
+     "n": 13,
+     "failed": [],
+     "exact_rows": 13,
+     "max_dpos_mm": 0.0,
+     "max_drot_deg": 2.4148365394514667e-06
+    }
+   },
+   "seconds": 1006.0
+  },
+  {
+   "object": "YcbFoamBrick",
+   "placement_seed": 1809,
+   "ok": true,
+   "errors": {
+    "A": 0,
+    "B": 0,
+    "U": 0
+   },
+   "counts": {
+    "trials": 119,
+    "after_failure": 106,
+    "attempt3": 56,
+    "masked_after_failure": 60,
+    "exact_A_B": 119,
+    "exact_A_U": 119
+   },
+   "checks": {
+    "i_fork_twice_attempt1": {
+     "ok": true,
+     "same_trials": true,
+     "n": 13,
+     "failed": [],
+     "exact_rows": 13,
+     "max_dpos_mm": 0.0,
+     "max_drot_deg": 2.4148365394514667e-06
+    },
+    "ii_fork_twice_after_failure": {
+     "ok": true,
+     "same_trials": true,
+     "n": 106,
+     "failed": [],
+     "exact_rows": 106,
+     "max_dpos_mm": 0.0,
+     "max_drot_deg": 2.4148365394514667e-06
+    },
+    "iii_fork_vs_uninterrupted_after_failure": {
+     "ok": true,
+     "same_trials": true,
+     "n": 106,
+     "failed": [],
+     "exact_rows": 106,
+     "max_dpos_mm": 0.0,
+     "max_drot_deg": 2.4148365394514667e-06
+    },
+    "iv_fork_vs_uninterrupted_attempt1": {
+     "ok": true,
+     "same_trials": true,
+     "n": 13,
+     "failed": [],
+     "exact_rows": 13,
+     "max_dpos_mm": 0.0,
+     "max_drot_deg": 2.4148365394514667e-06
+    }
+   },
+   "seconds": 1040.9
+  },
+  {
+   "object": "YcbGelatinBox",
+   "placement_seed": 1800,
+   "ok": true,
+   "errors": {
+    "A": 0,
+    "B": 0,
+    "U": 0
+   },
+   "counts": {
+    "trials": 13,
+    "after_failure": 0,
+    "attempt3": 0,
+    "masked_after_failure": 0,
+    "exact_A_B": 13,
+    "exact_A_U": 13
+   },
+   "checks": {
+    "i_fork_twice_attempt1": {
+     "ok": true,
+     "same_trials": true,
+     "n": 13,
+     "failed": [],
+     "exact_rows": 13,
+     "max_dpos_mm": 0.0,
+     "max_drot_deg": 0.0
+    },
+    "ii_fork_twice_after_failure": {
+     "ok": true,
+     "same_trials": true,
+     "n": 0,
+     "failed": [],
+     "exact_rows": 0,
+     "max_dpos_mm": 0.0,
+     "max_drot_deg": 0.0
+    },
+    "iii_fork_vs_uninterrupted_after_failure": {
+     "ok": true,
+     "same_trials": true,
+     "n": 0,
+     "failed": [],
+     "exact_rows": 0,
+     "max_dpos_mm": 0.0,
+     "max_drot_deg": 0.0
+    },
+    "iv_fork_vs_uninterrupted_attempt1": {
+     "ok": true,
+     "same_trials": true,
+     "n": 13,
+     "failed": [],
+     "exact_rows": 13,
+     "max_dpos_mm": 0.0,
+     "max_drot_deg": 0.0
+    }
+   },
+   "seconds": 155.2
+  },
+  {
+   "object": "YcbGelatinBox",
+   "placement_seed": 1801,
+   "ok": true,
+   "errors": {
+    "A": 0,
+    "B": 0,
+    "U": 0
+   },
+   "counts": {
+    "trials": 13,
+    "after_failure": 0,
+    "attempt3": 0,
+    "masked_after_failure": 0,
+    "exact_A_B": 13,
+    "exact_A_U": 13
+   },
+   "checks": {
+    "i_fork_twice_attempt1": {
+     "ok": true,
+     "same_trials": true,
+     "n": 13,
+     "failed": [],
+     "exact_rows": 13,
+     "max_dpos_mm": 0.0,
+     "max_drot_deg": 0.0
+    },
+    "ii_fork_twice_after_failure": {
+     "ok": true,
+     "same_trials": true,
+     "n": 0,
+     "failed": [],
+     "exact_rows": 0,
+     "max_dpos_mm": 0.0,
+     "max_drot_deg": 0.0
+    },
+    "iii_fork_vs_uninterrupted_after_failure": {
+     "ok": true,
+     "same_trials": true,
+     "n": 0,
+     "failed": [],
+     "exact_rows": 0,
+     "max_dpos_mm": 0.0,
+     "max_drot_deg": 0.0
+    },
+    "iv_fork_vs_uninterrupted_attempt1": {
+     "ok": true,
+     "same_trials": true,
+     "n": 13,
+     "failed": [],
+     "exact_rows": 13,
+     "max_dpos_mm": 0.0,
+     "max_drot_deg": 0.0
+    }
+   },
+   "seconds": 139.7
+  },
+  {
+   "object": "YcbGelatinBox",
+   "placement_seed": 1802,
+   "ok": true,
+   "errors": {
+    "A": 0,
+    "B": 0,
+    "U": 0
+   },
+   "counts": {
+    "trials": 13,
+    "after_failure": 0,
+    "attempt3": 0,
+    "masked_after_failure": 0,
+    "exact_A_B": 13,
+    "exact_A_U": 13
+   },
+   "checks": {
+    "i_fork_twice_attempt1": {
+     "ok": true,
+     "same_trials": true,
+     "n": 13,
+     "failed": [],
+     "exact_rows": 13,
+     "max_dpos_mm": 0.0,
+     "max_drot_deg": 0.0
+    },
+    "ii_fork_twice_after_failure": {
+     "ok": true,
+     "same_trials": true,
+     "n": 0,
+     "failed": [],
+     "exact_rows": 0,
+     "max_dpos_mm": 0.0,
+     "max_drot_deg": 0.0
+    },
+    "iii_fork_vs_uninterrupted_after_failure": {
+     "ok": true,
+     "same_trials": true,
+     "n": 0,
+     "failed": [],
+     "exact_rows": 0,
+     "max_dpos_mm": 0.0,
+     "max_drot_deg": 0.0
+    },
+    "iv_fork_vs_uninterrupted_attempt1": {
+     "ok": true,
+     "same_trials": true,
+     "n": 13,
+     "failed": [],
+     "exact_rows": 13,
+     "max_dpos_mm": 0.0,
+     "max_drot_deg": 0.0
+    }
+   },
+   "seconds": 138.8
+  },
+  {
+   "object": "YcbGelatinBox",
+   "placement_seed": 1803,
+   "ok": true,
+   "errors": {
+    "A": 0,
+    "B": 0,
+    "U": 0
+   },
+   "counts": {
+    "trials": 13,
+    "after_failure": 0,
+    "attempt3": 0,
+    "masked_after_failure": 0,
+    "exact_A_B": 13,
+    "exact_A_U": 13
+   },
+   "checks": {
+    "i_fork_twice_attempt1": {
+     "ok": true,
+     "same_trials": true,
+     "n": 13,
+     "failed": [],
+     "exact_rows": 13,
+     "max_dpos_mm": 0.0,
+     "max_drot_deg": 0.0
+    },
+    "ii_fork_twice_after_failure": {
+     "ok": true,
+     "same_trials": true,
+     "n": 0,
+     "failed": [],
+     "exact_rows": 0,
+     "max_dpos_mm": 0.0,
+     "max_drot_deg": 0.0
+    },
+    "iii_fork_vs_uninterrupted_after_failure": {
+     "ok": true,
+     "same_trials": true,
+     "n": 0,
+     "failed": [],
+     "exact_rows": 0,
+     "max_dpos_mm": 0.0,
+     "max_drot_deg": 0.0
+    },
+    "iv_fork_vs_uninterrupted_attempt1": {
+     "ok": true,
+     "same_trials": true,
+     "n": 13,
+     "failed": [],
+     "exact_rows": 13,
+     "max_dpos_mm": 0.0,
+     "max_drot_deg": 0.0
+    }
+   },
+   "seconds": 124.3
+  },
+  {
+   "object": "YcbGelatinBox",
+   "placement_seed": 1804,
+   "ok": true,
+   "errors": {
+    "A": 0,
+    "B": 0,
+    "U": 0
+   },
+   "counts": {
+    "trials": 13,
+    "after_failure": 0,
+    "attempt3": 0,
+    "masked_after_failure": 0,
+    "exact_A_B": 13,
+    "exact_A_U": 13
+   },
+   "checks": {
+    "i_fork_twice_attempt1": {
+     "ok": true,
+     "same_trials": true,
+     "n": 13,
+     "failed": [],
+     "exact_rows": 13,
+     "max_dpos_mm": 0.0,
+     "max_drot_deg": 0.0
+    },
+    "ii_fork_twice_after_failure": {
+     "ok": true,
+     "same_trials": true,
+     "n": 0,
+     "failed": [],
+     "exact_rows": 0,
+     "max_dpos_mm": 0.0,
+     "max_drot_deg": 0.0
+    },
+    "iii_fork_vs_uninterrupted_after_failure": {
+     "ok": true,
+     "same_trials": true,
+     "n": 0,
+     "failed": [],
+     "exact_rows": 0,
+     "max_dpos_mm": 0.0,
+     "max_drot_deg": 0.0
+    },
+    "iv_fork_vs_uninterrupted_attempt1": {
+     "ok": true,
+     "same_trials": true,
+     "n": 13,
+     "failed": [],
+     "exact_rows": 13,
+     "max_dpos_mm": 0.0,
+     "max_drot_deg": 0.0
+    }
+   },
+   "seconds": 122.0
+  },
+  {
+   "object": "YcbGelatinBox",
+   "placement_seed": 1805,
+   "ok": true,
+   "errors": {
+    "A": 0,
+    "B": 0,
+    "U": 0
+   },
+   "counts": {
+    "trials": 54,
+    "after_failure": 41,
+    "attempt3": 16,
+    "masked_after_failure": 24,
+    "exact_A_B": 54,
+    "exact_A_U": 54
+   },
+   "checks": {
+    "i_fork_twice_attempt1": {
+     "ok": true,
+     "same_trials": true,
+     "n": 13,
+     "failed": [],
+     "exact_rows": 13,
+     "max_dpos_mm": 0.0,
+     "max_drot_deg": 0.0
+    },
+    "ii_fork_twice_after_failure": {
+     "ok": true,
+     "same_trials": true,
+     "n": 41,
+     "failed": [],
+     "exact_rows": 41,
+     "max_dpos_mm": 0.0,
+     "max_drot_deg": 1.7075472925031877e-06
+    },
+    "iii_fork_vs_uninterrupted_after_failure": {
+     "ok": true,
+     "same_trials": true,
+     "n": 41,
+     "failed": [],
+     "exact_rows": 41,
+     "max_dpos_mm": 0.0,
+     "max_drot_deg": 1.7075472925031877e-06
+    },
+    "iv_fork_vs_uninterrupted_attempt1": {
+     "ok": true,
+     "same_trials": true,
+     "n": 13,
+     "failed": [],
+     "exact_rows": 13,
+     "max_dpos_mm": 0.0,
+     "max_drot_deg": 0.0
+    }
+   },
+   "seconds": 550.6
+  },
+  {
+   "object": "YcbGelatinBox",
+   "placement_seed": 1806,
+   "ok": true,
+   "errors": {
+    "A": 0,
+    "B": 0,
+    "U": 0
+   },
+   "counts": {
+    "trials": 13,
+    "after_failure": 0,
+    "attempt3": 0,
+    "masked_after_failure": 0,
+    "exact_A_B": 13,
+    "exact_A_U": 13
+   },
+   "checks": {
+    "i_fork_twice_attempt1": {
+     "ok": true,
+     "same_trials": true,
+     "n": 13,
+     "failed": [],
+     "exact_rows": 13,
+     "max_dpos_mm": 0.0,
+     "max_drot_deg": 0.0
+    },
+    "ii_fork_twice_after_failure": {
+     "ok": true,
+     "same_trials": true,
+     "n": 0,
+     "failed": [],
+     "exact_rows": 0,
+     "max_dpos_mm": 0.0,
+     "max_drot_deg": 0.0
+    },
+    "iii_fork_vs_uninterrupted_after_failure": {
+     "ok": true,
+     "same_trials": true,
+     "n": 0,
+     "failed": [],
+     "exact_rows": 0,
+     "max_dpos_mm": 0.0,
+     "max_drot_deg": 0.0
+    },
+    "iv_fork_vs_uninterrupted_attempt1": {
+     "ok": true,
+     "same_trials": true,
+     "n": 13,
+     "failed": [],
+     "exact_rows": 13,
+     "max_dpos_mm": 0.0,
+     "max_drot_deg": 0.0
+    }
+   },
+   "seconds": 140.4
+  },
+  {
+   "object": "YcbGelatinBox",
+   "placement_seed": 1807,
+   "ok": true,
+   "errors": {
+    "A": 0,
+    "B": 0,
+    "U": 0
+   },
+   "counts": {
+    "trials": 38,
+    "after_failure": 25,
+    "attempt3": 0,
+    "masked_after_failure": 16,
+    "exact_A_B": 38,
+    "exact_A_U": 38
+   },
+   "checks": {
+    "i_fork_twice_attempt1": {
+     "ok": true,
+     "same_trials": true,
+     "n": 13,
+     "failed": [],
+     "exact_rows": 13,
+     "max_dpos_mm": 0.0,
+     "max_drot_deg": 2.4148365394514667e-06
+    },
+    "ii_fork_twice_after_failure": {
+     "ok": true,
+     "same_trials": true,
+     "n": 25,
+     "failed": [],
+     "exact_rows": 25,
+     "max_dpos_mm": 0.0,
+     "max_drot_deg": 0.0
+    },
+    "iii_fork_vs_uninterrupted_after_failure": {
+     "ok": true,
+     "same_trials": true,
+     "n": 25,
+     "failed": [],
+     "exact_rows": 25,
+     "max_dpos_mm": 0.0,
+     "max_drot_deg": 0.0
+    },
+    "iv_fork_vs_uninterrupted_attempt1": {
+     "ok": true,
+     "same_trials": true,
+     "n": 13,
+     "failed": [],
+     "exact_rows": 13,
+     "max_dpos_mm": 0.0,
+     "max_drot_deg": 2.4148365394514667e-06
+    }
+   },
+   "seconds": 333.9
+  },
+  {
+   "object": "YcbGelatinBox",
+   "placement_seed": 1808,
+   "ok": true,
+   "errors": {
+    "A": 0,
+    "B": 0,
+    "U": 0
+   },
+   "counts": {
+    "trials": 13,
+    "after_failure": 0,
+    "attempt3": 0,
+    "masked_after_failure": 0,
+    "exact_A_B": 13,
+    "exact_A_U": 13
+   },
+   "checks": {
+    "i_fork_twice_attempt1": {
+     "ok": true,
+     "same_trials": true,
+     "n": 13,
+     "failed": [],
+     "exact_rows": 13,
+     "max_dpos_mm": 0.0,
+     "max_drot_deg": 0.0
+    },
+    "ii_fork_twice_after_failure": {
+     "ok": true,
+     "same_trials": true,
+     "n": 0,
+     "failed": [],
+     "exact_rows": 0,
+     "max_dpos_mm": 0.0,
+     "max_drot_deg": 0.0
+    },
+    "iii_fork_vs_uninterrupted_after_failure": {
+     "ok": true,
+     "same_trials": true,
+     "n": 0,
+     "failed": [],
+     "exact_rows": 0,
+     "max_dpos_mm": 0.0,
+     "max_drot_deg": 0.0
+    },
+    "iv_fork_vs_uninterrupted_attempt1": {
+     "ok": true,
+     "same_trials": true,
+     "n": 13,
+     "failed": [],
+     "exact_rows": 13,
+     "max_dpos_mm": 0.0,
+     "max_drot_deg": 0.0
+    }
+   },
+   "seconds": 104.8
+  },
+  {
+   "object": "YcbGelatinBox",
+   "placement_seed": 1809,
+   "ok": true,
+   "errors": {
+    "A": 0,
+    "B": 0,
+    "U": 0
+   },
+   "counts": {
+    "trials": 13,
+    "after_failure": 0,
+    "attempt3": 0,
+    "masked_after_failure": 0,
+    "exact_A_B": 13,
+    "exact_A_U": 13
+   },
+   "checks": {
+    "i_fork_twice_attempt1": {
+     "ok": true,
+     "same_trials": true,
+     "n": 13,
+     "failed": [],
+     "exact_rows": 13,
+     "max_dpos_mm": 0.0,
+     "max_drot_deg": 0.0
+    },
+    "ii_fork_twice_after_failure": {
+     "ok": true,
+     "same_trials": true,
+     "n": 0,
+     "failed": [],
+     "exact_rows": 0,
+     "max_dpos_mm": 0.0,
+     "max_drot_deg": 0.0
+    },
+    "iii_fork_vs_uninterrupted_after_failure": {
+     "ok": true,
+     "same_trials": true,
+     "n": 0,
+     "failed": [],
+     "exact_rows": 0,
+     "max_dpos_mm": 0.0,
+     "max_drot_deg": 0.0
+    },
+    "iv_fork_vs_uninterrupted_attempt1": {
+     "ok": true,
+     "same_trials": true,
+     "n": 13,
+     "failed": [],
+     "exact_rows": 13,
+     "max_dpos_mm": 0.0,
+     "max_drot_deg": 0.0
+    }
+   },
+   "seconds": 120.7
+  },
+  {
+   "object": "YcbMediumClamp",
+   "placement_seed": 1800,
+   "ok": true,
+   "errors": {
+    "A": 0,
+    "B": 0,
+    "U": 0
+   },
+   "counts": {
+    "trials": 13,
+    "after_failure": 0,
+    "attempt3": 0,
+    "masked_after_failure": 0,
+    "exact_A_B": 13,
+    "exact_A_U": 13
+   },
+   "checks": {
+    "i_fork_twice_attempt1": {
+     "ok": true,
+     "same_trials": true,
+     "n": 13,
+     "failed": [],
+     "exact_rows": 13,
+     "max_dpos_mm": 0.0,
+     "max_drot_deg": 1.7075472925031877e-06
+    },
+    "ii_fork_twice_after_failure": {
+     "ok": true,
+     "same_trials": true,
+     "n": 0,
+     "failed": [],
+     "exact_rows": 0,
+     "max_dpos_mm": 0.0,
+     "max_drot_deg": 0.0
+    },
+    "iii_fork_vs_uninterrupted_after_failure": {
+     "ok": true,
+     "same_trials": true,
+     "n": 0,
+     "failed": [],
+     "exact_rows": 0,
+     "max_dpos_mm": 0.0,
+     "max_drot_deg": 0.0
+    },
+    "iv_fork_vs_uninterrupted_attempt1": {
+     "ok": true,
+     "same_trials": true,
+     "n": 13,
+     "failed": [],
+     "exact_rows": 13,
+     "max_dpos_mm": 0.0,
+     "max_drot_deg": 1.7075472925031877e-06
+    }
+   },
+   "seconds": 195.8
+  },
+  {
+   "object": "YcbMediumClamp",
+   "placement_seed": 1801,
+   "ok": true,
+   "errors": {
+    "A": 0,
+    "B": 0,
+    "U": 0
+   },
+   "counts": {
+    "trials": 13,
+    "after_failure": 0,
+    "attempt3": 0,
+    "masked_after_failure": 0,
+    "exact_A_B": 13,
+    "exact_A_U": 13
+   },
+   "checks": {
+    "i_fork_twice_attempt1": {
+     "ok": true,
+     "same_trials": true,
+     "n": 13,
+     "failed": [],
+     "exact_rows": 13,
+     "max_dpos_mm": 0.0,
+     "max_drot_deg": 0.0
+    },
+    "ii_fork_twice_after_failure": {
+     "ok": true,
+     "same_trials": true,
+     "n": 0,
+     "failed": [],
+     "exact_rows": 0,
+     "max_dpos_mm": 0.0,
+     "max_drot_deg": 0.0
+    },
+    "iii_fork_vs_uninterrupted_after_failure": {
+     "ok": true,
+     "same_trials": true,
+     "n": 0,
+     "failed": [],
+     "exact_rows": 0,
+     "max_dpos_mm": 0.0,
+     "max_drot_deg": 0.0
+    },
+    "iv_fork_vs_uninterrupted_attempt1": {
+     "ok": true,
+     "same_trials": true,
+     "n": 13,
+     "failed": [],
+     "exact_rows": 13,
+     "max_dpos_mm": 0.0,
+     "max_drot_deg": 0.0
+    }
+   },
+   "seconds": 198.4
+  },
+  {
+   "object": "YcbMediumClamp",
+   "placement_seed": 1802,
+   "ok": true,
+   "errors": {
+    "A": 0,
+    "B": 0,
+    "U": 0
+   },
+   "counts": {
+    "trials": 13,
+    "after_failure": 0,
+    "attempt3": 0,
+    "masked_after_failure": 0,
+    "exact_A_B": 13,
+    "exact_A_U": 13
+   },
+   "checks": {
+    "i_fork_twice_attempt1": {
+     "ok": true,
+     "same_trials": true,
+     "n": 13,
+     "failed": [],
+     "exact_rows": 13,
+     "max_dpos_mm": 0.0,
+     "max_drot_deg": 2.4148365394514667e-06
+    },
+    "ii_fork_twice_after_failure": {
+     "ok": true,
+     "same_trials": true,
+     "n": 0,
+     "failed": [],
+     "exact_rows": 0,
+     "max_dpos_mm": 0.0,
+     "max_drot_deg": 0.0
+    },
+    "iii_fork_vs_uninterrupted_after_failure": {
+     "ok": true,
+     "same_trials": true,
+     "n": 0,
+     "failed": [],
+     "exact_rows": 0,
+     "max_dpos_mm": 0.0,
+     "max_drot_deg": 0.0
+    },
+    "iv_fork_vs_uninterrupted_attempt1": {
+     "ok": true,
+     "same_trials": true,
+     "n": 13,
+     "failed": [],
+     "exact_rows": 13,
+     "max_dpos_mm": 0.0,
+     "max_drot_deg": 2.4148365394514667e-06
+    }
+   },
+   "seconds": 177.4
+  },
+  {
+   "object": "YcbMediumClamp",
+   "placement_seed": 1803,
+   "ok": true,
+   "errors": {
+    "A": 0,
+    "B": 0,
+    "U": 0
+   },
+   "counts": {
+    "trials": 13,
+    "after_failure": 0,
+    "attempt3": 0,
+    "masked_after_failure": 0,
+    "exact_A_B": 13,
+    "exact_A_U": 13
+   },
+   "checks": {
+    "i_fork_twice_attempt1": {
+     "ok": true,
+     "same_trials": true,
+     "n": 13,
+     "failed": [],
+     "exact_rows": 13,
+     "max_dpos_mm": 0.0,
+     "max_drot_deg": 0.0
+    },
+    "ii_fork_twice_after_failure": {
+     "ok": true,
+     "same_trials": true,
+     "n": 0,
+     "failed": [],
+     "exact_rows": 0,
+     "max_dpos_mm": 0.0,
+     "max_drot_deg": 0.0
+    },
+    "iii_fork_vs_uninterrupted_after_failure": {
+     "ok": true,
+     "same_trials": true,
+     "n": 0,
+     "failed": [],
+     "exact_rows": 0,
+     "max_dpos_mm": 0.0,
+     "max_drot_deg": 0.0
+    },
+    "iv_fork_vs_uninterrupted_attempt1": {
+     "ok": true,
+     "same_trials": true,
+     "n": 13,
+     "failed": [],
+     "exact_rows": 13,
+     "max_dpos_mm": 0.0,
+     "max_drot_deg": 0.0
+    }
+   },
+   "seconds": 179.9
+  },
+  {
+   "object": "YcbMediumClamp",
+   "placement_seed": 1804,
+   "ok": true,
+   "errors": {
+    "A": 0,
+    "B": 0,
+    "U": 0
+   },
+   "counts": {
+    "trials": 13,
+    "after_failure": 0,
+    "attempt3": 0,
+    "masked_after_failure": 0,
+    "exact_A_B": 13,
+    "exact_A_U": 13
+   },
+   "checks": {
+    "i_fork_twice_attempt1": {
+     "ok": true,
+     "same_trials": true,
+     "n": 13,
+     "failed": [],
+     "exact_rows": 13,
+     "max_dpos_mm": 0.0,
+     "max_drot_deg": 0.0
+    },
+    "ii_fork_twice_after_failure": {
+     "ok": true,
+     "same_trials": true,
+     "n": 0,
+     "failed": [],
+     "exact_rows": 0,
+     "max_dpos_mm": 0.0,
+     "max_drot_deg": 0.0
+    },
+    "iii_fork_vs_uninterrupted_after_failure": {
+     "ok": true,
+     "same_trials": true,
+     "n": 0,
+     "failed": [],
+     "exact_rows": 0,
+     "max_dpos_mm": 0.0,
+     "max_drot_deg": 0.0
+    },
+    "iv_fork_vs_uninterrupted_attempt1": {
+     "ok": true,
+     "same_trials": true,
+     "n": 13,
+     "failed": [],
+     "exact_rows": 13,
+     "max_dpos_mm": 0.0,
+     "max_drot_deg": 0.0
+    }
+   },
+   "seconds": 177.0
+  },
+  {
+   "object": "YcbMediumClamp",
+   "placement_seed": 1805,
+   "ok": true,
+   "errors": {
+    "A": 0,
+    "B": 0,
+    "U": 0
+   },
+   "counts": {
+    "trials": 13,
+    "after_failure": 0,
+    "attempt3": 0,
+    "masked_after_failure": 0,
+    "exact_A_B": 13,
+    "exact_A_U": 13
+   },
+   "checks": {
+    "i_fork_twice_attempt1": {
+     "ok": true,
+     "same_trials": true,
+     "n": 13,
+     "failed": [],
+     "exact_rows": 13,
+     "max_dpos_mm": 0.0,
+     "max_drot_deg": 1.7075472925031877e-06
+    },
+    "ii_fork_twice_after_failure": {
+     "ok": true,
+     "same_trials": true,
+     "n": 0,
+     "failed": [],
+     "exact_rows": 0,
+     "max_dpos_mm": 0.0,
+     "max_drot_deg": 0.0
+    },
+    "iii_fork_vs_uninterrupted_after_failure": {
+     "ok": true,
+     "same_trials": true,
+     "n": 0,
+     "failed": [],
+     "exact_rows": 0,
+     "max_dpos_mm": 0.0,
+     "max_drot_deg": 0.0
+    },
+    "iv_fork_vs_uninterrupted_attempt1": {
+     "ok": true,
+     "same_trials": true,
+     "n": 13,
+     "failed": [],
+     "exact_rows": 13,
+     "max_dpos_mm": 0.0,
+     "max_drot_deg": 1.7075472925031877e-06
+    }
+   },
+   "seconds": 197.2
+  },
+  {
+   "object": "YcbMediumClamp",
+   "placement_seed": 1806,
+   "ok": true,
+   "errors": {
+    "A": 0,
+    "B": 0,
+    "U": 0
+   },
+   "counts": {
+    "trials": 38,
+    "after_failure": 25,
+    "attempt3": 0,
+    "masked_after_failure": 16,
+    "exact_A_B": 38,
+    "exact_A_U": 38
+   },
+   "checks": {
+    "i_fork_twice_attempt1": {
+     "ok": true,
+     "same_trials": true,
+     "n": 13,
+     "failed": [],
+     "exact_rows": 13,
+     "max_dpos_mm": 0.0,
+     "max_drot_deg": 0.0
+    },
+    "ii_fork_twice_after_failure": {
+     "ok": true,
+     "same_trials": true,
+     "n": 25,
+     "failed": [],
+     "exact_rows": 25,
+     "max_dpos_mm": 0.0,
+     "max_drot_deg": 0.0
+    },
+    "iii_fork_vs_uninterrupted_after_failure": {
+     "ok": true,
+     "same_trials": true,
+     "n": 25,
+     "failed": [],
+     "exact_rows": 25,
+     "max_dpos_mm": 0.0,
+     "max_drot_deg": 0.0
+    },
+    "iv_fork_vs_uninterrupted_attempt1": {
+     "ok": true,
+     "same_trials": true,
+     "n": 13,
+     "failed": [],
+     "exact_rows": 13,
+     "max_dpos_mm": 0.0,
+     "max_drot_deg": 0.0
+    }
+   },
+   "seconds": 599.2
+  },
+  {
+   "object": "YcbMediumClamp",
+   "placement_seed": 1807,
+   "ok": true,
+   "errors": {
+    "A": 0,
+    "B": 0,
+    "U": 0
+   },
+   "counts": {
+    "trials": 13,
+    "after_failure": 0,
+    "attempt3": 0,
+    "masked_after_failure": 0,
+    "exact_A_B": 13,
+    "exact_A_U": 13
+   },
+   "checks": {
+    "i_fork_twice_attempt1": {
+     "ok": true,
+     "same_trials": true,
+     "n": 13,
+     "failed": [],
+     "exact_rows": 13,
+     "max_dpos_mm": 0.0,
+     "max_drot_deg": 0.0
+    },
+    "ii_fork_twice_after_failure": {
+     "ok": true,
+     "same_trials": true,
+     "n": 0,
+     "failed": [],
+     "exact_rows": 0,
+     "max_dpos_mm": 0.0,
+     "max_drot_deg": 0.0
+    },
+    "iii_fork_vs_uninterrupted_after_failure": {
+     "ok": true,
+     "same_trials": true,
+     "n": 0,
+     "failed": [],
+     "exact_rows": 0,
+     "max_dpos_mm": 0.0,
+     "max_drot_deg": 0.0
+    },
+    "iv_fork_vs_uninterrupted_attempt1": {
+     "ok": true,
+     "same_trials": true,
+     "n": 13,
+     "failed": [],
+     "exact_rows": 13,
+     "max_dpos_mm": 0.0,
+     "max_drot_deg": 0.0
+    }
+   },
+   "seconds": 196.7
+  },
+  {
+   "object": "YcbMediumClamp",
+   "placement_seed": 1808,
+   "ok": true,
+   "errors": {
+    "A": 0,
+    "B": 0,
+    "U": 0
+   },
+   "counts": {
+    "trials": 13,
+    "after_failure": 0,
+    "attempt3": 0,
+    "masked_after_failure": 0,
+    "exact_A_B": 13,
+    "exact_A_U": 13
+   },
+   "checks": {
+    "i_fork_twice_attempt1": {
+     "ok": true,
+     "same_trials": true,
+     "n": 13,
+     "failed": [],
+     "exact_rows": 13,
+     "max_dpos_mm": 0.0,
+     "max_drot_deg": 0.0
+    },
+    "ii_fork_twice_after_failure": {
+     "ok": true,
+     "same_trials": true,
+     "n": 0,
+     "failed": [],
+     "exact_rows": 0,
+     "max_dpos_mm": 0.0,
+     "max_drot_deg": 0.0
+    },
+    "iii_fork_vs_uninterrupted_after_failure": {
+     "ok": true,
+     "same_trials": true,
+     "n": 0,
+     "failed": [],
+     "exact_rows": 0,
+     "max_dpos_mm": 0.0,
+     "max_drot_deg": 0.0
+    },
+    "iv_fork_vs_uninterrupted_attempt1": {
+     "ok": true,
+     "same_trials": true,
+     "n": 13,
+     "failed": [],
+     "exact_rows": 13,
+     "max_dpos_mm": 0.0,
+     "max_drot_deg": 0.0
+    }
+   },
+   "seconds": 194.7
+  },
+  {
+   "object": "YcbMediumClamp",
+   "placement_seed": 1809,
+   "ok": true,
+   "errors": {
+    "A": 0,
+    "B": 0,
+    "U": 0
+   },
+   "counts": {
+    "trials": 13,
+    "after_failure": 0,
+    "attempt3": 0,
+    "masked_after_failure": 0,
+    "exact_A_B": 13,
+    "exact_A_U": 13
+   },
+   "checks": {
+    "i_fork_twice_attempt1": {
+     "ok": true,
+     "same_trials": true,
+     "n": 13,
+     "failed": [],
+     "exact_rows": 13,
+     "max_dpos_mm": 0.0,
+     "max_drot_deg": 0.0
+    },
+    "ii_fork_twice_after_failure": {
+     "ok": true,
+     "same_trials": true,
+     "n": 0,
+     "failed": [],
+     "exact_rows": 0,
+     "max_dpos_mm": 0.0,
+     "max_drot_deg": 0.0
+    },
+    "iii_fork_vs_uninterrupted_after_failure": {
+     "ok": true,
+     "same_trials": true,
+     "n": 0,
+     "failed": [],
+     "exact_rows": 0,
+     "max_dpos_mm": 0.0,
+     "max_drot_deg": 0.0
+    },
+    "iv_fork_vs_uninterrupted_attempt1": {
+     "ok": true,
+     "same_trials": true,
+     "n": 13,
+     "failed": [],
+     "exact_rows": 13,
+     "max_dpos_mm": 0.0,
+     "max_drot_deg": 0.0
+    }
+   },
+   "seconds": 198.9
+  },
+  {
+   "object": "YcbScissors",
+   "placement_seed": 1800,
+   "ok": true,
+   "errors": {
+    "A": 0,
+    "B": 0,
+    "U": 0
+   },
+   "counts": {
+    "trials": 54,
+    "after_failure": 41,
+    "attempt3": 16,
+    "masked_after_failure": 24,
+    "exact_A_B": 54,
+    "exact_A_U": 54
+   },
+   "checks": {
+    "i_fork_twice_attempt1": {
+     "ok": true,
+     "same_trials": true,
+     "n": 13,
+     "failed": [],
+     "exact_rows": 13,
+     "max_dpos_mm": 0.0,
+     "max_drot_deg": 2.4148365394514667e-06
+    },
+    "ii_fork_twice_after_failure": {
+     "ok": true,
+     "same_trials": true,
+     "n": 41,
+     "failed": [],
+     "exact_rows": 41,
+     "max_dpos_mm": 0.0,
+     "max_drot_deg": 1.7075472925031877e-06
+    },
+    "iii_fork_vs_uninterrupted_after_failure": {
+     "ok": true,
+     "same_trials": true,
+     "n": 41,
+     "failed": [],
+     "exact_rows": 41,
+     "max_dpos_mm": 0.0,
+     "max_drot_deg": 1.7075472925031877e-06
+    },
+    "iv_fork_vs_uninterrupted_attempt1": {
+     "ok": true,
+     "same_trials": true,
+     "n": 13,
+     "failed": [],
+     "exact_rows": 13,
+     "max_dpos_mm": 0.0,
+     "max_drot_deg": 2.4148365394514667e-06
+    }
+   },
+   "seconds": 661.6
+  },
+  {
+   "object": "YcbScissors",
+   "placement_seed": 1801,
+   "ok": true,
+   "errors": {
+    "A": 0,
+    "B": 0,
+    "U": 0
+   },
+   "counts": {
+    "trials": 46,
+    "after_failure": 33,
+    "attempt3": 8,
+    "masked_after_failure": 20,
+    "exact_A_B": 46,
+    "exact_A_U": 46
+   },
+   "checks": {
+    "i_fork_twice_attempt1": {
+     "ok": true,
+     "same_trials": true,
+     "n": 13,
+     "failed": [],
+     "exact_rows": 13,
+     "max_dpos_mm": 0.0,
+     "max_drot_deg": 1.7075472925031877e-06
+    },
+    "ii_fork_twice_after_failure": {
+     "ok": true,
+     "same_trials": true,
+     "n": 33,
+     "failed": [],
+     "exact_rows": 33,
+     "max_dpos_mm": 0.0,
+     "max_drot_deg": 2.4148365394514667e-06
+    },
+    "iii_fork_vs_uninterrupted_after_failure": {
+     "ok": true,
+     "same_trials": true,
+     "n": 33,
+     "failed": [],
+     "exact_rows": 33,
+     "max_dpos_mm": 0.0,
+     "max_drot_deg": 2.4148365394514667e-06
+    },
+    "iv_fork_vs_uninterrupted_attempt1": {
+     "ok": true,
+     "same_trials": true,
+     "n": 13,
+     "failed": [],
+     "exact_rows": 13,
+     "max_dpos_mm": 0.0,
+     "max_drot_deg": 1.7075472925031877e-06
+    }
+   },
+   "seconds": 636.0
+  },
+  {
+   "object": "YcbScissors",
+   "placement_seed": 1802,
+   "ok": true,
+   "errors": {
+    "A": 0,
+    "B": 0,
+    "U": 0
+   },
+   "counts": {
+    "trials": 13,
+    "after_failure": 0,
+    "attempt3": 0,
+    "masked_after_failure": 0,
+    "exact_A_B": 13,
+    "exact_A_U": 13
+   },
+   "checks": {
+    "i_fork_twice_attempt1": {
+     "ok": true,
+     "same_trials": true,
+     "n": 13,
+     "failed": [],
+     "exact_rows": 13,
+     "max_dpos_mm": 0.0,
+     "max_drot_deg": 0.0
+    },
+    "ii_fork_twice_after_failure": {
+     "ok": true,
+     "same_trials": true,
+     "n": 0,
+     "failed": [],
+     "exact_rows": 0,
+     "max_dpos_mm": 0.0,
+     "max_drot_deg": 0.0
+    },
+    "iii_fork_vs_uninterrupted_after_failure": {
+     "ok": true,
+     "same_trials": true,
+     "n": 0,
+     "failed": [],
+     "exact_rows": 0,
+     "max_dpos_mm": 0.0,
+     "max_drot_deg": 0.0
+    },
+    "iv_fork_vs_uninterrupted_attempt1": {
+     "ok": true,
+     "same_trials": true,
+     "n": 13,
+     "failed": [],
+     "exact_rows": 13,
+     "max_dpos_mm": 0.0,
+     "max_drot_deg": 0.0
+    }
+   },
+   "seconds": 156.8
+  },
+  {
+   "object": "YcbScissors",
+   "placement_seed": 1803,
+   "ok": true,
+   "errors": {
+    "A": 0,
+    "B": 0,
+    "U": 0
+   },
+   "counts": {
+    "trials": 54,
+    "after_failure": 41,
+    "attempt3": 16,
+    "masked_after_failure": 24,
+    "exact_A_B": 54,
+    "exact_A_U": 54
+   },
+   "checks": {
+    "i_fork_twice_attempt1": {
+     "ok": true,
+     "same_trials": true,
+     "n": 13,
+     "failed": [],
+     "exact_rows": 13,
+     "max_dpos_mm": 0.0,
+     "max_drot_deg": 0.0
+    },
+    "ii_fork_twice_after_failure": {
+     "ok": true,
+     "same_trials": true,
+     "n": 41,
+     "failed": [],
+     "exact_rows": 41,
+     "max_dpos_mm": 0.0,
+     "max_drot_deg": 2.9575586669421963e-06
+    },
+    "iii_fork_vs_uninterrupted_after_failure": {
+     "ok": true,
+     "same_trials": true,
+     "n": 41,
+     "failed": [],
+     "exact_rows": 41,
+     "max_dpos_mm": 0.0,
+     "max_drot_deg": 2.9575586669421963e-06
+    },
+    "iv_fork_vs_uninterrupted_attempt1": {
+     "ok": true,
+     "same_trials": true,
+     "n": 13,
+     "failed": [],
+     "exact_rows": 13,
+     "max_dpos_mm": 0.0,
+     "max_drot_deg": 0.0
+    }
+   },
+   "seconds": 589.8
+  },
+  {
+   "object": "YcbScissors",
+   "placement_seed": 1804,
+   "ok": true,
+   "errors": {
+    "A": 0,
+    "B": 0,
+    "U": 0
+   },
+   "counts": {
+    "trials": 46,
+    "after_failure": 33,
+    "attempt3": 8,
+    "masked_after_failure": 20,
+    "exact_A_B": 46,
+    "exact_A_U": 46
+   },
+   "checks": {
+    "i_fork_twice_attempt1": {
+     "ok": true,
+     "same_trials": true,
+     "n": 13,
+     "failed": [],
+     "exact_rows": 13,
+     "max_dpos_mm": 0.0,
+     "max_drot_deg": 0.0
+    },
+    "ii_fork_twice_after_failure": {
+     "ok": true,
+     "same_trials": true,
+     "n": 33,
+     "failed": [],
+     "exact_rows": 33,
+     "max_dpos_mm": 0.0,
+     "max_drot_deg": 2.4148365394514667e-06
+    },
+    "iii_fork_vs_uninterrupted_after_failure": {
+     "ok": true,
+     "same_trials": true,
+     "n": 33,
+     "failed": [],
+     "exact_rows": 33,
+     "max_dpos_mm": 0.0,
+     "max_drot_deg": 2.4148365394514667e-06
+    },
+    "iv_fork_vs_uninterrupted_attempt1": {
+     "ok": true,
+     "same_trials": true,
+     "n": 13,
+     "failed": [],
+     "exact_rows": 13,
+     "max_dpos_mm": 0.0,
+     "max_drot_deg": 0.0
+    }
+   },
+   "seconds": 587.8
+  },
+  {
+   "object": "YcbScissors",
+   "placement_seed": 1805,
+   "ok": true,
+   "errors": {
+    "A": 0,
+    "B": 0,
+    "U": 0
+   },
+   "counts": {
+    "trials": 62,
+    "after_failure": 49,
+    "attempt3": 24,
+    "masked_after_failure": 28,
+    "exact_A_B": 62,
+    "exact_A_U": 62
+   },
+   "checks": {
+    "i_fork_twice_attempt1": {
+     "ok": true,
+     "same_trials": true,
+     "n": 13,
+     "failed": [],
+     "exact_rows": 13,
+     "max_dpos_mm": 0.0,
+     "max_drot_deg": 0.0
+    },
+    "ii_fork_twice_after_failure": {
+     "ok": true,
+     "same_trials": true,
+     "n": 49,
+     "failed": [],
+     "exact_rows": 49,
+     "max_dpos_mm": 0.0,
+     "max_drot_deg": 2.9575586669421963e-06
+    },
+    "iii_fork_vs_uninterrupted_after_failure": {
+     "ok": true,
+     "same_trials": true,
+     "n": 49,
+     "failed": [],
+     "exact_rows": 49,
+     "max_dpos_mm": 0.0,
+     "max_drot_deg": 2.9575586669421963e-06
+    },
+    "iv_fork_vs_uninterrupted_attempt1": {
+     "ok": true,
+     "same_trials": true,
+     "n": 13,
+     "failed": [],
+     "exact_rows": 13,
+     "max_dpos_mm": 0.0,
+     "max_drot_deg": 0.0
+    }
+   },
+   "seconds": 1005.1
+  },
+  {
+   "object": "YcbScissors",
+   "placement_seed": 1806,
+   "ok": true,
+   "errors": {
+    "A": 0,
+    "B": 0,
+    "U": 0
+   },
+   "counts": {
+    "trials": 70,
+    "after_failure": 57,
+    "attempt3": 32,
+    "masked_after_failure": 32,
+    "exact_A_B": 70,
+    "exact_A_U": 70
+   },
+   "checks": {
+    "i_fork_twice_attempt1": {
+     "ok": true,
+     "same_trials": true,
+     "n": 13,
+     "failed": [],
+     "exact_rows": 13,
+     "max_dpos_mm": 0.0,
+     "max_drot_deg": 1.7075472925031877e-06
+    },
+    "ii_fork_twice_after_failure": {
+     "ok": true,
+     "same_trials": true,
+     "n": 57,
+     "failed": [],
+     "exact_rows": 57,
+     "max_dpos_mm": 0.0,
+     "max_drot_deg": 2.4148365394514667e-06
+    },
+    "iii_fork_vs_uninterrupted_after_failure": {
+     "ok": true,
+     "same_trials": true,
+     "n": 57,
+     "failed": [],
+     "exact_rows": 57,
+     "max_dpos_mm": 0.0,
+     "max_drot_deg": 2.4148365394514667e-06
+    },
+    "iv_fork_vs_uninterrupted_attempt1": {
+     "ok": true,
+     "same_trials": true,
+     "n": 13,
+     "failed": [],
+     "exact_rows": 13,
+     "max_dpos_mm": 0.0,
+     "max_drot_deg": 1.7075472925031877e-06
+    }
+   },
+   "seconds": 1044.8
+  },
+  {
+   "object": "YcbScissors",
+   "placement_seed": 1807,
+   "ok": true,
+   "errors": {
+    "A": 0,
+    "B": 0,
+    "U": 0
+   },
+   "counts": {
+    "trials": 13,
+    "after_failure": 0,
+    "attempt3": 0,
+    "masked_after_failure": 0,
+    "exact_A_B": 13,
+    "exact_A_U": 13
+   },
+   "checks": {
+    "i_fork_twice_attempt1": {
+     "ok": true,
+     "same_trials": true,
+     "n": 13,
+     "failed": [],
+     "exact_rows": 13,
+     "max_dpos_mm": 0.0,
+     "max_drot_deg": 1.7075472925031877e-06
+    },
+    "ii_fork_twice_after_failure": {
+     "ok": true,
+     "same_trials": true,
+     "n": 0,
+     "failed": [],
+     "exact_rows": 0,
+     "max_dpos_mm": 0.0,
+     "max_drot_deg": 0.0
+    },
+    "iii_fork_vs_uninterrupted_after_failure": {
+     "ok": true,
+     "same_trials": true,
+     "n": 0,
+     "failed": [],
+     "exact_rows": 0,
+     "max_dpos_mm": 0.0,
+     "max_drot_deg": 0.0
+    },
+    "iv_fork_vs_uninterrupted_attempt1": {
+     "ok": true,
+     "same_trials": true,
+     "n": 13,
+     "failed": [],
+     "exact_rows": 13,
+     "max_dpos_mm": 0.0,
+     "max_drot_deg": 1.7075472925031877e-06
+    }
+   },
+   "seconds": 160.7
+  },
+  {
+   "object": "YcbScissors",
+   "placement_seed": 1808,
+   "ok": true,
+   "errors": {
+    "A": 0,
+    "B": 0,
+    "U": 0
+   },
+   "counts": {
+    "trials": 54,
+    "after_failure": 41,
+    "attempt3": 16,
+    "masked_after_failure": 24,
+    "exact_A_B": 54,
+    "exact_A_U": 54
+   },
+   "checks": {
+    "i_fork_twice_attempt1": {
+     "ok": true,
+     "same_trials": true,
+     "n": 13,
+     "failed": [],
+     "exact_rows": 13,
+     "max_dpos_mm": 0.0,
+     "max_drot_deg": 2.4148365394514667e-06
+    },
+    "ii_fork_twice_after_failure": {
+     "ok": true,
+     "same_trials": true,
+     "n": 41,
+     "failed": [],
+     "exact_rows": 41,
+     "max_dpos_mm": 0.0,
+     "max_drot_deg": 2.4148365394514667e-06
+    },
+    "iii_fork_vs_uninterrupted_after_failure": {
+     "ok": true,
+     "same_trials": true,
+     "n": 41,
+     "failed": [],
+     "exact_rows": 41,
+     "max_dpos_mm": 0.0,
+     "max_drot_deg": 2.4148365394514667e-06
+    },
+    "iv_fork_vs_uninterrupted_attempt1": {
+     "ok": true,
+     "same_trials": true,
+     "n": 13,
+     "failed": [],
+     "exact_rows": 13,
+     "max_dpos_mm": 0.0,
+     "max_drot_deg": 2.4148365394514667e-06
+    }
+   },
+   "seconds": 664.3
+  },
+  {
+   "object": "YcbScissors",
+   "placement_seed": 1809,
+   "ok": true,
+   "errors": {
+    "A": 0,
+    "B": 0,
+    "U": 0
+   },
+   "counts": {
+    "trials": 87,
+    "after_failure": 74,
+    "attempt3": 24,
+    "masked_after_failure": 44,
+    "exact_A_B": 87,
+    "exact_A_U": 87
+   },
+   "checks": {
+    "i_fork_twice_attempt1": {
+     "ok": true,
+     "same_trials": true,
+     "n": 13,
+     "failed": [],
+     "exact_rows": 13,
+     "max_dpos_mm": 0.0,
+     "max_drot_deg": 1.7075472925031877e-06
+    },
+    "ii_fork_twice_after_failure": {
+     "ok": true,
+     "same_trials": true,
+     "n": 74,
+     "failed": [],
+     "exact_rows": 74,
+     "max_dpos_mm": 0.0,
+     "max_drot_deg": 2.4148365394514667e-06
+    },
+    "iii_fork_vs_uninterrupted_after_failure": {
+     "ok": true,
+     "same_trials": true,
+     "n": 74,
+     "failed": [],
+     "exact_rows": 74,
+     "max_dpos_mm": 0.0,
+     "max_drot_deg": 2.4148365394514667e-06
+    },
+    "iv_fork_vs_uninterrupted_attempt1": {
+     "ok": true,
+     "same_trials": true,
+     "n": 13,
+     "failed": [],
+     "exact_rows": 13,
+     "max_dpos_mm": 0.0,
+     "max_drot_deg": 1.7075472925031877e-06
+    }
+   },
+   "seconds": 1133.3
+  },
+  {
+   "object": "YcbStrawberry",
+   "placement_seed": 1800,
+   "ok": true,
+   "errors": {
+    "A": 0,
+    "B": 0,
+    "U": 0
+   },
+   "counts": {
+    "trials": 13,
+    "after_failure": 0,
+    "attempt3": 0,
+    "masked_after_failure": 0,
+    "exact_A_B": 13,
+    "exact_A_U": 13
+   },
+   "checks": {
+    "i_fork_twice_attempt1": {
+     "ok": true,
+     "same_trials": true,
+     "n": 13,
+     "failed": [],
+     "exact_rows": 13,
+     "max_dpos_mm": 0.0,
+     "max_drot_deg": 0.0
+    },
+    "ii_fork_twice_after_failure": {
+     "ok": true,
+     "same_trials": true,
+     "n": 0,
+     "failed": [],
+     "exact_rows": 0,
+     "max_dpos_mm": 0.0,
+     "max_drot_deg": 0.0
+    },
+    "iii_fork_vs_uninterrupted_after_failure": {
+     "ok": true,
+     "same_trials": true,
+     "n": 0,
+     "failed": [],
+     "exact_rows": 0,
+     "max_dpos_mm": 0.0,
+     "max_drot_deg": 0.0
+    },
+    "iv_fork_vs_uninterrupted_attempt1": {
+     "ok": true,
+     "same_trials": true,
+     "n": 13,
+     "failed": [],
+     "exact_rows": 13,
+     "max_dpos_mm": 0.0,
+     "max_drot_deg": 0.0
+    }
+   },
+   "seconds": 157.3
+  },
+  {
+   "object": "YcbStrawberry",
+   "placement_seed": 1801,
+   "ok": true,
+   "errors": {
+    "A": 0,
+    "B": 0,
+    "U": 0
+   },
+   "counts": {
+    "trials": 13,
+    "after_failure": 0,
+    "attempt3": 0,
+    "masked_after_failure": 0,
+    "exact_A_B": 13,
+    "exact_A_U": 13
+   },
+   "checks": {
+    "i_fork_twice_attempt1": {
+     "ok": true,
+     "same_trials": true,
+     "n": 13,
+     "failed": [],
+     "exact_rows": 13,
+     "max_dpos_mm": 0.0,
+     "max_drot_deg": 2.4148365394514667e-06
+    },
+    "ii_fork_twice_after_failure": {
+     "ok": true,
+     "same_trials": true,
+     "n": 0,
+     "failed": [],
+     "exact_rows": 0,
+     "max_dpos_mm": 0.0,
+     "max_drot_deg": 0.0
+    },
+    "iii_fork_vs_uninterrupted_after_failure": {
+     "ok": true,
+     "same_trials": true,
+     "n": 0,
+     "failed": [],
+     "exact_rows": 0,
+     "max_dpos_mm": 0.0,
+     "max_drot_deg": 0.0
+    },
+    "iv_fork_vs_uninterrupted_attempt1": {
+     "ok": true,
+     "same_trials": true,
+     "n": 13,
+     "failed": [],
+     "exact_rows": 13,
+     "max_dpos_mm": 0.0,
+     "max_drot_deg": 2.4148365394514667e-06
+    }
+   },
+   "seconds": 141.8
+  },
+  {
+   "object": "YcbStrawberry",
+   "placement_seed": 1802,
+   "ok": true,
+   "errors": {
+    "A": 0,
+    "B": 0,
+    "U": 0
+   },
+   "counts": {
+    "trials": 13,
+    "after_failure": 0,
+    "attempt3": 0,
+    "masked_after_failure": 0,
+    "exact_A_B": 13,
+    "exact_A_U": 13
+   },
+   "checks": {
+    "i_fork_twice_attempt1": {
+     "ok": true,
+     "same_trials": true,
+     "n": 13,
+     "failed": [],
+     "exact_rows": 13,
+     "max_dpos_mm": 0.0,
+     "max_drot_deg": 0.0
+    },
+    "ii_fork_twice_after_failure": {
+     "ok": true,
+     "same_trials": true,
+     "n": 0,
+     "failed": [],
+     "exact_rows": 0,
+     "max_dpos_mm": 0.0,
+     "max_drot_deg": 0.0
+    },
+    "iii_fork_vs_uninterrupted_after_failure": {
+     "ok": true,
+     "same_trials": true,
+     "n": 0,
+     "failed": [],
+     "exact_rows": 0,
+     "max_dpos_mm": 0.0,
+     "max_drot_deg": 0.0
+    },
+    "iv_fork_vs_uninterrupted_attempt1": {
+     "ok": true,
+     "same_trials": true,
+     "n": 13,
+     "failed": [],
+     "exact_rows": 13,
+     "max_dpos_mm": 0.0,
+     "max_drot_deg": 0.0
+    }
+   },
+   "seconds": 140.5
+  },
+  {
+   "object": "YcbStrawberry",
+   "placement_seed": 1803,
+   "ok": true,
+   "errors": {
+    "A": 0,
+    "B": 0,
+    "U": 0
+   },
+   "counts": {
+    "trials": 38,
+    "after_failure": 25,
+    "attempt3": 0,
+    "masked_after_failure": 16,
+    "exact_A_B": 38,
+    "exact_A_U": 38
+   },
+   "checks": {
+    "i_fork_twice_attempt1": {
+     "ok": true,
+     "same_trials": true,
+     "n": 13,
+     "failed": [],
+     "exact_rows": 13,
+     "max_dpos_mm": 0.0,
+     "max_drot_deg": 2.4148365394514667e-06
+    },
+    "ii_fork_twice_after_failure": {
+     "ok": true,
+     "same_trials": true,
+     "n": 25,
+     "failed": [],
+     "exact_rows": 25,
+     "max_dpos_mm": 0.0,
+     "max_drot_deg": 1.7075472925031877e-06
+    },
+    "iii_fork_vs_uninterrupted_after_failure": {
+     "ok": true,
+     "same_trials": true,
+     "n": 25,
+     "failed": [],
+     "exact_rows": 25,
+     "max_dpos_mm": 0.0,
+     "max_drot_deg": 1.7075472925031877e-06
+    },
+    "iv_fork_vs_uninterrupted_attempt1": {
+     "ok": true,
+     "same_trials": true,
+     "n": 13,
+     "failed": [],
+     "exact_rows": 13,
+     "max_dpos_mm": 0.0,
+     "max_drot_deg": 2.4148365394514667e-06
+    }
+   },
+   "seconds": 426.9
+  },
+  {
+   "object": "YcbStrawberry",
+   "placement_seed": 1804,
+   "ok": true,
+   "errors": {
+    "A": 0,
+    "B": 0,
+    "U": 0
+   },
+   "counts": {
+    "trials": 13,
+    "after_failure": 0,
+    "attempt3": 0,
+    "masked_after_failure": 0,
+    "exact_A_B": 13,
+    "exact_A_U": 13
+   },
+   "checks": {
+    "i_fork_twice_attempt1": {
+     "ok": true,
+     "same_trials": true,
+     "n": 13,
+     "failed": [],
+     "exact_rows": 13,
+     "max_dpos_mm": 0.0,
+     "max_drot_deg": 0.0
+    },
+    "ii_fork_twice_after_failure": {
+     "ok": true,
+     "same_trials": true,
+     "n": 0,
+     "failed": [],
+     "exact_rows": 0,
+     "max_dpos_mm": 0.0,
+     "max_drot_deg": 0.0
+    },
+    "iii_fork_vs_uninterrupted_after_failure": {
+     "ok": true,
+     "same_trials": true,
+     "n": 0,
+     "failed": [],
+     "exact_rows": 0,
+     "max_dpos_mm": 0.0,
+     "max_drot_deg": 0.0
+    },
+    "iv_fork_vs_uninterrupted_attempt1": {
+     "ok": true,
+     "same_trials": true,
+     "n": 13,
+     "failed": [],
+     "exact_rows": 13,
+     "max_dpos_mm": 0.0,
+     "max_drot_deg": 0.0
+    }
+   },
+   "seconds": 141.4
+  },
+  {
+   "object": "YcbStrawberry",
+   "placement_seed": 1805,
+   "ok": true,
+   "errors": {
+    "A": 0,
+    "B": 0,
+    "U": 0
+   },
+   "counts": {
+    "trials": 13,
+    "after_failure": 0,
+    "attempt3": 0,
+    "masked_after_failure": 0,
+    "exact_A_B": 13,
+    "exact_A_U": 13
+   },
+   "checks": {
+    "i_fork_twice_attempt1": {
+     "ok": true,
+     "same_trials": true,
+     "n": 13,
+     "failed": [],
+     "exact_rows": 13,
+     "max_dpos_mm": 0.0,
+     "max_drot_deg": 1.7075472925031877e-06
+    },
+    "ii_fork_twice_after_failure": {
+     "ok": true,
+     "same_trials": true,
+     "n": 0,
+     "failed": [],
+     "exact_rows": 0,
+     "max_dpos_mm": 0.0,
+     "max_drot_deg": 0.0
+    },
+    "iii_fork_vs_uninterrupted_after_failure": {
+     "ok": true,
+     "same_trials": true,
+     "n": 0,
+     "failed": [],
+     "exact_rows": 0,
+     "max_dpos_mm": 0.0,
+     "max_drot_deg": 0.0
+    },
+    "iv_fork_vs_uninterrupted_attempt1": {
+     "ok": true,
+     "same_trials": true,
+     "n": 13,
+     "failed": [],
+     "exact_rows": 13,
+     "max_dpos_mm": 0.0,
+     "max_drot_deg": 1.7075472925031877e-06
+    }
+   },
+   "seconds": 140.6
+  },
+  {
+   "object": "YcbStrawberry",
+   "placement_seed": 1806,
+   "ok": true,
+   "errors": {
+    "A": 0,
+    "B": 0,
+    "U": 0
+   },
+   "counts": {
+    "trials": 62,
+    "after_failure": 49,
+    "attempt3": 24,
+    "masked_after_failure": 28,
+    "exact_A_B": 62,
+    "exact_A_U": 62
+   },
+   "checks": {
+    "i_fork_twice_attempt1": {
+     "ok": true,
+     "same_trials": true,
+     "n": 13,
+     "failed": [],
+     "exact_rows": 13,
+     "max_dpos_mm": 0.0,
+     "max_drot_deg": 2.4148365394514667e-06
+    },
+    "ii_fork_twice_after_failure": {
+     "ok": true,
+     "same_trials": true,
+     "n": 49,
+     "failed": [],
+     "exact_rows": 49,
+     "max_dpos_mm": 0.0,
+     "max_drot_deg": 3.818191820832845e-06
+    },
+    "iii_fork_vs_uninterrupted_after_failure": {
+     "ok": true,
+     "same_trials": true,
+     "n": 49,
+     "failed": [],
+     "exact_rows": 49,
+     "max_dpos_mm": 0.0,
+     "max_drot_deg": 3.818191820832845e-06
+    },
+    "iv_fork_vs_uninterrupted_attempt1": {
+     "ok": true,
+     "same_trials": true,
+     "n": 13,
+     "failed": [],
+     "exact_rows": 13,
+     "max_dpos_mm": 0.0,
+     "max_drot_deg": 2.4148365394514667e-06
+    }
+   },
+   "seconds": 683.2
+  },
+  {
+   "object": "YcbStrawberry",
+   "placement_seed": 1807,
+   "ok": true,
+   "errors": {
+    "A": 0,
+    "B": 0,
+    "U": 0
+   },
+   "counts": {
+    "trials": 13,
+    "after_failure": 0,
+    "attempt3": 0,
+    "masked_after_failure": 0,
+    "exact_A_B": 13,
+    "exact_A_U": 13
+   },
+   "checks": {
+    "i_fork_twice_attempt1": {
+     "ok": true,
+     "same_trials": true,
+     "n": 13,
+     "failed": [],
+     "exact_rows": 13,
+     "max_dpos_mm": 0.0,
+     "max_drot_deg": 1.7075472925031877e-06
+    },
+    "ii_fork_twice_after_failure": {
+     "ok": true,
+     "same_trials": true,
+     "n": 0,
+     "failed": [],
+     "exact_rows": 0,
+     "max_dpos_mm": 0.0,
+     "max_drot_deg": 0.0
+    },
+    "iii_fork_vs_uninterrupted_after_failure": {
+     "ok": true,
+     "same_trials": true,
+     "n": 0,
+     "failed": [],
+     "exact_rows": 0,
+     "max_dpos_mm": 0.0,
+     "max_drot_deg": 0.0
+    },
+    "iv_fork_vs_uninterrupted_attempt1": {
+     "ok": true,
+     "same_trials": true,
+     "n": 13,
+     "failed": [],
+     "exact_rows": 13,
+     "max_dpos_mm": 0.0,
+     "max_drot_deg": 1.7075472925031877e-06
+    }
+   },
+   "seconds": 141.1
+  },
+  {
+   "object": "YcbStrawberry",
+   "placement_seed": 1808,
+   "ok": true,
+   "errors": {
+    "A": 0,
+    "B": 0,
+    "U": 0
+   },
+   "counts": {
+    "trials": 13,
+    "after_failure": 0,
+    "attempt3": 0,
+    "masked_after_failure": 0,
+    "exact_A_B": 13,
+    "exact_A_U": 13
+   },
+   "checks": {
+    "i_fork_twice_attempt1": {
+     "ok": true,
+     "same_trials": true,
+     "n": 13,
+     "failed": [],
+     "exact_rows": 13,
+     "max_dpos_mm": 0.0,
+     "max_drot_deg": 0.0
+    },
+    "ii_fork_twice_after_failure": {
+     "ok": true,
+     "same_trials": true,
+     "n": 0,
+     "failed": [],
+     "exact_rows": 0,
+     "max_dpos_mm": 0.0,
+     "max_drot_deg": 0.0
+    },
+    "iii_fork_vs_uninterrupted_after_failure": {
+     "ok": true,
+     "same_trials": true,
+     "n": 0,
+     "failed": [],
+     "exact_rows": 0,
+     "max_dpos_mm": 0.0,
+     "max_drot_deg": 0.0
+    },
+    "iv_fork_vs_uninterrupted_attempt1": {
+     "ok": true,
+     "same_trials": true,
+     "n": 13,
+     "failed": [],
+     "exact_rows": 13,
+     "max_dpos_mm": 0.0,
+     "max_drot_deg": 0.0
+    }
+   },
+   "seconds": 143.5
+  },
+  {
+   "object": "YcbStrawberry",
+   "placement_seed": 1809,
+   "ok": true,
+   "errors": {
+    "A": 0,
+    "B": 0,
+    "U": 0
+   },
+   "counts": {
+    "trials": 13,
+    "after_failure": 0,
+    "attempt3": 0,
+    "masked_after_failure": 0,
+    "exact_A_B": 13,
+    "exact_A_U": 13
+   },
+   "checks": {
+    "i_fork_twice_attempt1": {
+     "ok": true,
+     "same_trials": true,
+     "n": 13,
+     "failed": [],
+     "exact_rows": 13,
+     "max_dpos_mm": 0.0,
+     "max_drot_deg": 2.4148365394514667e-06
+    },
+    "ii_fork_twice_after_failure": {
+     "ok": true,
+     "same_trials": true,
+     "n": 0,
+     "failed": [],
+     "exact_rows": 0,
+     "max_dpos_mm": 0.0,
+     "max_drot_deg": 0.0
+    },
+    "iii_fork_vs_uninterrupted_after_failure": {
+     "ok": true,
+     "same_trials": true,
+     "n": 0,
+     "failed": [],
+     "exact_rows": 0,
+     "max_dpos_mm": 0.0,
+     "max_drot_deg": 0.0
+    },
+    "iv_fork_vs_uninterrupted_attempt1": {
+     "ok": true,
+     "same_trials": true,
+     "n": 13,
+     "failed": [],
+     "exact_rows": 13,
+     "max_dpos_mm": 0.0,
+     "max_drot_deg": 2.4148365394514667e-06
+    }
+   },
+   "seconds": 144.4
+  }
+ ]
+}

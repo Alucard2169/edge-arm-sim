@@ -1,15 +1,15 @@
 # Phase 2 Step 3 pilot: status
 
-Updated 2026-12-23 08:33 IST.
+Updated 2026-12-23 15:00 IST.
 
-- **Stage:** restore check (Addendum 5 item 2), seeds 1800–1809, 6 YCB objects, 60 scenes: the full scene tree twice with fork and once uninterrupted, compared trial by trial. Started 08:33 IST from commit `4864347` (clean tree).
-- **Before it:** development check of the fork code (YcbFoamBrick, seed 1740): 70 trials per run, 57 after a failure, 32 at attempt 3; every row identical across the three runs. Analysis code (not frozen): 31 tests pass on made-up data.
+- **Stage just finished:** restore check (Addendum 5 item 2), fork method, from commit `4864347` (clean tree), 08:33–14:53 IST. **Passed** on all 60 scenes (seeds 1800–1809 × 6 YCB objects): 2,026 trials per run, 1,246 after a failure, 496 at attempt 3, 728 masked after a failure; 24 scenes had a failure subtree. Every row matched exactly between the two fork runs and between fork and the uninterrupted run (largest pose difference 0 mm, 4×10⁻⁶ degrees); start controller states and object poses matched; 0 error rows. Replay (the fallback) was not needed. Files: `results/q3-pilot/restore_check.json`, `restore_check_rows.jsonl`, `restore_check_fork.log`.
+- **Stage now:** second EGAD screen (EGAD's rule for the 6 cm gripper, seeds 1900–1909): re-preparing the 49 meshes, then screening.
 - **Pilot trials done:** 0 of 480 scenes. No pilot trial has run.
-- **Errors:** none so far.
+- **Errors:** none.
 - **Temperature:** single-thread load takes Tctl from about 56 °C to 75 °C in about 8 s, so runs pause roughly half the time (75 °C pause, resume below 70 °C).
-- **Time left for this stage:** about 3–6 hours, depending on how many check scenes have failures.
+- **Time left for this stage:** about 1.5–3 hours (screen), then the clutter gate.
 - **Questions for the owner:** none.
 
-Next: second EGAD screen (EGAD's rule, seeds 1900–1909) → object list → clutter gate → final trial code → analysis code frozen → trials.
+Next: object list → clutter gate → final trial code → analysis code frozen → trials.
 
 No grasp outcomes are shown here until all trials are finished.
