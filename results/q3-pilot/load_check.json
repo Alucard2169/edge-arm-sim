@@ -1,0 +1,446 @@
+{
+ "dev_seed": 1750,
+ "ycb_root": "/home/gin/edge-arm-sim/ext/pilot_objects",
+ "env_EDGE_ARM_YCB_ROOT": "/home/gin/edge-arm-sim/ext/pilot_objects",
+ "nets_loaded": true,
+ "nets_error": "",
+ "n_objects": 48,
+ "n_built": 48,
+ "n_missing_file": 0,
+ "n_in_bin_a": 48,
+ "seconds": 102.6,
+ "objects": [
+  {
+   "object": "YcbBanana",
+   "urdf": "/home/gin/edge-arm-sim/ext/pybullet-object-models/pybullet_object_models/ycb_objects/YcbBanana/model.urdf",
+   "urdf_exists": true,
+   "built": true,
+   "n_bodies": 1,
+   "in_bin_a": true,
+   "sim_mass_kg": 0.066
+  },
+  {
+   "object": "YcbFoamBrick",
+   "urdf": "/home/gin/edge-arm-sim/ext/pybullet-object-models/pybullet_object_models/ycb_objects/YcbFoamBrick/model.urdf",
+   "urdf_exists": true,
+   "built": true,
+   "n_bodies": 1,
+   "in_bin_a": true,
+   "sim_mass_kg": 0.028
+  },
+  {
+   "object": "YcbGelatinBox",
+   "urdf": "/home/gin/edge-arm-sim/ext/pybullet-object-models/pybullet_object_models/ycb_objects/YcbGelatinBox/model.urdf",
+   "urdf_exists": true,
+   "built": true,
+   "n_bodies": 1,
+   "in_bin_a": true,
+   "sim_mass_kg": 0.097
+  },
+  {
+   "object": "YcbMediumClamp",
+   "urdf": "/home/gin/edge-arm-sim/ext/pybullet-object-models/pybullet_object_models/ycb_objects/YcbMediumClamp/model.urdf",
+   "urdf_exists": true,
+   "built": true,
+   "n_bodies": 1,
+   "in_bin_a": true,
+   "sim_mass_kg": 0.059
+  },
+  {
+   "object": "YcbScissors",
+   "urdf": "/home/gin/edge-arm-sim/ext/pybullet-object-models/pybullet_object_models/ycb_objects/YcbScissors/model.urdf",
+   "urdf_exists": true,
+   "built": true,
+   "n_bodies": 1,
+   "in_bin_a": true,
+   "sim_mass_kg": 0.082
+  },
+  {
+   "object": "YcbStrawberry",
+   "urdf": "/home/gin/edge-arm-sim/ext/pybullet-object-models/pybullet_object_models/ycb_objects/YcbStrawberry/model.urdf",
+   "urdf_exists": true,
+   "built": true,
+   "n_bodies": 1,
+   "in_bin_a": true,
+   "sim_mass_kg": 0.018
+  },
+  {
+   "object": "EgadEvalA0",
+   "urdf": "/home/gin/edge-arm-sim/ext/pilot_objects/EgadEvalA0/model.urdf",
+   "urdf_exists": true,
+   "built": true,
+   "n_bodies": 1,
+   "in_bin_a": true,
+   "sim_mass_kg": 0.0355
+  },
+  {
+   "object": "EgadEvalA1",
+   "urdf": "/home/gin/edge-arm-sim/ext/pilot_objects/EgadEvalA1/model.urdf",
+   "urdf_exists": true,
+   "built": true,
+   "n_bodies": 1,
+   "in_bin_a": true,
+   "sim_mass_kg": 0.0326
+  },
+  {
+   "object": "EgadEvalA2",
+   "urdf": "/home/gin/edge-arm-sim/ext/pilot_objects/EgadEvalA2/model.urdf",
+   "urdf_exists": true,
+   "built": true,
+   "n_bodies": 1,
+   "in_bin_a": true,
+   "sim_mass_kg": 0.02695
+  },
+  {
+   "object": "EgadEvalA3",
+   "urdf": "/home/gin/edge-arm-sim/ext/pilot_objects/EgadEvalA3/model.urdf",
+   "urdf_exists": true,
+   "built": true,
+   "n_bodies": 1,
+   "in_bin_a": true,
+   "sim_mass_kg": 0.03057
+  },
+  {
+   "object": "EgadEvalA4",
+   "urdf": "/home/gin/edge-arm-sim/ext/pilot_objects/EgadEvalA4/model.urdf",
+   "urdf_exists": true,
+   "built": true,
+   "n_bodies": 1,
+   "in_bin_a": true,
+   "sim_mass_kg": 0.02301
+  },
+  {
+   "object": "EgadEvalA5",
+   "urdf": "/home/gin/edge-arm-sim/ext/pilot_objects/EgadEvalA5/model.urdf",
+   "urdf_exists": true,
+   "built": true,
+   "n_bodies": 1,
+   "in_bin_a": true,
+   "sim_mass_kg": 0.02
+  },
+  {
+   "object": "EgadEvalA6",
+   "urdf": "/home/gin/edge-arm-sim/ext/pilot_objects/EgadEvalA6/model.urdf",
+   "urdf_exists": true,
+   "built": true,
+   "n_bodies": 1,
+   "in_bin_a": true,
+   "sim_mass_kg": 0.02908
+  },
+  {
+   "object": "EgadEvalB0",
+   "urdf": "/home/gin/edge-arm-sim/ext/pilot_objects/EgadEvalB0/model.urdf",
+   "urdf_exists": true,
+   "built": true,
+   "n_bodies": 1,
+   "in_bin_a": true,
+   "sim_mass_kg": 0.03698
+  },
+  {
+   "object": "EgadEvalB1",
+   "urdf": "/home/gin/edge-arm-sim/ext/pilot_objects/EgadEvalB1/model.urdf",
+   "urdf_exists": true,
+   "built": true,
+   "n_bodies": 1,
+   "in_bin_a": true,
+   "sim_mass_kg": 0.02
+  },
+  {
+   "object": "EgadEvalB2",
+   "urdf": "/home/gin/edge-arm-sim/ext/pilot_objects/EgadEvalB2/model.urdf",
+   "urdf_exists": true,
+   "built": true,
+   "n_bodies": 1,
+   "in_bin_a": true,
+   "sim_mass_kg": 0.0268
+  },
+  {
+   "object": "EgadEvalB3",
+   "urdf": "/home/gin/edge-arm-sim/ext/pilot_objects/EgadEvalB3/model.urdf",
+   "urdf_exists": true,
+   "built": true,
+   "n_bodies": 1,
+   "in_bin_a": true,
+   "sim_mass_kg": 0.02
+  },
+  {
+   "object": "EgadEvalB4",
+   "urdf": "/home/gin/edge-arm-sim/ext/pilot_objects/EgadEvalB4/model.urdf",
+   "urdf_exists": true,
+   "built": true,
+   "n_bodies": 1,
+   "in_bin_a": true,
+   "sim_mass_kg": 0.04127
+  },
+  {
+   "object": "EgadEvalB5",
+   "urdf": "/home/gin/edge-arm-sim/ext/pilot_objects/EgadEvalB5/model.urdf",
+   "urdf_exists": true,
+   "built": true,
+   "n_bodies": 1,
+   "in_bin_a": true,
+   "sim_mass_kg": 0.02895
+  },
+  {
+   "object": "EgadEvalB6",
+   "urdf": "/home/gin/edge-arm-sim/ext/pilot_objects/EgadEvalB6/model.urdf",
+   "urdf_exists": true,
+   "built": true,
+   "n_bodies": 1,
+   "in_bin_a": true,
+   "sim_mass_kg": 0.02106
+  },
+  {
+   "object": "EgadEvalC0",
+   "urdf": "/home/gin/edge-arm-sim/ext/pilot_objects/EgadEvalC0/model.urdf",
+   "urdf_exists": true,
+   "built": true,
+   "n_bodies": 1,
+   "in_bin_a": true,
+   "sim_mass_kg": 0.04573
+  },
+  {
+   "object": "EgadEvalC2",
+   "urdf": "/home/gin/edge-arm-sim/ext/pilot_objects/EgadEvalC2/model.urdf",
+   "urdf_exists": true,
+   "built": true,
+   "n_bodies": 1,
+   "in_bin_a": true,
+   "sim_mass_kg": 0.02
+  },
+  {
+   "object": "EgadEvalC3",
+   "urdf": "/home/gin/edge-arm-sim/ext/pilot_objects/EgadEvalC3/model.urdf",
+   "urdf_exists": true,
+   "built": true,
+   "n_bodies": 1,
+   "in_bin_a": true,
+   "sim_mass_kg": 0.02051
+  },
+  {
+   "object": "EgadEvalC4",
+   "urdf": "/home/gin/edge-arm-sim/ext/pilot_objects/EgadEvalC4/model.urdf",
+   "urdf_exists": true,
+   "built": true,
+   "n_bodies": 1,
+   "in_bin_a": true,
+   "sim_mass_kg": 0.02529
+  },
+  {
+   "object": "EgadEvalC5",
+   "urdf": "/home/gin/edge-arm-sim/ext/pilot_objects/EgadEvalC5/model.urdf",
+   "urdf_exists": true,
+   "built": true,
+   "n_bodies": 1,
+   "in_bin_a": true,
+   "sim_mass_kg": 0.03132
+  },
+  {
+   "object": "EgadEvalC6",
+   "urdf": "/home/gin/edge-arm-sim/ext/pilot_objects/EgadEvalC6/model.urdf",
+   "urdf_exists": true,
+   "built": true,
+   "n_bodies": 1,
+   "in_bin_a": true,
+   "sim_mass_kg": 0.02159
+  },
+  {
+   "object": "EgadEvalD0",
+   "urdf": "/home/gin/edge-arm-sim/ext/pilot_objects/EgadEvalD0/model.urdf",
+   "urdf_exists": true,
+   "built": true,
+   "n_bodies": 1,
+   "in_bin_a": true,
+   "sim_mass_kg": 0.02928
+  },
+  {
+   "object": "EgadEvalD1",
+   "urdf": "/home/gin/edge-arm-sim/ext/pilot_objects/EgadEvalD1/model.urdf",
+   "urdf_exists": true,
+   "built": true,
+   "n_bodies": 1,
+   "in_bin_a": true,
+   "sim_mass_kg": 0.0323
+  },
+  {
+   "object": "EgadEvalD2",
+   "urdf": "/home/gin/edge-arm-sim/ext/pilot_objects/EgadEvalD2/model.urdf",
+   "urdf_exists": true,
+   "built": true,
+   "n_bodies": 1,
+   "in_bin_a": true,
+   "sim_mass_kg": 0.03253
+  },
+  {
+   "object": "EgadEvalD3",
+   "urdf": "/home/gin/edge-arm-sim/ext/pilot_objects/EgadEvalD3/model.urdf",
+   "urdf_exists": true,
+   "built": true,
+   "n_bodies": 1,
+   "in_bin_a": true,
+   "sim_mass_kg": 0.02
+  },
+  {
+   "object": "EgadEvalD4",
+   "urdf": "/home/gin/edge-arm-sim/ext/pilot_objects/EgadEvalD4/model.urdf",
+   "urdf_exists": true,
+   "built": true,
+   "n_bodies": 1,
+   "in_bin_a": true,
+   "sim_mass_kg": 0.02352
+  },
+  {
+   "object": "EgadEvalD5",
+   "urdf": "/home/gin/edge-arm-sim/ext/pilot_objects/EgadEvalD5/model.urdf",
+   "urdf_exists": true,
+   "built": true,
+   "n_bodies": 1,
+   "in_bin_a": true,
+   "sim_mass_kg": 0.02
+  },
+  {
+   "object": "EgadEvalD6",
+   "urdf": "/home/gin/edge-arm-sim/ext/pilot_objects/EgadEvalD6/model.urdf",
+   "urdf_exists": true,
+   "built": true,
+   "n_bodies": 1,
+   "in_bin_a": true,
+   "sim_mass_kg": 0.02064
+  },
+  {
+   "object": "EgadEvalE0",
+   "urdf": "/home/gin/edge-arm-sim/ext/pilot_objects/EgadEvalE0/model.urdf",
+   "urdf_exists": true,
+   "built": true,
+   "n_bodies": 1,
+   "in_bin_a": true,
+   "sim_mass_kg": 0.02214
+  },
+  {
+   "object": "EgadEvalE1",
+   "urdf": "/home/gin/edge-arm-sim/ext/pilot_objects/EgadEvalE1/model.urdf",
+   "urdf_exists": true,
+   "built": true,
+   "n_bodies": 1,
+   "in_bin_a": true,
+   "sim_mass_kg": 0.0238
+  },
+  {
+   "object": "EgadEvalE2",
+   "urdf": "/home/gin/edge-arm-sim/ext/pilot_objects/EgadEvalE2/model.urdf",
+   "urdf_exists": true,
+   "built": true,
+   "n_bodies": 1,
+   "in_bin_a": true,
+   "sim_mass_kg": 0.02
+  },
+  {
+   "object": "EgadEvalE3",
+   "urdf": "/home/gin/edge-arm-sim/ext/pilot_objects/EgadEvalE3/model.urdf",
+   "urdf_exists": true,
+   "built": true,
+   "n_bodies": 1,
+   "in_bin_a": true,
+   "sim_mass_kg": 0.02
+  },
+  {
+   "object": "EgadEvalE4",
+   "urdf": "/home/gin/edge-arm-sim/ext/pilot_objects/EgadEvalE4/model.urdf",
+   "urdf_exists": true,
+   "built": true,
+   "n_bodies": 1,
+   "in_bin_a": true,
+   "sim_mass_kg": 0.02
+  },
+  {
+   "object": "EgadEvalE5",
+   "urdf": "/home/gin/edge-arm-sim/ext/pilot_objects/EgadEvalE5/model.urdf",
+   "urdf_exists": true,
+   "built": true,
+   "n_bodies": 1,
+   "in_bin_a": true,
+   "sim_mass_kg": 0.02273
+  },
+  {
+   "object": "EgadEvalE6",
+   "urdf": "/home/gin/edge-arm-sim/ext/pilot_objects/EgadEvalE6/model.urdf",
+   "urdf_exists": true,
+   "built": true,
+   "n_bodies": 1,
+   "in_bin_a": true,
+   "sim_mass_kg": 0.02184
+  },
+  {
+   "object": "EgadEvalF1",
+   "urdf": "/home/gin/edge-arm-sim/ext/pilot_objects/EgadEvalF1/model.urdf",
+   "urdf_exists": true,
+   "built": true,
+   "n_bodies": 1,
+   "in_bin_a": true,
+   "sim_mass_kg": 0.02633
+  },
+  {
+   "object": "EgadEvalF2",
+   "urdf": "/home/gin/edge-arm-sim/ext/pilot_objects/EgadEvalF2/model.urdf",
+   "urdf_exists": true,
+   "built": true,
+   "n_bodies": 1,
+   "in_bin_a": true,
+   "sim_mass_kg": 0.02
+  },
+  {
+   "object": "EgadEvalF3",
+   "urdf": "/home/gin/edge-arm-sim/ext/pilot_objects/EgadEvalF3/model.urdf",
+   "urdf_exists": true,
+   "built": true,
+   "n_bodies": 1,
+   "in_bin_a": true,
+   "sim_mass_kg": 0.02146
+  },
+  {
+   "object": "EgadEvalF4",
+   "urdf": "/home/gin/edge-arm-sim/ext/pilot_objects/EgadEvalF4/model.urdf",
+   "urdf_exists": true,
+   "built": true,
+   "n_bodies": 1,
+   "in_bin_a": true,
+   "sim_mass_kg": 0.02
+  },
+  {
+   "object": "EgadEvalF5",
+   "urdf": "/home/gin/edge-arm-sim/ext/pilot_objects/EgadEvalF5/model.urdf",
+   "urdf_exists": true,
+   "built": true,
+   "n_bodies": 1,
+   "in_bin_a": true,
+   "sim_mass_kg": 0.02
+  },
+  {
+   "object": "EgadEvalF6",
+   "urdf": "/home/gin/edge-arm-sim/ext/pilot_objects/EgadEvalF6/model.urdf",
+   "urdf_exists": true,
+   "built": true,
+   "n_bodies": 1,
+   "in_bin_a": true,
+   "sim_mass_kg": 0.02
+  },
+  {
+   "object": "EgadEvalG0",
+   "urdf": "/home/gin/edge-arm-sim/ext/pilot_objects/EgadEvalG0/model.urdf",
+   "urdf_exists": true,
+   "built": true,
+   "n_bodies": 1,
+   "in_bin_a": true,
+   "sim_mass_kg": 0.02
+  },
+  {
+   "object": "EgadEvalG2",
+   "urdf": "/home/gin/edge-arm-sim/ext/pilot_objects/EgadEvalG2/model.urdf",
+   "urdf_exists": true,
+   "built": true,
+   "n_bodies": 1,
+   "in_bin_a": true,
+   "sim_mass_kg": 0.02
+  }
+ ]
+}

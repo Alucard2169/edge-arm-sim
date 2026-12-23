@@ -488,7 +488,7 @@ The pre-registration, the `scripts/q*` scripts and `results/q*` are committed be
 ### Addendum 1 — 2026-12-22 23:51 IST: EGAD source, non-watertight meshes, selection thresholds (owner's instruction; before screening)
 
 **Source.** The official QUT data server for EGAD (`data.researchdatafinder.qut.edu.au`) was unreachable on 2026-12-22: connections timed out from the owner's network, and a second network path got "connection refused". On the owner's instruction, the 49 evaluation meshes come from a copy in **github.com/pearl-robot-lab/neugraspnet**:
-- commit `baf9dc14041459b7831d9a2273a56c2805ca84b6`, path `neugraspnet/data/egad_eval_set`, sparse checkout into `ext/neugraspnet` (not committed)
+- commit `baf9dc14041459b7831d9a2273a56c2805ca84b6`, path `neugraspnet/data/egad_eval_set`, checked out into `ext/neugraspnet`; the source copy is not committed. *Corrected in Addendum 7 (2026-12-23):* the 42 prepared objects the pilot uses are committed, with EGAD's BSD 3-Clause licence, as `results/q3-pilot/egad_eval_42_prepared.tar.gz`. Only that folder is checked out; the work tree is not a sparse checkout. The original text of this line said "sparse checkout into `ext/neugraspnet` (not committed)".
 - 49 `.obj` files, A0 to G6, as expected
 - the SHA-256 of each file is in `docs/phase2/egad_eval_set_sha256.txt`
 - the repository is used as data only; none of its code was run
@@ -602,3 +602,102 @@ Which side each part helps, per test (the measured O first attempt carries no as
 **10. Status.** `docs/phase2/STATUS.md` is pushed after every stage, every 2 hours during trials, and whenever work stops: stage, trials done, errors, temperature, time left, questions for the owner. No grasp outcome appears in it until all trials are finished.
 
 Stop conditions: the restore check fails for both fork and replay; fewer than 30 EGAD objects qualify; or the plan or the frozen code must change.
+
+### Addendum 6 — 2026-12-23 15:45 IST: checks passed, frozen object list, final trial code and frozen analysis code (before any pilot trial)
+
+**No pilot trial has run.** The steps below followed the order of Addendum 5 item 8.
+
+**Restore check (fork): passed.**
+- Run from commit `4864347` (clean tree), 08:33–14:53 IST, on seeds 1800–1809 × the 6 YCB objects (60 scenes).
+- Each run had 2,026 trials: 1,246 after a failure, 496 at attempt 3 and 728 masked after a failure. 24 scenes had a failure subtree.
+- Checks (i)–(iv) passed in every scene. Every row matched exactly, in all fields except timing and labels, between the two fork runs and between fork and the uninterrupted run. The largest pose difference was 0 mm and 4×10⁻⁶°.
+- Start controller states and object poses matched. There were 0 error rows.
+- Replay was not needed.
+- Files: `results/q3-pilot/restore_check.json`, `restore_check_rows.jsonl`, `restore_check_fork.log`.
+
+**Second EGAD screen.**
+- The 49 meshes were re-prepared with EGAD's rule (Addendum 5 item 1).
+- Screening seeds 1900–1909, 15:03–15:19 IST. Hand-placed band search only; no grasp was executed.
+- **42 of 49 qualify.** Rejected, with placements that had a band out of 10: C1 0, F0 1, G1 0, G3 0, G4 0, G5 0, G6 6.
+- By Addendum 1, exactly 42 qualifying means all 42 plus the 6 YCB objects, so K = 48 as in §8. No draw was made, and since K is unchanged the power table needs no re-reading.
+- Masses of the 42: 20.0–45.7 g, median 22.0 g; 15 sit at the 20 g floor (20 of all 49). Per-object masses are in `results/q3-pilot/egad_eval_meta.json` and will be in the final report's per-object table.
+- For comparison, on development seeds (Addendum 4) 46 of 49 had a band under this rule.
+
+**Limitation (owner, 2026-12-23).**
+- In EGAD's names, the letter (A–G) is grasp difficulty and the number (0–6) is shape complexity. Source: the EGAD project page, "A note on naming conventions", checked 2026-12-23.
+- Only 2 of the 7 hardest-to-grasp objects (G0, G2) qualified. The other two rejected objects are F0 (also hard to grasp) and C1.
+- **The pilot's results may understate failures on hard-to-grasp objects.**
+
+**Correction of my reading of the labels.**
+- My status messages, and a comment in `scripts/q3_prepare_egad.py` (`select`: "stratified over the complexity letter"), read the letter as complexity. It is grasp difficulty.
+- The draw in `select` also stratifies on the letter alone, not on the complexity × difficulty grid that §4.1 step 4 describes.
+- Neither affected anything: exactly 42 qualified, so no draw was made.
+- The code is unchanged (frozen). No text in this pre-registration or in the analysis code uses the reversed reading.
+
+**Clutter settling gate: passed.**
+- 15:20–15:22 IST. 30 of 30 scenes (seeds 3000–3029) settled in bin A with the view clear; the rule is at least 90%.
+- The scenes use 41 of the 48 objects; 82 of the 90 object slots are EGAD.
+- File: `results/q3-pilot/clutter_gate.json`.
+
+**Load check (owner, 2026-12-23).**
+- All 48 objects were loaded once on development seed 1750 with `EDGE_ARM_YCB_ROOT=ext/pilot_objects`. No grasp was run.
+- 48 built, 0 missing files, 48 settled in bin A, and both networks loaded.
+- 42 objects resolve to `ext/pilot_objects` and the 6 YCB objects, through their links, to `ext/pybullet-object-models`.
+- Simulator masses equal the prepared masses within 0.005 g.
+- Files: `scripts/q3_load_check.py`, `results/q3-pilot/load_check.json`.
+
+**Final trial code.**
+- Commit `c3afac5`, pushed. `scripts/q3_pilot_tree.py`, `scripts/q3_prepare_egad.py` and `sim/` are identical to `4864347`, the commit that passed the restore check. `c3afac5` adds the frozen object list and the gate results.
+- The trials run from the commit that carries this addendum, with no change to the trial code:
+  - `EDGE_ARM_YCB_ROOT=ext/pilot_objects OMP_NUM_THREADS=1 nice -n 19 python -m scripts.q3_pilot_tree --stage tree --out results/q3-pilot`
+  - then `--stage clutter-tree`.
+
+**Frozen analysis code.**
+- Commit **`9f8628b`**, pushed. It contains `scripts/q3_pilot_shift.py` and `sim/scene_tree.py` (both identical to `4864347`), `tests/q3_synthetic.py` and `tests/test_q3_analysis.py`.
+- 31 tests pass on made-up data (797 s; `results/q3-pilot/analysis_tests_freeze.txt`).
+- One test changed since `4864347`, before any pilot result existed:
+  - The old `test_o_penalty_uncertainty_reaches_intervals` checked interval width only when the selected O policy offloads attempts 2–3, so it could pass without checking anything.
+  - It now compares O|H-H-H with H-H-H directly. The penalty grid must reproduce the point estimate within 1e-4, and resampling the penalty must widen the spread by more than 5%.
+- The analysis will run once, as committed: `python -m scripts.q3_pilot_shift --trials results/q3-pilot/trials --out results/q3-analysis-9f8628b`.
+
+**During and after the trials (owner, 2026-12-23).**
+- The pushed STATUS shows scenes done, not trials done, because trials per scene would show how often grasps failed.
+- A watcher reads the trial files for scene errors and error rows only. If any `scene_error` appears, or error rows pass 1% of trials, it creates the trial code's PAUSE file and work stops for the owner. The trial code checks that file before every trial, and rows are written only when a scene is complete, so nothing is left half written.
+- After the last trial, before any result is opened:
+  1. The raw trial files are backed up and their SHA-256 recorded.
+  2. The inputs are hashed again (Addendum 7).
+  3. The frozen analysis runs once.
+- Minor: the STATUS pushed at 15:20 IST gave the screen's end as 15:30 and the update time as 15:35. Both were wrong (15:19 and 15:20) and were corrected at 15:25.
+
+### Addendum 7 — 2026-12-23 15:45 IST: fingerprints of every trial input (owner's instruction; before any pilot trial)
+
+Recorded before the first pilot trial by `scripts/q3_fingerprint_inputs.py`, which reads files only. This changes neither the plan nor the trial code.
+
+- **Objects** (`results/q3-pilot/input_objects_sha256.txt`): SHA-256 of all 234 files under `ext/pilot_objects`, with links followed.
+  - The 42 EGAD objects: `visual.obj`, `collision_vhacd.obj`, `model.urdf` and `vhacd.log` for each.
+  - The 6 YCB objects: meshes, collision shapes, textures, materials and `model.urdf`.
+  - The preparation metadata.
+  - The list is identical to the output of the owner's `find -L . -type f | sort | sha256sum` command.
+- **Weights** (`results/q3-pilot/input_weights_sha256.txt`):
+  - GR-ConvNet, `jacquard-d-grconvnet3-drop0-ch32/epoch_50_iou_0.94`: `67d8d2a9…`.
+  - GG-CNN2, `ggcnn2_weights_cornell/epoch_50_cornell_statedict.pt`: `865d538a…`.
+  - The released GG-CNN2 archive: `f71e3575…`, as in `ext/grasp_model_hashes.txt`.
+- **Code and object repositories** (`results/q3-pilot/input_environment.json`):
+  - ggcnn `0c50aa76`, robotic-grasping `183c6f68` and pybullet-object-models (YCB) `57cc4007`, each with a clean work tree.
+  - The two network architectures are copied into `sim/grasp_nets.py`; nothing under `ext/` is imported.
+  - EGAD source copy, neugraspnet `baf9dc14`: only the evaluation set is checked out, and its 49 files match `docs/phase2/egad_eval_set_sha256.txt`.
+- **Versions:**
+  - Python 3.11.8; PyBullet 3.2.7 (API 202010061, built Jan 29 2025); PyTorch 2.15.0+cpu; NumPy 2.4.6; trimesh 5.2.6.
+  - OpenCV 5.1.0, which provides O's JPEG codec; SciPy 1.17.1; pandas 3.1.1.
+  - Linux 7.3.6-arch1-1.
+- **V-HACD:** `pybullet.vhacd` with pybullet's defaults, read from each `vhacd.log` and identical for all 42 objects:
+  - resolution 1,000,000; max. depth 20; max. concavity 0.001; gamma 0.0005
+  - plane down-sampling 4; convex-hull down-sampling 4; alpha 0.05; beta 0.05
+  - pca 0; mode 0; max. vertices per convex hull 64; min. volume to add vertices 0.0001
+  - convex-hull approximation 1; OpenCL off
+- **Prepared EGAD files saved:** `results/q3-pilot/egad_eval_42_prepared.tar.gz`, 5.2 MB. Its SHA-256 is `ecb18e6ee96bfbc049a2d34aac830432f65eaaad8fe5d0937dbf921622412184`, also in the `.sha256` file next to it.
+  - Contents: the 42 selected objects exactly as loaded (all 168 files identical to the fingerprint), their metadata, a README describing the source and the changes, and EGAD's BSD 3-Clause `LICENSE` from github.com/dougsm/egad (SHA-256 `3fa99635…`).
+  - Built reproducibly: sorted names, fixed times, no owner.
+  - The YCB files are not committed; their hashes and source commit are recorded.
+- Addendum 1's line saying the meshes are not committed is corrected.
+- **After the last trial**, before any result is opened, the same script runs into a new folder with `--compare results/q3-pilot`. If anything differs, work stops for the owner.
