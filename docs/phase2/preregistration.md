@@ -493,7 +493,7 @@ The pre-registration, the `scripts/q*` scripts and `results/q*` are committed be
 - the SHA-256 of each file is in `docs/phase2/egad_eval_set_sha256.txt`
 - the repository is used as data only; none of its code was run
 - **the owner reports** that its shapes match a second copy in `Hongyoungjin/posenet-datagen-isaac` apart from scale and position (the owner's check; not re-run here)
-- licence: the copy carries no licence file, and EGAD's licence page on the QUT server could not be read; the meshes are used for this research only and are not redistributed
+- licence (corrected in Addendum 5, 2026-12-23): **BSD 3-Clause**. The dataset's official record at researchdata.edu.au points to the `LICENSE` file in github.com/dougsm/egad, which is the BSD 3-Clause licence (Copyright (c) 2020, Doug Morrison, Australian Centre for Robotic Vision, QUT; file read 2026-12-23). The original text of this line said the copy carried no licence file and the licence could not be read.
 
 If the official server returns, its evaluation files will be compared with this copy and the result reported. The object list will not change once trials have started.
 
@@ -558,3 +558,47 @@ The commit of the analysis code will be recorded in a later addendum, after the 
 2. Restore method (Addendum 2): replay, as above, or another method.
 3. O (Addendum 2): its success taken as H's, or a GR-ConvNet-on-JPEG-20 option added to the tree. Related: whether E_after's first attempt inside coverage is on the robot (as in the power analysis, `scripts/q2_power_v2.py`, and as implemented) or offloaded ("O plus").
 4. Closed-form check: as pre-registered (30 evaluation seeds) or against 300 extra shift seeds.
+
+### Addendum 5 — 2026-12-23 08:10 IST: the owner's decisions on Addenda 3 and 4 (before any pilot trial)
+
+Recorded before any trial of any kind under these decisions. **No pilot trial has run** (the only trials so far are on development seeds 1700–1799 and the failed restore check of Addendum 2, all excluded from results). Decision 3 is the owner's corrected version, which replaced a first version before anything was run; the first version's claim that equal success for O favours the baseline is withdrawn (see the table under 3).
+
+**1. Object size (replaces §4.1 step 1).** Each EGAD mesh is scaled by EGAD's own rule for this gripper (Morrison et al., `scripts/prepare_meshes.py`): longest dimension 6 cm (the full opening); then, if the smallest dimension exceeds 4.8 cm (80% of the opening), scaled down until it equals 4.8 cm. Density stays 400 kg/m³ with the 0.02–0.20 kg clip; masses are reported per object. The second screen reuses screening seeds 1900–1909 (screening runs no grasp, so it holds no outcome). The selection thresholds of Addendum 1 stand: 42 or more qualify → 42 plus the 6 YCB; 30–41 → all of them plus the 6 YCB, after the power table is re-read and recorded; fewer than 30 → stop.
+
+**2. Restore method (replaces §3 item 2's `saveState`).** `os.fork()`: every trial runs in a forked copy of the process that holds the state the trial starts from, and the parent waits for it, so exactly one process works at a time. The owner's `fork_scene_tree.py` was reviewed and added as `--restore fork`. Check, before any other stage, on seeds 1800–1809 with the 6 YCB objects (60 scenes): the full scene tree (attempts 1–3, every masked option, the hand-placed grasps, the O option) is run **twice with fork** and **once uninterrupted** (a fresh world that runs the recorded attempt history in order, then the trial; this is the replay method). Pass, for every trial: (i)/(ii) the two fork runs agree; (iii)/(iv) fork agrees with the uninterrupted run; the same trials exist in all three runs; outcome identical, final object pose within 0.1 mm and 0.1°, and the controller state at the start of every trial within 1e-6 (§3 item 2's tolerances); no error rows. Exact agreement of every recorded field except timing and labels is also reported. If any check fails, replay (approved as the fallback) is used, after its own check (§3 item 2's four checks) on the same seeds. Under fork no state outlives its scene; Step 4 (§4.3b) would rebuild a post-failure state by replaying its recorded history, which the replay checks show is exact.
+
+**3. The offload path O (replaces Addendum 2's open issue and Addendum 4 decision 3).**
+- **Measured.** New first-attempt option **O = GR-ConvNet on JPEG-quality-20 depth** (Phase 1's codec, `sim/depth_codec.py`; as in Phase 1, the network and the grasp pose both use the decoded depth). R0 = 4 noise seeds per scene, **the same depth-noise seeds as H's first attempts**, recorded under a new node number (52), so no existing node or noise seed changes. Run on all 480 scenes, and also on the 30 clutter scenes (my addition, so that the clutter check can evaluate the same policies). No post-failure state is kept from an O trial.
+- **Offloaded first attempt:** O's measured outcome rates on that scene.
+- **Offloaded attempts 2 and 3:** H's measured node at that state, with success shifted by d = min(0, mean O − mean H at attempt 1), pooled over the scenes of the same tree (the selection half for selection, the evaluation half for evaluation). If O measures better than H, d = 0. Success does not go below 0; the amount removed is spread over the failure types in proportion to that node's own failure shares (the pooled failure mix if the node has none) [my choice].
+- **After an offloaded attempt fails, the next attempt starts from H's saved failure state at the same depth** [assumption].
+- **d is recomputed in every bootstrap replicate** from the resampled objects and placements (cond and full bootstrap, break-even), so its uncertainty reaches the intervals.
+- **Sensitivity:** the gate and every edge comparison are repeated with O = H (O's first attempt = H's, d = 0) and with O 1.7 points below H at every offloaded attempt (Phase 1's measured difference). A pass that changes between the three versions is flagged next to the result.
+- **E_after may offload its first attempt** (the plan's "O plus" wording): for every R sequence that starts with H and each choice of E or E-E, the family adds a variant whose first attempt inside coverage is O; selection chooses among all of them. E_after then has 126 policies (84 + 42). Outside coverage every variant runs its R sequence. E_all is unchanged: every attempt it makes inside coverage is the edge model.
+
+Which side each part helps, per test (the measured O first attempt carries no assumption):
+
+| Test | O used? | Attempts 2–3 at H + d (cap at 0) | H's failure states after an O failure |
+|---|---|---|---|
+| H1, the retry decomposition, option contrasts, H2 (best R vs HHH) | no | — | — |
+| Gate (b), H3b: E_all vs R; its conservative check and break-even | no | — | — |
+| Gate (a), H3a: E_after vs R; its conservative check and break-even | only if the selected E_after offloads its first attempt | not used | used only for a light-local fallback after an upload timeout that follows an O failure (the edge model's success does not depend on the state). Direction unknown: it helps E_after if O's failures really leave harder states than H's, and helps R if easier |
+| At the ceiling: E_after vs E_all | as gate (a) | not used | as gate (a): helps E_after if O's failure states are really harder, E_all if easier |
+| O vs R | yes | the cap helps R; carrying the first-attempt gap unchanged to post-failure states: direction unknown | direction unknown |
+| E_after vs O | yes | the cap helps E_after; otherwise direction unknown | direction unknown |
+
+**4. Closed-form check (replaces the §7 rule).** Against the simulator on 300 extra shift seeds, 5000–5299, with the same 0.5% limit; the simulator's point estimates on the evaluation seeds 1000–1029 remain the reported estimates.
+
+**5. New secondary measurement.** The hand-placed grasp once on each initial scene (node 53; 480 scenes and the 30 clutter scenes). Its success rate is reported. If it is below 0.975, gate (b) is also reported with the edge model's first-attempt success at the measured rate (attempts 2–3 unchanged).
+
+**6. Object movement.** The 5 mm / 5° split stays. Repeat failures are also reported by the distance the object moved in the failure that made the state: under 5 mm, 5–20 mm, over 20 mm (20 mm is the mask radius). Each group's count of failures is given, and no conclusion is drawn from a group with fewer than 30. No other cut-off is tested.
+
+**7. EGAD licence.** Addendum 1 corrected: BSD 3-Clause (github.com/dougsm/egad `LICENSE`, the file the dataset's researchdata.edu.au record points to).
+
+**8. Order.** Restore check → second screen → frozen object list → clutter gate → commit and push the final trial code → freeze the analysis code with its tests passing and record its commit here → run the trials blinded → open the results.
+
+**9. Pacing.** One process at a time (fork children run one at a time while the parent waits), single-threaded, pause at Tctl ≥ 75 °C until below 70 °C, AC power.
+
+**10. Status.** `docs/phase2/STATUS.md` is pushed after every stage, every 2 hours during trials, and whenever work stops: stage, trials done, errors, temperature, time left, questions for the owner. No grasp outcome appears in it until all trials are finished.
+
+Stop conditions: the restore check fails for both fork and replay; fewer than 30 EGAD objects qualify; or the plan or the frozen code must change.
