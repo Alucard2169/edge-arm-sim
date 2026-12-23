@@ -7,7 +7,10 @@ as data only. SHA-256 per file: docs/phase2/egad_eval_set_sha256.txt.
 
 Steps:
   prepare  read the EGAD evaluation meshes (a directory or a zip), scale each
-           mesh so its longest dimension is 8 cm, mass = volume x 400 kg/m^3 clipped
+           mesh by EGAD's own rule for this gripper (Addendum 5, replacing the 8 cm
+           rule of §4.1 step 1; EGAD scripts/prepare_meshes.py): longest side of the
+           trimesh oriented bounding box = 6 cm (the full opening), then, if its
+           smallest side exceeds 4.8 cm (80%), scaled down to 4.8 cm; mass = volume x 400 kg/m^3 clipped
            to 0.02-0.20 kg, lateral friction 0.5, V-HACD collision shape; write a
            URDF per object under ext/pilot_objects/Egad<name>/ next to symlinks
            to the 6 YCB objects, so EDGE_ARM_YCB_ROOT=ext/pilot_objects serves both.
@@ -38,7 +41,26 @@ import numpy as np
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PILOT_OBJECTS = os.path.join(ROOT, "ext", "pilot_objects")
 YCB6 = ("YcbBanana", "YcbFoamBrick", "YcbGelatinBox", "YcbMediumClamp", "YcbScissors", "YcbStrawberry")
-LONGEST_M, DENSITY, MASS_LO, MASS_HI, FRICTION = 0.08, 400.0, 0.02, 0.20, 0.5
+GRIPPER_WIDTH_M, GRIPPER_FRAC = 0.06, 0.8       # Addendum 5: EGAD's rule; 2 x GRIPPER_MAX_OPENING
+DENSITY, MASS_LO, MASS_HI, FRICTION = 400.0, 0.02, 0.20, 0.5
+
+
+def egad_scale(v, f) -> tuple[float, list]:
+    """EGAD scripts/prepare_meshes.py: scale so the oriented bounding box's longest side equals the
+    gripper width; then, if its smallest side exceeds 0.8 x width, scale down to 0.8 x width.
+    Returns (total scale, final OBB extents in m)."""
+    import trimesh
+    m = trimesh.Trimesh(vertices=v, faces=f, process=False)
+    exts = m.bounding_box_oriented.primitive.extents
+    s = GRIPPER_WIDTH_M / max(exts)
+    m.apply_scale(s)
+    exts = m.bounding_box_oriented.primitive.extents
+    if min(exts) > GRIPPER_WIDTH_M * GRIPPER_FRAC:
+        s2 = GRIPPER_WIDTH_M * GRIPPER_FRAC / min(exts)
+        m.apply_scale(s2)
+        s *= s2
+        exts = m.bounding_box_oriented.primitive.extents
+    return float(s), [float(x) for x in exts]
 K_EGAD, K_EGAD_MIN = 42, 30
 
 
@@ -134,7 +156,7 @@ URDF = """<?xml version="1.0"?>
 def prepare_mesh(src_obj: str, name: str) -> dict:
     import pybullet as p
     v, f = read_obj(src_obj)
-    s = LONGEST_M / float(np.ptp(v, 0).max())
+    s, obb = egad_scale(v, f)
     v = v * s
     boundary, nonmanifold = edge_check(f)
     d = os.path.join(PILOT_OBJECTS, name)
@@ -157,7 +179,7 @@ def prepare_mesh(src_obj: str, name: str) -> dict:
     return {"name": name, "source": os.path.relpath(src_obj, ROOT), "scale": s, "watertight": watertight,
             "boundary_edges": boundary, "nonmanifold_edges": nonmanifold,
             "volume_source": "mesh" if watertight else "vhacd", "volume_m3": vol, "mass_kg": mass,
-            "extent_m": ex.tolist()}
+            "extent_m": ex.tolist(), "obb_extent_m": obb}
 
 
 def link_ycb():
@@ -186,7 +208,10 @@ def prepare(src: str, which: str):
         stem = re.sub(r"[^A-Za-z0-9]", "", os.path.splitext(os.path.basename(o))[0])
         name = f"Egad{'Eval' if which == 'eval' else 'Train'}{stem}"
         meta.append(prepare_mesh(o, name))
+    import trimesh
     json.dump(meta, open(os.path.join(PILOT_OBJECTS, f"egad_{which}_meta.json"), "w"), indent=1)
+    json.dump({"rule": "EGAD prepare_meshes.py, width 0.06 m, frac 0.8 (Addendum 5)", "trimesh": trimesh.__version__},
+              open(os.path.join(PILOT_OBJECTS, f"egad_{which}_rule.json"), "w"), indent=1)
     print(f"prepared {len(meta)} {which}-set meshes")
 
 

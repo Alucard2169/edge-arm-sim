@@ -15,8 +15,9 @@ import pytest
 
 from scripts import q3_pilot_shift as A
 from sim.params import OBJECT_SETS
-from sim.scene_tree import (TreePolicy, e_after_family, find, gpu_terms_from_sim, independent_tree, items_from_means,
-                            policy_means, r_family, radio_summary, scene_values, simulate_tree)
+from sim.scene_tree import (STOP, TreePolicy, code, e_after_family, find, gpu_terms_from_sim, independent_tree,
+                            items_from_means, node_rows, o_family, policy_means, r_family, radio_summary, scene_values,
+                            shift_success, simulate_tree, uses_offload_after_first)
 from sim.shift import make_scenario, make_world
 from tests.q3_synthetic import Truth, make_rows, truth_retry, truth_tree
 
@@ -285,5 +286,136 @@ def test_loader_reads_pilot_format(tmp_path):
     assert (df.outcome == "error").sum() == (df.otype == "lost").sum() - sum(r["outcome"] == "lost" for r in rows)
     td, missing, _ = A.build_tree(df)
     assert len(td.scenes) == 4
-    probs = np.concatenate([td.p1.reshape(-1, 5), td.p2.reshape(-1, 5), td.p3.reshape(-1, 5)])
+    probs = np.concatenate([td.p1.reshape(-1, 5), td.p2.reshape(-1, 5), td.p3.reshape(-1, 5), td.p1o])
     assert np.allclose(probs.sum(1), 1)
+    assert (td.n1o == 4).all()
+
+
+# ------------------------------------------------------------------ the offload path O (Addendum 5 item 3)
+
+O_PEN = Truth(rho_same=-1.5, rho_mask=-0.8, rho_other=-0.4, o_shift=-0.5)
+
+
+@pytest.fixture(scope="module")
+def o_rows():
+    return A.prepare(pd.DataFrame(make_rows(O_PEN, seed=11, obj_sd=0.3)))
+
+
+def test_o_rows_loaded_and_penalty_recovered(o_rows):
+    td, missing, _ = A.build_tree(o_rows)
+    assert not [m for m in missing if m[2] == "O"]
+    assert (td.n1o == 4).all() and np.allclose(td.p1o.sum(1), 1)
+    # O and the initial-scene hand-placed rows leave H's and L's first attempts and the on-robot mix alone
+    plain, _, _ = A.build_tree(o_rows[~((o_rows.hist_len == 0) & o_rows.option.isin(["O", "oracle"]))])
+    assert np.array_equal(td.p1, plain.p1) and np.array_equal(td.pooled_fail_mix, plain.pooled_fail_mix)
+    true_pen = truth_tree(O_PEN, obj_sd=0.3).o_delta
+    assert true_pen > 0.04
+    est = A.o_penalty(td)[0]
+    assert abs(est - true_pen) < 0.03, (est, true_pen)
+    _, so = td.scene_objects()
+    d = A.o_penalty(td, A.two_stage_weights(np.random.default_rng(3), so, 20_000))
+    lo, hi = np.percentile(d, [2.5, 97.5])
+    assert lo <= true_pen <= hi and hi - lo > 0.01
+    # O better than H: penalty 0 (the owner's cap)
+    better = A.prepare(pd.DataFrame(make_rows(Truth(o_shift=0.6), n_obj=20, seed=12)))
+    assert A.o_penalty(A.build_tree(better)[0])[0] == 0.0
+
+
+def test_o_versions_and_node_rows(o_rows):
+    td = A.build_tree(o_rows)[0]
+    m, e, n = A.with_o(td, "measured"), A.with_o(td, "equal"), A.with_o(td, "minus")
+    assert m.o_delta == pytest.approx(A.o_penalty(td)[0]) and np.array_equal(m.p1o, td.p1o)
+    assert np.array_equal(e.p1o, td.p1[:, 0]) and e.o_delta == 0
+    assert np.allclose(n.p1o[:, 0], np.maximum(td.p1[:, 0, 0] - A.O_PHASE1, 0)) and n.o_delta == A.O_PHASE1
+    S = len(td.scenes)
+    sc = np.arange(S)
+    full = lambda c: np.full(S, code(c))            # noqa: E731
+    # offloaded first attempt: O's own measured rows
+    assert np.allclose(node_rows(m, sc, 0, STOP, STOP, full("O:H"), 0.975), m.p1o)
+    # offloaded attempt 2 after an offloaded failure (history stored as H): H's node, success minus the penalty
+    r2 = node_rows(m, sc, 1, code("H"), STOP, full("O:H"), 0.975)
+    assert np.allclose(r2, shift_success(m.p2[:, 0, 0], m.o_delta, m.pooled_fail_mix))
+    assert np.allclose(r2.sum(1), 1) and np.all(r2[:, 0] <= m.p2[:, 0, 0, 0] + 1e-12)
+    # an on-robot attempt after an O failure uses H's saved failure state (the owner's assumption)
+    assert np.allclose(node_rows(m, sc, 1, code("H"), STOP, full("L"), 0.975), m.p2[:, 0, 1])
+
+
+def test_e_after_may_offload_first():
+    Ea = e_after_family()
+    assert len(Ea) == 126 and len({p.name for p in Ea}) == 126
+    off = [p for p in Ea if p.up_seq[0] == "O:H"]
+    assert len(off) == 42 and all(p.seq[0] == "H" for p in off)
+    assert not any(uses_offload_after_first(p) for p in Ea)        # E_after never depends on the penalty
+    assert any(uses_offload_after_first(p) for p in o_family())
+    pols, idx = A.families()
+    assert len(idx["E_after"]) == 126
+
+
+@pytest.fixture(scope="module")
+def o_analysis(o_rows):
+    sel, ev = A.split(o_rows)
+    tds, tde = A.build_tree(sel, dur_from=o_rows)[0], A.build_tree(ev, dur_from=o_rows)[0]
+    kw = dict(B=4000, full_B=0, sim_B=60, cf_check="extra300", be_B=0, log=lambda s: None)
+    return {mode: A.analyse_profile("industrial", tds, tde, o_mode=mode, **kw) for mode in ("measured", "measured_fixed", "equal", "minus")}
+
+
+def test_planted_o_penalty_through_shift_analysis(o_analysis):
+    r = o_analysis["measured"]
+    tt = truth_tree(O_PEN, obj_sd=0.3)
+    c = r["_ctx"]
+    assert r["closed_form"]["ok"], r["closed_form"]
+    lo, hi = r["o"]["penalty_eval_ci95"]
+    assert hi > lo
+    checked = 0
+    for key in ("O_vs_R", "a_E_after_vs_R", "E_after_vs_O"):
+        if key not in c["comps"]:
+            continue
+        fa, fb = c["comps"][key]
+        ti = true_items(c["scn"], tt, [c["pols"][c["ch"][fa]], c["pols"][c["ch"][fb]]])
+        truth = ti[0] / ti[1] - 1
+        e = r["comparisons"][key]
+        assert abs(e["estimate"] - truth) < 0.03, (key, e["estimate"], truth)
+        assert e["ci95_corrected"][0] <= truth <= e["ci95_corrected"][1], (key, e["ci95_corrected"], truth)
+        checked += 1
+    assert checked >= 2
+
+
+def test_o_penalty_uncertainty_reaches_intervals(o_analysis):
+    """Resampling the penalty in each replicate widens the interval of a comparison whose policy offloads
+    attempts 2-3 (O against R)."""
+    a, b = o_analysis["measured"], o_analysis["measured_fixed"]
+    assert a["chosen"] == b["chosen"]
+    if uses_offload_after_first(a["_ctx"]["pols"][a["_ctx"]["ch"]["O"]]):
+        wa = np.diff(a["comparisons"]["O_vs_R"]["ci95_corrected"])[0]
+        wb = np.diff(b["comparisons"]["O_vs_R"]["ci95_corrected"])[0]
+        assert wa > wb, (wa, wb)
+    assert "penalty_eval_ci95" not in b["o"] or b["o"]["penalty_eval_ci95"][0] == b["o"]["penalty_eval_ci95"][1]
+
+
+def test_o_sensitivity_flags(o_analysis):
+    versions = {m: {"gate": A.gate({"industrial": o_analysis[m]}), "profiles": {"industrial": o_analysis[m]}}
+                for m in ("measured", "equal", "minus")}
+    f = A.o_flags(versions)
+    assert set(f["gate"]) == {"industrial:a_E_after_vs_R", "industrial:b_E_all_vs_R"}
+    for v in list(f["gate"].values()) + list(f["comparisons"].values()):
+        assert isinstance(v["depends_on_O_version"], bool)
+    # E_all never uses O: its comparison against R is the same under every O version
+    est = f["comparisons"]["industrial:b_E_all_vs_R"]["estimate"]
+    assert est["measured"] == pytest.approx(est["equal"]) == pytest.approx(est["minus"])
+    same = A.o_flags({"x": versions["equal"], "y": versions["equal"]})
+    assert not any(v["depends_on_O_version"] for v in same["gate"].values())
+
+
+# ------------------------------------------------------------------ movement groups (Addendum 5 item 6)
+
+def test_distance_groups(strong_rows):
+    d = A.distance_split(strong_rows, 2000, 1)
+    pm = A.parent_move_mm(strong_rows)
+    for m in ("H", "L"):
+        groups = {k: g for k, g in d[m].items() if isinstance(g, dict)}
+        assert set(groups) == {name for _, _, name in A.MOVE_BINS}
+        n_states = sum(1 for (o, p, h) in pm if h == (m,))
+        assert sum(g["failures"] for g in groups.values()) + d[m]["no_distance_recorded"] == n_states
+        for g in groups.values():
+            assert g["conclusion_allowed"] == (g["failures"] >= A.MIN_GROUP)
+            assert ("repeat_effect_ci95" in g) == g["conclusion_allowed"]

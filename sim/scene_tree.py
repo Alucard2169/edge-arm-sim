@@ -19,8 +19,14 @@ Policies (§5), as in the planning model (scripts/q2_power_v2.py):
            attempt, then the edge model E, then E again if ee; elsewhere R sequence k
   E_all    (k, mode): where the link is up, E at attempts 1..mode; elsewhere R sequence k
   O        R sequence k with every GR-ConvNet attempt offloaded ("O:<opt>") where the
-           link is up. O's success: the option's own node minus `o_delta`
-           (0 unless the owner decides otherwise; the O-option question is open)
+           link is up (owner's decision 3, Addendum 5). An offloaded first attempt takes
+           the measured O node (GR-ConvNet on JPEG-20 depth, `p1o`); an offloaded attempt
+           2 or 3 takes H's node at that state with success lowered by `o_delta` (the
+           pooled first-attempt H - O difference, 0 if O measures better), spread over the
+           failure types in proportion to the node's own failure shares; after an
+           offloaded attempt fails, the item continues from H's failure state [assumption]
+  E_after  also with the first attempt offloaded (O) where the link is up, for R
+           sequences that start with H (Addendum 5: "E_after may offload its first attempt")
 The edge model E has constant success edge_e; its failures take the pooled
 on-robot failure-type mix. An on-robot attempt after an E failure would use
 first-attempt rates (no pre-registered family does this in Step 3).
@@ -90,12 +96,16 @@ class TreeData:
     t_type: dict = field(default_factory=dict)      # outcome type -> attempt time (s); "success" -> 12 s
     mv_type: dict = field(default_factory=dict)     # outcome type -> arm-moving time (s)
     pooled_fail_mix: np.ndarray = None              # (4,) counts of [lost, not_lifted, dropped, timeout]
-    o_delta: float = 0.0                            # offload success penalty (Phase 1 measured set: 0.017)
+    o_delta: float = 0.0                            # success penalty of offloaded attempts 2-3 (Addendum 5)
+    p1o: np.ndarray = None                          # (S, 5) measured O first attempt; None -> H's row minus o_delta
+    n1o: np.ndarray = None                          # (S,) O trials per scene
+    edge_first: float = None                        # edge success at attempt 1 if not edge_e (Addendum 5 item 5)
 
     def subset(self, idx):
         idx = np.asarray(idx)
         return replace(self, scenes=[self.scenes[i] for i in idx], p1=self.p1[idx], p2=self.p2[idx],
-                       p3=self.p3[idx], n1=self.n1[idx], n2=self.n2[idx], n3=self.n3[idx])
+                       p3=self.p3[idx], n1=self.n1[idx], n2=self.n2[idx], n3=self.n3[idx],
+                       p1o=None if self.p1o is None else self.p1o[idx], n1o=None if self.n1o is None else self.n1o[idx])
 
     def scene_objects(self):
         objs = sorted({o for o, _ in self.scenes})
@@ -113,9 +123,10 @@ def independent_tree(p_h: float, p_l: float, p_o: float | None = None, n_scenes:
     p2 = np.array([[[row(pm[o[0]]) for o in ROBOT_OPTS] for _ in range(2)]] * n_scenes, float)
     p3 = np.array([[[[row(pm[o3[0]]) for o3 in A2] for _ in A2] for _ in range(2)]] * n_scenes, float)
     t = {k: motion_s for k in ("success",) + OUT_TYPES}
+    p1o = None if p_o is None else np.array([row(p_o)] * n_scenes, float)
     return TreeData([("iid", i) for i in range(n_scenes)], p1, p2, p3, np.ones(p1.shape[:2]), np.ones(p2.shape[:3]),
                     np.ones(p3.shape[:4]), t, dict(t), np.array([0.0, 1.0, 0.0, 0.0]),
-                    0.0 if p_o is None else p_h - p_o)
+                    0.0 if p_o is None else p_h - p_o, p1o, None if p_o is None else np.ones(n_scenes))
 
 
 # ------------------------------------------------------------------ policies
@@ -158,9 +169,22 @@ def o_family():
     return [TreePolicy("O|" + p.name, p.seq, tuple(off(o) for o in p.seq), "O") for p in r_family()]
 
 
-def e_after_family():
-    return [TreePolicy(f"Ea{'EE' if ee else 'E'}|{p.name}", p.seq, (p.seq[0], "E", "E" if ee else None), "E_after")
-            for p in r_family() for ee in (False, True)]
+def e_after_family(mask="m20"):
+    """R sequence k's first attempt (on the robot), then E, then E again if ee; and, for sequences that start
+    with H, the same with the first attempt offloaded (O) where the link is up (Addendum 5)."""
+    out = []
+    for p in r_family(mask):
+        for ee in (False, True):
+            tail = ("E", "E" if ee else None)
+            out.append(TreePolicy(f"Ea{'EE' if ee else 'E'}|{p.name}", p.seq, (p.seq[0],) + tail, "E_after"))
+            if p.seq[0] == "H":
+                out.append(TreePolicy(f"EaO{'EE' if ee else 'E'}|{p.name}", p.seq, ("O:H",) + tail, "E_after"))
+    return out
+
+
+def uses_offload_after_first(p) -> bool:
+    """True if the policy can offload an attempt after the first (its value then depends on o_delta)."""
+    return any(o is not None and o.startswith("O:") for o in (p.up_seq or p.seq)[1:])
 
 
 def e_all_family():
@@ -207,12 +231,33 @@ def node_rows(td: TreeData, scene, at, h0, h1, used, edge_e):
         bi = np.array([a2[int(c)] for c in b[i]])
         out[i] = td.p3[scene[i], net_index(h0[i]), h1i, bi]
     out[is_e] = _edge_row(td, edge_e)
-    off = (used >= OFF_BASE) & (td.o_delta != 0)
+    if td.edge_first is not None:
+        i = is_e & (at == 0)
+        out[i] = _edge_row(td, td.edge_first)
+    off = used >= OFF_BASE
     if off.any():
-        d = np.minimum(out[off, 0], td.o_delta)
-        out[off, 0] -= d
-        out[off, 2] += d
+        i = np.nonzero(off & first)[0]                 # offloaded first attempt: measured O
+        if i.size:
+            out[i] = td.p1o[scene[i]] if td.p1o is not None else shift_success(out[i], td.o_delta, td.pooled_fail_mix)
+        i = np.nonzero(off & ~first)[0]                # offloaded attempts 2-3: H's node shifted by o_delta
+        if i.size and td.o_delta != 0:
+            out[i] = shift_success(out[i], td.o_delta, td.pooled_fail_mix)
     return out
+
+
+def shift_success(rows, delta: float, pooled_mix=None) -> np.ndarray:
+    """Lower success by delta (raise it if delta < 0), within [0, 1]; the amount moves to or from the
+    failure types in proportion to each row's own failure shares (the pooled mix if a row has none)."""
+    rows = np.array(rows, float, copy=True)
+    f = rows[:, 1:]
+    fs = f.sum(1)
+    mix = np.asarray(pooled_mix if pooled_mix is not None else [0.0, 1.0, 0.0, 0.0], float)
+    mix = mix / mix.sum() if mix.sum() > 0 else np.array([0.0, 1.0, 0.0, 0.0])
+    share = np.where(fs[:, None] > 0, f / np.maximum(fs[:, None], 1e-300), mix[None, :])
+    d = np.minimum(rows[:, 0], delta) if delta >= 0 else -np.minimum(fs, -delta)
+    rows[:, 0] -= d
+    rows[:, 1:] += d[:, None] * share if delta >= 0 else d[:, None] * share
+    return rows
 
 
 # ------------------------------------------------------------------ simulator
@@ -268,6 +313,7 @@ def simulate_tree(scn: Scenario, td: TreeData, policies, seeds, edge_e: float = 
     abandoned = np.zeros(B, dtype=np.int64)
     n_att = np.zeros(B, dtype=np.int64)
     n_edge = np.zeros(B, dtype=np.int64)
+    n_off = np.zeros(B, dtype=np.int64)
     n_fb = np.zeros(B, dtype=np.int64)
     n_heavy = np.zeros(B, dtype=np.int64)
     n_wake = np.zeros(B, dtype=np.int64)
@@ -348,6 +394,7 @@ def simulate_tree(scn: Scenario, td: TreeData, policies, seeds, edge_e: float = 
         n_att[idx] += 1
         n_heavy[idx] += heavy_local
         n_edge[idx] += opt == E_CODE                  # edge requests sent (uploads started)
+        n_off[idx] += opt >= OFF_BASE                 # offloaded GR-ConvNet uploads started (O)
         n_fb[idx] += fb
         over_cap[idx] += lat > cap
         np.add.at(hist, (idx, np.digitize(lat, LAT_BINS)), 1)
@@ -365,14 +412,14 @@ def simulate_tree(scn: Scenario, td: TreeData, policies, seeds, edge_e: float = 
         item[idx] = np.where(finished, it + 1, it)
         att[idx] = np.where(finished, 0, at + 1)
     return {"policy_index": pol_i, "seed": np.asarray(seeds)[seed_i], "n_delivered": delivered,
-            "n_abandoned": abandoned, "n_attempts": n_att, "n_edge_requests": n_edge, "n_fallback": n_fb,
+            "n_abandoned": abandoned, "n_attempts": n_att, "n_edge_requests": n_edge, "n_offload_requests": n_off, "n_fallback": n_fb,
             "n_heavy_local": n_heavy, "n_wake": n_wake, "gpu_awake_s": awake_s, "n_over_cap": over_cap,
             "energy_j": E, "end_time_s": t, "lat_hist": hist}
 
 
 def policy_means(res, P_):
     pi = res["policy_index"]
-    keys = ("n_delivered", "n_abandoned", "n_attempts", "n_edge_requests", "n_fallback", "n_heavy_local",
+    keys = ("n_delivered", "n_abandoned", "n_attempts", "n_edge_requests", "n_offload_requests", "n_fallback", "n_heavy_local",
             "n_wake", "gpu_awake_s", "end_time_s", "energy_j")
     return {k: np.array([res[k][pi == p].mean() for p in range(P_)]) for k in keys}
 

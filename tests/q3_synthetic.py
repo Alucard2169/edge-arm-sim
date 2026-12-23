@@ -4,6 +4,9 @@ Rows follow the format and tree order of scripts/q3_pilot_tree.run_scene_tree:
 attempt 1 H and L x R0 = 4; from the first failing seed with a saved state:
 {H, L, Hm20, Lm20} x R1 = 4, the 10 and 30 mm masks x 2, the hand-placed oracle
 once; from the first failing seed of each attempt-2 option: {H, L, Hm20, Lm20} x R2 = 2.
+Addendum 5: on the initial scene also O (GR-ConvNet on JPEG-20 depth) x R0 = 4 (node 52) and the
+hand-placed grasp once (node 53). Their draws use a separate random stream, so the H / L rows are the
+same as before they were added. O's logit is H's plus o_shift.
 
 Truth (logit scale): scene difficulty z ~ N(0, sig_scene) plus a network term
 v_m ~ N(0, sig_net); every earlier failure on the item shifts the logit:
@@ -38,6 +41,7 @@ class Truth:
     mov: dict = field(default_factory=lambda: {"success": 4.0, "not_lifted": 2.4, "dropped_in_bin_a": 3.6,
                                                 "lost": 3.6, "timeout": 2.0})
     p_moved: float = 0.6
+    o_shift: float = 0.0                 # O's logit minus H's on the initial scene
 
 
 def expit(x):
@@ -51,6 +55,8 @@ def net(o):
 def p_succ(base: dict, hist: list, opt: str, t: Truth) -> float:
     if opt == "oracle":
         return t.p_oracle
+    if opt == "O":
+        return float(expit(base["H"] + t.o_shift))
     n = net(opt)
     lg = base[n]
     masked = "m" in opt[1:]
@@ -73,10 +79,10 @@ def draw_base(rng, t: Truth):
     return {"H": t.a["H"] + z + v[0], "L": t.a["L"] + z + v[1]}
 
 
-def rows_for_scene(rng, t: Truth, obj: str, oi: int, ps: int, base: dict, kind="pilot", error_rate=0.0):
+def rows_for_scene(rng, t: Truth, obj: str, oi: int, ps: int, base: dict, kind="pilot", error_rate=0.0, rng_o=None):
     rows = []
 
-    def one(opt, r, hist):
+    def one(opt, r, hist, rng=rng):
         p = p_succ(base, hist, opt, t)
         u = rng.random()
         pr = outcome_row(p, t)
@@ -103,6 +109,10 @@ def rows_for_scene(rng, t: Truth, obj: str, oi: int, ps: int, base: dict, kind="
         for r in range(R0):
             if one(m, r, []) and m not in s1:
                 s1[m] = True
+    if rng_o is not None:
+        for r in range(R0):
+            one("O", r, [], rng_o)
+        one("oracle", 0, [], rng_o)
     s2 = {}
     for m in ("H", "L"):
         if m not in s1:
@@ -128,13 +138,14 @@ def rows_for_scene(rng, t: Truth, obj: str, oi: int, ps: int, base: dict, kind="
 def make_rows(t: Truth, n_obj=48, seeds=range(2000, 2010), seed=0, obj_sd=0.0, kind="pilot", error_rate=0.0):
     """Rows for n_obj objects x placements. obj_sd: extra object-level logit shift (clustering)."""
     rng = np.random.default_rng(seed)
+    rng_o = np.random.default_rng([seed, 7919])
     rows = []
     for oi in range(n_obj):
         shift = rng.normal(0, obj_sd) if obj_sd else 0.0
         for ps in seeds:
             b = draw_base(rng, t)
             b = {k: v + shift for k, v in b.items()}
-            rows += rows_for_scene(rng, t, f"Obj{oi:02d}", oi, ps, b, kind, error_rate)
+            rows += rows_for_scene(rng, t, f"Obj{oi:02d}", oi, ps, b, kind, error_rate, rng_o)
     return rows
 
 
@@ -145,10 +156,12 @@ def truth_tree(t: Truth, n_scenes=4000, seed=99, obj_sd=0.0) -> TreeData:
     p1 = np.zeros((S, 2, 5))
     p2 = np.zeros((S, 2, len(ROBOT_OPTS), 5))
     p3 = np.zeros((S, 2, 4, 4, 5))
+    p1o = np.zeros((S, 5))
     for s in range(S):
         b = draw_base(rng, t)
         sh = rng.normal(0, obj_sd) if obj_sd else 0.0
         b = {k: v + sh for k, v in b.items()}
+        p1o[s] = outcome_row(p_succ(b, [], "O", t), t)
         for mi, m in enumerate("HL"):
             p1[s, mi] = outcome_row(p_succ(b, [], m, t), t)
             for k, o in enumerate(ROBOT_OPTS):
@@ -161,8 +174,9 @@ def truth_tree(t: Truth, n_scenes=4000, seed=99, obj_sd=0.0) -> TreeData:
     mv = {"success": 12.0, **{k: t.mov[k] * sc for k in OUT_TYPES}}
     mix = np.array([t.p_lost] + [(1 - t.p_lost) * x for x in t.mix])
     ones = np.ones
+    pen = max(0.0, float(p1[:, 0, 0].mean() - p1o[:, 0].mean()))     # the analysis model's O penalty, at the truth
     return TreeData([("truth", s) for s in range(S)], p1, p2, p3, ones(p1.shape[:2]), ones(p2.shape[:3]),
-                    ones(p3.shape[:4]), tt, mv, mix)
+                    ones(p3.shape[:4]), tt, mv, mix, pen, p1o, ones(S))
 
 
 def truth_retry(t: Truth, m="H", n=400_000, seed=5):

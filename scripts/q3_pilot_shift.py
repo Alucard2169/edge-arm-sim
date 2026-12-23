@@ -33,6 +33,21 @@ that carries this file's commit):
     same rule as the selection (HHH guardrail, latency limit)
   - clutter direction check: the policies selected on single objects,
     evaluated on the 30 clutter scenes; re-selection within clutter is exploratory
+Owner's decisions of Addendum 5 (2026-12-23):
+  - O measured (option O = GR-ConvNet on JPEG-20 depth, node 52): offloaded first
+    attempts use O's rows; offloaded attempts 2-3 use H's node minus the pooled
+    first-attempt penalty max(0, H - O) of the same half, spread over the failure
+    types in proportion to the node's own failure shares; after an O failure the
+    item continues from H's failure state; the penalty is re-estimated in every
+    bootstrap replicate (scene values of the policies that depend on it are
+    interpolated on an 81-point penalty grid); sensitivity with O = H and with
+    O = H - 0.017; a pass that changes between the three versions is flagged
+  - E_after includes the first attempt offloaded (O) for R sequences that start with H
+  - closed-form check against the simulator on 300 extra shift seeds (5000-5299)
+  - hand-placed grasp on the initial scene (node 53); if below 0.975, gate (b) is
+    also reported with the edge model's first attempt at that rate
+  - repeat failures by distance moved (< 5, 5-20, > 20 mm), no conclusion below 30
+  - edge requests count edge-model calls only; O uploads are reported separately
 
 Usage:
   python -m scripts.q3_pilot_shift --trials results/q3-pilot/trials --out results/q3-analysis-<hash>
@@ -54,7 +69,8 @@ from sim.params import RadioParams, with_values
 from sim.radio import NIST_SITES_5G
 from sim.scene_tree import (A2, FAIL_TYPES, OUT_TYPES, ROBOT_OPTS, TreeData, TreePolicy, abandonment, e_after_family,
                             e_all_family, find, gpu_terms_from_sim, GpuTerms, items_from_means, latency_p95,
-                            o_family, policy_means, radio_summary, r_family, scene_values, simulate_tree)
+                            o_family, policy_means, radio_summary, r_family, scene_values, shift_success, simulate_tree,
+                            uses_offload_after_first)
 from sim.shift import make_scenario, make_world
 from scripts.q2_power import cool_down
 
@@ -72,6 +88,10 @@ BOOT_SEED = 20261222
 EDGE_GRID = np.round(np.arange(0.0, 1.0001, 0.01), 2)
 EXTRA_SHIFT = tuple(range(5000, 5300))       # closed-form check against the simulator's expectation (option, see --cf-check)
 R_BASELINES = {"HHH": "H-H-H", "none": None, "H": "H", "LLL": "L-L-L", "HLH": "H-L-H"}
+O_MODES = ("measured", "equal", "minus")    # Addendum 5 item 3: measured O; sensitivity O = H and O = H - 1.7 points
+O_PHASE1 = 0.017                            # Phase 1's measured GR-ConvNet minus GR-ConvNet-on-JPEG-20 (90/120 vs 92/120)
+MOVE_BINS = ((0.0, 5.0, "under 5 mm"), (5.0, 20.0, "5-20 mm"), (20.0, np.inf, "over 20 mm"))   # Addendum 5 item 6
+MIN_GROUP = 30                              # no conclusion from a movement group with fewer failures
 
 
 # ================================================================== loading
@@ -136,12 +156,15 @@ def build_tree(df: pd.DataFrame, durations: str = "measured", o_delta: float = 0
     p2 = np.full((S, 2, len(ROBOT_OPTS), 5), np.nan)
     p3 = np.full((S, 2, 4, 4, 5), np.nan)
     n1, n2, n3 = np.zeros(p1.shape[:2]), np.zeros(p2.shape[:3]), np.zeros(p3.shape[:4])
+    p1o, n1o = np.full((S, 5), np.nan), np.zeros(S)
     for (obj, ps, hl, h0, h1, opt), g in df.groupby(["object", "placement_seed", "hist_len", "h0", "h1", "option"],
                                                     dropna=False):
         s = six[(obj, int(ps))]
         if hl == 0 and opt in ("H", "L"):
             m = 0 if opt == "H" else 1
             p1[s, m], n1[s, m] = _probs(g), len(g)
+        elif hl == 0 and opt == "O":
+            p1o[s], n1o[s] = _probs(g), len(g)
         elif hl == 1 and opt in ROBOT_OPTS:
             m, k = (0 if h0 == "H" else 1), ROBOT_OPTS.index(opt)
             p2[s, m, k], n2[s, m, k] = _probs(g), len(g)
@@ -166,12 +189,79 @@ def build_tree(df: pd.DataFrame, durations: str = "measured", o_delta: float = 0
                         if retri and n2[s, m, i] > 0 and p2[s, m, i, 2:].sum() > 0:
                             missing.append((scenes[s], "attempt3", m, A2[i], A2[j]))
                         p3[s, m, i, j] = p1[s, 0 if A2[j][0] == "H" else 1]
+        if np.isnan(p1o[s]).any():                   # no O trial on this scene (should not occur): O = H here
+            missing.append((scenes[s], "first", "O"))
+            p1o[s] = p1[s, 0]
     t, mv, info = duration_model(df if dur_from is None else dur_from, durations)
-    robot = df[(df.option != "oracle")]
+    robot = df[~df.option.isin(["oracle", "O"])]     # on-robot networks only
     fails = robot[robot.otype != "success"]
     mix = np.array([(fails.otype == o).sum() for o in OUT_TYPES], float)
-    td = TreeData(scenes, p1, p2, p3, n1, n2, n3, t, mv, mix, o_delta)
+    td = TreeData(scenes, p1, p2, p3, n1, n2, n3, t, mv, mix, o_delta, p1o, n1o)
     return td, missing, info
+
+
+# ================================================================== the offload path O (Addendum 5 item 3)
+
+def o_penalty(td: TreeData, W=None) -> np.ndarray:
+    """max(0, pooled first-attempt success H - O) under scene weights W (B, S); (B,). The owner's
+    d = min(0, O - H) is minus this. Scenes without O trials are left out."""
+    S = len(td.scenes)
+    W = np.full((1, S), 1.0 / S) if W is None else np.atleast_2d(W)
+    have = (td.n1o > 0).astype(float)
+    diff = (td.p1[:, 0, 0] - td.p1o[:, 0]) * have
+    return np.maximum(0.0, (W @ diff) / np.maximum(W @ have, 1e-300))
+
+
+def with_o(td: TreeData, mode: str = "measured") -> TreeData:
+    """measured: O's own first-attempt rows, attempts 2-3 at H minus the pooled penalty (point estimate);
+    equal: O = H everywhere; minus: O = H - 1.7 points at every offloaded attempt (sensitivity)."""
+    if mode in ("measured", "measured_fixed"):          # measured_fixed: penalty not resampled (tests only)
+        return replace(td, o_delta=float(o_penalty(td)[0]))
+    if mode == "equal":
+        return replace(td, p1o=td.p1[:, 0].copy(), o_delta=0.0)
+    if mode == "minus":
+        return replace(td, p1o=shift_success(td.p1[:, 0], O_PHASE1, td.pooled_fail_mix), o_delta=O_PHASE1)
+    raise ValueError(mode)
+
+
+def o_summary(td: TreeData) -> dict:
+    have = td.n1o > 0
+    return {"scenes_with_O": int(have.sum()), "O_first": float(td.p1o[have, 0].mean()) if have.any() else None,
+            "H_first": float(td.p1[have, 0, 0].mean()) if have.any() else None, "penalty_used": float(td.o_delta)}
+
+
+class OGrid:
+    """Scene values of the policies whose value depends on o_delta (offloaded attempts 2-3), on a grid of
+    penalties, so each bootstrap replicate can use its own resampled penalty (linear interpolation)."""
+
+    def __init__(self, scn, td, pols, cols, edge_e, rs, d_hat):
+        self.cols = list(cols)
+        top = max(0.10, min(1.0, 2.5 * d_hat + 0.05))
+        self.grid = np.linspace(0.0, top, 81)
+        self.V = None
+        if self.cols:
+            sub = [pols[c] for c in self.cols]
+            self.V = np.stack([scene_values(scn, replace(td, o_delta=float(g)), sub, edge_e, rs) for g in self.grid])
+        self.beyond = 0
+
+    def means(self, W, V, d):
+        """(B, P, 6) weighted means of V (S, P, 6), with the O-dependent columns at penalty d (B,)."""
+        M = np.einsum("bs,spk->bpk", W, V)
+        if not self.cols:
+            return M
+        g = self.grid
+        self.beyond += int((d > g[-1]).sum())
+        dc = np.clip(d, g[0], g[-1])
+        k = np.clip(np.searchsorted(g, dc, side="right") - 1, 0, len(g) - 2)
+        f = (dc - g[k]) / (g[k + 1] - g[k])
+        cols = np.array(self.cols)
+        for kk in np.unique(k):
+            rows = np.nonzero(k == kk)[0]
+            lo = np.einsum("bs,spk->bpk", W[rows], self.V[kk])
+            hi = np.einsum("bs,spk->bpk", W[rows], self.V[kk + 1])
+            ff = f[rows][:, None, None]
+            M[np.ix_(rows, cols)] = (1 - ff) * lo + ff * hi
+        return M
 
 
 def split(df):
@@ -313,13 +403,60 @@ def moved_split(df: pd.DataFrame):
     return tab.reset_index(), dist
 
 
+def parent_move_mm(df: pd.DataFrame) -> dict:
+    """(object, seed, history tuple) -> distance (mm) the object moved in the failure that created the state."""
+    out = {}
+    sv = df[df.state_saved == True].sort_values(["object", "placement_seed", "hist_len", "rep"])  # noqa: E712
+    for r in sv.itertuples():
+        key = (r.object, int(r.placement_seed), tuple(r.history) + (r.option,))
+        if key not in out:
+            out[key] = float(getattr(r, "move_mm", np.nan))
+    return out
+
+
+def distance_split(df: pd.DataFrame, B: int, seed: int) -> dict:
+    """Addendum 5 item 6: repeat failures (same network, unmasked, attempt 2) by the distance the object moved
+    in the failure that made the state: under 5 mm, 5-20 mm, over 20 mm. Counts per group; estimates and
+    intervals only for groups with at least MIN_GROUP failures (no conclusion otherwise)."""
+    pmm = parent_move_mm(df)
+    out = {}
+    for m in ("H", "L"):
+        scenes, sobj, k, n, r = scene_stats(df, m)
+        mv = np.array([pmm.get((o, p, (m,)), np.nan) for o, p in scenes])
+        res = {}
+        for lo, hi, name in MOVE_BINS:
+            inb = (mv >= lo) & (mv < hi) & ~np.isnan(r[m])
+            keys = {scenes[i] for i in np.nonzero(inb)[0]}
+            same = df[(df.hist_len == 1) & (df.h0 == m) & (df.option == m)]
+            g = {"failures": int(inb.sum()),
+                 "trials": int(sum((o, int(q)) in keys for o, q in zip(same.object, same.placement_seed))),
+                 "conclusion_allowed": bool(inb.sum() >= MIN_GROUP)}
+            if inb.any():
+                kk, nn, rr = k[inb], n[inb], {m: r[m][inb]}
+                e = retry_from_stats(kk, nn, rr)
+                g.update(post_failure_success=float(e[f"r_{m}"][0]), repeat_failure_rate=float(1 - e[f"r_{m}"][0]),
+                         scene_difficulty_prediction=float(e["r_pred"][0]), repeat_effect=float(e[f"r_{m}"][0] - e["r_pred"][0]))
+                if g["conclusion_allowed"]:
+                    so = sobj[inb]
+                    _, so = np.unique(so, return_inverse=True)
+                    W = two_stage_weights(np.random.default_rng(seed + (m == "L")), so, B)
+                    bt = retry_from_stats(kk, nn, rr, W)
+                    g["repeat_effect_ci95"] = np.percentile(bt[f"r_{m}"] - bt["r_pred"], [2.5, 97.5]).tolist()
+                    g["post_failure_success_ci95"] = np.percentile(bt[f"r_{m}"], [2.5, 97.5]).tolist()
+            res[name] = g
+        res["no_distance_recorded"] = int((np.isnan(mv) & ~np.isnan(r[m])).sum())
+        out[m] = res
+    return out
+
+
 def per_object_table(df: pd.DataFrame) -> pd.DataFrame:
     rows = []
     for obj, g in df.groupby("object"):
         row = {"object": obj, "trials": int(len(g))}
-        for m in ("H", "L"):
+        for m in ("H", "L", "O", "oracle"):
             f = g[(g.hist_len == 0) & (g.option == m)]
             row[f"first_{m}"] = float((f.otype == "success").mean()) if len(f) else np.nan
+        for m in ("H", "L"):
             a = g[(g.hist_len == 1) & (g.h0 == m)]
             row[f"saved_states_after_{m}"] = int(a[["placement_seed"]].drop_duplicates().shape[0])
             for o in ("H", "L", "Hm20", "Lm20", "oracle"):
@@ -392,9 +529,7 @@ def scenario(profile, env="mid-ap", channel="3gpp-inf", shift_h=8.0):
 def families(mask="m20"):
     R = r_family(mask)
     seqs = {p.seq for p in R}
-    Ea = [p for p in e_after_family() if p.seq in seqs] if mask == "m20" else \
-        [TreePolicy(f"Ea{'EE' if ee else 'E'}|{p.name}", p.seq, (p.seq[0], "E", "E" if ee else None), "E_after")
-         for p in R for ee in (False, True)]
+    Ea = e_after_family(mask)
     El = [p for p in e_all_family() if p.seq in seqs] if mask == "m20" else \
         [TreePolicy(f"Eall{md}|{p.name}", p.seq, ("E", "E" if md >= 2 else None, "E" if md >= 3 else None), "E_all")
          for p in R for md in (1, 2, 3)]
@@ -444,11 +579,14 @@ def comparisons(ch):
 
 
 def analyse_profile(profile, td_sel, td_ev, edge_e=E_CEIL, B=BOOT_B, full_B=FULL_B, sim_B=SIM_B, mask="m20",
-                    scn=None, n_shift=30, bootstrap=True, cf_check="eval30", be_B=10_000, log=print):
-    """cf_check: 'eval30' (pre-registered) compares the closed form with the simulator's point estimates on
-    the 30 evaluation shift seeds; 'extra300' compares it with the simulator on 300 extra shift seeds
-    (5000-5299), which removes most of the simulator's Monte Carlo error from the check."""
+                    scn=None, n_shift=30, bootstrap=True, cf_check="extra300", be_B=10_000, o_mode="measured", log=print):
+    """cf_check: 'extra300' (owner's decision 4, Addendum 5) compares the closed form with the simulator on
+    300 extra shift seeds (5000-5299); 'eval30' (v0.4's rule) with the simulator's point estimates on the 30
+    evaluation shift seeds. o_mode: see with_o; with 'measured' the O penalty is re-estimated in every
+    bootstrap replicate. full_B = 0 or be_B = 0 skips the full bootstrap or break-even."""
     scn = scn or scenario(profile)
+    td_sel, td_ev = with_o(td_sel, o_mode), with_o(td_ev, o_mode)
+    resample_o = o_mode == "measured"
     pols, idx = families(mask)
     tune, ev = list(TUNE_SHIFT[:n_shift]), list(EVAL_SHIFT[:n_shift])
     w_t, w_e = make_world(scn, tune), make_world(scn, ev)
@@ -472,7 +610,8 @@ def analyse_profile(profile, td_sel, td_ev, edge_e=E_CEIL, B=BOOT_B, full_B=FULL
     log(f"  {profile} edge={edge_e} mask={mask}: simulations {time.time() - t0:.0f}s")
     per_seed = {i: res_e["n_delivered"][res_e["policy_index"] == pos[i]].astype(float) for i in rep}
     ab_e = abandonment(m_e)
-    out = {"scenario": scn.scenario_id, "edge_e": edge_e, "mask": mask,
+    out = {"scenario": scn.scenario_id, "edge_e": edge_e, "mask": mask, "edge_first": td_ev.edge_first,
+           "o": {"mode": o_mode, "selection": o_summary(td_sel), "evaluation": o_summary(td_ev)},
            "chosen": {f: (pols[i].name if i is not None else None) for f, i in ch.items()},
            "r_baseline_sensitivity": sens,
            "p95_latency_s": {f: float(p95[i]) for f, i in ch.items() if i is not None},
@@ -480,7 +619,8 @@ def analyse_profile(profile, td_sel, td_ev, edge_e=E_CEIL, B=BOOT_B, full_B=FULL
            "items_eval": {pols[i].name: float(m_e["n_delivered"][pos[i]]) for i in rep},
            "abandon_eval": {pols[i].name: float(ab_e[pos[i]]) for i in rep},
            "energy_per_delivered_j": {pols[i].name: float(m_e["energy_j"][pos[i]] / max(1e-9, m_e["n_delivered"][pos[i]])) for i in rep},
-           "requests_per_delivered": {pols[i].name: float(m_e["n_edge_requests"][pos[i]] / max(1e-9, m_e["n_delivered"][pos[i]])) for i in rep}}
+           "requests_per_delivered": {pols[i].name: float(m_e["n_edge_requests"][pos[i]] / max(1e-9, m_e["n_delivered"][pos[i]])) for i in rep},
+           "offload_requests_per_delivered": {pols[i].name: float(m_e["n_offload_requests"][pos[i]] / max(1e-9, m_e["n_delivered"][pos[i]])) for i in rep}}
     comps = comparisons(ch)
     est = {}
     for key, (fa, fb) in comps.items():
@@ -527,13 +667,18 @@ def analyse_profile(profile, td_sel, td_ev, edge_e=E_CEIL, B=BOOT_B, full_B=FULL
     rpd_draws = {f: [] for f in ("E_after", "E_all") if ch[f] is not None}
     method = "closed form" if cf_ok else "simulator"
     t0 = time.time()
+    pen_draws = []
     if cf_ok:
+        ocols = [pos[i] for i in rep if uses_offload_after_first(pols[i])] if resample_o else []
+        og = OGrid(scn, td_ev, rpols, ocols, edge_e, rs, td_ev.o_delta)
         nb_done = 0
         while nb_done < B:
             pause()
             nb = min(5000, B - nb_done)
             W = two_stage_weights(rng, sobj, nb)
-            it_b, ab_b, rpd_b = items_from_means(scn, np.einsum("bs,spk->bpk", W, V), gpu_e)
+            d_b = o_penalty(td_ev, W) if resample_o else np.full(nb, td_ev.o_delta)
+            pen_draws.append(d_b)
+            it_b, ab_b, rpd_b = items_from_means(scn, og.means(W, V, d_b), gpu_e)
             for key, (fa, fb) in comps.items():
                 a, b = pos[ch[fa]], pos[ch[fb]]
                 draws[key].append(it_b[:, a] / it_b[:, b] - 1)
@@ -549,7 +694,11 @@ def analyse_profile(profile, td_sel, td_ev, edge_e=E_CEIL, B=BOOT_B, full_B=FULL
         for b_ in range(Bs):
             pause()
             wsc = two_stage_weights(rng, sobj, 1)[0]
-            rr = simulate_tree(scn, td_ev, rpols, ev, edge_e, world=w_e, scene_weights=wsc,
+            tdb = td_ev
+            if resample_o:
+                tdb = replace(td_ev, o_delta=float(o_penalty(td_ev, wsc)[0]))
+                pen_draws.append(np.array([tdb.o_delta]))
+            rr = simulate_tree(scn, tdb, rpols, ev, edge_e, world=w_e, scene_weights=wsc,
                                scene_rng=np.random.default_rng(BOOT_SEED + 1 + b_))
             mm = policy_means(rr, len(rpols))
             abb = abandonment(mm)
@@ -576,21 +725,33 @@ def analyse_profile(profile, td_sel, td_ev, edge_e=E_CEIL, B=BOOT_B, full_B=FULL
     out["requests_per_delivered_ci95"] = {f: np.percentile(np.concatenate(v) - cf_r[f] + out["requests_per_delivered"][pols[ch[f]].name],
                                                            [2.5, 97.5]).tolist() for f, v in rpd_draws.items()}
     out["bootstrap"] = {"method": method, "B": B if cf_ok else sim_B}
+    if pen_draws:
+        pd_ = np.concatenate(pen_draws)
+        out["o"]["penalty_eval_ci95"] = np.percentile(pd_, [2.5, 97.5]).tolist()
+        out["o"]["penalty_eval_share_zero"] = float(np.mean(pd_ <= 0))
+        if cf_ok:
+            out["o"]["penalty_beyond_grid"] = og.beyond
     out["_ctx"]["cent"] = cent
     # ---- v1 'full' bootstrap: re-select in every replicate (closed form, GPU terms from the selection run)
-    t0 = time.time()
-    out["full_bootstrap"] = full_bootstrap(scn, pols, idx, td_sel, td_ev, edge_e, rs, gpu_terms_from_sim(m_t), lat_ok, full_B)
-    log(f"  {profile}: full bootstrap {time.time() - t0:.0f}s")
-    # ---- break-even per replicate
-    t0 = time.time()
-    out["break_even"] = break_even(scn, pols, idx, ch, td_sel, td_ev, rs, gpu_terms_from_sim(m_t), lat_ok, B=min(B, be_B))
-    log(f"  {profile}: break-even {time.time() - t0:.0f}s")
+    if full_B:
+        t0 = time.time()
+        out["full_bootstrap"] = full_bootstrap(scn, pols, idx, td_sel, td_ev, edge_e, rs, gpu_terms_from_sim(m_t), lat_ok,
+                                               full_B, resample_o)
+        log(f"  {profile}: full bootstrap {time.time() - t0:.0f}s")
+    # ---- break-even per replicate (E families only; no policy there depends on the O penalty)
+    if be_B:
+        t0 = time.time()
+        out["break_even"] = break_even(scn, pols, idx, ch, td_sel, td_ev, rs, gpu_terms_from_sim(m_t), lat_ok, B=min(B, be_B))
+        log(f"  {profile}: break-even {time.time() - t0:.0f}s")
     return out
 
 
-def full_bootstrap(scn, pols, idx, td_sel, td_ev, edge_e, rs, gpu_all, lat_ok, B):
+def full_bootstrap(scn, pols, idx, td_sel, td_ev, edge_e, rs, gpu_all, lat_ok, B, resample_o=True):
     Vs = scene_values(scn, td_sel, pols, edge_e, rs)
     Ve = scene_values(scn, td_ev, pols, edge_e, rs)
+    ocols = [i for i, p in enumerate(pols) if uses_offload_after_first(p)] if resample_o else []
+    og_s = OGrid(scn, td_sel, pols, ocols, edge_e, rs, td_sel.o_delta)
+    og_e = OGrid(scn, td_ev, pols, ocols, edge_e, rs, td_ev.o_delta)
     objs = sorted({o for o, _ in td_sel.scenes} | {o for o, _ in td_ev.scenes})
     so_s = np.array([objs.index(o) for o, _ in td_sel.scenes])
     so_e = np.array([objs.index(o) for o, _ in td_ev.scenes])
@@ -611,8 +772,10 @@ def full_bootstrap(scn, pols, idx, td_sel, td_ev, edge_e, rs, gpu_all, lat_ok, B
                     W[:, mem] = rng.multinomial(c[:, k] * len(mem), np.full(len(mem), 1.0 / len(mem)))
         Ws /= Ws.sum(1, keepdims=True)
         We /= We.sum(1, keepdims=True)
-        it_s, ab_s, _ = items_from_means(scn, np.einsum("bs,spk->bpk", Ws, Vs), gpu_all)
-        it_e, _, _ = items_from_means(scn, np.einsum("bs,spk->bpk", We, Ve), gpu_all)
+        d_s = o_penalty(td_sel, Ws) if resample_o else np.full(nb, td_sel.o_delta)
+        d_e = o_penalty(td_ev, We) if resample_o else np.full(nb, td_ev.o_delta)
+        it_s, ab_s, _ = items_from_means(scn, og_s.means(Ws, Vs, d_s), gpu_all)
+        it_e, _, _ = items_from_means(scn, og_e.means(We, Ve, d_e), gpu_all)
         for i in range(nb):
             ch, _ = select_all(pols, idx, it_s[i], ab_s[i], lat_ok)
             v = it_e[i]
@@ -760,6 +923,37 @@ def decision(g: dict, h: dict):
     return {"overall": overall, "per_profile_if_not_step4": per}
 
 
+# ================================================================== O sensitivity (Addendum 5 item 3)
+
+SENS_KEYS = ("a_E_after_vs_R", "b_E_all_vs_R", "O_vs_R", "E_after_vs_O", "H5_E_after_vs_E_all")
+
+
+def three_pct(c: dict) -> bool:
+    """3% test outside the gate family: estimate >= 3%, corrected lower bound > 0, guardrail."""
+    lo = c.get("ci95_corrected", [None])[0]
+    return bool(c["estimate"] >= 0.03 and lo is not None and lo > 0 and c["abandon_diff"] <= GUARD + 1e-12)
+
+
+def o_flags(versions: dict) -> dict:
+    """versions: O mode -> {"gate": gate(...), "profiles": {profile: analyse_profile output}}. For every gate
+    test and every edge comparison, its pass under each O version and whether the pass depends on the version."""
+    out = {"gate": {}, "comparisons": {}}
+    names = set().union(*[v["gate"].keys() for v in versions.values()])
+    for n in sorted(names):
+        st = {m: v["gate"].get(n, {}).get("passes") for m, v in versions.items()}
+        out["gate"][n] = {"passes": st, "depends_on_O_version": len(set(st.values())) > 1}
+    profs = set().union(*[v["profiles"].keys() for v in versions.values()])
+    for p in sorted(profs):
+        for k in SENS_KEYS:
+            st, est = {}, {}
+            for m, v in versions.items():
+                c = v["profiles"].get(p, {}).get("comparisons", {}).get(k)
+                st[m] = three_pct(c) if c else None
+                est[m] = c["estimate"] if c else None
+            out["comparisons"][f"{p}:{k}"] = {"passes_3pct": st, "estimate": est, "depends_on_O_version": len(set(st.values())) > 1}
+    return out
+
+
 # ================================================================== secondary analyses
 
 def point_gains(r):
@@ -782,10 +976,11 @@ def per_object_gains(r):
     return pd.DataFrame(rows)
 
 
-def clutter_check(dfc: pd.DataFrame, prof: dict, durations, o_delta, log=print):
+def clutter_check(dfc: pd.DataFrame, prof: dict, durations, log=print):
     if dfc.empty:
         return None
-    td, missing, _ = build_tree(dfc, durations, o_delta)
+    td, missing, _ = build_tree(dfc, durations)
+    td = with_o(td, "measured")
     out = {"scenes": len(td.scenes), "missing_nodes": len(missing), "retry_H": None}
     try:
         out["retry_H"] = retry_analysis(dfc, "H", 5000, BOOT_SEED + 21)
@@ -802,7 +997,7 @@ def clutter_check(dfc: pd.DataFrame, prof: dict, durations, o_delta, log=print):
             if f in names:
                 g[f"{key}_vs_R"] = float(it[names[f]] / it[names["R"]] - 1)
         g["direction_ok"] = bool(all(g.get(k, 0.0) >= 0 for k in ("a_vs_R", "b_vs_R")))
-        ex = analyse_profile(p, td, td, c["edge_e"], bootstrap=False, scn=c["scn"], log=log)
+        ex = analyse_profile(p, td, td, c["edge_e"], bootstrap=False, scn=c["scn"], cf_check="eval30", log=log)
         g["exploratory_reselected_on_clutter"] = point_gains(ex)
         out[p] = g
     return out
@@ -834,7 +1029,40 @@ def write_markdown(rep: dict, path: str):
                  f"d = {h['d_same_minus_first']:+.3f} (90% {h['d_ci90'][0]:+.3f} to {h['d_ci90'][1]:+.3f}; margin ±{h['margin']}; "
                  f"equivalent: {h['equivalent']}); scene difficulty {h['scene_difficulty_part']:+.3f}; "
                  f"failure itself {h['repeat_effect']:+.3f} (95% {h['repeat_effect_ci95'][0]:+.3f} to {h['repeat_effect_ci95'][1]:+.3f})")
-    L += ["", f"Hand-placed grasp after failures: {rep['oracle_after_failure']}", ""]
+    L += ["", f"Hand-placed grasp after failures: {rep['oracle_after_failure']}",
+          f"Hand-placed grasp on the initial scene: {rep.get('oracle_initial_scene')}", ""]
+    if "gate_b_at_measured_initial_hand_placed_rate" in rep:
+        g0 = rep["gate_b_at_measured_initial_hand_placed_rate"]
+        L.append(f"Gate (b) with the edge model's first attempt at the measured initial-scene rate {g0['edge_first']:.3f}:")
+        for n, v in g0["gate_b"].items():
+            L.append(f"- {n}: {fmt(v['estimate'])}, Holm lower {fmt(v['holm_lower'])}, passes {v['passes']}")
+        L.append("")
+    o = rep.get("o_first_attempt", {}).get("all", {})
+    L += ["## The offload path O (Addendum 5)", "",
+          f"O first attempt {o.get('O_first')}, H first attempt {o.get('H_first')} on {o.get('scenes_with_O')} scenes; "
+          f"penalty used for offloaded attempts 2-3 (all scenes) {o.get('penalty_used')}", ""]
+    od = rep.get("o_dependence")
+    if od:
+        L += ["| Test | measured | O = H | O = H - 1.7 | Depends on O |", "|---|---|---|---|---|"]
+        for n, v in od["gate"].items():
+            st = v["passes"]
+            L.append(f"| gate {n} | {st.get('measured')} | {st.get('equal')} | {st.get('minus')} | **{v['depends_on_O_version']}** |")
+        for n, v in od["comparisons"].items():
+            st = v["passes_3pct"]
+            L.append(f"| {n} (3% test) | {st.get('measured')} | {st.get('equal')} | {st.get('minus')} | **{v['depends_on_O_version']}** |")
+        L.append("")
+    md = rep.get("movement_by_distance")
+    if md:
+        L += ["## Repeat failures by distance moved (Addendum 5 item 6)", ""]
+        for m, res in md.items():
+            for name, g in res.items():
+                if not isinstance(g, dict):
+                    continue
+                tail = (f"post-failure success {g.get('post_failure_success', float('nan')):.3f}, repeat effect "
+                        f"{g.get('repeat_effect', float('nan')):+.3f} {g.get('repeat_effect_ci95', '')}") if g["conclusion_allowed"] \
+                    else "fewer than 30 failures: no conclusion"
+                L.append(f"- {m}, {name}: {g['failures']} failures; {tail}")
+        L.append("")
     for p, r in rep["profiles"].items():
         L += [f"## {p}", "", f"Chosen: {r['chosen']}", f"Closed form ok: {r['closed_form']['ok']}; bootstrap: {r.get('bootstrap')}", "",
               "| Comparison | Estimate | 95% (corrected 97.5%) | Abandonment diff (upper 95%) |", "|---|---|---|---|"]
@@ -860,10 +1088,9 @@ def main():
     ap.add_argument("--kind", default="pilot")
     ap.add_argument("--boot", type=int, default=BOOT_B)
     ap.add_argument("--full-boot", type=int, default=FULL_B)
-    ap.add_argument("--o-delta", type=float, default=0.0, help="offload success penalty (owner's O decision)")
     ap.add_argument("--no-secondary", action="store_true")
-    ap.add_argument("--cf-check", choices=["eval30", "extra300"], default="eval30",
-                    help="closed-form check: pre-registered (eval30) or against 300 extra shift seeds (owner's decision)")
+    ap.add_argument("--cf-check", choices=["eval30", "extra300"], default="extra300",
+                    help="closed-form check: 300 extra shift seeds (owner's decision 4, Addendum 5) or v0.4's 30 evaluation seeds")
     a = ap.parse_args()
     from scripts.q2_power import cool_down
     os.makedirs(a.out, exist_ok=True)
@@ -876,32 +1103,61 @@ def main():
     df = load_rows(a.trials, a.kind)
     dfc = load_rows(a.trials, "clutter")
     sel, evl = split(df)
-    td_all, missing, dur_info = build_tree(df, "measured", a.o_delta)
-    td_sel, _, _ = build_tree(sel, "measured", a.o_delta, dur_from=df)
-    td_ev, _, _ = build_tree(evl, "measured", a.o_delta, dur_from=df)
+    td_all, missing, dur_info = build_tree(df, "measured")
+    td_sel, _, _ = build_tree(sel, "measured", dur_from=df)
+    td_ev, _, _ = build_tree(evl, "measured", dur_from=df)
     rep = {"n_rows": int(len(df)), "n_errors": int((df.outcome == "error").sum()), "missing_nodes": [str(x) for x in missing],
            "durations": dur_info, "attempt_costs": {"t_type": td_all.t_type, "mv_type": td_all.mv_type},
-           "failure_types": df[df.otype != "success"].outcome.value_counts().to_dict(),
-           "failure_types_by_attempt": df[df.otype != "success"].groupby("hist_len").outcome.value_counts().unstack(fill_value=0).to_dict()}
-    orc = df[df.option == "oracle"]
+           "failure_types": df[df.otype != "success"].outcome.value_counts().to_dict()}
+    rob = df[~df.option.isin(["O", "oracle"]) & (df.otype != "success")]
+    rep["failure_types_by_attempt_on_robot"] = rob.groupby("hist_len").outcome.value_counts().unstack(fill_value=0).to_dict()
+    for opt in ("O", "oracle"):
+        x = df[(df.option == opt) & (df.otype != "success")]
+        rep[f"failure_types_{opt}"] = x.outcome.value_counts().to_dict()
+    rep["o_first_attempt"] = {"all": o_summary(with_o(td_all)), "selection": o_summary(with_o(td_sel)),
+                              "evaluation": o_summary(with_o(td_ev))}
+    orc = df[(df.option == "oracle") & (df.hist_len >= 1)]
     k_or = int((orc.otype == "success").sum())
     rep["oracle_after_failure"] = {"success": k_or, "n": int(len(orc)), "rate": k_or / max(1, len(orc))}
+    o0 = df[(df.option == "oracle") & (df.hist_len == 0)]
+    k0 = int((o0.otype == "success").sum())
+    rep["oracle_initial_scene"] = {"success": k0, "n": int(len(o0)), "rate": k0 / max(1, len(o0))}
     for m in ("H", "L"):
         rep[f"retry_{m}"] = retry_analysis(df, m, a.boot, BOOT_SEED + (m == "L"))
     rep["contrasts"] = contrasts(df, a.boot, BOOT_SEED + 3)
     tab, dist = moved_split(df)
     tab.to_csv(os.path.join(a.out, "moved_split.csv"), index=False)
     rep["movement"] = dist
+    rep["movement_by_distance"] = distance_split(df, min(a.boot, 20_000), BOOT_SEED + 31)
     per_object_table(df).to_csv(os.path.join(a.out, "per_object.csv"), index=False)
     prof = {}
     for p in ("industrial", "light"):
         cool_down()
-        prof[p] = analyse_profile(p, td_sel, td_ev, E_CEIL, B=a.boot, full_B=a.full_boot, cf_check=a.cf_check, log=log)
+        prof[p] = analyse_profile(p, td_sel, td_ev, E_CEIL, B=a.boot, full_B=a.full_boot, cf_check=a.cf_check,
+                                  o_mode="measured", log=log)
         per_object_gains(prof[p]).to_csv(os.path.join(a.out, f"per_object_gains_{p}.csv"), index=False)
     rep["gate"] = gate(prof)
     rep["H2"] = h2(prof)
     rep["decision"] = decision(rep["gate"], rep["H2"])
     rep["profiles"] = {p: strip(r) for p, r in prof.items()}
+    # O sensitivity (Addendum 5 item 3): the gate and every edge comparison with O = H and O = H - 1.7 points
+    versions = {"measured": {"gate": rep["gate"], "profiles": prof}}
+    rep["o_sensitivity"] = {}
+    for mode in ("equal", "minus"):
+        pm = {p: analyse_profile(p, td_sel, td_ev, E_CEIL, B=a.boot, full_B=0, be_B=0, cf_check=a.cf_check, o_mode=mode,
+                                 log=log) for p in prof}
+        gm = gate(pm)
+        versions[mode] = {"gate": gm, "profiles": pm}
+        rep["o_sensitivity"][mode] = {"gate": gm, "decision": decision(gm, h2(pm)), "profiles": {p: strip(r) for p, r in pm.items()}}
+    rep["o_dependence"] = o_flags(versions)
+    # Addendum 5 item 5: hand-placed grasp on the initial scene; gate (b) with first attempts at its rate if below 0.975
+    if rep["oracle_initial_scene"]["n"] and rep["oracle_initial_scene"]["rate"] < E_CEIL:
+        r0 = rep["oracle_initial_scene"]["rate"]
+        pm = {p: analyse_profile(p, replace(td_sel, edge_first=r0), replace(td_ev, edge_first=r0), E_CEIL, B=a.boot,
+                                 full_B=0, be_B=0, cf_check=a.cf_check, log=log) for p in prof}
+        gm = gate(pm)
+        rep["gate_b_at_measured_initial_hand_placed_rate"] = {"edge_first": r0, "gate_b": {n: v for n, v in gm.items() if ":b_" in n},
+                                                             "full_gate": gm, "decision": decision(gm, h2(pm))}
     if rep["oracle_after_failure"]["rate"] < E_CEIL and rep["oracle_after_failure"]["n"]:
         e_m = rep["oracle_after_failure"]["rate"]
         pm = {p: analyse_profile(p, td_sel, td_ev, e_m, B=a.boot, full_B=a.full_boot, cf_check=a.cf_check, log=log) for p in prof}
@@ -917,8 +1173,8 @@ def main():
         s = {}
         for mask in ("m10", "m30"):
             s[f"mask_{mask}"] = point_gains(analyse_profile(p, td_sel, td_ev, E_CEIL, mask=mask, bootstrap=False, log=log))
-        t1, _, _ = build_tree(sel, "phase1", a.o_delta)
-        t2, _, _ = build_tree(evl, "phase1", a.o_delta)
+        t1, _, _ = build_tree(sel, "phase1")
+        t2, _, _ = build_tree(evl, "phase1")
         s["phase1_durations"] = point_gains(analyse_profile(p, t1, t2, E_CEIL, bootstrap=False, log=log))
         for env in ("end-ap", "two-ap"):
             s[f"env_{env}"] = point_gains(analyse_profile(p, td_sel, td_ev, E_CEIL, scn=scenario(p, env=env), bootstrap=False, log=log))
@@ -927,7 +1183,7 @@ def main():
         s["shift_4.5h"] = point_gains(analyse_profile(p, td_sel, td_ev, E_CEIL, scn=scenario(p, shift_h=4.5), bootstrap=False, log=log))
         sec[p] = s
     rep["secondary"] = sec
-    rep["clutter"] = clutter_check(dfc, prof, "measured", a.o_delta, log=log)
+    rep["clutter"] = clutter_check(dfc, prof, "measured", log=log)
     json.dump(rep, open(os.path.join(a.out, "report.json"), "w"), indent=1, default=float)
     log("analysis done")
 

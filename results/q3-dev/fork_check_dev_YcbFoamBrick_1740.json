@@ -1,0 +1,64 @@
+{
+ "all_ok": true,
+ "restore": "fork",
+ "done": 1,
+ "scenes": [
+  {
+   "object": "YcbFoamBrick",
+   "placement_seed": 1740,
+   "ok": true,
+   "errors": {
+    "A": 0,
+    "B": 0,
+    "U": 0
+   },
+   "counts": {
+    "trials": 70,
+    "after_failure": 57,
+    "attempt3": 32,
+    "masked_after_failure": 32,
+    "exact_A_B": 70,
+    "exact_A_U": 70
+   },
+   "checks": {
+    "i_fork_twice_attempt1": {
+     "ok": true,
+     "same_trials": true,
+     "n": 13,
+     "failed": [],
+     "exact_rows": 13,
+     "max_dpos_mm": 0.0,
+     "max_drot_deg": 0.0
+    },
+    "ii_fork_twice_after_failure": {
+     "ok": true,
+     "same_trials": true,
+     "n": 57,
+     "failed": [],
+     "exact_rows": 57,
+     "max_dpos_mm": 0.0,
+     "max_drot_deg": 1.7075472925031877e-06
+    },
+    "iii_fork_vs_uninterrupted_after_failure": {
+     "ok": true,
+     "same_trials": true,
+     "n": 57,
+     "failed": [],
+     "exact_rows": 57,
+     "max_dpos_mm": 0.0,
+     "max_drot_deg": 1.7075472925031877e-06
+    },
+    "iv_fork_vs_uninterrupted_attempt1": {
+     "ok": true,
+     "same_trials": true,
+     "n": 13,
+     "failed": [],
+     "exact_rows": 13,
+     "max_dpos_mm": 0.0,
+     "max_drot_deg": 0.0
+    }
+   },
+   "seconds": 713.6
+  }
+ ]
+}

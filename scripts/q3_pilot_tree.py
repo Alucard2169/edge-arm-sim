@@ -15,10 +15,12 @@ trials completed, errors, temperature and time.
 
 Cell and networks are Phase 1 P1-2 final (sim/grasp_trial.py, camera 0.40 m,
 GG-CNN2 on the 300x300 frame, GR-ConvNet on the central 224 crop). Changes for
-the pilot (§3): abort at the end of LIFT if the object did not rise; saved
-post-failure states restored with pybullet.restoreState plus the controller
-state PyBullet does not hold; failed-grasp masks; measured durations and
-arm-moving time; object movement after each failure.
+the pilot (§3): abort at the end of LIFT if the object did not rise;
+post-failure states reached by os.fork() (Addendum 5; replay is the approved
+fallback, pybullet.restoreState failed its check, Addendum 2); failed-grasp
+masks; measured durations and arm-moving time; object movement after each
+failure. Addendum 5 also adds, on each initial scene, O (GR-ConvNet on
+JPEG-20 depth, H's noise seeds, node 52) and the hand-placed grasp (node 53).
 
 Usage:
   python -m scripts.q3_pilot_tree --stage restore-check --out results/q3-pilot
@@ -54,6 +56,10 @@ CAMERA_HEIGHT = 0.40
 R0, R1, R2, RSENS = 4, 4, 2, 2
 A2_OPTS = ("H", "L", "Hm20", "Lm20")          # attempt-2 and attempt-3 options
 SENS_OPTS = ("Hm10", "Lm10", "Hm30", "Lm30")  # radius sensitivity, attempt 2 only
+# Addendum 5 (owner, 2026-12-23): new nodes after the pre-registered 0-51, so no existing noise seed changes.
+O_NODE = 52        # O = GR-ConvNet on JPEG-20 depth, first attempt, R0 seeds = H's first-attempt noise seeds
+ORACLE0_NODE = 53  # hand-placed grasp once on the initial scene
+O_CODEC = "jpeg20"
 PILOT_SEEDS = tuple(range(2000, 2010))
 CHECK_SEEDS = tuple(range(1800, 1810))
 SCREEN_SEEDS = tuple(range(1900, 1910))
@@ -69,8 +75,10 @@ _NETS: dict = {}
 
 def nets():
     if not _NETS:
+        import cv2
         import torch
         torch.set_num_threads(1)
+        cv2.setNumThreads(1)       # no thread pools to carry across os.fork (and single-threaded anyway)
         from sim.grasp_nets import load_ggcnn2, load_grconvnet
         _NETS["ggcnn2"] = load_ggcnn2()
         _NETS["grconvnet"] = load_grconvnet()
@@ -78,9 +86,9 @@ def nets():
 
 
 def parse_option(opt: str):
-    """'H' / 'L' / 'Hm20' / 'oracle' -> (model key, mask radius m or None)."""
-    if opt == "oracle":
-        return "oracle", None
+    """'H' / 'L' / 'Hm20' / 'oracle' / 'O' -> (model key, mask radius m or None)."""
+    if opt in ("oracle", "O"):
+        return opt, None
     return opt[0], (float(opt[2:]) / 1000.0 if "m" in opt[1:] else None)
 
 
@@ -279,10 +287,14 @@ class PilotWorld(Trial):
         return max(inside or self.object_ids, key=lambda o: ps[o][0][2])
 
     # -- grasps
-    def network_grasp_masked(self, key: str, depth_m: np.ndarray, centres_px, radius_m):
-        """As Trial.network_grasp (no codec, no fit), with pixels near earlier failed
-        grasp centres excluded from the argmax (§3 item 3)."""
+    def network_grasp_masked(self, key: str, depth_m: np.ndarray, centres_px, radius_m, codec: str | None = None):
+        """As Trial.network_grasp (no fit), with pixels near earlier failed grasp centres excluded
+        from the argmax (§3 item 3). codec: the offload path O (Addendum 5); as in Phase 1, the
+        network and the grasp pose both use the decoded depth. codec None leaves depth_m untouched."""
+        from sim.depth_codec import roundtrip
         model = MODEL[key]
+        raw = depth_m
+        depth_m, nbytes = roundtrip(depth_m, codec)
         info_mask = {"mask_radius_mm": None if radius_m is None else radius_m * 1000, "mask_dropped": False,
                      "mask_centres_px": centres_px if radius_m is not None else []}
         width_ok = None
@@ -306,6 +318,8 @@ class PilotWorld(Trial):
                         tip_z=self.tip_z(float(wg.position[2])), opening_m=opening)
         info = {"quality": pg.quality, "angle_rad": pg.angle, "width_px": pg.width_px, "width_m": wg.width_m,
                 "pixel_row": pg.row, "pixel_col": pg.col, "surface_z": float(wg.position[2]), "infer_s": pg.infer_s}
+        if codec is not None:
+            info.update(codec=codec, encoded_bytes=nbytes, depth_err_mm=float(np.abs(depth_m - raw).mean() * 1000.0))
         info.update(info_mask)
         return g, info
 
@@ -317,6 +331,8 @@ class PilotWorld(Trial):
             g = self.oracle_grasp()
             return g, {"oracle_band_width_m": self.oracle_band_width_m}
         depth = self.sensed_depth(nseed)
+        if key == "O":
+            return self.network_grasp_masked("H", depth, [], None, codec=O_CODEC)
         return self.network_grasp_masked(key, depth, centres_px, radius)
 
     # -- attempt
@@ -395,11 +411,18 @@ class PilotWorld(Trial):
 
 # ---------------------------------------------------------------- restore methods
 
-# "state": pybullet saveState / restoreState plus the controller state (pre-registration §3 item 2).
-# "replay": CANDIDATE awaiting the owner's decision (Addendum 2): every trial builds a fresh world and
-# re-runs the attempts that led to the post-failure state; each replayed attempt must reproduce its
-# recorded outcome and final object pose (0.1 mm, 0.1 deg) or the trial is an error row.
-RESTORE = "state"
+# "fork" (owner's decision, Addendum 5): every trial runs in an os.fork() copy of the process that holds
+# the state it starts from; the parent waits, so one process works at a time. Adapted from the owner's
+# fork_scene_tree.py. "replay" (approved fallback): every trial builds a fresh world and re-runs the
+# attempts that led to its post-failure state; each replayed attempt must reproduce its recorded outcome
+# and final object pose (0.1 mm, 0.1 deg) or the trial is an error row. "state": pybullet
+# saveState/restoreState, failed its check (Addendum 2); kept only for the record.
+RESTORE = "fork"
+CAPTURE_START = False   # restore check only: record the controller state and object poses at each trial's start
+
+
+def start_state(w) -> dict:
+    return {"ctl": w.controller_state(), "poses": [list(a) + list(b) for a, b in (w.poses()[o] for o in w.object_ids)]}
 
 
 class ReplayMismatch(RuntimeError):
@@ -430,6 +453,8 @@ def _step(opt, nseed, centres, res):
 def run_scene_tree(kind: str, objs, obj_index: int, ps: int, emit) -> int:
     """Pre-registered tree (§4.3) for one scene. emit(row) writes one trial row.
     Returns the number of trials run."""
+    if RESTORE == "fork":
+        return run_scene_tree_fork(kind, objs, obj_index, ps, emit)
     n = 0
     replay = RESTORE == "replay"
     w = None
@@ -443,10 +468,10 @@ def run_scene_tree(kind: str, objs, obj_index: int, ps: int, emit) -> int:
         name = w.obj
     base = {"kind": kind, "object": name, "obj_index": obj_index, "placement_seed": ps, "restore": RESTORE}
 
-    def one(node, opt, r, snap, centres, history):
+    def one(node, opt, r, snap, centres, history, nseed=None):
         nonlocal n
         cool_down(pause_file=PAUSE)
-        nseed = noise_seed(kind, obj_index, ps, node, r)
+        nseed = noise_seed(kind, obj_index, ps, node, r) if nseed is None else nseed
         row = dict(base, node=node, option=opt, rep=r, noise_seed=nseed, history=history)
         ww = None
         try:
@@ -455,6 +480,8 @@ def run_scene_tree(kind: str, objs, obj_index: int, ps: int, emit) -> int:
             else:
                 w.restore(snap)
                 ww = w
+            if CAPTURE_START:
+                row["start"] = start_state(ww)
             with contextlib.redirect_stdout(io.StringIO()):
                 g, info = ww.make_grasp(opt, nseed, centres)
                 res, new = ww.attempt(g, save_state=not replay)
@@ -490,6 +517,12 @@ def run_scene_tree(kind: str, objs, obj_index: int, ps: int, emit) -> int:
                     s1[m] = (new, [row.get("pixel_row"), row.get("pixel_col")])
                 else:
                     drop(new)
+    # Addendum 5: O (GR-ConvNet on JPEG-20 depth) with H's first-attempt noise seeds; hand-placed grasp once
+    for r in range(R0):
+        _, new = one(O_NODE, "O", r, s0, [], [], noise_seed(kind, obj_index, ps, 0, r))
+        drop(new)
+    _, new = one(ORACLE0_NODE, "oracle", 0, s0, [], [])
+    drop(new)
     # attempt 2 from each first-failure state; sensitivity masks; oracle
     s2 = {}
     for mi, m in enumerate(("H", "L")):
@@ -527,6 +560,117 @@ def run_scene_tree(kind: str, objs, obj_index: int, ps: int, emit) -> int:
     return n
 
 
+def in_child(fn):
+    """Run fn() in an os.fork() copy of this process; wait for it; return ("ok", result) or ("err", text).
+    Exactly one process works at a time (owner's fork_scene_tree.py)."""
+    import pickle
+    import sys
+    sys.stdout.flush()
+    sys.stderr.flush()
+    r, wfd = os.pipe()
+    pid = os.fork()
+    if pid == 0:
+        code = 0
+        try:
+            os.close(r)
+            try:
+                out = ("ok", fn())
+            except BaseException as e:  # noqa: BLE001 - reported to the parent as an error row
+                out = ("err", repr(e)[:300])
+            with os.fdopen(wfd, "wb") as f:
+                pickle.dump(out, f)
+        except BaseException:  # noqa: BLE001
+            code = 1
+        finally:
+            os._exit(code)
+    os.close(wfd)
+    with os.fdopen(r, "rb") as f:
+        raw = f.read()
+    _, st = os.waitpid(pid, 0)
+    if st != 0 or not raw:
+        return ("err", f"child exit status {st}")
+    return pickle.loads(raw)
+
+
+def run_scene_tree_fork(kind: str, objs, obj_index: int, ps: int, emit) -> int:
+    """The same tree, nodes, noise seeds and rows as run_scene_tree, with fork restore. Each trial runs in a
+    child forked from the process that holds its start state. If the trial is the first failure of its
+    option with the object still in bin A, that child is the post-failure state and runs the subtree
+    before exiting. Rows are emitted when the scene is complete."""
+    nets()                                    # load both networks before the first fork
+    with contextlib.redirect_stdout(io.StringIO()):
+        w = PilotWorld(objs, ps)
+    base = {"kind": kind, "object": w.obj, "obj_index": obj_index, "placement_seed": ps, "restore": "fork"}
+
+    def one(node, opt, r, centres, hist, then=None, nseed=None):
+        cool_down(pause_file=PAUSE)
+        nseed = noise_seed(kind, obj_index, ps, node, r) if nseed is None else nseed
+        row = dict(base, node=node, option=opt, rep=r, noise_seed=nseed, history=hist)
+
+        def go():
+            if CAPTURE_START:
+                row["start"] = start_state(w)
+            with contextlib.redirect_stdout(io.StringIO()):
+                g, info = w.make_grasp(opt, nseed, centres)
+                res, _ = w.attempt(g, save_state=False)
+            res["state_saved"] = bool(res.get("retriable"))
+            row.update(info)
+            row.update(grasp_x=g.xy[0], grasp_y=g.xy[1], yaw_deg=float(np.degrees(g.yaw)), tip_z=g.tip_z,
+                       opening_m=g.opening_m)
+            row.update(res)
+            row["utc"] = dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds")
+            sub = then(centres + [[row.get("pixel_row"), row.get("pixel_col")]]) if then and res.get("retriable") else []
+            return row, sub
+
+        st, v = in_child(go)
+        if st == "err":
+            row.update(outcome="error", error=v, state_saved=False,
+                       utc=dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"))
+            return [row], False
+        return [v[0]] + v[1], bool(v[0].get("retriable"))
+
+    def third(m, mi, o2, k):
+        def f(c):
+            out = []
+            node0 = 20 + 4 * (4 * mi + k)
+            for oj, opt in enumerate(A2_OPTS):
+                for r in range(R2):
+                    out += one(node0 + oj, opt, r, c, [m, o2])[0]
+            return out
+        return f
+
+    def second(m, mi):
+        def f(c):
+            out = []
+            b = 2 + 9 * mi
+            for k, opt in enumerate(A2_OPTS):
+                kept = False
+                for r in range(R1):
+                    rows, ok = one(b + k, opt, r, c, [m], None if kept else third(m, mi, opt, k))
+                    out += rows
+                    kept |= ok
+            for k, opt in enumerate(SENS_OPTS):
+                for r in range(RSENS):
+                    out += one(b + 4 + k, opt, r, c, [m])[0]
+            return out + one(b + 8, "oracle", 0, [], [m])[0]
+        return f
+
+    allrows = []
+    for mi, m in enumerate(("H", "L")):
+        kept = False
+        for r in range(R0):
+            rows, ok = one(mi, m, r, [], [], None if kept else second(m, mi))
+            allrows += rows
+            kept |= ok
+    for r in range(R0):
+        allrows += one(O_NODE, "O", r, [], [], nseed=noise_seed(kind, obj_index, ps, 0, r))[0]
+    allrows += one(ORACLE0_NODE, "oracle", 0, [], [])[0]
+    w.close()
+    for row in allrows:
+        emit(row)
+    return len(allrows)
+
+
 # ---------------------------------------------------------------- restore check
 
 def _close(a: dict, b: dict) -> dict:
@@ -555,6 +699,8 @@ def _ctl_close(a: dict, b: dict) -> bool:
 
 
 def restore_check(out: str, seeds=CHECK_SEEDS, kind="check", fname="restore_check.json") -> bool:
+    if RESTORE == "fork":
+        return restore_check_fork(out, seeds, kind, fname)
     if RESTORE == "replay":
         return restore_check_replay(out, seeds, kind, fname)
     rows = []
@@ -613,6 +759,95 @@ def restore_check(out: str, seeds=CHECK_SEEDS, kind="check", fname="restore_chec
                          "attempt1_outcome": rA["outcome"], "attempt2_checked": rD is not None})
             print(f"restore check {obj} {ps}: {'ok' if ok else 'FAIL'} ({len(checks)} checks)", flush=True)
     json.dump({"all_ok": allok, "restore": RESTORE, "scenes": rows}, open(os.path.join(out, fname), "w"), indent=1)
+    return allok
+
+
+SKIP_FIELDS = {"utc", "restore", "infer_s"}     # timing and labels
+
+
+def _pose_diff(pa, pb):
+    return 1000.0 * float(np.linalg.norm(np.subtract(pa[:3], pb[:3]))), quat_angle_deg(pa[3:], pb[3:])
+
+
+def _compare(xs, ys) -> dict:
+    """Trial-by-trial comparison of two runs of the same scene tree (rows keyed by node and rep):
+    outcome identical, final pose within 0.1 mm / 0.1 deg, start state (controller within 1e-6, object
+    poses within 0.1 mm / 0.1 deg), no error rows; also exact agreement of every field but SKIP_FIELDS."""
+    X = {(r["node"], r["rep"]): r for r in xs}
+    Y = {(r["node"], r["rep"]): r for r in ys}
+    keys = sorted(set(X) & set(Y))
+    bad, exact, dmax = [], 0, [0.0, 0.0]
+    for k in keys:
+        a, b = X[k], Y[k]
+        c = _close(a, b)
+        ok = c["ok"] and "error" not in (a.get("outcome"), b.get("outcome"))
+        for d in ("dpos_mm", "drot_deg"):
+            if d in c:
+                dmax[d == "drot_deg"] = max(dmax[d == "drot_deg"], c[d])
+        if "start" in a or "start" in b:
+            sa, sb = a.get("start"), b.get("start")
+            ok &= sa is not None and sb is not None and _ctl_close(sa["ctl"], sb["ctl"]) and len(sa["poses"]) == len(sb["poses"])
+            if ok:
+                for pa, pb in zip(sa["poses"], sb["poses"]):
+                    dp, dr = _pose_diff(pa, pb)
+                    ok &= dp <= 0.1 and dr <= 0.1
+        if not ok:
+            bad.append(list(k))
+        exact += all(a.get(f) == b.get(f) for f in (set(a) | set(b)) - SKIP_FIELDS)
+    return {"ok": not bad and set(X) == set(Y), "same_trials": set(X) == set(Y), "n": len(keys), "failed": bad[:20],
+            "exact_rows": exact, "max_dpos_mm": dmax[0], "max_drot_deg": dmax[1]}
+
+
+def restore_check_fork(out: str, seeds, kind, fname, objects=None) -> bool:
+    """Addendum 5: the full scene tree twice with fork (A, B) and once uninterrupted (U: a fresh world that
+    runs the recorded attempt history in order, i.e. replay). (i) A = B at attempt 1, (ii) A = B after a
+    failure, (iii) A = U after a failure (attempts 2 and 3, masked options, start controller state),
+    (iv) A = U at attempt 1. Every row of every run is saved (test scenes; excluded from all results)."""
+    global RESTORE, CAPTURE_START
+    rows_out = []
+    allok = True
+    CAPTURE_START = True
+    fn_rows = os.path.join(out, fname.replace(".json", "_rows.jsonl"))
+    open(fn_rows, "w").close()
+    try:
+        for obj in (objects or YCB6):
+            oi = YCB6.index(obj)
+            for ps in seeds:
+                t0 = time.time()
+                runs = {}
+                for tag, method in (("A", "fork"), ("B", "fork"), ("U", "replay")):
+                    RESTORE = method
+                    rr = []
+                    run_scene_tree(kind, [obj], oi, ps, rr.append)
+                    runs[tag] = rr
+                    with open(fn_rows, "a") as f:
+                        for r in rr:
+                            f.write(json.dumps(dict(r, check_run=tag)) + "\n")
+                RESTORE = "fork"
+                A, B, U = runs["A"], runs["B"], runs["U"]
+                first = lambda rows: [r for r in rows if not r["history"]]       # noqa: E731
+                post = lambda rows: [r for r in rows if r["history"]]            # noqa: E731
+                checks = {"i_fork_twice_attempt1": _compare(first(A), first(B)),
+                          "ii_fork_twice_after_failure": _compare(post(A), post(B)),
+                          "iii_fork_vs_uninterrupted_after_failure": _compare(post(A), post(U)),
+                          "iv_fork_vs_uninterrupted_attempt1": _compare(first(A), first(U))}
+                errs = {t: sum(r.get("outcome") == "error" for r in rr) for t, rr in runs.items()}
+                ok = all(c["ok"] for c in checks.values()) and not any(errs.values())
+                allok &= ok
+                counts = {"trials": len(A), "after_failure": len(post(A)),
+                          "attempt3": sum(len(r["history"]) == 2 for r in A),
+                          "masked_after_failure": sum("m" in r["option"][1:] for r in post(A)),
+                          "exact_A_B": checks["i_fork_twice_attempt1"]["exact_rows"] + checks["ii_fork_twice_after_failure"]["exact_rows"],
+                          "exact_A_U": checks["iii_fork_vs_uninterrupted_after_failure"]["exact_rows"] + checks["iv_fork_vs_uninterrupted_attempt1"]["exact_rows"]}
+                rows_out.append({"object": obj, "placement_seed": ps, "ok": ok, "errors": errs, "counts": counts,
+                                 "checks": checks, "seconds": round(time.time() - t0, 1)})
+                print(f"restore check (fork) {obj} {ps}: {'ok' if ok else 'FAIL'} ({counts['trials']} trials, "
+                      f"{counts['after_failure']} after a failure, {counts['attempt3']} at attempt 3, exact A=B "
+                      f"{counts['exact_A_B']}, A=U {counts['exact_A_U']}; {time.time() - t0:.0f} s; Tctl {tctl()})", flush=True)
+                json.dump({"all_ok": allok, "restore": "fork", "done": len(rows_out), "scenes": rows_out},
+                          open(os.path.join(out, fname), "w"), indent=1)
+    finally:
+        RESTORE, CAPTURE_START = "fork", False
     return allok
 
 
@@ -789,8 +1024,8 @@ def main():
     ap.add_argument("--stage", required=True, choices=["restore-check", "screen", "clutter-gate", "tree", "clutter-tree"])
     ap.add_argument("--out", required=True)
     ap.add_argument("--objects", nargs="*", help="for 'screen': object names to screen")
-    ap.add_argument("--restore", choices=["state", "replay"], default="state",
-                    help="state = pre-registered saveState/restoreState; replay = candidate awaiting the owner")
+    ap.add_argument("--restore", choices=["fork", "replay", "state"], default="fork",
+                    help="fork = owner's decision (Addendum 5); replay = approved fallback; state = failed (Addendum 2)")
     ap.add_argument("--dev-seeds", type=int, nargs="*",
                     help="restore-check on development seeds (1700-1799) instead of 1800-1809; writes restore_check_dev.json")
     a = ap.parse_args()
