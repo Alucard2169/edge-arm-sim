@@ -603,7 +603,9 @@ Which side each part helps, per test (the measured O first attempt carries no as
 
 Stop conditions: the restore check fails for both fork and replay; fewer than 30 EGAD objects qualify; or the plan or the frozen code must change.
 
-### Addendum 6 — 2026-12-23 15:45 IST: checks passed, frozen object list, final trial code and frozen analysis code (before any pilot trial)
+### Addendum 6 — 2026-12-23 15:40 IST: checks passed, frozen object list, final trial code and frozen analysis code (before any pilot trial)
+
+*(header first said 15:45 IST; corrected after the trials began: commit `502d0d5`, 15:40:14 IST, was pushed before the first pilot trial started at 15:40:41 IST)*
 
 **No pilot trial has run.** The steps below followed the order of Addendum 5 item 8.
 
@@ -669,7 +671,9 @@ Stop conditions: the restore check fails for both fork and replay; fewer than 30
   3. The frozen analysis runs once.
 - Minor: the STATUS pushed at 15:20 IST gave the screen's end as 15:30 and the update time as 15:35. Both were wrong (15:19 and 15:20) and were corrected at 15:25.
 
-### Addendum 7 — 2026-12-23 15:45 IST: fingerprints of every trial input (owner's instruction; before any pilot trial)
+### Addendum 7 — 2026-12-23 15:40 IST: fingerprints of every trial input (owner's instruction; before any pilot trial)
+
+*(header first said 15:45 IST; corrected after the trials began: commit `502d0d5`, 15:40:14 IST, was pushed before the first pilot trial started at 15:40:41 IST)*
 
 Recorded before the first pilot trial by `scripts/q3_fingerprint_inputs.py`, which reads files only. This changes neither the plan nor the trial code.
 
