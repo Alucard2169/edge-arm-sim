@@ -1,0 +1,306 @@
+{
+ "fraction_ok": 1.0,
+ "passes": true,
+ "scenes": [
+  {
+   "placement_seed": 3000,
+   "objects": [
+    "EgadEvalA6",
+    "EgadEvalC0",
+    "EgadEvalE2"
+   ],
+   "settled_in_bin_a_view_clear": true,
+   "why": ""
+  },
+  {
+   "placement_seed": 3001,
+   "objects": [
+    "EgadEvalA3",
+    "EgadEvalB6",
+    "EgadEvalE0"
+   ],
+   "settled_in_bin_a_view_clear": true,
+   "why": ""
+  },
+  {
+   "placement_seed": 3002,
+   "objects": [
+    "EgadEvalA2",
+    "EgadEvalA5",
+    "EgadEvalB2"
+   ],
+   "settled_in_bin_a_view_clear": true,
+   "why": ""
+  },
+  {
+   "placement_seed": 3003,
+   "objects": [
+    "EgadEvalC6",
+    "EgadEvalE4",
+    "EgadEvalF1"
+   ],
+   "settled_in_bin_a_view_clear": true,
+   "why": ""
+  },
+  {
+   "placement_seed": 3004,
+   "objects": [
+    "EgadEvalB1",
+    "EgadEvalE4",
+    "EgadEvalF1"
+   ],
+   "settled_in_bin_a_view_clear": true,
+   "why": ""
+  },
+  {
+   "placement_seed": 3005,
+   "objects": [
+    "EgadEvalE3",
+    "YcbFoamBrick",
+    "YcbGelatinBox"
+   ],
+   "settled_in_bin_a_view_clear": true,
+   "why": ""
+  },
+  {
+   "placement_seed": 3006,
+   "objects": [
+    "EgadEvalC4",
+    "EgadEvalF6",
+    "YcbGelatinBox"
+   ],
+   "settled_in_bin_a_view_clear": true,
+   "why": ""
+  },
+  {
+   "placement_seed": 3007,
+   "objects": [
+    "EgadEvalE1",
+    "EgadEvalF6",
+    "EgadEvalG0"
+   ],
+   "settled_in_bin_a_view_clear": true,
+   "why": ""
+  },
+  {
+   "placement_seed": 3008,
+   "objects": [
+    "EgadEvalC2",
+    "EgadEvalC4",
+    "EgadEvalG0"
+   ],
+   "settled_in_bin_a_view_clear": true,
+   "why": ""
+  },
+  {
+   "placement_seed": 3009,
+   "objects": [
+    "EgadEvalB1",
+    "EgadEvalE4",
+    "YcbStrawberry"
+   ],
+   "settled_in_bin_a_view_clear": true,
+   "why": ""
+  },
+  {
+   "placement_seed": 3010,
+   "objects": [
+    "EgadEvalA2",
+    "EgadEvalB3",
+    "EgadEvalF5"
+   ],
+   "settled_in_bin_a_view_clear": true,
+   "why": ""
+  },
+  {
+   "placement_seed": 3011,
+   "objects": [
+    "EgadEvalA0",
+    "EgadEvalE1",
+    "EgadEvalE4"
+   ],
+   "settled_in_bin_a_view_clear": true,
+   "why": ""
+  },
+  {
+   "placement_seed": 3012,
+   "objects": [
+    "EgadEvalB1",
+    "EgadEvalD1",
+    "EgadEvalD5"
+   ],
+   "settled_in_bin_a_view_clear": true,
+   "why": ""
+  },
+  {
+   "placement_seed": 3013,
+   "objects": [
+    "EgadEvalC6",
+    "EgadEvalE4",
+    "EgadEvalG0"
+   ],
+   "settled_in_bin_a_view_clear": true,
+   "why": ""
+  },
+  {
+   "placement_seed": 3014,
+   "objects": [
+    "EgadEvalC2",
+    "EgadEvalE5",
+    "EgadEvalF3"
+   ],
+   "settled_in_bin_a_view_clear": true,
+   "why": ""
+  },
+  {
+   "placement_seed": 3015,
+   "objects": [
+    "EgadEvalB5",
+    "EgadEvalE1",
+    "EgadEvalE5"
+   ],
+   "settled_in_bin_a_view_clear": true,
+   "why": ""
+  },
+  {
+   "placement_seed": 3016,
+   "objects": [
+    "EgadEvalA5",
+    "EgadEvalE4",
+    "YcbGelatinBox"
+   ],
+   "settled_in_bin_a_view_clear": true,
+   "why": ""
+  },
+  {
+   "placement_seed": 3017,
+   "objects": [
+    "EgadEvalA2",
+    "EgadEvalD0",
+    "EgadEvalF1"
+   ],
+   "settled_in_bin_a_view_clear": true,
+   "why": ""
+  },
+  {
+   "placement_seed": 3018,
+   "objects": [
+    "EgadEvalA2",
+    "EgadEvalB4",
+    "EgadEvalD2"
+   ],
+   "settled_in_bin_a_view_clear": true,
+   "why": ""
+  },
+  {
+   "placement_seed": 3019,
+   "objects": [
+    "EgadEvalE6",
+    "EgadEvalF4",
+    "YcbBanana"
+   ],
+   "settled_in_bin_a_view_clear": true,
+   "why": ""
+  },
+  {
+   "placement_seed": 3020,
+   "objects": [
+    "EgadEvalA2",
+    "EgadEvalB1",
+    "EgadEvalB4"
+   ],
+   "settled_in_bin_a_view_clear": true,
+   "why": ""
+  },
+  {
+   "placement_seed": 3021,
+   "objects": [
+    "EgadEvalC4",
+    "EgadEvalD1",
+    "YcbFoamBrick"
+   ],
+   "settled_in_bin_a_view_clear": true,
+   "why": ""
+  },
+  {
+   "placement_seed": 3022,
+   "objects": [
+    "EgadEvalC3",
+    "EgadEvalD4",
+    "YcbMediumClamp"
+   ],
+   "settled_in_bin_a_view_clear": true,
+   "why": ""
+  },
+  {
+   "placement_seed": 3023,
+   "objects": [
+    "EgadEvalC6",
+    "EgadEvalD0",
+    "EgadEvalD2"
+   ],
+   "settled_in_bin_a_view_clear": true,
+   "why": ""
+  },
+  {
+   "placement_seed": 3024,
+   "objects": [
+    "EgadEvalA2",
+    "EgadEvalA4",
+    "EgadEvalE5"
+   ],
+   "settled_in_bin_a_view_clear": true,
+   "why": ""
+  },
+  {
+   "placement_seed": 3025,
+   "objects": [
+    "EgadEvalA5",
+    "EgadEvalA6",
+    "EgadEvalD0"
+   ],
+   "settled_in_bin_a_view_clear": true,
+   "why": ""
+  },
+  {
+   "placement_seed": 3026,
+   "objects": [
+    "EgadEvalB6",
+    "EgadEvalD1",
+    "EgadEvalE6"
+   ],
+   "settled_in_bin_a_view_clear": true,
+   "why": ""
+  },
+  {
+   "placement_seed": 3027,
+   "objects": [
+    "EgadEvalA2",
+    "EgadEvalC6",
+    "EgadEvalE3"
+   ],
+   "settled_in_bin_a_view_clear": true,
+   "why": ""
+  },
+  {
+   "placement_seed": 3028,
+   "objects": [
+    "EgadEvalB5",
+    "EgadEvalC0",
+    "EgadEvalD5"
+   ],
+   "settled_in_bin_a_view_clear": true,
+   "why": ""
+  },
+  {
+   "placement_seed": 3029,
+   "objects": [
+    "EgadEvalB1",
+    "EgadEvalC5",
+    "EgadEvalD2"
+   ],
+   "settled_in_bin_a_view_clear": true,
+   "why": ""
+  }
+ ]
+}
