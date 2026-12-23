@@ -1,19 +1,15 @@
 # Phase 2 Step 3 pilot: status
 
-Updated 2026-12-23 15:45 IST.
+Updated 2026-12-23 15:46 IST. Scenes only; no trial counts and no grasp outcomes until all trials are finished.
 
-- **Done today, all passed** (details in the pre-registration, Addenda 6 and 7):
-  - restore check (fork), 60 scenes, every row exact
-  - second EGAD screen: 42 of 49 qualify, so K = 48; object list frozen
-  - clutter settling gate: 30 of 30
-  - load check of all 48 objects on a development seed
-  - input fingerprints, with the 42 prepared EGAD objects saved with their licence
-  - analysis code frozen at `9f8628b`, 31 tests pass
-- **Stage now:** starting the pilot trials (`--stage tree`, 480 scenes, then `--stage clutter-tree`, 30 scenes), blinded.
-- **Scenes done:** 0 of 480 pilot, 0 of 30 clutter. No pilot trial has run yet.
-- **Errors:** none. Any scene error, or error rows above 1% of trials, pauses the run for the owner.
-- **Temperature:** runs pause about half the time (75 °C pause, resume below 70 °C).
-- **Time left:** roughly 15–40 hours for the trials. The scene rate will refine this in the 2-hourly updates.
+- **Stage:** pilot trials (`--stage tree`), blinded; started 2026-12-23 15:40:41 IST from commit `502d0d5`. The clutter trials (30 scenes) follow.
+- **Scenes done:** pilot 4 of 480; clutter 0 of 30.
+- **Errors:** 0 scene errors; 0 error rows.
+- **Pause rule (Addendum 8, changed at the owner's instruction at 15:44–15:46 IST; trials untouched):**
+  - any scene error;
+  - 10 or more error rows before 1,000 trials;
+  - error rows above 1% of trials after that.
+  - Single error rows are recorded and the run continues; the frozen analysis counts them as lost.
+- **Temperature:** Tctl 59–75 °C; runs pause at 75 °C until below 70 °C.
+- **Time left:** roughly 15–40 hours. The automatic 2-hourly updates refine this from the scene rate.
 - **Questions for the owner:** none.
-
-From here on this file shows scenes, not trials. No grasp outcomes are shown until all trials are finished.

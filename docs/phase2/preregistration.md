@@ -705,3 +705,25 @@ Recorded before the first pilot trial by `scripts/q3_fingerprint_inputs.py`, whi
   - The YCB files are not committed; their hashes and source commit are recorded.
 - Addendum 1's line saying the meshes are not committed is corrected.
 - **After the last trial**, before any result is opened, the same script runs into a new folder with `--compare results/q3-pilot`. If anything differs, work stops for the owner.
+
+### Addendum 8 — 2026-12-23 15:46 IST: the watcher's pause rule (owner's instruction; an operational change made after the trials started)
+
+The pilot trials started at 15:40:41 IST. This change was made at 15:44–15:46 IST, with 4 of 480 pilot scenes done, 0 scene errors and 0 error rows. **No grasp outcome had been seen by anyone.**
+
+It changes only the watcher outside the trial process, which reads the trial files for scene errors and error rows. The trials were neither touched nor restarted, and the trial code and the frozen analysis code (`9f8628b`) are unchanged.
+
+New pause rule, replacing the "any scene error or error rows above 1%" rule of Addendum 6:
+1. **Any `scene_error`:** pause at once (unchanged).
+2. **Error rows:** while fewer than 1,000 trials are done, pause only at 10 or more error rows. From 1,000 trials on, pause if error rows exceed 1% of all trials done.
+3. **A single error row does not stop the run.** For every error row the watcher records its scene (object and placement seed), node, option, repeat, error message and time in `results/q3-pilot/error_rows_record.jsonl`, for the final report.
+   - The record copies no history and no other outcome field.
+   - It is not opened or pushed until all trials are finished, because a node number shows that an earlier attempt in that scene failed.
+   - STATUS shows the error count.
+4. **Error rows are never deleted or rerun.** The frozen analysis counts them as lost.
+
+"Pause" means the trial code's PAUSE file. The trial code checks it before every trial, and rows are written only when a scene is complete, so nothing is left half written. The watcher then stops and the owner is told.
+
+The rule was tested on made-up trial files before use:
+- 9 error rows in 500 trials: no pause. 10 in 500 or in 999: pause.
+- 10 in 1,000: no pause. 15 in 1,500: no pause. 16 in 1,500: pause.
+- Any scene error: pause.
