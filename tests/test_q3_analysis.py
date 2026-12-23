@@ -380,16 +380,32 @@ def test_planted_o_penalty_through_shift_analysis(o_analysis):
     assert checked >= 2
 
 
-def test_o_penalty_uncertainty_reaches_intervals(o_analysis):
-    """Resampling the penalty in each replicate widens the interval of a comparison whose policy offloads
-    attempts 2-3 (O against R)."""
+def test_o_penalty_uncertainty_reaches_intervals(o_rows, o_analysis):
+    """Resampling the penalty in each replicate widens the spread of a comparison whose policy offloads
+    attempts 2-3 (O|H-H-H against H-H-H); the penalty grid reproduces the point estimate."""
+    _, ev = A.split(o_rows)
+    td = A.with_o(A.build_tree(ev, dur_from=o_rows)[0], "measured")
+    assert td.o_delta > 0
+    scn = A.scenario("industrial")
+    pols = [o_family()[find(o_family(), "O|H-H-H")], TreePolicy("H-H-H", ("H", "H", "H"))]
+    assert uses_offload_after_first(pols[0])
+    w = make_world(scn, TRUTH_SEEDS)
+    rs = radio_summary(scn, w, 900, scn.shift_s / 800)
+    V = scene_values(scn, td, pols, 0.975, rs)
+    og = A.OGrid(scn, td, pols, [0], 0.975, rs, td.o_delta)
+    _, so = td.scene_objects()
+    W = A.two_stage_weights(np.random.default_rng(5), so, 4000)
+    d = A.o_penalty(td, W)
+    fixed = np.full(len(d), td.o_delta)
+    assert np.allclose(og.means(W[:20], V, fixed[:20]), np.einsum("bs,spk->bpk", W[:20], V), rtol=1e-4)
+    it_r, _, _ = items_from_means(scn, og.means(W, V, d))
+    it_f, _, _ = items_from_means(scn, og.means(W, V, fixed))
+    g_r, g_f = it_r[:, 0] / it_r[:, 1] - 1, it_f[:, 0] / it_f[:, 1] - 1
+    assert g_r.std() > 1.05 * g_f.std(), (g_r.std(), g_f.std())
+    # in the full analysis, the fixed-penalty run carries no penalty spread and the resampled run does
     a, b = o_analysis["measured"], o_analysis["measured_fixed"]
-    assert a["chosen"] == b["chosen"]
-    if uses_offload_after_first(a["_ctx"]["pols"][a["_ctx"]["ch"]["O"]]):
-        wa = np.diff(a["comparisons"]["O_vs_R"]["ci95_corrected"])[0]
-        wb = np.diff(b["comparisons"]["O_vs_R"]["ci95_corrected"])[0]
-        assert wa > wb, (wa, wb)
-    assert "penalty_eval_ci95" not in b["o"] or b["o"]["penalty_eval_ci95"][0] == b["o"]["penalty_eval_ci95"][1]
+    assert a["o"]["penalty_eval_ci95"][1] > a["o"]["penalty_eval_ci95"][0]
+    assert b["o"]["penalty_eval_ci95"][0] == b["o"]["penalty_eval_ci95"][1]
 
 
 def test_o_sensitivity_flags(o_analysis):
