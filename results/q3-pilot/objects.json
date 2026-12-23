@@ -1,0 +1,116 @@
+{
+ "objects": [
+  "YcbBanana",
+  "YcbFoamBrick",
+  "YcbGelatinBox",
+  "YcbMediumClamp",
+  "YcbScissors",
+  "YcbStrawberry",
+  "EgadEvalA0",
+  "EgadEvalA1",
+  "EgadEvalA2",
+  "EgadEvalA3",
+  "EgadEvalA4",
+  "EgadEvalA5",
+  "EgadEvalA6",
+  "EgadEvalB0",
+  "EgadEvalB1",
+  "EgadEvalB2",
+  "EgadEvalB3",
+  "EgadEvalB4",
+  "EgadEvalB5",
+  "EgadEvalB6",
+  "EgadEvalC0",
+  "EgadEvalC2",
+  "EgadEvalC3",
+  "EgadEvalC4",
+  "EgadEvalC5",
+  "EgadEvalC6",
+  "EgadEvalD0",
+  "EgadEvalD1",
+  "EgadEvalD2",
+  "EgadEvalD3",
+  "EgadEvalD4",
+  "EgadEvalD5",
+  "EgadEvalD6",
+  "EgadEvalE0",
+  "EgadEvalE1",
+  "EgadEvalE2",
+  "EgadEvalE3",
+  "EgadEvalE4",
+  "EgadEvalE5",
+  "EgadEvalE6",
+  "EgadEvalF1",
+  "EgadEvalF2",
+  "EgadEvalF3",
+  "EgadEvalF4",
+  "EgadEvalF5",
+  "EgadEvalF6",
+  "EgadEvalG0",
+  "EgadEvalG2"
+ ],
+ "n_total": 48,
+ "n_egad": 42,
+ "screened": {
+  "eval": 49,
+  "train": 0
+ },
+ "rejected": [
+  {
+   "object": "EgadEvalC1",
+   "cell": [
+    "C",
+    1
+   ],
+   "placements_with_band": 0
+  },
+  {
+   "object": "EgadEvalF0",
+   "cell": [
+    "F",
+    0
+   ],
+   "placements_with_band": 1
+  },
+  {
+   "object": "EgadEvalG1",
+   "cell": [
+    "G",
+    1
+   ],
+   "placements_with_band": 0
+  },
+  {
+   "object": "EgadEvalG3",
+   "cell": [
+    "G",
+    3
+   ],
+   "placements_with_band": 0
+  },
+  {
+   "object": "EgadEvalG4",
+   "cell": [
+    "G",
+    4
+   ],
+   "placements_with_band": 0
+  },
+  {
+   "object": "EgadEvalG5",
+   "cell": [
+    "G",
+    5
+   ],
+   "placements_with_band": 0
+  },
+  {
+   "object": "EgadEvalG6",
+   "cell": [
+    "G",
+    6
+   ],
+   "placements_with_band": 6
+  }
+ ]
+}

@@ -1,0 +1,1031 @@
+[
+ {
+  "name": "EgadEvalA0",
+  "source": "ext/neugraspnet/neugraspnet/data/egad_eval_set/A0.obj",
+  "scale": 0.0005670590951909843,
+  "watertight": true,
+  "boundary_edges": 0,
+  "nonmanifold_edges": 0,
+  "volume_source": "mesh",
+  "volume_m3": 8.874093042286116e-05,
+  "mass_kg": 0.03549637216914446,
+  "extent_m": [
+   0.052324403449645895,
+   0.056747265524510884,
+   0.047968143418170364
+  ],
+  "obb_extent_m": [
+   0.047999999999999994,
+   0.0523250751429337,
+   0.05670590951777025
+  ]
+ },
+ {
+  "name": "EgadEvalA1",
+  "source": "ext/neugraspnet/neugraspnet/data/egad_eval_set/A1.obj",
+  "scale": 0.0005188513390100453,
+  "watertight": true,
+  "boundary_edges": 0,
+  "nonmanifold_edges": 0,
+  "volume_source": "mesh",
+  "volume_m3": 8.149994112622596e-05,
+  "mass_kg": 0.032599976450490384,
+  "extent_m": [
+   0.05188457962768461,
+   0.051885153871592565,
+   0.04799669089079975
+  ],
+  "obb_extent_m": [
+   0.048000000000000015,
+   0.05188456600586583,
+   0.05188513389784044
+  ]
+ },
+ {
+  "name": "EgadEvalA2",
+  "source": "ext/neugraspnet/neugraspnet/data/egad_eval_set/A2.obj",
+  "scale": 0.000482353842523608,
+  "watertight": true,
+  "boundary_edges": 0,
+  "nonmanifold_edges": 0,
+  "volume_source": "mesh",
+  "volume_m3": 6.738421445742582e-05,
+  "mass_kg": 0.02695368578297033,
+  "extent_m": [
+   0.04803650732237787,
+   0.048247085167755055,
+   0.04800004716977627
+  ],
+  "obb_extent_m": [
+   0.048,
+   0.0480364382104464,
+   0.04823538425333829
+  ]
+ },
+ {
+  "name": "EgadEvalA3",
+  "source": "ext/neugraspnet/neugraspnet/data/egad_eval_set/A3.obj",
+  "scale": 0.00048009077172167074,
+  "watertight": true,
+  "boundary_edges": 0,
+  "nonmanifold_edges": 0,
+  "volume_source": "mesh",
+  "volume_m3": 7.641931450719922e-05,
+  "mass_kg": 0.030567725802879687,
+  "extent_m": [
+   0.04799470947643813,
+   0.048000913991938274,
+   0.04800089959881693
+  ],
+  "obb_extent_m": [
+   0.048,
+   0.048000294650943125,
+   0.04800907716837019
+  ]
+ },
+ {
+  "name": "EgadEvalA4",
+  "source": "ext/neugraspnet/neugraspnet/data/egad_eval_set/A4.obj",
+  "scale": 0.00048418617616150514,
+  "watertight": true,
+  "boundary_edges": 0,
+  "nonmanifold_edges": 0,
+  "volume_source": "mesh",
+  "volume_m3": 5.7530302640370494e-05,
+  "mass_kg": 0.023012121056148197,
+  "extent_m": [
+   0.048416158090789606,
+   0.04841657513971058,
+   0.048012517689172474
+  ],
+  "obb_extent_m": [
+   0.048000000000000216,
+   0.04841653739944341,
+   0.04841861761517539
+  ]
+ },
+ {
+  "name": "EgadEvalA5",
+  "source": "ext/neugraspnet/neugraspnet/data/egad_eval_set/A5.obj",
+  "scale": 0.00053434587257165,
+  "watertight": true,
+  "boundary_edges": 0,
+  "nonmanifold_edges": 0,
+  "volume_source": "mesh",
+  "volume_m3": 4.666930392255747e-05,
+  "mass_kg": 0.02,
+  "extent_m": [
+   0.049927933005148147,
+   0.047993928885187685,
+   0.05343239510322277
+  ],
+  "obb_extent_m": [
+   0.04799999999999967,
+   0.04992316175111978,
+   0.05343458725686253
+  ]
+ },
+ {
+  "name": "EgadEvalA6",
+  "source": "ext/neugraspnet/neugraspnet/data/egad_eval_set/A6.obj",
+  "scale": 0.00048510798892154803,
+  "watertight": true,
+  "boundary_edges": 0,
+  "nonmanifold_edges": 0,
+  "volume_source": "mesh",
+  "volume_m3": 7.271047862244724e-05,
+  "mass_kg": 0.029084191448978898,
+  "extent_m": [
+   0.04850582206742378,
+   0.0481688351763443,
+   0.04800255881499524
+  ],
+  "obb_extent_m": [
+   0.047999999999999994,
+   0.04816483515604786,
+   0.04851079889083679
+  ]
+ },
+ {
+  "name": "EgadEvalB0",
+  "source": "ext/neugraspnet/neugraspnet/data/egad_eval_set/B0.obj",
+  "scale": 0.000524666157283721,
+  "watertight": true,
+  "boundary_edges": 0,
+  "nonmanifold_edges": 0,
+  "volume_source": "mesh",
+  "volume_m3": 9.244861355611066e-05,
+  "mass_kg": 0.03697944542244426,
+  "extent_m": [
+   0.048445120719810025,
+   0.052465257173564414,
+   0.048446211721110806
+  ],
+  "obb_extent_m": [
+   0.047999999999999994,
+   0.048010050044240395,
+   0.05246661572379024
+  ]
+ },
+ {
+  "name": "EgadEvalB1",
+  "source": "ext/neugraspnet/neugraspnet/data/egad_eval_set/B1.obj",
+  "scale": 0.0004823950103815582,
+  "watertight": true,
+  "boundary_edges": 0,
+  "nonmanifold_edges": 0,
+  "volume_source": "mesh",
+  "volume_m3": 4.244872369622222e-05,
+  "mass_kg": 0.02,
+  "extent_m": [
+   0.04823956117834176,
+   0.0479991706187004,
+   0.048196334948153195
+  ],
+  "obb_extent_m": [
+   0.047999999999999994,
+   0.04819627717174339,
+   0.04823950103984589
+  ]
+ },
+ {
+  "name": "EgadEvalB2",
+  "source": "ext/neugraspnet/neugraspnet/data/egad_eval_set/B2.obj",
+  "scale": 0.00048159421718289267,
+  "watertight": true,
+  "boundary_edges": 0,
+  "nonmanifold_edges": 0,
+  "volume_source": "mesh",
+  "volume_m3": 6.699144969824323e-05,
+  "mass_kg": 0.02679657987929729,
+  "extent_m": [
+   0.048073367482494814,
+   0.048013539239979704,
+   0.04815974273936256
+  ],
+  "obb_extent_m": [
+   0.048,
+   0.04807499250903457,
+   0.04815942171988122
+  ]
+ },
+ {
+  "name": "EgadEvalB3",
+  "source": "ext/neugraspnet/neugraspnet/data/egad_eval_set/B3.obj",
+  "scale": 0.0006000000000792056,
+  "watertight": true,
+  "boundary_edges": 0,
+  "nonmanifold_edges": 0,
+  "volume_source": "mesh",
+  "volume_m3": 4.59570784267165e-05,
+  "mass_kg": 0.02,
+  "extent_m": [
+   0.060059396719928396,
+   0.05117377067475541,
+   0.04805447268034364
+  ],
+  "obb_extent_m": [
+   0.0466993328724478,
+   0.04984590542832763,
+   0.06000000000000001
+  ]
+ },
+ {
+  "name": "EgadEvalB4",
+  "source": "ext/neugraspnet/neugraspnet/data/egad_eval_set/B4.obj",
+  "scale": 0.00048047927795391945,
+  "watertight": false,
+  "boundary_edges": 0,
+  "nonmanifold_edges": 1,
+  "volume_source": "vhacd",
+  "volume_m3": 0.00010318065320153735,
+  "mass_kg": 0.04127226128061494,
+  "extent_m": [
+   0.0480038815344582,
+   0.048050788693937495,
+   0.048000008741748486
+  ],
+  "obb_extent_m": [
+   0.048,
+   0.04800535487338087,
+   0.048047927796339186
+  ]
+ },
+ {
+  "name": "EgadEvalB5",
+  "source": "ext/neugraspnet/neugraspnet/data/egad_eval_set/B5.obj",
+  "scale": 0.0005316222905832505,
+  "watertight": false,
+  "boundary_edges": 0,
+  "nonmanifold_edges": 3,
+  "volume_source": "vhacd",
+  "volume_m3": 7.236250768834165e-05,
+  "mass_kg": 0.02894500307533666,
+  "extent_m": [
+   0.04801987727358965,
+   0.05094253943787634,
+   0.053135803198769635
+  ],
+  "obb_extent_m": [
+   0.047999999999999994,
+   0.05087121209679332,
+   0.053162229061066886
+  ]
+ },
+ {
+  "name": "EgadEvalB6",
+  "source": "ext/neugraspnet/neugraspnet/data/egad_eval_set/B6.obj",
+  "scale": 0.0005229172019277797,
+  "watertight": true,
+  "boundary_edges": 0,
+  "nonmanifold_edges": 0,
+  "volume_source": "mesh",
+  "volume_m3": 5.263799487138117e-05,
+  "mass_kg": 0.021055197948552467,
+  "extent_m": [
+   0.052292092473221544,
+   0.04799645128224054,
+   0.051382540180552654
+  ],
+  "obb_extent_m": [
+   0.048000000000000015,
+   0.05138229773711853,
+   0.052291720193741086
+  ]
+ },
+ {
+  "name": "EgadEvalC0",
+  "source": "ext/neugraspnet/neugraspnet/data/egad_eval_set/C0.obj",
+  "scale": 0.0004992453923401407,
+  "watertight": true,
+  "boundary_edges": 0,
+  "nonmanifold_edges": 0,
+  "volume_source": "mesh",
+  "volume_m3": 0.00011431313725470306,
+  "mass_kg": 0.04572525490188122,
+  "extent_m": [
+   0.048002501921671825,
+   0.04991849705175137,
+   0.04992105999287484
+  ],
+  "obb_extent_m": [
+   0.048,
+   0.04991838886644396,
+   0.04992453923370886
+  ]
+ },
+ {
+  "name": "EgadEvalC1",
+  "source": "ext/neugraspnet/neugraspnet/data/egad_eval_set/C1.obj",
+  "scale": 0.0006000000000228972,
+  "watertight": true,
+  "boundary_edges": 0,
+  "nonmanifold_edges": 0,
+  "volume_source": "mesh",
+  "volume_m3": 7.858585102415611e-05,
+  "mass_kg": 0.03143434040966245,
+  "extent_m": [
+   0.06465160749846724,
+   0.0643758052704567,
+   0.039594685417511016
+  ],
+  "obb_extent_m": [
+   0.03959467421615999,
+   0.05838893796150875,
+   0.0600000000000002
+  ]
+ },
+ {
+  "name": "EgadEvalC2",
+  "source": "ext/neugraspnet/neugraspnet/data/egad_eval_set/C2.obj",
+  "scale": 0.0004857924389022653,
+  "watertight": true,
+  "boundary_edges": 0,
+  "nonmanifold_edges": 0,
+  "volume_source": "mesh",
+  "volume_m3": 4.525636868382335e-05,
+  "mass_kg": 0.02,
+  "extent_m": [
+   0.04805001076925709,
+   0.04800642712333307,
+   0.04858837736131297
+  ],
+  "obb_extent_m": [
+   0.048,
+   0.04804981693295175,
+   0.04857924389015641
+  ]
+ },
+ {
+  "name": "EgadEvalC3",
+  "source": "ext/neugraspnet/neugraspnet/data/egad_eval_set/C3.obj",
+  "scale": 0.0004997622372692023,
+  "watertight": true,
+  "boundary_edges": 0,
+  "nonmanifold_edges": 0,
+  "volume_source": "mesh",
+  "volume_m3": 5.1264418431682094e-05,
+  "mass_kg": 0.020505767372672838,
+  "extent_m": [
+   0.05017045604556567,
+   0.04924912202178789,
+   0.047922440877589165
+  ],
+  "obb_extent_m": [
+   0.048,
+   0.04918105956241484,
+   0.049976223693403515
+  ]
+ },
+ {
+  "name": "EgadEvalC4",
+  "source": "ext/neugraspnet/neugraspnet/data/egad_eval_set/C4.obj",
+  "scale": 0.0005340492103845374,
+  "watertight": true,
+  "boundary_edges": 0,
+  "nonmanifold_edges": 0,
+  "volume_source": "mesh",
+  "volume_m3": 6.321617578308375e-05,
+  "mass_kg": 0.0252864703132335,
+  "extent_m": [
+   0.05333855538393831,
+   0.048146457317878255,
+   0.05335526034176978
+  ],
+  "obb_extent_m": [
+   0.047999999999999994,
+   0.053336706366205106,
+   0.053404921036105446
+  ]
+ },
+ {
+  "name": "EgadEvalC5",
+  "source": "ext/neugraspnet/neugraspnet/data/egad_eval_set/C5.obj",
+  "scale": 0.0004842920447897987,
+  "watertight": false,
+  "boundary_edges": 0,
+  "nonmanifold_edges": 1,
+  "volume_source": "vhacd",
+  "volume_m3": 7.829343792912081e-05,
+  "mass_kg": 0.03131737517164833,
+  "extent_m": [
+   0.04803051491291427,
+   0.0480000416011773,
+   0.04843027599450065
+  ],
+  "obb_extent_m": [
+   0.048,
+   0.04803045644108153,
+   0.048429204482895574
+  ]
+ },
+ {
+  "name": "EgadEvalC6",
+  "source": "ext/neugraspnet/neugraspnet/data/egad_eval_set/C6.obj",
+  "scale": 0.0005342056498203513,
+  "watertight": true,
+  "boundary_edges": 0,
+  "nonmanifold_edges": 0,
+  "volume_source": "mesh",
+  "volume_m3": 5.39839642889039e-05,
+  "mass_kg": 0.02159358571556156,
+  "extent_m": [
+   0.04892642345803584,
+   0.04799567813494833,
+   0.05345814876410953
+  ],
+  "obb_extent_m": [
+   0.048,
+   0.048833719467229045,
+   0.05342056498120716
+  ]
+ },
+ {
+  "name": "EgadEvalD0",
+  "source": "ext/neugraspnet/neugraspnet/data/egad_eval_set/D0.obj",
+  "scale": 0.0004805768387359574,
+  "watertight": true,
+  "boundary_edges": 0,
+  "nonmanifold_edges": 0,
+  "volume_source": "mesh",
+  "volume_m3": 7.321184927579582e-05,
+  "mass_kg": 0.02928473971031833,
+  "extent_m": [
+   0.04804128719257911,
+   0.04799942725348897,
+   0.04803561761135298
+  ],
+  "obb_extent_m": [
+   0.04800000000000048,
+   0.048043390411347885,
+   0.04805768382520435
+  ]
+ },
+ {
+  "name": "EgadEvalD1",
+  "source": "ext/neugraspnet/neugraspnet/data/egad_eval_set/D1.obj",
+  "scale": 0.0004995935574919227,
+  "watertight": true,
+  "boundary_edges": 0,
+  "nonmanifold_edges": 0,
+  "volume_source": "mesh",
+  "volume_m3": 8.07497095836657e-05,
+  "mass_kg": 0.032299883833466284,
+  "extent_m": [
+   0.049959467493283276,
+   0.049916764938790006,
+   0.04800333935416318
+  ],
+  "obb_extent_m": [
+   0.04800000000000001,
+   0.04991660868942113,
+   0.049959706339049795
+  ]
+ },
+ {
+  "name": "EgadEvalD2",
+  "source": "ext/neugraspnet/neugraspnet/data/egad_eval_set/D2.obj",
+  "scale": 0.0004809750677950031,
+  "watertight": true,
+  "boundary_edges": 0,
+  "nonmanifold_edges": 0,
+  "volume_source": "mesh",
+  "volume_m3": 8.132469738527199e-05,
+  "mass_kg": 0.0325298789541088,
+  "extent_m": [
+   0.04804182007294058,
+   0.04800055761146427,
+   0.04809751030504755
+  ],
+  "obb_extent_m": [
+   0.047999999999999994,
+   0.04802578476645747,
+   0.04809750678168647
+  ]
+ },
+ {
+  "name": "EgadEvalD3",
+  "source": "ext/neugraspnet/neugraspnet/data/egad_eval_set/D3.obj",
+  "scale": 0.00048284076809802735,
+  "watertight": true,
+  "boundary_edges": 0,
+  "nonmanifold_edges": 0,
+  "volume_source": "mesh",
+  "volume_m3": 4.989033967358946e-05,
+  "mass_kg": 0.02,
+  "extent_m": [
+   0.048312784146297263,
+   0.04826502292327002,
+   0.04800828365296467
+  ],
+  "obb_extent_m": [
+   0.04800000000000001,
+   0.04824843933681166,
+   0.04828407680483961
+  ]
+ },
+ {
+  "name": "EgadEvalD4",
+  "source": "ext/neugraspnet/neugraspnet/data/egad_eval_set/D4.obj",
+  "scale": 0.0004835863400104632,
+  "watertight": false,
+  "boundary_edges": 0,
+  "nonmanifold_edges": 1,
+  "volume_source": "vhacd",
+  "volume_m3": 5.879115946895868e-05,
+  "mass_kg": 0.023516463787583472,
+  "extent_m": [
+   0.04835863589670478,
+   0.04803098044389785,
+   0.048015810161484776
+  ],
+  "obb_extent_m": [
+   0.048,
+   0.04801578219047477,
+   0.048358634000972914
+  ]
+ },
+ {
+  "name": "EgadEvalD5",
+  "source": "ext/neugraspnet/neugraspnet/data/egad_eval_set/D5.obj",
+  "scale": 0.0004900734930245521,
+  "watertight": true,
+  "boundary_edges": 0,
+  "nonmanifold_edges": 0,
+  "volume_source": "mesh",
+  "volume_m3": 4.256596995006749e-05,
+  "mass_kg": 0.02,
+  "extent_m": [
+   0.04900426889160672,
+   0.04900472988903941,
+   0.04800020845581845
+  ],
+  "obb_extent_m": [
+   0.048,
+   0.048985158117066815,
+   0.04900734929509324
+  ]
+ },
+ {
+  "name": "EgadEvalD6",
+  "source": "ext/neugraspnet/neugraspnet/data/egad_eval_set/D6.obj",
+  "scale": 0.0005110884231762158,
+  "watertight": true,
+  "boundary_edges": 0,
+  "nonmanifold_edges": 0,
+  "volume_source": "mesh",
+  "volume_m3": 5.160005759547798e-05,
+  "mass_kg": 0.020640023038191194,
+  "extent_m": [
+   0.04892171393755283,
+   0.05035732932411953,
+   0.04890545798828842
+  ],
+  "obb_extent_m": [
+   0.048,
+   0.048927859654799156,
+   0.0511088423164722
+  ]
+ },
+ {
+  "name": "EgadEvalE0",
+  "source": "ext/neugraspnet/neugraspnet/data/egad_eval_set/E0.obj",
+  "scale": 0.000599999999998482,
+  "watertight": true,
+  "boundary_edges": 0,
+  "nonmanifold_edges": 0,
+  "volume_source": "mesh",
+  "volume_m3": 5.5348200586365666e-05,
+  "mass_kg": 0.022139280234546265,
+  "extent_m": [
+   0.044565569471887244,
+   0.060001726325848194,
+   0.03238726213191806
+  ],
+  "obb_extent_m": [
+   0.03237693717484931,
+   0.04456532371372573,
+   0.06
+  ]
+ },
+ {
+  "name": "EgadEvalE1",
+  "source": "ext/neugraspnet/neugraspnet/data/egad_eval_set/E1.obj",
+  "scale": 0.00048751612851004767,
+  "watertight": true,
+  "boundary_edges": 0,
+  "nonmanifold_edges": 0,
+  "volume_source": "mesh",
+  "volume_m3": 5.94982585364756e-05,
+  "mass_kg": 0.023799303414590238,
+  "extent_m": [
+   0.048702888334300184,
+   0.048023239925222394,
+   0.04871852987489472
+  ],
+  "obb_extent_m": [
+   0.04800000000000001,
+   0.048674243879195576,
+   0.04875161285227138
+  ]
+ },
+ {
+  "name": "EgadEvalE2",
+  "source": "ext/neugraspnet/neugraspnet/data/egad_eval_set/E2.obj",
+  "scale": 0.0004806384933593131,
+  "watertight": true,
+  "boundary_edges": 0,
+  "nonmanifold_edges": 0,
+  "volume_source": "mesh",
+  "volume_m3": 2.9173986910437484e-05,
+  "mass_kg": 0.02,
+  "extent_m": [
+   0.04805189479439039,
+   0.04800762062096389,
+   0.0480646975955827
+  ],
+  "obb_extent_m": [
+   0.04799999999999162,
+   0.048054261273357324,
+   0.048063849337406005
+  ]
+ },
+ {
+  "name": "EgadEvalE3",
+  "source": "ext/neugraspnet/neugraspnet/data/egad_eval_set/E3.obj",
+  "scale": 0.00048276937968927744,
+  "watertight": true,
+  "boundary_edges": 0,
+  "nonmanifold_edges": 0,
+  "volume_source": "mesh",
+  "volume_m3": 4.835999528489564e-05,
+  "mass_kg": 0.02,
+  "extent_m": [
+   0.04828129603432746,
+   0.04815239780239079,
+   0.0480152412836513
+  ],
+  "obb_extent_m": [
+   0.048,
+   0.04812886294189436,
+   0.048276937964419786
+  ]
+ },
+ {
+  "name": "EgadEvalE4",
+  "source": "ext/neugraspnet/neugraspnet/data/egad_eval_set/E4.obj",
+  "scale": 0.0006009793761706883,
+  "watertight": true,
+  "boundary_edges": 0,
+  "nonmanifold_edges": 0,
+  "volume_source": "mesh",
+  "volume_m3": 4.0604613819700444e-05,
+  "mass_kg": 0.02,
+  "extent_m": [
+   0.049779238198021214,
+   0.06003288946040859,
+   0.04976008643967274
+  ],
+  "obb_extent_m": [
+   0.047942860030091704,
+   0.047956914585752124,
+   0.060000000000000005
+  ]
+ },
+ {
+  "name": "EgadEvalE5",
+  "source": "ext/neugraspnet/neugraspnet/data/egad_eval_set/E5.obj",
+  "scale": 0.000523016002900711,
+  "watertight": true,
+  "boundary_edges": 0,
+  "nonmanifold_edges": 0,
+  "volume_source": "mesh",
+  "volume_m3": 5.6828516868342104e-05,
+  "mass_kg": 0.02273140674733684,
+  "extent_m": [
+   0.048003305383941985,
+   0.052330228737315555,
+   0.051558536533103494
+  ],
+  "obb_extent_m": [
+   0.047999999999999994,
+   0.05153210894716973,
+   0.05230160029284864
+  ]
+ },
+ {
+  "name": "EgadEvalE6",
+  "source": "ext/neugraspnet/neugraspnet/data/egad_eval_set/E6.obj",
+  "scale": 0.0005413363581812028,
+  "watertight": true,
+  "boundary_edges": 0,
+  "nonmanifold_edges": 0,
+  "volume_source": "mesh",
+  "volume_m3": 5.4605740090152306e-05,
+  "mass_kg": 0.021842296036060922,
+  "extent_m": [
+   0.04793234290817584,
+   0.05304364796400277,
+   0.05413405769237094
+  ],
+  "obb_extent_m": [
+   0.04799999999999997,
+   0.05303536055652474,
+   0.05413363581463152
+  ]
+ },
+ {
+  "name": "EgadEvalF0",
+  "source": "ext/neugraspnet/neugraspnet/data/egad_eval_set/F0.obj",
+  "scale": 0.0006000000000018922,
+  "watertight": true,
+  "boundary_edges": 0,
+  "nonmanifold_edges": 0,
+  "volume_source": "mesh",
+  "volume_m3": 3.2733510269113685e-05,
+  "mass_kg": 0.02,
+  "extent_m": [
+   0.05998106536218916,
+   0.011817227322037268,
+   0.06000000154818922
+  ],
+  "obb_extent_m": [
+   0.01181644950607914,
+   0.0599807732310378,
+   0.060000000000000005
+  ]
+ },
+ {
+  "name": "EgadEvalF1",
+  "source": "ext/neugraspnet/neugraspnet/data/egad_eval_set/F1.obj",
+  "scale": 0.0005305836731070572,
+  "watertight": true,
+  "boundary_edges": 0,
+  "nonmanifold_edges": 0,
+  "volume_source": "mesh",
+  "volume_m3": 6.581251244842087e-05,
+  "mass_kg": 0.026325004979368346,
+  "extent_m": [
+   0.05305852142934525,
+   0.052559363086441435,
+   0.04799743593766864
+  ],
+  "obb_extent_m": [
+   0.048,
+   0.05251696186444339,
+   0.05305836731158046
+  ]
+ },
+ {
+  "name": "EgadEvalF2",
+  "source": "ext/neugraspnet/neugraspnet/data/egad_eval_set/F2.obj",
+  "scale": 0.0005999999999425886,
+  "watertight": true,
+  "boundary_edges": 0,
+  "nonmanifold_edges": 0,
+  "volume_source": "mesh",
+  "volume_m3": 3.624417017784886e-05,
+  "mass_kg": 0.02,
+  "extent_m": [
+   0.03608509295054718,
+   0.04079466746009654,
+   0.0599578053842629
+  ],
+  "obb_extent_m": [
+   0.037274555177198056,
+   0.039433076508056955,
+   0.059999999999999984
+  ]
+ },
+ {
+  "name": "EgadEvalF3",
+  "source": "ext/neugraspnet/neugraspnet/data/egad_eval_set/F3.obj",
+  "scale": 0.0004849669792407653,
+  "watertight": true,
+  "boundary_edges": 0,
+  "nonmanifold_edges": 0,
+  "volume_source": "mesh",
+  "volume_m3": 5.364696393002929e-05,
+  "mass_kg": 0.021458785572011717,
+  "extent_m": [
+   0.04801403142934882,
+   0.04844194984175093,
+   0.048497853076623715
+  ],
+  "obb_extent_m": [
+   0.047999999999999994,
+   0.04845437983459904,
+   0.04849669792449518
+  ]
+ },
+ {
+  "name": "EgadEvalF4",
+  "source": "ext/neugraspnet/neugraspnet/data/egad_eval_set/F4.obj",
+  "scale": 0.00048338421405595,
+  "watertight": true,
+  "boundary_edges": 0,
+  "nonmanifold_edges": 0,
+  "volume_source": "mesh",
+  "volume_m3": 4.046063551276819e-05,
+  "mass_kg": 0.02,
+  "extent_m": [
+   0.04816064028079739,
+   0.04799476511221333,
+   0.04834659870999966
+  ],
+  "obb_extent_m": [
+   0.04799999999999438,
+   0.048160070420186815,
+   0.04833842140207119
+  ]
+ },
+ {
+  "name": "EgadEvalF5",
+  "source": "ext/neugraspnet/neugraspnet/data/egad_eval_set/F5.obj",
+  "scale": 0.0006000000000424095,
+  "watertight": true,
+  "boundary_edges": 0,
+  "nonmanifold_edges": 0,
+  "volume_source": "mesh",
+  "volume_m3": 4.519447731019143e-05,
+  "mass_kg": 0.02,
+  "extent_m": [
+   0.0600079016622415,
+   0.05944438068420167,
+   0.04737931971934889
+  ],
+  "obb_extent_m": [
+   0.04736971352499025,
+   0.05944472883046997,
+   0.060000000000000005
+  ]
+ },
+ {
+  "name": "EgadEvalF6",
+  "source": "ext/neugraspnet/neugraspnet/data/egad_eval_set/F6.obj",
+  "scale": 0.0005999999999691858,
+  "watertight": true,
+  "boundary_edges": 0,
+  "nonmanifold_edges": 0,
+  "volume_source": "mesh",
+  "volume_m3": 3.462227443282803e-05,
+  "mass_kg": 0.02,
+  "extent_m": [
+   0.037476419596075325,
+   0.06310835996075895,
+   0.0650622465446586
+  ],
+  "obb_extent_m": [
+   0.03746291873603604,
+   0.05680803921706548,
+   0.06
+  ]
+ },
+ {
+  "name": "EgadEvalG0",
+  "source": "ext/neugraspnet/neugraspnet/data/egad_eval_set/G0.obj",
+  "scale": 0.0006000000000386045,
+  "watertight": true,
+  "boundary_edges": 0,
+  "nonmanifold_edges": 0,
+  "volume_source": "mesh",
+  "volume_m3": 4.550983641494962e-05,
+  "mass_kg": 0.02,
+  "extent_m": [
+   0.06000128023586054,
+   0.059993402181860014,
+   0.02768388546178121
+  ],
+  "obb_extent_m": [
+   0.027678328838035053,
+   0.05999197518526244,
+   0.060000000000000005
+  ]
+ },
+ {
+  "name": "EgadEvalG1",
+  "source": "ext/neugraspnet/neugraspnet/data/egad_eval_set/G1.obj",
+  "scale": 0.000600000000033299,
+  "watertight": true,
+  "boundary_edges": 0,
+  "nonmanifold_edges": 0,
+  "volume_source": "mesh",
+  "volume_m3": 7.841904806097108e-05,
+  "mass_kg": 0.03136761922438843,
+  "extent_m": [
+   0.060001828773330004,
+   0.059921020989325516,
+   0.044882118488490885
+  ],
+  "obb_extent_m": [
+   0.04482727208942421,
+   0.059920492729231674,
+   0.060000000000000005
+  ]
+ },
+ {
+  "name": "EgadEvalG2",
+  "source": "ext/neugraspnet/neugraspnet/data/egad_eval_set/G2.obj",
+  "scale": 0.0005999999999568152,
+  "watertight": true,
+  "boundary_edges": 0,
+  "nonmanifold_edges": 0,
+  "volume_source": "mesh",
+  "volume_m3": 1.484163259936695e-05,
+  "mass_kg": 0.02,
+  "extent_m": [
+   0.03785882377527512,
+   0.06000463737768118,
+   0.015050757076916728
+  ],
+  "obb_extent_m": [
+   0.015038154567032204,
+   0.03785880017115626,
+   0.06000000000000001
+  ]
+ },
+ {
+  "name": "EgadEvalG3",
+  "source": "ext/neugraspnet/neugraspnet/data/egad_eval_set/G3.obj",
+  "scale": 0.000599999999992751,
+  "watertight": true,
+  "boundary_edges": 0,
+  "nonmanifold_edges": 0,
+  "volume_source": "mesh",
+  "volume_m3": 1.7488220719001235e-05,
+  "mass_kg": 0.02,
+  "extent_m": [
+   0.021270629291743014,
+   0.05998844999327524,
+   0.0600001053352751
+  ],
+  "obb_extent_m": [
+   0.021194283339622935,
+   0.05998838158657688,
+   0.06
+  ]
+ },
+ {
+  "name": "EgadEvalG4",
+  "source": "ext/neugraspnet/neugraspnet/data/egad_eval_set/G4.obj",
+  "scale": 0.0006000000000296392,
+  "watertight": true,
+  "boundary_edges": 0,
+  "nonmanifold_edges": 0,
+  "volume_source": "mesh",
+  "volume_m3": 2.415164858559348e-05,
+  "mass_kg": 0.02,
+  "extent_m": [
+   0.06000470050496415,
+   0.0599165561669598,
+   0.017125426920845982
+  ],
+  "obb_extent_m": [
+   0.017048613913954944,
+   0.0599150308517716,
+   0.06
+  ]
+ },
+ {
+  "name": "EgadEvalG5",
+  "source": "ext/neugraspnet/neugraspnet/data/egad_eval_set/G5.obj",
+  "scale": 0.0005999999999787053,
+  "watertight": true,
+  "boundary_edges": 0,
+  "nonmanifold_edges": 0,
+  "volume_source": "mesh",
+  "volume_m3": 4.887322782564759e-05,
+  "mass_kg": 0.02,
+  "extent_m": [
+   0.03679916437069396,
+   0.06001136040387013,
+   0.05926749143189654
+  ],
+  "obb_extent_m": [
+   0.03679949887916606,
+   0.05926732337946242,
+   0.05999999999999999
+  ]
+ },
+ {
+  "name": "EgadEvalG6",
+  "source": "ext/neugraspnet/neugraspnet/data/egad_eval_set/G6.obj",
+  "scale": 0.000599930741041153,
+  "watertight": true,
+  "boundary_edges": 0,
+  "nonmanifold_edges": 0,
+  "volume_source": "mesh",
+  "volume_m3": 9.742305141490603e-06,
+  "mass_kg": 0.02,
+  "extent_m": [
+   0.060551833848139086,
+   0.02196089227445886,
+   0.06137539744790184
+  ],
+  "obb_extent_m": [
+   0.02190104354145376,
+   0.059559082213849604,
+   0.059999999999999984
+  ]
+ }
+]
