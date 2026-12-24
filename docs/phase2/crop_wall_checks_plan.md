@@ -62,3 +62,34 @@ The owner's request (2026-12-24, after the near-wall pre-registration was put on
    - **Random-choice reference:** the average success of all 10 candidates in the first runs.
    - **The old "any of 10" number:** reported only as an example of the luck effect, never as room for learning.
 6. **The picker is not perfect.** With 2 runs per candidate it sometimes chooses wrongly, so the true room for learning could be larger. That is not used to overturn a no-go.
+
+**2026-12-24 18:03 IST: clarification of step 3 (owner), recorded before any step-3 result.**
+- **What had been seen:** no step-3 result; the step-3 stage had not started. Stage fix was at about 700 rows.
+- **Unchanged:** the test and the go/no-go rule. No near-wall trials are added.
+
+**1. What step 3 measures.** Room for a better grasp choice on **first attempts**, where objects start at least 70 mm from every wall. It says nothing about learning near walls.
+
+**2. Why it is not extended to near walls.** We checked the owner's figures against the pilot shift model: the renewal-reward model of `scripts/q6b_wall_curve.py`, 8 h, primary GR-ConvNet, at the pilot's 40.1% near-wall share. Gains in items per shift over retrying GR-ConvNet:
+
+| Hand-placed grasp used on | Light | Industrial |
+|---|---|---|
+| Retries only | +5.0% | +4.6% |
+| Near-wall retries only | +2.6% | +2.4% |
+| Every attempt | **+17.0%** | **+15.9%** |
+| The first attempt only | +13.7% | +12.9% |
+
+- **The owner's figures hold:** about 5% on retries against about 16% on every attempt. Near-wall retries are about half of the 5%.
+- **Assumptions:**
+  - The hand-placed first attempt uses 404/480 = 0.842, with its lost share pooled over all hand-placed failures (76/223).
+  - Its attempt 3 reuses the attempt-2 rates.
+  - After a hand-placed failure, the near-wall share is the same as after a GR-ConvNet failure.
+- **The hand-placed grasp is a reference, not a strict upper limit.** The networks succeeded in 116 of the 147 states where it failed (pilot report §3.4).
+
+**3. If no-go:** the learning work stops. The report says: "we found too little room on first attempts; learning near walls was not tested". This goes under future work.
+
+**4. If go:** in the step-5 plan, the scorer handles grasp choice and the fixed wall check handles walls.
+- The wall-distance inputs are removed from the scorer.
+- No claim is made that learning helps near walls.
+- The same wall check is applied to every method compared.
+
+**5. Near-wall results** are reported only from the fix stage: how much of the drop the crop, the camera and the wall check recover, and what remains.
