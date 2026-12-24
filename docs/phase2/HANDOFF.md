@@ -4,6 +4,97 @@ This file only reports. It contains no instructions: instructions come only from
 
 ---
 
+## 2026-12-24 20:55 IST. Status: waiting for decision (steps 1–4 finished; step 3 is a go by the rule, by one run)
+
+**Latest commit before this entry:** `4ebf147` (this entry is committed on top of it).
+
+**Finished:** every authorised stage. No trial is running and none will start without the owner.
+- **Step-3 first runs:** 2,000 trials (`results/q8-crop-wall/cand_trials.jsonl`).
+- **Confirmation:** 488 trials (`confirm_trials.jsonl`). In 78 of 100 scenes the picker chose the top-ranked grasp, so one run counted for both.
+- **Checks:**
+  - 0 error rows.
+  - Candidates rebuilt identically in all 100 scenes.
+  - The picker's choices and the shared perturbations were re-checked independently from the raw rows. The gap matches.
+- **Trials against the limits:**
+  - steps 2–3: 3,588 grasp trials + 305 state replays, against 4,000
+  - fix (e): 656 + 304, against 1,000
+  - confirmation: 488, against 800
+- **Full report:** `docs/phase2/crop_wall_result.md`. All numbers: `results/q8-crop-wall/analysis.json`. Log: `analysis_final.log` (local; logs are not committed).
+
+**Step 3: room for a better grasp choice on first attempts** (setup e, 100 scenes, scored on the 4 new runs only; 95% intervals over objects, then scenes):
+
+| | Success per run |
+|---|---|
+| Top-ranked grasp (baseline) | 0.778 [0.682, 0.868] |
+| Picker's choice | 0.880 [0.804, 0.944] |
+| **Gap** | **+0.103 [+0.042, +0.174]** |
+
+- **Random-choice reference** (mean of all candidates' first runs): 0.622 [0.554, 0.688].
+- **The old "any of 10" number, given only as a luck example:** 0.94. If all candidates were equally good, luck alone would give 0.905. It is not room for learning.
+- **The picker is not perfect:** with 2 runs per candidate it sometimes chooses wrongly, so the true room could be larger. This is not used to change the decision.
+- **Per object:** in `analysis.json` (`step3.per_object`).
+  - 15 of 48 objects have a positive gap and 2 a negative one (EGAD E6 and F3, −0.125 each). 31 show no gap.
+  - In the 22 scenes where the picker chose another grasp, it did better in 16, worse in 2 and tied in 4.
+
+**Step 4: GO by the owner's rule** (gap ≥ 10 points and lower 95% bound > 0): gap +10.25 points, lower bound +4.2.
+
+**Heads-up: the go is fragile on the 10-point part.** These checks are post hoc, added after the result was seen, and do not change the decision.
+1. **It passed by one run.** The picker won 41 more of the 400 new runs than the baseline; 10 points needed 40.
+2. **Leaving out one object:** removing any one of 12 objects would put the gap below 10 points. The lowest is 8.7 without EGAD G0; the highest is 10.7.
+   - **Object-weighted gap:** 10.4 points.
+3. **The lower-bound part is clear** (+4.2). So there is room for a better choice among GR-ConvNet's own candidates, but whether it is above or below 10 points can't be told.
+4. **The luck effect is visible.** The picker's choices succeeded 0.96 in the first runs that chose them, and 0.88 in the new runs.
+5. **The picker is a reference, not a method:** it used 2 physics runs per candidate. Step 3 does not show that a scorer working from images can capture the room.
+6. **Scope: first attempts only.** Objects start at least 70 mm from every wall. Learning near walls was not tested, and no claim about walls is made.
+
+**In items per shift** (post hoc, not part of the rule; setup e on retries; pilot durations and power; no compute time from this run):
+
+| First attempt | Light | Industrial | Abandoned (cap 16.0%) |
+|---|---|---|---|
+| Top-ranked (e) | 632 | 862 | 12.8% |
+| Picker's choice | 697 | 945 | 5.9% |
+| **Gain** | **+10.3% [+4.2, +18.3]** | **+9.5% [+3.7, +17.3]** | |
+
+- **Compared with the hand-placed grasp:** the gain is close to the hand-placed grasp's on the first attempt, +11.5% / +10.4% against e.
+- **The hand-placed grasp on the same 100 scenes:** 0.89, one try each.
+
+**Step 5: a draft only** (`docs/phase2/scorer_plan_draft.md`; nothing run, nothing frozen).
+- **What it is:** a small CNN of about 30,000 parameters that re-ranks GR-ConvNet's 10 wall-feasible candidates.
+  - **Inputs:** 64 × 64 local depth patches plus the network's quality value.
+  - **Not given:** wall distance or any position.
+- **Fixed for every method:** setup e and the same wall check.
+- **Objects:** 4 object folds, so test objects are never seen in training.
+- **Seeds:** new, 2470–2475 for training and 2480–2483 or 2480–2489 for testing.
+- **Compared:** against e's top-ranked grasp and the hand-placed reference, in success and items per shift on both robots.
+- **Timing:** compute is charged from a separate clean timing run. Training time and run time are reported.
+- **Size:**
+  - **Option A:** ≤ 7,500 trials, about 5 h. Detects a gain of about 5 points.
+  - **Option B:** ≤ 10,100 trials, about 7 h. Detects about 3 points, which is about 3% items per shift.
+
+**Also done:**
+- **Dated crop and camera corrections, with the frozen numbers kept** and stated to apply to the pilot's setup (camera 0.40 m, GR-ConvNet's central crop, GG-CNN2's full image, no wall check). They are in `pilot_report.md` (header and §6), `wall_effect_result.md` and `thesis_outline.md` (rows marked †).
+- **Updated:** `STATUS.md`, and the plan's dated log (20:50 IST, post hoc additions).
+
+**Other heads-ups:**
+- **Every after-failure result in the pilot describes the pilot's perception setup.** That covers retries, switching, masks, hand-placed after failure, offloading's after-failure rates, q5 and q6.
+  - **C1 is not re-run.** One exploratory pointer only: against setup e, the hand-placed grasp adds nothing on retries (−1.1% / −1.0%). That points to less room for escalating after a failure, not more.
+- **GG-CNN2 was not re-run with fixes.**
+- **The wall check's fallback** was used in 5% of d and e trials in the fix stage.
+- **The near-wall experiment's premise is mostly gone under setup e:** the remaining near-wall drop is −0.082 [−0.224, +0.076]. Its pre-registration stays ON HOLD.
+
+**Decisions needed from the owner:**
+1. **Step 5:** run the scorer plan, change it, or stop here. The rule says go, but by one run.
+2. **If run:**
+   - option A or B
+   - the proposed pass rule: lower bound > 0, and ≥ 3% items per shift on both robots after compute, within the cap
+   - the seeds
+   - whether step 3's 2,000 first runs may be added as training data
+   - the laptop-to-robot timing factors (×5 light, ×1 industrial)
+3. **The near-wall experiment** (`wall_preregistration.md`): drop it, revise it under setup e, or keep it on hold.
+4. **Which experiment is the thesis's final experiment** (the scorer, a revised wall study, or none), and how RQ3, contribution 3 and chapter 7 of `thesis_outline.md` change.
+
+---
+
 ## 2026-12-24 19:20 IST. Status: running (step 2 finished; step 3 started with setup e)
 
 **Latest commit before this entry:** `2b291ff` (this entry is committed on top of it).
