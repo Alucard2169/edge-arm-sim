@@ -9,6 +9,17 @@
 - **Inputs:** the raw pilot rows (`results/q3-pilot/trials/*.jsonl`, clutter excluded), the frozen report's durations and failure mix (`results/q3-analysis-9f8628b/report.json`), and the object meshes. Frozen code and frozen outputs are unchanged.
 - **The 50 mm cut-off** was proposed after the data were seen. Every number here is exploratory.
 
+> **Correction, 2026-12-24 ~21:00 IST (post hoc; exploratory checks on pilot seeds, `crop_wall_result.md`).**
+>
+> **Most of this near-wall drop comes from the pilot's perception setup, not from the wall itself.**
+> - **The camera view:** the camera at 0.40 m never sees the walls, and GR-ConvNet sees only the central 224 × 224 crop.
+>   - In 129 of the 152 near-wall states, the object's centre is beyond that crop.
+>   - In 145, part of the object is outside the full image, which GG-CNN2 uses.
+> - **The fixes, on the same 152 states:** with a crop centred on the object, a wall check and the camera at 0.495 m, GR-ConvNet's near-wall success rises from 0.263 to 0.648 (+0.385 [+0.271, +0.496]).
+> - **What remains** can't be told from zero: near-wall minus away is −0.082 [−0.224, +0.076].
+>
+> **The numbers below are kept.** They describe the pilot's setup. Every remedy figure (push, switch, hand-placed, free relocation) uses that setup's rates. With the fixed setup, the hand-placed grasp on near-wall retries gains −0.7% items per shift, not +2.6% / +2.4%.
+
 ## 1. Does the finding hold? Yes.
 
 **Method**
@@ -105,6 +116,8 @@
 **Initial placements are never near a wall.** We reconstructed the spawn positions with `random.Random(seed)` and the spawn margin. The centre always starts at least **70.2 mm** from every wall (5th percentile 72.1 mm, median 85.1 mm, 470 scenes). Every near-wall state was produced by a failed grasp.
 
 **Verdict:** the finding holds. The drop after a failure is concentrated where the failure leaves the object within about 50–60 mm of a wall. Corners, tilt, failure type, the size of the move and initial scene difficulty do not explain it. Part of the gap in the original metric (about 7 of 32 points) comes from which objects end near walls.
+
+*Later check (2026-12-24, `crop_wall_result.md`): the pilot's crop and camera view, which were not among the explanations tested here, do account for most of it. See the correction at the top.*
 
 ## 2. Two quantities, reported separately
 

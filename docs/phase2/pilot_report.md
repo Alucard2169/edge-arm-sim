@@ -11,6 +11,32 @@
   - Where a post hoc number appears in sections 1 and 2, it is marked **post hoc**.
 - Step 4 has **not** been started.
 
+> **Correction, 2026-12-24 ~21:00 IST: crop and camera view (post hoc; exploratory checks on pilot seeds, `crop_wall_result.md`).**
+>
+> **Every frozen number in this report is kept. Each one applies to the pilot's perception setup:**
+> - camera 0.40 m above the bin; 40° field of view; 300 × 300 depth image; pixels outside the bin set to the floor depth
+> - GR-ConvNet (H, Hm, and O offloaded) sees only the central 224 × 224 crop, about ±106 mm at the floor
+> - GG-CNN2 (L, Lm) sees the full image, about ±142 mm at the floor and ±135 mm at an object top
+> - the walls (±150 mm) are never in view, and no grasp is checked for arm or gripper contact with a wall
+>
+> **What this changes in reading them:**
+> - **Objects near a wall are often partly or wholly out of view.**
+>   - Of the 152 post-failure states within 50 mm of a wall, 129 have the object's centre beyond GR-ConvNet's crop, and 145 have part of the object outside the full image.
+>   - On the same 152 states, a crop centred on the object, a wall check and a camera raised to 0.495 m together raise GR-ConvNet's success from 0.263 to 0.648 (+0.385 [+0.271, +0.496]).
+>   - On 152 states away from the walls, the gain is +0.138 [+0.014, +0.261].
+>   - After these fixes, the near-wall drop can't be told from zero: −0.082 [−0.224, +0.076].
+> - **Every after-failure rate in this report describes this setup,** not GR-ConvNet or GG-CNN2 in general. That includes:
+>   - repeats and retries (1.2, 3.5), switching and masking (3.5)
+>   - the hand-placed comparisons after failure (2.1, 3.1, 3.4)
+>   - the measured-rate gate versions (1.4, 3.3)
+>   - O's rates after failure (3.6–3.11)
+>   - the post hoc work built on these rates: `headroom_result.md`, the q5 rule predictions and `wall_effect_result.md`
+> - **GG-CNN2 was not re-run with fixes.**
+> - **First attempts are much less affected.**
+>   - Objects start at least 70 mm from every wall, and no initial centre lies beyond the crop. Part of the object reaches past the crop's edge in 18 of 480 scenes.
+>   - With the fixes, first-attempt success is 0.780 against 0.725: +0.055 [−0.051, +0.172], so the data can't tell.
+> - **The frozen C1 result is not re-run.** One exploratory pointer only: against the fixed setup, the hand-placed grasp no longer adds items per shift on retries (−1.1% light, −1.0% industrial). Fixing the setup therefore leaves less room for escalating after a failure, not more.
+
 Notation:
 - **Policies:**
   - H = GR-ConvNet; L = GG-CNN2; Hm20 and Lm20 = the same network with the failed grasp masked (20 mm; also 10 and 30 mm).
@@ -861,3 +887,7 @@ Repeat effect without E0:
 - **The object set under-represents hard shapes:** only 2 of EGAD's 7 hardest-to-grasp shapes are in it.
 - **The switching and hand-placed predictions** in 3.5 come from an estimator defined after the results were seen.
 - **What the simulation cannot show** (§10): PyBullet contact, rigid objects, synthetic depth noise, one gripper and one overhead camera. Absolute items per shift and energy rest on datasheet figures.
+- **The perception setup limits every after-failure result** *(added 2026-12-24, post hoc; see the correction at the top and `crop_wall_result.md`).*
+  - **The camera view:** the camera at 0.40 m never sees the walls, and GR-ConvNet sees only the central 224 × 224 crop.
+  - **The effect:** objects that end near a wall are often partly out of view.
+  - **What fixing it does:** fixing the crop and the camera view, and adding a wall check, removes most of the near-wall drop for GR-ConvNet.

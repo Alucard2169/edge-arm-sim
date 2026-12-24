@@ -149,3 +149,14 @@ The gap version (near minus away) is kept as a secondary table.
 **6. Unchanged:** the rule for choosing the step-3 setup. It already uses near-wall and away success separately.
 
 **Code:** `scripts/q8b_crop_wall_analysis.py`. It runs automatically after the fix and first-attempt stages.
+
+**2026-12-24 ~20:50 IST: post hoc additions after the step-3 result was seen. Analysis only; no trials; the decision is unchanged.**
+- **Robustness of the go** (`step3_robustness_post_hoc` in `analysis.json`):
+  - net runs won by the picker
+  - leave-one-object-out gap
+  - object-weighted gap
+  - first runs against new runs
+- **Items per shift, picker against top-ranked on the first attempt** (`step3_items_post_hoc`): setup e on retries, same model as above.
+- **The hand-placed grasp's first-attempt success** on the 100 step-3 scenes: 0.89, one try each.
+- **Results:** `crop_wall_result.md`. Step-5 draft: `scorer_plan_draft.md`.
+

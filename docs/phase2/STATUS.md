@@ -1,6 +1,16 @@
 # Phase 2: status
 
-Updated 2026-12-24, after the near-wall analysis. **Work has stopped for the owner's approval of the final experiment. No trial has been run since the pilot.**
+Updated 2026-12-24 ~21:00 IST. **Work has stopped for the owner's decision.** The latest report is `HANDOFF.md`, newest entry first.
+
+**Since the entry below** (exploratory, pilot seeds only):
+- **Wall experiment on hold.** The owner put the near-wall final experiment (`wall_preregistration.md`) on hold, after finding the pilot's crop and camera limits.
+- **Checks run.** The crop, camera and wall checks were run: 5,341 rows, within the authorised limits. Results are in `crop_wall_result.md`; plan and dated changes in `crop_wall_checks_plan.md`.
+- **The fixes.** A crop centred on the object, a wall check and a camera at 0.495 m remove most of the near-wall drop for GR-ConvNet. The remainder can't be told from zero.
+- **Step 3: go by the owner's rule, by one run.** On first attempts, a better choice among GR-ConvNet's candidates gains +10.3 points [+4.2, +17.4]. The 10-point threshold needed 40 net runs of 400; the picker won 41.
+- **Step 5.** A scorer plan is drafted (`scorer_plan_draft.md`). It is not run.
+- **Corrections, dated, with the frozen numbers kept:** `pilot_report.md` (crop and camera view), `wall_effect_result.md` and `thesis_outline.md`.
+
+*Earlier status (kept as a record):* updated 2026-12-24 after the near-wall analysis. Work had stopped for the owner's approval of the final experiment, and no trial had been run since the pilot.
 
 **Pilot and frozen analysis (unchanged)**
 - **Trials:** finished. The last trial ended at 12:42:26 IST; there were 0 scene errors, and the 8 error rows are counted as lost.

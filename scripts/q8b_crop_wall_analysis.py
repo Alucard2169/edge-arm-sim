@@ -173,6 +173,51 @@ def shift_room(first_units, post_units, best, t_f, mv_f, B=1000, seed=11):
     return out
 
 
+def step3_items(conf_units, post_units, t_f, mv_f, B=1000, seed=17):
+    """POST HOC: added 2026-12-24 ~20:50 IST, after the step-3 result was seen; NOT part of the go/no-go rule.
+    Items per shift with setup e on retries and, on the first attempt, either the top-ranked grasp (baseline) or the
+    picker's choice, scored on the 4 new runs per scene. Same model and assumptions as shift_room. Intervals: objects
+    resampled, then scenes and states within objects."""
+    def metrics(cu, pu):
+        RN = rate([o for u in pu if u["near"] for o in u.get("e", [])])
+        RA = rate([o for u in pu if not u["near"] for o in u.get("e", [])])
+        res = {}
+        for rn, rob in ROBOTS.items():
+            b, abb = items_per_shift(rate([o for u in cu for o in u["baseline"]]), RN, RA, rob, S_PILOT, t_f, mv_f)
+            p, abp = items_per_shift(rate([o for u in cu for o in u["picker"]]), RN, RA, rob, S_PILOT, t_f, mv_f)
+            res[rn] = {"baseline (top-ranked) items": b, "baseline abandoned": abb,
+                       "picker items": p, "picker abandoned": abp, "picker gain vs baseline": p / b - 1}
+        return res
+    est = metrics(conf_units, post_units)
+    objs = sorted({u["object"] for u in conf_units})
+    byc, byp = defaultdict(list), defaultdict(list)
+    for u in conf_units:
+        byc[u["object"]].append(u)
+    for u in post_units:
+        byp[u["object"]].append(u)
+    rng = np.random.default_rng(seed)
+    draws = []
+    for _ in range(B):
+        cu, pu = [], []
+        for i in rng.integers(len(objs), size=len(objs)):
+            o = objs[i]
+            cu += [byc[o][j] for j in rng.integers(len(byc[o]), size=len(byc[o]))]
+            if byp[o]:
+                pu += [byp[o][j] for j in rng.integers(len(byp[o]), size=len(byp[o]))]
+        try:
+            draws.append(metrics(cu, pu))
+        except (TypeError, ZeroDivisionError):
+            continue
+    out = {rn: {k: {"est": v, "ci95": [float(np.percentile([d[rn][k] for d in draws], 2.5)),
+                                       float(np.percentile([d[rn][k] for d in draws], 97.5))]}
+                for k, v in est[rn].items()} for rn in est}
+    out["n_boot"] = len(draws)
+    out["note"] = ("POST HOC, added after the step-3 result was seen; not part of the go/no-go rule. Retries: setup e on the "
+                   "152 near + 152 away states; near-wall share 0.401; pilot durations and power; no compute time from this run; "
+                   "the picker's choice is a reference for a better grasp choice, not a method (it needs 2 physics runs per candidate).")
+    return out
+
+
 def load(path):
     return [json.loads(ln) for ln in open(path)] if os.path.exists(path) else []
 
@@ -397,6 +442,42 @@ def main():
         st["caveat"] = ("the picker is not perfect: with 2 first runs per candidate it sometimes chooses wrongly, so the true room "
                         "could be larger; not used to overturn a no-go")
         out["step3"] = st
+        # POST HOC (added 2026-12-24 ~20:50 IST after the result was seen; not part of the rule): how fragile the
+        # >= 10-point part is, where the gap comes from, and items per shift.
+        rob = {}
+        diff = [u for u in units if not u["same"]]
+        rob["net_runs_won_by_picker_of_400"] = round(sum(u["picker"] - u["baseline"] for u in units) * 4)
+        rob["runs_needed_for_10_points"] = 40
+        rob["differing_scenes"] = {"n": len(diff), "picker_better": sum(u["picker"] > u["baseline"] for u in diff),
+                                   "picker_worse": sum(u["picker"] < u["baseline"] for u in diff),
+                                   "tie": sum(u["picker"] == u["baseline"] for u in diff)}
+        loo = {}
+        for o in per_obj:
+            rest = [u["picker"] - u["baseline"] for u in units if u["object"] != o]
+            loo[o] = float(np.mean(rest))
+        lo_o, hi_o = min(loo, key=loo.get), max(loo, key=loo.get)
+        rob["leave_one_object_out_gap"] = {"min": [lo_o, loo[lo_o]], "max": [hi_o, loo[hi_o]],
+                                           "objects_whose_removal_drops_gap_below_10": sorted(o for o, v in loo.items() if v < 0.10)}
+        rob["object_weighted_gap"] = float(np.mean([np.mean([u["picker"] - u["baseline"] for u in v]) for v in per_obj.values()]))
+        fr1 = defaultdict(lambda: defaultdict(int))
+        for r in cand:
+            fr1[(r["object"], r["ps"])][r["cand"]] += r["outcome"] == "success"
+        pk = {k: meta[k]["pick"] for k in meta}
+        rob["first_runs_vs_new_runs"] = {
+            "picker_choice_first_runs": float(np.mean([fr1[k][pk[k]] / 2 for k in pk])),
+            "picker_choice_new_runs": st["picker"]["est"],
+            "top_ranked_first_runs": float(np.mean([fr1[k][0] / 2 for k in pk])),
+            "top_ranked_new_runs": st["baseline"]["est"],
+            "reading": "the drop from first to new runs for the picker's choice is the luck effect of choosing on 2 runs"}
+        out["step3_robustness_post_hoc"] = rob
+        cu = defaultdict(lambda: {"baseline": [], "picker": []})
+        for r in conf:
+            cu[(r["object"], r["ps"])][r["role"]].append(r["outcome"])
+        conf_units = []
+        for k, d in cu.items():
+            conf_units.append({"object": k[0], "baseline": d["baseline"],
+                               "picker": d["baseline"] if meta[k]["same_grasp"] else d["picker"]})
+        out["step3_items_post_hoc"] = step3_items(conf_units, post_units, t_f, mv_f)
     json.dump(out, open(os.path.join(a.out, "analysis.json"), "w"), indent=1, default=lambda x: x.item() if hasattr(x, "item") else str(x))
     show = {k: out[k] for k in ("errors", "best_setup", "first_attempts") if k in out}
     show["determinism"] = {k: out["determinism_check_a"][k] for k in ("n", "same_outcome")}
