@@ -63,7 +63,7 @@ The owner's request (2026-12-24, after the near-wall pre-registration was put on
    - **The old "any of 10" number:** reported only as an example of the luck effect, never as room for learning.
 6. **The picker is not perfect.** With 2 runs per candidate it sometimes chooses wrongly, so the true room for learning could be larger. That is not used to overturn a no-go.
 
-**2026-12-24 18:03 IST: clarification of step 3 (owner), recorded before any step-3 result.**
+**2026-12-24 17:59 IST: clarification of step 3 (owner), recorded before any step-3 result.**
 - **What had been seen:** no step-3 result; the step-3 stage had not started. Stage fix was at about 700 rows.
 - **Unchanged:** the test and the go/no-go rule. No near-wall trials are added.
 
