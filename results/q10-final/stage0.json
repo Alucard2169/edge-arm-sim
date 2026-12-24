@@ -1,0 +1,38 @@
+{
+ "note": "stage 0: development seeds only, excluded from every result",
+ "reproduction": {
+  "a_vs_pilot_H": {
+   "n": 20,
+   "ok": 20
+  },
+  "L_code_vs_pilot_L": {
+   "n": 20,
+   "ok": 20
+  },
+  "jpeg20_roundtrip_deterministic": {
+   "n": 20,
+   "ok": 20
+  }
+ },
+ "determinism": {
+  "attempt_rows_run1": 46,
+  "attempt_rows_run2": 46,
+  "identical": 46,
+  "errors": 0
+ },
+ "raised_camera_clear": {
+  "n": 10,
+  "ok": 10
+ },
+ "seconds_per_scene_4_arms": {
+  "mean": 12.719806325435638,
+  "max": 20.570716857910156,
+  "n": 20
+ },
+ "projection": {
+  "main_h": 7.631883795261383,
+  "stage0_h": 0.07537065638436212,
+  "total_h": 8.507254451645746
+ },
+ "pass": true
+}
