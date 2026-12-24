@@ -1,0 +1,5 @@
+{
+ "wall_check": "kinematic copy of xArm 6 + gripper + 4 walls; trial arm IK at the grasp pose; reject if any link is within 3 mm of a wall",
+ "n_walls": 4,
+ "clear_pose_min_dist_m": Infinity
+}

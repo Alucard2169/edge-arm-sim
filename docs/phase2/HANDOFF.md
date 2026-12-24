@@ -4,6 +4,124 @@ This file only reports. It contains no instructions: instructions come only from
 
 ---
 
+## 2026-12-24 19:20 IST. Status: running (step 2 finished; step 3 started with setup e)
+
+**Latest commit before this entry:** `2b291ff` (this entry is committed on top of it).
+
+**Finished:**
+- **Setup e:** 760 rows (`fixe_trials.jsonl`).
+- **First attempts with d and e:** 400 trials (`first_trials.jsonl`).
+- **Crop and view geometry:** `crop_flaw.json`.
+- **Analysis:** `analysis.json` and `analysis_step2.log`.
+- **Checks:**
+  - 0 error rows and 0 replay mismatches.
+  - Determinism 20 of 20.
+  - The raised camera saw no robot body in the bin on any of the 304 states.
+- **Wall check without a feasible grasp:** 23 of 456 trials each for d and e (5%). The setup then fell back to the unrestricted best grasp, as specified.
+
+**Results** (exploratory; pilot seeds; 95% intervals from a two-stage bootstrap over objects, then states or scenes).
+
+**1. Paired change in success against the pilot setup (a), on the same 152 near-wall and 152 away states (main measure):**
+
+| Setup | Near-wall success | Near-wall change vs a | Away success | Away change vs a |
+|---|---|---|---|---|
+| a, pilot (central crop, camera 0.40 m) | 0.263 | — | 0.592 | — |
+| b, crop centred on the object | 0.428 | **+0.164 [+0.053, +0.282]** | 0.592 | 0.000 [−0.119, +0.112]: can't tell |
+| c, central crop + wall check | 0.237 | −0.026 [−0.085, +0.032]: can't tell | 0.572 | −0.020 [−0.055, +0.000]: can't tell |
+| d, b + c | 0.520 | **+0.257 [+0.146, +0.377]** | 0.612 | +0.020 [−0.107, +0.136]: can't tell |
+| e, d + camera at 0.495 m | **0.648** | **+0.385 [+0.271, +0.496]** | **0.730** | **+0.138 [+0.014, +0.261]** |
+| hand-placed (reference; no camera) | 0.493 | — | 0.678 | — |
+
+**2. Split by changes in near-wall success:**
+
+| Part | Near-wall change | Away change |
+|---|---|---|
+| Crop, b − a | +0.164 [+0.053, +0.282] | 0.000 |
+| Crop, d − c | +0.283 [+0.177, +0.390] | +0.039 |
+| Wall check, c − a | −0.026 [−0.085, +0.032] | −0.020 |
+| Wall check, d − b | +0.092 [−0.003, +0.188] | +0.020 |
+| Camera, e − d | +0.128 [+0.013, +0.244] | **+0.118 [+0.007, +0.248]** |
+
+- **The parts overlap and cannot be separated cleanly.**
+  - The crop's gain is larger with the wall check (+0.283) than without it (+0.164).
+  - The wall check helps only with the centred crop (+0.092; its interval just touches 0) and not with the pilot's crop (−0.026).
+- **The camera's gain is not specific to walls.** It raises near-wall and away success by about the same amount.
+- **Share of a's near-wall drop (0.329) recovered**, by near-wall gain only:
+  - b: 50%
+  - c: −8%
+  - d: 78%
+  - e: 117%
+- **Gap left against a's away success (0.592):**
+  - d: +0.072 [−0.072, +0.221]
+  - e: −0.056 [−0.192, +0.083]
+  - hand-placed: +0.099 [−0.065, +0.272]
+- **Remainder after all fixes.** Under e, near-wall minus away is −0.082 [−0.224, +0.076]: what remains can't be told from zero. That remainder includes any wrist or gripper contact with the walls. The gap version of the split is in `analysis.json` as a secondary table.
+
+**3. First attempts (100 scenes, 2 noise repeats each):**
+
+| Setup | Success | Change vs a |
+|---|---|---|
+| a | 0.725 | — |
+| d | 0.765 | +0.040 [−0.054, +0.134] |
+| e | 0.780 | +0.055 [−0.051, +0.172] |
+
+No first-attempt loss from objects looking smaller under the raised camera can be detected. A gain can't be told from zero either.
+
+**4. Setup for step 3 (rule fixed in advance): e.** Expected successes per item over attempts 1 and 2:
+
+| Setup | Score |
+|---|---|
+| a | 0.849 |
+| d | 0.920 |
+| e | 0.967 |
+
+**5. Objects outside the picture** (camera 0.40 m; collision-mesh vertices projected; `crop_flaw.json`):
+- **Near-wall states (152):**
+  - 129 have the object's centre beyond the 224 crop's edge (±106 mm at the floor).
+  - **145 have part of the object outside the full 300 × 300 picture**; on average about 21% of the object's vertices fall outside.
+- **Away states (227):** 17 have part of the object outside the picture.
+- **This affects GG-CNN2 too.** In the pilot, its near-wall retry success was 0.31 per try, against 0.53 away. GR-ConvNet's was 0.23 for states whose centre is beyond the crop, against 0.40 for the 23 near-wall states inside it.
+- **Initial placements:** no centre is beyond the crop; the largest centre offset is 80 mm. In 18 of 480 scenes, part of the object reaches past the crop's edge.
+
+**6. Items per 8 h shift.** Same model as before, with the pilot's durations and power. No compute time from this run is used.
+- **Assumptions [A]:** attempt 3 reuses each setup's attempt-2 rates; the near-wall share is the pilot's 0.401.
+- **Pilot setup a:** 576 items (light robot) and 784 (industrial). Abandonment is 15.0%, so the cap is 16.0%.
+
+**What the fixes alone gain:**
+
+| Fix | Light | Industrial | Abandoned (cap 16.0%) |
+|---|---|---|---|
+| e on retries only | **+6.5% [+3.0, +11.6]** | **+6.0% [+2.8, +10.7]** | 10.7% |
+| d on retries only | +3.4% [+0.7, +7.1] | +3.1% [+0.6, +6.5] | 12.5% |
+| e everywhere | +9.5% [−3.6, +24.3] | +10.0% [−2.5, +24.1] | 14.0% |
+| d everywhere | +6.9% [−4.3, +18.0] | +7.0% [−3.6, +17.7] | 13.0% |
+
+All of these meet the cap.
+
+**Room for a better grasp** (hand-placed reference):
+
+| Hand-placed grasp used on | vs a, light | vs a, industrial | vs e, light | vs e, industrial |
+|---|---|---|---|---|
+| First attempt only | +19.8% [+6.5, +35.9] | +19.5% | **+11.5% [+2.7, +21.6]** | +10.4% [+2.2, +19.6] |
+| Retries only | +4.1% [+1.2, +8.1] | +3.8% | −1.1% [−2.9, +0.1] | −1.0% |
+| Near-wall retries only | +2.8% [+0.9, +5.3] | +2.5% | −0.7% [−1.6, −0.1] | −0.7% |
+| Every attempt | +21.2% [+8.2, +36.8] | +20.7% | +10.7% [+1.4, +20.9] | +9.7% [+1.2, +19.1] |
+
+- **Against setup e, the room is on the first attempt.** On retries, e already matches or beats the hand-placed grasp.
+
+**Heads-ups:**
+1. **The pilot results apply to its own setup.** Every pilot number for GR-ConvNet's retries and masks comes from the central-crop, 0.40 m setup. That includes the retry, switch and mask results, offloading's assumed retry rates, the q5 rule and the q6 wall curve. With setup e, the near-wall drop is gone within the noise. A dated correction to the pilot report will be written at the end, keeping the frozen numbers.
+2. **The camera fix is not specific to walls**, and its first-attempt effect can't be told from zero. It was chosen for step 3 by the rule fixed in advance.
+3. **The wall check found no feasible grasp in 5% of d and e trials**, so those trials used the fallback grasp.
+
+**Running now:**
+- the step-3 candidate test with setup e: 2,000 trials, about 1.5–2 h
+- then the confirmation: up to 800 trials
+
+**Decisions needed now:** none. The next decision is step 3's go or no-go.
+
+---
+
 ## 2026-12-24 18:35 IST. Status: running (fix stage finished)
 
 **Latest commit before this entry:** `c3bb81a` (this entry is committed on top of it).

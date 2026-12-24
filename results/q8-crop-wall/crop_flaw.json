@@ -1,0 +1,196 @@
+{
+ "note": "EXPLORATORY; pilot rows; no trial",
+ "geometry": {
+  "camera_height_m": 0.4,
+  "focal_px": 412.12161291819336,
+  "crop_px": [
+   38,
+   261
+  ],
+  "crop_half_width_mm_at_floor": 105.98813221831813,
+  "crop_half_width_mm_at_surface_z_0.03": 100.5528433866095,
+  "crop_half_width_mm_at_surface_z_0.06": 92.39991013904657,
+  "frame_half_width_mm_at_floor": 141.9483913638189,
+  "bin_inner_half_width_mm": 150.0,
+  "code": [
+   "scripts/q3_pilot_tree.py: network_grasp_masked: crop = CROP_OFFSET if model == 'grconvnet'; mode = 'crop'",
+   "sim/grasp_perception.py: network_input(..., 'crop') = normalise(depth[38:262, 38:262]); predict(crop_offset=38) maps the argmax back with + 38",
+   "CAMERA_HEIGHT = 0.40"
+  ]
+ },
+ "grasp_extent": {
+  "H": {
+   "n": 5246,
+   "max_mm": 106.11167096581941,
+   "p99_mm": 102.4417773219914,
+   "row_range": [
+    38.0,
+    261.0
+   ],
+   "col_range": [
+    38.0,
+    261.0
+   ],
+   "at_crop_edge": 445
+  },
+  "Hm20": {
+   "n": 3326,
+   "max_mm": 106.61221370437546,
+   "p99_mm": 102.90419211013047,
+   "row_range": [
+    38.0,
+    261.0
+   ],
+   "col_range": [
+    38.0,
+    261.0
+   ],
+   "at_crop_edge": 455
+  },
+  "Hm10": {
+   "n": 758,
+   "max_mm": 103.40148797635007,
+   "p99_mm": 102.35298434022278,
+   "row_range": [
+    38.0,
+    261.0
+   ],
+   "col_range": [
+    38.0,
+    260.0
+   ],
+   "at_crop_edge": 69
+  },
+  "Hm30": {
+   "n": 758,
+   "max_mm": 105.29861907683191,
+   "p99_mm": 102.90392177663827,
+   "row_range": [
+    38.0,
+    261.0
+   ],
+   "col_range": [
+    38.0,
+    260.0
+   ],
+   "at_crop_edge": 68
+  },
+  "O": {
+   "n": 1920,
+   "max_mm": 102.65916269097795,
+   "p99_mm": 84.1566360835747,
+   "row_range": [
+    63.0,
+    242.0
+   ],
+   "col_range": [
+    38.0,
+    254.0
+   ],
+   "at_crop_edge": 1
+  },
+  "L": {
+   "n": 5246,
+   "max_mm": 123.91527731899576,
+   "p99_mm": 118.27978805131319,
+   "row_range": [
+    7.0,
+    280.0
+   ],
+   "col_range": [
+    6.0,
+    290.0
+   ],
+   "at_crop_edge": 804
+  },
+  "Lm20": {
+   "n": 3326,
+   "max_mm": 125.50106743317002,
+   "p99_mm": 119.57108284193244,
+   "row_range": [
+    7.0,
+    281.0
+   ],
+   "col_range": [
+    6.0,
+    290.0
+   ],
+   "at_crop_edge": 784
+  },
+  "oracle": {
+   "n": 851,
+   "max_mm": 121.27425171681705,
+   "p99_mm": 118.40030257977818
+  }
+ },
+ "states": {
+  "near": {
+   "states": 152,
+   "H_attempts": 608,
+   "H_success": 0.2532894736842105,
+   "L_attempts": 608,
+   "L_success": 0.30756578947368424,
+   "H_grasp_at_crop_edge": 0.2236842105263158
+  },
+  "away": {
+   "states": 227,
+   "H_attempts": 908,
+   "H_success": 0.6123348017621145,
+   "L_attempts": 908,
+   "L_success": 0.526431718061674,
+   "H_grasp_at_crop_edge": 0.004405286343612335
+  },
+  "near_centre_beyond_crop_edge_at_floor": 129,
+  "near_object_entirely_outside_crop": 0,
+  "away_centre_beyond_crop_edge_at_floor": 0,
+  "near_part_outside_300_frame": 145,
+  "near_part_outside_224_crop": 152,
+  "away_part_outside_300_frame": 17,
+  "away_part_outside_224_crop": 108,
+  "near_mean_share_vertices_outside_frame": 0.207298979986166,
+  "near_mean_share_vertices_outside_frame_if_any": 0.2173065169510154,
+  "near_outside_frame_by_first": {
+   "H": 71,
+   "L": 74
+  },
+  "near_part_outside_frame_rates": {
+   "states": 145,
+   "H_attempts": 580,
+   "H_success": 0.2517241379310345,
+   "L_attempts": 580,
+   "L_success": 0.30689655172413793,
+   "H_grasp_at_crop_edge": 0.23448275862068965
+  },
+  "near_whole_in_frame_rates": {
+   "states": 7,
+   "H_attempts": 28,
+   "H_success": 0.2857142857142857,
+   "L_attempts": 28,
+   "L_success": 0.32142857142857145,
+   "H_grasp_at_crop_edge": 0.0
+  },
+  "near_beyond": {
+   "states": 129,
+   "H_attempts": 516,
+   "H_success": 0.22674418604651161,
+   "L_attempts": 516,
+   "L_success": 0.25,
+   "H_grasp_at_crop_edge": 0.26356589147286824
+  },
+  "near_inside": {
+   "states": 23,
+   "H_attempts": 92,
+   "H_success": 0.40217391304347827,
+   "L_attempts": 92,
+   "L_success": 0.6304347826086957,
+   "H_grasp_at_crop_edge": 0.0
+  }
+ },
+ "initial": {
+  "scenes": 480,
+  "centre_cheb_max_mm": 79.78601593444473,
+  "centre_beyond_crop": 0,
+  "object_reaches_past_crop_edge": 18,
+  "note": "spawn xy reconstructed before the drop settles"
+ }
+}
