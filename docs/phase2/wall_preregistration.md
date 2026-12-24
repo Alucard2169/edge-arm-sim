@@ -1,6 +1,14 @@
 # Pre-registration (draft for approval), final experiment: objects near the bin wall after a failed grasp
 
-**Status:** DRAFT, 2026-12-24. No trial has been run for it.
+**Status: ON HOLD** (owner, 2026-12-24, after the draft). It must not be run.
+- **Why:** the owner found that the pilot's GR-ConvNet sees only the central 224 × 224 crop, and that the camera does not see the bin walls.
+- **Checks first:** exploratory checks on pilot seeds come first (`crop_wall_result.md`).
+- **Before any use, these must be revised:**
+  - the predictions in §1, which use pilot rates from that setup
+  - the setup in §2
+  - the options in §4
+
+*Original status line:* DRAFT, 2026-12-24. No trial has been run for it.
 - **Freezing:** on approval, the push primitive (after stage 0, §5), the trial script and the analysis script are committed and their hash recorded here, **before any trial on the new seeds**.
 - **Final experiment:** this is the thesis's last experiment (owner, 2026-12-24). After it:
   - every result is frozen
