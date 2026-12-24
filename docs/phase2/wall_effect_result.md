@@ -268,7 +268,7 @@ The queries are in `search_log.md` ("2026-12-24: near-wall grasping, pushing, re
   - Töper et al.: *Picking Bins Empty*, IROS 2026 (accepted; arXiv:2608.28175).
   - Corner-Grasp, arXiv:2504.01861 (preprint), where suction or a multi-mode gripper is the remedy.
 - **Pushing objects away from walls and corners** to make them graspable is an established idea.
-  - Danielczuk et al.: *Linear push policies to increase grasp access for robot bin picking*, IEEE CASE 2018. Peer-reviewed, foundational, pre-2021. It reports more than 15% higher grasp success on scenes Dex-Net could not grasp, and +24% grasp quality on a physical YuMi.
+  - Danielczuk et al.: *Linear push policies to increase grasp access for robot bin picking*, IEEE CASE 2018. Peer-reviewed, foundational, pre-2021. It reports more than 15% higher grasp success on scenes Dex-Net could not grasp, and +24% grasp quality on a physical YuMi. *(Corrected 2026-12-24 after a full-text read: this is an absolute gain of 0.24 in grasp-confidence units, not a 24% rise in grasp success.)*
   - Push–grasp synergies in clutter: Zeng et al., IROS 2018.
   - Patents describe sweeping or pinching items away from bin walls (USPTO 12115677).
 - **Using the wall instead:** pushing an object *against* a wall to expose a grasp. Zhou & Held, CoRL 2022 (PMLR 205), 78% success.

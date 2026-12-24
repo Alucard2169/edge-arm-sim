@@ -183,7 +183,7 @@ Web search, "standard" mode, in this order (11 queries):
 - **Danielczuk, Mahler, Correa, Goldberg,** *Linear push policies to increase grasp access for robot bin picking*, IEEE CASE 2018. Peer-reviewed, foundational, before 2021.
   - Push policies that account for bin walls and corners.
   - Pushing raised the chance of a successful grasp by more than 15% on scenes Dex-Net could not grasp.
-  - On a physical ABB YuMi, the best policy raised grasp quality by 24%.
+  - On a physical ABB YuMi, the best policy raised grasp quality by 24%. *(Corrected 2026-12-24 after a full-text read: this is an absolute gain of 0.24 in grasp-confidence units, not a 24% rise in grasp success.)*
 - **Zeng et al.,** *Learning synergies between pushing and grasping*, IROS 2018 (before 2021): push–grasp in clutter.
 - **Zhou & Held,** *Learning to grasp the ungraspable with emergent extrinsic dexterity*, CoRL 2022 (PMLR 205, 2023). Pushes the object *against* a wall to expose a grasp; 78% success.
 - **ExDex,** arXiv:2503.23120 (preprint): a dexterous hand pushes objects to walls before grasping.
