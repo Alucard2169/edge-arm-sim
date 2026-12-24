@@ -1,6 +1,16 @@
 # Phase 2: status
 
-Updated 2026-12-24 ~21:00 IST. **Work has stopped for the owner's decision.** The latest report is `HANDOFF.md`, newest entry first.
+Updated 2026-12-24 ~22:00 IST. **Work has stopped for the owner's approval of the final experiment.** The latest report is `HANDOFF.md`, newest entry first. No trial has been run since the step-3 confirmation.
+
+**Latest** (owner's instructions, 2026-12-24 ~21:00 and ~21:15 IST):
+- **Offline scorer screen (development; no trials):** no-go. The mean gain was −2.1 points over 5 splits, against the needed +3 (`scorer_offline_check.md`). A small screen did not show enough gain to justify a full test, and learning is listed under future work.
+- **Final experiment drafted:** `final_preregistration.md`, not approved and not run.
+  - **Arms:** a, e, O and L on complete items, 45 fresh placements per object, about 12.6 h.
+  - **Main tests:** e vs a, and O vs the best on-robot arm, on both robots.
+  - **Power:** see §6 of the draft.
+- **The near-wall study is dropped permanently.** The final experiment is the one above; afterwards every result is frozen.
+
+*Entry of ~21:00 IST, kept as a record:*
 
 **Since the entry below** (exploratory, pilot seeds only):
 - **Wall experiment on hold.** The owner put the near-wall final experiment (`wall_preregistration.md`) on hold, after finding the pilot's crop and camera limits.

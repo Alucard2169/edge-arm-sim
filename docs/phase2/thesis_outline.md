@@ -2,16 +2,17 @@
 
 **Title (fixed):** Rule-Based Adaptive Offloading for Energy- and Network-Aware Robotic Arm Manipulation at the Edge
 
-**Scope (owner, 2026-12-24):**
-- The near-wall study (`wall_preregistration.md`) is the **final experiment**.
-- After it, every result is frozen and no new direction is proposed. Other ideas are listed under future work below.
-- Studies A (shared failures) and B (confirming the rule) are **dropped**.
+**Scope (owner, 2026-12-24, ~21:00 IST; replaces the earlier scope):**
+- **The final experiment** is the one in `final_preregistration.md` (draft for approval): complete items on fresh seeds.
+  - It compares the pilot setup and the fixed setup, offloading, and GG-CNN2.
+  - A scorer arm is included only if the offline screen is a go.
+- **After it,** every result is frozen and no new direction is proposed. Other ideas are listed under future work below.
+- **Dropped:**
+  - the near-wall study (`wall_preregistration.md`), **permanently**
+  - studies A (shared failures) and B (confirming the rule)
+- **Proposed for approval with the final experiment:** RQ3, contribution 3 and chapter 7 below, and the rows marked †.
 
-**Update, 2026-12-24 ~21:00 IST (for the owner's decision; nothing below is changed until then):**
-- **The near-wall experiment is ON HOLD** (owner). The exploratory checks on pilot seeds (`crop_wall_result.md`) found that most of the near-wall drop comes from the pilot's crop and camera view.
-- **Step 3 was a go by the owner's rule,** but only just: there is room for a better grasp choice on first attempts.
-- **A step-5 scorer plan** is drafted (`scorer_plan_draft.md`), not run.
-- **Waiting on the owner:** RQ3, contribution 3, chapter 7 and the rows marked † below.
+*Earlier scope, kept as a record:* the near-wall study was to be the final experiment. It was put on hold, and then dropped, after the crop, camera and wall checks (`crop_wall_result.md`).
 
 **Problem.** A mobile manipulator can run grasp perception on its own computer or offload it to an edge server.
 - **The tempting design:** after a failed grasp, escalate to a stronger model, perhaps at the edge.
@@ -23,7 +24,7 @@
 |---|---|
 | RQ1 (C1, pre-registered; negative) | Does escalating to an edge model after a failure add at least 3% items per shift over the best on-robot policy? |
 | RQ2 (pilot data; exploratory) | When does offloading pay for a battery-limited robot, and can a simple energy- and network-aware rule capture it within the abandonment limit? |
-| RQ3 (final experiment; pre-registered) | After a failure, how much does ending near a bin wall lower success? Is that caused by the wall or by the failure? Which remedy pays in items per shift: retry, switch model, a stronger model, or a push executed in physics? |
+| RQ3 (final experiment; **proposed**, to be pre-registered) | With the perception setup fixed (crop centred on the object, raised camera, wall check), how many more items per shift does the robot deliver than with the pilot's setup? Does offloading then beat the best on-robot method? How does the rule-based offloading policy change with the new rates? |
 
 **Contributions**
 1. **A pre-registered negative result on escalation after failure** (RQ1).
@@ -31,10 +32,14 @@
    - The gain comes from not keeping an add-on GPU awake, and only while the battery ends the shift.
    - The headroom over the best fixed rule is small wherever the link is up at least 50% of the time.
    - A simple rule (θ = 0.75) is predicted to capture the gain within the abandonment limit.
-3. **The near-wall effect after a failed grasp and its remedies** (RQ3).
-   - The size of the effect and its cause, the wall or the failure.
-   - The share of failures that end near a wall, reported separately and tied to bin size.
-   - Items per shift for retry, switch, a stronger-model stand-in, a push with its time and energy charged, and free relocation, on two robots with the abandonment limit.
+3. **What limits recovery after a failure, and what fixing it is worth** (RQ3; **proposed**).
+   - **Exploratory, pilot seeds:** the pilot's after-failure drop near walls came mostly from its perception setup (the crop and the camera view), not from the wall itself (`crop_wall_result.md`).
+   - **Final experiment, fresh seeds:**
+     - items per shift on complete items, for the fixed setup against the pilot setup
+     - offloading against the best on-robot method
+     - the rule recomputed with the new rates
+     - on two robots, with perception time and energy charged and the abandonment limit
+   - *Earlier version, kept as a record:* the near-wall effect after a failed grasp and its remedies (push, switch, stronger-model stand-in, free relocation).
 4. **From Phase 1:**
    - an a-priori fluid bound that predicts the value of battery-aware placement (F8)
    - a training-free deployment rule (F11)
@@ -54,7 +59,7 @@
 4. Phase 1: energy- and network-aware placement (F1–F12)
 5. Escalation after failure: the pre-registered C1 pilot (negative)
 6. When offloading pays: energy accounting, headroom, the simple rule (exploratory)
-7. **After a failure near a wall: cause and remedies (final experiment)**
+7. **Fixing perception, and offloading on complete items (final experiment; proposed).** The near-wall finding and the crop, camera and wall checks come first, as exploratory background.
 8. **Discussion:**
    - simulation-only limits
    - one 30 × 30 cm bin, with objects that never start near a wall
@@ -96,6 +101,8 @@
 3. Other bins and clutter. Measure the near-wall share and the push's value in larger bins (for example 60 × 40 cm, where §5 of `wall_effect_result.md` only estimates the share) and with several objects per bin.
 4. Objects that start near walls in normal operation, and corner-specific handling.
 5. Other grippers near walls (suction, multi-mode), and learned push policies in place of the scripted push.
-6. A stronger grasp model that could run at the edge, if one meets the decision note's criteria. The hand-placed stand-in suggests about +5% items per shift.
+6. A stronger grasp model that could run at the edge, if one meets the decision note's criteria. The hand-placed stand-in suggests about +5% items per shift under the pilot setup, but nothing on retries under the fixed setup (−1.1% / −1.0%, `crop_wall_result.md`).
 7. Real-robot validation: Jetson power measured on hardware, a real Wi-Fi link, and in-shift recharging.
 8. Fleets sharing one edge server and one link.
+9. The dropped near-wall study: a push executed in physics, relocation and their value after a failure near a wall, under a perception setup that sees the walls.
+10. A learned grasp scorer that re-ranks the network's candidates. A small screen did not show enough gain to justify a full test (`scorer_offline_check.md`). Step 3 found room on first attempts (+10.3 points [+4.2, +17.4] with a physics-run picker). Learning near walls was not tested.

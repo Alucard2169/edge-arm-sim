@@ -1,4 +1,4 @@
-"""PLANNING ONLY (owner, 2026-12-24): power and run time for the draft final experiment
+"""PLANNING ONLY (revised 2026-12-24 ~22:00 IST: the "mean" truth mode added beside "draw"; both reported) (owner, 2026-12-24): power and run time for the draft final experiment
 (docs/phase2/final_preregistration.md). No trial; existing pilot-seed data only.
 
 Arms (complete items, up to 3 attempts, each retry from the arm's own failure):
@@ -96,10 +96,10 @@ def items(p1, p2, rob, t_f, mv_f):
     return items_per_shift(p1, p2, p2, rob, S_PILOT, t_f, mv_f)
 
 
-def simulate(R1, objs, n, rng, t_f, mv_f, arms, B=400, s_gain=0.0):
+def simulate(R1, objs, n, rng, t_f, mv_f, arms, B=400, s_gain=0.0, truth="draw"):
     draws = []
     for _ in range(B):
-        bo = rng.integers(len(objs), size=len(objs))
+        bo = np.arange(len(objs)) if truth == "objects fixed" else rng.integers(len(objs), size=len(objs))
         est = {}
         for arm in arms:
             base = "e" if arm in ("O", "S") else arm
@@ -109,10 +109,14 @@ def simulate(R1, objs, n, rng, t_f, mv_f, arms, B=400, s_gain=0.0):
                 o = objs[i]
                 k1, n1 = c1[0].get(o, 0), c1[1].get(o, 0)
                 k2, n2 = c2[0].get(o, 0), c2[1].get(o, 0)
-                p1 = rng.beta(k1 + 4 * P1, n1 - k1 + 4 * (1 - P1))
+                if truth == "draw":
+                    p1 = rng.beta(k1 + 4 * P1, n1 - k1 + 4 * (1 - P1))
+                    p2 = rng.beta(k2 + 4 * P2, n2 - k2 + 4 * (1 - P2))
+                else:
+                    p1 = (k1 + 4 * P1) / (n1 + 4)
+                    p2 = (k2 + 4 * P2) / (n2 + 4)
                 if arm == "S":
                     p1 = min(1.0, p1 + s_gain)
-                p2 = rng.beta(k2 + 4 * P2, n2 - k2 + 4 * (1 - P2))
                 s1 = rng.binomial(n, p1)
                 f1 = n - s1
                 l1 = rng.binomial(f1, L1)
@@ -166,8 +170,8 @@ def main():
     comps = [("e", "a"), ("O", "e"), ("O", "L")] + ([("S", "e")] if s_go else [])
     rng = np.random.default_rng(20261224)
     per_n = {}
-    for n in (20, 30, 36, 40, 45, 60):
-        d = simulate(R1, objs, n, rng, t_f, mv_f, arms, B=300, s_gain=s_gain)
+    for truth, n in [(t, n) for t in ("draw", "mean", "objects fixed") for n in (20, 30, 36, 40, 45, 60)]:
+        d = simulate(R1, objs, n, rng, t_f, mv_f, arms, B=300, s_gain=s_gain, truth=truth)
         res = {}
         for x, y in comps:
             for rn in ROBOTS:
@@ -178,14 +182,22 @@ def main():
                 from math import erf, sqrt
                 pw = 0.5 * (1 + erf((eff - max(0.03, Z_HOLM * se)) / se / sqrt(2)))
                 res[f"{x} vs {y}, {rn}"] = {"se": se, "planning_effect": eff, "mde_80": mde, "power_at_planning_effect": pw}
-        per_n[n] = res
+        per_n[f"{truth} {n}"] = res
     out["by_placements_per_object"] = per_n
+    out["truth_modes"] = {"draw": "each replicate draws every object's true rates from its beta posterior, independently per "
+                                  "arm: pessimistic, because the posterior spread (e has 4 first-attempt runs per object) "
+                                  "is added to the between-object spread",
+                          "mean": "each object's true rates fixed at the shrunk estimates: optimistic, because shrinkage "
+                                  "understates the between-object spread",
+                          "objects fixed": "true rates as 'mean', objects NOT resampled: inference conditional on these 48 "
+                                           "objects (a different target from the pilot's object-resampling bootstrap)"}
     # run time: 2.7 s per attempt, 1.5 s per item to build the world (q8 stage rates), plus checks and timing
-    out["run_time_h"] = {n: {"sequences": sum(48 * n * (2.7 * exp_att[a_] + 1.5) for a_ in arms) / 3600} for n in per_n}
+    out["run_time_h"] = {n: {"sequences": sum(48 * n * (2.7 * exp_att[a_] + 1.5) for a_ in arms) / 3600} for n in (20, 30, 36, 40, 45, 60)}
     os.makedirs(OUT, exist_ok=True)
     json.dump(out, open(os.path.join(OUT, "power.json"), "w"), indent=1, default=float)
     print(json.dumps({"arms": arms, "expected_attempts": exp_att, "run_time_h": out["run_time_h"],
-                      "n36": per_n[36], "n45": per_n[45]}, indent=1, default=float))
+                      "draw 45": per_n["draw 45"], "mean 45": per_n["mean 45"], "objects fixed 45": per_n["objects fixed 45"]},
+                     indent=1, default=float))
 
 
 if __name__ == "__main__":

@@ -129,3 +129,53 @@ Models: 5 splits × 4 folds × 3 fractions = **60**.
 5. **Time:** wall-clock time for re-rendering and for training, single thread. These are run times, not figures for the robot.
 
 **Outside reference** (owner): in an outside check, ridge, random forest and boosted trees on width, quality, height and position gave +0.8, −3.0 and −1.2 points. Not re-run here.
+
+## Result (2026-12-24 ~21:45 IST): NO-GO
+
+**A small screen did not show enough gain to justify a full test.** The scorer gets no arm in the final experiment. Learning stops here and is listed under future work.
+- **What the screen is:** it only decides whether the scorer gets an arm. It supports no claim that learning works or does not work.
+- **Development label:** this is development on pilot seeds, using the same runs that decided step 3.
+- **The run:** once, as fixed above.
+  - Code: `scripts/q9_scorer_offline.py`.
+  - Output: `results/q9-scorer-offline/scorer_offline.json`, with per-object gains; logs `patches.log` and `train.log`.
+
+**Scoring:**
+- **Top-ranked grasp:** scored on its 6 runs.
+- **Other candidates:** scored on their 2 first runs.
+- **A scene where the scorer picks the top-ranked grasp** counts as 0.
+- **Test objects** were never seen in training or validation.
+
+| Training objects | Mean gain over 5 splits (decision) | Per split | Interval over objects, then scenes (reported, not used) | Scorer picks something other than the top-ranked grasp |
+|---|---|---|---|---|
+| 9 (25%) | −9.1 points | −9.2, −15.7, −7.8, −7.5, −5.3 | [−14.5, −4.0] | 51% of scenes |
+| 18 (50%) | −5.2 | −11.7, −3.5, −4.5, +1.0, −7.3 | [−9.9, −1.1] | 42% |
+| **36 (100%)** | **−2.1** | +0.2, −6.3, −0.8, −3.8, +0.5 | [−5.2, +0.9] | 33% |
+
+**Decision:** go needed at least +3.0 points at 100%. The result was −2.1, so **no-go**.
+
+**Context, at 100% training:**
+- **Success of the chosen grasp:** top-ranked grasp 0.787 (6 runs per scene); the scorer's choice 0.766; a random candidate 0.620.
+- **Test loss:** the scorer predicts each candidate's success better than a constant does (0.634 against 0.668). But its choices do worse than GR-ConvNet's own top-ranked grasp.
+- **Per object:** the scorer's choice gains on 11 objects, loses on 19 and ties on 18 (it picked the top-ranked grasp every time on those). The range runs from −40 points (EGAD F6) to +27 (EGAD D0).
+- **Training curve:** the gain rises with more training objects (−9.1, −5.2, −2.1) and stays below 0 at 36. No extrapolation beyond 36 objects is made.
+- **Outside reference (owner):** ridge, random forest and boosted trees gave +0.8, −3.0 and −1.2 points. They were not re-run here.
+
+**Error chances of this screen** (fixed before the run; run noise only; 20,000 repeats). *k* is the number of the 100 scenes where the scorer picks something other than the top-ranked grasp.
+
+| k | A scorer with no real gain passes | A scorer with a true 5-point gain fails |
+|---|---|---|
+| 10 | 0.1% | 0.8% |
+| 20 | 1.4% | 1.5% |
+| 30 | 3.8% | 5.5% |
+| **33 (observed)** | **4.2%** | **6.9%** |
+| 50 | 8.2% | 14.1% |
+| 75 | 13.2% | 19.9% |
+| 100 | 15.9% | 24.2% |
+
+- **At the observed k,** a scorer with no real gain would pass about 4% of the time, and one with a true 5-point gain would fail about 7% of the time.
+- **Limits of these chances:** they cover the run-outcome noise only. They leave out the variation between objects and between splits.
+- **For k = 10,** the 5-point case is possible only in draws where 10 scenes have enough room, so that figure is conditional on those draws.
+
+**Time** (laptop, single thread; run times, not figures for the robots):
+- re-rendering: 234 s
+- training and evaluating the 60 models: 1,193 s, including temperature pauses

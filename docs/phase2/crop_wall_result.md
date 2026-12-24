@@ -174,7 +174,7 @@ Against setup e, the room is on the first attempt. On retries, e already matches
 
 - **This is a reference, not a method:** the picker needs 2 physics runs per candidate.
 - It is close to the hand-placed grasp on the first attempt (§2.6: +11.5% / +10.4% vs e).
-- The step-5 plan (`scorer_plan_draft.md`) is a draft for the owner's decision. Nothing has been run for it.
+- The step-5 plan (`scorer_plan_draft.md`) was not approved. *Later (2026-12-24 ~21:45 IST):* the owner's offline screen of the planned scorer, on these 2,000 first runs, was a **no-go**: −2.1 points against the needed +3 (`scorer_offline_check.md`). So a small screen did not show enough gain to justify a full test.
 
 ## 5. What this changes for the pilot's results
 

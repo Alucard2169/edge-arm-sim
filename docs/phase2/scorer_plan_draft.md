@@ -1,5 +1,10 @@
 # Step 5 (draft for the owner's decision): a small CPU-trainable grasp scorer
 
+**SUPERSEDED, 2026-12-24 ~21:45 IST.**
+- **Owner's decision:** step 5 was not approved. An offline screen was run instead.
+- **Result: no-go** (`scorer_offline_check.md`): "a small screen did not show enough gain to justify a full test".
+- **What follows:** this plan will not be run. Learning is listed under future work. The file is kept as a record.
+
 **Status:** DRAFT, 2026-12-24 ~21:00 IST. Written because step 3 was a go by the owner's rule (`crop_wall_result.md` §4). **Nothing has been run for it, and it is not approved or frozen.** Every size and threshold below is a proposal.
 
 ## 1. Question

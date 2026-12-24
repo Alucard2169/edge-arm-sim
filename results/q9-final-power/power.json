@@ -1,0 +1,772 @@
+{
+ "note": "PLANNING ONLY; existing pilot-seed data; [A] O = e rates, L = the pilot's L rates, S = e + offline gain",
+ "rates": {
+  "a": {
+   "first": [
+    0.73125,
+    0.37790697674418605
+   ],
+   "retry": [
+    0.4171686746987952,
+    0.3462532299741602
+   ]
+  },
+  "e": {
+   "first": [
+    0.78,
+    0.5681818181818182
+   ],
+   "retry": [
+    0.697281627551729,
+    0.3349353721387188
+   ]
+  },
+  "L": {
+   "first": [
+    0.6515625,
+    0.2571001494768311
+   ],
+   "retry": [
+    0.4612676056338028,
+    0.2178649237472767
+   ]
+  }
+ },
+ "scorer_arm": false,
+ "scorer_gain_used": 0.0,
+ "expected_attempts_per_item": {
+  "a": 1.230889966114458,
+  "e": 1.1141260917633127,
+  "O": 1.1141260917633127,
+  "L": 1.3679253472222221
+ },
+ "planning_items": {
+  "a": {
+   "light": 572.2483400169805,
+   "industrial": 782.8377454349447
+  },
+  "e": {
+   "light": 629.9519403532862,
+   "industrial": 862.4615948251994
+  },
+  "O": {
+   "light": 713.8507315064328,
+   "industrial": 862.4615948251994
+  },
+  "L": {
+   "light": 602.8107319570364,
+   "industrial": 724.3661762881742
+  }
+ },
+ "by_placements_per_object": {
+  "draw 20": {
+   "e vs a, light": {
+    "se": 0.046926680880823815,
+    "planning_effect": 0.10083664084476585,
+    "mde_80": 0.16779104015747362,
+    "power_at_planning_effect": 0.2792108415457619
+   },
+   "e vs a, industrial": {
+    "se": 0.04435863437563008,
+    "planning_effect": 0.10171181685422659,
+    "mde_80": 0.1586087330735029,
+    "power_at_planning_effect": 0.3295858390104334
+   },
+   "O vs e, light": {
+    "se": 0.036288823649168335,
+    "planning_effect": 0.13318284424379256,
+    "mde_80": 0.1297543178399663,
+    "power_at_planning_effect": 0.8253837047247026
+   },
+   "O vs e, industrial": {
+    "se": 0.029861696259006032,
+    "planning_effect": 0.0,
+    "mde_80": 0.10677348114370197,
+    "power_at_planning_effect": 0.0031285022209734392
+   },
+   "O vs L, light": {
+    "se": 0.0530502401598726,
+    "planning_effect": 0.18420375362081387,
+    "mde_80": 0.18968643871564048,
+    "power_at_planning_effect": 0.7698190556252427
+   },
+   "O vs L, industrial": {
+    "se": 0.05116211246301887,
+    "planning_effect": 0.19064310711560184,
+    "mde_80": 0.18293524932277028,
+    "power_at_planning_effect": 0.8394635673128311
+   }
+  },
+  "draw 30": {
+   "e vs a, light": {
+    "se": 0.04271328463275549,
+    "planning_effect": 0.10083664084476585,
+    "mde_80": 0.15272562053288052,
+    "power_at_planning_effect": 0.3544921186066512
+   },
+   "e vs a, industrial": {
+    "se": 0.04076340497150369,
+    "planning_effect": 0.10171181685422659,
+    "mde_80": 0.14575363081610862,
+    "power_at_planning_effect": 0.4056205264208702
+   },
+   "O vs e, light": {
+    "se": 0.03692632233040468,
+    "planning_effect": 0.13318284424379256,
+    "mde_80": 0.13203375812459497,
+    "power_at_planning_effect": 0.8085916925941969
+   },
+   "O vs e, industrial": {
+    "se": 0.030575928566977842,
+    "planning_effect": 0.0,
+    "mde_80": 0.10932729018408596,
+    "power_at_planning_effect": 0.0031285022209734392
+   },
+   "O vs L, light": {
+    "se": 0.04978483982912187,
+    "planning_effect": 0.18420375362081387,
+    "mde_80": 0.17801067329300818,
+    "power_at_planning_effect": 0.8329771368234642
+   },
+   "O vs L, industrial": {
+    "se": 0.048156497791604295,
+    "planning_effect": 0.19064310711560184,
+    "mde_80": 0.1721883735036603,
+    "power_at_planning_effect": 0.8896792607858377
+   }
+  },
+  "draw 36": {
+   "e vs a, light": {
+    "se": 0.042420010461645154,
+    "planning_effect": 0.10083664084476585,
+    "mde_80": 0.1516769894066584,
+    "power_at_planning_effect": 0.360583634649257
+   },
+   "e vs a, industrial": {
+    "se": 0.040216516567932015,
+    "planning_effect": 0.10171181685422659,
+    "mde_80": 0.1437981766402977,
+    "power_at_planning_effect": 0.41882731129352485
+   },
+   "O vs e, light": {
+    "se": 0.034079202320381245,
+    "planning_effect": 0.13318284424379256,
+    "mde_80": 0.12185359581675517,
+    "power_at_planning_effect": 0.8798102534838697
+   },
+   "O vs e, industrial": {
+    "se": 0.02815393497599887,
+    "planning_effect": 0.0,
+    "mde_80": 0.10066720990018156,
+    "power_at_planning_effect": 0.0031285022209734392
+   },
+   "O vs L, light": {
+    "se": 0.04865321880775093,
+    "planning_effect": 0.18420375362081387,
+    "mde_80": 0.17396444916899423,
+    "power_at_planning_effect": 0.8536128007123243
+   },
+   "O vs L, industrial": {
+    "se": 0.047006091186480616,
+    "planning_effect": 0.19064310711560184,
+    "mde_80": 0.16807497964638007,
+    "power_at_planning_effect": 0.9068677483151231
+   }
+  },
+  "draw 40": {
+   "e vs a, light": {
+    "se": 0.04217543992859888,
+    "planning_effect": 0.10083664084476585,
+    "mde_80": 0.15080250300869816,
+    "power_at_planning_effect": 0.365756099701941
+   },
+   "e vs a, industrial": {
+    "se": 0.040034722418618336,
+    "planning_effect": 0.10171181685422659,
+    "mde_80": 0.14314815348001173,
+    "power_at_planning_effect": 0.4233189561481845
+   },
+   "O vs e, light": {
+    "se": 0.033540033540840786,
+    "planning_effect": 0.13318284424379256,
+    "mde_80": 0.11992574392863031,
+    "power_at_planning_effect": 0.8919308378166821
+   },
+   "O vs e, industrial": {
+    "se": 0.02756609882480289,
+    "planning_effect": 0.0,
+    "mde_80": 0.09856534295796521,
+    "power_at_planning_effect": 0.0031285022209734392
+   },
+   "O vs L, light": {
+    "se": 0.050285862494486556,
+    "planning_effect": 0.18420375362081387,
+    "mde_80": 0.17980212993528613,
+    "power_at_planning_effect": 0.8235896668346465
+   },
+   "O vs L, industrial": {
+    "se": 0.048791510798940306,
+    "planning_effect": 0.19064310711560184,
+    "mde_80": 0.17445892601269095,
+    "power_at_planning_effect": 0.8796623907329982
+   }
+  },
+  "draw 45": {
+   "e vs a, light": {
+    "se": 0.03953309423687373,
+    "planning_effect": 0.10083664084476585,
+    "mde_80": 0.1413545317533657,
+    "power_at_planning_effect": 0.42727712339268736
+   },
+   "e vs a, industrial": {
+    "se": 0.037673120856886476,
+    "planning_effect": 0.10171181685422659,
+    "mde_80": 0.1347040109358833,
+    "power_at_planning_effect": 0.4863792080439824
+   },
+   "O vs e, light": {
+    "se": 0.03275658453725637,
+    "planning_effect": 0.13318284424379256,
+    "mde_80": 0.11712444367141386,
+    "power_at_planning_effect": 0.9085426743301545
+   },
+   "O vs e, industrial": {
+    "se": 0.026916952111155867,
+    "planning_effect": 0.0,
+    "mde_80": 0.09624425396864891,
+    "power_at_planning_effect": 0.0031285022209734392
+   },
+   "O vs L, light": {
+    "se": 0.047299432439528354,
+    "planning_effect": 0.18420375362081387,
+    "mde_80": 0.1691238506307776,
+    "power_at_planning_effect": 0.8770606370621612
+   },
+   "O vs L, industrial": {
+    "se": 0.045780034454368436,
+    "planning_effect": 0.19064310711560184,
+    "mde_80": 0.1636910911950398,
+    "power_at_planning_effect": 0.923688636008887
+   }
+  },
+  "draw 60": {
+   "e vs a, light": {
+    "se": 0.040577623413600425,
+    "planning_effect": 0.10083664084476585,
+    "mde_80": 0.14508935027766967,
+    "power_at_planning_effect": 0.40169227327978474
+   },
+   "e vs a, industrial": {
+    "se": 0.038468826176430555,
+    "planning_effect": 0.10171181685422659,
+    "mde_80": 0.1375491348764451,
+    "power_at_planning_effect": 0.46414609086724257
+   },
+   "O vs e, light": {
+    "se": 0.03236463923600626,
+    "planning_effect": 0.13318284424379256,
+    "mde_80": 0.11572300405226398,
+    "power_at_planning_effect": 0.9163716998819611
+   },
+   "O vs e, industrial": {
+    "se": 0.026591685304717835,
+    "planning_effect": 0.0,
+    "mde_80": 0.09508122997554909,
+    "power_at_planning_effect": 0.0031285022209734392
+   },
+   "O vs L, light": {
+    "se": 0.046116979954777454,
+    "planning_effect": 0.18420375362081387,
+    "mde_80": 0.16489587352630225,
+    "power_at_planning_effect": 0.8962143396136633
+   },
+   "O vs L, industrial": {
+    "se": 0.04474656460557834,
+    "planning_effect": 0.19064310711560184,
+    "mde_80": 0.15999581640370591,
+    "power_at_planning_effect": 0.9365583297709844
+   }
+  },
+  "mean 20": {
+   "e vs a, light": {
+    "se": 0.039013816862733273,
+    "planning_effect": 0.10083664084476585,
+    "mde_80": 0.1394978035743891,
+    "power_at_planning_effect": 0.440634475336015
+   },
+   "e vs a, industrial": {
+    "se": 0.03710097821177478,
+    "planning_effect": 0.10171181685422659,
+    "mde_80": 0.1326582576940219,
+    "power_at_planning_effect": 0.5029865024077413
+   },
+   "O vs e, light": {
+    "se": 0.02187831581005848,
+    "planning_effect": 0.13318284424379256,
+    "mde_80": 0.07822810601044511,
+    "power_at_planning_effect": 0.9996009254508367
+   },
+   "O vs e, industrial": {
+    "se": 0.017903643180456248,
+    "planning_effect": 0.0,
+    "mde_80": 0.06401626655603936,
+    "power_at_planning_effect": 0.0031285022209734392
+   },
+   "O vs L, light": {
+    "se": 0.04652653426990841,
+    "planning_effect": 0.18420375362081387,
+    "mde_80": 0.1663602759354845,
+    "power_at_planning_effect": 0.8897334613491807
+   },
+   "O vs L, industrial": {
+    "se": 0.04511476449950553,
+    "planning_effect": 0.19064310711560184,
+    "mde_80": 0.16131235194443197,
+    "power_at_planning_effect": 0.9321158819941858
+   }
+  },
+  "mean 30": {
+   "e vs a, light": {
+    "se": 0.033533007771619196,
+    "planning_effect": 0.10083664084476585,
+    "mde_80": 0.11990062258820161,
+    "power_at_planning_effect": 0.6076064761026273
+   },
+   "e vs a, industrial": {
+    "se": 0.031856321473388335,
+    "planning_effect": 0.10171181685422659,
+    "mde_80": 0.11390546306024733,
+    "power_at_planning_effect": 0.6768218522433851
+   },
+   "O vs e, light": {
+    "se": 0.017217279716654023,
+    "planning_effect": 0.13318284424379256,
+    "mde_80": 0.06156210535486812,
+    "power_at_planning_effect": 0.9999997154481807
+   },
+   "O vs e, industrial": {
+    "se": 0.01393811980720777,
+    "planning_effect": 0.0,
+    "mde_80": 0.0498371411826521,
+    "power_at_planning_effect": 0.0031285022209734392
+   },
+   "O vs L, light": {
+    "se": 0.040787054394501504,
+    "planning_effect": 0.18420375362081387,
+    "mde_80": 0.14583819169297957,
+    "power_at_planning_effect": 0.9626442036046976
+   },
+   "O vs L, industrial": {
+    "se": 0.039679445828559125,
+    "planning_effect": 0.19064310711560184,
+    "mde_80": 0.14187782650459602,
+    "power_at_planning_effect": 0.9808010101807336
+   }
+  },
+  "mean 36": {
+   "e vs a, light": {
+    "se": 0.031171667791689738,
+    "planning_effect": 0.10083664084476585,
+    "mde_80": 0.11145741535596582,
+    "power_at_planning_effect": 0.6917726185578472
+   },
+   "e vs a, industrial": {
+    "se": 0.02963716005258387,
+    "planning_effect": 0.10171181685422659,
+    "mde_80": 0.10597062948401889,
+    "power_at_planning_effect": 0.7573806315595744
+   },
+   "O vs e, light": {
+    "se": 0.01723587884803791,
+    "planning_effect": 0.13318284424379256,
+    "mde_80": 0.061628608409044355,
+    "power_at_planning_effect": 0.9999997028651353
+   },
+   "O vs e, industrial": {
+    "se": 0.014155329958902762,
+    "planning_effect": 0.0,
+    "mde_80": 0.05061379780105272,
+    "power_at_planning_effect": 0.0031285022209734392
+   },
+   "O vs L, light": {
+    "se": 0.04272022530616832,
+    "planning_effect": 0.18420375362081387,
+    "mde_80": 0.15275043760473545,
+    "power_at_planning_effect": 0.9427014425594855
+   },
+   "O vs L, industrial": {
+    "se": 0.0417230433423131,
+    "planning_effect": 0.19064310711560184,
+    "mde_80": 0.14918491377477472,
+    "power_at_planning_effect": 0.9667658341918046
+   }
+  },
+  "mean 40": {
+   "e vs a, light": {
+    "se": 0.032995285129291854,
+    "planning_effect": 0.10083664084476585,
+    "mde_80": 0.11797794150829596,
+    "power_at_planning_effect": 0.6263086604916928
+   },
+   "e vs a, industrial": {
+    "se": 0.031277458936772425,
+    "planning_effect": 0.10171181685422659,
+    "mde_80": 0.11183568217432349,
+    "power_at_planning_effect": 0.6977432083543501
+   },
+   "O vs e, light": {
+    "se": 0.01615831825198,
+    "planning_effect": 0.13318284424379256,
+    "mde_80": 0.05777568274177969,
+    "power_at_planning_effect": 0.9999999818914647
+   },
+   "O vs e, industrial": {
+    "se": 0.013197359598183361,
+    "planning_effect": 0.0,
+    "mde_80": 0.047188478979264425,
+    "power_at_planning_effect": 0.0031285022209734392
+   },
+   "O vs L, light": {
+    "se": 0.04160793807132257,
+    "planning_effect": 0.18420375362081387,
+    "mde_80": 0.14877334336782097,
+    "power_at_planning_effect": 0.9547846437568648
+   },
+   "O vs L, industrial": {
+    "se": 0.04055003404119418,
+    "planning_effect": 0.19064310711560184,
+    "mde_80": 0.1449907017176939,
+    "power_at_planning_effect": 0.9754331147075295
+   }
+  },
+  "mean 45": {
+   "e vs a, light": {
+    "se": 0.03421072058066833,
+    "planning_effect": 0.10083664084476585,
+    "mde_80": 0.12232385250823768,
+    "power_at_planning_effect": 0.5845376826864671
+   },
+   "e vs a, industrial": {
+    "se": 0.03247689079761506,
+    "planning_effect": 0.10171181685422659,
+    "mde_80": 0.1161243707359524,
+    "power_at_planning_effect": 0.6546190253092805
+   },
+   "O vs e, light": {
+    "se": 0.01585907974441521,
+    "planning_effect": 0.13318284424379256,
+    "mde_80": 0.056705725534131037,
+    "power_at_planning_effect": 0.9999999926011363
+   },
+   "O vs e, industrial": {
+    "se": 0.012854046022100982,
+    "planning_effect": 0.0,
+    "mde_80": 0.04596092695662427,
+    "power_at_planning_effect": 0.0031285022209734392
+   },
+   "O vs L, light": {
+    "se": 0.041236056526972695,
+    "planning_effect": 0.18420375362081387,
+    "mde_80": 0.14744364371784358,
+    "power_at_planning_effect": 0.9584570987465664
+   },
+   "O vs L, industrial": {
+    "se": 0.039997671144274605,
+    "planning_effect": 0.19064310711560184,
+    "mde_80": 0.14301567294346829,
+    "power_at_planning_effect": 0.9789411440838828
+   }
+  },
+  "mean 60": {
+   "e vs a, light": {
+    "se": 0.03183328412297186,
+    "planning_effect": 0.10083664084476585,
+    "mde_80": 0.11382309071009818,
+    "power_at_planning_effect": 0.6677279870566327
+   },
+   "e vs a, industrial": {
+    "se": 0.03038175608897291,
+    "planning_effect": 0.10171181685422659,
+    "mde_80": 0.10863300707173154,
+    "power_at_planning_effect": 0.7303237913245162
+   },
+   "O vs e, light": {
+    "se": 0.012925284101482705,
+    "planning_effect": 0.13318284424379256,
+    "mde_80": 0.04621564583326156,
+    "power_at_planning_effect": 0.9999999999999813
+   },
+   "O vs e, industrial": {
+    "se": 0.010546548609368949,
+    "planning_effect": 0.0,
+    "mde_80": 0.03887597530964491,
+    "power_at_planning_effect": 0.0022238325990623364
+   },
+   "O vs L, light": {
+    "se": 0.04085241132891586,
+    "planning_effect": 0.18420375362081387,
+    "mde_80": 0.14607188194767154,
+    "power_at_planning_effect": 0.9620515231059256
+   },
+   "O vs L, industrial": {
+    "se": 0.03994723453316931,
+    "planning_effect": 0.19064310711560184,
+    "mde_80": 0.1428353317968002,
+    "power_at_planning_effect": 0.9792436823232231
+   }
+  },
+  "objects fixed 20": {
+   "e vs a, light": {
+    "se": 0.025200524145854993,
+    "planning_effect": 0.10083664084476585,
+    "mde_80": 0.09010699413591912,
+    "power_at_planning_effect": 0.8974886278077159
+   },
+   "e vs a, industrial": {
+    "se": 0.023817188253162317,
+    "planning_effect": 0.10171181685422659,
+    "mde_80": 0.08516073831800718,
+    "power_at_planning_effect": 0.9377947476618449
+   },
+   "O vs e, light": {
+    "se": 0.021949409247893452,
+    "planning_effect": 0.13318284424379256,
+    "mde_80": 0.07848230770676783,
+    "power_at_planning_effect": 0.999571533859459
+   },
+   "O vs e, industrial": {
+    "se": 0.017930023346160288,
+    "planning_effect": 0.0,
+    "mde_80": 0.06411059147653073,
+    "power_at_planning_effect": 0.0031285022209734392
+   },
+   "O vs L, light": {
+    "se": 0.029155371429743226,
+    "planning_effect": 0.18420375362081387,
+    "mde_80": 0.10424794608418989,
+    "power_at_planning_effect": 0.9998308165573324
+   },
+   "O vs L, industrial": {
+    "se": 0.02763347992723743,
+    "planning_effect": 0.19064310711560184,
+    "mde_80": 0.09880627082783017,
+    "power_at_planning_effect": 0.9999844317028133
+   }
+  },
+  "objects fixed 30": {
+   "e vs a, light": {
+    "se": 0.019195531995625854,
+    "planning_effect": 0.10083664084476585,
+    "mde_80": 0.0686355442035598,
+    "power_at_planning_effect": 0.9941177531861304
+   },
+   "e vs a, industrial": {
+    "se": 0.018292497478076562,
+    "planning_effect": 0.10171181685422659,
+    "mde_80": 0.06540665398261056,
+    "power_at_planning_effect": 0.9976455603514598
+   },
+   "O vs e, light": {
+    "se": 0.018619711580333466,
+    "planning_effect": 0.13318284424379256,
+    "mde_80": 0.06657664072664035,
+    "power_at_planning_effect": 0.9999950371959586
+   },
+   "O vs e, industrial": {
+    "se": 0.01517761337750941,
+    "planning_effect": 0.0,
+    "mde_80": 0.05426907439262264,
+    "power_at_planning_effect": 0.0031285022209734392
+   },
+   "O vs L, light": {
+    "se": 0.024079171578920592,
+    "planning_effect": 0.18420375362081387,
+    "mde_80": 0.08609748589758846,
+    "power_at_planning_effect": 0.9999995581692256
+   },
+   "O vs L, industrial": {
+    "se": 0.023073848707378126,
+    "planning_effect": 0.19064310711560184,
+    "mde_80": 0.08250285343810122,
+    "power_at_planning_effect": 0.9999999838327489
+   }
+  },
+  "objects fixed 36": {
+   "e vs a, light": {
+    "se": 0.01923853724940971,
+    "planning_effect": 0.10083664084476585,
+    "mde_80": 0.06878931378898936,
+    "power_at_planning_effect": 0.9939186462983789
+   },
+   "e vs a, industrial": {
+    "se": 0.018249810655555605,
+    "planning_effect": 0.10171181685422659,
+    "mde_80": 0.06525402298000461,
+    "power_at_planning_effect": 0.9977394257312142
+   },
+   "O vs e, light": {
+    "se": 0.016591521029760827,
+    "planning_effect": 0.13318284424379256,
+    "mde_80": 0.059324642594012815,
+    "power_at_planning_effect": 0.9999999398906725
+   },
+   "O vs e, industrial": {
+    "se": 0.013536658381841387,
+    "planning_effect": 0.0,
+    "mde_80": 0.04840167571011206,
+    "power_at_planning_effect": 0.0031285022209734392
+   },
+   "O vs L, light": {
+    "se": 0.01926988078612099,
+    "planning_effect": 0.18420375362081387,
+    "mde_80": 0.06890138573885421,
+    "power_at_planning_effect": 0.9999999999956084
+   },
+   "O vs L, industrial": {
+    "se": 0.018537149271293726,
+    "planning_effect": 0.19064310711560184,
+    "mde_80": 0.06628143093443785,
+    "power_at_planning_effect": 0.9999999999999782
+   }
+  },
+  "objects fixed 40": {
+   "e vs a, light": {
+    "se": 0.01765858886285668,
+    "planning_effect": 0.10083664084476585,
+    "mde_80": 0.06314005033803034,
+    "power_at_planning_effect": 0.9985414691852865
+   },
+   "e vs a, industrial": {
+    "se": 0.016753056179499428,
+    "planning_effect": 0.10171181685422659,
+    "mde_80": 0.059902227675418154,
+    "power_at_planning_effect": 0.9995769250388121
+   },
+   "O vs e, light": {
+    "se": 0.016465430009390335,
+    "planning_effect": 0.13318284424379256,
+    "mde_80": 0.058873791541576084,
+    "power_at_planning_effect": 0.99999995713522
+   },
+   "O vs e, industrial": {
+    "se": 0.01348618764336944,
+    "planning_effect": 0.0,
+    "mde_80": 0.04822121253763177,
+    "power_at_planning_effect": 0.0031285022209734392
+   },
+   "O vs L, light": {
+    "se": 0.020909463938293623,
+    "planning_effect": 0.18420375362081387,
+    "mde_80": 0.07476387925776268,
+    "power_at_planning_effect": 0.9999999993823273
+   },
+   "O vs L, industrial": {
+    "se": 0.020080740835045,
+    "planning_effect": 0.19064310711560184,
+    "mde_80": 0.07180069692978691,
+    "power_at_planning_effect": 0.9999999999930922
+   }
+  },
+  "objects fixed 45": {
+   "e vs a, light": {
+    "se": 0.016307308110300178,
+    "planning_effect": 0.10083664084476585,
+    "mde_80": 0.058308410879189324,
+    "power_at_planning_effect": 0.9997192127183098
+   },
+   "e vs a, industrial": {
+    "se": 0.015373157241081584,
+    "planning_effect": 0.10171181685422659,
+    "mde_80": 0.054968261031211316,
+    "power_at_planning_effect": 0.9999482412430878
+   },
+   "O vs e, light": {
+    "se": 0.015248332366659607,
+    "planning_effect": 0.13318284424379256,
+    "mde_80": 0.05452193721022809,
+    "power_at_planning_effect": 0.9999999990149688
+   },
+   "O vs e, industrial": {
+    "se": 0.012601740661212031,
+    "planning_effect": 0.0,
+    "mde_80": 0.04505878390822974,
+    "power_at_planning_effect": 0.0031285022209734392
+   },
+   "O vs L, light": {
+    "se": 0.01967420089041455,
+    "planning_effect": 0.18420375362081387,
+    "mde_80": 0.07034707270376626,
+    "power_at_planning_effect": 0.9999999999830679
+   },
+   "O vs L, industrial": {
+    "se": 0.01900084299984038,
+    "planning_effect": 0.19064310711560184,
+    "mde_80": 0.06793941423022927,
+    "power_at_planning_effect": 0.9999999999998554
+   }
+  },
+  "objects fixed 60": {
+   "e vs a, light": {
+    "se": 0.013849474568022081,
+    "planning_effect": 0.10083664084476585,
+    "mde_80": 0.04952018126541975,
+    "power_at_planning_effect": 0.9999972779089125
+   },
+   "e vs a, industrial": {
+    "se": 0.013175627125425693,
+    "planning_effect": 0.10171181685422659,
+    "mde_80": 0.047110772349672106,
+    "power_at_planning_effect": 0.9999996913019029
+   },
+   "O vs e, light": {
+    "se": 0.012486147148618478,
+    "planning_effect": 0.13318284424379256,
+    "mde_80": 0.04464546774460023,
+    "power_at_planning_effect": 0.9999999999999989
+   },
+   "O vs e, industrial": {
+    "se": 0.010279665539730526,
+    "planning_effect": 0.0,
+    "mde_80": 0.03865136651823721,
+    "power_at_planning_effect": 0.0017592600776674128
+   },
+   "O vs L, light": {
+    "se": 0.01673361478031151,
+    "planning_effect": 0.18420375362081387,
+    "mde_80": 0.059832713008481836,
+    "power_at_planning_effect": 1.0
+   },
+   "O vs L, industrial": {
+    "se": 0.01596845148599521,
+    "planning_effect": 0.19064310711560184,
+    "mde_80": 0.057096795133324475,
+    "power_at_planning_effect": 1.0
+   }
+  }
+ },
+ "truth_modes": {
+  "draw": "each replicate draws every object's true rates from its beta posterior, independently per arm: pessimistic, because the posterior spread (e has 4 first-attempt runs per object) is added to the between-object spread",
+  "mean": "each object's true rates fixed at the shrunk estimates: optimistic, because shrinkage understates the between-object spread",
+  "objects fixed": "true rates as 'mean', objects NOT resampled: inference conditional on these 48 objects (a different target from the pilot's object-resampling bootstrap)"
+ },
+ "run_time_h": {
+  "20": {
+   "sequences": 5.07548859774158
+  },
+  "30": {
+   "sequences": 7.613232896612369
+  },
+  "36": {
+   "sequences": 9.135879475934843
+  },
+  "40": {
+   "sequences": 10.15097719548316
+  },
+  "45": {
+   "sequences": 11.419849344918557
+  },
+  "60": {
+   "sequences": 15.226465793224738
+  }
+ }
+}
