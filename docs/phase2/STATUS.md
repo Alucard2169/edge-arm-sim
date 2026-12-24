@@ -1,6 +1,6 @@
 # Phase 2 Step 3 pilot: status
 
-Updated 2026-12-24, after the decision note. **Step 3 is finished, and work has stopped for the owner. Step 4 has not been started. No new direction is proposed.**
+Updated 2026-12-24, after the headroom check. **Step 3 is finished, and work has stopped for the owner. Step 4 has not been started. No new direction is proposed.**
 
 - **Trials.** All are finished. The last trial ended at 12:42:26 IST; 0 scene errors and 8 error rows, which are counted as lost.
 - **Frozen analysis `9f8628b`** (the main result). It ran once, from 12:45:02 to 13:00:12 IST. Output: `results/q3-analysis-9f8628b/`.
@@ -16,4 +16,8 @@ Updated 2026-12-24, after the decision note. **Step 3 is finished, and work has 
   - Parts: literature with a search log, Jetson AGX Orin power sources with a recompute, and Step 4 feasibility.
   - It sets out evidence for and against (i) offloading for battery-limited robots and (ii) a stronger edge model on every attempt. No direction is chosen.
   - No trials were run.
-- **Questions for the owner:** the choice of direction. Also, if Step 4 is considered, approval to run third-party model code to time it on the CPU.
+- **Provisional direction (owner): (i)**, when offloading pays off for battery-limited robots. Step 4 is on hold.
+- **Headroom check:** `docs/phase2/headroom_result.md`. It is exploratory, ran no grasp trials, and has the abandonment guardrail applied.
+  - Wherever the link is up at least half the time, even the upper limit adds less than 3% over the best fixed rule: at most +2.2%.
+  - Larger headroom appears only where the abandonment cap binds for fixed offload rules. It does not hold up out of sample.
+- **Questions for the owner:** none open.

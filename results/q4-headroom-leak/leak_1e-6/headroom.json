@@ -1,0 +1,178 @@
+{
+ "note": "EXPLORATORY; post hoc; the frozen analysis 9f8628b is unchanged. Main results: 'capped' (abandonment at most HHH + 1 point); 'uncapped' is a sensitivity only.",
+ "leak": 1e-06,
+ "scenarios": [
+  {
+   "tag": "base 30.0 W, awake 12.0 W, shift 4 h, outage 5 s, link 75%",
+   "inputs": {
+    "avail": 0.75,
+    "outage_s": 5.0,
+    "T": 14400.0,
+    "E0": 777600.0,
+    "P_bg": 30.0,
+    "P_gi": 12.0,
+    "lat_up": 0.032173600000000004,
+    "tx": 0.0021736,
+    "up_extra_j": 0.0,
+    "o_penalty": 0.0
+   },
+   "HHH_eval": {
+    "items": 529.7452338221508,
+    "abandoned_pct": 18.255208333333307,
+    "energy_per_delivered_j": 1143.3866372465284,
+    "ends_by": "time",
+    "latency_over_cap_pct": 0.00010000000001429756
+   },
+   "abandon_cap_pct": {
+    "selection": 20.361979166666714,
+    "evaluation": 19.255208333333307
+   },
+   "n_candidate_tables": 58,
+   "capped": {
+    "upper_limit_dual_items": 545.8301988538263,
+    "upper_limit_primal_items": 545.8219942942023,
+    "multipliers": {
+     "value": 545.8301988538263,
+     "lam": 0.0,
+     "kap": 0.0,
+     "mu": 0.08121556678707652
+    },
+    "in_sample": {
+     "fixed_rule": "up O:H-O:Hm20 | down H-Hm20 | GPU stays awake",
+     "fixed": {
+      "items": 545.259568886718,
+      "abandoned_pct": 18.483055080153903,
+      "energy_per_delivered_j": 1109.6019613636513,
+      "ends_by": "time",
+      "latency_over_cap_pct": 0.0001049917425773991
+     },
+     "gain_upper_limit_dual": 0.0010465290288688145,
+     "best_mix": {
+      "items": 545.8219942942023,
+      "abandoned_pct": 19.255208333333307,
+      "energy_per_delivered_j": 1108.4544295935987,
+      "ends_by": "time",
+      "latency_over_cap_pct": 0.00010616800694088301
+     },
+     "best_mix_tables": 2,
+     "gain_upper_limit_primal": 0.0010314819575432121
+    },
+    "best_on_robot_in_sample": {
+     "rule": "on-robot H-H-L | GPU stays awake",
+     "eval": {
+      "items": 530.2434192094521,
+      "abandoned_pct": 18.059895833333663,
+      "energy_per_delivered_j": 1142.2679481744885,
+      "ends_by": "time",
+      "latency_over_cap_pct": 9.999999490938973e-05
+     }
+    },
+    "fixed_rule": "up O:H-O:Hm20 | down H-Hm20 | GPU stays awake",
+    "fixed_eval": {
+     "items": 545.259568886718,
+     "abandoned_pct": 18.483055080153903,
+     "energy_per_delivered_j": 1109.6019613636513,
+     "ends_by": "time",
+     "latency_over_cap_pct": 0.0001049917425773991
+    },
+    "fixed_meets_caps_eval": true,
+    "adaptive_tables": 1,
+    "adaptive_eval": {
+     "items": 546.2065630490741,
+     "abandoned_pct": 19.962902291579564,
+     "energy_per_delivered_j": 1107.6699914252445,
+     "ends_by": "time",
+     "latency_over_cap_pct": 0.00010720741973785766
+    },
+    "adaptive_meets_caps_eval": false,
+    "equal_abandonment_adaptive_eval": {
+     "items": 543.8677673470899,
+     "abandoned_pct": 18.569940850611186,
+     "energy_per_delivered_j": 1112.452729202225,
+     "ends_by": "time",
+     "latency_over_cap_pct": 0.00010543381698283875
+    },
+    "gain_adaptive": 0.0017367767874110207,
+    "gain_adaptive_ci95": [
+     -0.0038174540886706716,
+     0.005416307686148308
+    ],
+    "gain_equal_abandonment": -0.002552548582448133,
+    "gain_equal_abandonment_ci95": [
+     -0.009516835314508813,
+     0.002472801166907734
+    ]
+   },
+   "uncapped": {
+    "upper_limit_dual_items": 546.6569074396956,
+    "in_sample": {
+     "fixed_rule": "up O:H | down H | GPU stays awake",
+     "fixed": {
+      "items": 546.656907439692,
+      "abandoned_pct": 24.843713327289695,
+      "energy_per_delivered_j": 1106.743153888637,
+      "ends_by": "time",
+      "latency_over_cap_pct": 0.00011515583974119458
+     },
+     "gain_upper_limit_dual": 6.661338147750939e-15,
+     "best_mix": {
+      "items": 546.6569074396955,
+      "abandoned_pct": 24.843713327288615,
+      "energy_per_delivered_j": 1106.7431538886285,
+      "ends_by": "time",
+      "latency_over_cap_pct": 0.0001151558397776156
+     },
+     "gain_upper_limit_primal": 6.439293542825908e-15,
+     "best_on_robot_in_sample": {
+      "rule": "on-robot H | GPU stays awake",
+      "eval": {
+       "items": 536.7896608149983,
+       "abandoned_pct": 25.93750000000022,
+       "energy_per_delivered_j": 1128.2510281262826,
+       "ends_by": "time",
+       "latency_over_cap_pct": 0.00011499998507406125
+      }
+     }
+    },
+    "fixed_rule": "up O:H-O:Hm20 | down H-Hm20 | GPU stays awake",
+    "fixed_eval": {
+     "items": 545.259568886718,
+     "abandoned_pct": 18.483055080153903,
+     "energy_per_delivered_j": 1109.6019613636513,
+     "ends_by": "time",
+     "latency_over_cap_pct": 0.0001049917425773991
+    },
+    "adaptive_eval": {
+     "items": 546.2065630490741,
+     "abandoned_pct": 19.962902291579564,
+     "energy_per_delivered_j": 1107.6699914252445,
+     "ends_by": "time",
+     "latency_over_cap_pct": 0.00010720741973785766
+    },
+    "gain_adaptive": 0.0017367767874110207
+   },
+   "seconds": 1.6278488636016846
+  }
+ ],
+ "validation": {
+  "O|H-Hm20": {
+   "model_items": 667.772304118245,
+   "frozen_simulator_items": 666.7,
+   "ratio": 1.0016083757585794,
+   "ends_by": "battery"
+  },
+  "L-L-L": {
+   "model_items": 543.3079980210673,
+   "frozen_simulator_items": 547.7,
+   "ratio": 0.9919810078894783,
+   "ends_by": "battery"
+  },
+  "H-H-H": {
+   "model_items": 569.1340361749948,
+   "frozen_simulator_items": 570.4,
+   "ratio": 0.9977805683292336,
+   "ends_by": "battery"
+  }
+ },
+ "monte_carlo": []
+}

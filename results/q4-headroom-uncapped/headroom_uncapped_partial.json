@@ -1,0 +1,544 @@
+{
+ "note": "EXPLORATORY; post hoc; the frozen analysis 9f8628b is unchanged",
+ "scenarios": [
+  {
+   "tag": "base 43.2 W, awake 3.5 W, shift 8 h, outage 5 s, link 25%",
+   "inputs": {
+    "avail": 0.25,
+    "outage_s": 5.0,
+    "T": 28800.0,
+    "E0": 777600.0,
+    "P_bg": 43.2,
+    "P_gi": 3.5,
+    "lat_up": 0.032173600000000004,
+    "tx": 0.0021736,
+    "up_extra_j": 0.0,
+    "o_penalty": 0.0
+   },
+   "fixed_rule": "up O:H-O:Hm20 | down L-L | GPU sleeps after use",
+   "fixed_items_eval": 594.0041863943269,
+   "fixed_ends_by": "battery",
+   "fixed_oc_share_eval": 0.0,
+   "fixed_aband_eval": 0.23466981509519372,
+   "adaptive_items_eval": 593.2253041320324,
+   "adaptive_ends_by": "battery",
+   "adaptive_oc_share_eval": 0.0,
+   "adaptive_lam_kap_sel": [
+    0.0008099469647255636,
+    0.0
+   ],
+   "adaptive_theta": 0.0,
+   "adaptive_aband_eval": 0.23569453871456508,
+   "gain_adaptive": -0.0013112403584600862,
+   "gain_adaptive_ci95": [
+    -0.00639617725923132,
+    0.003323223713410627
+   ],
+   "upper_limit_items_eval": 623.9125094840055,
+   "gain_upper_limit": 0.05035035741284166,
+   "seconds": 8.206289768218994
+  },
+  {
+   "tag": "base 43.2 W, awake 3.5 W, shift 8 h, outage 5 s, link 50%",
+   "inputs": {
+    "avail": 0.5,
+    "outage_s": 5.0,
+    "T": 28800.0,
+    "E0": 777600.0,
+    "P_bg": 43.2,
+    "P_gi": 3.5,
+    "lat_up": 0.032173600000000004,
+    "tx": 0.0021736,
+    "up_extra_j": 0.0,
+    "o_penalty": 0.0
+   },
+   "fixed_rule": "up O:H-O:Hm20 | down L-L | GPU sleeps after use",
+   "fixed_items_eval": 620.0794846470717,
+   "fixed_ends_by": "battery",
+   "fixed_oc_share_eval": 0.0,
+   "fixed_aband_eval": 0.2145480706218559,
+   "adaptive_items_eval": 619.0501059269451,
+   "adaptive_ends_by": "battery",
+   "adaptive_oc_share_eval": 0.0,
+   "adaptive_lam_kap_sel": [
+    0.0008271654840149838,
+    0.0
+   ],
+   "adaptive_theta": 0.0,
+   "adaptive_aband_eval": 0.21588072071367284,
+   "gain_adaptive": -0.001660075434865349,
+   "gain_adaptive_ci95": [
+    -0.008076664694055935,
+    0.004221705124062601
+   ],
+   "upper_limit_items_eval": 627.906113219831,
+   "gain_upper_limit": 0.012621976321654849,
+   "seconds": 8.207817316055298
+  },
+  {
+   "tag": "base 43.2 W, awake 3.5 W, shift 8 h, outage 5 s, link 75%",
+   "inputs": {
+    "avail": 0.75,
+    "outage_s": 5.0,
+    "T": 28800.0,
+    "E0": 777600.0,
+    "P_bg": 43.2,
+    "P_gi": 3.5,
+    "lat_up": 0.032173600000000004,
+    "tx": 0.0021736,
+    "up_extra_j": 0.0,
+    "o_penalty": 0.0
+   },
+   "fixed_rule": "up O:H-O:Hm20 | down L-L | GPU sleeps after use",
+   "fixed_items_eval": 645.0875740012392,
+   "fixed_ends_by": "battery",
+   "fixed_oc_share_eval": 0.0,
+   "fixed_aband_eval": 0.1963626091459193,
+   "adaptive_items_eval": 644.3521896167713,
+   "adaptive_ends_by": "battery",
+   "adaptive_oc_share_eval": 0.0,
+   "adaptive_lam_kap_sel": [
+    0.0008440831284377609,
+    0.0
+   ],
+   "adaptive_theta": 0.0,
+   "adaptive_aband_eval": 0.19729973116511498,
+   "gain_adaptive": -0.0011399760499285483,
+   "gain_adaptive_ci95": [
+    -0.005627290951938438,
+    0.002915585375213031
+   ],
+   "upper_limit_items_eval": 646.2674652446455,
+   "gain_upper_limit": 0.0018290404139826855,
+   "seconds": 8.172930717468262
+  },
+  {
+   "tag": "base 43.2 W, awake 3.5 W, shift 8 h, outage 5 s, link 95%",
+   "inputs": {
+    "avail": 0.95,
+    "outage_s": 5.0,
+    "T": 28800.0,
+    "E0": 777600.0,
+    "P_bg": 43.2,
+    "P_gi": 3.5,
+    "lat_up": 0.032173600000000004,
+    "tx": 0.0021736,
+    "up_extra_j": 0.0,
+    "o_penalty": 0.0
+   },
+   "fixed_rule": "up O:H-O:Hm20 | down L-L | GPU sleeps after use",
+   "fixed_items_eval": 664.5494881832178,
+   "fixed_ends_by": "battery",
+   "fixed_oc_share_eval": 0.0,
+   "fixed_aband_eval": 0.18292223831831558,
+   "adaptive_items_eval": 664.3730214801986,
+   "adaptive_ends_by": "battery",
+   "adaptive_oc_share_eval": 0.0,
+   "adaptive_lam_kap_sel": [
+    0.0008574648268324116,
+    0.0
+   ],
+   "adaptive_theta": 0.0,
+   "adaptive_aband_eval": 0.18314434610574967,
+   "gain_adaptive": -0.00026554335855655253,
+   "gain_adaptive_ci95": [
+    -0.0013323341975487234,
+    0.0006765775622606938
+   ],
+   "upper_limit_items_eval": 665.4311102795211,
+   "gain_upper_limit": 0.0013266462648455768,
+   "seconds": 8.038785219192505
+  },
+  {
+   "tag": "base 43.2 W, awake 3.5 W, shift 8 h, outage 120 s, link 25%",
+   "inputs": {
+    "avail": 0.25,
+    "outage_s": 120.0,
+    "T": 28800.0,
+    "E0": 777600.0,
+    "P_bg": 43.2,
+    "P_gi": 3.5,
+    "lat_up": 0.032173600000000004,
+    "tx": 0.0021736,
+    "up_extra_j": 0.0,
+    "o_penalty": 0.0
+   },
+   "fixed_rule": "up O:H-O:Hm20 | down L-L | GPU sleeps after use",
+   "fixed_items_eval": 592.7298049064209,
+   "fixed_ends_by": "battery",
+   "fixed_oc_share_eval": 0.0,
+   "fixed_aband_eval": 0.2361705719034349,
+   "adaptive_items_eval": 592.5246795609952,
+   "adaptive_ends_by": "battery",
+   "adaptive_oc_share_eval": 0.0,
+   "adaptive_lam_kap_sel": [
+    0.000809581259843188,
+    0.0
+   ],
+   "adaptive_theta": 0.0,
+   "adaptive_aband_eval": 0.23644025766686955,
+   "gain_adaptive": -0.000346068889615081,
+   "gain_adaptive_ci95": [
+    -0.001696267077807842,
+    0.0008742952079685669
+   ],
+   "upper_limit_items_eval": 623.9276636082336,
+   "gain_upper_limit": 0.052634199332591614,
+   "seconds": 8.089079856872559
+  },
+  {
+   "tag": "base 43.2 W, awake 3.5 W, shift 8 h, outage 120 s, link 50%",
+   "inputs": {
+    "avail": 0.5,
+    "outage_s": 120.0,
+    "T": 28800.0,
+    "E0": 777600.0,
+    "P_bg": 43.2,
+    "P_gi": 3.5,
+    "lat_up": 0.032173600000000004,
+    "tx": 0.0021736,
+    "up_extra_j": 0.0,
+    "o_penalty": 0.0
+   },
+   "fixed_rule": "up O:H-O:Hm20 | down L-L | GPU sleeps after use",
+   "fixed_items_eval": 618.2631038013506,
+   "fixed_ends_by": "battery",
+   "fixed_oc_share_eval": 0.0,
+   "fixed_aband_eval": 0.21670514856507592,
+   "adaptive_items_eval": 618.1160423363862,
+   "adaptive_ends_by": "battery",
+   "adaptive_oc_share_eval": 0.0,
+   "adaptive_lam_kap_sel": [
+    0.000826645467798718,
+    0.0
+   ],
+   "adaptive_theta": 0.0,
+   "adaptive_aband_eval": 0.21689555237662492,
+   "gain_adaptive": -0.00023786226941280297,
+   "gain_adaptive_ci95": [
+    -0.0011847774994390408,
+    0.0006107590038537114
+   ],
+   "upper_limit_items_eval": 634.8603971331024,
+   "gain_upper_limit": 0.026845032850423278,
+   "seconds": 8.098404169082642
+  },
+  {
+   "tag": "base 43.2 W, awake 3.5 W, shift 8 h, outage 120 s, link 75%",
+   "inputs": {
+    "avail": 0.75,
+    "outage_s": 120.0,
+    "T": 28800.0,
+    "E0": 777600.0,
+    "P_bg": 43.2,
+    "P_gi": 3.5,
+    "lat_up": 0.032173600000000004,
+    "tx": 0.0021736,
+    "up_extra_j": 0.0,
+    "o_penalty": 0.0
+   },
+   "fixed_rule": "up O:H-O:Hm20 | down L-L | GPU sleeps after use",
+   "fixed_items_eval": 643.8075591076914,
+   "fixed_ends_by": "battery",
+   "fixed_oc_share_eval": 0.0,
+   "fixed_aband_eval": 0.19789073188199233,
+   "adaptive_items_eval": 643.7322069165606,
+   "adaptive_ends_by": "battery",
+   "adaptive_oc_share_eval": 0.0,
+   "adaptive_lam_kap_sel": [
+    0.0008437171906057985,
+    0.0
+   ],
+   "adaptive_theta": 0.0,
+   "adaptive_aband_eval": 0.1979867747196911,
+   "gain_adaptive": -0.00011704148245050838,
+   "gain_adaptive_ci95": [
+    -0.0005907008321559159,
+    0.0002990304817330979
+   ],
+   "upper_limit_items_eval": 653.0695701586087,
+   "gain_upper_limit": 0.014386303670858247,
+   "seconds": 8.389096021652222
+  },
+  {
+   "tag": "base 43.2 W, awake 3.5 W, shift 8 h, outage 120 s, link 95%",
+   "inputs": {
+    "avail": 0.95,
+    "outage_s": 120.0,
+    "T": 28800.0,
+    "E0": 777600.0,
+    "P_bg": 43.2,
+    "P_gi": 3.5,
+    "lat_up": 0.032173600000000004,
+    "tx": 0.0021736,
+    "up_extra_j": 0.0,
+    "o_penalty": 0.0
+   },
+   "fixed_rule": "up O:H-O:Hm20 | down L-L | GPU stays awake",
+   "fixed_items_eval": 664.2506344381027,
+   "fixed_ends_by": "battery",
+   "fixed_oc_share_eval": 0.0,
+   "fixed_aband_eval": 0.18328078674939324,
+   "adaptive_items_eval": 664.2354067209078,
+   "adaptive_ends_by": "battery",
+   "adaptive_oc_share_eval": 0.0,
+   "adaptive_lam_kap_sel": [
+    0.0008573794906639341,
+    0.0
+   ],
+   "adaptive_theta": 0.0,
+   "adaptive_aband_eval": 0.18329995412017266,
+   "gain_adaptive": -2.292465585340686e-05,
+   "gain_adaptive_ci95": [
+    -0.00011676858549339863,
+    5.8253831654719855e-05
+   ],
+   "upper_limit_items_eval": 666.8622937959689,
+   "gain_upper_limit": 0.00393173784482026,
+   "seconds": 8.262910842895508
+  },
+  {
+   "tag": "base 43.2 W, awake 3.5 W, shift 4 h, outage 5 s, link 25%",
+   "inputs": {
+    "avail": 0.25,
+    "outage_s": 5.0,
+    "T": 14400.0,
+    "E0": 777600.0,
+    "P_bg": 43.2,
+    "P_gi": 3.5,
+    "lat_up": 0.032173600000000004,
+    "tx": 0.0021736,
+    "up_extra_j": 0.0,
+    "o_penalty": 0.0
+   },
+   "fixed_rule": "up O:H-O:Hm20 | down H-L | GPU stays awake",
+   "fixed_items_eval": 534.1528889184765,
+   "fixed_ends_by": "time",
+   "fixed_oc_share_eval": 1.06552767009979e-07,
+   "fixed_aband_eval": 0.19785177400316004,
+   "adaptive_items_eval": 540.0475728185195,
+   "adaptive_ends_by": "time",
+   "adaptive_oc_share_eval": 1.122114861885021e-07,
+   "adaptive_lam_kap_sel": [
+    0.0,
+    0.0
+   ],
+   "adaptive_theta": 1.0,
+   "adaptive_aband_eval": 0.23945312716111156,
+   "gain_adaptive": 0.011035574312774354,
+   "gain_adaptive_ci95": [
+    -0.010791865884780738,
+    0.03515796666822527
+   ],
+   "upper_limit_items_eval": 540.0709418837315,
+   "gain_upper_limit": 0.011079324081233688,
+   "seconds": 8.142171859741211
+  },
+  {
+   "tag": "base 43.2 W, awake 3.5 W, shift 4 h, outage 5 s, link 50%",
+   "inputs": {
+    "avail": 0.5,
+    "outage_s": 5.0,
+    "T": 14400.0,
+    "E0": 777600.0,
+    "P_bg": 43.2,
+    "P_gi": 3.5,
+    "lat_up": 0.032173600000000004,
+    "tx": 0.0021736,
+    "up_extra_j": 0.0,
+    "o_penalty": 0.0
+   },
+   "fixed_rule": "up O:H-O:Hm20 | down H-Hm20 | GPU stays awake",
+   "fixed_items_eval": 541.399690749062,
+   "fixed_ends_by": "time",
+   "fixed_oc_share_eval": 1.0503392417222216e-07,
+   "fixed_aband_eval": 0.18997393471663165,
+   "adaptive_items_eval": 543.1847547871008,
+   "adaptive_ends_by": "time",
+   "adaptive_oc_share_eval": 1.0962036781458529e-07,
+   "adaptive_lam_kap_sel": [
+    0.0,
+    0.0
+   ],
+   "adaptive_theta": 1.0,
+   "adaptive_aband_eval": 0.21953397655375712,
+   "gain_adaptive": 0.003297127923307608,
+   "gain_adaptive_ci95": [
+    -0.0074788825890872105,
+    0.015961729904717403
+   ],
+   "upper_limit_items_eval": 543.3599554375169,
+   "gain_upper_limit": 0.0036207347768204556,
+   "seconds": 8.156946897506714
+  },
+  {
+   "tag": "base 43.2 W, awake 3.5 W, shift 4 h, outage 5 s, link 75%",
+   "inputs": {
+    "avail": 0.75,
+    "outage_s": 5.0,
+    "T": 14400.0,
+    "E0": 777600.0,
+    "P_bg": 43.2,
+    "P_gi": 3.5,
+    "lat_up": 0.032173600000000004,
+    "tx": 0.0021736,
+    "up_extra_j": 0.0,
+    "o_penalty": 0.0
+   },
+   "fixed_rule": "up O:H-O:Hm20 | down H-Hm20 | GPU stays awake",
+   "fixed_items_eval": 545.2596653123138,
+   "fixed_ends_by": "time",
+   "fixed_oc_share_eval": 1.0499204994361352e-07,
+   "fixed_aband_eval": 0.184830550844991,
+   "adaptive_items_eval": 546.2066604021345,
+   "adaptive_ends_by": "time",
+   "adaptive_oc_share_eval": 1.0720773232012264e-07,
+   "adaptive_lam_kap_sel": [
+    0.0,
+    0.0
+   ],
+   "adaptive_theta": 1.0,
+   "adaptive_aband_eval": 0.1996290231283021,
+   "gain_adaptive": 0.0017367781812327454,
+   "gain_adaptive_ci95": [
+    -0.003393769232502991,
+    0.007907722597718507
+   ],
+   "upper_limit_items_eval": 546.6570075674675,
+   "gain_upper_limit": 0.002562709740052682,
+   "seconds": 8.175437688827515
+  },
+  {
+   "tag": "base 43.2 W, awake 3.5 W, shift 4 h, outage 5 s, link 95%",
+   "inputs": {
+    "avail": 0.95,
+    "outage_s": 5.0,
+    "T": 14400.0,
+    "E0": 777600.0,
+    "P_bg": 43.2,
+    "P_gi": 3.5,
+    "lat_up": 0.032173600000000004,
+    "tx": 0.0021736,
+    "up_extra_j": 0.0,
+    "o_penalty": 0.0
+   },
+   "fixed_rule": "up O:H-O:Hm20 | down H-Hm20 | GPU stays awake",
+   "fixed_items_eval": 548.3518281946511,
+   "fixed_ends_by": "time",
+   "fixed_oc_share_eval": 1.0495841385572902e-07,
+   "fixed_aband_eval": 0.1807160302756052,
+   "adaptive_items_eval": 548.5488892414794,
+   "adaptive_ends_by": "time",
+   "adaptive_oc_share_eval": 1.053905118792919e-07,
+   "adaptive_lam_kap_sel": [
+    0.0,
+    0.0
+   ],
+   "adaptive_theta": 1.0,
+   "adaptive_aband_eval": 0.18368455343457324,
+   "gain_adaptive": 0.000359369727054748,
+   "gain_adaptive_ci95": [
+    -0.0006401072077364705,
+    0.0015703442929832277
+   ],
+   "upper_limit_items_eval": 549.2999326008176,
+   "gain_upper_limit": 0.00172900746823057,
+   "seconds": 8.1705641746521
+  },
+  {
+   "tag": "base 43.2 W, awake 3.5 W, shift 4 h, outage 120 s, link 25%",
+   "inputs": {
+    "avail": 0.25,
+    "outage_s": 120.0,
+    "T": 14400.0,
+    "E0": 777600.0,
+    "P_bg": 43.2,
+    "P_gi": 3.5,
+    "lat_up": 0.032173600000000004,
+    "tx": 0.0021736,
+    "up_extra_j": 0.0,
+    "o_penalty": 0.0
+   },
+   "fixed_rule": "up O:H-O:Hm20 | down H | GPU stays awake",
+   "fixed_items_eval": 539.7122222682964,
+   "fixed_ends_by": "time",
+   "fixed_oc_share_eval": 1.1232046772574544e-07,
+   "fixed_aband_eval": 0.24049548011853888,
+   "adaptive_items_eval": 539.9367851698372,
+   "adaptive_ends_by": "time",
+   "adaptive_oc_share_eval": 1.1231282412070658e-07,
+   "adaptive_lam_kap_sel": [
+    0.0,
+    0.0
+   ],
+   "adaptive_theta": 1.0,
+   "adaptive_aband_eval": 0.24020364654915777,
+   "gain_adaptive": 0.00041607896259421295,
+   "gain_adaptive_ci95": [
+    -0.0003205389732715446,
+    0.001107291281439459
+   ],
+   "upper_limit_items_eval": 540.0859724550138,
+   "gain_upper_limit": 0.0006924990231769179,
+   "seconds": 8.197906255722046
+  },
+  {
+   "tag": "base 43.2 W, awake 3.5 W, shift 4 h, outage 120 s, link 50%",
+   "inputs": {
+    "avail": 0.5,
+    "outage_s": 120.0,
+    "T": 14400.0,
+    "E0": 777600.0,
+    "P_bg": 43.2,
+    "P_gi": 3.5,
+    "lat_up": 0.032173600000000004,
+    "tx": 0.0021736,
+    "up_extra_j": 0.0,
+    "o_penalty": 0.0
+   },
+   "fixed_rule": "up O:H-O:Hm20 | down H | GPU stays awake",
+   "fixed_items_eval": 542.8393912046203,
+   "fixed_ends_by": "time",
+   "fixed_oc_share_eval": 1.0978435930952669e-07,
+   "fixed_aband_eval": 0.22101269875468144,
+   "adaptive_items_eval": 543.0034424534806,
+   "adaptive_ends_by": "time",
+   "adaptive_oc_share_eval": 1.0977977436139126e-07,
+   "adaptive_lam_kap_sel": [
+    0.0,
+    0.0
+   ],
+   "adaptive_theta": 1.0,
+   "adaptive_aband_eval": 0.22080168357719096,
+   "gain_adaptive": 0.00030220955133031246,
+   "gain_adaptive_ci95": [
+    -0.0002305249495454492,
+    0.0007925341353143652
+   ],
+   "upper_limit_items_eval": 543.3779586480417,
+   "gain_upper_limit": 0.0009921303651643232,
+   "seconds": 8.176376581192017
+  }
+ ],
+ "validation": {
+  "O|H-Hm20": {
+   "model_items": 667.772304118245,
+   "frozen_simulator_items": 666.7,
+   "ratio": 1.0016083757585794,
+   "ends_by": "battery"
+  },
+  "L-L-L": {
+   "model_items": 543.3079980210673,
+   "frozen_simulator_items": 547.7,
+   "ratio": 0.9919810078894783,
+   "ends_by": "battery"
+  },
+  "H-H-H": {
+   "model_items": 569.1341338782127,
+   "frozen_simulator_items": 570.4,
+   "ratio": 0.9977807396181849,
+   "ends_by": "battery"
+  }
+ },
+ "monte_carlo": []
+}
