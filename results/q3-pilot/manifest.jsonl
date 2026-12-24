@@ -4,3 +4,5 @@
 {"stage": "restore-check", "commit": "4864347c481ac5d5b5f43954b222fc6f6941790b", "code_dirty": false, "start_utc": "2026-12-23T03:03:26+00:00", "ycb_root": "default", "restore": "fork", "dev_seeds": null}
 {"stage": "screen", "commit": "1cfcad08c88cc70a4fbd961f42db6bba2337d46d", "code_dirty": false, "start_utc": "2026-12-23T09:37:51+00:00", "ycb_root": "/home/gin/edge-arm-sim/ext/pilot_objects", "restore": "fork", "dev_seeds": null}
 {"stage": "clutter-gate", "commit": "d729757730763cf5a62db024aa879c0d974ce4e0", "code_dirty": false, "start_utc": "2026-12-23T09:50:22+00:00", "ycb_root": "/home/gin/edge-arm-sim/ext/pilot_objects", "restore": "fork", "dev_seeds": null}
+{"stage": "tree", "commit": "502d0d5eb5b48f82cbf4ce505d1214331e3520cf", "code_dirty": false, "start_utc": "2026-12-23T10:10:41+00:00", "ycb_root": "/home/gin/edge-arm-sim/ext/pilot_objects", "restore": "fork", "dev_seeds": null}
+{"stage": "clutter-tree", "commit": "f09d3d2abe6c6a46559c420bc017b3c44194272b", "code_dirty": false, "start_utc": "2026-12-24T05:33:55+00:00", "ycb_root": "/home/gin/edge-arm-sim/ext/pilot_objects", "restore": "fork", "dev_seeds": null}

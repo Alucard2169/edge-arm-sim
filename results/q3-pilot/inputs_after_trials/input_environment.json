@@ -1,0 +1,81 @@
+{
+ "python": "3.11.8",
+ "pybullet": null,
+ "pybullet_api_version": 202010061,
+ "torch": "2.15.0+cpu",
+ "numpy": "2.4.6",
+ "trimesh": "5.2.6",
+ "opencv": "5.1.0",
+ "scipy": "1.17.1",
+ "pandas": "3.1.1",
+ "platform": "Linux-7.3.6-arch1-1-x86_64-with-glibc2.44",
+ "repositories": {
+  "ggcnn (GG-CNN2 code, architecture copied into sim/grasp_nets.py)": {
+   "path": "ext/ggcnn",
+   "commit": "0c50aa7600e8a30d44c5c85cebd6e3394a81f30e",
+   "origin": "https://github.com/dougsm/ggcnn",
+   "worktree_clean": true
+  },
+  "robotic-grasping (GR-ConvNet code and weights)": {
+   "path": "ext/robotic-grasping",
+   "commit": "183c6f68c44c1c7ff0f07707e2db6fcfd6840d2d",
+   "origin": "https://github.com/skumra/robotic-grasping",
+   "worktree_clean": true
+  },
+  "pybullet-object-models (YCB objects)": {
+   "path": "ext/pybullet-object-models",
+   "commit": "57cc4007607f6bcbb0a5364ccab7636faf7a91e4",
+   "origin": "https://github.com/eleramp/pybullet-object-models",
+   "worktree_clean": true,
+   "note": "the 6 YCB objects: ext/pilot_objects/Ycb* are links into this repository"
+  },
+  "neugraspnet (EGAD evaluation-set source copy, Addendum 1)": {
+   "path": "ext/neugraspnet",
+   "commit": "baf9dc14041459b7831d9a2273a56c2805ca84b6",
+   "origin": "https://github.com/pearl-robot-lab/neugraspnet",
+   "worktree_clean": false,
+   "note": "only neugraspnet/data/egad_eval_set is checked out (the rest shows as deleted)",
+   "eval_set_matches_docs_phase2_egad_eval_set_sha256": true,
+   "eval_set_files": 49
+  }
+ },
+ "vhacd": {
+  "identical_for_all": true,
+  "parameters": [
+   {
+    "OpenCL acceleration": "1",
+    "OpenCL device ID": "0",
+    "OpenCL platform ID": "0",
+    "alpha": "0.05",
+    "beta": "0.05",
+    "convex-hull approximation": "1",
+    "convex-hull down-sampling": "4",
+    "gamma": "0.0005",
+    "max. concavity": "0.001",
+    "max. depth": "20",
+    "max. vertices per convex-hull": "64",
+    "min. volume to add vertices to convex-hulls": "0.0001",
+    "mode": "0",
+    "pca": "0",
+    "plane down-sampling": "4",
+    "resolution": "1000000"
+   }
+  ],
+  "objects_per_set": [
+   42
+  ],
+  "called_as": "pybullet.vhacd(visual.obj, collision_vhacd.obj, vhacd.log) with pybullet's defaults (scripts/q3_prepare_egad.py prepare_mesh)"
+ },
+ "egad_licence": {
+  "file": "LICENSE in github.com/dougsm/egad (master 264ac921; last changed a35f60f7)",
+  "sha256": "3fa99635183f273fb626a570a56e5d05a953e160af39f3b799964dcb1bff88a0"
+ },
+ "package_versions": {
+  "pybullet": "3.2.7",
+  "torch": "2.15.0+cpu",
+  "numpy": "2.4.6",
+  "trimesh": "5.2.6",
+  "scipy": "1.17.1",
+  "pandas": "3.1.1"
+ }
+}
