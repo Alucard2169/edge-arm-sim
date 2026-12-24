@@ -1,0 +1,13 @@
+  A base values: O_vs_R +0.217 O_vs_HHH +0.169
+  A base draw x0.5: O_vs_R +0.227 O_vs_HHH +0.096
+  A battery x0.5: O_vs_R +0.215 O_vs_HHH +0.167
+  A shift x0.5: O_vs_R +0.214 O_vs_HHH +0.028
+  A GG-CNN2 burst x0.5: O_vs_R +0.217 O_vs_HHH +0.169
+  A base draw x2: O_vs_R +0.215 O_vs_HHH +0.098
+  A battery x2: O_vs_R +0.227 O_vs_HHH +0.033
+  A shift x2: O_vs_R +0.218 O_vs_HHH +0.169
+  A GG-CNN2 burst x2: O_vs_R +0.218 O_vs_HHH +0.169
+  B p_base_w: {'O_vs_HHH': [], 'O_vs_R': []}
+  B capacity_wh: {'O_vs_HHH': [], 'O_vs_R': []}
+  B shift_h: {'O_vs_HHH': [{'at': 0.7216796875, 'between_grid': [0.5, 1], 'gain_below_3pct_side': 'lower'}, {'at': 1.9990234375, 'between_grid': [1.5, 2], 'gain_below_3pct_side': 'higher'}, {'at': 4.22802734375, 'between_grid': [4, 4.25], 'gain_below_3pct_side': 'lower'}], 'O_vs_R': []}
+post hoc checks (fourth set) written

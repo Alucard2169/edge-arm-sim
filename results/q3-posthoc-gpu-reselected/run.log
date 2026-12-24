@@ -1,0 +1,7 @@
+  light edge=0.975 mask=m20: simulations 7s
+  light: cond bootstrap (closed form) 1s
+  light edge=0.975 mask=m20: simulations 6s
+  light: cond bootstrap (closed form) 1s
+  light edge=0.975 mask=m20: simulations 12s
+  light: cond bootstrap (closed form) 1s
+post hoc checks (fifth set) written

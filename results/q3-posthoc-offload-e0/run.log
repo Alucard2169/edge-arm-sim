@@ -1,0 +1,37 @@
+  industrial edge=0.975 mask=m20: simulations 7s
+  industrial: cond bootstrap (closed form) 1s
+  light edge=0.975 mask=m20: simulations 6s
+  light: cond bootstrap (closed form) 1s
+part O_HHH written
+part CAUSE written
+  gpu run base values: O_vs_R +0.217
+  gpu run gpu_wake_s x0.5: O_vs_R +0.218
+  gpu run gpu_wake_s x2: O_vs_R +0.217
+  gpu run gpu_idle_timeout_s x0.5: O_vs_R +0.217
+  gpu run gpu_idle_timeout_s x2: O_vs_R +0.217
+  gpu run p_gpu_idle_w x0.5: O_vs_R +0.218
+  gpu run p_gpu_idle_w x2: O_vs_R +0.215
+  gpu run p_gpu_sleep_w x0.5: O_vs_R +0.218
+  gpu run p_gpu_sleep_w x2: O_vs_R +0.217
+  gpu run p_heavy_inc_w x0.5: O_vs_R +0.217
+  gpu run p_heavy_inc_w x2: O_vs_R +0.217
+  gpu run all least favourable to O (O_vs_R): O_vs_R +0.213
+  gpu run all least favourable to O (O_vs_HHH): O_vs_R +0.218
+part GPU written
+/home/gin/edge-arm-sim/.venv/lib/python3.11/site-packages/numpy/lib/_function_base_impl.py:4596: RuntimeWarning: invalid value encountered in subtract
+  diff_b_a = b - a
+  industrial edge=0.975 mask=m20: simulations 21s
+  industrial: cond bootstrap (closed form) 1s
+  industrial: full bootstrap 26s
+  industrial: break-even 23s
+  light edge=0.975 mask=m20: simulations 6s
+  light: cond bootstrap (closed form) 1s
+  light: full bootstrap 26s
+  light: break-even 24s
+  industrial edge=0.6462395543175488 mask=m20: simulations 8s
+  industrial: cond bootstrap (closed form) 16s
+  industrial: full bootstrap 13s
+  light edge=0.6462395543175488 mask=m20: simulations 7s
+  light: cond bootstrap (closed form) 1s
+  light: full bootstrap 12s
+post hoc checks (third set) written

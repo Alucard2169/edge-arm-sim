@@ -7,7 +7,7 @@
 - The frozen analysis `9f8628b` ran **once**, as committed, on 2026-12-24 from 12:45:02 to 13:00:12 IST, with exit code 0. **Its result is the main result.**
   - Command: `python -m scripts.q3_pilot_shift --trials results/q3-pilot/trials --out results/q3-analysis-9f8628b`.
   - Output: `results/q3-analysis-9f8628b/`.
-- Section 3 holds **post hoc, descriptive** checks in two sets. The owner asked for them after seeing the frozen result. They change nothing in the frozen result.
+- Section 3 holds **post hoc, descriptive** checks in five sets. The owner asked for them after seeing the frozen result. They change nothing in the frozen result.
   - Where a post hoc number appears in sections 1 and 2, it is marked **post hoc**.
 - Step 4 has **not** been started.
 
@@ -49,6 +49,7 @@ Each cell gives the estimate, the [Holm lower, Holm upper] interval and the resu
 | | Per robot (plan §1) | both reach Step 4 | both reach Step 4 | light reaches Step 4; **industrial D** | both reach Step 4; industrial only through (b), so A2 is its best possible outcome |
 
 - A way passes when its Holm lower bound is above 3% **and** its conservative check is at least 3%.
+- **The last column is the version with 0.842 on first attempts and 0.612 on attempts 2 and 3**, for (a) and (b) on both robots. It is the version asked for in the owner's third request, item 5. It was added in `e8e004a`, and its full table is in §3.3.
 - The conservative checks are in section 3.3 and `report.json`.
 
 **Decision, by the frozen rule at the pre-registered 0.975:** "(a) passes for at least one robot: continue to Step 4". Per the plan, Step 4 needs the owner's approval of the edge models (§5). It has not been started.
@@ -146,27 +147,40 @@ Reading the comparison:
   - Every measured method succeeded 22–37 points less after a failure than on its first attempt (sections 1.2, 3.5).
   - So an edge model that meets e\* on first attempts does not meet it after failures, unless, unlike every method measured here, it does not lose success on the scenes that defeat the others.
 
-### 1.5 What depends on the assumed edge model
+### 1.5 What depends on what
 
-**These do not depend on any edge model.** They were measured directly in the simulation trials:
-- How often failures repeat: H1, the scene-difficulty decomposition, switching, masking and movement (1.2).
-- The best on-robot policy against HHH, the R choice, and the latency exclusions (1.3).
-- O against R, because O is measured:
-  - Industrial +5.3% (−1.2% to +12.3%).
-  - Light +21.7% (+5.5% to +41.9%). On the light robot, O's 3% test fails if O is set 1.7 points below H.
+The conclusions fall into four groups by what they rest on.
+
+**1. Measured directly in the trials.** These need no shift model, no edge model and no power figures:
+- How often failures repeat: H1, the scene-difficulty decomposition, switching, masking and movement (1.2, 3.5).
 - The hand-placed rates, the 8 error rows, and the finding that the hand-placed grasp is not an upper limit (3.2, 3.4).
-- Failure types, durations, first-attempt rates and the clutter first-attempt rates.
+- First-attempt rates, including O's (0.751 against H's 0.731), failure types and durations.
 
-**These depend on the assumed edge model:**
+**2. Items per shift without the edge model or the light robot's GPU figures.** This is the industrial robot, which has no separately powered GPU:
+- Industrial H2, R against HHH: −1.4% (−4.4% to +1.4%).
+- Industrial O: +5.3% over R and +3.8% over HHH. Both intervals cover 0 (3.7).
+- These still rest on the shift model's battery and power figures. The industrial shift also ends by battery, at 5.9 h of 8 h (3.8).
+
+**3. Light-robot results that depend on its GPU, battery and shift figures:**
+- **O against L-L-L: +21.7% (+5.5% to +41.9%).**
+  - It hardly moves when any GPU input is halved or doubled (+21.3% to +21.8%), or when battery, base draw or shift length changes (+20.8% to +23.3%) (3.9, 3.10).
+  - But L-L-L is the R the rule picks only because running GR-ConvNet on the robot costs GPU power.
+  - When that power is low, or the shift ends by time, the rule picks a GR-ConvNet policy as R. **O's gain over that R is then +3.6% to +8.1%**, and two of the three intervals cover 0 (3.9, 3.10).
+- **O against HHH: +16.9% (+9.9% to +24.0%).**
+  - It ranges from +6.1% to +32.8% across the GPU inputs (3.9).
+  - It falls to about +3% whenever every policy's shift ends by time (3.10).
+- The light robot's H2 (R against HHH, −4.0%) and its latency exclusions. With the idle timeout halved, HHH itself breaks the 1 s limit (3.9).
+- The light robot's gate tests, through R and O.
+- **Sources:** the GPU inputs are NVIDIA developer-forum figures (wake time, awake power, sleep power) or assumptions (inference power, idle timeout) (3.9). Recharging during the shift is not modelled (3.8).
+
+**4. Depend on the assumed edge model:**
 - **The gate and the Step 4 decision.**
-  - All four tests pass only when the edge model is assumed to succeed at 0.975 after failures. With the measured post-failure rate, 1 or 3 of 4 pass, depending on the first-attempt rate used (1.1).
-  - **Industrial (a) fails in every measured version.**
-  - **Light (a) passes in every version.** Most of light (a)'s gain is the measured offloaded first attempt (O), not the edge model: E_after against O adds +9.9% at the ceiling and **+3.8% (+0.6% to +8.6%) at the measured rates** (**post hoc**, §3.3).
-- Everything else that involves E policies:
-  - E_after against O, and H5 (E_after against E_all).
-  - Items, abandonment, energy and edge requests of E policies.
-  - The per-object gains and the clutter gains.
-- **Break-even e\*.** It assumes no success value, but it does assume the model's form: **one constant success on every state the edge model sees**, whatever the scene's difficulty and the earlier failures. The measured-rate versions in 1.1 make the same assumption, applying a pooled rate to every scene and every attempt. Section 1.2 shows that no measured method behaves that way.
+  - All four tests pass only when the edge model is assumed to succeed at 0.975 after failures. With the measured post-failure rate, 1 or 3 of 4 pass (1.1).
+  - **Industrial (a) fails in every measured version**, with or without EGAD E0 (3.11).
+  - **Light (a) passes in every version computed, but mostly through O.** At the measured rates, +26.4% = O over R (+21.7%) × E_after over O (+3.8%) (3.6). So it also depends on group 3.
+  - Under the GPU or battery inputs that change R, light (a) was computed only at the ceiling: +13.8% to +18.6%, with lower bounds +5.9% to +9.6% (3.9, 3.10).
+- E_after against O, H5, and the items, energy and edge requests of E policies; the per-object and clutter gains.
+- **Break-even e\*.** It assumes the model's form: one constant success on every state the edge model sees. The measured-rate versions in 1.1 assume the same, and no measured method behaves that way (1.2).
 
 ---
 
@@ -363,8 +377,8 @@ Notes:
   - 0 of 40 first attempts by H and 0 of 40 by L; O succeeded 1 of 40.
   - The hand-placed grasp succeeded 0 of 10 times on the initial scene and 0 of 20 after failures.
   - It passed the screen because the hand-placed band search found a band, and screening executes no grasp.
-  - Under the ceiling, the edge model succeeds at 0.975 on E0's post-failure states, so E0 contributes a large share of the ceiling gains: industrial (a) +1,048%, and infinite on the light robot.
-  - I have not run any analysis without E0. That would be another post hoc choice, and it is the owner's to make.
+  - Under the ceiling, the edge model succeeds at 0.975 on E0's post-failure states, so E0's per-object gain is very large: industrial (a) +1,048%, and infinite on the light robot.
+  - **Its share of the pooled gain is small.** Without E0, the ceiling gains fall by only 1.8–3.4 points, and no gate verdict changes (**post hoc**, §3.11). An earlier version of this report said E0 contributes a large share; that was wrong.
 - **Large gains on other objects:** large per-object gains also appear where first-attempt success is low. Examples: EGAD G0 on the light robot, (a) +492%, where L's first attempt succeeded 0.25; and EGAD B0 on the industrial robot, (a) +88%, first H 0.50.
 - **Only 2 of EGAD's 7 hardest-to-grasp shapes (row G) qualified:** G0 and G2. G1 and G3–G6 had a band on fewer than 8 of 10 screening placements.
 - **Error rows** are on EGAD G0 (5), YCB gelatin box (2) and EGAD F5 (1).
@@ -375,9 +389,16 @@ Notes:
 ## 3. Post hoc, descriptive checks (owner, 2026-12-24)
 
 The owner asked for these after the frozen result was seen. They are descriptive and not pre-registered, and the frozen result in sections 1 and 2 stays the main one.
-- Both scripts import the frozen analysis functions unchanged, and they ran one at a time under the 75/70 °C pause.
-- **First set** (3.1, 3.2): `scripts/q3_posthoc_hand_placed.py` → `results/q3-posthoc-hand-placed/`, 13:00:50 to 13:04:02 IST.
-- **Second set** (3.3–3.5): `scripts/q3_posthoc_measured_rates.py` → `results/q3-posthoc-measured-rates/`, 13:18:56 to 13:20:12 IST.
+- Every script imports the frozen analysis functions unchanged, and they ran one at a time under the 75/70 °C pause.
+- The only addition to the frozen comparisons is O against HHH. It is added at run time, and every frozen interval is reproduced alongside it (checked).
+
+| Set | Sections | Script → output | Time (IST) |
+|---|---|---|---|
+| First | 3.1, 3.2 | `scripts/q3_posthoc_hand_placed.py` → `results/q3-posthoc-hand-placed/` | 13:00:50 to 13:04:02 |
+| Second | 3.3–3.5 | `scripts/q3_posthoc_measured_rates.py` → `results/q3-posthoc-measured-rates/` | 13:18:56 to 13:20:12 |
+| Third | 3.6–3.9, 3.11 | `scripts/q3_posthoc_offload_e0.py` → `results/q3-posthoc-offload-e0/` | 13:39:13 to 13:45:02 |
+| Fourth | 3.10 | `scripts/q3_posthoc_light_battery.py` → `results/q3-posthoc-light-battery/` | 13:45:17 to 13:47:07 |
+| Fifth | 3.9, 3.10 (re-selected R) | `scripts/q3_posthoc_gpu_reselected.py` → `results/q3-posthoc-gpu-reselected/` | 13:48:15 to 13:48:57 |
 
 ### 3.1 Hand-placed success after failures, three ways
 
@@ -418,6 +439,8 @@ Each error row is a hand-placed grasp that raised `RuntimeError('no graspable ba
 The error times (UTC): the YCB rows on 2026-12-23 at 10:57 and 11:09, and the EGAD rows on 2026-12-24 between 03:06 and 04:58.
 
 ### 3.3 Gate with the edge model at both measured rates
+
+This is the version with 0.842 on first attempts and 0.612 on attempts 2 and 3, asked for in the owner's third request, item 5. It was first added in `e8e004a`.
 
 This version uses 0.842 on edge first attempts (404/480) and 0.612 on edge attempts 2–3 (232/379).
 - It uses the frozen functions and settings: cond bootstrap B = 50,000, full bootstrap B = 2,000, and the closed-form check on 300 extra seeds, which passed on both robots.
@@ -554,6 +577,211 @@ What this shows, descriptively:
 - **Every other option** does worse at the post-failure state than its success on the same scenes' initial state predicts, by about 15–23 points. That holds for the other network, masked or not, and for the hand-placed grasp.
 - **A possible reading:** the failed attempt changes the scene (80.5% of failures moved the object), and what made another method succeed on the initial scene often does not survive that change. This pattern was not pre-registered, and the switching prediction is an estimator chosen after the results were seen.
 
+### 3.6 The light robot's gain at the measured rates, split (third request, item 1)
+
+The rates here are 0.842 on first attempts and 0.612 after failures (3.3). Gain (a) splits into two factors, which multiply (1.217 × 1.038 = 1.263):
+- **Offloading alone:** O against R. This does not involve the edge model.
+- **The edge model after failures:** E_after against O.
+
+Intervals are 95% (corrected), from the cond bootstrap.
+
+| Robot | (a) E_after vs R | = O vs R (offloading alone) | × E_after vs O (edge model after failures) |
+|---|---|---|---|
+| Light | +26.4% (+10.0% to +47.7%) | +21.7% (+5.5% to +41.9%) | +3.8% (+0.6% to +8.6%) |
+| Industrial | +8.4% (+1.6% to +17.2%) | +5.3% (−1.2% to +12.3%) | +3.0% (+0.2% to +7.1%) |
+
+**Most of the light robot's pass comes from offloading GR-ConvNet's first attempt (O), not from the edge model after failures.**
+- The edge model adds +3.8% on top of O.
+- O's own gain over R comes mostly from GR-ConvNet's higher grasp success compared with GG-CNN2. Offloading makes that success affordable on this robot (3.8).
+
+### 3.7 O against HHH as well as against R (third request, item 2)
+
+The selected R did worse than HHH on both robots (1.3), so O is also compared with HHH. O|H-H-H offloads exactly HHH's sequence.
+
+| Robot | O vs R | O vs HHH | O\|H-H-H vs HHH (same sequence) |
+|---|---|---|---|
+| Industrial | +5.3% (−1.2% to +12.3%) | +3.8% (−2.0% to +9.8%) | +2.3% (point estimate) |
+| Light | +21.7% (+5.5% to +41.9%) | **+16.9% (+9.9% to +24.0%)** | +15.8% (+9.5% to +22.1%) |
+
+- O is O|H-Hm20 on both robots. R is H-L-Hm20 on the industrial robot and L-L-L on the light robot.
+- Intervals are 95% (corrected), from the frozen cond bootstrap.
+- O vs HHH was added to the frozen comparison list at run time. Every frozen interval was reproduced exactly alongside it (checked in the script).
+
+### 3.8 O's gain by cause (third request, item 4)
+
+**Both robots' shifts end because the battery runs out**: the industrial robot's at 5.9 h and the light robot's at 4.3–4.9 h of the 8 h shift.
+
+**Recharging during the shift is not modelled.**
+- A run ends when the shift time is up or the one battery charge is used: `sim/scene_tree.py:335`.
+- The closed form uses min(T / time, E0 / energy): line 562.
+- So "items per shift" here are items per battery charge, and energy per delivered item decides them.
+
+Method:
+- Policies are held at the frozen selection.
+- Simulator point estimates on the 30 evaluation shift seeds.
+- Causes are switched off one at a time, cumulatively:
+  1. O's grasp success set to H's.
+  2. GPU wake time set to 0.
+  3. GPU power set to 0: awake 7 W, sleep 1.1 W, inference 23 W.
+- Swapping steps 2 and 3 changes no result by more than 0.1 point.
+
+**Light robot:**
+
+| Step | O vs HHH | O vs L-L-L |
+|---|---|---|
+| As measured | +16.9% | +21.7% |
+| O's grasp success set to H's | +14.5% (−2.4) | +19.2% (−2.5) |
+| + GPU wake time 0 | +14.5% (0.0) | +19.3% (+0.1) |
+| + GPU power 0 | **+1.2% (−13.3)** | **+19.6% (+0.3)** |
+
+- **Against HHH, the gain is mostly GPU power: 13.3 of 16.9 points.**
+  - Under HHH the GPU is used every few seconds, so it never reaches the 30 s idle timeout. It stays awake for the whole 4.30 h, with one wake per shift, drawing 7 W idle plus 23 W per inference.
+  - Under O it is awake for 0.06 h.
+  - So HHH's battery runs out at 4.30 h against 4.87 h for O. Energy per delivered item is 1,364 J against 1,167 J.
+  - **Wake-up time contributes nothing:** HHH wakes the GPU once per shift and O about 3 times.
+  - O's slightly better measured grasp success (first attempt 0.751 against 0.731) gives 2.4 points.
+  - The last 1.2 points are mostly the retry sequence, since O|H-Hm20 stops after 2 attempts. Offloading HHH's own sequence (O|H-H-H) leaves +0.5% at the last step.
+- **Against L-L-L, the gain is mostly grasp success.**
+  - With GPU costs removed it is still +19.6%. GPU power hardly matters here, because neither policy keeps the GPU awake.
+  - At that step, GR-ConvNet on the robot (HHH) beats L-L-L by +18.2%, and O|H-H-H beats it by +18.8%. That is the difference between GR-ConvNet and GG-CNN2.
+  - As measured, O needs 1.41 attempts per delivered item against L-L-L's 1.88, and abandons 18.1% of items against 22.3%.
+  - O's own success advantage over on-robot GR-ConvNet adds 2.5 points.
+- **The owner's expectation holds:** against HHH, mostly GPU power; against L-L-L, mostly grasp success.
+  - One qualification: L-L-L is R only because GPU power makes on-robot GR-ConvNet expensive.
+  - When that is cheap, or the shift ends by time, the rule picks a GR-ConvNet R, and O's gain falls to +3.6% to +8.1% (3.9, 3.10).
+
+**Industrial robot** (no separately powered GPU):
+- O vs HHH is +3.8% and O vs R is +5.3%.
+- O's grasp success accounts for 2.2 points of each. Wake time and GPU power account for nothing.
+- The rest (+1.6% and +3.1%) comes from the retry sequences: O|H-H-H vs HHH is +0.5% once grasp success is equalised.
+
+### 3.9 Light robot: GPU inputs (third request, item 3)
+
+Inputs and their sources, from `sim/params.py`:
+
+| Input | Value | Source |
+|---|---|---|
+| Wake time | 3.5 s | **NVIDIA developer forum post** about the Jetson Orin *Nano*: entering and leaving SC7 took about 3–4 s. Applying it to the AGX Orin is an assumption |
+| Awake (idle) power | 7 W | **NVIDIA developer forum**: one user's measurement of an AGX Orin 64 GB |
+| Sleep power | 1.1 W | **NVIDIA developer forum**: Orin devkit in SC7, module plus carrier |
+| Inference power | 23 W | **assumption**: the 30 W power-mode budget minus the forum's 7 W idle figure |
+| Idle timeout | 30 s | **assumption** |
+| The GPU can sleep at all (gating) | yes | **assumption** |
+| GR-ConvNet latency on the Orin | 0.05 s | **assumption** (2.5× a desktop GPU); not varied |
+
+Method:
+- Each input was set to half and to double its value.
+- Policies were held at the frozen selection, plus O|H-H-H. Selection was not rerun because, with the idle timeout halved, the frozen selection code cannot pick a conservative R (§4, item 15).
+- Intervals are 95% (corrected), from the frozen cond bootstrap rebuilt for the fixed policies. At the base values it reproduces the frozen O-vs-R interval exactly.
+- "R the rule would pick" comes from the tuning half under the same inputs.
+- "Least favourable" takes, for each input, whichever of half or double gave the smaller gain in the one-at-a-time runs.
+
+| Run | O vs L-L-L | O vs HHH | HHH's battery runs out at | HHH 95th-percentile latency | R the rule would pick |
+|---|---|---|---|---|---|
+| Base values | +21.7% (+5.5 to +41.9) | +16.9% (+9.9 to +24.0) | 4.30 h | 0.06 s | L-L-L |
+| Wake time ×0.5 / ×2 | +21.8% / +21.7% | +16.9% / +16.8% | 4.30 h | 0.06 s | L-L-L |
+| Idle timeout ×0.5 (15 s) | +21.7% (+5.4 to +41.9) | **+31.9% (+23.9 to +40.3)** | 4.40 h | **3.98 s** (617 wakes) | L-L-L |
+| Idle timeout ×2 (60 s) | +21.7% | +16.8% | 4.30 h | 0.06 s | L-L-L |
+| Awake power ×0.5 (3.5 W) | +21.8% (+5.6 to +42.1) | **+8.8% (+2.3 to +15.3)** | 4.62 h | 0.06 s | L-L-L |
+| Awake power ×2 (14 W) | +21.5% (+5.2 to +41.7) | **+32.8% (+24.8 to +40.9)** | 3.77 h | 0.06 s | L-L-L |
+| Sleep power ×0.5 / ×2 | +21.8% / +21.7% | +18.4% / +14.1% | 4.30 h | 0.06 s | L-L-L |
+| Inference power ×0.5 / ×2 | +21.7% / +21.7% | +16.8% / +17.1% | 4.30 h | 0.06 s | L-L-L |
+| All least favourable to O vs L-L-L (every input ×2) | +21.3% (+5.1 to +41.4) | +29.6% (+21.8 to +37.5) | 3.77 h | 0.06 s | L-L-L |
+| **All least favourable to O vs HHH** (wake ×2, timeout ×2, awake ×0.5, sleep ×2, inference ×0.5) | +21.8% (+5.5 to +42.0) | **+6.1% (−0.3 to +12.5)** | 4.62 h | 0.06 s | **H-L-Hm20** |
+
+- **O against L-L-L hardly depends on the GPU inputs** (+21.3% to +21.8%), because neither policy keeps the GPU awake.
+- **O against HHH depends mainly on the awake power and the idle timeout.**
+  - The awake power is one forum user's measurement. Across its range here the gain runs from +8.8% to +32.8%.
+  - The idle timeout is an assumption. Halved, it makes HHH's GPU sleep between attempts and wake 617 times a shift, which breaks the 1 s latency limit.
+- **Where R changes** (last row), the frozen procedure was run again at those inputs (fifth set, `results/q3-posthoc-gpu-reselected/`):
+  - R = H-L-Hm20.
+  - **O vs R: +8.1% (+0.9% to +15.8%).** O vs HHH: +6.1% (−0.3% to +12.5%).
+  - Light (a) at the ceiling: +18.6% (+9.6% to +30.8%). E_after vs O: +9.8%.
+
+### 3.10 Light robot: base draw, battery, shift length and the GG-CNN2 burst (fourth request)
+
+Sources:
+- **Base draw 43.2 W:** calculated as 216 Wh / 5 h, from the Stretch 3 product page's 5 h runtime under light CPU load.
+- **Battery 216 Wh:** the Stretch 3 battery guide (two 12 V AGM batteries, 18 Ah), as cited in an arXiv paper.
+- **GG-CNN2 burst 20 W:** an assumption (a CPU burst on the NUC).
+- **Shift length 8 h:** the scenario's choice.
+- **Recharging during the shift is not modelled.**
+
+Method:
+- Each input was set to half and to double its value, with policies held at the frozen selection. Intervals are as in 3.9.
+- "Ends by" says, for O / L-L-L / HHH, whether every evaluation shift ended because the battery was empty or because the shift time was up. Times in brackets are when the battery ran out.
+
+| Run | O vs L-L-L | O vs HHH | Ends by (O / L-L-L / HHH) | R the rule would pick |
+|---|---|---|---|---|
+| Base values | +21.7% (+5.5 to +41.9) | +16.9% (+9.9 to +24.0) | battery / battery / battery (4.87, 4.87, 4.30 h) | L-L-L |
+| Base draw ×0.5 (21.6 W) | +22.7% (+6.5 to +42.9) | +9.6% (+3.1 to +16.2) | time / time / battery (7.54 h) | L-L-L |
+| Base draw ×2 (86.4 W) | +21.5% (+5.1 to +41.8) | +9.8% (+3.1 to +16.5) | battery / battery / battery (2.47, 2.47, 2.31 h) | L-L-L |
+| Battery ×0.5 (108 Wh) | +21.5% (+5.1 to +41.8) | +16.7% (+9.6 to +23.9) | battery / battery / battery (2.44, 2.44, 2.15 h) | L-L-L |
+| Battery ×2 (432 Wh) | +22.7% (+6.5 to +42.9) | **+3.3% (−2.8 to +9.5)** | time / time / time | **H-H-L** |
+| Shift ×0.5 (4 h) | +21.4% (+5.1 to +41.7) | **+2.8% (−3.4 to +9.1)** | time / time / time | **H-L-Hm20** |
+| Shift ×2 (16 h) | +21.8% (+5.5 to +41.9) | +16.9% (+9.9 to +24.0) | battery / battery / battery (as base) | L-L-L |
+| GG-CNN2 burst ×0.5 / ×2 (10 / 40 W) | +21.7% / +21.8% | +16.9% / +16.9% | battery (as base) | L-L-L |
+
+- **The GG-CNN2 burst has no effect, as the owner expected.** It lasts 0.03 s per attempt.
+- **Where R changes**, the frozen procedure was run again (fifth set):
+  - 4 h shift: R = H-L-Hm20, and **O vs R is +5.4% (−1.6% to +12.9%)**.
+  - 432 Wh battery: R = H-H-L, and **O vs R is +3.6% (−2.5% to +9.7%)**.
+  - Light (a) at the ceiling: +15.9% (+7.1% to +27.8%) and +13.8% (+5.9% to +24.4%).
+
+**Where O's gain crosses 3%.** Each input was varied over a grid with policies held fixed, using simulator point estimates; where the gain crossed 3%, 8 bisection steps located the crossing. Details are in `posthoc4.json`, part B.
+
+| Varied | Range | O vs L-L-L | O vs HHH |
+|---|---|---|---|
+| Base draw | 5–400 W | +20.8% to +23.0%; never below 3% | **Never below 3%.** Lowest +3.3%, at 15 W or less, where every shift ends by time. It jumps to +22% at 25 W, once HHH starts to end by battery, then falls slowly as the GPU's share of power shrinks (+4.1% at 400 W) |
+| Battery | 25–2,000 Wh | +21.1% to +22.7%; never below 3% | **Never below 3%.** +16.4% to +17.5% up to 350 Wh, where all end by battery. +3.9% at 400 Wh, where O ends by time and HHH just by battery, at 7.96 h. +3.3% from 500 Wh up, where all end by time |
+| Shift length | 0.5–24 h | +21.2% to +23.3%; never below 3% | +16.9% from 5 h up, where all end by battery. +8.1% at 4.5 h and +14.2% at 4.75 h, where HHH ends by battery and O by time. **+2.4% to +3.6% at 4.25 h and below**, where all end by time |
+
+Reading:
+- **O's gain over HHH is about 3% whenever every policy's shift ends by time.** It is large only while HHH's battery runs out before the shift ends.
+- With base values, that boundary is a shift of about 4.25 h. The bisection put the drop below 3% at 4.23 h, just under HHH's 4.30 h battery life.
+- The other two 3% crossings it found, at 0.72 h and 2.0 h, are noise: for shorter shifts the gain stays near 3% (+2.4% to +3.6%) throughout.
+- **O's gain over L-L-L never falls below 3%,** but L-L-L is not the R the rule picks once the shift ends by time (above).
+
+### 3.11 The main comparisons without EGAD E0 (third request, item 6)
+
+EGAD E0, which was never grasped, was removed from every row in both halves, leaving 47 objects and 21,685 rows. Everything was rerun with the frozen functions:
+- Policies were re-selected.
+- The time model was rebuilt from the remaining rows.
+- The hand-placed rates were recomputed: 404/470 = 0.860 on first attempts and 232/359 = 0.646 after failures.
+
+Cells give the estimate, the [Holm lower, Holm upper] interval and the result:
+
+| Robot | Way | Ceiling, all 48 | Ceiling, without E0 | Measured rates, all 48 (0.842 / 0.612) | Measured rates, without E0 (0.860 / 0.646) |
+|---|---|---|---|---|---|
+| Industrial | (a) | +14.4% [+6.2, +28.5] pass | +12.6% [+6.0, +22.9] pass | +8.4% [+1.6, +19.7] fail | +8.0% [+2.1, +16.9] fail |
+| Industrial | (b) | +33.0% [+17.9, +54.5] pass | +30.2% [+17.5, +46.5] pass | +17.5% [+5.0, +36.4] pass | +17.2% [+6.1, +31.8] pass |
+| Light | (a) | +33.7% [+14.3, +60.2] pass | +31.4% [+12.7, +55.3] pass | +26.4% [+7.4, +50.2] pass | +25.8% [+8.7, +48.6] pass |
+| Light | (b) | +56.5% [+32.3, +85.1] pass | +53.1% [+32.2, +77.7] pass | +37.6% [+15.7, +62.7] pass | +37.2% [+17.1, +59.2] pass |
+
+Other comparisons without E0, at the ceiling (95% corrected) unless stated:
+
+| Comparison | Industrial | Light |
+|---|---|---|
+| H2, R vs HHH | −2.0% (−5.2 to +1.1); R becomes H-L-L | −4.7% (−18.0 to +9.5) |
+| O vs R | +5.1% (−0.9 to +11.6) | +20.7% (+5.5 to +39.5); O becomes O\|H-L-Hm20 |
+| O vs HHH | +3.1% (−2.4 to +8.6) | +15.0% (+8.5 to +21.8) |
+| E_after vs O, ceiling | +7.1% | +8.9% |
+| E_after vs O, measured rates | +2.8% (+0.4 to +6.1) | +4.3% (+0.6 to +9.0) |
+| Break-even (a): +3% / +8% | 0.40 (0.32 to 0.67) / 0.66 | 0.19 or less / 0.19 or less |
+| Break-even (b): +3% / +8% | 0.70 (0.62 to 0.78) / 0.75 | 0.575 (0.56 to 0.67) / 0.61 |
+
+Repeat effect without E0:
+
+| Network | First attempt | After its own failure | Effect of the failure itself (95%) |
+|---|---|---|---|
+| H | 0.747 | 0.429 | −0.023 (−0.135 to +0.085) |
+| L | 0.665 | 0.457 | +0.124 (+0.020 to +0.227) |
+
+**Correction.** An earlier version of section 2.7, and the third request, said E0 adds a large share of the ceiling gain. The numbers say otherwise:
+- Removing E0 lowers the ceiling gains by only 1.8–3.4 points.
+- No gate verdict changes, at the ceiling or at the measured rates.
+- E0's per-object gain is huge (+1,048%) because R delivers almost none of its items. But E0 is 1 of 48 objects, so its share of the pooled gain is small.
+
 ---
 
 ## 4. Deviations from the plan
@@ -590,7 +818,10 @@ What this shows, descriptively:
     - The headers of Addenda 6 and 7 said 15:45 instead of 15:40 (corrected in `d82cd0d`).
     - The STATUS pushed at the end of the trials said "12:50"; it was committed at 12:44.
 14. **Reachable nodes without trials:** 4 (section 2.6). The plan expected none.
-15. **Post hoc analyses.** Two sets of post hoc checks were added after the frozen result was seen, at the owner's request (section 3). They are labelled as such and change nothing in the frozen result.
+15. **Post hoc analyses.** Five sets of post hoc checks were added after the frozen result was seen, at the owner's request (section 3). They are labelled as such and change nothing in the frozen result. Two runs of the third set stopped before completing:
+    - The first stopped because, with the GPU idle timeout halved, the frozen selection code finds no on-robot policy within the latency limit and cannot pick a conservative R. The GPU part was changed to hold policies fixed.
+    - The second stopped on its own check: the rebuilt bootstrap matched the frozen O-vs-R interval only to within 0.0001. The cause was that the closed form's radio summary depends on which policies are simulated; the fix was to simulate the same set.
+    - The fifth set's first run covered one case and was rerun with three.
 
 ## 5. Run record
 
@@ -606,6 +837,9 @@ What this shows, descriptively:
 | Frozen analysis | 12:45:02 → 13:00:12 IST, run once, exit 0 |
 | Post hoc, first set | 13:00:50 → 13:04:02 IST |
 | Post hoc, second set | 13:18:56 → 13:20:12 IST |
+| Post hoc, third set | 13:39:13 → 13:45:02 IST (the runs that stopped early, at 13:35 and 13:38, are described in §4, item 15) |
+| Post hoc, fourth set | 13:45:17 → 13:47:07 IST |
+| Post hoc, fifth set | 13:48:15 → 13:48:57 IST (a first, one-case run at 13:47 was superseded) |
 
 ## 6. Limitations
 
@@ -613,7 +847,9 @@ What this shows, descriptively:
   - All four gate tests pass only with its assumed 0.975 after failures.
   - The measured hand-placed rates (0.842 on initial scenes, 0.612 after failures) are well below it, and the hand-placed grasp is not an upper limit (3.4).
 - **Every edge version assumes one constant success** for the edge model on every state, regardless of scene difficulty. That includes the break-even analysis and the measured-rate versions. No measured method behaves that way (1.2, 3.5).
-- **One object no method ever grasped** (EGAD E0) drives a large part of the ceiling gains (2.7).
+- **EGAD E0, which no method ever grasped, is in the object set.** Removing it lowers the ceiling gains by only 1.8–3.4 points (3.11).
+- **Both robots' shifts end because the battery runs out**, in the frozen scenario, and recharging during the shift is not modelled (3.8).
+- **The light robot's offloading gains depend on its GPU and battery figures** (3.8–3.10). The GPU figures are forum posts or assumptions.
 - **The object set under-represents hard shapes:** only 2 of EGAD's 7 hardest-to-grasp shapes are in it.
 - **The switching and hand-placed predictions** in 3.5 come from an estimator defined after the results were seen.
 - **What the simulation cannot show** (§10): PyBullet contact, rigid objects, synthetic depth noise, one gripper and one overhead camera. Absolute items per shift and energy rest on datasheet figures.
