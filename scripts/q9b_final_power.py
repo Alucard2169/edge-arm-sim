@@ -1,4 +1,4 @@
-"""PLANNING ONLY (revised 2026-12-24 ~22:00 IST: the "mean" truth mode added beside "draw"; both reported) (owner, 2026-12-24): power and run time for the draft final experiment
+"""PLANNING ONLY (revised 2026-12-24 ~21:35 IST: the "mean" truth mode added beside "draw"; both reported) (owner, 2026-12-24): power and run time for the draft final experiment
 (docs/phase2/final_preregistration.md). No trial; existing pilot-seed data only.
 
 Arms (complete items, up to 3 attempts, each retry from the arm's own failure):

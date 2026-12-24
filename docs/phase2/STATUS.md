@@ -1,6 +1,6 @@
 # Phase 2: status
 
-Updated 2026-12-24 ~22:00 IST. **Work has stopped for the owner's approval of the final experiment.** The latest report is `HANDOFF.md`, newest entry first. No trial has been run since the step-3 confirmation.
+Updated 2026-12-24 ~21:45 IST. **Work has stopped for the owner's approval of the final experiment.** The latest report is `HANDOFF.md`, newest entry first. No trial has been run since the step-3 confirmation.
 
 **Latest** (owner's instructions, 2026-12-24 ~21:00 and ~21:15 IST):
 - **Offline scorer screen (development; no trials):** no-go. The mean gain was −2.1 points over 5 splits, against the needed +3 (`scorer_offline_check.md`). A small screen did not show enough gain to justify a full test, and learning is listed under future work.

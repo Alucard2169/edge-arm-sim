@@ -4,6 +4,99 @@ This file only reports. It contains no instructions: instructions come only from
 
 ---
 
+## 2026-12-24 21:45 IST. Status: waiting for decision (scorer screen no-go; final experiment drafted; near-wall study dropped)
+
+**Latest commit before this entry:** `85295e4` (this entry is committed on top of it).
+
+**No trials were run.** No grasp was executed: the screen re-rendered the step-3 scenes for depth patches only.
+
+**A. Offline scorer screen (DEVELOPMENT): NO-GO.**
+- **Full record:** `docs/phase2/scorer_offline_check.md`. Data: `results/q9-scorer-offline/scorer_offline.json`.
+- **Order of events:**
+  - **21:09 IST:** the settings and the 3-point rule were committed (`20817f7`), before any patch or model existed.
+  - **21:18 IST:** after the side agent's note, your changes were recorded (`c6b1d37`). Before that, training had been started and stopped twice, before it reached the evaluation step:
+    - once because the CPU was at 83 °C and the script did not pace (a 75/70 °C pause was then added)
+    - once for your change
+  - **No scorer result existed or was seen** before `c6b1d37`.
+- **Reproduction:** all 100 scenes' candidates were rebuilt exactly, 1,000 patches.
+- **Scoring (your rule):**
+  - **Top-ranked grasp:** its 6 runs.
+  - **Other candidates:** their 2 first runs.
+  - **Scenes where the scorer picks the top-ranked grasp:** 0.
+  - **Training:** first runs only.
+  - **Test objects:** never seen.
+
+| Training objects | Mean gain over 5 splits | Interval (objects, then scenes; not used) |
+|---|---|---|
+| 9 | −9.1 points | [−14.5, −4.0] |
+| 18 | −5.2 | [−9.9, −1.1] |
+| **36** | **−2.1** (needed ≥ +3.0) | [−5.2, +0.9] |
+
+- **Wording, as instructed:** "a small screen did not show enough gain to justify a full test". Learning stops and is listed under future work in `thesis_outline.md`, item 10.
+- **Context at 100% training:**
+  - **Success of the chosen grasp:** top-ranked 0.787, scorer's choice 0.766, random candidate 0.620.
+  - **How often the scorer departs from the top-ranked grasp:** in 33% of scenes.
+  - **Test loss:** the scorer beats a constant predictor (0.634 against 0.668), but its choices are worse than GR-ConvNet's top-ranked grasp.
+- **Error chances at the observed k = 33,** from run noise only:
+  - a scorer with no real gain passes **4.2%** of the time
+  - one with a true 5-point gain fails **6.9%** of the time
+  - The table for k = 10–100 is in the file.
+
+**B. Final experiment drafted: `docs/phase2/final_preregistration.md`** (draft; not approved; nothing run).
+- **Arms:**
+  - **a:** the pilot setup
+  - **e:** the fixed setup
+  - **O:** e offloaded on JPEG-20 depth
+  - **L:** GG-CNN2 with the raised camera and the wall check
+  - **No scorer arm** (no-go).
+- **Complete items:** up to 3 attempts, each retry from that arm's own failure.
+- **Placements and size:** 45 fresh placements per object (seeds 2530–2574), 2,160 scenes × 4 arms, about **12.6 h** in all.
+- **Main tests:** 4 tests, one Holm family, with the pilot's coverage correction, the 3% test and the 1-point abandonment guardrail.
+  - **T1:** e vs a, on both robots.
+  - **T2:** O vs the best on-robot arm, on both robots. It is an intersection–union test: O must pass against both e and L.
+- **Also in the draft:**
+  - §7: the rule recomputed across link availability
+  - §8: perception timing on a quiet CPU, including the crop and wall check, charged in time and energy
+  - §0: a clear statement that the pilot's after-failure results apply only to its own setup
+
+**Power** (planning only; existing data; `results/q9-final-power/power.json`):
+
+| Test, at 45 placements per object | Planning effect | Power: pessimistic / optimistic / objects fixed | Detectable gain at 80% |
+|---|---|---|---|
+| T1-light, e vs a | +10.1% | 0.43 / 0.58 / 1.00 | 14.1% / 12.2% / 5.8% |
+| T1-industrial, e vs a | +10.2% | 0.49 / 0.65 / 1.00 | 13.5% / 11.6% / 5.5% |
+| T2-light, O vs e and O vs L | +13.3% and +18.4% [A] | about 0.80–0.96 for both parts together | |
+| T2-industrial, O vs e | 0% [A] | expected to fail | |
+
+**Heads-ups:**
+1. **T1 is underpowered if objects are resampled,** as in the pilot. The spread between objects of e − a (SD about 18 points, from thin data) dominates the interval, and more placements barely help.
+   - With objects resampled, T1 has about **43–65%** power at the planning +10%.
+   - Conditional on the 48 objects, it has about **100%** power, but the claim then covers these objects only.
+   - This needs your decision.
+2. **T2-industrial is expected to fail.** With equal success, the industrial robot gains nothing from offloading in this model, and "no gain of 3%" is also unlikely to be shown.
+   - The light robot's expected gain comes from the add-on GPU sleeping. That uses the forum-sourced GPU figures.
+3. **The planning rates for L are the pilot's GG-CNN2 rates [A].** No data exist for GG-CNN2 under the fixed setup. O's rates are taken as e's [A].
+4. **Correction to the earlier step-5 draft:** the robots' computers were swapped there. In `sim/params.py` the light robot's main computer is an Intel NUC (with an AGX Orin add-on GPU), and the industrial robot's is a Xavier NX. Fixed in `scorer_plan_draft.md`; the final draft uses × 1 for the light robot (NUC) and × 5 for the industrial robot (NX) [A].
+5. **The power script was revised once** after its first run. The first version redrew every object's true rates from wide posteriors, which is pessimistic. The optimistic and objects-fixed modes were added, and all three are reported.
+
+**C. The near-wall experiment is dropped permanently.** `wall_preregistration.md` is marked so.
+- **Final experiment:** the one in B.
+- **Thesis outline:** its scope, RQ3, contribution 3 and chapter 7 are rewritten to match and marked as **proposed** for your approval. Future work now includes the near-wall study (item 9) and the learned scorer (item 10).
+- **Also updated:** `STATUS.md`, `crop_wall_result.md` (pointer to the screen) and `scorer_plan_draft.md` (marked superseded).
+
+**Decisions needed from the owner:**
+1. **Approve, change or reject** `final_preregistration.md`: its arms, the 4-test family and the intersection–union form of T2.
+2. **Inference target for the main tests:**
+   - objects resampled, as in the pilot, with T1 at about 43–65% power
+   - or conditional on the 48 objects, with T1 at about 100% power, claims limited to these objects
+   - With objects resampled, placements could drop to 30 per object (about 8.8 h) at little cost.
+3. **Where O's wall check runs:** on the robot, as proposed and conservative, or on the edge.
+4. **O's fallback when the link is down:** e on the robot, as proposed.
+5. **Timing factors [A]:** × 1 for the light robot (NUC), × 5 for the industrial robot (Xavier NX).
+6. **Approval of the revised thesis-outline scope, RQ3, contribution 3 and chapter 7.**
+
+---
+
 ## 2026-12-24 20:55 IST. Status: waiting for decision (steps 1–4 finished; step 3 is a go by the rule, by one run)
 
 **Latest commit before this entry:** `4ebf147` (this entry is committed on top of it).
