@@ -1,32 +1,46 @@
-# Phase 2 Step 3 pilot: status
+# Phase 2: status
 
-Updated 2026-12-24, after the headroom check. **Step 3 is finished, and work has stopped for the owner. Step 4 has not been started. No new direction is proposed.**
+Updated 2026-12-24, after the near-wall analysis. **Work has stopped for the owner's approval of the final experiment. No trial has been run since the pilot.**
 
-- **Trials.** All are finished. The last trial ended at 12:42:26 IST; 0 scene errors and 8 error rows, which are counted as lost.
-- **Frozen analysis `9f8628b`** (the main result). It ran once, from 12:45:02 to 13:00:12 IST. Output: `results/q3-analysis-9f8628b/`.
-- **Report:** `docs/phase2/pilot_report.md`.
-  - **Gate.** All four tests pass only when the edge model is assumed to succeed at 97.5% after failures. At the measured rates, industrial (a) fails, with or without EGAD E0.
-  - **Light robot's (a) pass.** It comes mostly from offloading GR-ConvNet's first attempt (O), not from the edge model after failures (§3.6).
-  - **O's gain.** Over HHH it is mostly GPU power; over L-L-L, mostly grasp success (§3.8).
-  - **When it shrinks.** O's gain falls to about 3–8% when R becomes a GR-ConvNet policy, which happens when the GPU's awake power is low or the shift ends by time (§3.9, §3.10).
-  - **Battery.** Both robots' shifts end by battery. Recharging during the shift is not modelled.
-  - **EGAD E0** changes the ceiling gains by only 1.8–3.4 points (§3.11). An earlier claim that it adds a large share was wrong.
-- **Post hoc checks** (the owner's requests, made after the frozen result): report section 3, five sets, in `results/q3-posthoc-*/`.
-- **Decision note:** `docs/phase2/decision_note.md`.
-  - Parts: literature with a search log, Jetson AGX Orin power sources with a recompute, and Step 4 feasibility.
-  - It sets out evidence for and against (i) offloading for battery-limited robots and (ii) a stronger edge model on every attempt. No direction is chosen.
-  - No trials were run.
-- **Direction (owner, 2026-12-24):**
-  - **Study A, main:** shared failures between grasp methods; a backup model helps less than its first-attempt accuracy suggests.
-  - **Study B, application:** a simple energy- and network-aware rule.
-  - **Closed:** Step 4 and C1. C1 is reported as a negative result.
-- **Drafts for approval; no trial has been run:**
-  - `docs/phase2/failure_overlap_preregistration.md` (A): 6 methods with weights on disk; about 51,000 trials, about 2 days.
-  - `docs/phase2/confirm_preregistration.md` (B): rule fixed from pilot data, θ = 0.75; about 29,000 trials, about 25 h.
-  - `docs/phase2/thesis_outline.md`.
-- **Literature for A:** the principle (coincident failures limit redundancy) is known from software reliability and ensembles. Its measurement for grasp retries was not found (`search_log.md`).
-- **EGAD training set:** unreachable (QUT server timed out on 2026-12-24 at 15:27 IST).
-- **Questions for the owner:**
-  - approval of A and B
-  - copying GG-CNN's architecture into our code from `ext/ggcnn`, already on disk (BSD-3)
-  - the novelty judgement for A
+**Pilot and frozen analysis (unchanged)**
+- **Trials:** finished. The last trial ended at 12:42:26 IST; there were 0 scene errors, and the 8 error rows are counted as lost.
+- **Frozen analysis `9f8628b`:** the main result. It ran once, 12:45:02–13:00:12 IST. Output: `results/q3-analysis-9f8628b/`.
+- **Report:** `pilot_report.md`. C1 is a negative result. The post hoc checks are in section 3.
+- **Decision note:** `decision_note.md`.
+- **Headroom check:** `headroom_result.md`.
+- **Rule predictions** (exploratory): `results/q5-rule-predictions/`.
+
+**Owner's decisions, 2026-12-24**
+- Studies A (`failure_overlap_preregistration.md`) and B (`confirm_preregistration.md`) are **dropped**, not on hold. Both files are kept as records.
+- **The near-wall study is the final experiment.** After it, every result is frozen and no new direction is proposed. Other ideas are under future work in `thesis_outline.md`.
+- No second bin and no extra trials beyond the final experiment's plan.
+
+**Near-wall finding (exploratory, pilot data, no trials): `wall_effect_result.md`**
+- **It reproduces from the raw trials.** Using the first failing seed's final pose:
+  - within 50 mm of a wall: −36.1 points (−41.5 to −30.8), 152 of 379 states
+  - elsewhere: −4.3 (−9.6 to +0.4)
+- **Other explanations do not account for it:**
+  - Corners are worse (−58), but one wall alone gives −34.
+  - Tilt, failure type, distance moved and initial scene difficulty do not explain it.
+  - The effect fades between 50 and 70 mm.
+- **Two quantities, reported separately:**
+  - the drop: −25.5 points against the scene's own first attempt
+  - the share of failures that end near a wall: 40.1%, which depends on the bin and the objects
+- **GR-ConvNet:** its match to scene difficulty is −16 near a wall cancelling +21 away. The text is corrected in the pilot report (§1.2, §3.5), the decision note (item 4), study A's draft and the thesis outline.
+- **Items per shift** against the near-wall share (0–60%):
+  - Free relocation gains 3% only at a share of 44% (light) or 48% (industrial). At this bin's 40%, it gains +2.7% / +2.5%.
+  - A push costing 4 s or more never gains 3%; it breaks even at 6.8 s / 4.7 s.
+  - The hand-placed stand-in gains +5.0% / +4.6%.
+- **60 × 40 cm bin:** an ESTIMATED share of 16–20%. No gain is claimed for other bins.
+- **Literature:** 11 queries, in `search_log.md`. Pushing away from walls is known (Danielczuk et al., CASE 2018). No work was found that chooses between push, model switch and server after a failure.
+
+**Draft for approval: `wall_preregistration.md`** (final experiment; no trial has been run)
+- **Cause:** fresh near-wall placements against fresh centre placements (C1), and against post-failure near-wall states (C2, ±15 points).
+- **Remedy:** retry, switch, hand-placed, a push executed in physics with its time and energy charged, and free relocation.
+- **Main result:** items per shift on both robots with the abandonment cap, as a curve over the near-wall share.
+- **Size:** about 13,500 trials, about 11.9 h. This includes a push development stage on pilot states only (≤ 400 pushes) before freezing.
+- **How the offloading rule combines** with pushing, offloading and giving up: §10.
+
+**Questions for the owner**
+- Approval of `wall_preregistration.md`, including stage 0 (push development on pilot states) and the C2 margin of ±15 points.
+- **EGAD training set:** unreachable (QUT server timed out on 2026-12-24 at 15:27 IST). The final experiment does not need it.

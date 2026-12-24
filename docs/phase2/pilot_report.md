@@ -79,7 +79,12 @@ The comparison is the same network, unmasked, from the same saved state after it
 
 What this shows:
 - **Success after a failure is far below first-attempt success** for both networks, so H1 fails.
-- For GR-ConvNet the drop is fully explained by **scene difficulty**: scenes that fail once are hard scenes. The failure itself adds nothing measurable.
+- For GR-ConvNet the measured rate **matches** the rate predicted from scene difficulty **on average**. ~~The drop is fully explained by scene difficulty; the failure itself adds nothing measurable.~~
+  - **Correction (2026-12-24, post hoc, `wall_effect_result.md` §3):** the match is two effects cancelling, not an absence of effect.
+    - Where the failure left the object within 50 mm of a wall, GR-ConvNet did **16 points worse** than predicted (0.244 against 0.407; −30.0 to −3.4).
+    - Where it left the object away from the walls, it did **21 points better** (0.518 against 0.308; +7.4 to +34.0).
+    - Scene difficulty alone does not explain GR-ConvNet's drop. The failed attempt changes the scene in two opposite directions.
+    - The frozen numbers in the table are unchanged.
 - For GG-CNN2, the same network does **better** after its own failure than scene difficulty predicts.
 
 **Switching and masking** (**post hoc**, §3.5). The predicted rate is the option's own network's first-attempt success on the same scenes, weighted by the failing network's failure rate:
@@ -573,9 +578,11 @@ Per object:
 Intervals on the masked rows' first-attempt and predicted columns are those of the unmasked row above.
 
 What this shows, descriptively:
-- **The network that just failed** does as well as scene difficulty predicts (H) or better (L), masked or not.
+- **The network that just failed** does as well as scene difficulty predicts (H) or better (L), masked or not, **on average**.
+  - **Correction (2026-12-24, post hoc):** for H this average hides −16 points near a wall and +21 points away from the walls (`wall_effect_result.md` §3).
 - **Every other option** does worse at the post-failure state than its success on the same scenes' initial state predicts, by about 15–23 points. That holds for the other network, masked or not, and for the hand-placed grasp.
-- **A possible reading:** the failed attempt changes the scene (80.5% of failures moved the object), and what made another method succeed on the initial scene often does not survive that change. This pattern was not pre-registered, and the switching prediction is an estimator chosen after the results were seen.
+- **A possible reading:** the failed attempt changes the scene (80.5% of failures moved the object), and what made another method succeed on the initial scene often does not survive that change.
+  - **Update (2026-12-24, post hoc):** the change that matters is mostly **where the object ends**. Within 50 mm of a wall (40% of states), every option does 31–39 points worse than on the object's other placements. Away from the walls, every option does 1–7 points worse (`wall_effect_result.md` §1). This pattern was not pre-registered, and the switching prediction is an estimator chosen after the results were seen.
 
 ### 3.6 The light robot's gain at the measured rates, split (third request, item 1)
 

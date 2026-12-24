@@ -153,3 +153,60 @@ In grasping, these searches found only related work:
 - benchmarks with per-object tables (arXiv 2503.11163)
 
 None measures how often a different grasp detector succeeds from the same post-failure state, separates scene difficulty from the change made by the failed attempt, or tests whether first-attempt overlap predicts a backup's value. So the contribution would be a measurement in grasping of a known principle, not a new principle.
+
+## 2026-12-24: near-wall grasping, pushing, choice of recovery (final experiment)
+
+Web search, "standard" mode, in this order (11 queries):
+1. grasp success near bin walls corners collision parallel gripper bin picking objects against wall
+2. push object away from wall before grasping pre-grasp manipulation bin picking non-prehensile
+3. learning synergies between pushing and grasping push to create grasp affordance clutter 2021 2022 2023
+4. robot grasp failure recovery choose between push regrasp switch planner or request remote assistance decision
+5. grasping in confined spaces objects near walls bin edge low grasp success dexterous manipulation wall-assisted grasping
+6. Danielczuk "Linear Push Policies to Increase Grasp Access for Robot Bin Picking" CASE 2018
+7. "Learning to Grasp the Ungraspable with Emergent Extrinsic Dexterity" CoRL 2022 wall
+8. "Picking Bins Empty" hierarchical hybrid bin-picking side walls grasp success
+9. Fleet-DAgger interactive robot fleet learning scalable human supervision CoRL 2022 robots request help allocation
+10. bin picking push grasp near bin wall IEEE Robotics and Automation Letters 2022 2023 2024 pushing objects away from container walls
+11. robot manipulation after grasp failure decide offload to cloud server or retry locally energy latency
+
+**Not searched:** IEEE Xplore and Google Scholar directly. No database (OpenAlex or arXiv API) queries were made in this round.
+
+**Found, by question** (access is abstract or search snippet unless noted):
+
+**Grasping near bin walls**
+- **Töper et al.,** *Picking Bins Empty*, IROS 2026 (accepted; arXiv:2608.28175; full text read earlier, `lit_table.md`). Failures and deadlocks concentrate on objects near the bin's side walls.
+- **Corner-Grasp,** arXiv:2504.01861 (preprint). A multi-mode gripper (suction plus fingers) and collision-avoidance planning near bin walls and corners.
+- **A finger hitting the wall** is the stated failure mechanism, in a placement paper (arXiv:2110.00992, preprint) and in the Corner-Grasp text.
+- **Not found:** a published curve of grasp success against distance to a wall.
+
+**Pushing to the centre**
+- **Danielczuk, Mahler, Correa, Goldberg,** *Linear push policies to increase grasp access for robot bin picking*, IEEE CASE 2018. Peer-reviewed, foundational, before 2021.
+  - Push policies that account for bin walls and corners.
+  - Pushing raised the chance of a successful grasp by more than 15% on scenes Dex-Net could not grasp.
+  - On a physical ABB YuMi, the best policy raised grasp quality by 24%.
+- **Zeng et al.,** *Learning synergies between pushing and grasping*, IROS 2018 (before 2021): push–grasp in clutter.
+- **Zhou & Held,** *Learning to grasp the ungraspable with emergent extrinsic dexterity*, CoRL 2022 (PMLR 205, 2023). Pushes the object *against* a wall to expose a grasp; 78% success.
+- **ExDex,** arXiv:2503.23120 (preprint): a dexterous hand pushes objects to walls before grasping.
+- **USPTO 12115677** (patent): sweep or pinch items away from bin walls.
+- **Not found:** a 2021–2026 peer-reviewed paper on pushing objects *away* from bin walls to aid a learned grasp detector.
+
+**Choosing, after a failure, between moving the object, switching model and asking a server**
+- **DiMuRe,** arXiv:2611.04226 (preprint): tiered recovery, from replay to regrasp to a larger model.
+- **PokeRRT,** arXiv:2201.13428: poking as a recovery tactic.
+- **FoRe,** arXiv:2611.27011 (preprint): force-detected failure, then a switch to a retry policy.
+- **Fleet-DAgger,** CoRL 2022 (PMLR 205): allocating remote human help across a robot fleet.
+- **Warehouse patents:** escalation to a remote operator after repeated failures.
+- **Chinchali et al.,** Auton. Robots 2021 (in `lit_table.md`): offloading decisions under network conditions, not triggered by failure.
+- **Pohland et al.,** arXiv:2603.18284 (in `lit_table.md`): onboard against offloaded compute, energy and latency.
+- **Not found:** any work that makes this three-way choice, or that charges a push's time and energy against items per shift.
+
+**Plainly, what is known:**
+- Walls hurt parallel-jaw grasps.
+- Pushing can restore grasp access.
+- Tiered recovery and remote help exist.
+
+**Not found:**
+- the size of the post-failure wall effect for learned grasp detectors, and whether it comes from the wall or the failure
+- what a push, a model switch or a stronger model is worth in items per shift on a battery-limited robot
+
+These searches do not show that no such paper exists.

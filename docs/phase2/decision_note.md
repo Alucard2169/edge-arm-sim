@@ -57,7 +57,7 @@ These are simulation results only, with the power figures discussed in Part 2.
 3. **The best on-robot policy depends on GPU cost.**
    - With an expensive awake GPU, the rule picks GG-CNN2 only (L-L-L), and O beats it by +21.7%.
    - With a cheap GPU, or a shift that ends by time, the rule picks a GR-ConvNet policy, and O's gain over it is +3.6% to +8.1% (§3.9, §3.10).
-4. **After a failure, the scene is harder for every method except the one that failed.** The other network and the hand-placed grasp do 15–23 points worse than their success on the same scenes predicts (§3.5). This was not found in the searches, and it bears on any "stronger model after a failure" claim.
+4. **After a failure, the scene is harder for every method except the one that failed.** *(Corrected 2026-12-24, post hoc: the scene is harder for **every** method where the failure left the object within 50 mm of a bin wall, including the one that failed. GR-ConvNet's average match to its prediction is −16 points near the walls cancelling +21 points away. See `wall_effect_result.md`.)* The other network and the hand-placed grasp do 15–23 points worse than their success on the same scenes predicts (§3.5). This was not found in the searches, and it bears on any "stronger model after a failure" claim.
 
 The closest prior work, Pohland et al., is a preprint. Items 1–3 extend it from runtime hours to items per charge, and from always-on GPUs to a GPU that sleeps.
 

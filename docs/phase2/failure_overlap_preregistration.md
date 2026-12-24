@@ -1,6 +1,8 @@
 # Pre-registration (draft for approval), main study A: shared failures between grasp methods
 
-**Status:** DRAFT, 2026-12-24. No trial has been run for it, and nothing third-party has been downloaded.
+**Status: DROPPED** (owner, 2026-12-24). It will not be run. It was first put on hold after the near-wall finding, then dropped when the owner made the near-wall study the final experiment (`wall_preregistration.md`). It is kept as a record, and its question is listed under future work in `thesis_outline.md`. No trial was run for it, and nothing third-party was downloaded.
+
+*Original status line:* DRAFT, 2026-12-24.
 - **Freezing:** on approval, the methods, measures, tests and analysis code are frozen and committed, with the hash recorded here, before any trial.
 - **Closed work:** Step 4 and C1 are closed. C1 is reported as a negative result in `pilot_report.md`.
 
@@ -23,6 +25,8 @@
 **What this study adds:** a measurement of a known principle in a new domain, not a new principle.
 
 **The pilot's exploratory hint** (pilot report §3.5): from the same post-failure state, switching between GR-ConvNet and GG-CNN2 did 19–21 points worse than predicted from scene difficulty, and the hand-placed grasp 15–17 points worse. Each network after its *own* failure matched (GR-ConvNet) or beat (GG-CNN2) its prediction.
+- **Correction (2026-12-24, post hoc):** GR-ConvNet's match is an average of −16 points where the failure left the object within 50 mm of a wall and +21 points elsewhere (`wall_effect_result.md` §3).
+- **The switching shortfall** is also concentrated near the walls: −38 points near, against −8 away, measured against the scene's own first attempt.
 
 ## 2. Methods (all with weights already on disk; nothing downloaded)
 

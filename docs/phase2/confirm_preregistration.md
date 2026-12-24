@@ -1,6 +1,11 @@
 # Pre-registration (draft for approval), study B: the energy- and network-aware rule, a smaller confirming test
 
-**Status:** DRAFT, 2026-12-24. No trial has been run for it.
+**Status: DROPPED** (owner, 2026-12-24). It will not be run.
+- **Why it is kept:** the rule's choices and predictions in §1 and §3 remain an **exploratory** pilot-data result (`results/q5-rule-predictions/`).
+- **Its use now:** `wall_preregistration.md` §10 states how the rule combines with the wall decision.
+- **Future work:** its confirmation is listed there in `thesis_outline.md`.
+
+*Original status line:* DRAFT, 2026-12-24. No trial has been run for it.
 - **Scope:** study B is the application of the main study A (`failure_overlap_preregistration.md`). Step 4 and C1 are closed.
 - **Where its choices come from:** the rule's threshold, its retry steps and the predictions below come from **existing pilot data only**. Script: `scripts/q5_rule_predictions.py`; output: `results/q5-rule-predictions/`; no trial.
 - **History:** this replaces the first draft of this file, written earlier the same day for a rule without an availability condition.

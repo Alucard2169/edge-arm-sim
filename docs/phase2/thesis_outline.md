@@ -1,24 +1,34 @@
-# Thesis outline (draft for approval, 2026-12-24)
+# Thesis outline (draft for approval; revised 2026-12-24 after the near-wall finding)
 
 **Title (fixed):** Rule-Based Adaptive Offloading for Energy- and Network-Aware Robotic Arm Manipulation at the Edge
 
+**Scope (owner, 2026-12-24):**
+- The near-wall study (`wall_preregistration.md`) is the **final experiment**.
+- After it, every result is frozen and no new direction is proposed. Other ideas are listed under future work below.
+- Studies A (shared failures) and B (confirming the rule) are **dropped**.
+
 **Problem.** A mobile manipulator can run grasp perception on its own computer or offload it to an edge server.
 - **The tempting design:** after a failed grasp, escalate to a stronger model, perhaps at the edge.
-- **The question:** does a second model actually rescue a failed grasp? If not, what should decide where perception runs on a robot limited by battery and Wi-Fi?
+- **The question:** when does offloading pay for a robot limited by battery and Wi-Fi? And what actually limits recovery after a failed grasp?
 
 **Research questions**
 
 | | Question |
 |---|---|
-| RQ1, main (study A) | How much does a backup grasp model add after another model's failure? Is the shortfall due to shared scene difficulty or to the failed attempt changing the scene? Does first-attempt overlap predict a backup's value? |
-| RQ2 (C1, reported as negative) | Does escalating to an edge model after a failure add at least 3% items per shift over the best on-robot policy? |
-| RQ3, application (study B) | When does offloading pay for a battery-limited robot? Does a simple energy- and network-aware rule get within 3% of the best possible adaptive rule, without abandoning more items? |
+| RQ1 (C1, pre-registered; negative) | Does escalating to an edge model after a failure add at least 3% items per shift over the best on-robot policy? |
+| RQ2 (pilot data; exploratory) | When does offloading pay for a battery-limited robot, and can a simple energy- and network-aware rule capture it within the abandonment limit? |
+| RQ3 (final experiment; pre-registered) | After a failure, how much does ending near a bin wall lower success? Is that caused by the wall or by the failure? Which remedy pays in items per shift: retry, switch model, a stronger model, or a push executed in physics? |
 
 **Contributions**
-1. **A measurement of shared failures between grasp detectors in sequential retries** (RQ1). It covers six methods, splits the effect into scene difficulty and the change made by the failed attempt, and tests whether first-attempt overlap predicts backup value.
-   - The principle, that coincident failures limit redundancy, is known from software reliability and ensembles. Its measurement for grasp retries was not found.
-2. **A pre-registered negative result on escalation after failure** (RQ2), explained by contribution 1.
-3. **An energy account of offloading** (RQ3). The gain comes from not keeping an add-on GPU awake, only while the battery ends the shift, and a simple rule captures it. This covers the boundary between battery-limited and time-limited shifts and the abandonment guardrail.
+1. **A pre-registered negative result on escalation after failure** (RQ1).
+2. **An energy account of offloading** (RQ2, exploratory).
+   - The gain comes from not keeping an add-on GPU awake, and only while the battery ends the shift.
+   - The headroom over the best fixed rule is small wherever the link is up at least 50% of the time.
+   - A simple rule (θ = 0.75) is predicted to capture the gain within the abandonment limit.
+3. **The near-wall effect after a failed grasp and its remedies** (RQ3).
+   - The size of the effect and its cause, the wall or the failure.
+   - The share of failures that end near a wall, reported separately and tied to bin size.
+   - Items per shift for retry, switch, a stronger-model stand-in, a push with its time and energy charged, and free relocation, on two robots with the abandonment limit.
 4. **From Phase 1:**
    - an a-priori fluid bound that predicts the value of battery-aware placement (F8)
    - a training-free deployment rule (F11)
@@ -26,28 +36,59 @@
 
 **Chapters**
 1. Introduction
-2. Background: offloading and robot energy; grasp failure and retries; redundancy, ensembles and cascades (where the principle is known)
-3. Testbed and methods: PyBullet cell, fork-restored scene trees, shift model, power figures and their sources, pre-registration practice
+2. **Background:**
+   - offloading and robot energy
+   - grasp failure and retries
+   - grasping near bin walls and pushing for grasp access
+   - redundancy and cascades
+3. **Testbed and methods:**
+   - the PyBullet cell, fork-restored scene trees and the shift model
+   - power figures and their sources
+   - pre-registration practice
 4. Phase 1: energy- and network-aware placement (F1–F12)
-5. **Shared failures between grasp methods (study A; main)**
-6. Escalation after failure: the pre-registered C1 pilot (negative)
-7. When offloading pays: energy accounting, the simple rule, headroom (study B)
-8. Discussion: simulation-only limits, forum-sourced GPU figures, no recharging, one gripper and camera; what transfers
-9. Conclusion
+5. Escalation after failure: the pre-registered C1 pilot (negative)
+6. When offloading pays: energy accounting, headroom, the simple rule (exploratory)
+7. **After a failure near a wall: cause and remedies (final experiment)**
+8. **Discussion:**
+   - simulation-only limits
+   - one 30 × 30 cm bin, with objects that never start near a wall
+   - forum-sourced GPU figures
+   - no recharging
+   - one gripper and camera
+   - what transfers
+9. Conclusion and future work
 
 **What each finding supports**
 
 | Finding | Status | Supports |
 |---|---|---|
-| Phase 1: inference energy is negligible; the add-on GPU kept awake is the cost (F1) | Phase 1, measured in simulation | Ch. 4, 7 |
+| Phase 1: inference energy is negligible; the add-on GPU kept awake is the cost (F1) | Phase 1, measured in simulation | Ch. 4, 6 |
 | Phase 1: a battery signal adds ≤ 2.2%; a live link reading adds nothing over a radio map (F2, F4) | **Negative**, Phase 1 | Ch. 4: simple rules suffice |
-| Phase 1: fluid bound predicts battery-aware value; deployment rule near the ceiling (F8, F11, F12) | Phase 1, out of sample | Contribution 4; Ch. 4, 7 |
-| Retries are hard because the scene is hard: GR-ConvNet's drop after failure is fully scene difficulty; H1 fails | Pilot, pre-registered | RQ1 motivation; Ch. 5–6 |
-| Switching network, or the hand-placed grasp, after a failure does 15–23 points worse than predicted | Pilot, **exploratory** | RQ1 hypothesis S1; **confirmed or not by study A** |
-| The hand-placed grasp is not an upper limit (networks succeeded in 116 of 147 states where it failed) | Pilot, exploratory | Ch. 3, 6: a measured "ceiling" is not a ceiling |
-| Edge-after-failure passes only at the assumed 97.5%; industrial (a) fails at measured rates; light (a) passes mainly through offloading | Pilot, pre-registered plus post hoc | **RQ2 negative**; Ch. 6 |
-| Light-robot offloading gain is GPU awake power, only while the shift ends by battery; about 3% once it ends by time | Post hoc, **exploratory** | RQ3; **confirmed or not by study B** |
-| Adaptive rules add < 3% over the best fixed rule wherever the link is up ≥ 50% (abandonment cap applied) | Headroom check, **exploratory** | RQ3 (P2 of study B) |
+| Phase 1: the fluid bound predicts battery-aware value; the deployment rule is near the ceiling (F8, F11, F12) | Phase 1, out of sample | Contribution 4; Ch. 4, 6 |
+| Success after a failure is far below first-attempt success (H1 fails). GR-ConvNet matches its scene-difficulty prediction **only on average**: −16 points near a wall, +21 away (**corrected 2026-12-24**) | Pilot pre-registered; split post hoc | Ch. 5, 7 |
+| The drop after a failure is concentrated near the walls: −36 points within 50 mm (40% of states), −4 points elsewhere. Not explained by corners, tilt, failure type, distance moved or initial difficulty | Pilot, **exploratory** (q6) | RQ3; **confirmed or not by the final experiment** |
+| Switching network, or the hand-placed grasp, after a failure does 15–23 points worse than predicted, mostly near the walls | Pilot, **exploratory** | Ch. 5, 7 |
+| The hand-placed grasp is not an upper limit (networks succeeded in 116 of 147 states where it failed) | Pilot, exploratory | Ch. 3, 5 |
+| Edge-after-failure passes only at the assumed 97.5%; industrial (a) fails at measured rates; light (a) passes mainly through offloading | Pilot, pre-registered plus post hoc | **RQ1 negative**; Ch. 5 |
+| Light-robot offloading gain is GPU awake power, only while the shift ends by battery; about 3% once it ends by time | Post hoc, **exploratory** | RQ2; Ch. 6 |
+| Adaptive rules add < 3% over the best fixed rule wherever the link is up ≥ 50% (abandonment cap applied) | Headroom check, **exploratory** | RQ2; Ch. 6 |
+| The rule (θ = 0.75) is predicted to gain +11.4% / +15.2% at 75% / 95% availability on 8 h battery-limited shifts, within the cap | Pilot data, **exploratory** (q5); confirmation dropped | RQ2; Ch. 6 |
+| At the pilot's 40% near-wall share, pushing gains < 3% even at no cost (+2.7% light, +2.5% industrial). A stronger-model stand-in gains +4.6% to +5.0% | Pilot data, **exploratory** (q6b) | RQ3 predictions; **tested by the final experiment** |
 | Edge models that could run on the laptop's CPU: none meets every criterion; Step 4 closed | Decision note | Ch. 8 (scope) |
 
-**Negative results reported as such:** C1 (RQ2); the battery signal and the live link reading (Phase 1); the hand-placed "ceiling"; a stronger edge model with no candidate. If study A or B fails its primary tests, that is reported the same way.
+**Negative results reported as such:**
+- C1 (RQ1)
+- the battery signal and the live link reading (Phase 1)
+- the hand-placed "ceiling"
+- a stronger edge model with no candidate
+- if the final experiment's push does not reach +3%, as predicted
+
+**Future work** (not proposed for this thesis; listed only)
+1. Shared failures between grasp methods: the dropped study A. How much a backup model adds after another model's failure, across six methods; whether first-attempt overlap predicts backup value.
+2. Confirming the energy- and network-aware rule on new placements: the dropped study B, including the loss cases (congested link, upload energy, compression).
+3. Other bins and clutter. Measure the near-wall share and the push's value in larger bins (for example 60 × 40 cm, where §5 of `wall_effect_result.md` only estimates the share) and with several objects per bin.
+4. Objects that start near walls in normal operation, and corner-specific handling.
+5. Other grippers near walls (suction, multi-mode), and learned push policies in place of the scripted push.
+6. A stronger grasp model that could run at the edge, if one meets the decision note's criteria. The hand-placed stand-in suggests about +5% items per shift.
+7. Real-robot validation: Jetson power measured on hardware, a real Wi-Fi link, and in-shift recharging.
+8. Fleets sharing one edge server and one link.
