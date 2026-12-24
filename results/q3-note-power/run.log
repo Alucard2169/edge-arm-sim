@@ -1,0 +1,5 @@
+  model values (23 W inference): O_vs_HHH +0.169 O_vs_R +0.217 R picked L-L-L
+  best-sourced: idle 7, sleep 1.1, inference +16, wake 3.5: O_vs_HHH +0.169 O_vs_R +0.217 R picked L-L-L
+  low inference: idle 7, inference +8: O_vs_HHH +0.168 O_vs_R +0.217 R picked L-L-L
+  high idle (unsourced blog): idle 12, inference +16: O_vs_HHH +0.282 O_vs_R +0.216 R picked L-L-L
+power recompute written

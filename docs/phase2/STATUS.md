@@ -1,6 +1,6 @@
 # Phase 2 Step 3 pilot: status
 
-Updated 2026-12-24, after the report's third revision. **Step 3 is finished, and work has stopped for the owner. Step 4 has not been started. No new direction is proposed.**
+Updated 2026-12-24, after the decision note. **Step 3 is finished, and work has stopped for the owner. Step 4 has not been started. No new direction is proposed.**
 
 - **Trials.** All are finished. The last trial ended at 12:42:26 IST; 0 scene errors and 8 error rows, which are counted as lost.
 - **Frozen analysis `9f8628b`** (the main result). It ran once, from 12:45:02 to 13:00:12 IST. Output: `results/q3-analysis-9f8628b/`.
@@ -12,4 +12,8 @@ Updated 2026-12-24, after the report's third revision. **Step 3 is finished, and
   - **Battery.** Both robots' shifts end by battery. Recharging during the shift is not modelled.
   - **EGAD E0** changes the ceiling gains by only 1.8–3.4 points (§3.11). An earlier claim that it adds a large share was wrong.
 - **Post hoc checks** (the owner's requests, made after the frozen result): report section 3, five sets, in `results/q3-posthoc-*/`.
-- **Questions for the owner:** none open.
+- **Decision note:** `docs/phase2/decision_note.md`.
+  - Parts: literature with a search log, Jetson AGX Orin power sources with a recompute, and Step 4 feasibility.
+  - It sets out evidence for and against (i) offloading for battery-limited robots and (ii) a stronger edge model on every attempt. No direction is chosen.
+  - No trials were run.
+- **Questions for the owner:** the choice of direction. Also, if Step 4 is considered, approval to run third-party model code to time it on the CPU.
