@@ -4,6 +4,42 @@ This file only reports. It contains no instructions: instructions come only from
 
 ---
 
+## 2026-12-24 22:35 IST. Status: running (final experiment frozen; main run starting)
+
+**Frozen commit:** `c2c621f`, recorded in `FROZEN_COMMIT.md` before any trial on seeds 2530–2574. This entry is committed on top of it.
+
+**Approval (owner, ~21:50 IST)** with these changes, all in `docs/phase2/final_preregistration.md`:
+1. **T1** (e vs a) is conditional on the 48 objects. The claim is limited to them, and the object-resampled interval is reported beside it.
+   - This was chosen after seeing the power calculation and before any trial.
+   - T1 is described as the effect of correcting our own setup, not as a new method.
+2. **T2-industrial** is descriptive. The Holm family is now 3 tests: T1-light, T1-industrial and T2-light.
+3. **e with pre-wake,** in the shift model, is a stronger on-robot baseline.
+   - It is reported next to T2-light everywhere, with the wording rule.
+   - It is included in the rule comparison.
+   - Sleep entry [A] is 0.5 s at awake power, varied over 0, 0.5 and 2 s.
+4. **The GPU figures are varied:** awake 4, 7 and 10 W × asleep 0.5, 1.1 and 3 W. The 7 W, 1.1 W and 3.5 s values come from forum posts.
+5. **Accepted as proposed:** 45 placements, O's wall check on the robot, e on the robot when the link is down, and timing factors × 1 and × 5 with sensitivity.
+
+**Pre-run checks: all passed.**
+- **Stage 0** (`results/q10-final/stage0.json`; development seeds only):
+  - reproduction of the pilot's GR-ConvNet grasp, the pilot's GG-CNN2 grasp and the JPEG-20 roundtrip: 20 of 20 each
+  - determinism: 46 of 46 attempt rows identical, 0 errors
+  - raised camera clear: 10 of 10
+  - **projected total: 8.5 h**
+- **Full analysis on made-up data** (`results/q10-final-fake/analysis.json`): it ran in 3.2 min with B = 50,000, and the Monte Carlo check of the closed form agreed within 0.5% in 18 of 18 cases.
+- **Committed and pushed:** all scripts and the pre-registration.
+
+**Running now:** `scripts/q10_run.sh` runs, in order:
+1. the main trials: 2,160 scenes × 4 arms
+2. the timing run on a quiet CPU
+3. the analysis, once
+
+**Outcomes are not looked at during the run.** Only `results/q10-final/progress.log` is read, and it holds scene and error counts, elapsed time and the projection.
+
+**Decisions needed now:** none.
+
+---
+
 ## 2026-12-24 21:45 IST. Status: waiting for decision (scorer screen no-go; final experiment drafted; near-wall study dropped)
 
 **Latest commit before this entry:** `85295e4` (this entry is committed on top of it).
