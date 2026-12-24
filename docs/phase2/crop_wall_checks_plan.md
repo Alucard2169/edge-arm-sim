@@ -110,3 +110,42 @@ The owner's request (2026-12-24, after the near-wall pre-registration was put on
 - The same wall check is applied to every method compared.
 
 **5. Near-wall results** are reported only from the fix stage: how much of the drop the crop, the camera and the wall check recover, and what remains.
+
+**2026-12-24 18:21 IST: main measure changed (owner). Analysis only, no new trials.**
+
+**Interim counts seen before this change** (all from stage fix, setups b, c, d only):
+
+| When | Near-wall success | Away success |
+|---|---|---|
+| ~70 rows | b 0.42 (12 trials), c 0.50 (10), d 0.60 (10) | b 0.62 (8), c 0.25 (8), d 0.62 (8) |
+| 261 rows | b 0.39 (36), c 0.31 (36), d 0.56 (36) | b 0.59 (34), c 0.45 (33), d 0.61 (33) |
+| 423 rows | b 0.41 (70), c 0.33 (70), d 0.47 (70) | b 0.63 (43), c 0.51 (43), d 0.60 (43) |
+
+- **Wall check on unchecked (b) grasps, at 261 rows:**
+  - near: flagged 5/19 (0.26) against not flagged 9/17 (0.53)
+  - away: flagged 0/3 against not flagged 20/31
+- **Also seen:** the 12-trial smoke run (scratchpad) and the 3-state checks of a–d.
+- **Not seen:** no paired comparison with (a), no result for (e), no first-attempt result and no step-3 result.
+
+**New main measure:**
+
+**1. Near-wall change.** For each fix, the paired change in near-wall success on the same 152 states, with a 95% interval: b − a, c − a, d − a and e − a.
+
+**2. Away change, always beside it.** The same paired change on the 152 away states.
+- If a fix lowers away success, the report says so plainly.
+- If the interval is wide, it says the data can't tell.
+
+**3. The split into parts uses changes in near-wall success, not changes in the gap:**
+- crop: b − a and d − c
+- wall check: c − a and d − b
+- camera: e − d
+
+The gap version (near minus away) is kept as a secondary table.
+
+**4. Share of the drop recovered.** The gain in near-wall success divided by the original drop of (a), which is a's away success minus a's near-wall success. A fix gets no credit for lowering away success.
+
+**5. Gap left.** The near-wall gap that remains, measured against a's original away success, with the hand-placed grasp as reference.
+
+**6. Unchanged:** the rule for choosing the step-3 setup. It already uses near-wall and away success separately.
+
+**Code:** `scripts/q8b_crop_wall_analysis.py`. It runs automatically after the fix and first-attempt stages.

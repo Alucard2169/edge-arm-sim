@@ -5,7 +5,12 @@ the near-wall drop (near minus away), and the drop against the object's other pl
   a  = the pilot's own GR-ConvNet attempt-2 rows from the same state with the same noise seeds (reps 0-1 near,
        rep 0 away); 20 of them re-run as a determinism check
   hand-placed = the pilot's hand-placed grasp from the same state (1 trial; no camera, no wall check)
-Decomposition of the near-wall drop, paired by state (order-dependent; both orders reported where measured):
+MAIN MEASURE (owner, 2026-12-24 18:21 IST): for each fix, the paired change in near-wall success on the same 152 states
+against a, with its 95% interval, always beside the same paired change on the 152 away states. The split into crop,
+wall check and camera uses changes in near-wall success: crop b - a and d - c; wall check c - a and d - b; camera
+e - d. Share of the drop recovered = near-wall gain / original drop of a (away - near of a); lower away success earns
+no credit. Also: the near-wall gap left against a's away success, with the hand-placed grasp as reference.
+SECONDARY: the decomposition of the near-wall drop (near minus away), paired by state (order-dependent):
   crop part    = drop(c) - drop(d)  [with the wall check]   and  drop(a) - drop(b)  [without]
   wall part    = drop(b) - drop(d)  [centred crop]          and  drop(a) - drop(c)  [central crop]
   camera part  = drop(d) - drop(e)  (only this order was run)
@@ -248,6 +253,28 @@ def main():
     out["decomposition"]["total: drop a"] = res["a"]["drop_near_minus_away"]
     out["near_paired_vs_a"] = {v: boot([u for u in units if u["near"] and u[v] is not None and u["a"] is not None],
                                        lambda z, v=v: float(np.mean([u[v] - u["a"] for u in z]))) for v in "bcde"}
+    # owner, 2026-12-24 18:21 IST: main measure = paired change in success on the same states, near and away separately;
+    # split by changes in near-wall success; share recovered = near gain / original drop of a; no credit for lower away
+    def paired(near_, x, y):
+        z0 = [u for u in units if u["near"] == near_ and u[x] is not None and u[y] is not None]
+        return boot(z0, lambda z: float(np.mean([u[x] - u[y] for u in z])))
+    out["away_paired_vs_a"] = {v: paired(False, v, "a") for v in "bcde"}
+    for side in ("near", "away"):
+        for v in "bcde":
+            b_ = out[f"{side}_paired_vs_a"][v]
+            ci = b_["ci95"]
+            b_["reading"] = ("lowers success (interval below 0)" if ci and ci[1] < 0 else "raises success (interval above 0)" if ci and ci[0] > 0
+                             else "the data can't tell (interval includes 0, width %.0f points)" % (100 * (ci[1] - ci[0])) if ci else "no data")
+    split = {"crop: b - a": ("b", "a"), "crop: d - c": ("d", "c"), "wall check: c - a": ("c", "a"), "wall check: d - b": ("d", "b"),
+             "camera: e - d": ("e", "d")}
+    out["split_by_near_success"] = {k: {"near": paired(True, x, y), "away": paired(False, x, y)} for k, (x, y) in split.items()}
+    drop_a = res["a"]["away"]["est"] - res["a"]["near"]["est"]
+    out["share_of_drop_recovered"] = {"original_drop_a (away - near)": drop_a,
+                                      **{v: out["near_paired_vs_a"][v]["est"] / drop_a for v in "bcde"},
+                                      "note": "gain in near-wall success (paired, vs a) / original drop of a; lower away success earns no credit"}
+    out["gap_left_vs_original_away_a"] = {**{v: boot([u for u in units if u[v] is not None and u["a"] is not None],
+                                                     lambda z, v=v: mean_of(z, "a", False) - mean_of(z, v, True)) for v in ("a", "b", "c", "d", "e", "hand")},
+                                          "note": "away success of a minus near-wall success of each setup; hand = the hand-placed grasp (reference, no camera)"}
     out["wall_check_fallbacks"] = {v: {"no_feasible": sum(1 for r in fix if r["variant"] == v and r.get("no_feasible")),
                                        "trials": sum(1 for r in fix if r["variant"] == v)} for v in "cde"}
     out["robot_seen_by_raised_camera"] = sum(1 for r in fix if r["variant"] == "replay" and r.get("robot_seen_e"))
@@ -375,7 +402,13 @@ def main():
     show["determinism"] = {k: out["determinism_check_a"][k] for k in ("n", "same_outcome")}
     show["step2"] = {v: {k: (round(x["est"], 3), [round(c, 3) for c in x["ci95"]] if x["ci95"] else None) for k, x in d.items() if isinstance(x, dict)}
                      for v, d in res.items()}
-    show["decomposition"] = {k: (round(x["est"], 3), [round(c, 3) for c in x["ci95"]] if x["ci95"] else None) for k, x in out["decomposition"].items()}
+    show["decomposition (secondary: gap version)"] = {k: (round(x["est"], 3), [round(c, 3) for c in x["ci95"]] if x["ci95"] else None) for k, x in out["decomposition"].items()}
+    r3 = lambda x: (round(x["est"], 3), [round(c, 3) for c in x["ci95"]] if x["ci95"] else None, x.get("reading"))   # noqa: E731
+    show["near_paired_vs_a (main)"] = {v: r3(x) for v, x in out["near_paired_vs_a"].items()}
+    show["away_paired_vs_a"] = {v: r3(x) for v, x in out["away_paired_vs_a"].items()}
+    show["split_by_near_success"] = {k: {s: r3(x) for s, x in d.items()} for k, d in out["split_by_near_success"].items()}
+    show["share_of_drop_recovered"] = out["share_of_drop_recovered"]
+    show["gap_left_vs_original_away_a"] = {k: r3(x) for k, x in out["gap_left_vs_original_away_a"].items() if isinstance(x, dict)}
     if "items" in out:
         show["items"] = {rn: {k: (round(v["est"], 4), [round(c, 4) for c in v["ci95"]] if v["ci95"] else None)
                               for k, v in d.items()} for rn, d in out["items"].items() if isinstance(d, dict)}
