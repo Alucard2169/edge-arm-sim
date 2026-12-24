@@ -4,15 +4,16 @@
 
 - Branch: `phase2-c1-pilot`. Plan: `docs/phase2/preregistration.md` (v0.4 with Addenda 1–8).
 - Trials ran from commit `502d0d5`, using trial code `c3afac5`, which is identical to `4864347`.
-- The frozen analysis `9f8628b` ran **once**, as committed, on 2026-12-24 from 12:45:02 to 13:00:12 IST, with exit code 0.
+- The frozen analysis `9f8628b` ran **once**, as committed, on 2026-12-24 from 12:45:02 to 13:00:12 IST, with exit code 0. **Its result is the main result.**
   - Command: `python -m scripts.q3_pilot_shift --trials results/q3-pilot/trials --out results/q3-analysis-9f8628b`.
   - Output: `results/q3-analysis-9f8628b/`.
-- Sections 1 and 2 are the pre-registered results. Section 3 holds **post hoc, descriptive** checks that the owner asked for after seeing the frozen result. Nothing in section 3 changes the frozen result.
+- Section 3 holds **post hoc, descriptive** checks in two sets. The owner asked for them after seeing the frozen result. They change nothing in the frozen result.
+  - Where a post hoc number appears in sections 1 and 2, it is marked **post hoc**.
 - Step 4 has **not** been started.
 
 Notation:
 - **Policies:**
-  - H = GR-ConvNet; L = GG-CNN2; Hm20 and Lm20 = the same network with the failed grasp masked (20 mm).
+  - H = GR-ConvNet; L = GG-CNN2; Hm20 and Lm20 = the same network with the failed grasp masked (20 mm; also 10 and 30 mm).
   - O = GR-ConvNet offloaded, on JPEG-20 depth.
   - E = the edge model.
   - A policy name lists its attempts in order. "EaOEE|H-Hm20" means: inside radio coverage, attempt 1 is O and attempts 2–3 are E; outside coverage, it runs H then Hm20 on the robot. "Eall3|H" means E on attempts 1–3 inside coverage, with H as the fallback.
@@ -29,58 +30,68 @@ Notation:
 
 ## 1. Main results
 
-### 1.1 Step 3 gate: ceiling model, edge success 0.975 (pre-registered decision)
+### 1.1 Step 3 gate
 
-The gate has 4 tests (2 ways × 2 robots) in one Holm family. A way passes when its Holm-adjusted lower bound is above 3% **and** its conservative check is at least 3%.
+**All four gate tests pass only when the edge model is assumed to succeed at 97.5% after failures.**
+- That figure is an assumption carried over from Phase 1's hand-placed grasps (117/120).
+- In this pilot the hand-placed grasp succeeded **404 of 480 times on initial scenes (0.842)** and **232 of 379 times after failures (0.612)**.
+- At those measured rates, fewer tests pass, and which ones depends on how the rates are applied.
 
-| Robot | Way | Estimate | Holm lower | Holm upper | Conservative | Passes |
-|---|---|---|---|---|---|---|
-| Industrial | (a) E_after vs R | **+14.4%** | +6.2% | +28.5% | +12.7% | **yes** |
-| Industrial | (b) E_all vs R | **+33.0%** | +17.9% | +54.5% | +31.1% | **yes** |
-| Light | (a) E_after vs R | **+33.7%** | +14.3% | +60.2% | +28.4% | **yes** |
-| Light | (b) E_all vs R | **+56.5%** | +32.3% | +85.1% | +50.3% | **yes** |
+Each cell gives the estimate, the [Holm lower, Holm upper] interval and the result:
 
-The v1 "full" bootstrap 95% intervals (B = 2,000; they re-select the policies in each replicate):
+| Robot | Way | **Assumed 0.975 on every edge attempt** (pre-registered) | 0.842 on first attempts, 0.975 after (frozen secondary) | 0.612 on every edge attempt (frozen secondary; understates (b), see below) | **0.842 on first attempts, 0.612 after** (post hoc, §3.3) |
+|---|---|---|---|---|---|
+| Industrial | (a) after a failure | +14.4% [+6.2, +28.5] **pass** | +14.4% [+6.2, +28.5] **pass** | +8.4% [+0.5, +19.2] fail | +8.4% [+1.6, +19.7] fail |
+| Industrial | (b) every attempt | +33.0% [+17.9, +54.5] **pass** | +22.2% [+8.4, +41.9] **pass** | −4.0% [−13.3, +12.0] fail | +17.5% [+5.0, +36.4] **pass** |
+| Light | (a) after a failure | +33.7% [+14.3, +60.2] **pass** | +33.7% [+14.3, +60.2] **pass** | +26.4% [+6.8, +50.2] **pass** | +26.4% [+7.4, +50.2] **pass** |
+| Light | (b) every attempt | +56.5% [+32.3, +85.1] **pass** | +43.5% [+21.3, +69.7] **pass** | +11.6% [−4.9, +31.9] fail | +37.6% [+15.7, +62.7] **pass** |
+| | Tests passed | **4 of 4** | 4 of 4 | 1 of 4 | 3 of 4 |
+| | Per robot (plan §1) | both reach Step 4 | both reach Step 4 | light reaches Step 4; **industrial D** | both reach Step 4; industrial only through (b), so A2 is its best possible outcome |
+
+- A way passes when its Holm lower bound is above 3% **and** its conservative check is at least 3%.
+- The conservative checks are in section 3.3 and `report.json`.
+
+**Decision, by the frozen rule at the pre-registered 0.975:** "(a) passes for at least one robot: continue to Step 4". Per the plan, Step 4 needs the owner's approval of the edge models (§5). It has not been started.
+
+**Why the 0.612 column understates (b), confirmed in the code:**
+- `sim/scene_tree.py`, `node_rows`: every edge attempt gets the success `edge_e` (`out[is_e] = _edge_row(td, edge_e)`, line 233). Only when `TreeData.edge_first` is set do first attempts get a different rate (lines 234–236).
+- The frozen "gate at the measured hand-placed rate" (`scripts/q3_pilot_shift.py`, `main`) calls `analyse_profile(p, td_sel, td_ev, e_m, …)` with `edge_e = 0.612` and leaves `edge_first` unset. So edge first attempts also succeed at 0.612, although the measured first-attempt rate is 0.842. Way (b) uses the edge model on first attempts, so it is understated.
+- Way (a) is not affected. E_after policies never use the edge model on attempt 1, which runs on the robot or as O (`e_after_family`). Its estimate is +8.4% in both columns; only its Holm bounds move, because the Holm adjustment depends on the other tests in the family.
+
+The v1 "full" bootstrap 95% intervals at the ceiling (B = 2,000; they re-select the policies in each replicate):
 
 | Robot | (a) | (b) |
 |---|---|---|
 | Industrial | +6.1% to +34.1% | +21.0% to +56.8% |
 | Light | +17.4% to +48.3% | +37.3% to +75.3% |
 
-**Decision, by the frozen rule:** "(a) passes for at least one robot: continue to Step 4". Both robots reach Step 4. Per the plan, Step 4 needs the owner's approval of the edge models (§5), and the owner has said not to start it.
+### 1.2 How often failures repeat
 
-**Next to this result, the gate at the measured hand-placed rate.**
-- The ceiling of 0.975 comes from Phase 1's hand-placed grasps (117/120).
-- In this pilot, the hand-placed grasp succeeded on **232 of 379 post-failure states (0.612)**.
-- The plan says that if this rate is below 0.975, the gate is also reported at the measured rate. The frozen analysis did that:
+The comparison is the same network, unmasked, from the same saved state after its own failure, against its first attempt and against the rate predicted from scene difficulty alone.
 
-| Robot | Way | Estimate | Holm lower | Holm upper | Conservative | Passes |
+| Network | First attempt (95%)† | After its own failure (95%) | Predicted from scene difficulty alone (95%)† | Effect of the failure itself (95%) | After failure minus first attempt (90%, H1) | H1 equivalent? |
 |---|---|---|---|---|---|---|
-| Industrial | (a) | +8.4% | +0.5% | +19.2% | +6.9% | no |
-| Industrial | (b) | −4.0% | −13.3% | +12.0% | −5.4% | no |
-| Light | (a) | +26.4% | +6.8% | +50.2% | +21.4% | **yes** |
-| Light | (b) | +11.6% | −4.9% | +31.9% | +7.2% | no |
+| GR-ConvNet (H) | 0.731 (0.670 to 0.787) | 0.402 (0.304 to 0.511) | 0.417 (0.333 to 0.507) | **−0.016 (−0.122 to +0.086)** | −0.330 (−0.416 to −0.237) | no (margin ±0.11) |
+| GG-CNN2 (L) | 0.652 (0.584 to 0.717) | 0.431 (0.336 to 0.536) | 0.313 (0.244 to 0.394) | **+0.117 (+0.020 to +0.217)** | −0.221 (−0.300 to −0.137) | no (margin ±0.07) |
 
-- At the measured rate, only light (a) passes. The overall rule would still say "continue to Step 4", but by the per-robot rule **the industrial robot would be D (inconclusive)**.
-- **Post hoc (section 3.1):** this verdict is the same whether the 8 error rows count as failures, are left out, or EGAD G0 is left out.
-- Gate (b) was also computed with the edge model's first attempt at the hand-placed rate on the initial scene, **404 of 480 (0.842)**. It passes for both robots: industrial +22.2% (Holm lower +8.4%), light +43.5% (Holm lower +21.3%).
-
-### 1.2 How often failures repeat (H1 and the retry decomposition)
-
-The comparison is the same network, unmasked, from the same saved state after its own failure, against its first attempt.
-
-| Network | First attempt | Same network after failure | Difference (90% CI) | Equivalent? | Drop predicted by scene difficulty (95%) | Effect of the failure itself (95%) |
-|---|---|---|---|---|---|---|
-| GR-ConvNet (H) | 0.731 | 0.402 | −0.330 (−0.416 to −0.237) | no (margin ±0.11) | −0.314 (−0.377 to −0.247) | **−0.016 (−0.122 to +0.086)** |
-| GG-CNN2 (L) | 0.652 | 0.431 | −0.221 (−0.300 to −0.137) | no (margin ±0.07) | −0.338 (−0.401 to −0.272) | **+0.117 (+0.020 to +0.217)** |
+† These intervals were computed after the frozen run, with the frozen estimator and the frozen bootstrap seeds (**post hoc**, §3.5). The estimates and the other intervals are frozen output.
 
 What this shows:
-- **H1 fails for both networks.** Success after a failure is far below first-attempt success.
-- For GR-ConvNet, the whole drop is explained by **scene difficulty**: scenes that fail once are hard scenes. The failed attempt itself adds nothing measurable.
-- For GG-CNN2, the same network does **better** after its own failure than scene difficulty predicts, by +11.7 points. The failed attempt changes the scene in a way that helps.
-- **Movement** (owner, item 5): 80.5% of the 11,857 failures with a recorded pose moved the object. The median movement was 46 mm and 72°; the quartiles were 8 mm and 172 mm.
-  - Only failures that moved the object more than 20 mm reached the pre-set 30 failures needed for a conclusion. Their repeat effect is H +0.029 (−0.082 to +0.136) and L +0.175 (+0.072 to +0.278).
-  - Failures under 5 mm (5 for H, 5 for L) and from 5 to 20 mm (10 and 12) are too few; no conclusion is drawn.
+- **Success after a failure is far below first-attempt success** for both networks, so H1 fails.
+- For GR-ConvNet the drop is fully explained by **scene difficulty**: scenes that fail once are hard scenes. The failure itself adds nothing measurable.
+- For GG-CNN2, the same network does **better** after its own failure than scene difficulty predicts.
+
+**Switching and masking** (**post hoc**, §3.5). The predicted rate is the option's own network's first-attempt success on the same scenes, weighted by the failing network's failure rate:
+- **Switching network** does worse than predicted, by −0.19 (−0.33 to −0.06) after an H failure and −0.21 (−0.32 to −0.10) after an L failure.
+  - After an H failure: L 0.385, predicted 0.573.
+  - After an L failure: H 0.473, predicted 0.679.
+- **Masking** the failed grasp changes nothing against the unmasked same network. The masked post-failure rates stay within 5 points of the unmasked ones. Their effects against the same prediction are −0.06 to +0.00 after H and +0.09 to +0.12 after L.
+- **The hand-placed grasp** also does worse after a failure than its initial-scene rate on the same scenes predicts: −0.15 (−0.30 to −0.02) after H and −0.17 (−0.28 to −0.07) after L.
+
+**Movement** (owner, item 5):
+- 80.5% of the 11,857 failures with a recorded pose moved the object. The median movement was 46 mm and 72°; the quartiles were 8 mm and 172 mm.
+- Only failures that moved the object more than 20 mm reached the pre-set 30 failures needed for a conclusion. Their repeat effect is H +0.029 (−0.082 to +0.136) and L +0.175 (+0.072 to +0.278).
+- Failures under 5 mm (5 for H, 5 for L) and from 5 to 20 mm (10 and 12) are too few; no conclusion is drawn.
 
 ### 1.3 Best on-robot policy against HHH (H2)
 
@@ -97,9 +108,9 @@ What this shows:
   - Industrial: none or H → H; LLL → H-Hm20; HLH → H-L-Hm20.
   - Light: none or H → L-L; LLL → L-L-L; HLH → H-L-Hm20.
 
-### 1.4 Break-even edge success e\* (the edge success needed for a gain)
+### 1.4 Break-even edge success e\*, compared with measured rates
 
-e\* is the constant edge-model success at which the point gain against R reaches the target. Its 95% interval comes from the cond bootstrap (B = 10,000).
+e\* is the constant edge-model success at which the point gain against R reaches the target. For (a) it applies to attempts 2–3; for (b) to every attempt. The 95% intervals come from the cond bootstrap (B = 10,000).
 
 | Robot | Way | e\* for +3% (95%) | e\* for +8% (95%) |
 |---|---|---|---|
@@ -108,15 +119,54 @@ e\* is the constant edge-model success at which the point gain against R reaches
 | Light | (a) after a failure | **0.17 or less** (0.17 to 0.25) | **0.17 or less** (0.17 to 0.40) |
 | Light | (b) every attempt | **0.55** (0.53 to 0.64) | **0.58** (0.53 to 0.68) |
 
-Reading the table:
-- **Light (a) is censored at the bottom.**
-  - Below e = 0.17, no E_after policy passes the abandonment guardrail. At 0.17 the gain is already +13.3%.
-  - That gain comes from the **offloaded first attempt (O)**, not from the edge model's success after failures. Offloading GR-ConvNet avoids the light robot's GPU wake-up. O alone beats R by +21.7% (95% +5.5% to +41.9%; section 2.2).
-- **Industrial (a):** the upper end for +8% is above 1.0 because 3.4% of replicates never reach +8%. For +3%, 21.4% of replicates are censored at 0.28.
-- **For comparison, the measured rates:**
-  - After a failure, the hand-placed grasp succeeded at 0.612, H at 0.40 and L at 0.43.
-  - The hand-placed grasp on the initial scene succeeded at 0.842.
-  - The first attempt succeeded at 0.73 for H, 0.65 for L and 0.75 for O.
+Measured rates to compare them with:
+
+| Measured rate | Value (95%) | Compare with |
+|---|---|---|
+| Hand-placed grasp, initial scene | 0.842 (Wilson 0.806 to 0.872) | e\*(b) |
+| GR-ConvNet first attempt | 0.731 (0.670 to 0.787) | e\*(b) |
+| O first attempt (GR-ConvNet offloaded) | 0.751 | e\*(b) |
+| GG-CNN2 first attempt | 0.652 (0.584 to 0.717) | e\*(b) |
+| Hand-placed grasp after a failure | 0.612 (cluster 0.499 to 0.727) | e\*(a) |
+| GR-ConvNet after its own failure | 0.402 (0.304 to 0.511) | e\*(a) |
+| GR-ConvNet after a GG-CNN2 failure | 0.473 (0.364 to 0.586) | e\*(a) |
+| GG-CNN2 after its own failure | 0.431 (0.336 to 0.536) | e\*(a) |
+| On-robot attempt 3 (pooled trials, H, L, Hm20, Lm20) | 0.28 to 0.35 | e\*(a) |
+
+Reading the comparison:
+- **(a), industrial.** e\* for +3% (0.36) is below every measured post-failure rate, including GR-ConvNet's own (0.40).
+  - This is not because an edge model this weak helps after failures. The selected E_after policy also offloads its first attempt, and O alone gives +5.3% (section 2.2).
+  - At e = 0.36 the edge attempts do no better than the robot's own retries, and the gain comes from O.
+  - e\* for +8% (0.57) is just below the hand-placed post-failure rate (0.612), and its interval runs from 0.32 to above 1.0.
+- **(a), light.** e\* is censored at 0.17 or less. O alone gives +21.7%, and below e = 0.17 no E_after policy passes the abandonment guardrail.
+- **(b), both robots.** e\* (0.55–0.72) is below the first-attempt rates of GR-ConvNet (0.731), O (0.751) and the hand-placed grasp (0.842).
+  - It is above every network option's post-failure rate (0.34–0.50).
+  - For the industrial robot (0.67 and 0.72) it is also above the hand-placed post-failure rate (0.612). For the light robot (0.55 and 0.58) it is just below that rate.
+  - The model behind e\* holds the edge success **constant on every state**, including states after failures.
+  - Every measured method succeeded 22–37 points less after a failure than on its first attempt (sections 1.2, 3.5).
+  - So an edge model that meets e\* on first attempts does not meet it after failures, unless, unlike every method measured here, it does not lose success on the scenes that defeat the others.
+
+### 1.5 What depends on the assumed edge model
+
+**These do not depend on any edge model.** They were measured directly in the simulation trials:
+- How often failures repeat: H1, the scene-difficulty decomposition, switching, masking and movement (1.2).
+- The best on-robot policy against HHH, the R choice, and the latency exclusions (1.3).
+- O against R, because O is measured:
+  - Industrial +5.3% (−1.2% to +12.3%).
+  - Light +21.7% (+5.5% to +41.9%). On the light robot, O's 3% test fails if O is set 1.7 points below H.
+- The hand-placed rates, the 8 error rows, and the finding that the hand-placed grasp is not an upper limit (3.2, 3.4).
+- Failure types, durations, first-attempt rates and the clutter first-attempt rates.
+
+**These depend on the assumed edge model:**
+- **The gate and the Step 4 decision.**
+  - All four tests pass only when the edge model is assumed to succeed at 0.975 after failures. With the measured post-failure rate, 1 or 3 of 4 pass, depending on the first-attempt rate used (1.1).
+  - **Industrial (a) fails in every measured version.**
+  - **Light (a) passes in every version.** Most of light (a)'s gain is the measured offloaded first attempt (O), not the edge model: E_after against O adds +9.9% at the ceiling and **+3.8% (+0.6% to +8.6%) at the measured rates** (**post hoc**, §3.3).
+- Everything else that involves E policies:
+  - E_after against O, and H5 (E_after against E_all).
+  - Items, abandonment, energy and edge requests of E policies.
+  - The per-object gains and the clutter gains.
+- **Break-even e\*.** It assumes no success value, but it does assume the model's form: **one constant success on every state the edge model sees**, whatever the scene's difficulty and the earlier failures. The measured-rate versions in 1.1 make the same assumption, applying a pooled rate to every scene and every attempt. Section 1.2 shows that no measured method behaves that way.
 
 ---
 
@@ -134,9 +184,10 @@ Reading the table:
 | Initial scene, clutter | 23 / 30 | 0.77 |
 | Phase 1, the source of the 0.975 ceiling | 117 / 120 | 0.975 |
 
-All 8 error rows are hand-placed grasps after a failure; they are listed in section 3.2. Counts with intervals for the three versions asked for are in section 3.1.
+- All 8 error rows are hand-placed grasps after a failure (§3.2).
+- YCB and EGAD are shown separately, and per object, in §3.4.
 
-### 2.2 The offload path O and the other comparisons
+### 2.2 The offload path O and the other comparisons (at the ceiling)
 
 **O's first attempt** was **0.751** against H's 0.731 on the same 480 scenes and the same noise seeds. The success penalty for offloaded attempts is therefore 0.
 
@@ -170,9 +221,10 @@ The O-sensitivity versions are O measured, O = H, and O = H − 1.7 points:
   - E_all: 1.02 on both robots.
 - **Latency:** every selected policy's 95th-percentile perception latency is under 0.13 s.
 
-**Option contrasts from the same saved states** (exact McNemar; bootstrap 95% of the difference):
+**Option contrasts from the same saved states** (frozen: exact McNemar, and bootstrap 95% of the difference):
 - Masking (20, 10 or 30 mm) against the unmasked network: no difference after either network's failure. Every p-value is at least 0.19, and every interval covers 0.
 - Switching network: after an L failure, H beat L at the same state, 187 against 147 discordant pairs (p = 0.033). The bootstrap interval for the difference covers 0: +4.3 points (−6.9 to +15.2).
+- After an H failure, L against H: 112 against 117 (p = 0.79).
 
 ### 2.3 Failure types and measured durations
 
@@ -183,7 +235,7 @@ The O-sensitivity versions are O measured, O = H, and O = H − 1.7 points:
   - dropped in bin A: 325
   - timeout: 425
   - error: 8 (counted as lost)
-- **Network options' failures by attempt** (not lifted / lost / dropped in bin A / timeout):
+- **Network options' failures by attempt:**
 
 | Attempt | Not lifted | Lost | Dropped in bin A | Timeout |
 |---|---|---|---|---|
@@ -191,7 +243,7 @@ The O-sensitivity versions are O measured, O = H, and O = H − 1.7 points:
 | 2 | 3,397 | 1,337 | 122 | 182 |
 | 3 | 3,654 | 927 | 125 | 234 |
 
-- O's failures: 282 / 180 / 17 / 0.
+- O's failures (same order): 282 / 180 / 17 / 0.
 - The hand-placed grasp's failures: 125 / 68 / 13 / 9, plus the 8 errors.
 
 | Outcome | n | Median duration | Median arm-moving time | Cost in the shift model (success = 12 s) | Arm-moving cost |
@@ -206,7 +258,7 @@ The O-sensitivity versions are O measured, O = H, and O = H − 1.7 points:
 - **Trials:** 30 scenes, 1,487 trials, 0 errors.
 - **First attempt:** H 0.708, L 0.592, O 0.675.
 - **Failures:** not lifted 446, lost 157, dropped in bin A 102, timeout 17.
-- **The pilot's selected policies on the clutter scenes:**
+- **The pilot's selected policies on the clutter scenes, at the ceiling:**
 
 | Robot | (a) E_after vs R | (b) E_all vs R | Direction check |
 |---|---|---|---|
@@ -251,7 +303,7 @@ Columns:
 - **First:** first-attempt success over 40 trials (4 noise seeds × 10 placements).
 - **Hand-placed, initial:** out of 10 placements.
 - **Hand-placed, after failure:** successes over post-failure states.
-- **Gains:** that object's items per shift against R at the ceiling, from `per_object_gains_*.csv`.
+- **Gains:** that object's items per shift against R at the **ceiling**, from `per_object_gains_*.csv`.
 
 Masses are the simulated masses: EGAD shapes at 400 kg/m³, clipped to 20–200 g.
 
@@ -322,10 +374,10 @@ Notes:
 
 ## 3. Post hoc, descriptive checks (owner, 2026-12-24)
 
-These checks were asked for after the frozen result was seen. They are descriptive and not pre-registered, and the frozen result in sections 1 and 2 stays the main one.
-- Code: `scripts/q3_posthoc_hand_placed.py`. It imports the frozen analysis functions unchanged.
-- Output: `results/q3-posthoc-hand-placed/posthoc.json`.
-- Run: 13:00:50 to 13:04:02 IST, after the frozen analysis had finished.
+The owner asked for these after the frozen result was seen. They are descriptive and not pre-registered, and the frozen result in sections 1 and 2 stays the main one.
+- Both scripts import the frozen analysis functions unchanged, and they ran one at a time under the 75/70 °C pause.
+- **First set** (3.1, 3.2): `scripts/q3_posthoc_hand_placed.py` → `results/q3-posthoc-hand-placed/`, 13:00:50 to 13:04:02 IST.
+- **Second set** (3.3–3.5): `scripts/q3_posthoc_measured_rates.py` → `results/q3-posthoc-measured-rates/`, 13:18:56 to 13:20:12 IST.
 
 ### 3.1 Hand-placed success after failures, three ways
 
@@ -333,18 +385,18 @@ The table gives two 95% intervals:
 - Wilson: a binomial interval that ignores the clustering of states within scenes and objects.
 - Cluster: percentile, resampling objects then scenes, the frozen two-stage scheme, B = 20,000.
 
-| Version | Success / states | Rate | Wilson 95% | Cluster 95% | Gate at this rate: industrial (a), (b); light (a), (b) |
+| Version | Success / states | Rate | Wilson 95% | Cluster 95% | Gate with 0.612-type rate on every edge attempt: industrial (a), (b); light (a), (b) |
 |---|---|---|---|---|---|
 | As frozen (8 error rows count as failures) | 232 / 379 | 0.612 | 0.562 to 0.660 | 0.499 to 0.727 | no, no; **yes**, no |
 | The 8 error rows excluded | 232 / 371 | 0.625 | 0.575 to 0.673 | 0.509 to 0.741 | no, no; **yes**, no |
 | EGAD G0 excluded (with its 5 error rows; the other 3 still count as failures) | 227 / 365 | 0.622 | 0.571 to 0.670 | 0.504 to 0.739 | no, no; **yes**, no |
 
-**The gate at the measured rate does not change between these versions.**
-- For the two new versions, the gate was recomputed with the frozen functions and settings (B = 50,000, full bootstrap 2,000, closed-form check on 300 extra seeds). Only the edge success changed; the trees are the frozen ones.
+**The gate at this rate does not change between the versions.**
+- For the two new versions, the gate was recomputed with the frozen functions and settings: edge success changed, trees frozen.
 - Industrial (a) estimate +8.4%, +8.7% and +8.7%, with Holm lower bounds +0.5%, +0.8% and +0.7%: never above 3%.
 - Light (a) estimate +26.4%, +26.7% and +26.6%, with Holm lower bounds +6.8%, +7.1% and +7.0%: always passes.
 - Industrial (b) and light (b) fail in every version.
-- The decision is unchanged: at the measured rate, light reaches Step 4 and industrial is D.
+- These versions apply the post-failure rate to first attempts too, which understates (b) (1.1). Section 3.3 fixes that.
 
 ### 3.2 The 8 error rows
 
@@ -365,13 +417,142 @@ Each error row is a hand-placed grasp that raised `RuntimeError('no graspable ba
 
 The error times (UTC): the YCB rows on 2026-12-23 at 10:57 and 11:09, and the EGAD rows on 2026-12-24 between 03:06 and 04:58.
 
-**In 4 of the 8 error states, a network option succeeded where the hand-placed method found no band.** Across all 147 post-failure states where the hand-placed grasp did not succeed, a network option succeeded from the same state in 116.
+### 3.3 Gate with the edge model at both measured rates
 
-**So the hand-placed method is not a true upper limit on grasp success.** Its measured rate (0.612) is not a ceiling for what a stronger edge model could reach. The pre-registered 0.975 ceiling is also hypothetical, as the plan says (§10).
+This version uses 0.842 on edge first attempts (404/480) and 0.612 on edge attempts 2–3 (232/379).
+- It uses the frozen functions and settings: cond bootstrap B = 50,000, full bootstrap B = 2,000, and the closed-form check on 300 extra seeds, which passed on both robots.
+- It sets `edge_first = 0.842` and `edge_e = 0.612`, the same mechanism as the frozen "0.842 first, 0.975 after" version.
+- Policies are re-selected on the selection half at these rates, as in every frozen version.
 
-### 3.3 Readings above 75 °C
+| Robot | Way | Policy vs R | Estimate | 95% (corrected) | Full bootstrap 95% | Holm lower | Holm upper | Conservative | Passes |
+|---|---|---|---|---|---|---|---|---|---|
+| Industrial | (a) | EaOEE\|H vs H-L-Hm20 | +8.4% | +1.6% to +17.2% | +1.6% to +27.4% | +1.6% | +19.7% | +6.9% | no |
+| Industrial | (b) | Eall2\|H vs H-L-Hm20 | +17.5% | +6.1% to +32.8% | +6.7% to +38.2% | +5.0% | +36.4% | +15.8% | **yes** |
+| Light | (a) | EaOEE\|H-L vs L-L-L | +26.4% | +10.0% to +47.7% | +8.4% to +39.1% | +7.4% | +50.2% | +21.4% | **yes** |
+| Light | (b) | Eall3\|L vs L-L-L | +37.6% | +19.2% to +62.7% | +20.5% to +53.8% | +15.7% | +62.7% | +32.1% | **yes** |
 
-These are reported as a deviation in section 4, item 8.
+- **Decision by the frozen rule at these rates:** both robots reach Step 4. The industrial robot gets there only through (b), so A2 is its best possible outcome.
+- **At these rates:**
+  - E_after vs O: industrial +3.0% (+0.2% to +7.1%); light +3.8% (+0.6% to +8.6%).
+  - H5, E_after vs E_all: industrial −7.7% (−13.9% to −1.6%); light −8.1% (−14.5% to −1.9%).
+- **Same assumption as before:** like every edge version, this one applies one pooled rate to every scene, so an attempt-3 edge call after an edge failure also succeeds at 0.612 (1.4, 1.5).
+
+### 3.4 The hand-placed grasp is not a true upper limit
+
+The hand-placed grasp is compared with the networks from the same states:
+- **Initial scenes:** the hand-placed grasp (node 53) against the first attempts of H, L and O, 12 trials per scene.
+- **Post-failure states:** the hand-placed grasp (nodes 10/19) against the 8 network options from the same fork-restored state, 24 trials per state.
+
+| Group | States | Hand-placed success (Wilson 95%; cluster 95%) | States where hand-placed failed | …of which a network succeeded (Wilson 95%) | Network success at those states (trials) |
+|---|---|---|---|---|---|
+| **Initial, YCB** | 60 | 58 (0.967; 0.886 to 0.991; 0.900 to 1.000) | 2 | 2 (1.00; 0.34 to 1.00) | 23 / 24 |
+| **Initial, EGAD** | 420 | 346 (0.824; 0.784 to 0.857; 0.738 to 0.898) | 74 | 63 (0.85; 0.75 to 0.91) | 443 / 888 |
+| Initial, all | 480 | 404 (0.842; 0.806 to 0.872) | 76 | 65 (0.86; 0.76 to 0.92) | 466 / 912 |
+| **After failure, YCB** | 29 | 26 (0.897; 0.736 to 0.964; 0.625 to 1.000) | 3 (2 errors) | 1 (0.33; 0.06 to 0.79) | 8 / 72 |
+| **After failure, EGAD** | 350 | 206 (0.589; 0.536 to 0.639; 0.471 to 0.708) | 144 (6 errors) | 115 (0.80; 0.73 to 0.86) | 1,042 / 3,456 |
+| After failure, all | 379 | 232 (0.612; 0.562 to 0.660; 0.499 to 0.727) | 147 (8 errors) | 116 (0.79; 0.72 to 0.85) | 1,050 / 3,528 |
+
+**The hand-placed grasp is not a true upper limit on grasp success.**
+- Where it failed, a network often succeeded from the same state: on 65 of 76 initial scenes and 116 of 147 post-failure states.
+- So its measured rates (0.842 and 0.612) do not bound what a stronger edge model could reach. They do not show that 0.975 is reachable either.
+- On YCB objects the hand-placed grasp is close to Phase 1's level on initial scenes (0.967, against 117/120). On EGAD shapes it is much lower, especially after failures (0.589).
+
+Per object:
+
+| Object | Initial: hand-placed | Initial: hand-placed failed, a network succeeded | After failure: hand-placed | After failure: hand-placed failed, a network succeeded |
+|---|---|---|---|---|
+| YCB Banana | 9/10 | 1 of 1 | – | – |
+| YCB FoamBrick | 9/10 | 1 of 1 | 11/12 | 1 of 1 |
+| YCB GelatinBox | 10/10 | – | 2/4 | 0 of 2 (2 errors) |
+| YCB MediumClamp | 10/10 | – | 1/1 | – |
+| YCB Scissors | 10/10 | – | 11/11 | – |
+| YCB Strawberry | 10/10 | – | 1/1 | – |
+| EGAD A0 | 6/10 | 4 of 4 | 1/3 | 2 of 2 |
+| EGAD A1 | 9/10 | 1 of 1 | 8/10 | 1 of 2 |
+| EGAD A2 | 10/10 | – | 1/4 | 3 of 3 |
+| EGAD A3 | 10/10 | – | 4/5 | 1 of 1 |
+| EGAD A4 | 10/10 | – | 4/7 | 2 of 3 |
+| EGAD A5 | 9/10 | 1 of 1 | 3/6 | 1 of 3 |
+| EGAD A6 | 10/10 | – | 4/8 | 3 of 4 |
+| EGAD B0 | 3/10 | 7 of 7 | 8/13 | 5 of 5 |
+| EGAD B1 | 8/10 | 2 of 2 | 4/6 | 2 of 2 |
+| EGAD B2 | 10/10 | – | 3/3 | – |
+| EGAD B3 | 10/10 | – | 9/9 | – |
+| EGAD B4 | 10/10 | – | 5/5 | – |
+| EGAD B5 | 9/10 | 1 of 1 | 7/10 | 3 of 3 |
+| EGAD B6 | 9/10 | 1 of 1 | 8/9 | 1 of 1 |
+| EGAD C0 | 10/10 | – | 5/6 | 1 of 1 |
+| EGAD C2 | 8/10 | 2 of 2 | 2/8 | 6 of 6 |
+| EGAD C3 | 8/10 | 2 of 2 | 7/7 | – |
+| EGAD C4 | 10/10 | – | 4/6 | 2 of 2 |
+| EGAD C5 | 10/10 | – | 7/8 | 1 of 1 |
+| EGAD C6 | 9/10 | 1 of 1 | 1/2 | 1 of 1 |
+| EGAD D0 | 6/10 | 4 of 4 | 3/15 | 12 of 12 |
+| EGAD D1 | 9/10 | 1 of 1 | 7/8 | 1 of 1 |
+| EGAD D2 | 10/10 | – | 6/8 | 0 of 2 |
+| EGAD D3 | 7/10 | 3 of 3 | 5/9 | 4 of 4 |
+| EGAD D4 | 10/10 | – | 8/8 | – |
+| EGAD D5 | 10/10 | – | 3/10 | 7 of 7 |
+| EGAD D6 | 10/10 | – | 4/5 | 1 of 1 |
+| EGAD E0 | 0/10 | 1 of 10 | 0/20 | 6 of 20 |
+| EGAD E1 | 7/10 | 3 of 3 | 4/4 | – |
+| EGAD E2 | 4/10 | 6 of 6 | 5/5 | – |
+| EGAD E3 | 10/10 | – | 7/10 | 1 of 3 |
+| EGAD E4 | 7/10 | 3 of 3 | 5/8 | 2 of 3 |
+| EGAD E5 | 10/10 | – | 9/12 | 3 of 3 |
+| EGAD E6 | 9/10 | 1 of 1 | 4/8 | 4 of 4 |
+| EGAD F1 | 10/10 | – | 9/10 | 1 of 1 |
+| EGAD F2 | 9/10 | 1 of 1 | 2/4 | 2 of 2 |
+| EGAD F3 | 9/10 | 1 of 1 | 8/10 | 2 of 2 |
+| EGAD F4 | 10/10 | – | 6/7 | 1 of 1 |
+| EGAD F5 | 8/10 | 2 of 2 | 7/11 | 4 of 4 (1 error) |
+| EGAD F6 | 1/10 | 7 of 9 | 1/18 | 17 of 17 |
+| EGAD G0 | 8/10 | 2 of 2 | 5/14 | 5 of 9 (5 errors) |
+| EGAD G2 | 4/10 | 6 of 6 | 3/11 | 7 of 8 |
+
+### 3.5 Repeat effect, switching and masking, with intervals for every term
+
+**Estimators** (§6 for the same network; the extension to other options was defined after the results were seen):
+- **Post-failure success** r_o is the frozen failure-weighted estimator.
+- **Same network** (H after H, L after L, and their masked variants): the frozen unbiased scene-difficulty prediction.
+- **Switching** (the other network, and its masked variants): the other network's first-attempt success on the same scenes, weighted by the failing network's estimated failure probability.
+- **Hand-placed:** its initial-scene success, weighted the same way.
+- **Intervals:** the frozen two-stage bootstrap with the frozen retry seeds, B = 50,000. The post-failure intervals equal the frozen `per_option_ci95`; the script checks this.
+
+**After a GR-ConvNet (H) failure** (166 states):
+
+| Option | Kind | First attempt of its network (95%) | After the failure (95%) | Predicted from scene difficulty (95%) | Effect of the failure (95%) |
+|---|---|---|---|---|---|
+| H | same network | 0.731 (0.670 to 0.787) | 0.402 (0.304 to 0.511) | 0.417 (0.333 to 0.507) | −0.016 (−0.122 to +0.086) |
+| Hm20 | same, masked 20 mm | 0.731 | 0.421 (0.324 to 0.522) | 0.417 | +0.003 (−0.098 to +0.098) |
+| Hm10 | same, masked 10 mm | 0.731 | 0.359 (0.262 to 0.468) | 0.417 | −0.059 (−0.155 to +0.033) |
+| Hm30 | same, masked 30 mm | 0.731 | 0.375 (0.271 to 0.490) | 0.417 | −0.043 (−0.154 to +0.065) |
+| L | switch | 0.652 (0.584 to 0.717) | 0.385 (0.266 to 0.516) | 0.573 (0.433 to 0.723) | **−0.189 (−0.331 to −0.060)** |
+| Lm20 | switch, masked 20 mm | 0.652 | 0.372 (0.258 to 0.500) | 0.573 | −0.201 (−0.334 to −0.085) |
+| Lm10 | switch, masked 10 mm | 0.652 | 0.340 (0.230 to 0.464) | 0.573 | −0.233 (−0.379 to −0.103) |
+| Lm30 | switch, masked 30 mm | 0.652 | 0.359 (0.246 to 0.482) | 0.573 | −0.214 (−0.358 to −0.088) |
+| Hand-placed | — | 0.842 (0.765 to 0.908) | 0.545 (0.380 to 0.733) | 0.698 (0.525 to 0.875) | −0.152 (−0.297 to −0.017) |
+
+**After a GG-CNN2 (L) failure** (213 states):
+
+| Option | Kind | First attempt of its network (95%) | After the failure (95%) | Predicted from scene difficulty (95%) | Effect of the failure (95%) |
+|---|---|---|---|---|---|
+| L | same network | 0.652 (0.584 to 0.717) | 0.431 (0.336 to 0.536) | 0.313 (0.244 to 0.394) | +0.117 (+0.020 to +0.217) |
+| Lm20 | same, masked 20 mm | 0.652 | 0.411 (0.325 to 0.506) | 0.313 | +0.098 (+0.005 to +0.190) |
+| Lm10 | same, masked 10 mm | 0.652 | 0.429 (0.324 to 0.541) | 0.313 | +0.115 (+0.013 to +0.220) |
+| Lm30 | same, masked 30 mm | 0.652 | 0.403 (0.301 to 0.515) | 0.313 | +0.090 (−0.014 to +0.197) |
+| H | switch | 0.731 (0.670 to 0.788) | 0.473 (0.364 to 0.586) | 0.679 (0.555 to 0.794) | **−0.205 (−0.319 to −0.101)** |
+| Hm20 | switch, masked 20 mm | 0.731 | 0.480 (0.374 to 0.587) | 0.679 | −0.199 (−0.307 to −0.099) |
+| Hm10 | switch, masked 10 mm | 0.731 | 0.498 (0.389 to 0.610) | 0.679 | −0.180 (−0.286 to −0.084) |
+| Hm30 | switch, masked 30 mm | 0.731 | 0.460 (0.351 to 0.574) | 0.679 | −0.219 (−0.341 to −0.108) |
+| Hand-placed | — | 0.842 (0.765 to 0.908) | 0.591 (0.457 to 0.726) | 0.762 (0.613 to 0.900) | −0.170 (−0.278 to −0.070) |
+
+Intervals on the masked rows' first-attempt and predicted columns are those of the unmasked row above.
+
+What this shows, descriptively:
+- **The network that just failed** does as well as scene difficulty predicts (H) or better (L), masked or not.
+- **Every other option** does worse at the post-failure state than its success on the same scenes' initial state predicts, by about 15–23 points. That holds for the other network, masked or not, and for the hand-placed grasp.
+- **A possible reading:** the failed attempt changes the scene (80.5% of failures moved the object), and what made another method succeed on the initial scene often does not survive that change. This pattern was not pre-registered, and the switching prediction is an estimator chosen after the results were seen.
 
 ---
 
@@ -385,7 +566,7 @@ These are reported as a deviation in section 4, item 8.
    - The first screen was interrupted by me after 25 objects to inspect the meshes; the rerun reproduced those counts exactly (Addendum 3).
 4. **EGAD labels.** I first read the letter as shape complexity. The owner corrected this: the letter is grasp difficulty and the number is complexity (Addendum 6).
    - A comment in `scripts/q3_prepare_egad.py:227` still says "complexity letter". It was left unchanged because the code is frozen.
-   - The draw was not affected; no draw was needed, since exactly 42 qualified.
+   - No draw was needed, since exactly 42 qualified.
    - Limitation: only 2 of the 7 hardest-to-grasp shapes qualified.
 5. **Measurements added before any trial, by the owner's decisions** (Addendum 5):
    - O measured as node 52, also run on the clutter scenes.
@@ -409,6 +590,7 @@ These are reported as a deviation in section 4, item 8.
     - The headers of Addenda 6 and 7 said 15:45 instead of 15:40 (corrected in `d82cd0d`).
     - The STATUS pushed at the end of the trials said "12:50"; it was committed at 12:44.
 14. **Reachable nodes without trials:** 4 (section 2.6). The plan expected none.
+15. **Post hoc analyses.** Two sets of post hoc checks were added after the frozen result was seen, at the owner's request (section 3). They are labelled as such and change nothing in the frozen result.
 
 ## 5. Run record
 
@@ -422,13 +604,16 @@ These are reported as a deviation in section 4, item 8.
 | Inputs | re-hashed at 12:43 with `--compare`: **unchanged** (234 object files, 3 weight files, environment, EGAD tarball); `results/q3-pilot/inputs_after_trials/` |
 | Code | trial code identical to `4864347`; analysis code identical to `9f8628b` |
 | Frozen analysis | 12:45:02 → 13:00:12 IST, run once, exit 0 |
-| Post hoc checks | 13:00:50 → 13:04:02 IST |
+| Post hoc, first set | 13:00:50 → 13:04:02 IST |
+| Post hoc, second set | 13:18:56 → 13:20:12 IST |
 
 ## 6. Limitations
 
 - **The ceiling model is hypothetical** (§10).
-  - The measured hand-placed rates (0.612 after failures, 0.842 on initial scenes) are well below its 0.975.
-  - The hand-placed method is itself not an upper limit (section 3.2).
-- **One object no method ever grasped** (EGAD E0) drives a large part of the ceiling gains (section 2.7).
+  - All four gate tests pass only with its assumed 0.975 after failures.
+  - The measured hand-placed rates (0.842 on initial scenes, 0.612 after failures) are well below it, and the hand-placed grasp is not an upper limit (3.4).
+- **Every edge version assumes one constant success** for the edge model on every state, regardless of scene difficulty. That includes the break-even analysis and the measured-rate versions. No measured method behaves that way (1.2, 3.5).
+- **One object no method ever grasped** (EGAD E0) drives a large part of the ceiling gains (2.7).
 - **The object set under-represents hard shapes:** only 2 of EGAD's 7 hardest-to-grasp shapes are in it.
+- **The switching and hand-placed predictions** in 3.5 come from an estimator defined after the results were seen.
 - **What the simulation cannot show** (§10): PyBullet contact, rigid objects, synthetic depth noise, one gripper and one overhead camera. Absolute items per shift and energy rest on datasheet figures.

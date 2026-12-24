@@ -1,0 +1,8 @@
+parts B and C written
+  industrial edge=0.6121372031662269 mask=m20: simulations 9s
+  industrial: cond bootstrap (closed form) 1s
+  industrial: full bootstrap 14s
+  light edge=0.6121372031662269 mask=m20: simulations 7s
+  light: cond bootstrap (closed form) 1s
+  light: full bootstrap 12s
+post hoc checks (second set) written
