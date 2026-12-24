@@ -481,7 +481,8 @@ The hand-placed grasp is compared with the networks from the same states:
 | After failure, all | 379 | 232 (0.612; 0.562 to 0.660; 0.499 to 0.727) | 147 (8 errors) | 116 (0.79; 0.72 to 0.85) | 1,050 / 3,528 |
 
 **The hand-placed grasp is not a true upper limit on grasp success.**
-- Where it failed, a network often succeeded from the same state: on 65 of 76 initial scenes and 116 of 147 post-failure states.
+- ~~Where it failed, a network often succeeded from the same state: on 65 of 76 initial scenes and 116 of 147 post-failure states.~~
+  - **Correction (2026-12-24, post hoc): per try, not per state (corrected 2026-12-24): the hand-placed grasp had 1 try per state (it is computed from the noise-free view, so one try gives its outcome); the networks had 24 tries per post-failure state (8 options × 4 or 2 noise repeats) and 12 per initial scene. Where the hand-placed grasp failed, the networks succeeded on 1,050 of 3,528 tries (0.30 per try) at the 147 post-failure states and 466 of 912 (0.51 per try) at the 76 initial scenes. Over all 379 post-failure states the hand-placed grasp succeeds 0.612 per try, the networks 0.34–0.50 per try (frozen §6 estimates). So it is better per try on average, but a state where it fails is not ungraspable: it is a reference, not a strict upper limit. The earlier "116 of 147 states" counted any success in 24 tries against 1, and is withdrawn.** The table's "…of which a network succeeded" column has the same problem and is kept only as frozen post hoc output.
 - So its measured rates (0.842 and 0.612) do not bound what a stronger edge model could reach. They do not show that 0.975 is reachable either.
 - On YCB objects the hand-placed grasp is close to Phase 1's level on initial scenes (0.967, against 117/120). On EGAD shapes it is much lower, especially after failures (0.589).
 

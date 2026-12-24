@@ -83,7 +83,24 @@ The owner's request (2026-12-24, after the near-wall pre-registration was put on
   - The hand-placed first attempt uses 404/480 = 0.842, with its lost share pooled over all hand-placed failures (76/223).
   - Its attempt 3 reuses the attempt-2 rates.
   - After a hand-placed failure, the near-wall share is the same as after a GR-ConvNet failure.
-- **The hand-placed grasp is a reference, not a strict upper limit.** The networks succeeded in 116 of the 147 states where it failed (pilot report §3.4).
+- **The hand-placed grasp is a reference, not a strict upper limit.** *(Corrected 2026-12-24: the first version of this line said "the networks succeeded in 116 of the 147 states where it failed". That compared any success in 24 network tries with 1 hand-placed try.)*
+  - **Per try:** where its single try failed, the networks succeeded on 1,050 of 3,528 tries (0.30) after failure.
+  - **Over all post-failure states:** it succeeds 0.612 per try, against the networks' 0.34–0.50 (pilot report §3.4).
+
+**2026-12-24 18:10 IST: additions from the owner (no new trials).**
+
+**1. The "116 of 147" claim** is replaced by per-try rates, as above, in the pilot report, the decision note and the thesis outline.
+
+**2. Items-per-shift room after the fix stage.** The room for a better grasp (hand-placed reference) is computed on the first attempt, on retries, on near-wall retries and on every attempt.
+- It is computed against **both** the pilot setup (a) and the best fixed setup.
+- Also reported: the gain from the fixes alone, in items per shift on both robots, with 95% intervals (two-stage bootstrap over objects) and the abandonment limit (pilot HHH + 1 point).
+- **Code:** `scripts/q8b_crop_wall_analysis.py`, section "items".
+- **Assumptions [A]:**
+  - attempt 3 reuses each setup's attempt-2 rates
+  - the pilot's near-wall share (0.401), durations and power figures are used for every setup
+
+**3. Compute times.** The literature-review agents share the CPU with the trials. So **no inference or compute time recorded during this run** (`infer_s`, wall-check time) is used for any speed or energy figure.
+- The fixes' perception time is taken as equal to the pilot's [A], and stated as such.
 
 **3. If no-go:** the learning work stops. The report says: "we found too little room on first attempts; learning near walls was not tested". This goes under future work.
 

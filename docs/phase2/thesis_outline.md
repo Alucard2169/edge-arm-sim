@@ -68,7 +68,7 @@
 | Success after a failure is far below first-attempt success (H1 fails). GR-ConvNet matches its scene-difficulty prediction **only on average**: −16 points near a wall, +21 away (**corrected 2026-12-24**) | Pilot pre-registered; split post hoc | Ch. 5, 7 |
 | The drop after a failure is concentrated near the walls: −36 points within 50 mm (40% of states), −4 points elsewhere. Not explained by corners, tilt, failure type, distance moved or initial difficulty | Pilot, **exploratory** (q6) | RQ3; **confirmed or not by the final experiment** |
 | Switching network, or the hand-placed grasp, after a failure does 15–23 points worse than predicted, mostly near the walls | Pilot, **exploratory** | Ch. 5, 7 |
-| The hand-placed grasp is not an upper limit (networks succeeded in 116 of 147 states where it failed) | Pilot, exploratory | Ch. 3, 5 |
+| The hand-placed grasp is a reference, not a strict upper limit: where its single (deterministic) try failed, the networks still succeeded 0.30 per try (1,050 / 3,528) after failure; per try it is better on average (0.612 against 0.34–0.50). *Corrected 2026-12-24: the earlier "116 of 147 states" compared any success in 24 tries with 1 try* | Pilot, exploratory | Ch. 3, 5 |
 | Edge-after-failure passes only at the assumed 97.5%; industrial (a) fails at measured rates; light (a) passes mainly through offloading | Pilot, pre-registered plus post hoc | **RQ1 negative**; Ch. 5 |
 | Light-robot offloading gain is GPU awake power, only while the shift ends by battery; about 3% once it ends by time | Post hoc, **exploratory** | RQ2; Ch. 6 |
 | Adaptive rules add < 3% over the best fixed rule wherever the link is up ≥ 50% (abandonment cap applied) | Headroom check, **exploratory** | RQ2; Ch. 6 |

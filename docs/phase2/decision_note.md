@@ -166,7 +166,7 @@ Also checked and left out: **HGGD** (RA-L 2023; MIT; RGB-D; 94% real-robot succe
 - At the ceiling, (b) gains +33.0% (industrial) and +56.5% (light).
 - At the measured hand-placed rates (0.842 first, 0.612 after; post hoc), (b) still passes for both robots: +17.5% and +37.6%.
 - e\*(b), 0.55–0.72, is below the first-attempt success both candidates report on their own benchmarks (84–90%).
-- The hand-placed grasp is not an upper limit: networks succeeded in 116 of the 147 post-failure states where it failed. So there is room above the measured rates.
+- The hand-placed grasp is not a strict upper limit. *(Corrected 2026-12-24: compare per try, not per state (corrected 2026-12-24): the hand-placed grasp had 1 try per state (it is computed from the noise-free view, so one try gives its outcome); the networks had 24 tries per post-failure state (8 options × 4 or 2 noise repeats) and 12 per initial scene. Where the hand-placed grasp failed, the networks succeeded on 1,050 of 3,528 tries (0.30 per try) at the 147 post-failure states and 466 of 912 (0.51 per try) at the 76 initial scenes. Over all 379 post-failure states the hand-placed grasp succeeds 0.612 per try, the networks 0.34–0.50 per try (frozen §6 estimates). So it is better per try on average, but a state where it fails is not ungraspable: it is a reference, not a strict upper limit. The earlier "116 of 147 states" counted any success in 24 tries against 1, and is withdrawn.)*
 
 **Against:**
 - **Every edge version assumes one constant success on every state.** Every measured method lost 22–37 points after a failure, and Contact-GraspNet's own retries succeeded 3 of 8 times.
