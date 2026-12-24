@@ -26,15 +26,23 @@ Larger headroom appears in one situation only: the abandonment cap binds for off
 
 | Base 43.2 W, awake 7 W, outage 5 s | Best fixed (evaluation half): items / abandoned / J per item | Upper limit (best mix): items / abandoned / J per item | Upper-limit gain (dual) | Out of sample: adaptive vs fixed [95%] | At equal abandonment |
 |---|---|---|---|---|---|
-| 8 h (ends by battery), link 25% | 577 / 19.2% / 1,349 | 585 / 19.3% / 1,330 | +1.4% (+1.5%) | +2.3% [+0.9, +3.9] | +1.2% |
+| 8 h (ends by battery), link 25% | 577 / 19.2% / 1,349 | 585 / 19.3% / 1,330 | +1.4% (+1.5%) | +2.3% [+0.9, +3.9]; **both rules break the evaluation-half cap** (fixed 21.8%, adaptive 22.6%, cap 19.3%) | +1.2% |
 | 8 h, link 50% | 610 / 18.7% / 1,274 | 617 / 19.3% / 1,261 | +1.0% (+1.8%) | −0.2% [−0.8, +0.4] | −0.2% |
 | 8 h, link 75% | 642 / 19.2% / 1,210 | 645 / 19.3% / 1,206 | +0.4% (+0.4%) | −0.1% [−0.6, +0.3] | −0.1% |
 | 8 h, link 95% | 665 / 18.7% / 1,170 | 665 / 19.3% / 1,170 | +0.0% (+0.0%) | −0.0% [−0.1, +0.1] | −0.0% |
 | 4 h (ends by time), links 25–95% | 536–548 / 18.4–19.2% / 1,318–1,349 | 537–549 / 19.3% | +0.0% to +0.2% | −0.2% to +0.2%, all intervals include 0 | −0.5% to −0.0% |
-| *Largest:* base 30 W, awake 12 W, 8 h, link 25% | 689 / 19.2% / 1,129 (keeps the GPU awake) | 831 / 19.3% / 936 (3 tables) | **+20.5%** (+20.9%) | +2.3% [+0.9, +3.9] | +1.2% |
+| *Largest:* base 30 W, awake 12 W, 8 h, link 25% | 689 / 19.2% / 1,129 (keeps the GPU awake) | 831 / 19.3% / 936 (3 tables) | **+20.5%** (+20.9%) | +2.3% [+0.9, +3.9]; **both rules break the evaluation-half cap** (fixed 21.8%, adaptive 22.6%, cap 19.3%) | +1.2% |
 | *Largest out of sample:* awake 12 W, 4 h, outage 120 s, link 50% | 530 / 19.0% / 1,468 | 540 / 19.3% / 1,439 | +2.0% | +5.7% [+1.2, +10.6]; both rules break the evaluation-half cap | +5.7% |
 
 **Out of sample** (rules chosen on the selection half, tested on the evaluation half):
+- **Where the cap is met out of sample:**
+
+| Rule | Meets the evaluation-half cap | Meets the cap on fresh seeds (6 checks) |
+|---|---|---|
+| Fixed | 44 of 96 scenarios | 3 of 6 |
+| Adaptive | 24 of 96 scenarios | 2 of 6 |
+
+- **Every out-of-sample gain of +2% or more breaks the cap:** in each such scenario, both rules break the evaluation-half cap. The +2.3% above becomes +1.2% at equal abandonment.
 - The median gain is +0.0%.
 - No 95% interval lies above 3%.
 - Six Monte Carlo checks on 40 fresh shift seeds give −0.1% to +0.7%, and agree with the model to within 1%.

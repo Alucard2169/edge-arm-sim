@@ -131,3 +131,25 @@ No new database queries.
 We found no paper that, after a failed grasp, decides whether the next grasp should be computed on the robot or by a model on an edge or cloud server. We also found none that measures how much such escalation adds over on-robot recovery (re-detection, masking the failed region, switching models, giving up early).
 
 This rests on **27 database queries**: round 1, 15 OpenAlex + 3 arXiv; round 2, 6 OpenAlex + 3 arXiv. It also rests on 2 OpenAlex forward-citation sets, 1 Semantic Scholar citation query and 11 web searches. **IEEE Xplore and Google Scholar were not searched directly**; their records were reached only through OpenAlex and the web search engine. ScienceDirect full text was not accessible. It is not a claim that no such paper exists.
+
+## 2026-12-24 — shared failures between grasp methods (owner's new main question)
+
+Web search, "standard" mode, in this order:
+1. correlated failures between grasp detection networks shared failure modes objects hard for all grasp planners
+2. fallback grasp planner after failure switch to different grasp detection model escalation robotic grasping
+3. ensemble of grasp detectors error correlation diversity complementary grasp planners selection
+4. classifier cascade backup model benefit limited by correlated errors ensemble diversity Kuncheva error correlation
+5. N-version programming coincident failures independence assumption Knight Leveson Eckhardt Lee model
+6. benchmark multiple grasp detection algorithms per-object success correlation same objects fail across methods grasping benchmark 2022 2023
+7. regrasp with a different grasp planner after failure success rate conditional on first failure lower than first attempt grasping study
+8. model cascade second model accuracy on examples the first model gets wrong conditional accuracy hard examples correlated mistakes deep networks
+
+**Verdict.** The principle is known: failures of redundant versions coincide, so a backup adds less than independence suggests. This is established in software reliability (Eckhardt & Lee 1985; Knight & Leveson 1986), in ensemble learning (Tumer & Ghosh; Kuncheva & Whitaker 2003) and in model cascades (TangoBERT, arXiv 2204.06271; arXiv 2307.02764).
+
+In grasping, these searches found only related work:
+- sequential-failure objects for one gripper (Sanders et al., CASE 2020)
+- ensembles and mixtures of grasp experts that select or combine outputs (DSGD, arXiv 1810.03962; EnsembleNet, BMVC 2018; ECNNs, arXiv 2105.00329)
+- escalation between methods (Agentic RAG-VLM, arXiv 2606.31200, preprint)
+- benchmarks with per-object tables (arXiv 2503.11163)
+
+None measures how often a different grasp detector succeeds from the same post-failure state, separates scene difficulty from the change made by the failed attempt, or tests whether first-attempt overlap predicts a backup's value. So the contribution would be a measurement in grasping of a known principle, not a new principle.
