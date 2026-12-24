@@ -1,0 +1,52 @@
+  industrial edge=0.975 mask=m20: simulations 37s
+  industrial: cond bootstrap (closed form) 16s
+  industrial: full bootstrap 25s
+  industrial: break-even 143s
+  light edge=0.975 mask=m20: simulations 21s
+  light: cond bootstrap (closed form) 16s
+  light: full bootstrap 26s
+  light: break-even 98s
+  industrial edge=0.975 mask=m20: simulations 37s
+  industrial: cond bootstrap (closed form) 1s
+  light edge=0.975 mask=m20: simulations 22s
+  light: cond bootstrap (closed form) 16s
+  industrial edge=0.975 mask=m20: simulations 37s
+  industrial: cond bootstrap (closed form) 1s
+  light edge=0.975 mask=m20: simulations 7s
+  light: cond bootstrap (closed form) 16s
+  industrial edge=0.975 mask=m20: simulations 8s
+  industrial: cond bootstrap (closed form) 1s
+  light edge=0.975 mask=m20: simulations 7s
+  light: cond bootstrap (closed form) 1s
+  industrial edge=0.6121372031662269 mask=m20: simulations 23s
+  industrial: cond bootstrap (closed form) 1s
+  industrial: full bootstrap 12s
+  industrial: break-even 10s
+  light edge=0.6121372031662269 mask=m20: simulations 8s
+  light: cond bootstrap (closed form) 1s
+  light: full bootstrap 12s
+  light: break-even 10s
+primary analysis written
+  industrial edge=0.975 mask=m10: simulations 7s
+  industrial edge=0.975 mask=m30: simulations 7s
+  industrial edge=0.975 mask=m20: simulations 7s
+  industrial edge=0.975 mask=m20: simulations 8s
+  industrial edge=0.975 mask=m20: simulations 10s
+  industrial edge=0.975 mask=m20: simulations 8s
+  industrial edge=0.975 mask=m20: simulations 8s
+  industrial edge=0.975 mask=m20: simulations 8s
+  industrial edge=0.975 mask=m20: simulations 8s
+  industrial edge=0.975 mask=m20: simulations 6s
+  light edge=0.975 mask=m10: simulations 6s
+  light edge=0.975 mask=m30: simulations 6s
+  light edge=0.975 mask=m20: simulations 6s
+  light edge=0.975 mask=m20: simulations 7s
+  light edge=0.975 mask=m20: simulations 8s
+  light edge=0.975 mask=m20: simulations 7s
+  light edge=0.975 mask=m20: simulations 7s
+  light edge=0.975 mask=m20: simulations 7s
+  light edge=0.975 mask=m20: simulations 7s
+  light edge=0.975 mask=m20: simulations 6s
+  industrial edge=0.975 mask=m20: simulations 8s
+  light edge=0.975 mask=m20: simulations 7s
+analysis done

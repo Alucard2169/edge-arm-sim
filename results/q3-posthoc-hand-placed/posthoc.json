@@ -1,0 +1,588 @@
+{
+ "note": "POST HOC, descriptive; the frozen analysis 9f8628b is the main result",
+ "hand_placed_after_failure": {
+  "frozen": {
+   "success": 232,
+   "n": 379,
+   "rate": 0.6121372031662269,
+   "wilson95": [
+    0.5621898006414644,
+    0.6598342200807926
+   ],
+   "cluster95": [
+    0.49882339034904744,
+    0.7270196868177368
+   ]
+  },
+  "excl_error_rows": {
+   "success": 232,
+   "n": 371,
+   "rate": 0.6253369272237197,
+   "wilson95": [
+    0.5750349722056638,
+    0.6730699206670614
+   ],
+   "cluster95": [
+    0.509090909090909,
+    0.7411452155794197
+   ]
+  },
+  "excl_EgadEvalG0": {
+   "success": 227,
+   "n": 365,
+   "rate": 0.6219178082191781,
+   "wilson95": [
+    0.5711451298057084,
+    0.6701509551570257
+   ],
+   "cluster95": [
+    0.5035799522673031,
+    0.7393767705382436
+   ]
+  }
+ },
+ "error_states": [
+  {
+   "object": "EgadEvalF5",
+   "placement_seed": 2002,
+   "node": 19,
+   "first_attempt": "L",
+   "error": "RuntimeError('no graspable band found for EgadEvalF5')",
+   "network_options": {
+    "H": {
+     "success": 4,
+     "n": 4
+    },
+    "L": {
+     "success": 1,
+     "n": 4
+    },
+    "Hm20": {
+     "success": 4,
+     "n": 4
+    },
+    "Lm20": {
+     "success": 2,
+     "n": 4
+    },
+    "Hm10": {
+     "success": 2,
+     "n": 2
+    },
+    "Lm10": {
+     "success": 1,
+     "n": 2
+    },
+    "Hm30": {
+     "success": 2,
+     "n": 2
+    },
+    "Lm30": {
+     "success": 1,
+     "n": 2
+    }
+   },
+   "any_network_success": true,
+   "options_with_success": [
+    "H",
+    "L",
+    "Hm20",
+    "Lm20",
+    "Hm10",
+    "Lm10",
+    "Hm30",
+    "Lm30"
+   ]
+  },
+  {
+   "object": "EgadEvalG0",
+   "placement_seed": 2000,
+   "node": 10,
+   "first_attempt": "H",
+   "error": "RuntimeError('no graspable band found for EgadEvalG0')",
+   "network_options": {
+    "H": {
+     "success": 1,
+     "n": 4
+    },
+    "L": {
+     "success": 0,
+     "n": 4
+    },
+    "Hm20": {
+     "success": 2,
+     "n": 4
+    },
+    "Lm20": {
+     "success": 0,
+     "n": 4
+    },
+    "Hm10": {
+     "success": 0,
+     "n": 2
+    },
+    "Lm10": {
+     "success": 0,
+     "n": 2
+    },
+    "Hm30": {
+     "success": 0,
+     "n": 2
+    },
+    "Lm30": {
+     "success": 0,
+     "n": 2
+    }
+   },
+   "any_network_success": true,
+   "options_with_success": [
+    "H",
+    "Hm20"
+   ]
+  },
+  {
+   "object": "EgadEvalG0",
+   "placement_seed": 2001,
+   "node": 10,
+   "first_attempt": "H",
+   "error": "RuntimeError('no graspable band found for EgadEvalG0')",
+   "network_options": {
+    "H": {
+     "success": 2,
+     "n": 4
+    },
+    "L": {
+     "success": 1,
+     "n": 4
+    },
+    "Hm20": {
+     "success": 0,
+     "n": 4
+    },
+    "Lm20": {
+     "success": 0,
+     "n": 4
+    },
+    "Hm10": {
+     "success": 1,
+     "n": 2
+    },
+    "Lm10": {
+     "success": 0,
+     "n": 2
+    },
+    "Hm30": {
+     "success": 1,
+     "n": 2
+    },
+    "Lm30": {
+     "success": 0,
+     "n": 2
+    }
+   },
+   "any_network_success": true,
+   "options_with_success": [
+    "H",
+    "L",
+    "Hm10",
+    "Hm30"
+   ]
+  },
+  {
+   "object": "EgadEvalG0",
+   "placement_seed": 2002,
+   "node": 10,
+   "first_attempt": "H",
+   "error": "RuntimeError('no graspable band found for EgadEvalG0')",
+   "network_options": {
+    "H": {
+     "success": 0,
+     "n": 4
+    },
+    "L": {
+     "success": 0,
+     "n": 4
+    },
+    "Hm20": {
+     "success": 0,
+     "n": 4
+    },
+    "Lm20": {
+     "success": 0,
+     "n": 4
+    },
+    "Hm10": {
+     "success": 0,
+     "n": 2
+    },
+    "Lm10": {
+     "success": 0,
+     "n": 2
+    },
+    "Hm30": {
+     "success": 0,
+     "n": 2
+    },
+    "Lm30": {
+     "success": 0,
+     "n": 2
+    }
+   },
+   "any_network_success": false,
+   "options_with_success": []
+  },
+  {
+   "object": "EgadEvalG0",
+   "placement_seed": 2007,
+   "node": 19,
+   "first_attempt": "L",
+   "error": "RuntimeError('no graspable band found for EgadEvalG0')",
+   "network_options": {
+    "H": {
+     "success": 0,
+     "n": 4
+    },
+    "L": {
+     "success": 0,
+     "n": 4
+    },
+    "Hm20": {
+     "success": 0,
+     "n": 4
+    },
+    "Lm20": {
+     "success": 0,
+     "n": 4
+    },
+    "Hm10": {
+     "success": 0,
+     "n": 2
+    },
+    "Lm10": {
+     "success": 0,
+     "n": 2
+    },
+    "Hm30": {
+     "success": 0,
+     "n": 2
+    },
+    "Lm30": {
+     "success": 0,
+     "n": 2
+    }
+   },
+   "any_network_success": false,
+   "options_with_success": []
+  },
+  {
+   "object": "EgadEvalG0",
+   "placement_seed": 2009,
+   "node": 19,
+   "first_attempt": "L",
+   "error": "RuntimeError('no graspable band found for EgadEvalG0')",
+   "network_options": {
+    "H": {
+     "success": 2,
+     "n": 4
+    },
+    "L": {
+     "success": 0,
+     "n": 4
+    },
+    "Hm20": {
+     "success": 2,
+     "n": 4
+    },
+    "Lm20": {
+     "success": 0,
+     "n": 4
+    },
+    "Hm10": {
+     "success": 0,
+     "n": 2
+    },
+    "Lm10": {
+     "success": 0,
+     "n": 2
+    },
+    "Hm30": {
+     "success": 1,
+     "n": 2
+    },
+    "Lm30": {
+     "success": 0,
+     "n": 2
+    }
+   },
+   "any_network_success": true,
+   "options_with_success": [
+    "H",
+    "Hm20",
+    "Hm30"
+   ]
+  },
+  {
+   "object": "YcbGelatinBox",
+   "placement_seed": 2002,
+   "node": 10,
+   "first_attempt": "H",
+   "error": "RuntimeError('no graspable band found for YcbGelatinBox')",
+   "network_options": {
+    "H": {
+     "success": 0,
+     "n": 4
+    },
+    "L": {
+     "success": 0,
+     "n": 4
+    },
+    "Hm20": {
+     "success": 0,
+     "n": 4
+    },
+    "Lm20": {
+     "success": 0,
+     "n": 4
+    },
+    "Hm10": {
+     "success": 0,
+     "n": 2
+    },
+    "Lm10": {
+     "success": 0,
+     "n": 2
+    },
+    "Hm30": {
+     "success": 0,
+     "n": 2
+    },
+    "Lm30": {
+     "success": 0,
+     "n": 2
+    }
+   },
+   "any_network_success": false,
+   "options_with_success": []
+  },
+  {
+   "object": "YcbGelatinBox",
+   "placement_seed": 2007,
+   "node": 19,
+   "first_attempt": "L",
+   "error": "RuntimeError('no graspable band found for YcbGelatinBox')",
+   "network_options": {
+    "H": {
+     "success": 0,
+     "n": 4
+    },
+    "L": {
+     "success": 0,
+     "n": 4
+    },
+    "Hm20": {
+     "success": 0,
+     "n": 4
+    },
+    "Lm20": {
+     "success": 0,
+     "n": 4
+    },
+    "Hm10": {
+     "success": 0,
+     "n": 2
+    },
+    "Lm10": {
+     "success": 0,
+     "n": 2
+    },
+    "Hm30": {
+     "success": 0,
+     "n": 2
+    },
+    "Lm30": {
+     "success": 0,
+     "n": 2
+    }
+   },
+   "any_network_success": false,
+   "options_with_success": []
+  }
+ ],
+ "all_hand_placed_failure_states": {
+  "states_hand_placed_not_success": 147,
+  "of_which_a_network_option_succeeded": 116
+ },
+ "gate_at_measured_rate": {
+  "frozen": {
+   "edge_e": 0.6121372031662269,
+   "source": "frozen report.json",
+   "gate": {
+    "industrial:a_E_after_vs_R": {
+     "estimate": 0.08431228054965523,
+     "holm_lower": 0.005297737796412683,
+     "lower_rejects_le3": false,
+     "holm_upper": 0.1915600978513885,
+     "upper_below_3": false,
+     "conservative": 0.06883732854762203,
+     "passes": false,
+     "p_lower": 0.04270903690522649,
+     "p_upper": 1.0
+    },
+    "industrial:b_E_all_vs_R": {
+     "estimate": -0.04035718930166032,
+     "holm_lower": -0.13301802700094692,
+     "lower_rejects_le3": false,
+     "holm_upper": 0.12006423500726943,
+     "upper_below_3": false,
+     "conservative": -0.05405289920095724,
+     "passes": false,
+     "p_lower": 1.0,
+     "p_upper": 0.08725945416904597
+    },
+    "light:a_E_after_vs_R": {
+     "estimate": 0.2640579357351509,
+     "holm_lower": 0.06846169623059956,
+     "lower_rejects_le3": true,
+     "holm_upper": 0.5015647334664761,
+     "upper_below_3": false,
+     "conservative": 0.21389749284086257,
+     "passes": true,
+     "p_lower": 0.0003312812117687974,
+     "p_upper": 1.0
+    },
+    "light:b_E_all_vs_R": {
+     "estimate": 0.11623661148977593,
+     "holm_lower": -0.04877390180854543,
+     "lower_rejects_le3": false,
+     "holm_upper": 0.3191234427594411,
+     "upper_below_3": false,
+     "conservative": 0.07194202559756868,
+     "passes": false,
+     "p_lower": 0.1171878483201941,
+     "p_upper": 1.0
+    }
+   },
+   "decision": {
+    "overall": "(a) passes for at least one robot: continue to Step 4",
+    "per_profile_if_not_step4": {
+     "industrial": "D",
+     "light": "reaches Step 4"
+    }
+   }
+  },
+  "excl_error_rows": {
+   "edge_e": 0.6253369272237197,
+   "source": "recomputed post hoc",
+   "gate": {
+    "industrial:a_E_after_vs_R": {
+     "estimate": 0.08725995925267682,
+     "holm_lower": 0.007658173046228359,
+     "lower_rejects_le3": false,
+     "holm_upper": 0.19566618072011333,
+     "upper_below_3": false,
+     "conservative": 0.07174293893945216,
+     "passes": false,
+     "p_lower": 0.03503825705376784,
+     "p_upper": 1.0
+    },
+    "industrial:b_E_all_vs_R": {
+     "estimate": -0.024275001083705505,
+     "holm_lower": -0.11857224806689234,
+     "lower_rejects_le3": false,
+     "holm_upper": 0.1394469900438513,
+     "upper_below_3": false,
+     "conservative": -0.038200230739648844,
+     "passes": false,
+     "p_lower": 1.0,
+     "p_upper": 0.1438327954286806
+    },
+    "light:a_E_after_vs_R": {
+     "estimate": 0.2668573515092503,
+     "holm_lower": 0.07070852763506166,
+     "lower_rejects_le3": true,
+     "holm_upper": 0.505536765614935,
+     "upper_below_3": false,
+     "conservative": 0.21658582198585696,
+     "passes": true,
+     "p_lower": 0.0002686873560966151,
+     "p_upper": 1.0
+    },
+    "light:b_E_all_vs_R": {
+     "estimate": 0.1354673807205451,
+     "holm_lower": -0.03281116788296484,
+     "lower_rejects_le3": false,
+     "holm_upper": 0.34244309277369356,
+     "upper_below_3": false,
+     "conservative": 0.09040967798492194,
+     "passes": false,
+     "p_lower": 0.07229470544977974,
+     "p_upper": 1.0
+    }
+   },
+   "decision": {
+    "overall": "(a) passes for at least one robot: continue to Step 4",
+    "per_profile_if_not_step4": {
+     "industrial": "D",
+     "light": "reaches Step 4"
+    }
+   }
+  },
+  "excl_EgadEvalG0": {
+   "edge_e": 0.6219178082191781,
+   "source": "recomputed post hoc",
+   "gate": {
+    "industrial:a_E_after_vs_R": {
+     "estimate": 0.08652303957692142,
+     "holm_lower": 0.006996482512050484,
+     "lower_rejects_le3": false,
+     "holm_upper": 0.19472830853023282,
+     "upper_below_3": false,
+     "conservative": 0.07101653634149474,
+     "passes": false,
+     "p_lower": 0.036742218297220935,
+     "p_upper": 1.0
+    },
+    "industrial:b_E_all_vs_R": {
+     "estimate": -0.028046295894924023,
+     "holm_lower": -0.12191375386685584,
+     "lower_rejects_le3": false,
+     "holm_upper": 0.1349582790136007,
+     "upper_below_3": false,
+     "conservative": -0.041917702858607964,
+     "passes": false,
+     "p_lower": 1.0,
+     "p_upper": 0.12893002564449713
+    },
+    "light:a_E_after_vs_R": {
+     "estimate": 0.2663096397273612,
+     "holm_lower": 0.0703238116912947,
+     "lower_rejects_le3": true,
+     "holm_upper": 0.5048198665532775,
+     "upper_below_3": false,
+     "conservative": 0.21605984454444505,
+     "passes": true,
+     "p_lower": 0.00027209056448277975,
+     "p_upper": 1.0
+    },
+    "light:b_E_all_vs_R": {
+     "estimate": 0.13126825705939615,
+     "holm_lower": -0.03624422864038046,
+     "lower_rejects_le3": false,
+     "holm_upper": 0.33732360536746653,
+     "upper_below_3": false,
+     "conservative": 0.08637718426743035,
+     "passes": false,
+     "p_lower": 0.0807021853113951,
+     "p_upper": 1.0
+    }
+   },
+   "decision": {
+    "overall": "(a) passes for at least one robot: continue to Step 4",
+    "per_profile_if_not_step4": {
+     "industrial": "D",
+     "light": "reaches Step 4"
+    }
+   }
+  }
+ }
+}

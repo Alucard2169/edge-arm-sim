@@ -1,0 +1,19 @@
+/home/gin/edge-arm-sim/.venv/lib/python3.11/site-packages/numpy/lib/_function_base_impl.py:4596: RuntimeWarning: invalid value encountered in subtract
+  diff_b_a = b - a
+  industrial edge=0.6253369272237197 mask=m20: simulations 22s
+  industrial: cond bootstrap (closed form) 1s
+  industrial: full bootstrap 12s
+  industrial: break-even 24s
+  light edge=0.6253369272237197 mask=m20: simulations 7s
+  light: cond bootstrap (closed form) 1s
+  light: full bootstrap 11s
+  light: break-even 9s
+  industrial edge=0.6219178082191781 mask=m20: simulations 8s
+  industrial: cond bootstrap (closed form) 1s
+  industrial: full bootstrap 12s
+  industrial: break-even 9s
+  light edge=0.6219178082191781 mask=m20: simulations 22s
+  light: cond bootstrap (closed form) 1s
+  light: full bootstrap 26s
+  light: break-even 9s
+post hoc checks written
