@@ -1,5 +1,12 @@
 # Pre-registration (draft for approval), final experiment: objects near the bin wall after a failed grasp
 
+**Status: DROPPED PERMANENTLY** (owner, 2026-12-24 ~21:00 IST). It will not be run, revised or replaced by a near-wall study. The file is kept as a record.
+- **The final experiment** is the one in `final_preregistration.md` (draft for approval).
+- **Why:** with a crop centred on the object, a wall check and a raised camera, the pilot's near-wall drop after a failure can't be told from zero (`crop_wall_result.md`).
+- **Future work:** objects that start near walls stay listed under future work in `thesis_outline.md`. Nothing is proposed for this thesis.
+
+*Earlier status, kept as a record:*
+
 **Status: ON HOLD** (owner, 2026-12-24, after the draft). It must not be run.
 - **Why:** the owner found that the pilot's GR-ConvNet sees only the central 224 × 224 crop, and that the camera does not see the bin walls.
 - **Checks first:** exploratory checks on pilot seeds come first (`crop_wall_result.md`).

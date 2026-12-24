@@ -104,7 +104,7 @@ def make_net():
     return Net()
 
 
-def train_one(X, Qn, Y, fit, val, seed, epochs=30, bs=64):
+def train_one(X, Qn, Y, fit, val, seed, epochs=30, bs=64, pace=None):
     import torch
     torch.manual_seed(seed)
     net = make_net()
@@ -115,6 +115,8 @@ def train_one(X, Qn, Y, fit, val, seed, epochs=30, bs=64):
     g = torch.Generator().manual_seed(seed)
     best, best_state, best_ep = np.inf, None, -1
     for ep in range(epochs):
+        if pace is not None:
+            pace()                                   # 75/70 C rule; does not change the computation
         net.train()
         perm = fi[torch.randperm(len(fi), generator=g)]
         for k in range(0, len(perm), bs):
@@ -162,8 +164,47 @@ def boot_scenes(scen, B=2000, seed=7):
     return [float(np.percentile(vals, 2.5)), float(np.percentile(vals, 97.5))]
 
 
+def noise_chances(top_k, top_n, scenes, succ, idx, k_obs, R=20000, seed=11):
+    """Owner, 2026-12-24: chance that a scorer with no real gain passes the 3-point screen, and that one with a true
+    5-point gain fails, from the run noise in these data (fixed before the run). The scorer disagrees with the
+    top-ranked grasp in k of the 100 scenes, chosen at random. Each scene's true top-ranked success is its 6-run
+    rate shrunk as (s + 1) / (n + 2). No gain: the chosen candidate's true success equals it. True 5-point gain:
+    uplifts in the k scenes are water-filled, capped at 1, to add 5 points over all scenes. Outcomes: 2 runs for
+    the chosen candidate, 6 for the top-ranked one. Averaging over splits reuses the same runs, so it is ignored."""
+    rng = np.random.default_rng(seed)
+    p0 = np.array([(top_k[sc] + 1) / (top_n[sc] + 2) for sc in scenes])
+    S = len(scenes)
+    out = {}
+    for k in sorted({10, 20, 30, 50, 75, 100, max(1, k_obs)}):
+        res = {}
+        for G in (0.0, 0.05):
+            hits = 0
+            feasible = 0
+            for _ in range(R):
+                sel = rng.choice(S, size=k, replace=False)
+                pc = p0[sel].copy()
+                if G > 0:
+                    need = G * S
+                    room = 1 - pc
+                    if room.sum() < need:
+                        continue
+                    lo, hi = 0.0, 1.0
+                    for _ in range(40):
+                        mid = (lo + hi) / 2
+                        lo, hi = (mid, hi) if np.minimum(room, mid).sum() < need else (lo, mid)
+                    pc = pc + np.minimum(room, hi)
+                feasible += 1
+                d = rng.binomial(2, pc) / 2 - rng.binomial(6, p0[sel]) / 6
+                hits += d.sum() / S >= 0.03
+            res["no_gain_passes" if G == 0 else "true_5pt_fails"] = (hits / feasible if G == 0 else 1 - hits / feasible) if feasible else None
+        out[str(k)] = res
+    out["k_observed"] = k_obs
+    return out
+
+
 def stage_train(a):
     import torch
+    import scripts.q8_crop_wall_trials as Q
     torch.set_num_threads(1)
     D = np.load(os.path.join(a.out, "patches.npz"))
     keep = D["match"] & (D["nrun"] == 2)
@@ -177,6 +218,23 @@ def stage_train(a):
     for k in idx:
         idx[k].sort()
     nparams = sum(p.numel() for p in make_net().parameters())
+    # owner, 2026-12-24 ~21:15 IST: the top-ranked grasp is scored on all 6 of its runs (2 first + 4 confirmation);
+    # any other candidate on its 2 first runs only (the picker's extra runs were chosen by result); training uses
+    # first runs only. A scene where the scorer picks the top-ranked grasp has a difference of exactly 0.
+    conf = [json.loads(ln) for ln in open(a.confirm)]
+    top_k = defaultdict(int)
+    top_n = defaultdict(int)
+    for r in conf:
+        if r["role"] == "baseline":
+            k_ = (r["object"], int(r["ps"]))
+            top_n[k_] += 1
+            top_k[k_] += r["outcome"] == "success"
+    for sc in scenes:
+        c0 = idx[sc][0]
+        assert c0[0] == 0 and top_n[sc] == 4, sc
+        top_k[sc] += int(succ[c0[1]])
+        top_n[sc] += 2
+    top6 = {sc: top_k[sc] / top_n[sc] for sc in scenes}
     if a.dry:
         t0 = time.time()
         fit = np.arange(0, len(X), 2)
@@ -206,7 +264,7 @@ def stage_train(a):
                 tst = np.array([n for n, o in enumerate(obj) if o in set(test)])
                 mu, sd = Qr[fit].mean(), Qr[fit].std()
                 Qn = ((Qr - mu) / sd).astype(np.float32)
-                net, bep = train_one(X, Qn, Y, fit, val, 1000 * split + 10 * f + fi_)
+                net, bep = train_one(X, Qn, Y, fit, val, 1000 * split + 10 * f + fi_, pace=Q.pace)
                 with torch.no_grad():
                     logit = net(torch.from_numpy(X[tst][:, None]), torch.from_numpy(Qn[tst])).numpy()
                 score = dict(zip(tst.tolist(), logit.tolist()))
@@ -223,10 +281,11 @@ def stage_train(a):
                     cs = idx[sc]
                     sv = [score[n] for _, n in cs]
                     ch = int(np.argmax(sv))              # first maximum = network's ranking breaks ties
-                    top = Y[cs[0][1]]
-                    res[frac][split][sc] = {"object": sc[0], "gain": float(Y[cs[ch][1]] - top), "chosen": cs[ch][0],
-                                            "scorer": float(Y[cs[ch][1]]), "top": float(top),
-                                            "random": float(np.mean([Y[n] for _, n in cs]))}
+                    top = top6[sc]
+                    chs = top if ch == 0 else float(Y[cs[ch][1]])
+                    res[frac][split][sc] = {"object": sc[0], "gain": 0.0 if ch == 0 else float(chs - top), "chosen": cs[ch][0],
+                                            "scorer": chs, "top": float(top),
+                                            "random": float(np.mean([top] + [Y[n] for c_, n in cs if c_ != 0]))}
     train_s = time.time() - t0
     out = {"note": "DEVELOPMENT; pilot seeds; the same runs decided step 3's go; settings fixed in "
                    "docs/phase2/scorer_offline_check.md before the run", "params": nparams, "objects": len(objs),
@@ -250,8 +309,13 @@ def stage_train(a):
             "per_object_gain": {o: float(np.mean(v)) for o, v in sorted(ob.items())},
             "training_objects": int(round(frac * 36))}
     g = out["train_100pct"]["mean_gain_over_splits"]
-    out["go"] = bool(g >= 0.03)
-    out["rule"] = "go only if the mean gain (100% training, mean over the 5 splits) is at least 3 points (owner, 2026-12-24)"
+    out["screen_go"] = bool(g >= 0.03)
+    out["rule"] = ("SCREEN, not a test: it only decides whether the scorer gets an arm in the final experiment. Go if the "
+                   "mean gain (100% training, mean over the 5 splits) is at least 3 points, otherwise no-go; the interval "
+                   "is reported but not used; no inconclusive option and no second attempt (owner, 2026-12-24)")
+    out["wording_if_no_go"] = "a small screen did not show enough gain to justify a full test"
+    k_obs = int(round(len(scenes) * out["train_100pct"]["share_choosing_other_than_top"]))
+    out["error_chances"] = noise_chances(top_k, top_n, scenes, succ, idx, k_obs)
     json.dump(out, open(os.path.join(a.out, "scorer_offline.json"), "w"), indent=1)
     print(json.dumps({k: (v if not isinstance(v, dict) else {kk: vv for kk, vv in v.items() if kk != "per_object_gain"})
                       for k, v in out.items()}, indent=1))
@@ -262,6 +326,7 @@ def main():
     ap.add_argument("--stage", choices=("patches", "train"), required=True)
     ap.add_argument("--trials", default="results/q3-pilot/trials")
     ap.add_argument("--cands", default="results/q8-crop-wall/cand_trials.jsonl")
+    ap.add_argument("--confirm", default="results/q8-crop-wall/confirm_trials.jsonl")
     ap.add_argument("--out", default=OUT)
     ap.add_argument("--dry", action="store_true")
     a = ap.parse_args()

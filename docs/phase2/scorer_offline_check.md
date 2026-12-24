@@ -1,3 +1,47 @@
+# Offline scorer screen (DEVELOPMENT; no new trials)
+
+> **Changes, 2026-12-24 ~21:20 IST (owner), recorded before any scorer result existed or was seen.** These replace the "Go rule" and "Measures" sections below wherever they differ.
+>
+> **What had happened before this change:**
+> - The patches were rendered: 100 of 100 scenes reproduced, 1,000 candidates.
+> - Two dry runs printed only shapes and time.
+> - **Training was started twice and stopped twice, before it reached the evaluation step.**
+>   - 21:12 IST: stopped because the CPU was at 83 °C and the script did not pace. A pause between epochs was then added (75/70 °C rule). It does not change the computation.
+>   - 21:16 IST: stopped for this change.
+> - Neither run wrote a result file or printed anything except the PyBullet version line. **No scorer result has been seen.**
+>
+> **1. A screen, not a test.** Part A only decides whether the scorer gets an arm in the final experiment. It supports no claim that learning works or does not work.
+>
+> **2. Less noise from existing data.**
+> - **The top-ranked grasp** is scored on all 6 of its runs: the 2 first runs and the 4 confirmation runs.
+> - **Any other candidate** is scored on its 2 first runs only, because the picker's extra runs were chosen by result.
+> - **If the scorer picks the top-ranked grasp,** that scene's difference is exactly 0.
+> - **Training uses first runs only.**
+>
+> **3. Decision.**
+> - **Go** if the mean gain over the 5 splits, at 100% training, is at least 3 points. Otherwise **no-go**.
+> - The interval (objects, then scenes) is reported but not used for the decision.
+> - There is no "inconclusive" option and no second attempt.
+>
+> **4. Error chances**, from the run noise in these data (`noise_chances` in the script, fixed now):
+> - **Two chances are reported:** that a scorer with no real gain passes, and that a scorer with a true 5-point gain fails.
+> - **They depend on k,** the number of scenes (out of 100) where the scorer picks something other than the top-ranked grasp. They are given for k = 10, 20, 30, 50, 75 and 100, and at the observed k.
+> - **Method:**
+>   - Each scene's true top-ranked success is its 6-run rate, shrunk to (s + 1) / (n + 2).
+>   - **No real gain:** the chosen candidate's true success equals the top-ranked grasp's.
+>   - **True 5-point gain:** the uplift is spread over the k scenes, capped at 1, so that it adds 5 points over all 100 scenes.
+>   - Each repeat draws 2 runs for the chosen candidate and 6 for the top-ranked grasp. There are 20,000 repeats.
+> - **Averaging over the 5 splits reuses the same runs,** so it does not reduce this noise, and the method leaves it out.
+>
+> **5. If go:** the scorer counts as useful in the final experiment only if all three hold on fresh scenes:
+> - the lower 95% bound is above 0
+> - the gain is at least 3% items per shift on both robots, after compute is charged
+> - abandonment stays within the limit
+>
+> **6. If no-go,** the report says: "a small screen did not show enough gain to justify a full test". It does not say "learning does not help".
+
+*Original text (settings fixed in `20817f7` at 21:09 IST):*
+
 # Offline scorer check (DEVELOPMENT; no new trials)
 
 **Status:** settings fixed 2026-12-24 ~21:15 IST, before any patch was rendered or any model trained. This file is committed and pushed before the run, and the settings below are not changed after it.

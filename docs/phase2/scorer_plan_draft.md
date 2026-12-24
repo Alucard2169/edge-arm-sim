@@ -97,9 +97,9 @@ Otherwise it is reported as a negative result.
 
 **No time recorded during trials is used**, neither this run's nor earlier ones.
 
-**Conversion to the robots** [A], *owner decision*:
-- **Light robot (Xavier NX):** laptop times × 5, the pilot's own assumption for GR-ConvNet against a desktop (`sim/params.py`, `lat_heavy_s`).
-- **Industrial robot (NUC-class CPU):** × 1 is proposed.
+**Conversion to the robots** [A], *owner decision*. *Corrected 2026-12-24 ~21:40 IST: the first version had the two robots' computers swapped.* In `sim/params.py`, the light robot's main computer is an Intel NUC (with an AGX Orin add-on GPU), and the industrial robot's is a Jetson Xavier NX.
+- **Light robot (NUC CPU):** × 1 is proposed for CPU work.
+- **Industrial robot (Xavier NX CPU):** × 5, the pilot's own factor for GR-ConvNet on the Xavier NX against a desktop (`lat_heavy_s`).
 - The time is charged at each robot's compute power from `sim/params.py`.
 
 **The wall check and the crop** are charged to every method alike. For the items-per-shift figures, this replaces step 2's assumption that the fixes take the pilot's perception time.
