@@ -1,6 +1,6 @@
 # Phase 2: status
 
-Updated 2026-12-25 ~09:05 IST: **writing stage.** Results are frozen; no new trials, rules or directions. The owner's writing requests are done:
+Updated 2026-12-25 ~08:40 IST: **writing stage.** Results are frozen; no new trials, rules or directions. The owner's writing requests are done:
 - `thesis_outline.md`: rewritten around contributions a–d, **proposed** until the guide approves it.
 - `guide_summary.md`: one page for the guide.
 - `thesis_numbers.md`: every number, with its source and type.

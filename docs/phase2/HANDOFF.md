@@ -4,6 +4,73 @@ This file only reports. It contains no instructions: instructions come only from
 
 ---
 
+## 2026-12-25 08:40 IST. Status: finished (writing stage done; results frozen)
+
+**Latest commit:** `602385d`. This entry is committed on top of it.
+
+**Owner's instructions (writing only):** no new trials, rules or directions. All six items are done.
+
+**1. The rule result is stated as a main finding.** It is in `final_result.md`'s summary and §5, and in `thesis_outline.md`'s abstract, results and conclusions.
+- θ was undefined on both robots, so the rule never switched plans.
+- **Light robot, 8 h:** against the best fixed policy (on-robot e-L with pre-wake), every interval is below 0:
+
+  | Availability | Rule vs best fixed |
+  |---|---|
+  | 0.5 | −8.7% (−12.2, −5.7) |
+  | 0.75 | −8.1% (−12.2, −4.5) |
+  | 0.95 | −7.6% (−12.4, −3.4) |
+
+- **Industrial robot:** +0.6% to +1.8%, all intervals including 0.
+- **Abandonment** is beside each comparison: rule 12.6–13.3%, best fixed 15.3%, e-e-e 14.1% (evaluation half).
+- **The reason:** it kept the GPU awake while offloading.
+- **Why θ is undefined** (post hoc explanation): on the selection half the battery-limited branch abandons 15.8–17.5%; it needed ≤ 13.2% (e-e-e). Source: `results/q10-posthoc/posthoc_theta.json`.
+
+**2. Post hoc table P1** (light robot; all scenes; B = 10,000). Script `scripts/q10d_posthoc_tables.py`; output `results/q10-posthoc/posthoc_tables.json`. Tables in `thesis_outline.md` and `final_result.md` §10.
+
+| Comparison | 50% | 75% | 95% | 99.1% |
+|---|---|---|---|---|
+| Ideal rule vs e with pre-wake | +1.3% (−0.2, +2.8) | +2.1% (−0.2, +4.2) | +2.6% (−0.3, +5.4) | +2.7% (−0.3, +5.6) |
+| Rule vs e awake | −0.1% | −0.1% | −0.1% | −0.1% |
+| Rule vs e with pre-wake | −9.3% | −9.3% | −9.3% | −9.3% |
+| Offloading with on-demand wake vs e with pre-wake | −7.1% | −2.4% | +1.7% | +2.6% |
+
+- The ideal-rule intervals all include 0, matching the outside check. It is described as a reference, not a proposed method.
+- Offloading with on-demand wake breaks the latency limit at 50% (49.9% of attempts over 1 s) and at 75% (24.9%).
+
+**3. e with pre-wake vs e awake** (light robot; post hoc; a shift-model result, assuming each perception is predicted 3.5 s ahead):
+- **+10.2% (+10.1, +10.3).**
+- GPU grid: +1.7% (4 W, 3 W) to +16.3% (10 W, 0.5 W).
+- Sleep entry 0 / 0.5 / 2 s: +10.5% / +10.2% / +9.1%.
+
+**4. `thesis_outline.md`** is rewritten around contributions a–d, with RQ1–RQ3, a draft abstract, a results summary, draft conclusions and 10 proposed chapters.
+- The title is kept.
+- It is marked **proposed** until the guide approves it.
+
+**5. `guide_summary.md`:** one page in plain language.
+
+**6. `thesis_numbers.md`:** 94 entries, each with its source file and type (confirmatory, descriptive or post hoc).
+
+**Heads-up, in full:**
+- **On the evaluation half only, the ideal rule's intervals exclude 0:**
+
+  | Availability | Ideal rule vs e with pre-wake, evaluation half |
+  |---|---|
+  | 50% | +2.7% (+0.6, +4.8) |
+  | 75% | +4.1% (+1.0, +7.3) |
+  | 95% | +5.3% (+1.2, +9.3) |
+  | 99.1% | +5.5% (+1.3, +9.7) |
+
+  - On all scenes the intervals include 0. All scenes is the primary post hoc panel, because it has twice the data and matches the main analysis. Both panels are reported.
+  - The difference shows how uncertain this 1–5% margin is. Nothing here is a test.
+- **Correction to my earlier wording** (`final_result.md` §5, `thesis_outline.md`): θ was undefined because the battery-limited branch (offload when up, GG-CNN2 when down) abandons too much on the selection half. It was not L-L-L's own 19.5% that mattered. Corrected in both files; no number changed.
+- **Not committed:** the user's `.gitignore` change.
+
+**Status: finished.** Results are frozen, and no new direction is proposed.
+
+**Decisions needed:** none. The outline waits for the guide.
+
+---
+
 ## 2026-12-25 08:30 IST. Status: finished (final experiment done; results frozen)
 
 **Latest commit:** `d9de674` (raw data, report and model check). This entry is committed on top of it.
