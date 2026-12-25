@@ -4,6 +4,44 @@ This file only reports. It contains no instructions: instructions come only from
 
 ---
 
+## 2026-12-25 15:20 IST. Status: waiting for decision (phase 3 literature study; branch `phase3-p2p-fleet`)
+
+**Latest commit:** `a84bae5` on `phase3-p2p-fleet`. This entry is committed on top of it and copied to `phase2-c1-pilot`.
+
+**Done:** literature only, with no simulation or trials. Thesis files, frozen results and frozen scripts are unchanged.
+- **Deliverables** in `docs/phase3/`:
+  - `carry_over.md`
+  - `review.md` (3,400 words)
+  - `papers.md`
+  - `search_log.md` (395 queries)
+  - `gap.md`
+  - `headroom_plan.md` (not run)
+  - `reading_guide.md`
+- **Notes:** `research_notes/P2P fleet task reallocation/`.
+
+**Main findings:**
+1. **Measured failure numbers:**
+   - Wi-Fi drops, one car plant: 0.13 per AGV per day, about 4.7 s each.
+   - AGV breakdown rates and controller outages: we found no published measurement.
+2. **Peer-to-peer against a fair central controller:** it rarely wins. In the fairest comparison central was better on average; peer-to-peer won only when urgent, dynamic and large demand occurred together.
+3. **We found no published paper that:**
+   - tests breakdowns, order spikes and link loss together
+   - compares peer-to-peer reallocation with a backup controller, an offline task queue, better coverage or a spare robot
+4. **Learning and LLM dispatch** beat only weak or untuned rules.
+
+**Problems:**
+- Several papers were read only as abstracts or snippets, because ScienceDirect, Springer and IEEE Xplore were blocked or unreachable. De Ryck 2022's numbers were not extracted.
+- The two Wi-Fi papers probably share one dataset.
+- The research was interrupted once by the usage limit and resumed; no work was lost.
+
+**Recommendation (`gap.md`):** no gap is strong yet. The best candidate is a controller failure compared against a fair simple fix, but only through the headroom check. A rough bound, on assumed values: a controller up 99% of the time costs at most about 1%, under the 5% stop threshold. So the check would likely stop the follow-on.
+
+**Decisions needed:**
+1. Run the one-day headroom check (`headroom_plan.md`), or close the follow-on now?
+2. If it runs: are the plausible set and the 5% threshold acceptable as written?
+
+---
+
 ## 2026-12-25 08:55 IST. Status: finished (T1 split added; wording corrected; results frozen)
 
 **Latest commit:** `1cb59e0`. This entry is committed on top of it.
