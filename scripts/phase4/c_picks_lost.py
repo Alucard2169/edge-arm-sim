@@ -19,8 +19,8 @@ SPLITS (5th change)
   largest design shift in that signal's direction over the faults), 0.25 if no fault moves it.
 - Thresholds: each method tuned on tuning-half healthy streams to the same false-alarm rate (union ARL0 = 24,000
   picks; each of n alarms gets n x 24,000). The actual false-alarm rate is then measured on scoring-half healthy
-  streams. If the methods' rates differ by more than 20% (max/min > 1.2), all thresholds are re-tuned on the
-  scoring half's healthy picks only, and this is recorded.
+  streams. If the methods' rates differ by more than 20% (max/min > 1.2), the healthy references and all thresholds
+  are re-tuned on the scoring half's healthy picks only, and this is recorded.
 - The best rival (B0, B1 or B2) is chosen on the tuning half (episodes drawn from tuning scenes), not on scores.
 - Go rule at MAIN: over the 20 splits, M's mean picks lost <= 0.70 x the chosen rival's mean; M loses fewer picks
   than the rival in at least 18 of 20 splits; M's right-repair rate >= the rival's - 3 points.
@@ -58,6 +58,13 @@ EPISODES
 - Position references are zeroed on the tuning half's healthy mean vectors in each fold.
 - Bug fixed 2026-12-25 before any step-c run: p0 is the healthy FAILURE rate; healthy_stats had returned the success
   rate, which made B1's outcome CUSUM and M's outcome term use the wrong probabilities.
+- Fixed 2026-12-25 AFTER the MAIN same-data result and splits 0-3 were seen (run stopped, all results redone):
+  the halves differ in healthy picks (failure rate 0.20 vs 0.29, slip SD 11 vs 15 mm), so detectors standardized on
+  the tuning half drift upward on the scoring half and no threshold can equalize false alarms (split 2: B1 1.0, B2 88,
+  M 29 per 24,000 after re-tuning thresholds only). The re-tune now re-estimates the healthy references (mu, sd, p0)
+  from the scoring half's healthy picks before re-tuning thresholds ("re-tune on healthy picks only"). The rival is
+  now chosen before the re-tune, with the tuning half's references and thresholds only. Each fold records whether
+  false alarms are within 20% after the re-tune (fa_equal_after).
 - If step b's gate narrows the study, --group position or --group grip keeps only that group's conditions.
 Usage: python -m scripts.phase4.c_picks_lost [--splits 20] [--settings MAIN,BEST] [--group all|position|grip]
 """
@@ -408,22 +415,16 @@ def fold(rows, T, park_dir, scene_ph, st, tune_idx, score_idx, tune_rows, seed, 
     T, tune_rows = recentre(T, tune_rows, tune_idx)
     mu, sd, p0 = healthy_stats(T, st, tune_idx, rng)
     design, p1_shift, b2k = design_from(BA.analyse(tune_rows, st))
-    dets = {"B1": Detectors("B1", p0, st["force"], p1_shift=p1_shift),
-            "B2": Detectors("B2", p0, st["force"], p1_shift=p1_shift, b2k=b2k),
-            "M": Detectors("M", p0, st["force"], design=design, p1_shift=p1_shift)}
+
+    def make(p0_):
+        return {"B1": Detectors("B1", p0_, st["force"], p1_shift=p1_shift),
+                "B2": Detectors("B2", p0_, st["force"], p1_shift=p1_shift, b2k=b2k),
+                "M": Detectors("M", p0_, st["force"], design=design, p1_shift=p1_shift)}
+    dets = make(p0)
     for m, d in dets.items():
         tune(d, healthy_incs(d, T, st, mu, sd, tune_idx, 2000, 2500, seed + 1))
-    fa = {m: fa_rate(d, healthy_incs(d, T, st, mu, sd, score_idx, 2000, 2500, seed + 2)) for m, d in dets.items()}
-    adjusted = bool(max(fa.values()) > 1.2 * max(min(fa.values()), 1e-9))
-    if adjusted:   # re-tune on the scoring half's healthy picks only
-        for m, d in dets.items():
-            tune(d, healthy_incs(d, T, st, mu, sd, score_idx, 2000, 2500, seed + 3))
-        fa_after = {m: fa_rate(d, healthy_incs(d, T, st, mu, sd, score_idx, 2000, 2500, seed + 4)) for m, d in dets.items()}
-    else:
-        fa_after = fa
-    out = {"fa_per_24000_scoring": fa, "fa_adjusted": adjusted, "fa_after": fa_after, "p1_shift": p1_shift, "b2k": b2k,
-           "design": {k: v["size"] for k, v in design.items()}}
-    if rival_choice:   # best rival on the tuning half
+    out = {"p1_shift": p1_shift, "b2k": b2k, "design": {k: v["size"] for k, v in design.items()}}
+    if rival_choice:   # best rival on the tuning half, with the tuning half's references and thresholds
         tl = {"B0": [], "B1": [], "B2": []}
         for kind, full, R in conds:
             if kind == "binmove":
@@ -433,6 +434,18 @@ def fold(rows, T, park_dir, scene_ph, st, tune_idx, score_idx, tune_rows, seed, 
                 tl[m].append(run(m, dets[m], kind, full, R, T, st, mu, sd, p0, scene_ph, park_dir, tune_idx, N_RIVAL, rng)["picks_lost"])
         out["tuning_half_mean"] = {m: float(np.mean(v)) for m, v in tl.items()}
         out["rival"] = min(tl, key=lambda m: np.mean(tl[m]))
+    fa = {m: fa_rate(d, healthy_incs(d, T, st, mu, sd, score_idx, 2000, 2500, seed + 2)) for m, d in dets.items()}
+    adjusted = bool(max(fa.values()) > 1.2 * max(min(fa.values()), 1e-9))
+    if adjusted:   # re-tune on the scoring half's healthy picks only: healthy references (mu, sd, p0), then thresholds
+        mu, sd, p0 = healthy_stats(T, st, score_idx, rng)
+        dets = make(p0)
+        for m, d in dets.items():
+            tune(d, healthy_incs(d, T, st, mu, sd, score_idx, 2000, 2500, seed + 3))
+        fa_after = {m: fa_rate(d, healthy_incs(d, T, st, mu, sd, score_idx, 2000, 2500, seed + 4)) for m, d in dets.items()}
+    else:
+        fa_after = fa
+    out.update(fa_per_24000_scoring=fa, fa_adjusted=adjusted, fa_after=fa_after,
+               fa_equal_after=bool(max(fa_after.values()) <= 1.2 * max(min(fa_after.values()), 1e-9)))
     cells = []
     for kind, full, R in conds:
         pace()
