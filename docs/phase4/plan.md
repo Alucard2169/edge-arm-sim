@@ -33,6 +33,11 @@
   - **Fallback:** if the bin edges can't be measured reliably, use the time signal alone, then the marker-touch test only if still unclear. Report how often that is needed.
     - "Reliable" [A]: all 4 inner bottom edges found in at least 99% of healthy images, and the healthy bin-to-camera signal has SD ≤ 1.0 mm on each axis.
 
+- **2026-12-25, third dated change (mine), after the first scene of step b and before step c ran:**
+  - A moved bin is **not** harmless in setup e. The known-workspace mask is built from the stored camera and bin poses. A 10 mm bin move, or a camera move of 10 mm or more, leaves a strip of wall top unmasked, and GR-ConvNet then grasps the wall (first scene: grasps at x ≈ 1.36 m, the wall is at 1.35 m).
+  - The right response to a moved bin is to update the stored bin pose: a software step, 0 s [A]. It needs no camera-to-arm correction and no hardware repair.
+  - In step c, the moved bin is scored that way. It stays outside the go-rule mean, as the owner defined it as a non-fault, and is reported separately.
+
 ## 1. Goal and measures
 - **Main measure: good picks lost per fault**, from the start of the fault until recovery (repair done and confirmed).
   - Count: Σ over picks of (healthy success − actual success), plus all downtime converted to picks as (downtime s ÷ 12 s) × healthy success.

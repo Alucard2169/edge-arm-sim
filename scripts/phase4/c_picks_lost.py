@@ -31,6 +31,12 @@ Fixed before running (committed with this file):
 - Go rule (plan section 4): M's mean picks lost over all fault conditions (kinds x sizes x ramps, equal weight; bin
   moved excluded as it is not a fault) <= 0.70 x the best baseline's, and M's right-repair rate >= that baseline's
   - 3 points. False alarms are equal by construction.
+Dated change (2026-12-25, after the first scene of step b, before step c ran): a moved bin is NOT harmless in setup
+e. The known-workspace mask uses the stored camera and bin poses, so a 10 mm bin move (or a camera move of 10 mm or
+more) lets the network grasp the wall top. The right response to a moved bin is to update the stored bin pose
+(0 s [A]); no camera-to-arm correction and no hardware repair. B1's checks find it (155 s); B2's position alarm
+corrects camera-to-arm (60 s, wrong action) and re-zeroes both references, which also updates the bin pose; M
+updates the bin pose when it labels "bin moved". Bin moved stays outside the go-rule mean and is reported apart.
 Usage: python -m scripts.phase4.c_picks_lost
 """
 import json
@@ -239,52 +245,50 @@ def run(method, det, kind, full, R, T, mu, sd, p0, scene_ph, park_dir, rng):
         for e in np.nonzero(fired)[0]:
             a = int(np.argmax(S[e] - det.h))
             name = det.names[a]
-            down, fixes, lab = repair(method, name, kind, arm_hist[e], bin_hist[e], sd)
+            down, fixes, lab, right = repair(method, name, kind, arm_hist[e], bin_hist[e], sd)
             lost[e] += down / T_PICK * float(np.mean(scene_ph))
             if first_repair[e] is None:
-                first_repair[e] = (down == 0.0) if kind == "binmove" else bool(fixes)
+                first_repair[e] = bool(right)
             label[e] = lab
             S[e] = 0.0
             arm_hist[e], bin_hist[e] = [], []
             if lab == "bin moved" or (method == "B2" and name in ("arm", "bin")):
                 binzero[e] = True          # position references re-zeroed
-            if fixes and kind != "binmove":
+            if fixes:
                 fault_on[e] = False
                 active[e] = False
         if not active.any():
             break
     for e in range(N):
-        if first_repair[e] is None:            # never repaired: right only for the harmless bin move
-            first_repair[e] = (kind == "binmove")
+        if first_repair[e] is None:            # never acted
+            first_repair[e] = False
         if label[e] is None:
             label[e] = "none"
     rr = np.array([bool(x) for x in first_repair])
     rc = np.array([lab == true for lab in label])
     return {"picks_lost_mean": float(lost.mean()), "picks_lost_ci": [float(np.percentile(lost, 2.5)), float(np.percentile(lost, 97.5))],
-            "recovered_share": float((~active).mean()) if kind != "binmove" else None,
+            "recovered_share": float((~active).mean()),
             "right_repair": float(rr.mean()), "right_cause": float(rc.mean())}
 
 
 def repair(method, name, kind, arm_h, bin_h, sd):
-    """Returns (downtime s, fixes the true fault, label)."""
+    """Returns (downtime s, fixes the true fault, label, right action)."""
     pos = kind in ("cam", "park", "cam+park")
     if method == "B1" or name in ("outcome", "width+", "width-"):
-        lab = {"cam": "camera", "park": "parking", "cam+park": "camera+parking", "force": "weak grip", "fric": "worn fingers", "binmove": "none"}[kind]
+        lab = {"cam": "camera", "park": "parking", "cam+park": "camera+parking", "force": "weak grip", "fric": "worn fingers", "binmove": "bin moved"}[kind]
         rep = {"cam": DT["corr"], "park": DT["corr"], "cam+park": DT["corr"], "force": DT["force"], "fric": DT["pads"], "binmove": 0.0}[kind]
-        return DT["checks"] + rep, kind != "binmove", lab
+        return DT["checks"] + rep, True, lab, True
     if method == "B2":
         if name in ("arm", "bin"):
-            return DT["corr"], pos, ("parking" if name == "arm" else "camera")
+            return DT["corr"], pos or kind == "binmove", ("parking" if name == "arm" else "camera"), pos
         if name == "force-":
-            return DT["force"], kind == "force", "weak grip"
+            return DT["force"], kind == "force", "weak grip", kind == "force"
         if name == "slip+":
-            return DT["pads"], kind == "fric", "worn fingers"
+            return DT["pads"], kind == "fric", "worn fingers", kind == "fric"
     # M
     if name in ("cam", "park", "binmove"):
-        a = np.array(arm_h[-STOP:])
-        b = np.array(bin_h[-STOP:])
-        a = np.nan_to_num(a)
-        b = np.nan_to_num(b)
+        a = np.nan_to_num(np.array(arm_h[-STOP:]))
+        b = np.nan_to_num(np.array(bin_h[-STOP:]))
         se_b = sd["bin_axis"] / np.sqrt(max(len(b), 1)) * 3
         se_a = np.hypot(sd["arm_axis"], sd["bin_axis"]) / np.sqrt(max(len(a), 1)) * 3
         mb = np.linalg.norm(b.mean(0)) if len(b) else 0.0
@@ -292,7 +296,7 @@ def repair(method, name, kind, arm_h, bin_h, sd):
         ma = np.linalg.norm(a.mean(0)) if len(a) else 0.0
         arm_shift, bin_shift, same = ma > se_a, mb > se_b, mab <= se_a
         # owner's rule (2026-12-25): both shift by the same amount -> camera; only the arm -> parking;
-        # only the bin -> bin moved (harmless); both but different -> camera and parking
+        # only the bin -> bin moved; both but different -> camera and parking
         if arm_shift and bin_shift:
             lab = "camera" if same else "camera+parking"
         elif arm_shift:
@@ -302,12 +306,12 @@ def repair(method, name, kind, arm_h, bin_h, sd):
         else:
             lab = {"cam": "camera", "park": "parking", "binmove": "bin moved"}[name]
         if lab == "bin moved":
-            return 0.0, False, lab
-        return DT["corr"], pos, lab
+            return 0.0, kind == "binmove", lab, kind == "binmove"
+        return DT["corr"], pos, lab, pos
     if name == "force":
-        return DT["force"], kind == "force", "weak grip"
+        return DT["force"], kind == "force", "weak grip", kind == "force"
     if name == "fric":
-        return DT["pads"], kind == "fric", "worn fingers"
+        return DT["pads"], kind == "fric", "worn fingers", kind == "fric"
     raise ValueError(name)
 
 

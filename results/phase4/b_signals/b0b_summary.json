@@ -1,0 +1,19 @@
+{
+ "n_images": 168,
+ "all4_found_share": 1.0,
+ "lines_on_covered_wall": {
+  "min": 102,
+  "median": 120.0
+ },
+ "extent_mm_median": 74.85851015868964,
+ "sd_mm": [
+  0.05522228283966833,
+  0.06617077370241857
+ ],
+ "shift_vs_healthy_mean_mm": {
+  "median": 0.07113400918402152,
+  "p95": 0.14451682613317354,
+  "max": 0.17550457374529307
+ },
+ "reliable": true
+}

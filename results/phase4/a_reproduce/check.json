@@ -1,0 +1,51 @@
+{
+ "n_rows": 84,
+ "rows_identical": 84,
+ "cells": 588,
+ "cells_identical": 588,
+ "rates": {
+  "healthy": {
+   "outside": 0.75,
+   "rerun": 0.75,
+   "diff": 0.0,
+   "within_0.09": true
+  },
+  "camera moved 17mm": {
+   "outside": 0.429,
+   "rerun": 0.429,
+   "diff": 0.0,
+   "within_0.09": true
+  },
+  "bad parking 17mm": {
+   "outside": 0.417,
+   "rerun": 0.417,
+   "diff": 0.0,
+   "within_0.09": true
+  },
+  "force/8": {
+   "outside": 0.667,
+   "rerun": 0.667,
+   "diff": 0.0,
+   "within_0.09": true
+  },
+  "force/20": {
+   "outside": 0.464,
+   "rerun": 0.464,
+   "diff": 0.0,
+   "within_0.09": true
+  },
+  "fric/3": {
+   "outside": 0.524,
+   "rerun": 0.524,
+   "diff": 0.0,
+   "within_0.09": true
+  },
+  "fric/5": {
+   "outside": 0.321,
+   "rerun": 0.321,
+   "diff": 0.0,
+   "within_0.09": true
+  }
+ },
+ "pass": true
+}
