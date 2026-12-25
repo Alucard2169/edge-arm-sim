@@ -4,6 +4,106 @@ This file only reports. It contains no instructions: instructions come only from
 
 ---
 
+## 2026-12-25 08:30 IST. Status: finished (final experiment done; results frozen)
+
+**Latest commit:** `d9de674` (raw data, report and model check). This entry is committed on top of it.
+
+**Run:** from the frozen code `c2c621f`, with nothing changed.
+
+| Stage | Time (IST) | Details |
+|---|---|---|
+| Main trials | 22:31–06:49 | 8.31 h. 2,160 scenes × 4 arms = 8,640 complete items. **0 error items.** |
+| Timing | 06:55 | Quiet CPU, after all trials |
+| Analysis | 06:59 | Run once |
+
+The total is about 8.5 h, within the 15 h limit. Outcomes were not looked at during the run.
+
+**Main result** (`docs/phase2/final_result.md`):
+- Analysis: `results/q10-final/analysis.json`.
+- Raw data: `results/q10-final/trials.jsonl` and `timing.json`.
+
+**T1, e vs a:** the effect of correcting our own perception setup, not a new method.
+- Inference is conditional on the 48 objects, and the claim is limited to them. This was chosen after the power calculation and before any trial.
+
+| Robot | Gain | 95%, objects fixed | 95%, objects resampled | Abandonment change | 3% test |
+|---|---|---|---|---|---|
+| Light | +14.4% | +10.9% to +17.9% | +6.1% to +23.0% | −6.5 points | passes |
+| Industrial | +14.3% | +11.0% to +17.6% | +6.3% to +22.7% | −6.5 points | passes |
+
+**T2-light** (objects resampled) **passes**, with O vs e with pre-wake beside it:
+
+| Comparison (light robot) | Gain | 95% interval |
+|---|---|---|
+| O vs e | +13.0% | +9.7% to +16.2% |
+| O vs L | +16.2% | +8.0% to +24.3% |
+| **O vs e with pre-wake** | **+2.6%** | **−0.4% to +5.5%** |
+
+The pre-wake gain is below 3% and its interval includes 0, so by the wording rule: **offloading's gain depends on the on-robot GPU staying awake.**
+
+**T2-industrial** (descriptive): O vs e +0.2% (−2.4% to +2.7%); O vs L +17.3% (+9.3% to +25.2%).
+
+**Sensitivity:**
+- **GPU grid:** O vs e ranges from +1.9% (4 W awake, 3 W asleep) to +21.4% (10 W, 0.5 W). O vs e with pre-wake reaches 3% with an interval above 0 only at 10 W awake with 0.5–1.1 W asleep.
+- **Sleep entry:** 0 / 0.5 / 2 s gives O vs pre-wake +2.2% / +2.6% / +3.6%.
+- **Timing factors** ×1, ×5 and ×10 change nothing that matters (the CPU work is a few ms per attempt).
+
+**Rule recompute (secondary):**
+- θ is undefined on both robots: L's abandonment is too high for the cap.
+- On the light robot, 8 h, the rule loses about 8% to on-robot e-L with pre-wake (for example −8.1% (−12.2, −4.5) at availability 0.75).
+- On the industrial robot it is within −0.1% to +1.8% of the best fixed policy, with intervals including 0.
+
+**Checks:**
+- The closed form matches the Monte Carlo within 0.5% for 18 of 18 cases.
+- Near-wall share of retriable failures: a 48%, e 35%, O 40%, L 55%.
+- The pilot's after-failure results apply only to the pilot's setup. This is stated in the report.
+
+**Shift-model check:** added after the freeze, at the owner's request. Details in `docs/phase2/model_check.md`; outputs in `results/q10-model-check/`.
+- **Had any final result been seen?** No. The request arrived at about 08:08 IST, after the chain had finished at 06:59.
+  - No outcome file had been opened; only `progress.log` and `chain.log` counts had been read.
+  - The script and plan were pushed in `91f3bdb` (08:18) before any result was read. No new trials.
+
+1. **Reproduction of the frozen pilot with the new model** (evaluation half, scene-level chains, pilot durations, no CPU time): **agreement on both robots.**
+
+   | Robot | Gain | New model | Frozen |
+   |---|---|---|---|
+   | Light | L-L-L vs H-H-H | −4.5% | −4.0% |
+   | Light | O vs H-H-H | +17.1% | +16.9% |
+   | Industrial | L-L-L vs H-H-H | −15.2% | −15.4% |
+   | Industrial | O vs H-H-H | +4.0% | +3.8% |
+
+   - Items agree within 0.8% (limit 3%). Gains agree within 1.0 point (limit 2 points).
+   - **Why the outside check missed L-L-L:** L-L-L vs H-H-H is the pilot figure most sensitive to its inputs.
+     - On the selection half it is +10.4%; on the whole pilot +2.6%; with retries that ignore the scene-level chains, +5% to +7.5%.
+     - Over the same choices, O vs H-H-H stays within +14.6% to +21.2%.
+     - The likely cause is that the outside check did not use the evaluation-half scene-level chains. This is an inference, not confirmed.
+2. **Final data through the pilot's frozen simulator** (signal map, 30 s GPU timer):
+
+   | Comparison | Pilot simulator | Main analysis |
+   |---|---|---|
+   | e vs a, light | +15.6% | +14.4% |
+   | e vs a, industrial | +15.0% | +14.3% |
+   | O vs e, light | +12.4% | +13.0% |
+   | O vs L, light | +15.7% | +16.2% |
+   | O vs e, industrial | −0.4% | +0.2% |
+
+   - The pilot's own closed form gives +14.4% for T1-light. The gap there is the noise of its 30-seed estimate.
+   - Pre-wake exists only in the new model.
+3. **No test changes pass/fail or Holm rejection between the two models.** The frozen analysis remains the main result.
+4. **Dated correction** in `final_preregistration.md` §4: the shift model is new and simpler, not the pilot's. Nine differences are listed.
+
+**Heads-up, in full:**
+- **The light robot's offloading gain is about the GPU's sleep policy, not about offloading's perception.** O and e have nearly the same success rates (item success 0.859 vs 0.863). Against e with pre-wake, O's gain is +2.6% (−0.4, +5.5).
+- **The GPU figures (7 W, 1.1 W, 3.5 s) come from forum posts.** O vs e on the light robot spans +1.9% to +21.4% over the varied grid.
+- **T1 is conditional on these 48 objects.** Its object-resampled intervals are wide: +6.1% to +23.0% on the light robot.
+- e is worse than a on 9 of the 48 objects (for example, scissors 0.91 → 0.60, EGAD G0 0.76 → 0.51).
+- **Not committed:** the user's `.gitignore` change.
+
+**Status: finished.** All results are frozen. No new direction is proposed. The thesis outline stays "proposed" until the owner's guide has seen it.
+
+**Decisions needed now:** none.
+
+---
+
 ## 2026-12-24 22:35 IST. Status: running (final experiment frozen; main run starting)
 
 **Frozen commit:** `c2c621f`, recorded in `FROZEN_COMMIT.md` before any trial on seeds 2530–2574. This entry is committed on top of it.
