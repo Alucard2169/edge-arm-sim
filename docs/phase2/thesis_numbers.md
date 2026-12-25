@@ -31,7 +31,7 @@ The note column gives the details. Intervals are 95% unless stated. Gains are in
 | 11 | Items per shift, industrial: a / e / L / O | 741 / 847 / 723 / 848 | descriptive | |
 | 12 | Abandoned: a / e / L / O | 20.1% / 13.7% / 19.5% / 14.1% | descriptive | Same on both robots. |
 | 13 | O's share of attempts over 1 s, light | 0.9% | descriptive | Link-down GPU wake. The limit is 5%. |
-| 14 | Attempt-1 success: a / e / O / L | 0.709 / 0.804 / 0.808 / 0.661 | descriptive | n = 2,160 each; `rates`. |
+| 14 | Attempt-1 success: a / e / O / L | 0.709 / 0.804 / 0.808 / 0.661 | descriptive | n = 2,160 each; `rates`. The main source of T1 (#54e). |
 | 15 | Attempt-2 success: a / e / O / L | 0.373 (402) / 0.525 (219) / 0.492 (189) / 0.477 (535) | descriptive | n in brackets. |
 | 16 | Attempt-3 success: a / e / O / L | 0.226 (190) / 0.186 (70) / 0.198 (81) / 0.251 (227) | descriptive | |
 | 17 | Item success, mean of 48 objects: a / e / O / L | 0.799 / 0.863 / 0.859 / 0.805 | descriptive | `per_object`. |
@@ -83,6 +83,10 @@ The note column gives the details. Intervals are 95% unless stated. Gains are in
 | 53 | Offloading with on-demand wake vs e with pre-wake, 50 / 75 / 95 / 99.1% | −7.1% / −2.4% / +1.7% / +2.6% | post hoc | Breaks the latency limit at 50% (49.9% of attempts over 1 s) and 75% (24.9%). |
 | 54 | Items per shift in table P1 | rule 621; e awake 621; e pre-wake 685; ideal 694–703; O on-demand 636–702 | post hoc | |
 | 54b | Why θ is undefined: selection-half abandonment, e-e-e / O with e fallback / the battery-limited branch (O up, L down) | 13.2% / 15.7% / 15.8–17.5%; the threshold needed ≤ 13.2% | post hoc | `results/q10-posthoc/posthoc_theta.json` (`--theta-only`). (b) |
+| 54c | T1 split, light: first attempt only / retries only / both | +12.3% (fixed +9.1, +15.6; objects +4.6, +20.4) / +3.5% (+1.4, +5.6; −0.1, +8.1) / +14.4% (+10.9, +17.9; +6.1, +23.0) | post hoc | `results/q10-posthoc/posthoc_t1_split.json` (`--split-only`); e's rates swapped into a's policy; the retry part mixes better perception with different leftover states. (c2) |
+| 54d | T1 split, industrial: first only / retries only / both | +12.3% (+9.2, +15.5; +4.7, +20.3) / +3.4% (+1.4, +5.3; +0.0, +7.7) / +14.3% (+11.0, +17.6; +6.3, +22.7) | post hoc | same. (c2) |
+| 54e | Share of T1 from first attempts (mean over both swap orders) | light 80.8% (fixed 70.0–91.9; objects 58.2–100.8); industrial 81.3% (71.1–91.6; 60.1–99.7) | post hoc | "mostly from better first grasps". The crop, camera and wall check were changed together, so which one helped can't be told. (c2) |
+| 54f | Abandonment change in the split: first only / retries only / both | −5.4 / −1.9 / −6.5 points (both robots) | post hoc | (c2) |
 
 ## 5. Pilot, frozen analysis (`results/q3-analysis-9f8628b/report.json`; report `pilot_report.md`)
 

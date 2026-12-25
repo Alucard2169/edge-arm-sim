@@ -1,0 +1,25 @@
+pybullet build time: Jan 29 2025 23:17:20
+{
+ "light|first|gain": 0.12306390679521662,
+ "light|first|aband_diff": -0.05423231066887782,
+ "light|first|items": 610.1880983741956,
+ "light|retries|gain": 0.034603862979690314,
+ "light|retries|aband_diff": -0.01942541856925417,
+ "light|retries|items": 562.1255922324714,
+ "light|both|gain": 0.143508844847543,
+ "light|both|aband_diff": -0.0648148148148148,
+ "light|both|items": 621.296333440824,
+ "light|aaa|items": 543.3244668288138,
+ "light|first_share": 0.8082041525367374,
+ "industrial|first|gain": 0.12315547668424065,
+ "industrial|first|aband_diff": -0.05423231066887779,
+ "industrial|first|items": 832.315497802228,
+ "industrial|retries|gain": 0.033688384352356326,
+ "industrial|retries|aband_diff": -0.019425418569254255,
+ "industrial|retries|items": 766.015818873569,
+ "industrial|both|gain": 0.1430250769153727,
+ "industrial|both|aband_diff": -0.06481481481481483,
+ "industrial|both|items": 847.0398850761329,
+ "industrial|aaa|items": 741.0510077014225,
+ "industrial|first_share": 0.8127671533601816
+}

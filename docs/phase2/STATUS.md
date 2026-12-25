@@ -14,6 +14,9 @@ Earlier the same day, ~08:30 IST: **FINISHED. The final experiment is done, and 
   - light +14.4% (objects fixed +10.9 to +17.9; objects resampled +6.1 to +23.0)
   - industrial +14.3% (+11.0 to +17.6; objects resampled +6.3 to +22.7)
   - Both pass.
+  - **Mostly from better first grasps:** success 0.71 → 0.80; about 81% of the gain (post hoc split). A smaller part comes from retries.
+  - The crop, camera and wall check were changed together.
+  - This gain is separate from the diagnosis that the pilot's near-wall retry drop came mostly from its camera view and crop.
 - **T2-light** passes: O vs e +13.0% (+9.7, +16.2) and O vs L +16.2% (+8.0, +24.3).
   - **Beside it: O vs e with pre-wake +2.6% (−0.4, +5.5).** Offloading's gain depends on the on-robot GPU staying awake.
 - **T2-industrial** (descriptive): O vs e +0.2% (−2.4, +2.7).

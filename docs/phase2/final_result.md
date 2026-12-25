@@ -28,6 +28,12 @@
 | Industrial | **+14.3%** | +11.0% to +17.6% | +6.3% to +22.7% | −6.5 points |
 
 - Both pass the Holm-corrected 3% test.
+- **Where the gain comes from (post hoc split, §10 P3):** mostly better first grasps.
+  - First-attempt success rose from 0.709 to 0.804.
+  - Swapping e's rates into a's policy for the first attempt only gives +12.3%; retries only gives +3.5%. First grasps account for about 81% of the gain on both robots.
+  - The retry part mixes better perception with different leftover states.
+- **The final experiment changed the crop, the camera height and the wall check together,** so it can't show which of them improved first grasps.
+- **Separately (diagnosis, pilot, exploratory):** the pilot's near-wall retry drop came mostly from its camera view and crop. The 14% gain is not a near-wall retry fix.
 
 **T2-light, O vs the best on-robot arm (objects resampled)**, with O vs e with pre-wake beside it:
 
@@ -278,6 +284,7 @@ Full detail is in `model_check.md`. It was requested by the owner at about 08:08
 ## 9. Limits
 
 - **One simulated cell and robot arm.** Simulation only.
+- **The crop, camera height and wall check were changed together** (setup e), so T1 can't show which of them improved first grasps. The post hoc split (§10 P3) puts about 81% of T1 on first grasps.
 - **T1's claim is limited to the 48 objects.** The object-resampled intervals are wider: +6.1% to +23.0% on the light robot and +6.3% to +22.7% on the industrial one.
 - **The light robot's offloading gain rests on GPU figures from forum posts** and on the GPU's sleep policy. With pre-wake it is +2.6% (−0.4, +5.5).
 - **Assumptions [A]** (`final_preregistration.md`):
@@ -338,3 +345,21 @@ Full detail is in `model_check.md`. It was requested by the owner at about 08:08
   Every interval is within ±0.2 points.
 - **Sleep entry** 0 / 0.5 / 2 s: +10.5% / +10.2% / +9.1%.
 - **This is a shift-model result.** No pre-wake was run in physics. It assumes the robot predicts each perception 3.5 s ahead and wakes the GPU during the motion before it. The 7 W, 1.1 W and 3.5 s figures come from forum posts.
+
+**P3. Split of T1 (e vs a) in the shift model** (`results/q10-posthoc/posthoc_t1_split.json`; B = 50,000 with the main analysis's weights).
+- e's rates and CPU work are swapped into a's policy (GPU awake) for the first attempt only (e-a-a), for retries only (a-e-e), or for both (e-e-e).
+
+| Robot | Swap | Gain (objects fixed; objects resampled) | Abandonment change |
+|---|---|---|---|
+| Light | First only | +12.3% (+9.1, +15.6; +4.6, +20.4) | −5.4 points |
+| Light | Retries only | +3.5% (+1.4, +5.6; −0.1, +8.1) | −1.9 points |
+| Light | Both | +14.4% (+10.9, +17.9; +6.1, +23.0) | −6.5 points |
+| Industrial | First only | +12.3% (+9.2, +15.5; +4.7, +20.3) | −5.4 points |
+| Industrial | Retries only | +3.4% (+1.4, +5.3; +0.0, +7.7) | −1.9 points |
+| Industrial | Both | +14.3% (+11.0, +17.6; +6.3, +22.7) | −6.5 points |
+
+- **First-attempt share**, averaged over both swap orders: light 80.8% (objects fixed 70.0–91.9%; objects resampled 58.2–100.8%); industrial 81.3% (71.1–91.6%; 60.1–99.7%).
+- These agree with the outside check: light, objects fixed, +12.3% (9.0 to 15.6), +3.5% (1.4 to 5.5) and +14.4% (10.9 to 17.8); about 81%.
+- **The parts add to more than the total** (12.3 + 3.5 > 14.4). With better first grasps, fewer items need a retry, so better retries matter less.
+- **The retry part mixes better perception with different leftover states,** because each setup retries from its own failures [A].
+- **The crop, camera and wall check were changed together,** so the split can't show which of them improved first grasps.

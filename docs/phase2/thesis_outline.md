@@ -15,7 +15,7 @@ A mobile robot arm that picks objects can run its grasp-detection network on its
 - whether a simple energy- and network-aware rule beats strong fixed policies
 - what limits recovery after a failed grasp
 
-Results were measured on two robot profiles as items delivered per 8 h shift, with abandoned items capped. Every experiment was pre-registered before its trials.
+Results were measured on two robot profiles as items delivered per 8 h shift, with abandoned items capped. The pilot and the final experiment were pre-registered before their trials. The camera, crop and wall checks between them were exploratory, with dated plan changes.
 
 **When offloading pays.** On a light robot whose grasp network needs an add-on GPU, offloading delivered 13.0% more items than the same perception on the robot (95% interval +9.7% to +16.2%).
 - Most of that gain is the add-on GPU being allowed to sleep. In the shift model, letting the GPU sleep between uses is worth +10.2% on its own (post hoc).
@@ -27,9 +27,12 @@ Results were measured on two robot profiles as items delivered per 8 h shift, wi
 - On the light robot it delivered about 8% fewer items than the best fixed policy, with every reported interval below 0. The reason: it kept the GPU awake while offloading.
 - On the industrial robot there was no clear difference.
 
-**A perception-setup error looked like a retry and wall problem.** In a pre-registered pilot, success after a failed grasp fell far below first-attempt success, mostly near the bin walls.
-- The cause was mostly the pilot's own camera view and image crop: objects near a wall were partly out of view.
-- Correcting the setup (centred crop, raised camera, wall check) raised items per shift by 14.4% (light) and 14.3% (industrial) on the 48 test objects.
+**Diagnosis: a perception-setup error looked like a retry and wall problem.** In the pre-registered pilot, success after a failed grasp fell far below first-attempt success, mostly near the bin walls. The cause was mostly the pilot's own camera view and image crop: objects near a wall were partly out of view.
+
+**Benefit of correcting it.** Correcting the setup (centred crop, raised camera and wall check, changed together) raised items per shift by 14.4% (light) and 14.3% (industrial) on the 48 test objects.
+- Most of the gain came from better first grasps: success rose from 0.71 to 0.80. In a post hoc split, first grasps account for about 81% of the gain.
+- A smaller part came from retries.
+- Because the three changes were made together, the experiment can't show which of them improved first grasps.
 
 The simulator, data, frozen analyses and pre-registrations are public.
 
@@ -108,18 +111,28 @@ A mobile manipulator limited by battery and Wi-Fi must decide where to run grasp
   - Even the ideal rule, a reference only, gains just +1.3% to +2.7% over e with pre-wake, with every interval including 0.
 - **Supporting, pilot data, post hoc (headroom check):** adaptive rules add less than 3% over the best fixed rule wherever the link is up at least half the time.
 
-### c. A camera and crop error looked like a retry and wall problem: the measured effect of correcting it (RQ3)
+### c. A camera and crop error looked like a retry and wall problem: the diagnosis, and the measured effect of correcting it (RQ3)
+
+These are **two separate findings**. The benefit (c2) is not a near-wall retry fix.
+- Most of it is on first attempts, where objects start at least 70 mm from every wall.
+
+#### c1. Diagnosis: the pilot's near-wall retry drop came mostly from the camera view and crop
 
 **Pilot, pre-registered (C1; negative), on the pilot setup:**
 - Escalating to an edge model after a failure passes only at an assumed 97.5% edge success.
 - Success after a failure is far below first-attempt success: GR-ConvNet 0.402 against 0.731. H1 fails.
 
-**Pilot, exploratory (post hoc):**
+**Pilot, exploratory (post hoc; dated plan changes in `crop_wall_checks_plan.md`):**
 - The drop after a failure is concentrated near the walls: −36 points within 50 mm, −4 points elsewhere.
 - **The cause was mostly the perception setup.**
   - The camera at 0.40 m never saw the walls, and GR-ConvNet saw only the central 224 × 224 crop.
   - In 129 of 152 near-wall states the object's centre was beyond the crop; in 145, part of the object was outside the image.
-- With a crop centred on the object, a raised camera (0.495 m) and a wall check, near-wall success rose by +0.385 (+0.271, +0.496). The remaining near-wall drop can't be told from zero: −0.082 (−0.224, +0.076).
+- On pilot post-failure states, a crop centred on the object, a raised camera (0.495 m) and a wall check raised near-wall success by +0.385 (+0.271, +0.496). The remaining near-wall drop can't be told from zero: −0.082 (−0.224, +0.076).
+- **On pilot first attempts the same checks could not detect a gain:** +0.055 (−0.051, +0.172).
+
+**What this changes:** the pilot's after-failure results (retries, switching, masking, hand-placed comparisons, offloading after failure, the q5 rule predictions, the near-wall analysis) apply only to the pilot's perception setup. The frozen numbers stay.
+
+#### c2. Benefit: correcting the setup gave about 14% more items on these 48 objects, mostly from better first grasps
 
 **Final experiment, confirmatory (T1, e vs a):**
 - This is the effect of correcting our own setup, not a new method.
@@ -130,11 +143,25 @@ A mobile manipulator limited by battery and Wi-Fi must decide where to run grasp
 | Light | +14.4% | +10.9 to +17.9 | +6.1 to +23.0 | −6.5 points | passes |
 | Industrial | +14.3% | +11.0 to +17.6 | +6.3 to +22.7 | −6.5 points | passes |
 
+**Where the gain comes from (post hoc split, shift model; table P3 below).** e's rates are swapped into a's policy for the first attempt only, retries only, or both. Light robot:
+
+| Swap | Gain | Objects fixed | Objects resampled |
+|---|---|---|---|
+| First attempt only | +12.3% | +9.1 to +15.6 | +4.6 to +20.4 |
+| Retries only | +3.5% | +1.4 to +5.6 | −0.1 to +8.1 |
+| Both (= T1) | +14.4% | +10.9 to +17.9 | +6.1 to +23.0 |
+
+- The industrial robot is almost the same: +12.3%, +3.4% and +14.3%.
+- **First grasps account for about 81% of the gain**, averaged over both swap orders: light 80.8% (objects fixed 70–92%; objects resampled 58–101%), industrial 81.3%.
+- **Measured rates:**
+  - First-attempt success rose from 0.709 to 0.804.
+  - Attempt-2 success rose from 0.373 to 0.525, but few items reach a retry: 402 of 2,160 for a and 219 for e.
+- **The retry part is not a clean measure of better retry perception.** It mixes better perception with different leftover states, because each setup retries from its own failures.
+- **The final experiment changed the crop, the camera height and the wall check together.** It can't show which of them improved first grasps.
+
 **Final experiment, descriptive:**
 - e beats a on 35 of 48 objects and loses on 9 (scissors 0.91 → 0.60, EGAD G0 0.76 → 0.51).
 - Near-wall share of retriable failures: a 48%, e 35%.
-
-**What this changes:** the pilot's after-failure results (retries, switching, masking, hand-placed comparisons, offloading after failure, the q5 rule predictions, the near-wall analysis) apply only to the pilot's perception setup. The frozen numbers stay.
 
 ### d. Open simulator, data and pre-registered method
 
@@ -145,6 +172,14 @@ A mobile manipulator limited by battery and Wi-Fi must decide where to run grasp
 - crop and wall checks: 5,341 rows
 - the final experiment: 8,640 complete items, every attempt row
 - quiet-CPU timing
+
+**What was pre-registered:**
+- the pilot (`preregistration.md` v0.4 with addenda) and the final experiment (`final_preregistration.md`), each committed and frozen before its trials
+- **not** the crop, camera and wall checks: they were exploratory on pilot seeds, with dated plan changes (`crop_wall_checks_plan.md`)
+- Phase 1, as the repository records it:
+  - the objective and hypotheses (`docs/objective.md`) were written before any P0-2 to P0-5 result
+  - the grasp measurement (`docs/p1-2_scale_study.md`) and the bound validation (`docs/p22_bound_validation.md`) had protocols committed before their runs. The bound hypothesis H2c itself was added after earlier results.
+  - no advance protocol is recorded for the P3 studies. The deployment rule's first step was added after a first run.
 
 **Pre-registrations, frozen commits and decision trail:**
 - `preregistration.md` with addenda, and `final_preregistration.md`
@@ -197,6 +232,24 @@ A mobile manipulator limited by battery and Wi-Fi must decide where to run grasp
   - the rule vs e with pre-wake: −8.1%, −7.5%, −7.0% and −6.9%. These are the frozen rule comparison's values.
   - **The all-scene panel is the primary post hoc estimate:** twice the data, as in the main analysis. The difference between the halves shows how uncertain this small margin is.
 
+**P3. Split of T1 (e vs a) in the shift model** (`results/q10-posthoc/posthoc_t1_split.json`; B = 50,000 with the main analysis's weights).
+- e's rates and CPU work are swapped into a's policy (GPU awake) for the first attempt only (e-a-a), for retries only (a-e-e), or for both (e-e-e).
+
+| Robot | Swap | Gain (objects fixed; objects resampled) | Abandonment change |
+|---|---|---|---|
+| Light | First only | +12.3% (+9.1, +15.6; +4.6, +20.4) | −5.4 points |
+| Light | Retries only | +3.5% (+1.4, +5.6; −0.1, +8.1) | −1.9 points |
+| Light | Both | +14.4% (+10.9, +17.9; +6.1, +23.0) | −6.5 points |
+| Industrial | First only | +12.3% (+9.2, +15.5; +4.7, +20.3) | −5.4 points |
+| Industrial | Retries only | +3.4% (+1.4, +5.3; +0.0, +7.7) | −1.9 points |
+| Industrial | Both | +14.3% (+11.0, +17.6; +6.3, +22.7) | −6.5 points |
+
+- **First-attempt share**, averaged over both swap orders: light 80.8% (objects fixed 70.0–91.9%; objects resampled 58.2–100.8%); industrial 81.3% (71.1–91.6%; 60.1–99.7%).
+- These agree with the outside check: light, objects fixed, +12.3% (9.0 to 15.6), +3.5% (1.4 to 5.5) and +14.4% (10.9 to 17.8); about 81%.
+- **The parts add to more than the total** (12.3 + 3.5 > 14.4). With better first grasps, fewer items need a retry, so better retries matter less.
+- **The retry part mixes better perception with different leftover states,** because each setup retries from its own failures [A].
+- **The crop, camera and wall check were changed together,** so the split can't show which of them improved first grasps.
+
 **P2. e with pre-wake against e awake (light robot).**
 - **Main GPU figures:** **+10.2%**; 95% interval +10.1% to +10.3% (objects resampled, B = 50,000). The interval is narrow because both use e's same rates; only the power differs.
 - Items: 685 against 621. Abandonment is equal (13.7%). No attempt is over 1 s.
@@ -219,7 +272,11 @@ A mobile manipulator limited by battery and Wi-Fi must decide where to run grasp
    - Light robot: about 8% fewer items than the best fixed policy, all intervals below 0. It abandons fewer items: 12.6–13.3% against 15.3%.
    - Industrial robot: no clear difference.
    - The reason: the GPU stayed awake while offloading.
-3. **Perception correction** (RQ3): +14.4% / +14.3% items per shift on the 48 objects. Objects resampled: +6.1 to +23.0 and +6.3 to +22.7. Abandonment −6.5 points.
+3. **Perception setup** (RQ3): two findings.
+   - **Diagnosis (exploratory):** the pilot's near-wall retry drop came mostly from the camera view and crop.
+   - **Benefit (T1, confirmatory):** +14.4% / +14.3% items per shift on the 48 objects (objects resampled +6.1 to +23.0 and +6.3 to +22.7), with abandonment −6.5 points.
+     - It comes mostly from better first grasps (success 0.71 → 0.80; about 81% of the gain, post hoc), with a smaller part from retries.
+     - The crop, camera and wall check were changed together.
 4. **The pre-registered pilot (C1):** negative on its own setup. Its after-failure findings apply only to that setup.
 
 ## Conclusions (draft)
@@ -229,8 +286,11 @@ A mobile manipulator limited by battery and Wi-Fi must decide where to run grasp
    - On the light robot it lost about 8%, with every interval below 0. On the industrial robot there was no clear difference.
    - Its threshold was undefined on both robots, so it never switched plans, and its link-down branch kept the GPU awake while offloading.
    - It abandons fewer items than the best fixed policy (12.6–13.3% against 15.3%).
-3. **A camera-view and crop error in our own pilot looked like a retry and wall problem.** Correcting it is worth about 14% items per shift on these 48 objects. Claims about recovery after failure made on the pilot setup do not transfer.
-4. **Pre-registration, frozen analyses and public data made each of these findings checkable,** including the negative ones.
+3. **Our own pilot's camera view and crop made a perception problem look like a retry-near-the-wall problem** (diagnosis). Claims about recovery after failure made on the pilot setup do not transfer.
+4. **Correcting the setup is worth about 14% items per shift on these 48 objects** (benefit).
+   - It comes mostly through better first grasps (about 81%, post hoc), with a smaller part from retries.
+   - Which of the three changes improved first grasps can't be told, because they were made together.
+5. **Pre-registration of the pilot and the final experiment, frozen analyses and public data made these findings checkable,** including the negative ones.
 
 ## Chapters (proposed)
 
@@ -247,10 +307,10 @@ A mobile manipulator limited by battery and Wi-Fi must decide where to run grasp
    - power figures and their sources
    - pre-registration, freezing and the decision trail
 4. **Phase 1: energy- and network-aware placement (a, background).** F1–F12. Inference energy is negligible; the add-on GPU is the cost; simple rules suffice.
-5. **The pre-registered escalation pilot (C1, negative), and how a camera and crop error looked like a retry and wall problem (c).**
+5. **The pre-registered escalation pilot (C1, negative), and how a camera and crop error looked like a retry and wall problem (c1, diagnosis).**
    - The pilot's tests, the near-wall drop, the crop flaw, and the crop, camera and wall checks.
    - The step-3 grasp-choice check and the scorer screen as development notes.
-6. **Correcting perception on complete items (c, final experiment T1).**
+6. **Correcting perception on complete items: about 14%, mostly from better first grasps (c2, final experiment T1, with the post hoc split).**
 7. **When offloading pays: GPU sleep and the pre-wake baseline (a, final experiment T2).** Includes:
    - the GPU grid and sleep entry
    - the industrial robot
@@ -268,6 +328,7 @@ A mobile manipulator limited by battery and Wi-Fi must decide where to run grasp
    - pre-wake's prediction assumption
    - no recharging
    - T1 limited to 48 objects
+   - the crop, camera and wall check changed together, so which of them improved first grasps can't be told
    - mixed items assumed to keep each method's own rates
    - what transfers
 10. **Conclusion and future work.**

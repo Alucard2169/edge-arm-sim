@@ -1,0 +1,207 @@
+{
+ "estimate": {
+  "light|first|gain": 0.12306390679521662,
+  "light|first|aband_diff": -0.05423231066887782,
+  "light|first|items": 610.1880983741956,
+  "light|retries|gain": 0.034603862979690314,
+  "light|retries|aband_diff": -0.01942541856925417,
+  "light|retries|items": 562.1255922324714,
+  "light|both|gain": 0.143508844847543,
+  "light|both|aband_diff": -0.0648148148148148,
+  "light|both|items": 621.296333440824,
+  "light|aaa|items": 543.3244668288138,
+  "light|first_share": 0.8082041525367374,
+  "industrial|first|gain": 0.12315547668424065,
+  "industrial|first|aband_diff": -0.05423231066887779,
+  "industrial|first|items": 832.315497802228,
+  "industrial|retries|gain": 0.033688384352356326,
+  "industrial|retries|aband_diff": -0.019425418569254255,
+  "industrial|retries|items": 766.015818873569,
+  "industrial|both|gain": 0.1430250769153727,
+  "industrial|both|aband_diff": -0.06481481481481483,
+  "industrial|both|items": 847.0398850761329,
+  "industrial|aaa|items": 741.0510077014225,
+  "industrial|first_share": 0.8127671533601816
+ },
+ "ci95_objects_fixed": {
+  "light|first|gain": [
+   0.0910298347018807,
+   0.1559130944633343
+  ],
+  "light|first|aband_diff": [
+   -0.07234831506524636,
+   -0.03602641067102336
+  ],
+  "light|first|items": [
+   598.2798935851015,
+   621.8728789524696
+  ],
+  "light|retries|gain": [
+   0.01351873898665209,
+   0.05579726800993406
+  ],
+  "light|retries|aband_diff": [
+   -0.03327191132777415,
+   -0.005208333333333313
+  ],
+  "light|retries|items": [
+   547.2736063186047,
+   576.8566874214229
+  ],
+  "light|both|gain": [
+   0.10941087173591618,
+   0.1785897409866094
+  ],
+  "light|both|aband_diff": [
+   -0.08472222222222223,
+   -0.04490740740740734
+  ],
+  "light|both|items": [
+   610.299157886482,
+   632.1428714586161
+  ],
+  "light|aaa|items": [
+   529.6654367443896,
+   557.2194383794752
+  ],
+  "light|first_share": [
+   0.7004785573257725,
+   0.9191243104012478
+  ],
+  "industrial|first|gain": [
+   0.09240517467671265,
+   0.1546789136888104
+  ],
+  "industrial|first|aband_diff": [
+   -0.07234831506524624,
+   -0.03602641067102327
+  ],
+  "industrial|first|items": [
+   816.8219993764022,
+   847.4536947491562
+  ],
+  "industrial|retries|gain": [
+   0.014010931214622508,
+   0.053443176286249
+  ],
+  "industrial|retries|aband_diff": [
+   -0.03327191132777413,
+   -0.005208333333333314
+  ],
+  "industrial|retries|items": [
+   746.6936263376055,
+   785.097090730913
+  ],
+  "industrial|both|gain": [
+   0.1104443743544439,
+   0.17639626379710707
+  ],
+  "industrial|both|aband_diff": [
+   -0.08472222222222223,
+   -0.04490740740740731
+  ],
+  "industrial|both|items": [
+   832.9679425521947,
+   860.9047221981425
+  ],
+  "industrial|aaa|items": [
+   723.1422125556315,
+   759.2751998149718
+  ],
+  "industrial|first_share": [
+   0.7110832186865023,
+   0.9163156907894312
+  ]
+ },
+ "ci95_objects_resampled": {
+  "light|first|gain": [
+   0.04566008503432077,
+   0.20429136084660868
+  ],
+  "light|first|aband_diff": [
+   -0.09354637817447173,
+   -0.014013702539202852
+  ],
+  "light|first|items": [
+   556.4317207239072,
+   654.8200165198167
+  ],
+  "light|retries|gain": [
+   -0.001137890596923287,
+   0.08067436034705576
+  ],
+  "light|retries|aband_diff": [
+   -0.047727285637561685,
+   0.0029101241107819392
+  ],
+  "light|retries|items": [
+   508.0364847559862,
+   612.1710082561797
+  ],
+  "light|both|gain": [
+   0.0609075192663323,
+   0.22974442607400916
+  ],
+  "light|both|aband_diff": [
+   -0.10694444444444443,
+   -0.02129629629629634
+  ],
+  "light|both|items": [
+   564.5178229797834,
+   669.1886684028453
+  ],
+  "light|aaa|items": [
+   496.4932515922024,
+   584.0997378613398
+  ],
+  "light|first_share": [
+   0.5819461036156771,
+   1.0078794368183146
+  ],
+  "industrial|first|gain": [
+   0.04747988178874127,
+   0.20259329558984157
+  ],
+  "industrial|first|aband_diff": [
+   -0.09354637817447167,
+   -0.014013702539202737
+  ],
+  "industrial|first|items": [
+   760.3153253298243,
+   891.5280938583063
+  ],
+  "industrial|retries|gain": [
+   0.00025345422601704174,
+   0.07680752066677425
+  ],
+  "industrial|retries|aband_diff": [
+   -0.047727285637561685,
+   0.00291012411078199
+  ],
+  "industrial|retries|items": [
+   693.5500399299439,
+   831.9904850478238
+  ],
+  "industrial|both|gain": [
+   0.06257037346207442,
+   0.22671364357407667
+  ],
+  "industrial|both|aband_diff": [
+   -0.10694444444444443,
+   -0.021296296296296313
+  ],
+  "industrial|both|items": [
+   771.4620876885192,
+   910.2468563835857
+  ],
+  "industrial|aaa|items": [
+   677.7851241868874,
+   795.7292868005563
+  ],
+  "industrial|first_share": [
+   0.6009176668975685,
+   0.9974766146963672
+  ]
+ },
+ "note": "POST HOC split of T1 (owner, 2026-12-25); frozen shift model; GPU awake; B = 50,000 with the main analysis's weights (seed 20261224 objects fixed, 20261225 objects resampled); the retry part mixes better perception with different leftover states"
+}

@@ -147,13 +147,55 @@ def theta_explanation(scenes, C, c, t, mv):
     return out
 
 
+def t1_split(C, objs, args, t, mv):
+    """POST HOC split of T1 (e vs a) in the frozen shift model, both robots, GPU awake as in T1: e's rates (and e's CPU
+    work) swapped in for the first attempt only (e-a-a), for retries only (a-e-e), and for both (e-e-e), each against a-a-a.
+    Each attempt uses that method's own measured rate at that attempt index; the retry part therefore mixes better
+    perception with different leftover states (each setup's attempt-2/3 rates come from its own failures) [A].
+    First-attempt share = mean over the two swap orders of the first attempt's contribution / the total change."""
+    sp = N.seq_policy
+    pols = {"aaa": sp(("a",) * 3, ("a",) * 3, "awake"), "first": sp(("e", "a", "a"), ("e", "a", "a"), "awake"),
+            "retries": sp(("a", "e", "e"), ("a", "e", "e"), "awake"), "both": sp(("e",) * 3, ("e",) * 3, "awake")}
+    costs = {rn: N.robot_costs(rn, *args) for rn in ("light", "industrial")}
+
+    def fn(P):
+        out = {}
+        for rn, c in costs.items():
+            v = {k: N.evaluate(p, P, c, t, mv) for k, p in pols.items()}
+            it = {k: x["items"] for k, x in v.items()}
+            for k in ("first", "retries", "both"):
+                out[f"{rn}|{k}|gain"] = it[k] / it["aaa"] - 1
+                out[f"{rn}|{k}|aband_diff"] = v[k]["abandoned"] - v["aaa"]["abandoned"]
+                out[f"{rn}|{k}|items"] = it[k]
+            out[f"{rn}|aaa|items"] = it["aaa"]
+            tot = it["both"] - it["aaa"]
+            out[f"{rn}|first_share"] = 0.5 * ((it["first"] - it["aaa"]) + (it["both"] - it["retries"])) / tot
+        return out
+    res = {}
+    for flag, seed, name in ((False, N.BOOT_SEED, "objects_fixed"), (True, N.BOOT_SEED + 1, "objects_resampled")):
+        est, dr = pboot(C, objs, fn, N.B_MAIN, seed, flag)
+        res["estimate"] = est
+        res[f"ci95_{name}"] = {k: N.ci(v) for k, v in dr.items()}
+    res["note"] = ("POST HOC split of T1 (owner, 2026-12-25); frozen shift model; GPU awake; B = 50,000 with the main "
+                   "analysis's weights (seed 20261224 objects fixed, 20261225 objects resampled); the retry part mixes "
+                   "better perception with different leftover states")
+    return res
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", default="results/q10-posthoc")
     ap.add_argument("--B", type=int, default=10_000)
     ap.add_argument("--theta-only", action="store_true", help="only the theta explanation (posthoc_theta.json)")
+    ap.add_argument("--split-only", action="store_true", help="only the T1 split (posthoc_t1_split.json)")
     a = ap.parse_args()
     os.makedirs(a.out, exist_ok=True)
+    if a.split_only:
+        scenes, objs, C, t, mv, args = setup()
+        r = t1_split(C, objs, args, t, mv)
+        json.dump(r, open(os.path.join(a.out, "posthoc_t1_split.json"), "w"), indent=1)
+        print(json.dumps(r["estimate"], indent=1))
+        return
     if a.theta_only:
         scenes, objs, C, t, mv, args = setup()
         r = theta_explanation(scenes, C, N.robot_costs("light", *args), t, mv)
