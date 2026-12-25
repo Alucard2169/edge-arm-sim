@@ -141,7 +141,7 @@ def metrics(od, res, clean: Clean | None, windows):
     return row
 
 
-def unit(n_idx, n, load_idx, load, set_name, seed, mu, qs=S.QS, only=None):
+def unit(n_idx, n, load_idx, load, set_name, seed, mu, qs=S.QS, only=None, local=False):
     """Yields output lines for one (fleet, load, seed) unit. only: optional set of (type, L, share) to run."""
     full = load == "full"
     lam = None if full else load * mu[str(n)]
@@ -150,11 +150,11 @@ def unit(n_idx, n, load_idx, load, set_name, seed, mu, qs=S.QS, only=None):
     r0 = F.simulate(od0, n, [], F.policy("C0"))
     clean = None if full else Clean(od0, r0.deliv_t)
     head = {"set": set_name, "seed": seed, "n": n, "load": load}
-    if only is None:
+    if only is None and not local:
         yield dict(head, type="NONE", L=0, share=0, k=0, extra=False, arrived=r0.arrived,
                    pols={"C0": metrics(od0, r0, clean, [])})
     spikes = {}
-    for dtype in S.types_for(load):
+    for dtype in (["WA"] if local else S.types_for(load)):
         cases = [(0.0, 0.0, 0, False)] if dtype in ("S2", "S3") else S.combos()
         for (L, sh, k, extra) in cases:
             if only is not None and (dtype, L, sh) not in only:
@@ -170,10 +170,10 @@ def unit(n_idx, n, load_idx, load, set_name, seed, mu, qs=S.QS, only=None):
                 od = od0
             windows = S.event_windows(dtype, ev, set_name, seed, sp)
             pols = {}
-            for p in pols_for(dtype, qs):
+            for p in ([F.policy("LOCAL")] if local else pols_for(dtype, qs)):
                 r = F.simulate(od, n, ev, p)
                 pols[p.name] = metrics(od, r, clean, windows)
-            if dtype in ("K", "WP", "WA"):
+            if dtype in ("K", "WP", "WA") and not local:
                 # PERFECT = the no-disturbance run (verified in checks.py), measured against this case's windows
                 pols["PERFECT"] = metrics(od0, r0, clean, windows)
             yield dict(head, type=dtype, L=L, share=sh, k=k, extra=extra, arrived=sum(1 for a in od.arr if a <= F.T_SHIFT),
@@ -187,6 +187,7 @@ def main():
     ap.add_argument("--loads", default="0.6,0.8,0.95,full")
     ap.add_argument("--out", default=os.path.join(OUT, "runs.jsonl.gz"))
     ap.add_argument("--long-queues", default=None, help="JSON list of cases [n, load, type, L, share] for Q 16/32")
+    ap.add_argument("--local", action="store_true", help="run only LOCAL on WA cases (60/80/95%% load)")
     args = ap.parse_args()
     os.makedirs(OUT, exist_ok=True)
     mu = json.load(open(os.path.join(OUT, "calibration.json")))["mu_orders_per_s"]
@@ -200,7 +201,7 @@ def main():
             only_by.setdefault((int(n), load), set()).add((dt, float(L), float(sh)))
     done_path = args.out + ".done"
     done = set(open(done_path).read().split()) if os.path.exists(done_path) else set()
-    log = open(os.path.join(OUT, "run.log" if not args.long_queues else "run_long.log"), "a")
+    log = open(os.path.join(OUT, "run_local.log" if args.local else ("run.log" if not args.long_queues else "run_long.log")), "a")
 
     def say(msg):
         line = f"{time.strftime('%Y-%m-%d %H:%M:%S')} {msg}"
@@ -224,7 +225,7 @@ def main():
                     paused += pace(log=say)
                     t0 = time.time()
                     lines = list(unit(n_idx, n, load_idx, load, set_name, seed, mu, qs,
-                                      None if only_by is None else only_by[(n, load)]))
+                                      None if only_by is None else only_by[(n, load)], local=args.local))
                     with gzip.open(args.out, "at") as f:
                         for ln in lines:
                             f.write(json.dumps(ln, separators=(",", ":")) + "\n")

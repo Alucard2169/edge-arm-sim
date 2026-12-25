@@ -213,6 +213,35 @@ def check_pruning(mu):
     return {"pass": not fails, "comparisons": n_cmp, "failures": fails[:20]}
 
 
+def check_local(mu):
+    """LOCAL (added 2026-12-25 13:10): = PERFECT without WA and at full load; with WA no order that arrives during
+    the outage is delivered before it ends; invariants hold."""
+    fails, n_cmp = [], 0
+    for n_idx, n in enumerate(S.FLEETS):
+        for load_idx, load in ((0, 0.60), (2, 0.95), (3, "full")):
+            for seed in (1000, 2000):
+                pace()
+                set_name = "tune" if seed < 2000 else "test"
+                full = load == "full"
+                od = F.merge(F.make_base(seed, n_idx, 3 if full else load_idx, None if full else load * mu[str(n)],
+                                         full_load_n=n * 500 if full else None), full_load=full)
+                arr = np.asarray(od.arr)
+                for (L, sh, k, _x) in S.combos():
+                    for dt in ("B", "K", "WP", "WA"):
+                        ev, _ = S.build_events(dt, L, sh, k, set_name, seed, n)
+                        loc = F.simulate(od, n, ev, F.policy("LOCAL"))
+                        per = F.simulate(od, n, ev, F.policy("PERFECT"))
+                        n_cmp += 1
+                        if (dt != "WA" or full) and not np.array_equal(loc.deliv_t, per.deliv_t):
+                            fails.append({"n": n, "load": load, "seed": seed, "L": L, "share": sh, "type": dt, "what": "LOCAL != PERFECT"})
+                        if dt == "WA" and not full:
+                            for (_, s0, e0, _a) in ev:
+                                m = (arr >= s0) & (arr < e0)
+                                if (loc.deliv_t[m] < e0).any():
+                                    fails.append({"n": n, "load": load, "seed": seed, "L": L, "share": sh, "what": "delivered before Wi-Fi returned"})
+    return {"pass": not fails, "comparisons": n_cmp, "failures": fails[:20]}
+
+
 def check_determinism(mu):
     od = F.merge(F.make_base(2000, 1, 2, 0.95 * mu["8"]))
     ev, _ = S.build_events("WA", 300.0, 0.10, 10, "test", 2000, 8)
@@ -235,6 +264,7 @@ def main():
                      ("2_identity_no_failure", lambda: check_identity(mu)),
                      ("4_pruning_identities", lambda: check_pruning(mu)),
                      ("5_determinism", lambda: check_determinism(mu)),
+                     ("6_local", lambda: check_local(mu)),
                      ("1_no_lost_or_duplicated_orders", check_stress)):
         if only and name != only:
             continue

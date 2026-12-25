@@ -166,6 +166,7 @@ class Policy:
     backup: float | None = None  # backup takeover delay in s (C2, C3)
     spare: bool = False        # one standby robot (C4)
     perfect: bool = False      # full information always (PERFECT)
+    local: bool = False        # LOCAL: as PERFECT, but orders arriving during a whole-floor Wi-Fi outage wait for it
 
 
 def policy(name, q=0, tau=None):
@@ -181,6 +182,8 @@ def policy(name, q=0, tau=None):
         return Policy("C4", spare=True)
     if name == "PERFECT":
         return Policy("PERFECT", perfect=True)
+    if name == "LOCAL":
+        return Policy("LOCAL", perfect=True, local=True)
     raise ValueError(name)
 
 
@@ -202,6 +205,20 @@ class SimError(AssertionError):
 def simulate(od: Orders, n: int, events, pol: Policy, check=True) -> Result:
     """events: list of (kind, start, end, arg) with kind in 'B' (arg robot), 'K', 'WP' (arg zone), 'WA'.
     Spikes are already in the order stream."""
+    # LOCAL: orders that arrive during a whole-floor Wi-Fi outage become known when it ends (lateness from arrival)
+    rel = od.arr
+    if pol.local and not od.full_load:
+        wa = sorted((e[1], e[2]) for e in events if e[0] == "WA")
+        if wa:
+            rel = list(od.arr)
+            j = 0
+            for o, a0 in enumerate(rel):
+                while j < len(wa) and a0 >= wa[j][1]:
+                    j += 1
+                if j < len(wa) and wa[j][0] <= a0 < wa[j][1]:
+                    rel[o] = wa[j][1]
+            if any(rel[i] > rel[i + 1] for i in range(len(rel) - 1)):
+                raise SimError("release times not in arrival order (overlapping WA windows?)")
     if pol.perfect:  # full information always: communication outages do not exist for coordination
         events = [e for e in events if e[0] == "B"]
     Q = pol.queue
@@ -479,7 +496,7 @@ def simulate(od: Orders, n: int, events, pol: Policy, check=True) -> Result:
     INF = float("inf")
     while True:
         t_ev = heap[0][0] if heap else INF
-        t_ar = arr[na[0]] if na[0] < N else INF
+        t_ar = rel[na[0]] if na[0] < N else INF
         t = t_ev if t_ev < t_ar else t_ar
         if t > T_SHIFT:
             break

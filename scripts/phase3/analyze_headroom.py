@@ -116,7 +116,7 @@ def select(tune_vals):
     return best
 
 
-def analyse(data, arrived, meta, qs=S.QS, exclude=()):
+def analyse(data, arrived, meta, qs=S.QS, exclude=(), long=None):
     rows = []
     for key in sorted(data, key=lambda k: (str(k[1]), k[0], k[2], k[3], k[4])):
         n, load, dtype, L, sh = key
@@ -135,6 +135,22 @@ def analyse(data, arrived, meta, qs=S.QS, exclude=()):
                 best = select(tv)
                 P = [value(d["test"][s]["PERFECT"], arrived[key]["test"][s], m) for s in TEST]
                 Bv = [value(d["test"][s][best], arrived[key]["test"][s], m) for s in TEST]
+                if dtype == "WA" and "PERFECT" not in exclude:
+                    # stricter WA rule (2026-12-25 13:10): LOCAL against the same best fix; LOCAL = PERFECT at full load
+                    if load == "full":
+                        Lv = P
+                    elif all("LOCAL" in d["test"][s] for s in TEST):
+                        Lv = [value(d["test"][s]["LOCAL"], arrived[key]["test"][s], m) for s in TEST]
+                    else:
+                        Lv = None
+                    if Lv is not None:
+                        (row[f"{m}_local_gain"], row[f"{m}_local_lo"], row[f"{m}_local_hi"],
+                         row[f"{m}_local_p"]) = compare(Lv, Bv, "rel" if m == "items" else "pp")
+                    if load == "full" and m == "items" and long is not None and key in long:
+                        for q in S.QS_LONG:
+                            Qv = [value(long[key]["test"][s][f"C1q{q}"], arrived[key]["test"][s], m) for s in TEST]
+                            (row[f"items_vs_q{q}_gain"], row[f"items_vs_q{q}_lo"], row[f"items_vs_q{q}_hi"],
+                             row[f"items_vs_q{q}_p"]) = compare(P, Qv, "rel")
                 C0 = [value(d["test"][s]["C0"], arrived[key]["test"][s], m) for s in TEST]
                 est, lo, hi, p = compare(P, Bv, "rel" if m == "items" else "pp")
                 row[f"{m}_best"] = best
@@ -145,11 +161,27 @@ def analyse(data, arrived, meta, qs=S.QS, exclude=()):
             if load == "full":
                 row["items_pass"] = bool(row["items_gain"] >= 0.05 and row["items_lo"] > 0)
                 row["service_pass"] = False
+                if dtype == "WA" and "PERFECT" not in exclude:
+                    row["items_pass_perfect_vs_bestfix"] = row["items_pass"]
+                    longok = [row.get(f"items_vs_q{q}_gain") is not None and row[f"items_vs_q{q}_gain"] >= 0.05
+                              and row[f"items_vs_q{q}_lo"] > 0 for q in S.QS_LONG]
+                    row["items_long_queue_data"] = all(row.get(f"items_vs_q{q}_gain") is not None for q in S.QS_LONG)
+                    row["items_pass"] = bool(row["items_pass"] and all(longok))
             else:
                 ok = [row[f"ontime{x}_gain"] >= 5.0 and row[f"ontime{x}_lo"] > 0 for x in DL]
                 row["service_deadlines_ok"] = int(sum(ok))
                 row["service_pass"] = bool(sum(ok) >= 2)
                 row["items_pass"] = False
+                if dtype == "WA" and "PERFECT" not in exclude:
+                    row["service_pass_perfect"] = row["service_pass"]
+                    if "ontime30_local_gain" in row:
+                        okl = [row[f"ontime{x}_local_gain"] >= 5.0 and row[f"ontime{x}_local_lo"] > 0 for x in DL]
+                        row["service_deadlines_ok_local"] = int(sum(okl))
+                        row["service_pass"] = bool(sum(okl) >= 2)
+                    else:
+                        row["service_pass"] = False
+                        row["local_missing"] = True
+                    row["needs_surviving_link"] = bool(row["service_pass_perfect"] and not row["service_pass"])
                 # descriptive: late and undetermined shares, PERFECT and best fix (on-time at 30 min)
                 b30 = row["ontime30_best"]
                 for x in DL:
@@ -168,7 +200,10 @@ def per_outage(data, rows):
             continue
         key = (row["n"], row["load"], row["type"], row["L"], row["share"])
         d = data[key]["test"]
-        for who, nm in (("PERFECT", "PERFECT"), ("bestfix", row["ontime30_best"]), ("C0", "C0")):
+        whos = [("PERFECT", "PERFECT"), ("bestfix", row["ontime30_best"]), ("C0", "C0")]
+        if row["type"] == "WA" and all("LOCAL" in d[s] for s in TEST):
+            whos.insert(1, ("LOCAL", "LOCAL"))
+        for who, nm in whos:
             rec = {"n": row["n"], "load": row["load"], "type": row["type"], "L": row["L"], "share": row["share"],
                    "tau": row["tau"], "policy": who, "policy_name": nm}
             for g in ("early", "last"):
@@ -199,11 +234,21 @@ def holm_survivors(pvals, alpha=0.025):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--runs", default=os.path.join(OUT, "runs.jsonl.gz"))
-    ap.add_argument("--long", default=None)
+    ap.add_argument("--long", default=os.path.join(OUT, "runs_long.jsonl.gz"))
+    ap.add_argument("--local", default=os.path.join(OUT, "runs_local.jsonl.gz"))
     args = ap.parse_args()
     data, arrived, meta = load_runs(args.runs)
-    rows = analyse(data, arrived, meta)
-    rows_no_spare = analyse(data, arrived, meta, exclude=("C4",))
+    if os.path.exists(args.local):
+        with gzip.open(args.local, "rt") as f:
+            for line in f:
+                r = json.loads(line)
+                key = (r["n"], r["load"], r["type"], r["L"], r["share"])
+                data[key][r["set"]][r["seed"]]["LOCAL"] = r["pols"]["LOCAL"]
+    long = None
+    if args.long and os.path.exists(args.long):
+        long, _la, _lm = load_runs(args.long, qs=S.QS_LONG)
+    rows = analyse(data, arrived, meta, long=long)
+    rows_no_spare = analyse(data, arrived, meta, exclude=("C4",), long=long)
     items_pass = [r for r in rows if r["items_pass"]]
     serv_pass = [r for r in rows if r["service_pass"]]
     verdict = "STOP" if not items_pass and not serv_pass else "PENDING"
@@ -236,6 +281,11 @@ def main():
         "service_passes": [{k: r[k] for k in ("n", "load", "type", "L", "share", "tau", "k", "extra", "service_deadlines_ok")}
                            | {f"ontime{x}": [r[f"ontime{x}_gain"], r[f"ontime{x}_lo"], r[f"ontime{x}_best"]] for x in DL}
                            for r in serv_pass],
+        "needs_surviving_link_for_new_orders": [{k: r[k] for k in ("n", "load", "type", "L", "share", "k", "extra")}
+                                                 | {f"ontime{x}": [r[f"ontime{x}_gain"], r.get(f"ontime{x}_local_gain")] for x in DL}
+                                                 for r in rows if r.get("needs_surviving_link")],
+        "wa_full_load_perfect_passes_failing_long_queue": [brief(r, "items") | {f"vs_q{q}": [r.get(f"items_vs_q{q}_gain"), r.get(f"items_vs_q{q}_lo")] for q in S.QS_LONG}
+                                                           for r in rows if r.get("items_pass_perfect_vs_bestfix") and not r["items_pass"]],
         "holm_descriptive": holm,
         "max_items_gain_full": max((brief(r, "items") for r in it), key=lambda b: b["gain"]) if it else None,
         "max_items_gain_partial_load": max((brief(r, "items") for r in rows if r["load"] != "full"), key=lambda b: b["gain"], default=None),
@@ -244,9 +294,9 @@ def main():
             "service_passes": len([r for r in rows_no_spare if r["service_pass"]]),
         },
     }
-    if args.long:
+    if long is not None:
         ld, la, lm = load_runs(args.long, qs=S.QS_LONG)
-        long_rows = analyse(ld, la, lm, qs=S.QS_LONG, exclude=("C4",))
+        long_rows = analyse(ld, la, lm, qs=S.QS_LONG, exclude=("C4", "PERFECT"))
         summary["descriptive_long_queues"] = [
             {k: r[k] for k in ("n", "load", "type", "L", "share", "tau")}
             | {m: [r[f"{m}_gain"], r[f"{m}_lo"], r[f"{m}_hi"], r[f"{m}_best"]] for m in (["items"] if r["load"] == "full" else [f"ontime{x}" for x in DL])}
