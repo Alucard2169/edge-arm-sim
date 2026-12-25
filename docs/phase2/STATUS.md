@@ -1,5 +1,21 @@
 # Phase 2: status
 
+Updated 2026-12-25 ~08:30 IST. **FINISHED. The final experiment is done, and all results are frozen. No new direction is proposed.** The latest report is `HANDOFF.md`, newest entry first.
+
+**Final experiment** (`final_result.md`; frozen code `c2c621f`; 2,160 scenes × 4 arms, 0 error items):
+- **T1, e vs a** (the effect of correcting our own setup, not a new method; conditional on the 48 objects):
+  - light +14.4% (objects fixed +10.9 to +17.9; objects resampled +6.1 to +23.0)
+  - industrial +14.3% (+11.0 to +17.6; objects resampled +6.3 to +22.7)
+  - Both pass.
+- **T2-light** passes: O vs e +13.0% (+9.7, +16.2) and O vs L +16.2% (+8.0, +24.3).
+  - **Beside it: O vs e with pre-wake +2.6% (−0.4, +5.5).** Offloading's gain depends on the on-robot GPU staying awake.
+- **T2-industrial** (descriptive): O vs e +0.2% (−2.4, +2.7).
+- **Shift-model check** (`model_check.md`, added after the freeze):
+  - The new model reproduces the frozen pilot results within the owner's limits.
+  - The pilot's frozen simulator gives the same pass/fail on all three tests.
+
+*Entry of 2026-12-24 ~21:45 IST, kept as a record:*
+
 Updated 2026-12-24 ~21:45 IST. **Work has stopped for the owner's approval of the final experiment.** The latest report is `HANDOFF.md`, newest entry first. No trial has been run since the step-3 confirmation.
 
 **Latest** (owner's instructions, 2026-12-24 ~21:00 and ~21:15 IST):

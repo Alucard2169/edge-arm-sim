@@ -1,0 +1,129 @@
+{
+ "tests": {
+  "T1-light": {
+   "new_passes": true,
+   "pilot_sim_passes": true,
+   "new_holm_rejected": true,
+   "pilot_sim_holm_rejected": true,
+   "new_estimate": 0.143508844847543,
+   "pilot_sim_estimate": 0.15598541499289298,
+   "new_ci95_conditional": [
+    0.10941087173591618,
+    0.1785897409866094
+   ],
+   "pilot_sim_ci95_conditional": [
+    0.11989336216931343,
+    0.19300722161612946
+   ],
+   "new_ci95_objects": [
+    0.0609075192663323,
+    0.22974442607400916
+   ],
+   "pilot_sim_ci95_objects": [
+    0.07249672973019218,
+    0.24309936578924607
+   ],
+   "models_disagree": false
+  },
+  "T1-industrial": {
+   "new_passes": true,
+   "pilot_sim_passes": true,
+   "new_holm_rejected": true,
+   "pilot_sim_holm_rejected": true,
+   "new_estimate": 0.1430250769153727,
+   "pilot_sim_estimate": 0.14976303317535544,
+   "new_ci95_conditional": [
+    0.1104443743544439,
+    0.17639626379710707
+   ],
+   "pilot_sim_ci95_conditional": [
+    0.11614870277028153,
+    0.18414837316591254
+   ],
+   "new_ci95_objects": [
+    0.06257037346207442,
+    0.22671364357407667
+   ],
+   "pilot_sim_ci95_objects": [
+    0.0688442135237915,
+    0.233890099617885
+   ],
+   "models_disagree": false
+  },
+  "T2-light": {
+   "new_passes": true,
+   "pilot_sim_passes": true,
+   "new_holm_rejected": true,
+   "pilot_sim_holm_rejected": true,
+   "parts": {
+    "O vs e": {
+     "new_estimate": 0.13006852246610312,
+     "pilot_sim_estimate": 0.12392408446939318,
+     "new_ci95_objects": [
+      0.09748178283838588,
+      0.16244035619658898
+     ],
+     "pilot_sim_ci95_objects": [
+      0.09082086561338783,
+      0.15683430066286264
+     ]
+    },
+    "O vs L": {
+     "new_estimate": 0.1622141457622044,
+     "pilot_sim_estimate": 0.15695338726542274,
+     "new_ci95_objects": [
+      0.07996900682114097,
+      0.24289706731274288
+     ],
+     "pilot_sim_ci95_objects": [
+      0.07483201787929576,
+      0.23765172675024349
+     ]
+    }
+   },
+   "models_disagree": false
+  }
+ },
+ "T2_industrial_descriptive": {
+  "O vs e": {
+   "new_estimate": 0.0015312620312268876,
+   "pilot_sim_estimate": -0.003925725277745151,
+   "new_ci95_objects": [
+    -0.02447156614839276,
+    0.027488721821426643
+   ],
+   "pilot_sim_ci95_objects": [
+    -0.0300219280879597,
+    0.022118082245500142
+   ]
+  },
+  "O vs L": {
+   "new_estimate": 0.17282698263063745,
+   "pilot_sim_estimate": 0.1660921917367526,
+   "new_ci95_objects": [
+    0.09301872397436181,
+    0.2515727554004273
+   ],
+   "pilot_sim_ci95_objects": [
+    0.0863833753190594,
+    0.2447610129955548
+   ]
+  }
+ },
+ "any_disagreement": false,
+ "O_vs_e_prewake_light_new_model_only": {
+  "estimate": 0.02576324946518249,
+  "ci95_objects_resampled": [
+   -0.0036563664477349362,
+   0.05498335558242647
+  ],
+  "ci95_conditional": [
+   0.005918261249918844,
+   0.04639491597730193
+  ],
+  "abandon_diff": 0.004590461912151289,
+  "reading": "offloading's gain depends on the on-robot GPU staying awake"
+ },
+ "pilot_reproduction_all_agree": true,
+ "note": "pre-wake exists only in the new model; the frozen main analysis remains the main result"
+}

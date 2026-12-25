@@ -1,0 +1,885 @@
+{
+ "frozen": {
+  "light": {
+   "HHH": {
+    "items": 570.3666666666667,
+    "abandoned": 0.17995782612863032,
+    "source": "frozen report",
+    "recomputed_items": 570.3666666666667,
+    "recomputed_abandoned": 0.17995782612863032,
+    "recomputed_equals_frozen": true
+   },
+   "LLL": {
+    "items": 547.7333333333333,
+    "abandoned": 0.2225218831322451,
+    "source": "frozen report",
+    "recomputed_items": 547.7333333333333,
+    "recomputed_abandoned": 0.2225218831322451,
+    "recomputed_equals_frozen": true
+   },
+   "O": {
+    "items": 666.7333333333333,
+    "abandoned": 0.18071598263291555,
+    "source": "frozen report",
+    "recomputed_items": 666.7333333333333,
+    "recomputed_abandoned": 0.18071598263291555,
+    "recomputed_equals_frozen": true
+   }
+  },
+  "industrial": {
+   "HHH": {
+    "items": 780.0333333333333,
+    "abandoned": 0.17902750491159136,
+    "source": "frozen report",
+    "recomputed_items": 780.0333333333333,
+    "recomputed_abandoned": 0.17902750491159136,
+    "recomputed_equals_frozen": true
+   },
+   "LLL": {
+    "items": 660.2333333333333,
+    "abandoned": 0.22535101098987056,
+    "source": "frozen simulator, computed now (not in the frozen report)",
+    "recomputed_items": 660.2333333333333,
+    "recomputed_abandoned": 0.22535101098987056,
+    "recomputed_equals_frozen": null
+   },
+   "O": {
+    "items": 809.4333333333333,
+    "abandoned": 0.1788516163938861,
+    "source": "frozen report",
+    "recomputed_items": 809.4333333333333,
+    "recomputed_abandoned": 0.1788516163938861,
+    "recomputed_equals_frozen": true
+   }
+  }
+ },
+ "frozen_gains": {
+  "light": {
+   "LLL_vs_HHH": -0.03968207585763539,
+   "O_vs_HHH": 0.16895564256910767,
+   "O_vs_LLL": 0.21725900681596877
+  },
+  "industrial": {
+   "LLL_vs_HHH": -0.15358318020597406,
+   "O_vs_HHH": 0.037690696978761595,
+   "O_vs_LLL": 0.22598071388902907
+  }
+ },
+ "variants": {
+  "new model (main settings: A 0.991, D 5 s; reach-weighted chains)": {
+   "light": {
+    "values": {
+     "HHH": {
+      "items": 569.1341447341273,
+      "abandoned": 0.18255208333333336,
+      "ends_by_time": false,
+      "over_1s_share": 0.0
+     },
+     "LLL": {
+      "items": 543.307998021068,
+      "abandoned": 0.22708333333333328,
+      "ends_by_time": false,
+      "over_1s_share": 0.0
+     },
+     "O": {
+      "items": 666.5696738234868,
+      "abandoned": 0.17986826568249922,
+      "ends_by_time": false,
+      "over_1s_share": 0.008833488021859256
+     }
+    },
+    "gains": {
+     "LLL_vs_HHH": -0.0453779604545147,
+     "O_vs_HHH": 0.17119958447560157,
+     "O_vs_LLL": 0.2268725589378109
+    }
+   },
+   "industrial": {
+    "values": {
+     "HHH": {
+      "items": 776.5142735296425,
+      "abandoned": 0.18255208333333334,
+      "ends_by_time": false,
+      "over_1s_share": 0.0
+     },
+     "LLL": {
+      "items": 658.4488275879487,
+      "abandoned": 0.22708333333333328,
+      "ends_by_time": false,
+      "over_1s_share": 0.0
+     },
+     "O": {
+      "items": 807.5683927128615,
+      "abandoned": 0.1798728574324028,
+      "ends_by_time": false,
+      "over_1s_share": 0.0
+     }
+    },
+    "gains": {
+     "LLL_vs_HHH": -0.15204542912653474,
+     "O_vs_HHH": 0.03999169138522407,
+     "O_vs_LLL": 0.22647100105132312
+    }
+   }
+  },
+  "link-up share = the pilot's map share": {
+   "light": {
+    "values": {
+     "HHH": {
+      "items": 569.1341447341275,
+      "abandoned": 0.18255208333333336,
+      "ends_by_time": false,
+      "over_1s_share": 0.0
+     },
+     "LLL": {
+      "items": 543.3079980210681,
+      "abandoned": 0.2270833333333334,
+      "ends_by_time": false,
+      "over_1s_share": 0.0
+     },
+     "O": {
+      "items": 666.5102234767779,
+      "abandoned": 0.17987578087847764,
+      "ends_by_time": false,
+      "over_1s_share": 0.009200683198038384
+     }
+    },
+    "gains": {
+     "LLL_vs_HHH": -0.04537796045451492,
+     "O_vs_HHH": 0.1710951269461085,
+     "O_vs_LLL": 0.22676313601945597
+    }
+   },
+   "industrial": {
+    "values": {
+     "HHH": {
+      "items": 776.5142735296423,
+      "abandoned": 0.1825520833333334,
+      "ends_by_time": false,
+      "over_1s_share": 0.0
+     },
+     "LLL": {
+      "items": 658.4488275879486,
+      "abandoned": 0.22708333333333341,
+      "ends_by_time": false,
+      "over_1s_share": 0.0
+     },
+     "O": {
+      "items": 807.5619436930812,
+      "abandoned": 0.1798792387790814,
+      "ends_by_time": false,
+      "over_1s_share": 0.0
+     }
+    },
+    "gains": {
+     "LLL_vs_HHH": -0.15204542912653463,
+     "O_vs_HHH": 0.039983386296702284,
+     "O_vs_LLL": 0.22646120679015969
+    }
+   }
+  },
+  "chains ignored: plain scene average per node": {
+   "light": {
+    "values": {
+     "HHH": {
+      "items": 611.9909169212327,
+      "abandoned": 0.13439274088541667,
+      "ends_by_time": false,
+      "over_1s_share": 0.0
+     },
+     "LLL": {
+      "items": 644.3780074855524,
+      "abandoned": 0.12433644612630208,
+      "ends_by_time": false,
+      "over_1s_share": 0.0
+     },
+     "O": {
+      "items": 703.1818121080632,
+      "abandoned": 0.1315068127474046,
+      "ends_by_time": false,
+      "over_1s_share": 0.008835475220896019
+     }
+    },
+    "gains": {
+     "LLL_vs_HHH": 0.052920868053484726,
+     "O_vs_HHH": 0.14900694220363309,
+     "O_vs_LLL": 0.09125669085444277
+    }
+   },
+   "industrial": {
+    "values": {
+     "HHH": {
+      "items": 832.3009332447441,
+      "abandoned": 0.13439274088541667,
+      "ends_by_time": false,
+      "over_1s_share": 0.0
+     },
+     "LLL": {
+      "items": 767.6334751580248,
+      "abandoned": 0.12433644612630208,
+      "ends_by_time": false,
+      "over_1s_share": 0.0
+     },
+     "O": {
+      "items": 846.7026104584278,
+      "abandoned": 0.1315080563062441,
+      "ends_by_time": false,
+      "over_1s_share": 0.0
+     }
+    },
+    "gains": {
+     "LLL_vs_HHH": -0.07769720722841411,
+     "O_vs_HHH": 0.01730344955584573,
+     "O_vs_LLL": 0.10300376137729783
+    }
+   }
+  },
+  "independent retries: attempt-1 rates at every attempt": {
+   "light": {
+    "values": {
+     "HHH": {
+      "items": 613.0319780144608,
+      "abandoned": 0.1316171875,
+      "ends_by_time": false,
+      "over_1s_share": 0.0
+     },
+     "LLL": {
+      "items": 643.4657307291126,
+      "abandoned": 0.12474733479817707,
+      "ends_by_time": false,
+      "over_1s_share": 0.0
+     },
+     "O": {
+      "items": 705.2747277689556,
+      "abandoned": 0.1300995350504884,
+      "ends_by_time": false,
+      "over_1s_share": 0.008834846329703125
+     }
+    },
+    "gains": {
+     "LLL_vs_HHH": 0.04964464139900682,
+     "O_vs_HHH": 0.15046971946432275,
+     "O_vs_LLL": 0.0960563928863889
+    }
+   },
+   "industrial": {
+    "values": {
+     "HHH": {
+      "items": 833.20835542091,
+      "abandoned": 0.1316171875,
+      "ends_by_time": false,
+      "over_1s_share": 0.0
+     },
+     "LLL": {
+      "items": 762.6961781520151,
+      "abandoned": 0.12474733479817707,
+      "ends_by_time": false,
+      "over_1s_share": 0.0
+     },
+     "O": {
+      "items": 849.0019444094252,
+      "abandoned": 0.13010222750032974,
+      "ends_by_time": false,
+      "over_1s_share": 0.0
+     }
+    },
+    "gains": {
+     "LLL_vs_HHH": -0.08462730457530565,
+     "O_vs_HHH": 0.018955149556243667,
+     "O_vs_LLL": 0.11315877636429983
+    }
+   }
+  },
+  "GPU awake for L-L-L and O (no sleep)": {
+   "light": {
+    "values": {
+     "HHH": {
+      "items": 569.1341447341273,
+      "abandoned": 0.18255208333333336,
+      "ends_by_time": false,
+      "over_1s_share": 0.0
+     },
+     "LLL": {
+      "items": 479.4976896425726,
+      "abandoned": 0.22708333333333328,
+      "ends_by_time": false,
+      "over_1s_share": 0.0
+     },
+     "O": {
+      "items": 589.3477598016261,
+      "abandoned": 0.17987295144231372,
+      "ends_by_time": false,
+      "over_1s_share": 0.0
+     }
+    },
+    "gains": {
+     "LLL_vs_HHH": -0.1574961824394293,
+     "O_vs_HHH": 0.035516433611519904,
+     "O_vs_LLL": 0.22909405515788417
+    }
+   },
+   "industrial": {
+    "values": {
+     "HHH": {
+      "items": 776.5142735296425,
+      "abandoned": 0.18255208333333334,
+      "ends_by_time": false,
+      "over_1s_share": 0.0
+     },
+     "LLL": {
+      "items": 658.4488275879487,
+      "abandoned": 0.22708333333333328,
+      "ends_by_time": false,
+      "over_1s_share": 0.0
+     },
+     "O": {
+      "items": 807.5683927128615,
+      "abandoned": 0.1798728574324028,
+      "ends_by_time": false,
+      "over_1s_share": 0.0
+     }
+    },
+    "gains": {
+     "LLL_vs_HHH": -0.15204542912653474,
+     "O_vs_HHH": 0.03999169138522407,
+     "O_vs_LLL": 0.22647100105132312
+    }
+   }
+  },
+  "GPU asleep for H-H-H between uses (on-demand)": {
+   "light": {
+    "values": {
+     "HHH": {
+      "items": 528.5008281698442,
+      "abandoned": 0.1825520833333334,
+      "ends_by_time": false,
+      "over_1s_share": 1.0
+     },
+     "LLL": {
+      "items": 543.307998021068,
+      "abandoned": 0.22708333333333328,
+      "ends_by_time": false,
+      "over_1s_share": 0.0
+     },
+     "O": {
+      "items": 666.5696738234868,
+      "abandoned": 0.17986826568249922,
+      "ends_by_time": false,
+      "over_1s_share": 0.008833488021859256
+     }
+    },
+    "gains": {
+     "LLL_vs_HHH": 0.028017306808202802,
+     "O_vs_HHH": 0.2612462238361364,
+     "O_vs_LLL": 0.2268725589378109
+    }
+   },
+   "industrial": {
+    "values": {
+     "HHH": {
+      "items": 776.5142735296425,
+      "abandoned": 0.18255208333333334,
+      "ends_by_time": false,
+      "over_1s_share": 0.0
+     },
+     "LLL": {
+      "items": 658.4488275879487,
+      "abandoned": 0.22708333333333328,
+      "ends_by_time": false,
+      "over_1s_share": 0.0
+     },
+     "O": {
+      "items": 807.5683927128615,
+      "abandoned": 0.1798728574324028,
+      "ends_by_time": false,
+      "over_1s_share": 0.0
+     }
+    },
+    "gains": {
+     "LLL_vs_HHH": -0.15204542912653474,
+     "O_vs_HHH": 0.03999169138522407,
+     "O_vs_LLL": 0.22647100105132312
+    }
+   }
+  },
+  "time-limited (no battery limit)": {
+   "light": {
+    "values": {
+     "HHH": {
+      "items": 1059.4906699888006,
+      "abandoned": 0.18255208333333336,
+      "ends_by_time": true,
+      "over_1s_share": 0.0
+     },
+     "LLL": {
+      "items": 892.1338567674018,
+      "abandoned": 0.22708333333333328,
+      "ends_by_time": true,
+      "over_1s_share": 0.0
+     },
+     "O": {
+      "items": 1093.9704228486414,
+      "abandoned": 0.17986826568249922,
+      "ends_by_time": true,
+      "over_1s_share": 0.008833488021859256
+     }
+    },
+    "gains": {
+     "LLL_vs_HHH": -0.15795968568856567,
+     "O_vs_HHH": 0.032543705986769256,
+     "O_vs_LLL": 0.226240226789042
+    }
+   },
+   "industrial": {
+    "values": {
+     "HHH": {
+      "items": 1056.6078988717509,
+      "abandoned": 0.18255208333333334,
+      "ends_by_time": true,
+      "over_1s_share": 0.0
+     },
+     "LLL": {
+      "items": 892.1338567674018,
+      "abandoned": 0.22708333333333328,
+      "ends_by_time": true,
+      "over_1s_share": 0.0
+     },
+     "O": {
+      "items": 1095.7458563083421,
+      "abandoned": 0.1798728574324028,
+      "ends_by_time": true,
+      "over_1s_share": 0.0
+     }
+    },
+    "gains": {
+     "LLL_vs_HHH": -0.15566232495514654,
+     "O_vs_HHH": 0.03704113652603103,
+     "O_vs_LLL": 0.22823032440301882
+    }
+   }
+  },
+  "whole pilot (both halves) instead of the evaluation half": {
+   "light": {
+    "values": {
+     "HHH": {
+      "items": 559.5196113022846,
+      "abandoned": 0.18808593750000005,
+      "ends_by_time": false,
+      "over_1s_share": 0.0
+     },
+     "LLL": {
+      "items": 574.0314360619249,
+      "abandoned": 0.2134440104166667,
+      "ends_by_time": false,
+      "over_1s_share": 0.0
+     },
+     "O": {
+      "items": 666.517440616842,
+      "abandoned": 0.17911070228154335,
+      "ends_by_time": false,
+      "over_1s_share": 0.008841211312707853
+     }
+    },
+    "gains": {
+     "LLL_vs_HHH": 0.025936221834769846,
+     "O_vs_HHH": 0.19123159788004473,
+     "O_vs_LLL": 0.16111661965659319
+    }
+   },
+   "industrial": {
+    "values": {
+     "HHH": {
+      "items": 762.5277122938376,
+      "abandoned": 0.1880859375,
+      "ends_by_time": false,
+      "over_1s_share": 0.0
+     },
+     "LLL": {
+      "items": 694.0886667250551,
+      "abandoned": 0.2134440104166667,
+      "ends_by_time": false,
+      "over_1s_share": 0.0
+     },
+     "O": {
+      "items": 807.0752310126386,
+      "abandoned": 0.1791185804877667,
+      "ends_by_time": false,
+      "over_1s_share": 0.0
+     }
+    },
+    "gains": {
+     "LLL_vs_HHH": -0.08975286335876764,
+     "O_vs_HHH": 0.058420852121942035,
+     "O_vs_LLL": 0.1627840500849731
+    }
+   }
+  },
+  "selection half instead of the evaluation half": {
+   "light": {
+    "values": {
+     "HHH": {
+      "items": 550.0990943869406,
+      "abandoned": 0.19361979166666662,
+      "ends_by_time": false,
+      "over_1s_share": 0.0
+     },
+     "LLL": {
+      "items": 607.1972112096482,
+      "abandoned": 0.19980468750000005,
+      "ends_by_time": false,
+      "over_1s_share": 0.0
+     },
+     "O": {
+      "items": 666.4698722297317,
+      "abandoned": 0.17834770331306796,
+      "ends_by_time": false,
+      "over_1s_share": 0.0088488438808748
+     }
+    },
+    "gains": {
+     "LLL_vs_HHH": 0.10379605675653902,
+     "O_vs_HHH": 0.21154511801638365,
+     "O_vs_LLL": 0.09761682024527318
+    }
+   },
+   "industrial": {
+    "values": {
+     "HHH": {
+      "items": 748.8542332768648,
+      "abandoned": 0.19361979166666649,
+      "ends_by_time": false,
+      "over_1s_share": 0.0
+     },
+     "LLL": {
+      "items": 732.3787313538394,
+      "abandoned": 0.19980468750000005,
+      "ends_by_time": false,
+      "over_1s_share": 0.0
+     },
+     "O": {
+      "items": 806.5880182298372,
+      "abandoned": 0.17835930492049928,
+      "ends_by_time": false,
+      "over_1s_share": 0.0
+     }
+    },
+    "gains": {
+     "LLL_vs_HHH": -0.02200094650053752,
+     "O_vs_HHH": 0.07709615888841115,
+     "O_vs_LLL": 0.10132638169163943
+    }
+   }
+  },
+  "whole pilot, chains ignored (plain scene average per node)": {
+   "light": {
+    "values": {
+     "HHH": {
+      "items": 611.1079541086317,
+      "abandoned": 0.12886085722181534,
+      "ends_by_time": false,
+      "over_1s_share": 0.0
+     },
+     "LLL": {
+      "items": 656.8314876727643,
+      "abandoned": 0.13260288196139863,
+      "ends_by_time": false,
+      "over_1s_share": 0.0
+     },
+     "O": {
+      "items": 700.3870188639748,
+      "abandoned": 0.13334567169039316,
+      "ends_by_time": false,
+      "over_1s_share": 0.008843304276312159
+     }
+    },
+    "gains": {
+     "LLL_vs_HHH": 0.07482071417451186,
+     "O_vs_HHH": 0.14609376977520516,
+     "O_vs_LLL": 0.06631157611754146
+    }
+   },
+   "industrial": {
+    "values": {
+     "HHH": {
+      "items": 829.58238817854,
+      "abandoned": 0.1288608572218153,
+      "ends_by_time": false,
+      "over_1s_share": 0.0
+     },
+     "LLL": {
+      "items": 784.5175793754387,
+      "abandoned": 0.13260288196139863,
+      "ends_by_time": false,
+      "over_1s_share": 0.0
+     },
+     "O": {
+      "items": 843.328175616798,
+      "abandoned": 0.1333464929712953,
+      "ends_by_time": false,
+      "over_1s_share": 0.0
+     }
+    },
+    "gains": {
+     "LLL_vs_HHH": -0.05432228244628867,
+     "O_vs_HHH": 0.016569526588478878,
+     "O_vs_LLL": 0.07496402603008456
+    }
+   }
+  },
+  "whole pilot, independent retries": {
+   "light": {
+    "values": {
+     "HHH": {
+      "items": 611.6976709955792,
+      "abandoned": 0.12605448913574221,
+      "ends_by_time": false,
+      "over_1s_share": 0.0
+     },
+     "LLL": {
+      "items": 652.627695175072,
+      "abandoned": 0.1361195742289225,
+      "ends_by_time": false,
+      "over_1s_share": 0.0
+     },
+     "O": {
+      "items": 701.6118825673077,
+      "abandoned": 0.13272143885351717,
+      "ends_by_time": false,
+      "over_1s_share": 0.008842943709027195
+     }
+    },
+    "gains": {
+     "LLL_vs_HHH": 0.06691217920263837,
+     "O_vs_HHH": 0.14699126028285692,
+     "O_vs_LLL": 0.07505686282451651
+    }
+   },
+   "industrial": {
+    "values": {
+     "HHH": {
+      "items": 829.8120076021962,
+      "abandoned": 0.12605448913574221,
+      "ends_by_time": false,
+      "over_1s_share": 0.0
+     },
+     "LLL": {
+      "items": 777.4715721331318,
+      "abandoned": 0.1361195742289225,
+      "ends_by_time": false,
+      "over_1s_share": 0.0
+     },
+     "O": {
+      "items": 844.6943662126268,
+      "abandoned": 0.13272440828109255,
+      "ends_by_time": false,
+      "over_1s_share": 0.0
+     }
+    },
+    "gains": {
+     "LLL_vs_HHH": -0.06307505192688889,
+     "O_vs_HHH": 0.01793461467668367,
+     "O_vs_LLL": 0.08646334668553535
+    }
+   }
+  }
+ },
+ "agreement": {
+  "light": {
+   "items HHH": {
+    "new": 569.1341447341273,
+    "frozen": 570.3666666666667,
+    "diff": -0.0021609291085372684,
+    "within_3pct": true,
+    "abandoned_new": 0.18255208333333336,
+    "abandoned_frozen": 0.17995782612863032,
+    "abandoned_diff_points": 0.2594257204703049
+   },
+   "items LLL": {
+    "new": 543.307998021068,
+    "frozen": 547.7333333333333,
+    "diff": -0.00807936096445716,
+    "within_3pct": true,
+    "abandoned_new": 0.22708333333333328,
+    "abandoned_frozen": 0.2225218831322451,
+    "abandoned_diff_points": 0.45614502010881686
+   },
+   "items O": {
+    "new": 666.5696738234868,
+    "frozen": 666.7333333333333,
+    "diff": -0.0002454647182980052,
+    "within_3pct": true,
+    "abandoned_new": 0.17986826568249922,
+    "abandoned_frozen": 0.18071598263291555,
+    "abandoned_diff_points": -0.08477169504163273
+   },
+   "gain LLL_vs_HHH": {
+    "new": -0.0453779604545147,
+    "frozen": -0.03968207585763539,
+    "diff_points": -0.5695884596879308,
+    "within_2_points": true
+   },
+   "gain O_vs_HHH": {
+    "new": 0.17119958447560157,
+    "frozen": 0.16895564256910767,
+    "diff_points": 0.2243941906493907,
+    "within_2_points": true
+   },
+   "gain O_vs_LLL": {
+    "new": 0.2268725589378109,
+    "frozen": 0.21725900681596877,
+    "diff_points": 0.9613552121842117,
+    "within_2_points": true
+   }
+  },
+  "industrial": {
+   "items HHH": {
+    "new": 776.5142735296425,
+    "frozen": 780.0333333333333,
+    "diff": -0.004511422337110549,
+    "within_3pct": true,
+    "abandoned_new": 0.18255208333333334,
+    "abandoned_frozen": 0.17902750491159136,
+    "abandoned_diff_points": 0.3524578421741975
+   },
+   "items LLL": {
+    "new": 658.4488275879487,
+    "frozen": 660.2333333333333,
+    "diff": -0.002702841034055603,
+    "within_3pct": true,
+    "abandoned_new": 0.22708333333333328,
+    "abandoned_frozen": 0.22535101098987056,
+    "abandoned_diff_points": 0.1732322343462711
+   },
+   "items O": {
+    "new": 807.5683927128615,
+    "frozen": 809.4333333333333,
+    "diff": -0.0023040076849710767,
+    "within_3pct": true,
+    "abandoned_new": 0.1798728574324028,
+    "abandoned_frozen": 0.1788516163938861,
+    "abandoned_diff_points": 0.10212410385166959
+   },
+   "gain LLL_vs_HHH": {
+    "new": -0.15204542912653474,
+    "frozen": -0.15358318020597406,
+    "diff_points": 0.153775107943932,
+    "within_2_points": true
+   },
+   "gain O_vs_HHH": {
+    "new": 0.03999169138522407,
+    "frozen": 0.037690696978761595,
+    "diff_points": 0.23009944064624754,
+    "within_2_points": true
+   },
+   "gain O_vs_LLL": {
+    "new": 0.22647100105132312,
+    "frozen": 0.22598071388902907,
+    "diff_points": 0.04902871622940452,
+    "within_2_points": true
+   }
+  }
+ },
+ "all_agree": true,
+ "chain_rates_eval_half": {
+  "HHH": {
+   "a": [
+    [
+     0.7406,
+     0.1344,
+     0.0156,
+     0.1094,
+     0.0
+    ],
+    [
+     0.3941,
+     0.4045,
+     0.0104,
+     0.1892,
+     0.0017
+    ],
+    [
+     0.2833,
+     0.5667,
+     0.0042,
+     0.1458,
+     0.0
+    ]
+   ]
+  },
+  "LLL": {
+   "L": [
+    [
+     0.6229,
+     0.301,
+     0.0083,
+     0.0677,
+     0.0
+    ],
+    [
+     0.3889,
+     0.4242,
+     0.0076,
+     0.1254,
+     0.0539
+    ],
+    [
+     0.1976,
+     0.5719,
+     0.0165,
+     0.0745,
+     0.1395
+    ]
+   ]
+  },
+  "O": {
+   "a": [
+    [
+     0.7406,
+     0.1344,
+     0.0156,
+     0.1094,
+     0.0
+    ],
+    [
+     0.3941,
+     0.3819,
+     0.0052,
+     0.2135,
+     0.0052
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   ],
+   "O": [
+    [
+     0.7552,
+     0.1458,
+     0.0062,
+     0.0927,
+     0.0
+    ],
+    [
+     0.4281,
+     0.3664,
+     0.0017,
+     0.1969,
+     0.0068
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   ]
+  }
+ },
+ "note": "new model = q10b evaluate with the pilot's evaluation-half chains and durations, no CPU time, frame 400 kbit at 10 Mbps, GPU modes as q10b (H-H-H awake, L-L-L asleep, O on-demand when the link is down)",
+ "seconds": 16.263314485549927
+}

@@ -1,0 +1,300 @@
+pybullet build time: Jan 29 2025 23:17:20
+{
+ "agreement": {
+  "light": {
+   "items HHH": {
+    "new": 569.1341447341273,
+    "frozen": 570.3666666666667,
+    "diff": -0.0021609291085372684,
+    "within_3pct": true,
+    "abandoned_new": 0.18255208333333336,
+    "abandoned_frozen": 0.17995782612863032,
+    "abandoned_diff_points": 0.2594257204703049
+   },
+   "items LLL": {
+    "new": 543.307998021068,
+    "frozen": 547.7333333333333,
+    "diff": -0.00807936096445716,
+    "within_3pct": true,
+    "abandoned_new": 0.22708333333333328,
+    "abandoned_frozen": 0.2225218831322451,
+    "abandoned_diff_points": 0.45614502010881686
+   },
+   "items O": {
+    "new": 666.5696738234868,
+    "frozen": 666.7333333333333,
+    "diff": -0.0002454647182980052,
+    "within_3pct": true,
+    "abandoned_new": 0.17986826568249922,
+    "abandoned_frozen": 0.18071598263291555,
+    "abandoned_diff_points": -0.08477169504163273
+   },
+   "gain LLL_vs_HHH": {
+    "new": -0.0453779604545147,
+    "frozen": -0.03968207585763539,
+    "diff_points": -0.5695884596879308,
+    "within_2_points": true
+   },
+   "gain O_vs_HHH": {
+    "new": 0.17119958447560157,
+    "frozen": 0.16895564256910767,
+    "diff_points": 0.2243941906493907,
+    "within_2_points": true
+   },
+   "gain O_vs_LLL": {
+    "new": 0.2268725589378109,
+    "frozen": 0.21725900681596877,
+    "diff_points": 0.9613552121842117,
+    "within_2_points": true
+   }
+  },
+  "industrial": {
+   "items HHH": {
+    "new": 776.5142735296425,
+    "frozen": 780.0333333333333,
+    "diff": -0.004511422337110549,
+    "within_3pct": true,
+    "abandoned_new": 0.18255208333333334,
+    "abandoned_frozen": 0.17902750491159136,
+    "abandoned_diff_points": 0.3524578421741975
+   },
+   "items LLL": {
+    "new": 658.4488275879487,
+    "frozen": 660.2333333333333,
+    "diff": -0.002702841034055603,
+    "within_3pct": true,
+    "abandoned_new": 0.22708333333333328,
+    "abandoned_frozen": 0.22535101098987056,
+    "abandoned_diff_points": 0.1732322343462711
+   },
+   "items O": {
+    "new": 807.5683927128615,
+    "frozen": 809.4333333333333,
+    "diff": -0.0023040076849710767,
+    "within_3pct": true,
+    "abandoned_new": 0.1798728574324028,
+    "abandoned_frozen": 0.1788516163938861,
+    "abandoned_diff_points": 0.10212410385166959
+   },
+   "gain LLL_vs_HHH": {
+    "new": -0.15204542912653474,
+    "frozen": -0.15358318020597406,
+    "diff_points": 0.153775107943932,
+    "within_2_points": true
+   },
+   "gain O_vs_HHH": {
+    "new": 0.03999169138522407,
+    "frozen": 0.037690696978761595,
+    "diff_points": 0.23009944064624754,
+    "within_2_points": true
+   },
+   "gain O_vs_LLL": {
+    "new": 0.22647100105132312,
+    "frozen": 0.22598071388902907,
+    "diff_points": 0.04902871622940452,
+    "within_2_points": true
+   }
+  }
+ },
+ "all_agree": true
+}
+{
+ "tests": {
+  "T1-light": {
+   "estimate": 0.15598541499289298,
+   "ci95_conditional": [
+    0.11989336216931343,
+    0.19300722161612946
+   ],
+   "ci95_objects_resampled": [
+    0.07249672973019218,
+    0.24309936578924607
+   ],
+   "holm": {
+    "p_one_sided": 1e-08,
+    "level": 0.004166666666666667,
+    "bound": 0.10769005111581707,
+    "rejected": true
+   },
+   "abandon_diff": -0.07050163085862174,
+   "passes_3pct_test": true
+  },
+  "T1-industrial": {
+   "estimate": 0.14976303317535544,
+   "ci95_conditional": [
+    0.11614870277028153,
+    0.18414837316591254
+   ],
+   "ci95_objects_resampled": [
+    0.0688442135237915,
+    0.233890099617885
+   ],
+   "holm": {
+    "p_one_sided": 1e-08,
+    "level": 0.00625,
+    "bound": 0.10710923160864114,
+    "rejected": true
+   },
+   "abandon_diff": -0.06881393268963956,
+   "passes_3pct_test": true
+  },
+  "T2-light": {
+   "parts": {
+    "O vs e": {
+     "estimate": 0.12392408446939318,
+     "ci95_objects_resampled": [
+      0.09082086561338783,
+      0.15683430066286264
+     ],
+     "holm_bound": 0.08591838899033341,
+     "abandon_diff": 0.006513919997125639
+    },
+    "O vs L": {
+     "estimate": 0.15695338726542274,
+     "ci95_objects_resampled": [
+      0.07483201787929576,
+      0.23765172675024349
+     ],
+     "holm_bound": 0.061859752383877545,
+     "abandon_diff": -0.05251340726759232
+    }
+   },
+   "holm": {
+    "p_one_sided": 0.00013007310158914402,
+    "level": 0.0125,
+    "bound": 0.061859752383877545,
+    "rejected": true
+   },
+   "passes_3pct_test": true
+  }
+ }
+}
+{
+ "tests": {
+  "T1-light": {
+   "new_passes": true,
+   "pilot_sim_passes": true,
+   "new_holm_rejected": true,
+   "pilot_sim_holm_rejected": true,
+   "new_estimate": 0.143508844847543,
+   "pilot_sim_estimate": 0.15598541499289298,
+   "new_ci95_conditional": [
+    0.10941087173591618,
+    0.1785897409866094
+   ],
+   "pilot_sim_ci95_conditional": [
+    0.11989336216931343,
+    0.19300722161612946
+   ],
+   "new_ci95_objects": [
+    0.0609075192663323,
+    0.22974442607400916
+   ],
+   "pilot_sim_ci95_objects": [
+    0.07249672973019218,
+    0.24309936578924607
+   ],
+   "models_disagree": false
+  },
+  "T1-industrial": {
+   "new_passes": true,
+   "pilot_sim_passes": true,
+   "new_holm_rejected": true,
+   "pilot_sim_holm_rejected": true,
+   "new_estimate": 0.1430250769153727,
+   "pilot_sim_estimate": 0.14976303317535544,
+   "new_ci95_conditional": [
+    0.1104443743544439,
+    0.17639626379710707
+   ],
+   "pilot_sim_ci95_conditional": [
+    0.11614870277028153,
+    0.18414837316591254
+   ],
+   "new_ci95_objects": [
+    0.06257037346207442,
+    0.22671364357407667
+   ],
+   "pilot_sim_ci95_objects": [
+    0.0688442135237915,
+    0.233890099617885
+   ],
+   "models_disagree": false
+  },
+  "T2-light": {
+   "new_passes": true,
+   "pilot_sim_passes": true,
+   "new_holm_rejected": true,
+   "pilot_sim_holm_rejected": true,
+   "parts": {
+    "O vs e": {
+     "new_estimate": 0.13006852246610312,
+     "pilot_sim_estimate": 0.12392408446939318,
+     "new_ci95_objects": [
+      0.09748178283838588,
+      0.16244035619658898
+     ],
+     "pilot_sim_ci95_objects": [
+      0.09082086561338783,
+      0.15683430066286264
+     ]
+    },
+    "O vs L": {
+     "new_estimate": 0.1622141457622044,
+     "pilot_sim_estimate": 0.15695338726542274,
+     "new_ci95_objects": [
+      0.07996900682114097,
+      0.24289706731274288
+     ],
+     "pilot_sim_ci95_objects": [
+      0.07483201787929576,
+      0.23765172675024349
+     ]
+    }
+   },
+   "models_disagree": false
+  }
+ },
+ "T2_industrial_descriptive": {
+  "O vs e": {
+   "new_estimate": 0.0015312620312268876,
+   "pilot_sim_estimate": -0.003925725277745151,
+   "new_ci95_objects": [
+    -0.02447156614839276,
+    0.027488721821426643
+   ],
+   "pilot_sim_ci95_objects": [
+    -0.0300219280879597,
+    0.022118082245500142
+   ]
+  },
+  "O vs L": {
+   "new_estimate": 0.17282698263063745,
+   "pilot_sim_estimate": 0.1660921917367526,
+   "new_ci95_objects": [
+    0.09301872397436181,
+    0.2515727554004273
+   ],
+   "pilot_sim_ci95_objects": [
+    0.0863833753190594,
+    0.2447610129955548
+   ]
+  }
+ },
+ "any_disagreement": false,
+ "O_vs_e_prewake_light_new_model_only": {
+  "estimate": 0.02576324946518249,
+  "ci95_objects_resampled": [
+   -0.0036563664477349362,
+   0.05498335558242647
+  ],
+  "ci95_conditional": [
+   0.005918261249918844,
+   0.04639491597730193
+  ],
+  "abandon_diff": 0.004590461912151289,
+  "reading": "offloading's gain depends on the on-robot GPU staying awake"
+ },
+ "pilot_reproduction_all_agree": true,
+ "note": "pre-wake exists only in the new model; the frozen main analysis remains the main result"
+}

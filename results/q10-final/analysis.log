@@ -1,0 +1,110 @@
+{
+ "tests": {
+  "T1-light": {
+   "comparison": "e vs a (effect of correcting our own setup; not a new method)",
+   "estimate": 0.143508844847543,
+   "inference": "conditional on the 48 objects",
+   "ci95_conditional": [
+    0.10941087173591618,
+    0.1785897409866094
+   ],
+   "ci95_objects_resampled": [
+    0.0609075192663323,
+    0.22974442607400916
+   ],
+   "holm": {
+    "p_one_sided": 1e-08,
+    "level": 0.004166666666666667,
+    "bound": 0.09790932200066543,
+    "rejected": true
+   },
+   "abandon_diff": -0.0648148148148148,
+   "upper_bound_holm_level": 0.19169293272195467,
+   "passes_3pct_test": true
+  },
+  "T1-industrial": {
+   "comparison": "e vs a (effect of correcting our own setup; not a new method)",
+   "estimate": 0.1430250769153727,
+   "inference": "conditional on the 48 objects",
+   "ci95_conditional": [
+    0.1104443743544439,
+    0.17639626379710707
+   ],
+   "ci95_objects_resampled": [
+    0.06257037346207442,
+    0.22671364357407667
+   ],
+   "holm": {
+    "p_one_sided": 1e-08,
+    "level": 0.00625,
+    "bound": 0.1016960154428374,
+    "rejected": true
+   },
+   "abandon_diff": -0.06481481481481483,
+   "upper_bound_holm_level": 0.1857915115867734,
+   "passes_3pct_test": true
+  },
+  "T2-light": {
+   "comparison": "O vs the best on-robot arm (intersection-union over e and L), objects resampled",
+   "parts": {
+    "O vs e": {
+     "estimate": 0.13006852246610312,
+     "ci95_objects_resampled": [
+      0.09748178283838588,
+      0.16244035619658898
+     ],
+     "holm_bound": 0.09266368773036408,
+     "abandon_diff": 0.004590461912151289
+    },
+    "O vs L": {
+     "estimate": 0.1622141457622044,
+     "ci95_objects_resampled": [
+      0.07996900682114097,
+      0.24289706731274288
+     ],
+     "holm_bound": 0.06696386608745977,
+     "abandon_diff": -0.053742871421182115
+    }
+   },
+   "holm": {
+    "p_one_sided": 5.699765741557798e-05,
+    "level": 0.0125,
+    "bound": 0.06696386608745977,
+    "rejected": true
+   },
+   "passes_3pct_test": true
+  }
+ },
+ "O_vs_e_prewake_light": {
+  "estimate": 0.02576324946518249,
+  "ci95_objects_resampled": [
+   -0.0036563664477349362,
+   0.05498335558242647
+  ],
+  "ci95_conditional": [
+   0.005918261249918844,
+   0.04639491597730193
+  ],
+  "abandon_diff": 0.004590461912151289,
+  "reading": "offloading's gain depends on the on-robot GPU staying awake"
+ },
+ "T2_industrial": {
+  "O vs e": {
+   "estimate": 0.0015312620312268876,
+   "ci95_objects_resampled": [
+    -0.02447156614839276,
+    0.027488721821426643
+   ],
+   "abandon_diff": 0.004589654840860019
+  },
+  "O vs L": {
+   "estimate": 0.17282698263063745,
+   "ci95_objects_resampled": [
+    0.09301872397436181,
+    0.2515727554004273
+   ],
+   "abandon_diff": -0.05374367849247347
+  }
+ },
+ "analysis_s": 184.97134160995483
+}
