@@ -20,7 +20,35 @@
 2. **Separates causes with nearly the same symptom:** camera shift, parking error, weak grip and worn fingers, at graded severities, in pairs, and against "no fault, just harder objects". The owner's outside check puts all four at 42–52% against 75% healthy (first grasp only; not yet reproduced).
 3. **Chooses tests whose outcomes are noisy, weighing test time against picks lost.** Habering assumes perfect sensing and uses entropy only; Thierauf uses a halving rule with pass/fail checks.
 4. **Repairs the cause and verifies it,** measured as correct cause, false alarms, downtime, picks lost and success after repair, against fixed-order checks and scheduled recalibration. Habering reports plan failures and game score; Thierauf reports no numbers.
-5. **Learns, on one robot, its fault frequencies, its test reliability and its test order, using only whether picking recovers after a repair.** The true cause is never shown to the robot.
+5. **Learns, on one robot, its fault frequencies, its test reliability and its test order, using only whether picking recovers after a repair.** The true cause is never shown to the robot. (Deferred by the owner on 2026-12-25.)
+6. **Notices drift during normal picking and repairs it before picks are lost** (main goal since 2026-12-25). Of the papers above, only the degradation monitors (Ramesh 2022; Qiao & Weiss 2019) watch a gradual decline, and neither finds or repairs its cause.
+
+## Comparison with Thierauf & Scheutz 2024 (read in full, 2026-12-25)
+
+**Source read:** "Self-Debugging Robots: Fault recovery through reasoning and planning", the authors' PDF from hrilab.tufts.edu. This is the double-blind submission version: its video link is "withheld for double-blind review". The venue, Resilience Week 2024, comes from the lab page.
+
+| | Thierauf & Scheutz 2024 | This study (goal of 2026-12-25) |
+|---|---|---|
+| Task and robot | Navigation on a real Fetch (DIARC + ROS) | Bin picking by a mobile xArm 6, simulation only |
+| Faults | Discrete component states: camera obstructed or broken, LIDAR broken, a wheel gear skipping, e-stop. Injected suddenly (debris, tape) | Continuous sizes (mm, N, friction) that drift over 200–5,000 picks, plus a sudden camera bump |
+| What triggers diagnosis | A checker drops below a threshold, e.g., "no progress toward the navigation goal". The task has already failed | Signals from every normal pick, aiming to alarm before picks fail |
+| Noise | A rolling window of k readings. "It is certainly possible for an error to be intermittent or for a test to fail. For our purposes, however, we do not consider these cases" | Noisy per-pick signals; alarms tuned to a stated false-alarm rate |
+| Tests | Planned self-tests from a 34-node hand-pruned fault graph (look at own gripper fiducial; put gripper before LIDAR). Choice by halving, "we will assume here that all fault states are equally likely" | Mostly none; a special test only when two causes stay close (e.g., touch test for camera against parking) |
+| Look-alike causes | Camera broken and camera obstructed "manifest themselves in the same way"; the robot tries the repairs it has | Four causes with the same symptom (failed picks), separated by graded signals |
+| Repair | The planner negates the fault predicate using given actions (sweep the camera, ignore a sensor, counter-drift from past driving data, call for help) | Recalibrate camera-to-robot, re-dock, restore force, replace pads; confirmed on 20 picks |
+| Unseen faults | Future work: "classifying novel failures and relating them to states remains nontrivial" | A test case: answer "unknown" and call a person |
+| Evaluation | 4 demonstrations (resolvable, mitigable, two at once, not mitigable). No success rates, timings, accuracy or baseline | Picks lost per fault, false alarms and correct cause, against 3 baselines, with a pre-set go rule |
+
+**What they have that we lack:**
+- a real robot;
+- a general fault graph inside a full cognitive architecture;
+- tests planned by the task planner, not hand-listed.
+
+**What we add, if the check passes:**
+- gradual drift caught before the task fails;
+- noisy signals;
+- graded look-alike faults in picking;
+- numbers against simple alarms.
 
 ## Cautions
 

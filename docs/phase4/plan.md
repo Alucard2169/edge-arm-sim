@@ -13,6 +13,26 @@
   - **The learning part is deferred** (§8).
   - The one-day check (§5) is approved, with its pass marks fixed here before any run.
 
+- **2026-12-25, second dated change (owner), written before step (b) ran:**
+  - **Corrected setup:** camera at 0.495 m (setup e), not the 0.40 m pilot camera, for steps b and c.
+    - First check (b0), in the raw image before the bin mask: the inner bottom edges of the bin must be visible, including when an object covers part of them.
+  - **Two position signals per pick, arm-to-camera and bin-to-camera:**
+    - both shift by the same amount: camera moved;
+    - only the arm shifts: parking error;
+    - only the bin shifts: bin moved. This is a harmless case and must not trigger a repair.
+  - **Time signal:**
+    - an offset that stays the same across parking stops suggests the camera; one that changes at every stop suggests parking;
+    - **20 picks per stop [A].**
+  - **Shared repair for camera or parking:** correct the camera-to-arm position at once, without waiting to know which. Then:
+    - for a camera fault, save the correction and flag the mount;
+    - for parking, re-measure at every stop.
+  - **Accuracy is reported twice:**
+    - right repair: camera and parking count as one group. The 3-point rule of §4 applies to this one;
+    - right cause: counted separately.
+  - **New case:** camera moved and parked off at the same time.
+  - **Fallback:** if the bin edges can't be measured reliably, use the time signal alone, then the marker-touch test only if still unclear. Report how often that is needed.
+    - "Reliable" [A]: all 4 inner bottom edges found in at least 99% of healthy images, and the healthy bin-to-camera signal has SD ≤ 1.0 mm on each axis.
+
 ## 1. Goal and measures
 - **Main measure: good picks lost per fault**, from the start of the fault until recovery (repair done and confirmed).
   - Count: Σ over picks of (healthy success − actual success), plus all downtime converted to picks as (downtime s ÷ 12 s) × healthy success.
@@ -27,6 +47,7 @@
 | Signal | How measured in simulation | Added noise | Mainly moved by |
 |---|---|---|---|
 | Arm position in the camera image | At the end of the approach, the gripper's visible points in the depth image (sim depth noise, deprojected with the stored camera pose), minus the same points rendered at the pose the robot believes. Result: \|residual\| in mm | sim depth noise (1 mm white + 1 mm correlated) | camera shift, parking error |
+| Bin position in the camera image | In the perception image (raw, before the bin mask), the inner bottom edges of the 4 walls, deprojected with the stored camera pose. Bin centre minus the stored bin centre, in mm | sim depth noise | camera shift, bin moved |
 | Finger closing width | Opening after closing, minus the object width the network estimated | 0.5 mm [A] | off-centre grasps |
 | Grip force | Finger joint force after closing | 0.5 N [A] | weak grip |
 | Slip during lift | Object movement relative to the finger tips during the lift, capped at 50 mm | 1 mm [A] | weak grip, worn fingers |
