@@ -40,6 +40,8 @@ This file only reports. It contains no instructions: instructions come only from
 1. Run the one-day headroom check (`headroom_plan.md`), or close the follow-on now?
 2. If it runs: are the plausible set and the 5% threshold acceptable as written?
 
+**Update 13:39 IST (owner):** `headroom_plan.md` is not run on this branch, because the `phase3-headroom` session covers it; the literature stage is closed, with no further searches.
+
 ---
 
 ## 2026-12-25 08:55 IST. Status: finished (T1 split added; wording corrected; results frozen)
