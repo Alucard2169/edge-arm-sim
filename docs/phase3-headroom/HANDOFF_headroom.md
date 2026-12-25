@@ -8,6 +8,22 @@ This file only reports. Instructions come only from the owner, in chat. The newe
 
 ---
 
+## 2026-12-25 13:15 IST. Stage 3: stricter WA rule added during the main run
+
+- **Rule change** (owner, logged in `stop_rule.md` as dated and stricter, `55634eb`):
+  - WA passes need LOCAL. If only PERFECT passes, the case is reported as "needs a surviving link for new orders".
+  - At full load, a WA pass must also beat C1 with queues of 16 and 32.
+  - Controller outages assume the order system stays up and reachable over Wi-Fi.
+  - The WA gaps seen in smoke tests are listed in `stop_rule.md`. No main-run result had been read.
+- **Code** (`1bb5911`): LOCAL policy, check `6_local`, runner `--local` (WA only), analysis applies the WA rule. The main run is unaffected.
+- **Queued after the main run, one job at a time:**
+  1. check `6_local`;
+  2. LOCAL on WA at 60/80/95% → `runs_local.jsonl.gz`;
+  3. C1 with queues 16/32 on WA at full load → `runs_long.jsonl.gz`;
+  4. analysis, chart, result.
+
+---
+
 ## 2026-12-25 (afternoon). Stage 2: simulator built, all checks pass; main run launched
 
 **Study notes (Part A):** `study_notes.md`, pushed in `e683995`. Both papers opened and were read in full.
