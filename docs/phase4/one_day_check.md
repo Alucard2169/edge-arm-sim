@@ -38,6 +38,10 @@ with 95% bootstrap CIs.
   seen at 6 mm, but its point drop at 6 mm is already 6 points (CI includes 0), so it does not pass on its own.
 - **Grip group fails**: weak grip is seen only at 1 N (slip) but fails at 2.5 N. Worn fingers are seen at μ 1/3 but
   fail at 0.5. Without the force signal, neither grip fault is seen before picks are lost.
+  - The cause is the large spread of healthy picks: closing width SD 14.0 mm and slip SD 13.4 mm [M], against 0.5 mm
+    and 1 mm of added sensor noise [A]. Sensor noise is not the cause.
+  - Most of the spread is within the same object, not between objects (post-hoc check below).
+- Grip faults move to future work (owner's pass mark, below). Where the gate is concerned, the result stands.
 - **Owner's gate: narrow the study to the position group** (camera shift, parking error; with camera + parking and
   bin moved as hard cases). Step c runs with `--group position`. M and B2 keep their grip hypotheses and alarms,
   so they can still raise wrong grip alarms.
@@ -48,8 +52,33 @@ with 95% bootstrap CIs.
 - The position group passes for any random error up to 5 mm per pick when the slow wander is ≤ 1 mm per axis.
 - At 2 mm wander the gate is "stop": the 3 × wander floor (6 mm) is not cleared until 10 mm, where picks already fail.
   So the tolerance is wander < 2 mm per axis (1 mm passes; nothing was tested between 1 and 2 mm).
-- Halving or doubling width and slip noise changes no gate: the healthy object-to-object spread (width 14.0 mm SD,
-  slip 13.4 mm SD [C]) is far larger than the added noise (0.25–2 mm) [A].
+- The width and slip noise grid (×0.5, ×1, ×2) could not test the grip result, so it is not a robustness check. The
+  added noise (0.25–2 mm) is tiny next to the healthy spread (14.0 / 13.4 mm), so the grid gives the same gate at
+  every noise level. The position-error part of the grid is a real test: there the added noise does change the gate.
+
+**Post-hoc check: does knowing the object rescue the grip signals? FAIL** (owner, 2026-12-25; run after the gate was
+read; no effect on the gate or step c; `scripts/phase4/b_grip_object_ref.py`, `results/phase4/b_signals/grip_object_ref.json`)
+- Assumption [A]: the robot knows which object it is picking and has picked it before.
+- Limit: only 2 scenes per object, so this is a hint, not a result.
+- Pass mark, set before the run: at least one grip fault is seen before picks start failing. Otherwise grip faults go
+  to future work and are not tried again.
+
+Healthy spread split into parts [C, nested moment estimates over 41 complete objects × 2 scenes × 2 repeats, raw
+values]. A "repeat" is the same scene again with only the depth-image noise changed, so the network can choose a
+different grasp.
+
+| Signal | Total SD | Between objects | Between scenes | Repeat |
+|---|---|---|---|---|
+| Closing width | 14.2 mm | 6.8 mm (23%) | 8.2 mm (33%) | 9.3 mm (43%) |
+| Slip | 13.6 mm | 5.4 mm (16%) | 3.4 mm (6%) | 12.0 mm (78%) |
+
+- Each pick was compared with the healthy value of the same object from its other scene, never the same scene.
+- The healthy residual SD is larger than the plain spread (width 16.3 mm, slip 15.4 mm [C]): the reference adds its
+  own between-scene and repeat spread, and the object part it removes is small.
+- d′ falls slightly at every level (for example worn fingers μ 1/3: width −0.61 → −0.52, slip +0.86 → +0.75; weak grip
+  1 N: slip +0.91 → +0.79) [C].
+- The first sizes seen do not change: weak grip 1 N (fails at 2.5 N), worn fingers μ 1/3 (fails at 0.5).
+- Neither fault is seen before failing, so the result is **FAIL**. Grip faults go to future work.
 
 **Other measured findings**
 - **A moved bin is not harmless in setup e.** Bin moved 10 mm: 37/84 succeed, with 21 timeouts [M]. Camera 10 mm:
