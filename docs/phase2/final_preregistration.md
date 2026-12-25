@@ -16,6 +16,7 @@
   5. stop
 - **Not included:** the scorer arm. The offline screen was a no-go (`scorer_offline_check.md`): "a small screen did not show enough gain to justify a full test".
 - *The draft of this file was committed in `85295e4`; its §6 power table is kept below.*
+- **Dated correction, 2026-12-25 (after the freeze):** §4's shift model is a new, simpler model, not the pilot's. The differences are listed in §4. The check against the pilot's model is in `model_check.md`.
 
 ## Owner's changes on approval (2026-12-24 ~21:50 IST)
 
@@ -123,6 +124,36 @@ They are not results about GR-ConvNet, GG-CNN2 or offloading in general (`crop_w
 - **Analysis seeds:** bootstrap seed 20261224, with fixed offsets per part.
 
 ## 4. Shift model (`scripts/q10b_final_analysis.py`)
+
+> **Dated correction (2026-12-25, added after the freeze, at the owner's request).** This model is **new and simpler, written for this experiment. It is not the pilot's frozen shift model.** The draft approved in `85295e4` promised "the renewal–reward closed form of the pilot", with the light robot's GPU as "the pilot's model unchanged" (30 s idle timer). `q10b_final_analysis.py` does neither.
+>
+> Differences from the pilot's model (`sim/scene_tree.py`, `scripts/q3_pilot_shift.py`):
+> 1. **GPU (light robot):**
+>    - Pilot: one 30 s idle timer for every policy. A GR-ConvNet attempt on the robot that finds the GPU asleep waits 3.5 s for it to wake; the GPU stays awake while used within 30 s.
+>    - New: a fixed mode per policy (awake, asleep, on-demand or pre-wake) and no timer. On-demand waits 3.5 s at every GR-ConvNet attempt on the robot. It also charges a sleep-entry cost (0.5 s at awake power) [A] that the pilot did not have.
+>    - Pre-wake exists only in the new model.
+> 2. **Link:**
+>    - Pilot: a signal map along the robot's route (path loss and shadowing at each item's position). The link is up where the received power reaches the sensitivity. The upload rate comes from the map, and an upload over 1 s times out and falls back to GG-CNN2 on the robot.
+>    - New: a two-state on/off process in time (up 99.1%, mean outage 5 s). Uploads run at a fixed 10 Mbps goodput, with no timeouts and no fallback to GG-CNN2.
+> 3. **Retry data:**
+>    - Pilot: a per-scene tree whose nodes depend on what was tried before, including mixed histories measured in the pilot.
+>    - New: each arm's own retry chain, pooled over scenes. An item that mixes methods (O with link-down attempts by e) uses each arm's own attempt-k rate [A].
+> 4. **Offloaded attempts 2–3:** pilot = GR-ConvNet's on-robot node minus a pooled penalty; new = O's own measured attempts.
+> 5. **Compute:** the new model adds the CPU work timed on a quiet CPU (crop, wall check, JPEG encoding) × the robot factor. The pilot charged network latency only.
+> 6. **Calculation:**
+>    - Pilot: a Monte Carlo shift simulator (30 evaluation shift seeds; each item drawn from a scene; the shift ends when time or battery runs out). Its closed form had to match the simulator within 0.5% before the bootstrap.
+>    - New: an exact renewal–reward closed form (items = delivery rate × min(shift, battery / power)). It is checked only against a Monte Carlo of the same new model, which tests the code, not agreement with the pilot.
+> 7. **Latency:** pilot = ±20% jitter, with the 95th percentile ≤ 1 s; new = no jitter, at most 5% of attempts over 1 s.
+> 8. **Policies:** the pilot picked the best policy per family on a selection half; the new model uses fixed policies with no selection.
+> 9. **Frame:** pilot = 400 kbit at the map's rate; new = this experiment's mean JPEG-20 size at 10 Mbps.
+>
+> **Shared:**
+> - the duration model (medians by outcome type, scaled so that a success takes 12 s; dropped and lost pooled)
+> - 8 s travel
+> - the power and battery values of `sim/params.py`
+> - the network latencies
+>
+> The check of the new model against the pilot's model, and the final data run through the pilot's frozen simulator, are in `model_check.md`. Both were added after the freeze. The frozen analysis in this section remains the main result.
 
 **The model:** renewal–reward over attempt starts. The state is (attempt 1–3, link up or down); a policy gives the method (or stop) per state, plus a GPU mode.
 
