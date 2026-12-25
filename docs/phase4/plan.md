@@ -1,68 +1,109 @@
-# Stage 2 plan: a picking robot that notices failing, tests itself and repairs (PLAN ONLY, nothing built or run)
+# Stage 2 plan: notice drift during normal picking and repair it before picks are lost
 
-**Tags on every number:** [M] measured in our simulator (frozen phase-2 results), [O] owner's outside check, not yet reproduced, [P] published (source in `papers.md`), [C] calculated, [A] assumed.
+**Tags on every number:** [M] measured in our simulator, [O] owner's outside check, [P] published (`papers.md`), [C] calculated, [A] assumed.
 
-## 0. First step: reproduce the outside check
-- `scripts/phase4/outside/fault_test.py` has hard-coded `/tmp/w` paths. Replace them with arguments (repo root, object root, output path); change nothing else. Rerun all 84 scenes × 7 conditions = 588 attempts, about 0.5 h at 2.8 s per attempt [C; assumes the 8.31 h main run of `final_result.md` was a single process].
-- **Reproduced** if every rate is within ±0.09 of the outside value [C: about 1.96 × the standard error of a difference of two 84-scene rates near 0.6]. Outside values: healthy 0.750, camera 0.429, parking 0.417, force/8 0.667, force/20 0.464, fric/3 0.524, fric/5 0.321 [O].
-- **Then fix the fault model.** The outside check moves the grasp point, not the camera, so camera shift and parking error are the same fault there (`scripts/phase4/outside/README.md`). In the study, a camera shift moves the rendered camera while perception keeps its stored pose.
+## Change log
+- **2026-12-25, first version** (`253d08c`): main goal was choosing tests faster; stop rule was a 30% cut in test time against running every check.
+- **2026-12-25, dated change (owner), written before anything was run:**
+  - **New main goal:** notice drift during normal picking and repair it before picks are lost. Choosing tests faster is now secondary: it saves only about 78 s per fault (155 s − 77 s, assumed durations [C]).
+  - **New main measure:** good picks lost per fault.
+  - **New signals:** the ones every normal pick gives, with noise.
+  - **New baselines**, and a new go rule (§4) replaces the 30% test-time rule.
+  - **New cases:** three drift speeds and the hard cases.
+  - **The learning part is deferred** (§8).
+  - The one-day check (§5) is approved, with its pass marks fixed here before any run.
 
-## 1. Faults, tests and repairs
-Onset is gradual: severity ramps from 0 to its level over 200 picks, then holds [A]. Each fault has 3 severities. We also test the 6 pairs at middle severity, and "no fault, harder objects": the object mix shifts toward EGAD grasp-difficulty letters F–G.
+## 1. Goal and measures
+- **Main measure: good picks lost per fault**, from the start of the fault until recovery (repair done and confirmed).
+  - Count: Σ over picks of (healthy success − actual success), plus all downtime converted to picks as (downtime s ÷ 12 s) × healthy success.
+  - The 12 s per pick is [M] from `final_result.md`.
+  - A fault never repaired counts its losses up to the horizon: full severity plus 2,400 picks, one 8 h shift [A].
+- **Also reported:**
+  - correct cause (top-1; for a fault the robot has never seen, the correct answer is "unknown, call a person");
+  - false alarms per 2,400 healthy picks.
 
-| Fault | How simulated | Severities, and source for size | Test that reveals it | Repair |
-|---|---|---|---|---|
-| Camera shift | Move `OverheadCamera` 5, 10, 17 mm (plus a small tilt); perception uses the old pose | [A]. **We found no published measurement of camera-mount drift in mm.** 17 mm is from the outside check [O] | T1: a fiducial on the bin rim, checked in every pick image (free). T2: render the arm at 3 poses and compare with the depth image | Re-estimate the camera pose from arm views (EasyHeC-style: 0.206 cm after 5 views on a synthetic xArm [P]) |
-| Parking error | Offset the AGV park pose (x, y, yaw) by 3, 8, 17 mm | 3 and 8 mm near KMR iiwa repeatability (about 2.5 mm in practice, under 7 mm [P, snippet only]); 17 mm [A] | T3: touch the rim fiducial with the finger tip (robot-to-bin). Also: T2 changed but T1 unchanged | Re-dock, or apply the measured offset to arm targets |
-| Weak grip | `finger_force_n` 20 N → 10, 2.5, 1 N | 20 N is the code default; /8 and /20 are from the outside check [O]. **No published force-loss data found** | T4: squeeze a reference block and read the finger joint force | Restore force (service) |
-| Worn fingers | `finger_friction` 1.0 → 0.7, 0.5, 0.33 | [A]. In non-robot studies dust roughly halves dry rubber friction [P]; no gripper-pad measurement found | T5: lift a reference object and tilt or shake it until it slips; needs T4 to separate it from weak grip | Replace the pads (plus more force as a stop-gap) |
-| Harder objects (no fault) | Object mix shifted to EGAD F–G | — | T6: 5 picks of reference objects with known healthy success | None; flag it and stop |
+## 2. Signals from every normal pick (no extra motion)
 
-**Test noise:** every test runs 20 times per condition in simulation; the results become likelihood tables [M, to be measured]. **Durations** [A]: T1 0 s, T2 20 s, T3 30 s, T4 15 s, T5 30 s, T6 60 s (5 × 12 s). A successful pick takes 12 s [M]. Repairs [A]: camera 60 s, re-dock 60 s, force or pads 600 s.
+| Signal | How measured in simulation | Added noise | Mainly moved by |
+|---|---|---|---|
+| Arm position in the camera image | At the end of the approach, the gripper's visible points in the depth image (sim depth noise, deprojected with the stored camera pose), minus the same points rendered at the pose the robot believes. Result: \|residual\| in mm | sim depth noise (1 mm white + 1 mm correlated) | camera shift, parking error |
+| Finger closing width | Opening after closing, minus the object width the network estimated | 0.5 mm [A] | off-centre grasps |
+| Grip force | Finger joint force after closing | 0.5 N [A] | weak grip |
+| Slip during lift | Object movement relative to the finger tips during the lift, capped at 50 mm | 1 mm [A] | weak grip, worn fingers |
+| Pick outcome | success or failure | — | all faults |
 
-## 2. Method and comparisons
-**Detection, shared by all methods except scheduled recalibration:** a Bernoulli CUSUM on pick success, tuned to at most 1 false alarm per 8 h shift on healthy runs [A].
+- **Special tests only when the cause is unclear.** Arm position cannot tell a camera shift from a parking error: both move the arm in the image by the same amount. The world-fixed touch test T3 (30 s [A]) separates them.
+- **One repair may fix both:** re-estimating the camera-to-robot pose from arm views corrects the pick offset of either fault.
 
-**Method (M):** a belief over causes (single, pairs, none) updated from signals each pick already gives (outcome type, gripper closure width) and from the tests. Next test = the largest expected drop in cost (misrepair + picks lost) per second of test. M stops testing when acting now is expected to cost less than one more test. It then repairs and checks the next 20 picks; if picking has not recovered, it keeps diagnosing.
+## 3. Faults and cases
+- **Single faults:**
+  - camera shift (a real camera move: the rendered camera moves while perception keeps the stored pose);
+  - parking error (the arm reaches the same base-relative pose from a base displaced by ε; modelled as moving the grasp target by ε);
+  - weak grip (finger force 20 N lowered);
+  - worn fingers (finger friction 1.0 lowered).
+- **Fault sizes are assumptions and are swept**, because no published drift sizes were found (`papers.md`).
+- **Drift speed:** full severity after 200, 1,000 or 5,000 picks.
+- **Hard cases (main study):**
+  - two faults at once;
+  - a bumped camera (sudden: full severity at once);
+  - harder objects with no fault (more EGAD grasp-difficulty letters F–G);
+  - a fault the robot has never seen. Candidate: a bent finger or a depth-scale error, chosen before the run. There the right answer is "unknown, call a person".
 
-**Comparisons:**
-- **B1 guess from failure logs:** naive Bayes on outcome types; repair the most likely cause; no tests.
-- **B2 run every check in a fixed order** (T1–T6), then repair every cause flagged.
-- **B2′ fixed order that stops at the first positive** (added; see the warning below).
-- **B3 recalibrate on a schedule:** camera and re-dock every 8 h, gripper service every 40 h [A]; no detection.
-- **B4 simple probability:** next test = the largest entropy drop, every test costed equally, perfect sensing assumed. This is close to Habering 2021.
+## 4. Methods and the go rule
+- **Baselines:**
+  - **B0, no detection.**
+  - **B1, pass/fail alarm plus every check:** a CUSUM on pick outcome, then T1–T6 run in full (155 s [A]), then repair.
+  - **B2, the key rival:** one tuned CUSUM per signal, with a fixed repair per signal:
+    - arm position → re-estimate the camera-to-robot pose;
+    - grip force → restore force;
+    - slip → replace pads;
+    - width or outcome → run every check.
+- **Method M:** one detector that adds up the evidence from all signals for each fault (a per-fault CUSUM on summed log-likelihood ratios, from measured signal distributions). It names the most likely cause and runs a special test only when two causes stay close (e.g., T3 for camera against parking). It answers "unknown" when no fault model fits. Then it repairs and confirms on 20 picks.
+- **Equal false alarms:** every alarm set is tuned to 1 false alarm per 24,000 healthy picks (10 shifts) [A] on tuning seeds, and evaluated on separate seeds.
+- **Go rule (replaces the 30% test-time rule):** go only if M loses at least 30% fewer picks than the best baseline, at equal false alarms, with accuracy within 3 points of that baseline. **If the simple alarms (B2) win, they become the method, and we say so.**
 
-**Measures per 8 h shift** (2,400 picks at 12 s [C]): correct cause (for pairs, both); false alarms per shift; downtime (test plus repair time); picks lost against a healthy run with the same seed; success over 50 picks after repair against healthy.
+## 5. One-day check (approved; in this order; stop at the first failure)
+**a) Reproduce, then separate the camera model.**
+- Rerun `scripts/phase4/outside/fault_test.py` with only its paths changed (copy in `scripts/phase4/a_reproduce.py`). **Pass:** every one of the 7 rates is within ±0.09 of the committed values [C, set earlier]. Row-by-row agreement is also reported.
+- Then add the real camera move. Sanity check: at 0 mm, perception must give exactly the recorded grasps of arm e.
 
-**Stop rule (owner's):** continue only if M's downtime is at most 0.70 × B2's, with accuracy no worse: the lower 95% bound of the accuracy difference must be at least −3 points [A: margin to confirm].
+**b) Each signal against fault size, healthy noise included.**
+- **Scenes:** the 84 outside-check scenes, with 2 healthy repeats (two depth-noise seeds).
+- **Sizes [A]:**
+  - camera shift 3, 6, 10, 17 mm;
+  - parking error 3, 6, 10, 17 mm (random direction per scene);
+  - grip force 10, 5, 2.5, 1 N;
+  - friction 0.7, 0.5, 0.33, 0.2.
+- That makes 1,512 attempts, about 1.5 h [C].
+- **Seen at size s:** some signal other than outcome shifts by at least 0.5 healthy standard deviations per pick, d′ ≥ 0.5. That is roughly 80 picks to alarm at 1 false alarm per 24,000 picks [C, CUSUM approximation 2·ln(24,000)/d′²].
+- **Picks start failing at size s:** success drops by at least 5 points against the paired healthy pick (point estimate) [A].
+- **Continue only if at least two faults fail within the tested range and are seen at a smaller size.**
 
-**Warning, a decision for you:** the 30% cut against B2 is almost free. On the assumed durations with error-free tests, B2 costs 155 s of testing. Simply stopping at the first positive (B2′) averages 77 s over the five single causes, a 50% cut [C]. So passing this rule shows little. Recommendation: keep it, and also pre-register M against B2′ and B4, the comparisons that test the idea itself.
+**c) Picks lost for each method, then rule §4.**
+- This is a calculation from the tables of b; there are no closed-loop physics runs.
+- Severity ramps linearly over 200, 1,000 or 5,000 picks; the camera bump is sudden. Each pick draws signals from the nearest measured size at or below the current severity, and success is interpolated linearly [A].
+- Each method's thresholds are tuned to equal false alarms on healthy draws.
+- Downtime and repair times are as in the first version [A]: checks 155 s; camera 60 s; re-dock 60 s; force or pads 600 s. Special test T3 takes 30 s.
+- **B1's checks are assumed always correct.** This favours the baseline.
+- **Not in the one-day check:** pairs, harder objects and the unseen fault. They need the main study.
 
-## 3. One-day check: is the 30% possible at all?
-1. Reproduce the outside check (§0): about 0.5 h [C].
-2. Add the real camera-shift model and tests T1–T6 (code; about half a day [A]).
-3. Measure test noise: 6 tests × 14 conditions (healthy, harder objects, 12 single faults) × 20 repeats = 1,680 runs. At 1–5 attempt-equivalents per run: 1.3–6.6 h [C].
-4. Compute expected downtime and accuracy exactly for B2, B2′, B4 and M from these tables (minutes; no closed-loop runs).
-5. **Go** if M ≤ 0.70 × B2 at equal accuracy, and M beats B2′ and B4 by a margin you set before step 4. Otherwise stop.
+## 6. Main study and run times
+- **Outcome and signal tables:** all single faults × sizes, 6 pairs, harder objects and one unseen fault. The 84 scenes become 480, about 15–20 h of CPU over 2–3 nights [C, at about 3.5 s per attempt including fork and rendering].
+- **Episodes** resample the tables (minutes of CPU).
+- Tuning and evaluation seeds are separate; 95% intervals; Holm correction across the pre-registered comparisons.
+- One job at a time, single thread, pausing above 75 °C.
 
-## 4. Main study and run times
-- **Outcome tables:** 20 conditions (healthy, harder objects, 12 single, 6 pairs) × 480 scenes = 9,600 attempts, about 7.6 h [C]. Episodes then resample from these tables and the test tables. A ramp between severities uses the nearest measured level [A].
-- **Episodes:** 30 seeds × 20 conditions × 6 methods run in seconds to minutes of Python. Tuning and evaluation seeds are separate; 95% intervals; Holm correction across the pre-registered comparisons.
-- **Total:** about 10–15 h of CPU over 2 nights. One job at a time, single thread, with pauses above 75 °C.
+## 7. Side-by-side demo
+- Two PyBullet GUI windows on the display, started together with the same seed and the same hidden fault (camera shift ramping to 10 mm from pick 50) [A].
+- **Left, no detection:** success falls and stays down.
+- **Right, M:** the alarm fires during normal picks, it shows the arm-in-image residual and the named cause, repairs, and recovers.
+- On-screen counters: picks lost, rolling success, cause probabilities.
+- About 200 picks at about 3 s each, so about 10 min [C]. Each window is recorded with PyBullet's MP4 logger, and the two are joined with ffmpeg.
 
-## 5. Learning on the job (plan only)
-1. **What is learned, per robot:** how often each fault occurs (Dirichlet counts), how reliable each test is (Beta per test and cause), and which test to run next. **Feedback:** only whether picking recovers over 20 picks after a repair. A repair that recovers picking marks its cause as the episode's soft label; one that does not rules its cause out. The true cause is used only for scoring. Precedent: Heckerman 1995 and Chen et al. (UAI 2017), both outside robotics [P].
-2. **Method:** Bayesian updating plus Thompson sampling: sample a model from the posterior, then pick the test that is cheapest in expectation under that sample. Deep learning is considered only if, at fault 50, the gap between the learner and the oracle is still at least 10% of the no-learning downtime [A].
-3. **Main chart:** downtime per fault against faults seen (1 to 50), averaged over 200 simulated robots, each with a fault mix drawn from Dirichlet(0.5) [A], with 95% bands.
-4. **Lines:** learner; the same method with fixed probabilities (no learning); B2; an oracle that knows the true fault frequencies from the start (best possible).
-5. **Stress tests:** wrong feedback (the recovery verdict flipped 10% and 20% of the time [A]); a fault mix redrawn at fault 25 (learner with and without forgetting); equally common faults, where learning the order should help little. This is a negative control: if the learner gains much there, something is wrong.
-6. **Stop rule (owner's):** keep learning only if, at fault 20, it cuts downtime by at least 15% against no learning. Otherwise keep M without it. **Expected size** [C, from the assumed durations]: when one fault dominates (e.g., worn fingers), knowing it first cuts isolation time from 95 s to 45 s (−53%). With equal frequencies the cut is about 0. So the 15% bar depends on how skewed real fault mixes are, and **we found no published fault-frequency data for picking cells.**
-7. **Cost:** episodes resample the existing tables, so there are no extra physics runs.
+## 8. Deferred: learning on the job (owner, 2026-12-25)
+The learning part of the first version (`253d08c`, former §5) is saved for later and is unchanged there. It may return once §4 is settled.
 
-## 6. Side-by-side demo
-Two PyBullet GUI windows on the display (not under `xvfb-run`), started together with the same seed and the same hidden fault (camera shift ramping to 10 mm from pick 50) [A]. Left: no method; success falls and stays down. Right: CUSUM alarm, visible test motions (arm-in-view poses, rim touch), repair, recovery. On-screen text: picks, rolling success, belief bars, downtime clock. About 200 picks at about 3 s each, so about 10 min [C]. Each window is recorded with PyBullet's MP4 logger and the two are joined side by side with ffmpeg.
-
-## 7. Where the data comes from
+## 9. Where the data comes from
 
 | Number | Value | Type |
 |---|---|---|
@@ -73,8 +114,8 @@ Two PyBullet GUI windows on the display (not under `xvfb-run`), started together
 | Camera-shift sizes 5/10/17 mm | — | [A] (17 from [O]); no published drift data found |
 | Parking 3/8 mm | — | [P] snippet only (Hifi et al. 2025); 17 mm [A] |
 | Force /2, /8, /20; friction 0.7/0.5/0.33 | — | [A] and [O]; dust halving friction [P, non-robot] |
-| Test and repair durations, ramp length, CUSUM false-alarm target, schedule periods, Dirichlet(0.5), feedback error rates | — | [A] |
-| Test noise, downtime, accuracy, picks lost | — | to be simulated [M] |
+| Test and repair durations, ramp lengths, false-alarm target, sensor noise added to width, force and slip, fault sizes | — | [A] |
+| Signal shifts, success per size, picks lost | — | to be simulated [M] and calculated [C] (§5) |
 | EasyHeC repair accuracy 0.206 cm | — | [P] |
 
 **Public real-robot datasets with grasp failures** (checked 2026-12-25):
