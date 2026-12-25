@@ -1,0 +1,224 @@
+pybullet build time: Jan 29 2025 23:17:20
+{
+ "note": "POST HOC (owner, 2026-12-25, after the results were frozen); existing data; frozen shift model; light robot, 8 h, mean outage 5 s. The ideal rule is a reference, not a proposed method.",
+ "P1_all_scenes": {
+  "0.5": {
+   "rule": {
+    "items": 620.9228943536854,
+    "items_ci95": [
+     562.9825657840255,
+     669.6876888854372
+    ],
+    "abandoned": 0.1389448359840369,
+    "over_1s_share": 0.0,
+    "ends_by_time": false,
+    "vs e pre-wake": -0.092845540471996,
+    "vs e pre-wake ci95": [
+     -0.10635306937533494,
+     -0.07997269859995912
+    ],
+    "abandoned diff vs e pre-wake (points)": 0.23707619099628818,
+    "vs e awake": -0.0006010643666131132,
+    "vs e awake ci95": [
+     -0.015784863464497857,
+     0.013749774157777925
+    ],
+    "abandoned diff vs e awake (points)": 0.23707619099628818
+   },
+   "O on-demand": {
+    "items": 636.0457409578485,
+    "items_ci95": [
+     574.9934093519198,
+     687.4868040887478
+    ],
+    "abandoned": 0.13894872976501613,
+    "over_1s_share": 0.4994324996863076,
+    "ends_by_time": false,
+    "vs e pre-wake": -0.07075139985892642,
+    "vs e pre-wake ci95": [
+     -0.08555434257722451,
+     -0.05695195001438127
+    ],
+    "abandoned diff vs e pre-wake (points)": 0.23746556909421124,
+    "vs e awake": 0.02373973050080669,
+    "vs e awake ci95": [
+     0.007053343664153944,
+     0.039149098431362474
+    ],
+    "abandoned diff vs e awake (points)": 0.23746556909421124
+   },
+   "ideal rule": {
+    "items": 693.7124059864892,
+    "items_ci95": [
+     628.7405441745939,
+     748.3968404823977
+    ],
+    "abandoned": 0.1389448359840369,
+    "over_1s_share": 0.0,
+    "ends_by_time": false,
+    "vs e pre-wake": 0.013498307830288159,
+    "vs e pre-wake ci95": [
+     -0.0017766133384922195,
+     0.02797522282774983
+    ],
+    "abandoned diff vs e pre-wake (points)": 0.23707619099628818,
+    "vs e awake": 0.11655641382046333,
+    "vs e awake ci95": [
+     0.09958939513234755,
+     0.13262685922643178
+    ],
+    "abandoned diff vs e awake (points)": 0.23707619099628818
+   },
+   "e awake": {
+    "items": 621.296333440824,
+    "items_ci95": [
+     566.0875544547246,
+     668.664492961772
+    ],
+    "abandoned": 0.13657407407407401,
+    "over_1s_share": 0.0,
+    "ends_by_time": false,
+    "vs e pre-wake": -0.0922999543189641,
+    "vs e pre-wake ci95": [
+     -0.09297922167284509,
+     -0.09144425892113604
+    ],
+    "abandoned diff vs e pre-wake (points)": 0.0
+   },
+   "e pre-wake": {
+    "items": 684.4731763505346,
+    "items_ci95": [
+     623.0503460024837,
+     737.1661633980327
+    ],
+    "abandoned": 0.13657407407407401,
+    "over_1s_share": 0.0,
+    "ends_by_time": false,
+    "vs e awake": 0.1016855234921934,
+    "vs e awake ci95": [
+     0.10064793472390672,
+     0.10251057516498474
+    ],
+    "abandoned diff vs e awake (points)": 0.0
+   }
+  },
+  "0.75": {
+   "rule": {
+    "items": 620.8162997215956,
+    "items_ci95": [
+     561.9381186988171,
+     670.833942624513
+    ],
+    "abandoned": 0.14008495529119724,
+    "over_1s_share": 0.0,
+    "ends_by_time": false,
+    "vs e pre-wake": -0.09300127284511561,
+    "vs e pre-wake ci95": [
+     -0.11331255484469191,
+     -0.07365388309581948
+    ],
+    "abandoned diff vs e pre-wake (points)": 0.3510881217123202,
+    "vs e awake": -0.0007726324676180507,
+    "vs e awake ci95": [
+     -0.02342051513913414,
+     0.020659919416028807
+    ],
+    "abandoned diff vs e awake (points)": 0.3510881217123202
+   },
+   "O on-demand": {
+    "items": 668.1736651212652,
+    "items_ci95": [
+     603.7503307870742,
+     722.7910495832671
+    ],
+    "abandoned": 0.14009442586431753,
+    "over_1s_share": 0.24846750294915904,
+    "ends_by_time": false,
+    "vs e pre-wake": -0.02381322131011021,
+    "vs e pre-wake ci95": [
+     -0.04617573114801373,
+     -0.0026269750460667703
+    ],
+    "abandoned diff vs e pre-wake (points)": 0.35203517902434867,
+    "vs e awake": 0.07545084230712917,
+    "vs e awake ci95": [
+     0.050568675302588566,
+     0.09893320331763739
+    ],
+    "abandoned diff vs e awake (points)": 0.35203517902434867
+   },
+   "ideal rule": {
+    "items": 698.5107652720486,
+    "items_ci95": [
+     632.1229047239868,
+     754.8932051616996
+    ],
+    "abandoned": 0.14008495529119724,
+    "over_1s_share": 0.0,
+    "ends_by_time": false,
+    "vs e pre-wake": 0.02050860341432159,
+    "vs e pre-wake ci95": [
+     -0.0023761523849885496,
+     0.042304646345407516
+    ],
+    "abandoned diff vs e pre-wake (points)": 0.3510881217123202,
+    "vs e awake": 0.12427955498079402,
+    "vs e awake ci95": [
+     0.09870630722175022,
+     0.1485181492254474
+    ],
+    "abandoned diff vs e awake (points)": 0.3510881217123202
+   },
+   "e awake": {
+    "items": 621.296333440824,
+    "items_ci95": [
+     566.0875544547246,
+     668.664492961772
+    ],
+    "abandoned": 0.13657407407407404,
+    "over_1s_share": 0.0,
+    "ends_by_time": false,
+    "vs e pre-wake": -0.0922999543189641,
+    "vs e pre-wake ci95": [
+     -0.0929792216728453,
+     -0.09144425892113604
+    ],
+    "abandoned diff vs e pre-wake (points)": 0.0
+   },
+   "e pre-wake": {
+    "items": 684.4731763505346,
+    "items_ci95": [
+     623.0503460024838,
+     737.1661633980325
+    ],
+    "abandoned": 0.13657407407407404,
+    "over_1s_share": 0.0,
+    "ends_by_time": false,
+    "vs e awake": 0.1016855234921934,
+    "vs e awake ci95": [
+     0.10064793472390672,
+     0.10251057516498496
+    ],
+    "abandoned diff vs e awake (points)": 0.0
+   }
+  },
+  "0.95": {
+   "rule": {
+    "items": 620.7693043494842,
+    "items_ci95": [
+     560.7678763021372,
+     672.0181244127248
+    ],
+    "abandoned": 0.14098127113143155,
+    "over_1s_share": 0.0,
+    "ends_by_time": false,
+    "vs e pre-wake": -0.09306993203255398,
+    "vs e pre-wake ci95": [
+     -0.11893757929904432,
+     -0.06844756248760897
+    ],
+    "abandoned diff vs e pre-wake (points)": 0.4407197057357565,
+    "vs e awake": -0.0008482733004735454,
+    "vs e awake ci95": [
+     -0.02949670046125475,
+     0.026257601490455

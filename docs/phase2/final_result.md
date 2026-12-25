@@ -44,6 +44,22 @@
 - O vs e: +0.2% (−2.4% to +2.7%).
 - O vs L: +17.3% (+9.3% to +25.2%).
 
+**The rule-based offloading policy** (pre-registered secondary analysis, §5). As the owner asked on 2026-12-25, it is stated here as a main finding; no number has changed.
+- **θ was undefined on both robots, so the rule never switched plans.** It always offloaded when the link was up and ran e with the GPU awake when it was down.
+- **Light robot, 8 h:** about 8% fewer items than the best fixed policy (on-robot e then L with pre-wake). Every reported interval is below 0:
+
+  | Availability | Rule vs best fixed | Abandoned: rule / best fixed |
+  |---|---|---|
+  | 0.5 | −8.7% (−12.2, −5.7) | 13.3% / 15.3% |
+  | 0.75 | −8.1% (−12.2, −4.5) | 12.9% / 15.3% |
+  | 0.95 | −7.6% (−12.4, −3.4) | 12.6% / 15.3% |
+
+  The best fixed policy abandons more items than the rule on the evaluation half.
+- **Industrial robot, 8 h: no clear difference.** +0.6%, +1.2% and +1.8% at the same availabilities; every interval includes 0. Abandoned: 12.6–13.3% against 15.3%.
+- **The reason:** it kept the GPU awake while offloading.
+  - Post hoc (§10): the rule equals e awake (−0.1%).
+  - Against e with pre-wake it delivers −9.3%.
+
 **Shift-model check (added after the freeze; §8):**
 - The new shift model reproduces the frozen pilot results: items within 0.8%, gains within 1.0 point.
 - The final data run through the pilot's frozen simulator give the same pass/fail on all three tests, with gains within 1.2 points.
@@ -164,7 +180,9 @@ The CPU work is a few milliseconds per attempt (§7), so the factor hardly matte
 ## 5. The rule-based offloading policy with the new rates (secondary, exploratory)
 
 **θ is undefined on both robots.**
-- The L branch never stays within the abandonment cap minus the margin. L's abandonment is 19.5%, against the cap of e-e-e's 13.7% + 1 point.
+- The battery-limited branch (O when the link is up, L when it is down) never stays within the cap minus the margin on the selection half.
+  - The cap is e-e-e + 1 point, and the margin is at least 1 point. So the branch had to abandon no more than e-e-e's 13.2%.
+  - It abandons 15.8–17.5% across availabilities, and O alone abandons 15.7% there. These selection-half values were computed afterwards, as a post hoc explanation.
 - So the rule always uses its time-limited table: O when the link is up, e with the GPU awake when it is down.
 
 **Light robot** (8 h; outages of 5 s and 120 s give the same picture):
@@ -180,6 +198,12 @@ The CPU work is a few milliseconds per attempt (§7), so the factor hardly matte
 
 **Industrial robot** (8 h): the rule is −0.1% to +1.8% against the best fixed policy (on-robot e-L).
 - Intervals: +0.6% (−3.0, +3.6) at availability 0.5, +1.2% (−3.0, +4.9) at 0.75, and +1.8% (−3.1, +6.1) at 0.95.
+
+**Abandonment beside each comparison** (evaluation half, 8 h):
+- The rule abandons 13.7% / 13.3% / 12.9% / 12.6% at availability 0.25 / 0.5 / 0.75 / 0.95, on both robots.
+- The best fixed policy (e then L, two attempts) abandons 15.3%.
+- e-e-e abandons 14.1%.
+- **So the best fixed policy abandons more items than the rule.** It was chosen on the selection half under the cap (e-e-e + 1 point).
 
 **Reading:**
 - With these rates, the rule beats no fixed policy by a margin its interval supports.
@@ -262,3 +286,55 @@ Full detail is in `model_check.md`. It was requested by the owner at about 08:08
   - mixed items using each method's own rates
   - CPU factors × 1 and × 5
 - **The shift model is new and simpler than the pilot's.** The differences are listed in the pre-registration's dated note, and the check is in §8.
+
+## 10. Post hoc tables (writing stage, owner's request of 2026-12-25; labelled post hoc)
+
+**POST HOC.** These were computed after the results were frozen, with the frozen shift model, from the final experiment's data only.
+- Script: `scripts/q10d_posthoc_tables.py`. Output: `results/q10-posthoc/posthoc_tables.json`.
+- Nothing here is a test or a proposed method.
+
+**P1. Light robot, 8 h shift, mean outage 5 s.**
+- All 2,160 scenes; 95% intervals with objects resampled, B = 10,000.
+- Abandonment is beside every row; it differs from e with pre-wake by +0.2 to +0.5 points.
+
+| Availability | Policy | Items per shift (95%) | Abandoned | vs e with pre-wake | vs e awake | Attempts over 1 s |
+|---|---|---|---|---|---|---|
+| 50% | the rule (GPU awake) | 621 (563–670) | 13.9% | −9.3% (−10.6, −8.0) | −0.1% (−1.6, +1.4) | 0 |
+| | offloading, on-demand wake | 636 (575–688) | 13.9% | −7.1% (−8.6, −5.7) | +2.4% (+0.7, +3.9) | **49.9%: breaks the 5% limit** |
+| | ideal rule (reference only) | 694 (629–748) | 13.9% | +1.3% (−0.2, +2.8) | +11.7% (+10.0, +13.3) | 0 |
+| 75% | the rule | 621 (562–671) | 14.0% | −9.3% (−11.3, −7.4) | −0.1% (−2.3, +2.1) | 0 |
+| | offloading, on-demand wake | 668 (604–723) | 14.0% | −2.4% (−4.6, −0.3) | +7.5% (+5.1, +9.9) | **24.9%: breaks the limit** |
+| | ideal rule | 699 (632–755) | 14.0% | +2.1% (−0.2, +4.2) | +12.4% (+9.9, +14.9) | 0 |
+| 95% | the rule | 621 (561–672) | 14.1% | −9.3% (−11.9, −6.8) | −0.1% (−2.9, +2.6) | 0 |
+| | offloading, on-demand wake | 696 (629–754) | 14.1% | +1.7% (−1.2, +4.5) | +12.0% (+8.8, +15.1) | 4.9% |
+| | ideal rule | 702 (635–760) | 14.1% | +2.6% (−0.3, +5.4) | +13.1% (+9.8, +16.1) | 0 |
+| 99.1% | the rule | 621 (561–672) | 14.1% | −9.3% (−12.0, −6.7) | −0.1% (−3.1, +2.7) | 0 |
+| | offloading, on-demand wake (= the main O) | 702 (634–761) | 14.1% | +2.6% (−0.5, +5.5) | +13.0% (+9.6, +16.2) | 0.9% |
+| | ideal rule | 703 (635–762) | 14.1% | +2.7% (−0.3, +5.6) | +13.2% (+9.8, +16.4) | 0 |
+| any | e awake | 621 (566–669) | 13.7% | −9.2% | — | 0 |
+| any | e with pre-wake | 685 (623–737) | 13.7% | — | +10.2% (+10.1, +10.3) | 0 |
+
+- **The rule equals e awake** at every availability (−0.1%). Offloading changes nothing while the GPU stays awake, because O and e succeed about equally often. That is the reason for its −9% against e with pre-wake.
+- **The ideal rule** offloads when the link is up and uses e with perfect pre-wake only when it is down. It gains +1.3%, +2.1% and +2.6% over e with pre-wake at 50%, 75% and 95%, and every interval includes 0. These agree with the outside check.
+  - It is a post hoc reference, not a proposed method.
+  - It assumes the robot knows 3.5 s ahead that it will perceive on the robot.
+- **Offloading with on-demand wake breaks the latency limit** at 50% and 75% availability: each link-down attempt waits 3.5 s for the GPU.
+- **On the evaluation half only** (odd placement seeds, the half the rule comparison used), O does better than on all scenes:
+  - the ideal rule vs e with pre-wake: +2.7% (+0.6, +4.8), +4.1% (+1.0, +7.3), +5.3% (+1.2, +9.3) and +5.5% (+1.3, +9.7)
+  - the rule vs e with pre-wake: −8.1%, −7.5%, −7.0% and −6.9%. These are the frozen rule comparison's values.
+  - **The all-scene panel is the primary post hoc estimate:** twice the data, as in the main analysis. The difference between the halves shows how uncertain this small margin is.
+
+**P2. e with pre-wake against e awake (light robot).**
+- **Main GPU figures:** **+10.2%**; 95% interval +10.1% to +10.3% (objects resampled, B = 50,000). The interval is narrow because both use e's same rates; only the power differs.
+- Items: 685 against 621. Abandonment is equal (13.7%). No attempt is over 1 s.
+- GPU grid (B = 2,000):
+
+  | Awake \ asleep | 0.5 W | 1.1 W | 3 W |
+  |---|---|---|---|
+  | 4 W | +6.2% | +5.1% | +1.7% |
+  | 7 W | +11.3% | **+10.2%** | +6.7% |
+  | 10 W | +16.3% | +15.1% | +11.5% |
+
+  Every interval is within ±0.2 points.
+- **Sleep entry** 0 / 0.5 / 2 s: +10.5% / +10.2% / +9.1%.
+- **This is a shift-model result.** No pre-wake was run in physics. It assumes the robot predicts each perception 3.5 s ahead and wakes the GPU during the motion before it. The 7 W, 1.1 W and 3.5 s figures come from forum posts.

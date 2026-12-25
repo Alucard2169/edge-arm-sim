@@ -1,6 +1,13 @@
 # Phase 2: status
 
-Updated 2026-12-25 ~08:30 IST. **FINISHED. The final experiment is done, and all results are frozen. No new direction is proposed.** The latest report is `HANDOFF.md`, newest entry first.
+Updated 2026-12-25 ~09:05 IST: **writing stage.** Results are frozen; no new trials, rules or directions. The owner's writing requests are done:
+- `thesis_outline.md`: rewritten around contributions a–d, **proposed** until the guide approves it.
+- `guide_summary.md`: one page for the guide.
+- `thesis_numbers.md`: every number, with its source and type.
+- Post hoc tables (labelled): `results/q10-posthoc/`.
+- The rule result is stated in `final_result.md`'s summary.
+
+Earlier the same day, ~08:30 IST: **FINISHED. The final experiment is done, and all results are frozen. No new direction is proposed.** The latest report is `HANDOFF.md`, newest entry first.
 
 **Final experiment** (`final_result.md`; frozen code `c2c621f`; 2,160 scenes × 4 arms, 0 error items):
 - **T1, e vs a** (the effect of correcting our own setup, not a new method; conditional on the 48 objects):
