@@ -54,6 +54,16 @@
   - **Step c:** run at the main setting without force, with the perfect-signal version beside it as a best case (no added position error, force included). The rival B2 gets the same signals and noise. The wander is AR(1) with a 500-pick correlation time [A].
   - **Limitation:** a real gripper can weaken (worn parts, low air pressure) while still reporting normal force.
 
+- **2026-12-25, fifth dated change (owner): step c only, written before step c ran (no step-c result seen).**
+  - **Split.** The 42 objects are split into halves of 21 with a fixed seed; both scenes of an object stay together.
+    - Built from one half: M's fingerprints, the noise estimates and position references, and the alarm thresholds of all methods. Scored on the other half, then the halves are swapped and the two averaged.
+    - 20 random splits (seeds 1000–1019).
+  - **The simple rivals get the same advantage** from the tuning half's fault data. B1's failure-rate shift is set from the faults' success drops. B2's CUSUM reference per signal is set to half the largest fault shift in its direction.
+  - **False alarms:** all methods are tuned to the same rate on the tuning half. The actual rate is reported on the scoring half. If the rates differ by more than 20%, all thresholds are re-tuned on the scoring half's healthy picks only, and this is recorded.
+  - **Go rule:** over the splits, M loses at least 30% fewer picks than the best rival on average, and fewer in at least 18 of 20 splits, with right-repair accuracy within 3 points. The best rival is chosen on the tuning half.
+  - **Same-data scores** (tune and score on all 84 scenes) are reported beside it, to show the head start.
+  - **Step b's gate uses all 84 scenes,** because it fits no method.
+
 ## 1. Goal and measures
 - **Main measure: good picks lost per fault**, from the start of the fault until recovery (repair done and confirmed).
   - Count: Σ over picks of (healthy success − actual success), plus all downtime converted to picks as (downtime s ÷ 12 s) × healthy success.
