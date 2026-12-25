@@ -1,0 +1,104 @@
+{
+ "note": "Checks before any result; no policy comparison is reported here.",
+ "started": "Fri Dec 25 09:55:10 2026",
+ "0_inputs": {
+  "pass": true,
+  "counts_file": [
+   [
+    1737,
+    192,
+    26,
+    204,
+    1
+   ],
+   [
+    115,
+    65,
+    5,
+    34,
+    0
+   ],
+   [
+    13,
+    44,
+    1,
+    10,
+    2
+   ]
+  ],
+  "durations_file": [
+   12.0,
+   9.12857142857143,
+   13.55892857142858,
+   13.55892857142858,
+   30.10714285714286
+  ],
+  "item_success_chain": 0.8634259259259259,
+  "mean_pick_time_per_item_s": 13.43264880952381,
+  "seconds": 0.1
+ },
+ "3_one_robot": {
+  "pass": true,
+  "hand": {
+   "mean_x_distance_m": 13.125,
+   "numeric_check_m": 13.12501718745703,
+   "mean_y_m": 11.0,
+   "travel_leg_s": 48.25,
+   "mean_time_per_order_s": 152.08162202380953,
+   "throughput_orders_per_h": 23.671499238983607,
+   "items_per_order": 2.158564814814815,
+   "items_per_shift": 408.77172296948544,
+   "conditional_on_drawn_sizes": {
+    "mean_items_drawn_per_delivered_order": 2.503356966732261,
+    "items_per_order": 2.16146330692392,
+    "mean_time_per_order_s": 152.15357071284734
+   }
+  },
+  "sim": {
+   "mean_time_per_order_s": 152.08495737800644,
+   "se_s": 0.0714583235900799,
+   "throughput_orders_per_h": 23.670980102602897,
+   "items_per_order": 2.160877499185588,
+   "items_per_shift": 407.9445,
+   "orders": 377573
+  },
+  "relative_difference": {
+   "mean_time_per_order_s": 2.1931342870429305e-05,
+   "throughput_orders_per_h": -2.1930861897168086e-05,
+   "items_per_order": 0.001071399086513658,
+   "conditional_items_per_order": -0.0002710236794005727,
+   "conditional_time_per_order": -0.0004509479108472103,
+   "items_per_shift": -0.002023679533105005
+  },
+  "limits": "1% for time, throughput and items per order; 2% for items per shift (end effects); 0.5% for the conditional values",
+  "history": "First run (200 seeds) failed: items per order +1.15% (limit 1%). Cause: those seeds drew larger orders (2.515 items per order over all 400 orders, vs 2.5); the pick draws match the chain exactly (2,000,000 items: success 0.8636 vs 0.8634). Re-run with 2,000 seeds and the conditional values added; limits unchanged. First run kept in checks_first_run_one_robot_failed.json.",
+  "seconds": 16.9
+ },
+ "2_identity_no_failure": {
+  "pass": true,
+  "cases": 63,
+  "policies": 28,
+  "failures": [],
+  "seconds": 103.1
+ },
+ "4_pruning_identities": {
+  "pass": true,
+  "comparisons": 2928,
+  "failures": [],
+  "seconds": 245.5
+ },
+ "5_determinism": {
+  "pass": true,
+  "seconds": 0.0
+ },
+ "1_no_lost_or_duplicated_orders": {
+  "pass": true,
+  "scenarios": 3000,
+  "runs": 12000,
+  "failures": [],
+  "n_failures": 0,
+  "seconds": 271.2
+ },
+ "all_pass": true,
+ "rerun_3_one_robot": "Fri Dec 25 13:02:12 2026"
+}

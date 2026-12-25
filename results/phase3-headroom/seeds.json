@@ -1,0 +1,158 @@
+{
+ "master_seed": 20261225,
+ "seed_sets": {
+  "calib": {
+   "id": 0,
+   "seeds": [
+    100,
+    101,
+    102,
+    103,
+    104,
+    105,
+    106,
+    107,
+    108,
+    109
+   ]
+  },
+  "tune": {
+   "id": 1,
+   "seeds": [
+    1000,
+    1001,
+    1002,
+    1003,
+    1004,
+    1005,
+    1006,
+    1007,
+    1008,
+    1009
+   ]
+  },
+  "test": {
+   "id": 2,
+   "seeds": [
+    2000,
+    2001,
+    2002,
+    2003,
+    2004,
+    2005,
+    2006,
+    2007,
+    2008,
+    2009,
+    2010,
+    2011,
+    2012,
+    2013,
+    2014,
+    2015,
+    2016,
+    2017,
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024,
+    2025,
+    2026,
+    2027,
+    2028,
+    2029
+   ]
+  }
+ },
+ "streams": {
+  "B": 0,
+  "K": 1,
+  "WP": 2,
+  "WA": 3,
+  "S": 4
+ },
+ "how": {
+  "orders": "SeedSequence([seed, fleet index, load index, 0]); spike orders [seed, fleet index, load index, 1, multiplier]; full load uses load index 3",
+  "outage starts": "SeedSequence([master, set id, stream id, L, share x 10000, k]): per slot a permutation of the set's seeds and a uniform offset (stratified)",
+  "breakdown robot": "SeedSequence([seed, 7, n, L, share x 10000, k])",
+  "Wi-Fi zone": "SeedSequence([seed, 8, L, share x 10000, k])",
+  "checks": "stress scenarios 90000+i (rng 7); one-robot check 50000-51999"
+ },
+ "combos": [
+  [
+   10.0,
+   0.001,
+   3,
+   false
+  ],
+  [
+   10.0,
+   0.01,
+   29,
+   false
+  ],
+  [
+   10.0,
+   0.05,
+   144,
+   false
+  ],
+  [
+   10.0,
+   0.1,
+   288,
+   false
+  ],
+  [
+   60.0,
+   0.01,
+   5,
+   false
+  ],
+  [
+   60.0,
+   0.05,
+   24,
+   false
+  ],
+  [
+   60.0,
+   0.1,
+   48,
+   false
+  ],
+  [
+   300.0,
+   0.05,
+   5,
+   false
+  ],
+  [
+   300.0,
+   0.1,
+   10,
+   false
+  ],
+  [
+   900.0,
+   0.05,
+   2,
+   false
+  ],
+  [
+   900.0,
+   0.1,
+   3,
+   false
+  ],
+  [
+   3600.0,
+   0.125,
+   1,
+   true
+  ]
+ ]
+}

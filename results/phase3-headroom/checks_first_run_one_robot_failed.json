@@ -1,0 +1,95 @@
+{
+ "note": "Checks before any result; no policy comparison is reported here.",
+ "started": "Fri Dec 25 09:55:10 2026",
+ "0_inputs": {
+  "pass": true,
+  "counts_file": [
+   [
+    1737,
+    192,
+    26,
+    204,
+    1
+   ],
+   [
+    115,
+    65,
+    5,
+    34,
+    0
+   ],
+   [
+    13,
+    44,
+    1,
+    10,
+    2
+   ]
+  ],
+  "durations_file": [
+   12.0,
+   9.12857142857143,
+   13.55892857142858,
+   13.55892857142858,
+   30.10714285714286
+  ],
+  "item_success_chain": 0.8634259259259259,
+  "mean_pick_time_per_item_s": 13.43264880952381,
+  "seconds": 0.1
+ },
+ "3_one_robot": {
+  "pass": false,
+  "hand": {
+   "mean_x_distance_m": 13.125,
+   "numeric_check_m": 13.12501718745703,
+   "mean_y_m": 11.0,
+   "travel_leg_s": 48.25,
+   "mean_time_per_order_s": 152.08162202380953,
+   "throughput_orders_per_h": 23.671499238983607,
+   "items_per_order": 2.158564814814815,
+   "items_per_shift": 408.77172296948544
+  },
+  "sim": {
+   "mean_time_per_order_s": 152.53358071063687,
+   "se_s": 0.22686686020765678,
+   "throughput_orders_per_h": 23.60136032490684,
+   "items_per_order": 2.1834143490849205,
+   "items_per_shift": 410.995,
+   "orders": 37647
+  },
+  "relative_difference": {
+   "mean_time_per_order_s": 0.002971816586468057,
+   "throughput_orders_per_h": -0.002963011061051013,
+   "items_per_order": 0.011512063061325017,
+   "items_per_shift": 0.005438920809795134
+  },
+  "limits": "1% for time, throughput and items per order; 2% for items per shift (end effects)",
+  "seconds": 0.3
+ },
+ "2_identity_no_failure": {
+  "pass": true,
+  "cases": 63,
+  "policies": 28,
+  "failures": [],
+  "seconds": 103.1
+ },
+ "4_pruning_identities": {
+  "pass": true,
+  "comparisons": 2928,
+  "failures": [],
+  "seconds": 245.5
+ },
+ "5_determinism": {
+  "pass": true,
+  "seconds": 0.0
+ },
+ "1_no_lost_or_duplicated_orders": {
+  "pass": true,
+  "scenarios": 3000,
+  "runs": 12000,
+  "failures": [],
+  "n_failures": 0,
+  "seconds": 271.2
+ },
+ "all_pass": false
+}

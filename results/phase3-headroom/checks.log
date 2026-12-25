@@ -1,0 +1,7 @@
+0_inputs PASS 0.1 s
+3_one_robot FAIL 0.3 s
+2_identity_no_failure PASS 103.1 s
+4_pruning_identities PASS 245.5 s
+5_determinism PASS 0.0 s
+1_no_lost_or_duplicated_orders PASS 271.2 s
+SOME CHECK FAILED 620 s
