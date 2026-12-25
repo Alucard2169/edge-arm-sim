@@ -50,6 +50,7 @@ Ranked by how much of the idea each covers: notice the decline → choose tests 
 | "Audit Before You Commit", arXiv 2609.30608 (2026) | Probe-then-commit belief updates for object properties, not robot faults | Snippet |
 | AHA (VLM failure detection), arXiv 2410.00371 | 7-mode failure taxonomy (e.g., slip, no grasp); data generated in simulation | Snippet; venue not checked |
 | Supermarket-6DoF, arXiv 2502.16311 | 1,500 real grasps, binary labels (dataset) | Snippet |
+| FactoryNet (arXiv 2605.09081) and FactoryBench (arXiv 2605.07675), Petersen et al. / Merzouki et al., Forgis and ETH Zurich (2026; authors state workshop acceptance at ICML 2026 and NeurIPS 2026, not verified) | Real UR3 and KUKA KR10 time series (pick-and-place, screwing, peg-in-hole) with 27 injected fault types labelled per episode; no images; no camera, calibration-drift, grip-force or pad-wear faults (search log rows 65–66) | Abstract and HTML (part) |
 
 ## D. Learning on the job (rows 53–61 of the search log)
 

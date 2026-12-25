@@ -6,6 +6,67 @@ Note: the name "phase 4" is reused here. The archived VLA phase 4 (`archive/phas
 
 ---
 
+## 2026-12-25, evening. Status: STOPPED. Step c stopped for futility; NO-GO for the combined method; simple alarms kept
+
+**Branch:** `phase4-selfdiagnosis` (worktree `../edge-arm-sim-diagnosis`). Thesis files, frozen results and existing scripts are unchanged. Details: `one_day_check.md` (all results), `solved.md` (one page), `dataset_plan.md` (plan only).
+
+**Done**
+- **Step a: PASS.** The outside check reproduced exactly: 588/588 outcome cells identical [M].
+- **Step b0: bin edges reliable.** All 4 walls were found in 168/168 images, also with the object against a wall [M].
+- **Step b:** 1,680 rows, 0 errors [M]. **Gate at MAIN without force: narrow to position.**
+  - The camera is seen at 6 mm and picks fail at 10 mm. Parking is seen at 6 mm and picks fail at 6 mm [C].
+  - Weak grip and worn fingers are not seen before picks fail.
+  - Position-error tolerance: slow wander below 2 mm per axis [C].
+  - A moved bin is not harmless: 37/84 succeed [M].
+- **Grip check (post hoc, owner): FAIL.** The healthy width and slip spread (14 / 13 mm) is mostly within the same
+  object, not between objects. A same-object reference did not help, so grip faults go to future work.
+- **Step c: stopped for futility by the owner; not a completed pre-registered test.**
+  - On the same data (tuned and scored on the same 84 scenes), picks lost per fault were: M 49.0, simple alarms
+    (B2) 16.2, pass/fail alarm (B1) 22.0, no detection (B0) 604 [C].
+  - B0's 604 assumes nobody notices for a full shift (2,400 picks at 12 s [A]).
+  - Without camera + parking, M lost 11.4 against B2's 12.2: 7% fewer, not 30% [C, post hoc].
+  - **Verdict: NO-GO for M. The simple alarms (B2) are kept as the method.**
+- **Splits 0–3 on new objects** (partial; mean of 8 folds) [C]:
+  - With thresholds re-tuned on the new objects' healthy picks: B2 16.1, M 64.1, B1 32.3.
+  - With healthy references also re-tuned (a change made after results were seen; **not used**): B2 14.6, M 53.5.
+  - The B1 figure under that change is 5.6, pulled down by negative picks lost on harmless faults.
+- **Without re-tuning on the new objects, false alarms ran 0.6–316 per 24,000 picks for B2** (target 1) [C].
+  - The two object halves differ in healthy failure rate (0.19–0.30) and in width and slip spread.
+  - Which alarm fired was not recorded; only per-method totals were stored.
+  - So "camera and parking work in simulation" holds only **if the robot first records normal picks of the objects
+    it will handle** (`solved.md`).
+- **Dataset plan** (`dataset_plan.md`): 1,848 real picks over 22 conditions, about 42 robot hours [C from A].
+  - Re-check of datasets: ARMBench, RoboFail and FAILURE do not label the hidden cause.
+  - **FactoryNet / FactoryBench (arXiv preprints) do label injected faults** on real UR3 and KUKA arms. They have
+    time series only, and none of our faults. So the earlier claim in `plan.md` §9 was too broad; it is corrected.
+
+**What was seen when (step c)**
+- A bug was fixed before any step-c run (`1d51e0c`).
+- Seen first: the same-data result. Then a post-hoc diagnosis (no bug).
+  - Camera + parking was partly a design artefact: measured at one size only, so its signals stay healthy until the
+    drift ends.
+  - M has no "every check" fallback for unexplained failures.
+- Then v1 splits 0–3.
+- Then the re-tune change. Of its v2 rerun, the same-data result and splits 0 and 9 were seen; later splits 0–3 were
+  read at the owner's request. v2 splits 4–11 are unread.
+
+**Problems and limits**
+- **Force reading:** in simulation it returns the limit we set. A real gripper can weaken while reporting normal
+  force.
+- **Assumed:** position noise and wander; one camera direction; no tilt; parking modelled as a target shift; one
+  object set and bin.
+- **The "picks lost" measure** goes negative for faults that do not hurt, which rewards never acting (B0, B1).
+- **Bin moved:** picks lost were not reported.
+
+**Future work (owner)**
+- How many normal picks of new objects are needed before false alarms reach the target.
+- Whether alarms on arm and bin position alone avoid the new-object problem.
+- Weak grip and worn fingers.
+
+**Decisions needed:** none requested; stopped as instructed.
+
+---
+
 ## 2026-12-25. Status: waiting for decision (Stage 1 done, Stage 2 plan written; nothing built or run)
 
 **Branch:** `phase4-selfdiagnosis`, from `origin/phase2-c1-pilot` (`b386214`); worktree `../edge-arm-sim-diagnosis`. Thesis files, frozen results and existing scripts are unchanged.

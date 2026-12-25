@@ -85,3 +85,15 @@
 | 59 | WebSearch | "Efficient Online Learning for Optimizing Value of Information" interactive troubleshooting UAI authors | 0 (venue check of #54) | Chen, Renders, Chehreghani, Krause, UAI 2017, PMLR R15:311-320 (online learning of test selection for troubleshooting) |
 | 60 | WebSearch | learning diagnostic test accuracy without ground truth latent class repair outcome feedback sequential diagnosis online | 0 | medical latent-class methods only; nothing on repair-outcome feedback. STOP COUNTER 1 |
 | 61 | WebSearch | reinforcement learning robot hardware fault diagnosis policy reward from task recovery after repair manipulator | 0 | RL fault compensation (Pham et al. arXiv 2409.14435; PPO/SAC fault tolerance preprint); no diagnosis learned from repair feedback. STOP COUNTER 2 -> learning search stopped |
+
+**Dataset re-check (owner, 2026-12-25, for `dataset_plan.md`): does any public real-robot dataset label the hidden cause?**
+
+| # | Tool | Query | New relevant | Notes |
+|---|---|---|---|---|
+| 62 | WebSearch | ARMBench dataset labels multi-pick package defect annotation categories Mitash ICRA 2023 | 0 (re-check) | arXiv 2303.16382: activity labels nominal / multi-pick / open / deconstruction; no hardware cause |
+| 63 | WebSearch | REFLECT RoboFail dataset real robot failures explanation labels failure reasons CoRL 2023 | 0 (re-check) | 30 real UR5e teleoperated failures in 11 tasks + 100 sim; RGB-D, sound, proprioception; explanations, failure time ranges, planning vs execution taxonomy; label schema not retrieved; no hardware cause seen |
+| 64 | WebSearch | FINO-Net FAILURE dataset Baxter manipulation failure detection multimodal labels collision miss spill | 0 (re-check) | Baxter, RGB/depth/audio, 5 primitive actions; failure types annotated; no hidden hardware cause |
+| 65 | WebSearch (extended) | real robot grasping dataset induced hardware faults labelled camera miscalibration gripper wear fault injection 2024 2025 | 1 | FactoryNet arXiv 2605.09081 / FactoryBench arXiv 2605.07675 (real UR3, KUKA KR10; 27 injected labelled faults; time series only); FailBench arXiv 2608.05313 (simulation); Levine et al. 2016 (natural wear, unlabelled) |
+| 66 | Web fetch | arxiv.org/abs and /html of 2605.09081 and 2605.07675 | 0 (details of #65) | Preprints; authors state ICML 2026 workshop (FactoryNet) and NeurIPS 2026 workshop oral (FactoryBench), not verified; per-episode fault_id; gripper activation failure, gripper release during motion, invalid gripping position, TCP frame misconfiguration, fixture displacement; no camera, calibration-drift, force-loss or pad-wear faults; no images; data CC BY-NC 4.0 / MIT on Hugging Face |
+
+Result: the earlier claim "no public real-robot dataset labels the hidden cause" was too broad. FactoryNet / FactoryBench label injected (discrete) faults on real arms, without camera images and without the faults studied here.

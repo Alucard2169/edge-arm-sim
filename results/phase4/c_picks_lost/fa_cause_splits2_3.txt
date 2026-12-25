@@ -1,0 +1,7 @@
+# Output of scripts/phase4/c_fa_cause.py, printed at about 17:25 on 2026-12-25 and copied here verbatim (post hoc).
+# Columns: split, fold direction, healthy failure rate p0 (tuning half -> scoring half), then per signal the healthy
+# mean and SD on the tuning half -> scoring half (MAIN setting; arm and bin |r| in mm, width and slip in mm).
+2 A->B p0 tune 0.286 score 0.202 arm: mu 2.79->2.79 sd 1.44->1.44 bin: mu 2.80->2.80 sd 1.46->1.46 width: mu -60.99->-55.09 sd 15.94->10.94 slip: mu 10.96->7.76 sd 15.29->11.02
+2 B->A p0 tune 0.202 score 0.286 arm: mu 2.79->2.79 sd 1.44->1.44 bin: mu 2.80->2.80 sd 1.46->1.46 width: mu -55.09->-60.99 sd 10.94->15.94 slip: mu 7.76->10.96 sd 11.02->15.29
+3 A->B p0 tune 0.190 score 0.298 arm: mu 2.79->2.79 sd 1.44->1.44 bin: mu 2.80->2.81 sd 1.46->1.46 width: mu -58.33->-57.80 sd 12.41->15.41 slip: mu 7.41->11.31 sd 11.04->15.20
+3 B->A p0 tune 0.298 score 0.190 arm: mu 2.79->2.79 sd 1.44->1.44 bin: mu 2.80->2.80 sd 1.46->1.46 width: mu -57.80->-58.33 sd 15.41->12.41 slip: mu 11.31->7.41 sd 15.20->11.04

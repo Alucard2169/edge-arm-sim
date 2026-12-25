@@ -90,19 +90,68 @@ different grasp.
   was not studied.
 - 156 rows have no closing record and 161 have no slip (attempts that never closed or never lifted) [M].
 
-## Step c: picks lost per fault (position group, after step b's gate)
+## Step c: picks lost per fault (position group). STOPPED FOR FUTILITY
+The owner stopped step c on 2026-12-25 before the 20 splits and the BEST setting were run. **This is not a completed
+pre-registered test.**
+
+**Verdict: NO-GO for the combined method (M).**
+- On the same data (tuned and scored on the same 84 scenes, which favours M), M lost 49.0 picks per fault. The simple
+  alarms (B2) lost 16.2 and the pass/fail alarm (B1) lost 22.0 [C].
+- Without camera + parking (post-hoc diagnosis, same data), M lost 11.4 against B2's 12.2: 7% fewer, not 30% [C].
+- Camera + parking was partly a design artefact (see below).
+- What was seen: 4 splits (v1, splits 0–3). The changed re-tune (v2) was not used for the verdict.
+- **The simple alarms (B2) are kept as the method.**
+- No detection (B0) loses 604 picks per fault. This assumes nobody notices the fault during the drift or for a full
+  shift after it (2,400 picks, 8 h at 12 s per pick [A]).
+
+**The simple alarms work only if the robot first records normal picks of the objects it will handle.**
+- **Same data:** B2's 16.2 picks per fault was tuned and scored on the same 84 scenes.
+- **New objects, no re-tune:** alarms set on one half of the objects and used on the other half gave false alarms of
+  0.57 to 316 per 24,000 picks for B2 (target 1), 0 to 129 for B1 and 0.39 to 178 for M [C, 8 folds, splits 0–3].
+- **Re-tuning on the new objects' healthy picks** brought the rates back near 1. The table gives picks lost after
+  each kind of re-tune. Partial: only 4 of 20 splits ran.
+- **Which alarm caused the false alarms was not recorded.** The files store only each method's total false-alarm rate.
+  - B1 has only the pass/fail alarm, so its false alarms came from pick outcomes.
+  - For B2 and M the files do not say which alarm fired.
+  - Indirect hint only (`results/phase4/c_picks_lost/fa_cause_splits2_3.txt`, post hoc): the arm and bin references
+    were the same in both halves (2.79 / 2.80 mm). The healthy failure rate, width and slip differed (failure 0.19–0.30,
+    slip SD 11–15 mm). This points to the outcome, width and slip alarms, but it is not a record.
+
+Splits 0–3 at MAIN, per fold (tune on one half, score on the other) [C].
+- FA = false alarms per 24,000 healthy picks, measured on the scoring half; the target is 1.
+- "Lost" = picks lost per fault, the mean over the position cases.
+- v1 = thresholds re-tuned on the scoring half's healthy picks (the pre-registered rule).
+- v2 = healthy references and thresholds re-tuned (the changed re-tune; not used for the verdict).
+
+| Split.fold | FA before re-tune B1 / B2 / M | v1 FA after | v1 lost B1 / B2 / M | v2 FA after | v2 lost B1 / B2 / M |
+|---|---|---|---|---|---|
+| 0.1 | 0.33 / 5.02 / 4.28 | 0.84 / 1.19 / 1.07 | 8.4 / 9.3 / 45.3 | 0.86 / 1.20 / 1.09 | 7.3 / 9.1 / 42.9 |
+| 0.2 | 2.35 / 1.93 / 0.55 | 1.05 / 1.10 / 0.93 | 29.7 / 23.1 / 56.2 | 1.10 / 1.18 / 1.01 | 31.6 / 32.6 / 61.4 |
+| 1.1 | 0.00 / 6.50 / 2.61 | 0.85 / 0.89 / 0.94 | −9.6 / 8.3 / 39.0 | 1.00 / 0.87 / 0.96 | −21.0 / 2.3 / 41.4 |
+| 1.2 | 86.0 / 66.7 / 5.66 | 0.88 / 0.77 / 0.73 | 78.8 / 24.9 / 90.1 | 0.90 / 0.85 / 0.71 | 23.7 / 18.9 / 65.5 |
+| 2.1 | 0.00 / 6.46 / 0.43 | 1.13 / 1.09 / 1.20 | −8.2 / 17.2 / 55.2 | 1.01 / 1.06 / 1.20 | −22.9 / 14.5 / 68.7 |
+| 2.2 | 92.3 / 316 / 178 | 1.04 / **87.8** / **29.2** | 72.2 / 12.3 / 104.6 | 0.91 / 0.90 / 0.89 | 29.4 / 12.8 / 39.6 |
+| 3.1 | 129 / 106 / 89.1 | 0.96 / 1.56 / **6.49** | 104.3 / 28.3 / 82.4 | 1.07 / 1.10 / 1.11 | 31.3 / 19.8 / 56.3 |
+| 3.2 | 0.00 / 0.57 / 0.39 | 0.99 / 0.78 / 0.97 | −16.9 / 5.4 / 39.9 | 0.94 / 0.74 / 0.99 | −34.9 / 6.4 / 51.8 |
+| Mean of 8 folds | | | **32.3 / 16.1 / 64.1** | | **5.6 / 14.6 / 53.5** |
+
+- In bold: v1 folds where false alarms stayed unequal after re-tuning (B2 at 87.8 had a hair trigger, which favoured it).
+- **Negative values:** small camera shifts (3–6 mm) had slightly higher measured success than healthy picks (0.762 and
+  0.774 against 0.756, within noise). A method that never acts on them "gains" picks over the long horizon. B1 does
+  not act on them, which favours B1 and B0.
+
 **Before the run.** A bug was found by reading the code before any step-c run and fixed in `1d51e0c`: p0 must be the
 healthy failure rate, but `healthy_stats` returned the success rate, which gave B1's outcome CUSUM and M's outcome
 term the wrong probabilities. A timed smoke test (one fold at MAIN) printed only timing and checks: 137 s per fold,
 0 non-finite values. Its numbers went to a scratch file and were not read.
 
-**Pre-registered same-data result at MAIN** (all 84 scenes for tuning and scoring; seen at about 17:05) [C]:
-picks lost per fault were B0 604.2, B1 22.0, B2 16.2 and M 49.0. Right repair was B1 0.70, B2 0.94 and M 0.70.
-Right cause was B1 0.70, B2 0.76 and M 0.74. Rival chosen: B2. The run was then stopped to check for a bug
-(owner's fail-fast rule) and resumed with no code change.
+**Pre-registered same-data result at MAIN** (tuned and scored on the same 84 scenes; seen at about 17:05) [C]:
+- Picks lost per fault: B0 604.2, B1 22.0, B2 16.2, M 49.0.
+- Right repair: B1 0.70, B2 0.94, M 0.70. Right cause: B1 0.70, B2 0.76, M 0.74. Rival chosen: B2.
+- The run was then stopped to check for a bug (owner's fail-fast rule) and resumed with no code change.
 
 **Post-hoc diagnosis** (`scripts/phase4/c_diagnose.py`, `results/phase4/c_picks_lost/diagnose_same_data_MAIN.txt`;
-written after the result above was seen; not part of the go rule) [C]:
+written after the result above was seen; not part of the go rule; tuned and scored on the same 84 scenes) [C]:
 - **No bug was found.** The code does what the plan says.
 - **Camera alone and parking alone:** M and B2 are about equal. Picks lost per fault: camera ramps M −1.6 vs B2 −1.2;
   camera bump 4.1 vs 3.2; parking 26.8 vs 28.5. Over all cases except camera + parking: M 11.4 vs B2 12.2, which is
@@ -119,7 +168,21 @@ written after the result above was seen; not part of the go rule) [C]:
   0.93 × the camera move against 1.0 for the bin. This costs few picks here, because the camera does not fail
   before 10 mm.
 
-**Split results (go rule)**: (to be filled after the run)
+**Second stop; re-tune change made but not used** (after the same-data result and splits 0–3 of v1 had been seen;
+v1 is kept in `results_position_stopped_v1.json`).
+- **What went wrong.** The two halves differ in healthy picks: failure rate 0.20 vs 0.29 in split 2, slip SD 11 vs
+  15 mm [C]. Alarms standardized on the tuning half drift upward on the scoring half, and re-tuning thresholds alone
+  could not equalize false alarms. In split 2, fold 2, after the re-tune: B1 1.0, B2 88, M 29 per 24,000 picks [C].
+- **The change** (`2981080`): re-estimate the healthy references (means, SDs, healthy failure rate) from the scoring
+  half's healthy picks, then re-tune the thresholds. The rival is chosen before the re-tune.
+  - A check on the worst folds with no episodes (`scripts/phase4/c_fa_check.py`) [C]: 92 / 316 / 178 became
+    0.91 / 0.89 / 0.89, and 129 / 106 / 89 became 1.07 / 1.10 / 1.11.
+  - One fold ended at 0.90 / 0.86 / 0.72, outside 20%.
+- **The v2 rerun** with this change was stopped by the owner after 12 MAIN splits.
+  - At the time, only the v2 same-data line (tuned and scored on the same 84 scenes: M 48.6, B2 16.2) and the log lines for splits 0 and 9 were seen.
+  - Splits 0–3 were then read from the file at the owner's request (table above).
+  - Splits 4–11 were not read. They are kept in `results_position_stopped_v2_retune_not_used.json`.
+- The change is **not used** for the verdict.
 
 ## Limitations
 - Force in simulation reads back the limit we set, so it was excluded from the gate. A real gripper can weaken while
@@ -128,3 +191,12 @@ written after the result above was seen; not part of the go rule) [C]:
 - One camera direction ((−1, −1)/√2); no tilt; parking is modelled as a target shift (the robot believes ε = 0).
 - 84 scenes from one object set (EGAD); one bin; one camera height.
 - The "fails" rule uses a point estimate on 84 paired picks; the CI of a 5-point drop is about ±8 points.
+- Step c numbers by fault kind come from a post-hoc diagnosis on the same data (100 episodes per cell), not from splits.
+- "Picks lost" can be negative when a fault does not hurt; never acting on such faults is rewarded (see the table).
+- No detection (B0, 604 per fault) assumes nobody notices for a full shift.
+
+## Future work (owner, 2026-12-25)
+- Weak grip and worn fingers: with width and slip, neither is seen before picks start failing, and a same-object
+  reference did not help. Not to be tried again in this form.
+- How many normal picks of new objects the simple alarms need before their false alarms reach the target.
+- Whether alarms on arm and bin position alone avoid the new-object problem.

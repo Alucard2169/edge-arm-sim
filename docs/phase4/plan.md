@@ -64,6 +64,12 @@
   - **Same-data scores** (tune and score on all 84 scenes) are reported beside it, to show the head start.
   - **Step b's gate uses all 84 scenes,** because it fits no method.
 
+- **2026-12-25, owner: step c STOPPED FOR FUTILITY** (not a completed pre-registered test; recorded after the same-data result and 4 splits were seen).
+  - NO-GO for the combined method M: on the same data (tuned and scored on the same 84 scenes) it lost 49.0 picks per fault, against 16.2 for B2 and 22.0 for B1. Splits 0–3 on new objects (partial, mean of 8 folds): B2 16.1 / M 64.1 with thresholds re-tuned on healthy picks, B2 14.6 / M 53.5 with healthy references also re-tuned (not used); without re-tuning, false alarms on new objects ran 0.6–316 per 24,000 picks for B2 (target 1); see `one_day_check.md`.
+  - The simple alarms (B2) are kept as the method. They work in simulation only if the robot first records normal picks of the objects it will handle.
+  - Grip faults (weak grip, worn fingers) move to future work. The re-tune change `2981080` was not used.
+  - Results: `one_day_check.md`, `solved.md`. Real-data plan: `dataset_plan.md`.
+
 ## 1. Goal and measures
 - **Main measure: good picks lost per fault**, from the start of the fault until recovery (repair done and confirmed).
   - Count: Σ over picks of (healthy success − actual success), plus all downtime converted to picks as (downtime s ÷ 12 s) × healthy success.
@@ -180,6 +186,7 @@ The learning part of the first version (`253d08c`, former §5) is saved for late
 | Supermarket-6DoF (arXiv 2502.16311, preprint) | 1,500 real grasps | binary success | **No** |
 
 **We found no public real-robot dataset that labels the hidden cause of a grasp failure,** so cause labels must come from simulation, where they are known by construction, or from a hand-made real test.
+- **Correction (2026-12-25, dataset re-check, search log rows 62–66):** that sentence was too broad. FactoryNet / FactoryBench (arXiv 2605.09081, 2605.07675; preprints) label injected, discrete faults on real UR3 and KUKA arms, with time series only. We found no public real-robot picking dataset with camera images that labels hidden calibration or gripper-wear causes (camera shift, parking error, weak grip, worn fingers). See `dataset_plan.md`.
 
 **Optional real-robot test** (outside the sim-only rule; needs lab access, not confirmed):
 - **Faults made by hand:**

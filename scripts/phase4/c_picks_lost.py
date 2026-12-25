@@ -1,4 +1,8 @@
-"""Step c of the one-day check (docs/phase4/plan.md sections 1, 4, 5): picks lost per fault for B0, B1, B2 and M,
+"""STOPPED FOR FUTILITY by the owner on 2026-12-25; not a completed pre-registered test. The re-tune change dated
+2026-12-25 below (healthy references re-estimated on the scoring half) was NOT used for any reported verdict; the
+verdict uses the same-data result of the earlier code. See docs/phase4/one_day_check.md.
+
+Step c of the one-day check (docs/phase4/plan.md sections 1, 4, 5): picks lost per fault for B0, B1, B2 and M,
 then the go rule. A calculation from the step-b tables (results/phase4/b_signals/rows.jsonl); no physics.
 
 Fixed before running; no step-c result had been seen when this version was written. Dated changes of 2026-12-25:
