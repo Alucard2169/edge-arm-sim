@@ -38,6 +38,22 @@
   - The right response to a moved bin is to update the stored bin pose: a software step, 0 s [A]. It needs no camera-to-arm correction and no hardware repair.
   - In step c, the moved bin is scored that way. It stays outside the go-rule mean, as the owner defined it as a non-fault, and is reported separately.
 
+- **2026-12-25, fourth dated change (owner): analysis only, written while step b ran and before any step-b result was read.**
+  - **What had been seen:** only the first scene's 20 raw rows (EgadEvalF2), plus the grasp positions of the second scene's two healthy rows and its 3 mm camera row (EgadEvalA3). No rate, d′ or summary had been computed.
+  - **Grip force does not count toward the gate.** In simulation it may just report the force limit we lowered. Weak grip must be seen through slip or finger width. Force results are shown beside the gate.
+  - **Realistic error on the arm and bin positions [A]** (no published source used):
+    - random error per pick of 0, 1, 2 or 5 mm per axis;
+    - plus a slow wander of 0, 1 or 2 mm per axis that averaging can't remove. A position shift counts as seen only if it is also at least 3 × the wander;
+    - **main setting: 2 mm random + 1 mm wander.**
+    - Width and slip noise are also halved and doubled.
+  - **Gate counts fault groups:**
+    - position group (camera shift, parking error); grip group (weak grip, worn fingers);
+    - a group passes if at least one of its faults is seen at a smaller size than the one where picks start failing.
+    - At the main setting and without force: both groups pass, continue as planned; one passes, narrow the study to that group; neither passes, stop.
+  - **Tolerance:** report how much position error the gate can take before it fails (grid above).
+  - **Step c:** run at the main setting without force, with the perfect-signal version beside it as a best case (no added position error, force included). The rival B2 gets the same signals and noise. The wander is AR(1) with a 500-pick correlation time [A].
+  - **Limitation:** a real gripper can weaken (worn parts, low air pressure) while still reporting normal force.
+
 ## 1. Goal and measures
 - **Main measure: good picks lost per fault**, from the start of the fault until recovery (repair done and confirmed).
   - Count: Σ over picks of (healthy success − actual success), plus all downtime converted to picks as (downtime s ÷ 12 s) × healthy success.
