@@ -1,6 +1,6 @@
 # Phase 2: status
 
-Updated 2026-12-25 ~08:40 IST: **writing stage.** Results are frozen; no new trials, rules or directions. The owner's writing requests are done:
+Updated 2026-12-25 ~08:55 IST: **writing stage.** The latest addition is the post hoc split of T1: about 81% of the gain comes from first grasps. Diagnosis and benefit are now stated separately. Results are frozen; no new trials, rules or directions. The owner's writing requests are done:
 - `thesis_outline.md`: rewritten around contributions a–d, **proposed** until the guide approves it.
 - `guide_summary.md`: one page for the guide.
 - `thesis_numbers.md`: every number, with its source and type.

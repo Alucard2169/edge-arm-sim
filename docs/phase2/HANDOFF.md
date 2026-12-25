@@ -4,6 +4,56 @@ This file only reports. It contains no instructions: instructions come only from
 
 ---
 
+## 2026-12-25 08:55 IST. Status: finished (T1 split added; wording corrected; results frozen)
+
+**Latest commit:** `1cb59e0`. This entry is committed on top of it.
+
+**Owner's instructions:** split T1, separate the diagnosis from the benefit, and correct the pre-registration claim. Existing data only; no new trials. All five items are done.
+
+**1. Split of T1 (e vs a), post hoc.**
+- Method: e's rates (and CPU work) are swapped into a's policy, with the GPU awake, in the frozen shift model. B = 50,000, with the main analysis's weights.
+- Script `scripts/q10d_posthoc_tables.py --split-only`; output `results/q10-posthoc/posthoc_t1_split.json`.
+
+| Robot | First attempt only | Retries only | Both (= T1) |
+|---|---|---|---|
+| Light | +12.3%; objects fixed +9.1 to +15.6; objects resampled +4.6 to +20.4 | +3.5%; +1.4 to +5.6; −0.1 to +8.1 | +14.4%; +10.9 to +17.9; +6.1 to +23.0 |
+| Industrial | +12.3%; +9.2 to +15.5; +4.7 to +20.3 | +3.4%; +1.4 to +5.3; +0.0 to +7.7 | +14.3%; +11.0 to +17.6; +6.3 to +22.7 |
+
+- **First grasps account for about 81% of the gain,** averaged over both swap orders:
+  - light 80.8% (objects fixed 70.0–91.9%; objects resampled 58.2–100.8%)
+  - industrial 81.3% (71.1–91.6%; 60.1–99.7%)
+- These match the outside check.
+- Abandonment change: −5.4 points (first only), −1.9 (retries only), −6.5 (both).
+- **The parts add to more than the total.** With better first grasps, fewer items need a retry, so better retries matter less.
+- **The retry part mixes better perception with different leftover states,** because each setup retries from its own failures. This is stated wherever the split appears.
+
+**2. Two separate findings,** in contribution (c), the guide summary, `final_result.md`, `STATUS.md` and the outline's abstract, results and conclusions:
+- **Diagnosis (exploratory):** the pilot's near-wall retry drop came mostly from the camera view and crop.
+- **Benefit (T1):** about 14% more items on these 48 objects, mostly from better first grasps (success 0.71 → 0.80), with a smaller part from retries.
+- No document now says or implies that the 14% came from fixing retries near walls. The outline says explicitly that the benefit is not a near-wall retry fix.
+
+**3. Stated everywhere the benefit appears:** the final experiment changed the crop, camera height and wall check together, so it can't show which of them improved first grasps.
+- Added to `final_result.md` §9 (limits) and to the outline's discussion.
+
+**4. The pre-registration claim is corrected** in the guide summary, the outline's abstract and contribution (d):
+- The pilot and the final experiment were pre-registered.
+- The crop, camera and wall checks were exploratory, with dated plan changes.
+- **Phase 1, only as the repository records it:**
+  - `docs/objective.md` was written before any P0-2 to P0-5 result.
+  - The P1-2 grasp measurement and the P2-2b bound validation had protocols committed before their runs. H2c itself was added after earlier results.
+  - No advance protocol is recorded for the P3 studies. The deployment rule's first step was added after a first run.
+
+**5. `thesis_numbers.md`:** rows 54c–54f, all post hoc.
+- **Guide summary length:** about 670 words, compacted to fit one page (limits and chapters run as single paragraphs).
+
+**Heads-up:** none new. The `.gitignore` change is still not committed.
+
+**Status: finished.** Results are frozen, and no new direction is proposed.
+
+**Decisions needed:** none. The outline waits for the guide.
+
+---
+
 ## 2026-12-25 08:40 IST. Status: finished (writing stage done; results frozen)
 
 **Latest commit:** `602385d`. This entry is committed on top of it.
