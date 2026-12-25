@@ -8,6 +8,19 @@
 
 - **2026-12-25 09:45 IST. The owner's first stop rule was replaced before anything ran.** The first rule (items at 60/80/95% load, 5% on the point estimate) was never committed. No simulator existed and no policy comparison had been seen. The only results read were the frozen Phase 2 setup e grasp rates and durations, which are inputs here and compare no fleet policy. So this rule is **not** a change made after seeing results.
 - Any later change to the model (not the rule) made during the checks stage is logged with its time in `HANDOFF_headroom.md`, before the main run.
+- **2026-12-25 13:10 IST. Stricter rule for whole-floor Wi-Fi outages (WA), owner's instruction; the main run was in progress.** Details are in §1a and §2 (LOCAL).
+  - **No main-run result had been read.** Only the progress log had been looked at.
+  - **WA gaps seen before this change, all in development smoke tests:**
+    - **Full load, 8 robots, test seed 2000** (items; C1 with queue 8):
+      - one 60-min outage: PERFECT 3,219, C1 2,971 (+8.3%), C0 2,838;
+      - 15 min × 3: PERFECT 3,219, C1 3,227;
+      - 5 min × 10: PERFECT 3,219, C1 3,213.
+    - **80% and 95% load, 8 robots, test seed 2000, 15 min × 3** (mean delivery time):
+      - 80%: PERFECT 157 s, C1 (queue 8) 300 s, C0 372 s;
+      - 95%: PERFECT 206 s, C1 541 s, C0 858 s;
+      - no order was late at 30 min in any of these. At 95%, C0 had 876 of 1,393 orders late at 15 min, and the no-disturbance run had none.
+    - **60% load, 4 robots, tuning seed 1000, 15 min × 3:** on time at 15 min, PERFECT 455, C0 and C1 451.
+  - This change only makes a WA pass harder. Nothing else in the rule changes.
 
 ## 1. Stop rule (owner's wording, 2026-12-25; do not change after seeing results)
 
@@ -23,6 +36,12 @@ In each case, compare PERFECT with the best of C1 to C4.
 **How the thresholds are read:** "at least 5%" and "at least 5 points" apply to the point estimate (the paired mean over test seeds). "Lower 95% bound above 0" is the 2.5th percentile of the paired bootstrap.
 
 **Best simple fix:** chosen separately for each measure (items at full load; on-time share at each deadline) and for each case, on the tuning seeds, among C1 (each queue length), C2, C3 (each queue length) and C4. It is then compared with PERFECT on the test seeds.
+
+### 1a. Whole-floor Wi-Fi outages (WA): stricter (dated change, 2026-12-25 13:10 IST)
+
+- **60/80/95% load:** a WA case passes only if **LOCAL** passes the rule above, against the same best simple fix. If only PERFECT passes, the case is reported as **"needs a surviving link for new orders"**, not as a pass.
+- **Full load:** the whole backlog is known before the outage, so LOCAL = PERFECT. A WA items pass must also pass the items rule against **C1 with a queue of 16** and against **C1 with a queue of 32**, each separately, on the same test seeds.
+- LOCAL is run only on WA cases, with the same seeds. All other results are reused unchanged.
 
 **Multiplicity:** the rule tests many cases at an unadjusted 95% level. That is the owner's rule. As a description only, the result also says how many passes would survive a Holm correction.
 
@@ -79,6 +98,8 @@ A small discrete-event fleet simulator, CPU only (`scripts/phase3/`). Simulation
 - **C3:** C1 + C2.
 - **C4:** C0, plus one spare robot. The spare joins from the middle of the front edge once a breakdown is known and a coordinator is up. It leaves at its next task end after the repaired robot is back.
 - **PERFECT:** the same assignment, but every robot always has full information instantly, even during an outage. Breakdowns still take 30 s to become known. This is the best any peer-to-peer system could do, not a real method.
+- **LOCAL** (added 2026-12-25 13:10, WA cases only): as PERFECT, but during a whole-floor Wi-Fi outage robots share only the orders that arrived before it began. Orders arriving during the outage wait until Wi-Fi returns; their lateness still counts from their arrival.
+- **Assumption for controller outages (K, and K within ALL):** the order system stays up and reachable over Wi-Fi. That is how the backup controller (C2, C3) and PERFECT receive new orders while the central controller is down.
 
 ## 3. Disturbances and cases
 
