@@ -61,8 +61,36 @@ with 95% bootstrap CIs.
   was not studied.
 - 156 rows have no closing record and 161 have no slip (attempts that never closed or never lifted) [M].
 
-## Step c: picks lost per fault
-(to be filled after the run)
+## Step c: picks lost per fault (position group, after step b's gate)
+**Before the run.** A bug was found by reading the code before any step-c run and fixed in `1d51e0c`: p0 must be the
+healthy failure rate, but `healthy_stats` returned the success rate, which gave B1's outcome CUSUM and M's outcome
+term the wrong probabilities. A timed smoke test (one fold at MAIN) printed only timing and checks: 137 s per fold,
+0 non-finite values. Its numbers went to a scratch file and were not read.
+
+**Pre-registered same-data result at MAIN** (all 84 scenes for tuning and scoring; seen at about 17:05) [C]:
+picks lost per fault were B0 604.2, B1 22.0, B2 16.2 and M 49.0. Right repair was B1 0.70, B2 0.94 and M 0.70.
+Right cause was B1 0.70, B2 0.76 and M 0.74. Rival chosen: B2. The run was then stopped to check for a bug
+(owner's fail-fast rule) and resumed with no code change.
+
+**Post-hoc diagnosis** (`scripts/phase4/c_diagnose.py`, `results/phase4/c_picks_lost/diagnose_same_data_MAIN.txt`;
+written after the result above was seen; not part of the go rule) [C]:
+- **No bug was found.** The code does what the plan says.
+- **Camera alone and parking alone:** M and B2 are about equal. Picks lost per fault: camera ramps M −1.6 vs B2 −1.2;
+  camera bump 4.1 vs 3.2; parking 26.8 vs 28.5. Over all cases except camera + parking: M 11.4 vs B2 12.2, which is
+  7% fewer, not the 30% the go rule needs.
+- **The whole gap is camera + parking:** M 43 / 200 / 964 vs B2 32 / 41 / 68 at ramps 200 / 1,000 / 5,000.
+  - The cause is a design artefact. Camera + parking was measured at one size only (10 + 10 mm). Under the plan's
+    rule (signals come from the most severe measured level not beyond the current severity), the signals stay
+    healthy until the ramp ends, while success falls along the ramp.
+  - Only outcome evidence exists until then. B2's outcome alarm runs every check, so it fixes the fault. M sends
+    outcome evidence to the hypotheses whose fingerprints fail most (weak grip, bin moved), and their repairs do not
+    fix the fault. M fixes it only at the end of the ramp, when the signals appear.
+- **A real weakness of M:** it has no "unexplained failures, run every check" action.
+- M often labels a camera shift "bin moved" (0 s, no fix) before labelling it right. The arm residual reads about
+  0.93 × the camera move against 1.0 for the bin. This costs few picks here, because the camera does not fail
+  before 10 mm.
+
+**Split results (go rule)**: (to be filled after the run)
 
 ## Limitations
 - Force in simulation reads back the limit we set, so it was excluded from the gate. A real gripper can weaken while
