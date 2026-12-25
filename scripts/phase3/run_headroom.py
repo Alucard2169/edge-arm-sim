@@ -173,7 +173,7 @@ def unit(n_idx, n, load_idx, load, set_name, seed, mu, qs=S.QS, only=None):
             for p in pols_for(dtype, qs):
                 r = F.simulate(od, n, ev, p)
                 pols[p.name] = metrics(od, r, clean, windows)
-            if dtype in ("K", "WP", "WA") and qs == S.QS:
+            if dtype in ("K", "WP", "WA"):
                 # PERFECT = the no-disturbance run (verified in checks.py), measured against this case's windows
                 pols["PERFECT"] = metrics(od0, r0, clean, windows)
             yield dict(head, type=dtype, L=L, share=sh, k=k, extra=extra, arrived=sum(1 for a in od.arr if a <= F.T_SHIFT),
