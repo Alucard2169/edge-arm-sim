@@ -56,6 +56,8 @@ EPISODES
   Right cause: the final label equals the true cause (camera and parking separately). Bin moved is outside the
   go-rule means (owner: not a fault) and reported apart. A moved bin is not harmless in setup e (3rd change).
 - Position references are zeroed on the tuning half's healthy mean vectors in each fold.
+- Bug fixed 2026-12-25 before any step-c run: p0 is the healthy FAILURE rate; healthy_stats had returned the success
+  rate, which made B1's outcome CUSUM and M's outcome term use the wrong probabilities.
 - If step b's gate narrows the study, --group position or --group grip keeps only that group's conditions.
 Usage: python -m scripts.phase4.c_picks_lost [--splits 20] [--settings MAIN,BEST] [--group all|position|grip]
 """
@@ -155,7 +157,7 @@ def healthy_stats(T, st, idx, rng):
     sd = {k: float(np.nanstd(v, ddof=1)) for k, v in cols.items()}
     sd["arm_axis"] = float(np.nanmean(np.nanstd(H0[:, 0:2], 0, ddof=1)))
     sd["bin_axis"] = float(np.nanmean(np.nanstd(H0[:, 2:4], 0, ddof=1)))
-    return mu, sd, float(np.nanmean(H0[:, 7]))
+    return mu, sd, 1.0 - float(np.nanmean(H0[:, 7]))   # p0 = healthy FAILURE rate (column 7 is success)
 
 
 def zsig(A, mu, sd, use_force):
@@ -195,7 +197,7 @@ class Detectors:
         if kind == "M":
             self.names = list(design)
             self.D = np.array([design[h]["delta"] for h in self.names])
-            self.ph = np.array([min(design[h]["p"], 1 - p0) for h in self.names])
+            self.ph = np.array([min(max(design[h]["p"], 0.01), 1 - p0) for h in self.names])   # success under h, <= healthy
         elif kind == "B2":
             self.names = ["arm", "bin", "width+", "width-", "slip+", "outcome"] + (["force-"] if use_force else [])
         else:
@@ -351,7 +353,7 @@ def run(method, det, kind, full, R, T, st, mu, sd, p0, scene_ph, park_dir, idx, 
         hrow = np.where(rng.integers(0, 2, N)[:, None] == 0, H0[sc], H1[sc])
         row = (lambda L: hrow if L == 0 else T[(kind, round(vals[L], 6), 0)][sc])
         A = row(lv).copy()
-        s = (rng.random(N) < np.nan_to_num((1 - w) * row(lv)[:, 7] + w * row(nxt)[:, 7], nan=p0)).astype(float)
+        s = (rng.random(N) < np.nan_to_num((1 - w) * row(lv)[:, 7] + w * row(nxt)[:, 7], nan=1 - p0)).astype(float)
         A[:, 7] = s
         if kind in ("park", "cam+park"):
             if i % STOP == 0:
