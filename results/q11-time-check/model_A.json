@@ -1,0 +1,3299 @@
+{
+ "t_type": [
+  12.0,
+  9.12857142857143,
+  13.55892857142858,
+  13.55892857142858,
+  30.10714285714286
+ ],
+ "mv_type": [
+  12.0,
+  7.0285714285714285,
+  9.342857142857143,
+  9.342857142857143,
+  7.928571428571431
+ ],
+ "main": {
+  "tests": {
+   "T1-light": {
+    "comparison": "e vs a (effect of correcting our own setup; not a new method)",
+    "estimate": 0.143508844847543,
+    "inference": "conditional on the 48 objects",
+    "ci95_conditional": [
+     0.10941087173591618,
+     0.1785897409866094
+    ],
+    "ci95_objects_resampled": [
+     0.0609075192663323,
+     0.22974442607400916
+    ],
+    "holm": {
+     "p_one_sided": 1e-08,
+     "level": 0.004166666666666667,
+     "bound": 0.09790932200066543,
+     "rejected": true
+    },
+    "abandon_diff": -0.0648148148148148,
+    "upper_bound_holm_level": 0.19169293272195467,
+    "passes_3pct_test": true
+   },
+   "T1-industrial": {
+    "comparison": "e vs a (effect of correcting our own setup; not a new method)",
+    "estimate": 0.1430250769153727,
+    "inference": "conditional on the 48 objects",
+    "ci95_conditional": [
+     0.1104443743544439,
+     0.17639626379710707
+    ],
+    "ci95_objects_resampled": [
+     0.06257037346207442,
+     0.22671364357407667
+    ],
+    "holm": {
+     "p_one_sided": 1e-08,
+     "level": 0.00625,
+     "bound": 0.1016960154428374,
+     "rejected": true
+    },
+    "abandon_diff": -0.06481481481481483,
+    "upper_bound_holm_level": 0.1857915115867734,
+    "passes_3pct_test": true
+   },
+   "T2-light": {
+    "comparison": "O vs the best on-robot arm (intersection-union over e and L), objects resampled",
+    "parts": {
+     "O vs e": {
+      "estimate": 0.13006852246610312,
+      "ci95_objects_resampled": [
+       0.09748178283838588,
+       0.16244035619658898
+      ],
+      "holm_bound": 0.09266368773036408,
+      "abandon_diff": 0.004590461912151289
+     },
+     "O vs L": {
+      "estimate": 0.1622141457622044,
+      "ci95_objects_resampled": [
+       0.07996900682114097,
+       0.24289706731274288
+      ],
+      "holm_bound": 0.06696386608745977,
+      "abandon_diff": -0.053742871421182115
+     }
+    },
+    "holm": {
+     "p_one_sided": 5.699765741557798e-05,
+     "level": 0.0125,
+     "bound": 0.06696386608745977,
+     "rejected": true
+    },
+    "passes_3pct_test": true
+   }
+  },
+  "O_vs_e_prewake_light": {
+   "estimate": 0.02576324946518249,
+   "ci95_objects_resampled": [
+    -0.0036563664477349362,
+    0.05498335558242647
+   ],
+   "ci95_conditional": [
+    0.005918261249918844,
+    0.04639491597730193
+   ],
+   "abandon_diff": 0.004590461912151289,
+   "reading": "offloading's gain depends on the on-robot GPU staying awake"
+  },
+  "T2_industrial_descriptive": {
+   "O vs e": {
+    "estimate": 0.0015312620312268876,
+    "ci95_objects_resampled": [
+     -0.02447156614839276,
+     0.027488721821426643
+    ],
+    "abandon_diff": 0.004589654840860019
+   },
+   "O vs L": {
+    "estimate": 0.17282698263063745,
+    "ci95_objects_resampled": [
+     0.09301872397436181,
+     0.2515727554004273
+    ],
+    "abandon_diff": -0.05374367849247347
+   }
+  },
+  "levels": {
+   "light:aaa": {
+    "items": 543.3244668288138,
+    "items_ci95_objects": [
+     496.4932515922024,
+     584.0997378613398
+    ],
+    "items_ci95_conditional": [
+     529.6654367443896,
+     557.2194383794752
+    ],
+    "abandoned": 0.20138888888888887,
+    "over_1s_share": 0.0
+   },
+   "light:eee": {
+    "items": 621.296333440824,
+    "items_ci95_objects": [
+     564.5178229797834,
+     669.1886684028453
+    ],
+    "items_ci95_conditional": [
+     610.299157886482,
+     632.1428714586161
+    ],
+    "abandoned": 0.13657407407407407,
+    "over_1s_share": 0.0
+   },
+   "light:eee_prewake": {
+    "items": 684.4731763505346,
+    "items_ci95_objects": [
+     621.3416389973856,
+     737.7414543121814
+    ],
+    "items_ci95_conditional": [
+     672.3119500305615,
+     696.4681087896
+    ],
+    "abandoned": 0.13657407407407407,
+    "over_1s_share": 0.0
+   },
+   "light:LLL": {
+    "items": 604.1119290323408,
+    "items_ci95_objects": [
+     550.5274350036501,
+     651.8481664352096
+    ],
+    "items_ci95_conditional": [
+     589.3074799237378,
+     619.2001669090671
+    ],
+    "abandoned": 0.19490740740740747,
+    "over_1s_share": 0.0
+   },
+   "light:O": {
+    "items": 702.1074295450793,
+    "items_ci95_objects": [
+     633.0266585200894,
+     761.5774708772954
+    ],
+    "items_ci95_conditional": [
+     689.8484373255225,
+     714.3206646288352
+    ],
+    "abandoned": 0.14116453598622536,
+    "over_1s_share": 0.008853852129913044
+   },
+   "industrial:aaa": {
+    "items": 741.0510077014225,
+    "items_ci95_objects": [
+     677.7851241868874,
+     795.7292868005563
+    ],
+    "items_ci95_conditional": [
+     723.1422125556315,
+     759.2751998149718
+    ],
+    "abandoned": 0.20138888888888884,
+    "over_1s_share": 0.0
+   },
+   "industrial:eee": {
+    "items": 847.0398850761329,
+    "items_ci95_objects": [
+     771.4620876885192,
+     910.2468563835857
+    ],
+    "items_ci95_conditional": [
+     832.9679425521947,
+     860.9047221981425
+    ],
+    "abandoned": 0.13657407407407401,
+    "over_1s_share": 0.0
+   },
+   "industrial:LLL": {
+    "items": 723.3265755774777,
+    "items_ci95_objects": [
+     659.5259869066351,
+     780.0287426278031
+    ],
+    "items_ci95_conditional": [
+     706.2117527811763,
+     740.7551110985659
+    ],
+    "abandoned": 0.1949074074074075,
+    "over_1s_share": 0.0
+   },
+   "industrial:O": {
+    "items": 848.3369250910848,
+    "items_ci95_objects": [
+     767.9391830100263,
+     916.7934971048576
+    ],
+    "items_ci95_conditional": [
+     834.637298018486,
+     861.9929126892946
+    ],
+    "abandoned": 0.14116372891493403,
+    "over_1s_share": 0.0
+   }
+  },
+  "B": 50000,
+  "family": "Holm over T1-light, T1-industrial, T2-light; coverage correction (bounds at alpha/2)"
+ },
+ "sensitivity": {
+  "gpu": {
+   "awake 4.0 W, asleep 0.5 W": {
+    "light:O_vs_e:gain": {
+     "estimate": 0.07732187486040965,
+     "ci95_objects_resampled": [
+      0.04607206745596829,
+      0.10692704066766412
+     ]
+    },
+    "light:O_vs_e_prewake:gain": {
+     "estimate": 0.014590150331177831,
+     "ci95_objects_resampled": [
+      -0.014722115585970127,
+      0.042436566596742734
+     ]
+    },
+    "light:O_vs_L:gain": {
+     "estimate": 0.16234434834605405,
+     "ci95_objects_resampled": [
+      0.07912557508211754,
+      0.24600906225802605
+     ]
+    }
+   },
+   "awake 4.0 W, asleep 1.1 W": {
+    "light:O_vs_e:gain": {
+     "estimate": 0.06276149981499879,
+     "ci95_objects_resampled": [
+      0.03193379459477189,
+      0.09196587271717441
+     ]
+    },
+    "light:O_vs_e_prewake:gain": {
+     "estimate": 0.011486281864961478,
+     "ci95_objects_resampled": [
+      -0.017697183368356535,
+      0.039189171028302446
+     ]
+    },
+    "light:O_vs_L:gain": {
+     "estimate": 0.16236204884364835,
+     "ci95_objects_resampled": [
+      0.07914245319371377,
+      0.24602745730535444
+     ]
+    }
+   },
+   "awake 4.0 W, asleep 3.0 W": {
+    "light:O_vs_e:gain": {
+     "estimate": 0.019143593747646737,
+     "ci95_objects_resampled": [
+      -0.010419596679481289,
+      0.047147437821812015
+     ]
+    },
+    "light:O_vs_e_prewake:gain": {
+     "estimate": 0.002188153019885064,
+     "ci95_objects_resampled": [
+      -0.02678862791077172,
+      0.02962586513282279
+     ]
+    },
+    "light:O_vs_L:gain": {
+     "estimate": 0.16241507348339357,
+     "ci95_objects_resampled": [
+      0.07919301426591452,
+      0.24608256247213306
+     ]
+    }
+   },
+   "awake 7.0 W, asleep 0.5 W": {
+    "light:O_vs_e:gain": {
+     "estimate": 0.1455490410418523,
+     "ci95_objects_resampled": [
+      0.11232297040959956,
+      0.17703503198363535
+     ]
+    },
+    "light:O_vs_e_prewake:gain": {
+     "estimate": 0.02906229408779737,
+     "ci95_objects_resampled": [
+      -0.0007641246366310112,
+      0.05739026696303347
+     ]
+    },
+    "light:O_vs_L:gain": {
+     "estimate": 0.1621944214613953,
+     "ci95_objects_resampled": [
+      0.0789859228108625,
+      0.245850991791892
+     ]
+    }
+   },
+   "awake 7.0 W, asleep 1.1 W": {
+    "light:O_vs_e:gain": {
+     "estimate": 0.13006852246610312,
+     "ci95_objects_resampled": [
+      0.09729117507916979,
+      0.1611282700386675
+     ]
+    },
+    "light:O_vs_e_prewake:gain": {
+     "estimate": 0.02576324946518249,
+     "ci95_objects_resampled": [
+      -0.00397339838305574,
+      0.05395498061943802
+     ]
+    },
+    "light:O_vs_L:gain": {
+     "estimate": 0.1622141457622044,
+     "ci95_objects_resampled": [
+      0.07900468596167204,
+      0.24587152072183488
+     ]
+    }
+   },
+   "awake 7.0 W, asleep 3.0 W": {
+    "light:O_vs_e:gain": {
+     "estimate": 0.08369385791098471,
+     "ci95_objects_resampled": [
+      0.052260787468128636,
+      0.11347684073348595
+     ]
+    },
+    "light:O_vs_e_prewake:gain": {
+     "estimate": 0.015880370737475502,
+     "ci95_objects_resampled": [
+      -0.013485442329016505,
+      0.04379462339692792
+     ]
+    },
+    "light:O_vs_L:gain": {
+     "estimate": 0.162273233436113,
+     "ci95_objects_resampled": [
+      0.07906089436197042,
+      0.24593301868041367
+     ]
+    }
+   },
+   "awake 10.0 W, asleep 0.5 W": {
+    "light:O_vs_e:gain": {
+     "estimate": 0.21375860870828722,
+     "ci95_objects_resampled": [
+      0.17855692657456035,
+      0.24712531780624145
+     ]
+    },
+    "light:O_vs_e_prewake:gain": {
+     "estimate": 0.04353070489970645,
+     "ci95_objects_resampled": [
+      0.013303875813302325,
+      0.07210826506184287
+     ]
+    },
+    "light:O_vs_L:gain": {
+     "estimate": 0.1620445332488767,
+     "ci95_objects_resampled": [
+      0.0788463066807661,
+      0.24569296142679545
+     ]
+    }
+   },
+   "awake 10.0 W, asleep 1.1 W": {
+    "light:O_vs_e:gain": {
+     "estimate": 0.19735841852652958,
+     "ci95_objects_resampled": [
+      0.16263206323490983,
+      0.23027343669278247
+     ]
+    },
+    "light:O_vs_e_prewake:gain": {
+     "estimate": 0.04003658422338274,
+     "ci95_objects_resampled": [
+      0.009906817474988455,
+      0.06858980436436479
+     ]
+    },
+    "light:O_vs_L:gain": {
+     "estimate": 0.16206628031539982,
+     "ci95_objects_resampled": [
+      0.07886695390121168,
+      0.24571562316345857
+     ]
+    }
+   },
+   "awake 10.0 W, asleep 3.0 W": {
+    "light:O_vs_e:gain": {
+     "estimate": 0.14822837090994678,
+     "ci95_objects_resampled": [
+      0.11492600381053672,
+      0.17979039685309126
+     ]
+    },
+    "light:O_vs_e_prewake:gain": {
+     "estimate": 0.02956924736305533,
+     "ci95_objects_resampled": [
+      -0.00026182619654372406,
+      0.05790241083695664
+     ]
+    },
+    "light:O_vs_L:gain": {
+     "estimate": 0.16213142799978164,
+     "ci95_objects_resampled": [
+      0.07892880680386703,
+      0.24578351077826643
+     ]
+    }
+   }
+  },
+  "sleep_entry": {
+   "0.0 s": {
+    "light:O_vs_e_prewake:gain": {
+     "estimate": 0.022297159229963448,
+     "ci95_objects_resampled": [
+      -0.007334920413041274,
+      0.0504105673282888
+     ]
+    }
+   },
+   "0.5 s": {
+    "light:O_vs_e_prewake:gain": {
+     "estimate": 0.02576324946518249,
+     "ci95_objects_resampled": [
+      -0.00397339838305574,
+      0.05395498061943802
+     ]
+    }
+   },
+   "2.0 s": {
+    "light:O_vs_e_prewake:gain": {
+     "estimate": 0.03616023529134238,
+     "ci95_objects_resampled": [
+      0.006138137923877057,
+      0.06463101975581013
+     ]
+    }
+   }
+  },
+  "timing_factor": {
+   "x1": {
+    "light:e_vs_a:gain": {
+     "estimate": 0.143508844847543,
+     "ci95_objects_resampled": [
+      0.058499619050545,
+      0.2313783375462451
+     ]
+    },
+    "industrial:e_vs_a:gain": {
+     "estimate": 0.14365837353800193,
+     "ci95_objects_resampled": [
+      0.06105844837553041,
+      0.2270646190330778
+     ]
+    },
+    "light:O_vs_e:gain": {
+     "estimate": 0.13006852246610312,
+     "ci95_objects_resampled": [
+      0.09729117507916979,
+      0.1611282700386675
+     ]
+    },
+    "light:O_vs_e_prewake:gain": {
+     "estimate": 0.02576324946518249,
+     "ci95_objects_resampled": [
+      -0.00397339838305574,
+      0.05395498061943802
+     ]
+    },
+    "industrial:O_vs_e:gain": {
+     "estimate": 0.0011889675985936599,
+     "ci95_objects_resampled": [
+      -0.02537990840107562,
+      0.026143376360996676
+     ]
+    }
+   },
+   "x5": {
+    "light:e_vs_a:gain": {
+     "estimate": 0.14192861169396087,
+     "ci95_objects_resampled": [
+      0.05702962956954531,
+      0.2296829582154442
+     ]
+    },
+    "industrial:e_vs_a:gain": {
+     "estimate": 0.1430250769153727,
+     "ci95_objects_resampled": [
+      0.060455271458014624,
+      0.2263888584978299
+     ]
+    },
+    "light:O_vs_e:gain": {
+     "estimate": 0.13098469978594363,
+     "ci95_objects_resampled": [
+      0.09815419566395812,
+      0.16203984153321968
+     ]
+    },
+    "light:O_vs_e_prewake:gain": {
+     "estimate": 0.02661469387233173,
+     "ci95_objects_resampled": [
+      -0.0031530933031368863,
+      0.054835479107105595
+     ]
+    },
+    "industrial:O_vs_e:gain": {
+     "estimate": 0.0015312620312268876,
+     "ci95_objects_resampled": [
+      -0.02505457684672796,
+      0.02649603460368324
+     ]
+    }
+   },
+   "x10": {
+    "light:e_vs_a:gain": {
+     "estimate": 0.13996273586875563,
+     "ci95_objects_resampled": [
+      0.05520079989377933,
+      0.22757396969177937
+     ]
+    },
+    "industrial:e_vs_a:gain": {
+     "estimate": 0.14223497047679512,
+     "ci95_objects_resampled": [
+      0.05970275950897099,
+      0.22554577663597228
+     ]
+    },
+    "light:O_vs_e:gain": {
+     "estimate": 0.13212653731362156,
+     "ci95_objects_resampled": [
+      0.09924088877126296,
+      0.1631760197913421
+     ]
+    },
+    "light:O_vs_e_prewake:gain": {
+     "estimate": 0.027675854384523912,
+     "ci95_objects_resampled": [
+      -0.002130060769821751,
+      0.05593274576178719
+     ]
+    },
+    "industrial:O_vs_e:gain": {
+     "estimate": 0.0019586407578655596,
+     "ci95_objects_resampled": [
+      -0.024648376359173874,
+      0.026936353669793002
+     ]
+    }
+   }
+  },
+  "note": "the 7 W, 1.1 W and 3.5 s GPU values come from forum posts (sim/params.py sources); objects resampled"
+ },
+ "rule": {
+  "light": {
+   "theta": null,
+   "outage 5 s, 8 h": {
+    "0.25": {
+     "rule_mode": "battery-limited TL",
+     "rule_items": 624.8122525008115,
+     "rule_abandoned": 0.1371599444469151,
+     "best_fixed": "robot e-L [prewake]",
+     "best_fixed_items": 689.0044586358483,
+     "best_fixed_abandoned": 0.15340151515151518,
+     "rule_vs_best_fixed": -0.09316660484625916,
+     "e_prewake_items": 684.0641947506634,
+     "rule_vs_e_prewake": -0.08661751733906908
+    },
+    "0.35": {
+     "rule_mode": "battery-limited TL",
+     "rule_items": 626.4296845519443,
+     "rule_abandoned": 0.13556905698817617,
+     "best_fixed": "robot e-L [prewake]",
+     "best_fixed_items": 689.0044586358486,
+     "best_fixed_abandoned": 0.153401515151515,
+     "rule_vs_best_fixed": -0.09081911343185678,
+     "e_prewake_items": 684.0641947506639,
+     "rule_vs_e_prewake": -0.0842530725054641
+    },
+    "0.45": {
+     "rule_mode": "battery-limited TL",
+     "rule_items": 628.060578192732,
+     "rule_abandoned": 0.13396890986161122,
+     "best_fixed": "robot e-L [prewake]",
+     "best_fixed_items": 689.0044586358486,
+     "best_fixed_abandoned": 0.15340151515151507,
+     "rule_vs_best_fixed": -0.08845208427791396,
+     "e_prewake_items": 684.0641947506638,
+     "rule_vs_e_prewake": -0.08186894883212625
+    },
+    "0.5": {
+     "rule_mode": "battery-limited TL",
+     "rule_items": 628.8812587256864,
+     "rule_abandoned": 0.133165253953726,
+     "best_fixed": "robot e-L [prewake]",
+     "best_fixed_items": 689.0044586358486,
+     "best_fixed_abandoned": 0.15340151515151518,
+     "rule_vs_best_fixed": -0.08726097365059049,
+     "e_prewake_items": 684.0641947506634,
+     "rule_vs_e_prewake": -0.08066923608695942
+    },
+    "0.55": {
+     "rule_mode": "battery-limited TL",
+     "rule_items": 629.7055158388895,
+     "rule_abandoned": 0.13235917140068193,
+     "best_fixed": "robot e-L [prewake]",
+     "best_fixed_items": 689.0044586358486,
+     "best_fixed_abandoned": 0.15340151515151512,
+     "rule_vs_best_fixed": -0.08606467208407376,
+     "e_prewake_items": 684.0641947506639,
+     "rule_vs_e_prewake": -0.07946429491399953
+    },
+    "0.6": {
+     "rule_mode": "battery-limited TL",
+     "rule_items": 630.5333922525087,
+     "rule_abandoned": 0.13155065554712808,
+     "best_fixed": "robot e-L [prewake]",
+     "best_fixed_items": 689.0044586358486,
+     "best_fixed_abandoned": 0.15340151515151507,
+     "rule_vs_best_fixed": -0.08486311757561915,
+     "e_prewake_items": 684.0641947506638,
+     "rule_vs_e_prewake": -0.07825406286272096
+    },
+    "0.65": {
+     "rule_mode": "battery-limited TL",
+     "rule_items": 631.3649070860598,
+     "rule_abandoned": 0.1307397196955262,
+     "best_fixed": "robot e-L [prewake]",
+     "best_fixed_items": 689.0044586358484,
+     "best_fixed_abandoned": 0.15340151515151507,
+     "rule_vs_best_fixed": -0.08365628237574607,
+     "e_prewake_items": 684.0641947506637,
+     "rule_vs_e_prewake": -0.07703851198323919
+    },
+    "0.7": {
+     "rule_mode": "battery-limited TL",
+     "rule_items": 632.2000550714445,
+     "rule_abandoned": 0.12992639648149287,
+     "best_fixed": "robot e-L [prewake]",
+     "best_fixed_items": 689.0044586358486,
+     "best_fixed_abandoned": 0.153401515151515,
+     "rule_vs_best_fixed": -0.08244417413041194,
+     "e_prewake_items": 684.0641947506635,
+     "rule_vs_e_prewake": -0.07581764997672946
+    },
+    "0.75": {
+     "rule_mode": "battery-limited TL",
+     "rule_items": 633.0388078823742,
+     "rule_abandoned": 0.12911073593558894,
+     "best_fixed": "robot e-L [prewake]",
+     "best_fixed_items": 689.0044586358484,
+     "best_fixed_abandoned": 0.15340151515151512,
+     "rule_vs_best_fixed": -0.08122683395152475,
+     "e_prewake_items": 684.0641947506639,
+     "rule_vs_e_prewake": -0.0745915182520086
+    },
+    "0.8": {
+     "rule_mode": "battery-limited TL",
+     "rule_items": 633.8811167273869,
+     "rule_abandoned": 0.12829280285101655,
+     "best_fixed": "robot e-L [prewake]",
+     "best_fixed_items": 689.0044586358486,
+     "best_fixed_abandoned": 0.15340151515151512,
+     "rule_vs_best_fixed": -0.08000433265352103,
+     "e_prewake_items": 684.0641947506639,
+     "rule_vs_e_prewake": -0.07336018813492828
+    },
+    "0.85": {
+     "rule_mode": "battery-limited TL",
+     "rule_items": 634.7269155437823,
+     "rule_abandoned": 0.12747267391340297,
+     "best_fixed": "robot e-L [prewake]",
+     "best_fixed_items": 689.0044586358484,
+     "best_fixed_abandoned": 0.1534015151515151,
+     "rule_vs_best_fixed": -0.07877676611778328,
+     "e_prewake_items": 684.0641947506637,
+     "rule_vs_e_prewake": -0.07212375619932054
+    },
+    "0.9": {
+     "rule_mode": "battery-limited TL",
+     "rule_items": 635.5761243337313,
+     "rule_abandoned": 0.1266504348926416,
+     "best_fixed": "robot e-L [prewake]",
+     "best_fixed_items": 689.0044586358484,
+     "best_fixed_abandoned": 0.1534015151515152,
+     "rule_vs_best_fixed": -0.07754425045071445,
+     "e_prewake_items": 684.0641947506637,
+     "rule_vs_e_prewake": -0.07088233939010058
+    },
+    "0.95": {
+     "rule_mode": "battery-limited TL",
+     "rule_items": 636.4286523554605,
+     "rule_abandoned": 0.12582617807197824,
+     "best_fixed": "robot e-L [prewake]",
+     "best_fixed_items": 689.0044586358484,
+     "best_fixed_abandoned": 0.1534015151515151,
+     "rule_vs_best_fixed": -0.07630691735214912,
+     "e_prewake_items": 684.0641947506637,
+     "rule_vs_e_prewake": -0.06963607035823005
+    }
+   },
+   "outage 5 s, 4 h": {
+    "0.25": {
+     "rule_mode": "time-limited",
+     "rule_items": 581.445589458415,
+     "rule_abandoned": 0.1371599444469151,
+     "best_fixed": "robot e-L [awake]",
+     "best_fixed_items": 580.5880041643426,
+     "best_fixed_abandoned": 0.15340151515151518,
+     "rule_vs_best_fixed": 0.0014770978523863665,
+     "e_prewake_items": 577.9175885895517,
+     "rule_vs_e_prewake": 0.0061046781384066495
+    },
+    "0.35": {
+     "rule_mode": "time-limited",
+     "rule_items": 582.8771468023983,
+     "rule_abandoned": 0.13556905698817617,
+     "best_fixed": "robot e-L [awake]",
+     "best_fixed_items": 580.5880041643429,
+     "best_fixed_abandoned": 0.153401515151515,
+     "rule_vs_best_fixed": 0.0039428004396167005,
+     "e_prewake_items": 577.9175885895518,
+     "rule_vs_e_prewake": 0.008581774133143538
+    },
+    "0.45": {
+     "rule_mode": "time-limited",
+     "rule_items": 584.3208998214935,
+     "rule_abandoned": 0.13396890986161122,
+     "best_fixed": "robot e-L [awake]",
+     "best_fixed_items": 580.5880041643428,
+     "best_fixed_abandoned": 0.15340151515151507,
+     "rule_vs_best_fixed": 0.006429508757287428,
+     "e_prewake_items": 577.9175885895519,
+     "rule_vs_e_prewake": 0.011079972920653658
+    },
+    "0.5": {
+     "rule_mode": "time-limited",
+     "rule_items": 585.0475222687136,
+     "rule_abandoned": 0.133165253953726,
+     "best_fixed": "robot e-L [awake]",
+     "best_fixed_items": 580.5880041643428,
+     "best_fixed_abandoned": 0.15340151515151518,
+     "rule_vs_best_fixed": 0.007681037280109715,
+     "e_prewake_items": 577.9175885895515,
+     "rule_vs_e_prewake": 0.012337284450129271
+    },
+    "0.55": {
+     "rule_mode": "time-limited",
+     "rule_items": 585.777389722922,
+     "rule_abandoned": 0.13235917140068193,
+     "best_fixed": "robot e-L [awake]",
+     "best_fixed_items": 580.5880041643428,
+     "best_fixed_abandoned": 0.15340151515151512,
+     "rule_vs_best_fixed": 0.00893815497626127,
+     "e_prewake_items": 577.9175885895518,
+     "rule_vs_e_prewake": 0.013600210979133776
+    },
+    "0.6": {
+     "rule_mode": "time-limited",
+     "rule_items": 586.5105414737943,
+     "rule_abandoned": 0.13155065554712808,
+     "best_fixed": "robot e-L [awake]",
+     "best_fixed_items": 580.5880041643428,
+     "best_fixed_abandoned": 0.15340151515151507,
+     "rule_vs_best_fixed": 0.010200929517956592,
+     "e_prewake_items": 577.9175885895517,
+     "rule_vs_e_prewake": 0.01486882049257976
+    },
+    "0.65": {
+     "rule_mode": "time-limited",
+     "rule_items": 587.2469946783609,
+     "rule_abandoned": 0.1307397196955262,
+     "best_fixed": "robot e-L [awake]",
+     "best_fixed_items": 580.5880041643428,
+     "best_fixed_abandoned": 0.15340151515151507,
+     "rule_vs_best_fixed": 0.011469390456323003,
+     "e_prewake_items": 577.9175885895515,
+     "rule_vs_e_prewake": 0.016143142678142874
+    },
+    "0.7": {
+     "rule_mode": "time-limited",
+     "rule_items": 587.9867436598915,
+     "rule_abandoned": 0.12992639648149287,
+     "best_fixed": "robot e-L [awake]",
+     "best_fixed_items": 580.5880041643427,
+     "best_fixed_abandoned": 0.153401515151515,
+     "rule_vs_best_fixed": 0.012743528013807515,
+     "e_prewake_items": 577.9175885895518,
+     "rule_vs_e_prewake": 0.01742316771308916
+    },
+    "0.75": {
+     "rule_mode": "time-limited",
+     "rule_items": 588.7297611810458,
+     "rule_abandoned": 0.12911073593558894,
+     "best_fixed": "robot e-L [awake]",
+     "best_fixed_items": 580.5880041643427,
+     "best_fixed_abandoned": 0.15340151515151512,
+     "rule_vs_best_fixed": 0.014023295277038494,
+     "e_prewake_items": 577.9175885895518,
+     "rule_vs_e_prewake": 0.018708848467273498
+    },
+    "0.8": {
+     "rule_mode": "time-limited",
+     "rule_items": 589.4760008907813,
+     "rule_abandoned": 0.12829280285101655,
+     "best_fixed": "robot e-L [awake]",
+     "best_fixed_items": 580.5880041643427,
+     "best_fixed_abandoned": 0.15340151515151512,
+     "rule_vs_best_fixed": 0.015308612411362832,
+     "e_prewake_items": 577.9175885895518,
+     "rule_vs_e_prewake": 0.02000010473714542
+    },
+    "0.85": {
+     "rule_mode": "time-limited",
+     "rule_items": 590.2254003254047,
+     "rule_abandoned": 0.12747267391340297,
+     "best_fixed": "robot e-L [awake]",
+     "best_fixed_items": 580.5880041643427,
+     "best_fixed_abandoned": 0.1534015151515151,
+     "rule_vs_best_fixed": 0.016599371829828735,
+     "e_prewake_items": 577.9175885895518,
+     "rule_vs_e_prewake": 0.021296828438620574
+    },
+    "0.9": {
+     "rule_mode": "time-limited",
+     "rule_items": 590.9778840361834,
+     "rule_abandoned": 0.1266504348926416,
+     "best_fixed": "robot e-L [awake]",
+     "best_fixed_items": 580.5880041643426,
+     "best_fixed_abandoned": 0.1534015151515152,
+     "rule_vs_best_fixed": 0.017895443580160153,
+     "e_prewake_items": 577.9175885895518,
+     "rule_vs_e_prewake": 0.022598889018945023
+    },
+    "0.95": {
+     "rule_mode": "time-limited",
+     "rule_items": 591.7333665767533,
+     "rule_abandoned": 0.12582617807197824,
+     "best_fixed": "robot e-L [awake]",
+     "best_fixed_items": 580.5880041643428,
+     "best_fixed_abandoned": 0.1534015151515151,
+     "rule_vs_best_fixed": 0.01919668049024259,
+     "e_prewake_items": 577.9175885895519,
+     "rule_vs_e_prewake": 0.02390613862595825
+    }
+   },
+   "outage 120 s, 8 h": {
+    "0.25": {
+     "rule_mode": "battery-limited TL",
+     "rule_items": 624.8866011555579,
+     "rule_abandoned": 0.1370946684869426,
+     "best_fixed": "robot e-L [prewake]",
+     "best_fixed_items": 689.0044586358483,
+     "best_fixed_abandoned": 0.1534015151515152,
+     "rule_vs_best_fixed": -0.09305869748250495,
+     "e_prewake_items": 684.0641947506637,
+     "rule_vs_e_prewake": -0.08650883067586312
+    },
+    "0.35": {
+     "rule_mode": "battery-limited TL",
+     "rule_items": 626.5353742161271,
+     "rule_abandoned": 0.13547760642589007,
+     "best_fixed": "robot e-L [prewake]",
+     "best_fixed_items": 689.0044586358486,
+     "best_fixed_abandoned": 0.15340151515151507,
+     "rule_vs_best_fixed": -0.09066571868548312,
+     "e_prewake_items": 684.0641947506635,
+     "rule_vs_e_prewake": -0.08409856995293441
+    },
+    "0.45": {
+     "rule_mode": "battery-limited TL",
+     "rule_items": 628.1864602631495,
+     "rule_abandoned": 0.13386113442132905,
+     "best_fixed": "robot e-L [prewake]",
+     "best_fixed_items": 689.0044586358486,
+     "best_fixed_abandoned": 0.15340151515151507,
+     "rule_vs_best_fixed": -0.08826938289065922,
+     "e_prewake_items": 684.0641947506638,
+     "rule_vs_e_prewake": -0.08168492798820048
+    },
+    "0.5": {
+     "rule_mode": "battery-limited TL",
+     "rule_items": 629.0125433955604,
+     "rule_abandoned": 0.13305337504896816,
+     "best_fixed": "robot e-L [prewake]",
+     "best_fixed_items": 689.0044586358484,
+     "best_fixed_abandoned": 0.15340151515151518,
+     "rule_vs_best_fixed": -0.08707043109570767,
+     "e_prewake_items": 684.0641947506633,
+     "rule_vs_e_prewake": -0.0804773174470399
+    },
+    "0.55": {
+     "rule_mode": "battery-limited TL",
+     "rule_items": 629.8389001771858,
+     "rule_abandoned": 0.13224600036179066,
+     "best_fixed": "robot e-L [prewake]",
+     "best_fixed_items": 689.0044586358484,
+     "best_fixed_abandoned": 0.15340151515151512,
+     "rule_vs_best_fixed": -0.08587108213465533,
+     "e_prewake_items": 684.0641947506637,
+     "rule_vs_e_prewake": -0.0792693068714736
+    },
+    "0.6": {
+     "rule_mode": "battery-limited TL",
+     "rule_items": 630.6654910036297,
+     "rule_abandoned": 0.1314390408034509,
+     "best_fixed": "robot e-L [prewake]",
+     "best_fixed_items": 689.0044586358486,
+     "best_fixed_abandoned": 0.15340151515151512,
+     "rule_vs_best_fixed": -0.08467139348811115,
+     "e_prewake_items": 684.0641947506637,
+     "rule_vs_e_prewake": -0.07806095415723002
+    },
+    "0.65": {
+     "rule_mode": "battery-limited TL",
+     "rule_items": 631.4922877208029,
+     "rule_abandoned": 0.13063251786107397,
+     "best_fixed": "robot e-L [prewake]",
+     "best_fixed_items": 689.0044586358484,
+     "best_fixed_abandoned": 0.15340151515151512,
+     "rule_vs_best_fixed": -0.08347140601805858,
+     "e_prewake_items": 684.0641947506634,
+     "rule_vs_e_prewake": -0.07685230046139546
+    },
+    "0.7": {
+     "rule_mode": "battery-limited TL",
+     "rule_items": 632.3192697723105,
+     "rule_abandoned": 0.12982644708470328,
+     "best_fixed": "robot e-L [prewake]",
+     "best_fixed_items": 689.0044586358483,
+     "best_fixed_abandoned": 0.15340151515151515,
+     "rule_vs_best_fixed": -0.08227114955942116,
+     "e_prewake_items": 684.0641947506635,
+     "rule_vs_e_prewake": -0.07564337583435976
+    },
+    "0.75": {
+     "rule_mode": "battery-limited TL",
+     "rule_items": 633.1464218026266,
+     "rule_abandoned": 0.1290208399636151,
+     "best_fixed": "robot e-L [prewake]",
+     "best_fixed_items": 689.0044586358484,
+     "best_fixed_abandoned": 0.15340151515151512,
+     "rule_vs_best_fixed": -0.08107064639873951,
+     "e_prewake_items": 684.0641947506637,
+     "rule_vs_e_prewake": -0.07443420272361456
+    },
+    "0.8": {
+     "rule_mode": "battery-limited TL",
+     "rule_items": 633.9737321129359,
+     "rule_abandoned": 0.1282157051340019,
+     "best_fixed": "robot e-L [prewake]",
+     "best_fixed_items": 689.0044586358484,
+     "best_fixed_abandoned": 0.15340151515151518,
+     "rule_vs_best_fixed": -0.07986991351531636,
+     "e_prewake_items": 684.0641947506638,
+     "rule_vs_e_prewake": -0.0732247982310863
+    },
+    "0.85": {
+     "rule_mode": "battery-limited TL",
+     "rule_items": 634.8011916358568,
+     "rule_abandoned": 0.127411049180212,
+     "best_fixed": "robot e-L [prewake]",
+     "best_fixed_items": 689.0044586358484,
+     "best_fixed_abandoned": 0.15340151515151504,
+     "rule_vs_best_fixed": -0.07866896406927193,
+     "e_prewake_items": 684.0641947506639,
+     "rule_vs_e_prewake": -0.07201517561193671
+    },
+    "0.9": {
+     "rule_mode": "battery-limited TL",
+     "rule_items": 635.6287932365765,
+     "rule_abandoned": 0.12660687718054908,
+     "best_fixed": "robot e-L [prewake]",
+     "best_fixed_items": 689.0044586358484,
+     "best_fixed_abandoned": 0.1534015151515152,
+     "rule_vs_best_fixed": -0.07746780841585521,
+     "e_prewake_items": 684.0641947506637,
+     "rule_vs_e_prewake": -0.0708053452961992
+    },
+    "0.95": {
+     "rule_mode": "battery-limited TL",
+     "rule_items": 636.4565312253366,
+     "rule_abandoned": 0.12580319308779347,
+     "best_fixed": "robot e-L [prewake]",
+     "best_fixed_items": 689.0044586358486,
+     "best_fixed_abandoned": 0.15340151515151515,
+     "rule_vs_best_fixed": -0.07626645481300798,
+     "e_prewake_items": 684.0641947506635,
+     "rule_vs_e_prewake": -0.06959531560145404
+    }
+   },
+   "outage 120 s, 4 h": {
+    "0.25": {
+     "rule_mode": "time-limited",
+     "rule_items": 581.5150689612234,
+     "rule_abandoned": 0.1370946684869426,
+     "best_fixed": "robot e-L [awake]",
+     "best_fixed_items": 580.5880041643426,
+     "best_fixed_abandoned": 0.1534015151515152,
+     "rule_vs_best_fixed": 0.001596768776191304,
+     "e_prewake_items": 577.9175885895519,
+     "rule_vs_e_prewake": 0.006224902032228252
+    },
+    "0.35": {
+     "rule_mode": "time-limited",
+     "rule_items": 582.975905633921,
+     "rule_abandoned": 0.13547760642589007,
+     "best_fixed": "robot e-L [awake]",
+     "best_fixed_items": 580.5880041643428,
+     "best_fixed_abandoned": 0.15340151515151507,
+     "rule_vs_best_fixed": 0.00411290183822377,
+     "e_prewake_items": 577.9175885895518,
+     "rule_vs_e_prewake": 0.008752661528634853
+    },
+    "0.45": {
+     "rule_mode": "time-limited",
+     "rule_items": 584.4385149525501,
+     "rule_abandoned": 0.13386113442132905,
+     "best_fixed": "robot e-L [awake]",
+     "best_fixed_items": 580.5880041643428,
+     "best_fixed_abandoned": 0.15340151515151507,
+     "rule_vs_best_fixed": 0.006632088091019783,
+     "e_prewake_items": 577.9175885895519,
+     "rule_vs_e_prewake": 0.011283488323850843
+    },
+    "0.5": {
+     "rule_mode": "time-limited",
+     "rule_items": 585.1701783415447,
+     "rule_abandoned": 0.13305337504896816,
+     "best_fixed": "robot e-L [awake]",
+     "best_fixed_items": 580.5880041643427,
+     "best_fixed_abandoned": 0.15340151515151518,
+     "rule_vs_best_fixed": 0.007892299090466404,
+     "e_prewake_items": 577.9175885895515,
+     "rule_vs_e_prewake": 0.012549522449547768
+    },
+    "0.55": {
+     "rule_mode": "time-limited",
+     "rule_items": 585.9020000621696,
+     "rule_abandoned": 0.13224600036179066,
+     "best_fixed": "robot e-L [awake]",
+     "best_fixed_items": 580.5880041643428,
+     "best_fixed_abandoned": 0.15340151515151512,
+     "rule_vs_best_fixed": 0.009152782799009662,
+     "e_prewake_items": 577.9175885895515,
+     "rule_vs_e_prewake": 0.013815830544463115
+    },
+    "0.6": {
+     "rule_mode": "time-limited",
+     "rule_items": 586.6339430710428,
+     "rule_abandoned": 0.1314390408034509,
+     "best_fixed": "robot e-L [awake]",
+     "best_fixed_items": 580.5880041643428,
+     "best_fixed_abandoned": 0.15340151515151512,
+     "rule_vs_best_fixed": 0.010413475413433959,
+     "e_prewake_items": 577.9175885895515,
+     "rule_vs_e_prewake": 0.015082348510562227
+    },
+    "0.65": {
+     "rule_mode": "time-limited",
+     "rule_items": 587.3659810298379,
+     "rule_abandoned": 0.13063251786107397,
+     "best_fixed": "robot e-L [awake]",
+     "best_fixed_items": 580.5880041643426,
+     "best_fixed_abandoned": 0.15340151515151512,
+     "rule_vs_best_fixed": 0.01167433156882236,
+     "e_prewake_items": 577.9175885895517,
+     "rule_vs_e_prewake": 0.016349030773307627
+    },
+    "0.7": {
+     "rule_mode": "time-limited",
+     "rule_items": 588.0980947032845,
+     "rule_abandoned": 0.12982644708470328,
+     "best_fixed": "robot e-L [awake]",
+     "best_fixed_items": 580.5880041643427,
+     "best_fixed_abandoned": 0.15340151515151515,
+     "rule_vs_best_fixed": 0.01293531813450266,
+     "e_prewake_items": 577.9175885895518,
+     "rule_vs_e_prewake": 0.017615844048939344
+    },
+    "0.75": {
+     "rule_mode": "time-limited",
+     "rule_items": 588.8302697182959,
+     "rule_abandoned": 0.1290208399636151,
+     "best_fixed": "robot e-L [awake]",
+     "best_fixed_items": 580.5880041643427,
+     "best_fixed_abandoned": 0.15340151515151512,
+     "rule_vs_best_fixed": 0.014196410354389899,
+     "e_prewake_items": 577.9175885895519,
+     "rule_vs_e_prewake": 0.018882763466980146
+    },
+    "0.8": {
+     "rule_mode": "time-limited",
+     "rule_items": 589.5624951203076,
+     "rule_abandoned": 0.1282157051340019,
+     "best_fixed": "robot e-L [awake]",
+     "best_fixed_items": 580.5880041643428,
+     "best_fixed_abandoned": 0.15340151515151518,
+     "rule_vs_best_fixed": 0.0154575893604314,
+     "e_prewake_items": 577.9175885895517,
+     "rule_vs_e_prewake": 0.02014977007219354
+    },
+    "0.85": {
+     "rule_mode": "time-limited",
+     "rule_items": 590.2947624147455,
+     "rule_abandoned": 0.127411049180212,
+     "best_fixed": "robot e-L [awake]",
+     "best_fixed_items": 580.5880041643427,
+     "best_fixed_abandoned": 0.15340151515151504,
+     "rule_vs_best_fixed": 0.016718840521643186,
+     "e_prewake_items": 577.9175885895518,
+     "rule_vs_e_prewake": 0.021416849165987628
+    },
+    "0.9": {
+     "rule_mode": "time-limited",
+     "rule_items": 591.0270649136639,
+     "rule_abandoned": 0.12660687718054908,
+     "best_fixed": "robot e-L [awake]",
+     "best_fixed_items": 580.5880041643426,
+     "best_fixed_abandoned": 0.1534015151515152,
+     "rule_vs_best_fixed": 0.01798015231876282,
+     "e_prewake_items": 577.9175885895518,
+     "rule_vs_e_prewake": 0.02268398917587322
+    },
+    "0.95": {
+     "rule_mode": "time-limited",
+     "rule_items": 591.7593972799838,
+     "rule_abandoned": 0.12580319308779347,
+     "best_fixed": "robot e-L [awake]",
+     "best_fixed_items": 580.5880041643426,
+     "best_fixed_abandoned": 0.15340151515151515,
+     "rule_vs_best_fixed": 0.019241515559248468,
+     "e_prewake_items": 577.9175885895519,
+     "rule_vs_e_prewake": 0.023951180866832233
+    }
+   },
+   "intervals_8h_5s": {
+    "0.5:rule_vs_best_fixed": {
+     "estimate": -0.08726097365059049,
+     "ci95_objects_resampled": [
+      -0.12165844429593835,
+      -0.057210638692801005
+     ]
+    },
+    "0.5:rule_vs_e_prewake": {
+     "estimate": -0.08066923608695942,
+     "ci95_objects_resampled": [
+      -0.09931490112252482,
+      -0.06324521068468378
+     ]
+    },
+    "0.75:rule_vs_best_fixed": {
+     "estimate": -0.08122683395152475,
+     "ci95_objects_resampled": [
+      -0.12226291204007976,
+      -0.04480979163137657
+     ]
+    },
+    "0.75:rule_vs_e_prewake": {
+     "estimate": -0.0745915182520086,
+     "ci95_objects_resampled": [
+      -0.10296720235162649,
+      -0.048471839866363074
+     ]
+    },
+    "0.95:rule_vs_best_fixed": {
+     "estimate": -0.07630691735214912,
+     "ci95_objects_resampled": [
+      -0.12391963978464685,
+      -0.03384618366048803
+     ]
+    },
+    "0.95:rule_vs_e_prewake": {
+     "estimate": -0.06963607035823005,
+     "ci95_objects_resampled": [
+      -0.10565832416661912,
+      -0.036553683071744565
+     ]
+    }
+   }
+  },
+  "industrial": {
+   "theta": null,
+   "outage 5 s, 8 h": {
+    "0.25": {
+     "rule_mode": "battery-limited TL",
+     "rule_items": 853.0769025238285,
+     "rule_abandoned": 0.13715996859371177,
+     "best_fixed": "robot e-L [awake]",
+     "best_fixed_items": 853.8031496223008,
+     "best_fixed_abandoned": 0.15340151515151507,
+     "rule_vs_best_fixed": -0.0008506025057339883,
+     "e_prewake_items": 847.6383708988201,
+     "rule_vs_e_prewake": 0.006416098906944834
+    },
+    "0.35": {
+     "rule_mode": "battery-limited TL",
+     "rule_items": 855.2813100612632,
+     "rule_abandoned": 0.13556922995011297,
+     "best_fixed": "robot e-L [awake]",
+     "best_fixed_items": 853.8031496223008,
+     "best_fixed_abandoned": 0.15340151515151507,
+     "rule_vs_best_fixed": 0.0017312660882269348,
+     "e_prewake_items": 847.63837089882,
+     "rule_vs_e_prewake": 0.009016745141372962
+    },
+    "0.45": {
+     "rule_mode": "battery-limited TL",
+     "rule_items": 857.5029360363834,
+     "rule_abandoned": 0.13396937524471045,
+     "best_fixed": "robot e-L [awake]",
+     "best_fixed_items": 853.8031496223009,
+     "best_fixed_abandoned": 0.1534015151515151,
+     "rule_vs_best_fixed": 0.004333301435722303,
+     "e_prewake_items": 847.63837089882,
+     "rule_vs_e_prewake": 0.011637704799870363
+    },
+    "0.5": {
+     "rule_mode": "battery-limited TL",
+     "rule_items": 858.6204537702943,
+     "rule_abandoned": 0.13316588105222796,
+     "best_fixed": "robot e-L [awake]",
+     "best_fixed_items": 853.8031496223008,
+     "best_fixed_abandoned": 0.15340151515151507,
+     "rule_vs_best_fixed": 0.0056421719106150015,
+     "e_prewake_items": 847.6383708988199,
+     "rule_vs_e_prewake": 0.012956094542805108
+    },
+    "0.55": {
+     "rule_mode": "battery-limited TL",
+     "rule_items": 859.7425540014049,
+     "rule_abandoned": 0.13235994271950652,
+     "best_fixed": "robot e-L [awake]",
+     "best_fixed_items": 853.8031496223009,
+     "best_fixed_abandoned": 0.1534015151515152,
+     "rule_vs_best_fixed": 0.0069564095444381024,
+     "e_prewake_items": 847.6383708988199,
+     "rule_vs_e_prewake": 0.014279890479415025
+    },
+    "0.6": {
+     "rule_mode": "battery-limited TL",
+     "rule_items": 860.8692835612482,
+     "rule_abandoned": 0.13155153561064445,
+     "best_fixed": "robot e-L [awake]",
+     "best_fixed_items": 853.8031496223009,
+     "best_fixed_abandoned": 0.15340151515151518,
+     "rule_vs_best_fixed": 0.008276069187696411,
+     "e_prewake_items": 847.6383708988199,
+     "rule_vs_e_prewake": 0.015609147859125816
+    },
+    "0.65": {
+     "rule_mode": "battery-limited TL",
+     "rule_items": 862.0006517298971,
+     "rule_abandoned": 0.13074066010751512,
+     "best_fixed": "robot e-L [awake]",
+     "best_fixed_items": 853.8031496223009,
+     "best_fixed_abandoned": 0.15340151515151518,
+     "rule_vs_best_fixed": 0.009601161709490658,
+     "e_prewake_items": 847.6383708988199,
+     "rule_vs_e_prewake": 0.016943877630088533
+    },
+    "0.7": {
+     "rule_mode": "battery-limited TL",
+     "rule_items": 863.1366301479001,
+     "rule_abandoned": 0.12992734166471753,
+     "best_fixed": "robot e-L [awake]",
+     "best_fixed_items": 853.8031496223008,
+     "best_fixed_abandoned": 0.1534015151515152,
+     "rule_vs_best_fixed": 0.010931653894376225,
+     "e_prewake_items": 847.63837089882,
+     "rule_vs_e_prewake": 0.018284046335285575
+    },
+    "0.75": {
+     "rule_mode": "battery-limited TL",
+     "rule_items": 864.2771559951616,
+     "rule_abandoned": 0.1291116286589281,
+     "best_fixed": "robot e-L [awake]",
+     "best_fixed_items": 853.8031496223008,
+     "best_fixed_abandoned": 0.1534015151515151,
+     "rule_vs_best_fixed": 0.01226747216556201,
+     "e_prewake_items": 847.6383708988202,
+     "rule_vs_e_prewake": 0.019629579862810997
+    },
+    "0.8": {
+     "rule_mode": "battery-limited TL",
+     "rule_items": 865.4221369313317,
+     "rule_abandoned": 0.12829358904675833,
+     "best_fixed": "robot e-L [awake]",
+     "best_fixed_items": 853.8031496223009,
+     "best_fixed_abandoned": 0.15340151515151532,
+     "rule_vs_best_fixed": 0.013608508371245387,
+     "e_prewake_items": 847.63837089882,
+     "rule_vs_e_prewake": 0.02098036927428626
+    },
+    "0.85": {
+     "rule_mode": "battery-limited TL",
+     "rule_items": 866.5714566961306,
+     "rule_abandoned": 0.12747330657670314,
+     "best_fixed": "robot e-L [awake]",
+     "best_fixed_items": 853.8031496223008,
+     "best_fixed_abandoned": 0.1534015151515152,
+     "rule_vs_best_fixed": 0.01495462634388045,
+     "e_prewake_items": 847.6383708988199,
+     "rule_vs_e_prewake": 0.022336277411833638
+    },
+    "0.9": {
+     "rule_mode": "battery-limited TL",
+     "rule_items": 867.724980655203,
+     "rule_abandoned": 0.126650877039964,
+     "best_fixed": "robot e-L [awake]",
+     "best_fixed_items": 853.8031496223009,
+     "best_fixed_abandoned": 0.15340151515151515,
+     "rule_vs_best_fixed": 0.016305668395649286,
+     "e_prewake_items": 847.63837089882,
+     "rule_vs_e_prewake": 0.02369714544078927
+    },
+    "0.95": {
+     "rule_mode": "battery-limited TL",
+     "rule_items": 868.8825608822419,
+     "rule_abandoned": 0.12582640483813004,
+     "best_fixed": "robot e-L [awake]",
+     "best_fixed_items": 853.8031496223008,
+     "best_fixed_abandoned": 0.1534015151515151,
+     "rule_vs_best_fixed": 0.017661461270799705,
+     "e_prewake_items": 847.6383708988201,
+     "rule_vs_e_prewake": 0.025062798845331802
+    }
+   },
+   "outage 5 s, 4 h": {
+    "0.25": {
+     "rule_mode": "time-limited",
+     "rule_items": 579.5183710675443,
+     "rule_abandoned": 0.13715996859371177,
+     "best_fixed": "robot e-L [awake]",
+     "best_fixed_items": 578.3286361810458,
+     "best_fixed_abandoned": 0.15340151515151507,
+     "rule_vs_best_fixed": 0.0020571951863819216,
+     "e_prewake_items": 575.5365156685083,
+     "rule_vs_e_prewake": 0.0069185104517841545
+    },
+    "0.35": {
+     "rule_mode": "time-limited",
+     "rule_items": 581.132840171109,
+     "rule_abandoned": 0.13556922995011297,
+     "best_fixed": "robot e-L [awake]",
+     "best_fixed_items": 578.3286361810459,
+     "best_fixed_abandoned": 0.15340151515151507,
+     "rule_vs_best_fixed": 0.004848807087576512,
+     "e_prewake_items": 575.5365156685085,
+     "rule_vs_e_prewake": 0.009723665397842085
+    },
+    "0.45": {
+     "rule_mode": "time-limited",
+     "rule_items": 582.7602127216794,
+     "rule_abandoned": 0.13396937524471045,
+     "best_fixed": "robot e-L [awake]",
+     "best_fixed_items": 578.3286361810459,
+     "best_fixed_abandoned": 0.1534015151515151,
+     "rule_vs_best_fixed": 0.007662730605728196,
+     "e_prewake_items": 575.5365156685084,
+     "rule_vs_e_prewake": 0.0125512402019885
+    },
+    "0.5": {
+     "rule_mode": "time-limited",
+     "rule_items": 583.5789546666629,
+     "rule_abandoned": 0.13316588105222796,
+     "best_fixed": "robot e-L [awake]",
+     "best_fixed_items": 578.3286361810458,
+     "best_fixed_abandoned": 0.15340151515151507,
+     "rule_vs_best_fixed": 0.009078434227789867,
+     "e_prewake_items": 575.5365156685084,
+     "rule_vs_e_prewake": 0.013973811876754505
+    },
+    "0.55": {
+     "rule_mode": "time-limited",
+     "rule_items": 584.401181523286,
+     "rule_abandoned": 0.13235994271950652,
+     "best_fixed": "robot e-L [awake]",
+     "best_fixed_items": 578.3286361810459,
+     "best_fixed_abandoned": 0.1534015151515152,
+     "rule_vs_best_fixed": 0.010500163682607422,
+     "e_prewake_items": 575.5365156685084,
+     "rule_vs_e_prewake": 0.015402438617610592
+    },
+    "0.6": {
+     "rule_mode": "time-limited",
+     "rule_items": 585.2269553877718,
+     "rule_abandoned": 0.13155153561064445,
+     "best_fixed": "robot e-L [awake]",
+     "best_fixed_items": 578.3286361810458,
+     "best_fixed_abandoned": 0.15340151515151518,
+     "rule_vs_best_fixed": 0.011928026342044262,
+     "e_prewake_items": 575.5365156685084,
+     "rule_vs_e_prewake": 0.016837228317316377
+    },
+    "0.65": {
+     "rule_mode": "time-limited",
+     "rule_items": 586.0563112352487,
+     "rule_abandoned": 0.13074066010751512,
+     "best_fixed": "robot e-L [awake]",
+     "best_fixed_items": 578.3286361810457,
+     "best_fixed_abandoned": 0.15340151515151518,
+     "rule_vs_best_fixed": 0.013362082682317533,
+     "e_prewake_items": 575.5365156685084,
+     "rule_vs_e_prewake": 0.018278241745480095
+    },
+    "0.7": {
+     "rule_mode": "time-limited",
+     "rule_items": 586.8892553090168,
+     "rule_abandoned": 0.12992734166471753,
+     "best_fixed": "robot e-L [awake]",
+     "best_fixed_items": 578.3286361810458,
+     "best_fixed_abandoned": 0.1534015151515152,
+     "rule_vs_best_fixed": 0.014802343498846016,
+     "e_prewake_items": 575.5365156685085,
+     "rule_vs_e_prewake": 0.019725489749892855
+    },
+    "0.75": {
+     "rule_mode": "time-limited",
+     "rule_items": 587.7257664692248,
+     "rule_abandoned": 0.1291116286589281,
+     "best_fixed": "robot e-L [awake]",
+     "best_fixed_items": 578.3286361810458,
+     "best_fixed_abandoned": 0.1534015151515151,
+     "rule_vs_best_fixed": 0.0162487722382767,
+     "e_prewake_items": 575.5365156685084,
+     "rule_vs_e_prewake": 0.021178935599869053
+    },
+    "0.8": {
+     "rule_mode": "time-limited",
+     "rule_items": 588.565799280572,
+     "rule_abandoned": 0.12829358904675833,
+     "best_fixed": "robot e-L [awake]",
+     "best_fixed_items": 578.3286361810458,
+     "best_fixed_abandoned": 0.15340151515151532,
+     "rule_vs_best_fixed": 0.01770129033749157,
+     "e_prewake_items": 575.5365156685082,
+     "rule_vs_e_prewake": 0.022638500351154667
+    },
+    "0.85": {
+     "rule_mode": "time-limited",
+     "rule_items": 589.4092879077285,
+     "rule_abandoned": 0.12747330657670314,
+     "best_fixed": "robot e-L [awake]",
+     "best_fixed_items": 578.3286361810459,
+     "best_fixed_abandoned": 0.1534015151515152,
+     "rule_vs_best_fixed": 0.019159783959260546,
+     "e_prewake_items": 575.5365156685085,
+     "rule_vs_e_prewake": 0.02410406961425582
+    },
+    "0.9": {
+     "rule_mode": "time-limited",
+     "rule_items": 590.2561501887466,
+     "rule_abandoned": 0.126650877039964,
+     "best_fixed": "robot e-L [awake]",
+     "best_fixed_items": 578.3286361810458,
+     "best_fixed_abandoned": 0.15340151515151515,
+     "rule_vs_best_fixed": 0.020624111035661752,
+     "e_prewake_items": 575.5365156685085,
+     "rule_vs_e_prewake": 0.025575500632033066
+    },
+    "0.95": {
+     "rule_mode": "time-limited",
+     "rule_items": 591.1062915045578,
+     "rule_abandoned": 0.12582640483813004,
+     "best_fixed": "robot e-L [awake]",
+     "best_fixed_items": 578.3286361810458,
+     "best_fixed_abandoned": 0.1534015151515151,
+     "rule_vs_best_fixed": 0.02209410795890787,
+     "e_prewake_items": 575.5365156685085,
+     "rule_vs_e_prewake": 0.027052629002982442
+    }
+   },
+   "outage 120 s, 8 h": {
+    "0.25": {
+     "rule_mode": "battery-limited TL",
+     "rule_items": 853.1828396285795,
+     "rule_abandoned": 0.13708892342951368,
+     "best_fixed": "robot e-L [awake]",
+     "best_fixed_items": 853.8031496223008,
+     "best_fixed_abandoned": 0.15340151515151515,
+     "rule_vs_best_fixed": -0.0007265257735296071,
+     "e_prewake_items": 847.6383708988201,
+     "rule_vs_e_prewake": 0.006541078035294801
+    },
+    "0.35": {
+     "rule_mode": "battery-limited TL",
+     "rule_items": 855.4303890826682,
+     "rule_abandoned": 0.13546940693366497,
+     "best_fixed": "robot e-L [awake]",
+     "best_fixed_items": 853.8031496223009,
+     "best_fixed_abandoned": 0.1534015151515151,
+     "rule_vs_best_fixed": 0.0019058719343998387,
+     "e_prewake_items": 847.63837089882,
+     "rule_vs_e_prewake": 0.0091926208762656
+    },
+    "0.45": {
+     "rule_mode": "battery-limited TL",
+     "rule_items": 857.6793796805251,
+     "rule_abandoned": 0.13385141747379128,
+     "best_fixed": "robot e-L [awake]",
+     "best_fixed_items": 853.8031496223009,
+     "best_fixed_abandoned": 0.15340151515151512,
+     "rule_vs_best_fixed": 0.004539957553376217,
+     "e_prewake_items": 847.6383708988199,
+     "rule_vs_e_prewake": 0.011845863904270892
+    },
+    "0.5": {
+     "rule_mode": "battery-limited TL",
+     "rule_items": 858.8040040356116,
+     "rule_abandoned": 0.13304327026174367,
+     "best_fixed": "robot e-L [awake]",
+     "best_fixed_items": 853.8031496223008,
+     "best_fixed_abandoned": 0.15340151515151512,
+     "rule_vs_best_fixed": 0.005857151517329351,
+     "e_prewake_items": 847.6383708988196,
+     "rule_vs_e_prewake": 0.013172637672067777
+    },
+    "0.55": {
+     "rule_mode": "battery-limited TL",
+     "rule_items": 859.9286064441345,
+     "rule_abandoned": 0.13223575949176747,
+     "best_fixed": "robot e-L [awake]",
+     "best_fixed_items": 853.8031496223009,
+     "best_fixed_abandoned": 0.1534015151515151,
+     "rule_vs_best_fixed": 0.007174319776804827,
+     "e_prewake_items": 847.6383708988199,
+     "rule_vs_e_prewake": 0.014499385548441213
+    },
+    "0.6": {
+     "rule_mode": "battery-limited TL",
+     "rule_items": 861.053137588806,
+     "rule_abandoned": 0.13142891736929563,
+     "best_fixed": "robot e-L [awake]",
+     "best_fixed_items": 853.8031496223009,
+     "best_fixed_abandoned": 0.15340151515151512,
+     "rule_vs_best_fixed": 0.00849140456990849,
+     "e_prewake_items": 847.6383708988202,
+     "rule_vs_e_prewake": 0.01582604935140086
+    },
+    "0.65": {
+     "rule_mode": "battery-limited TL",
+     "rule_items": 862.1775624839779,
+     "rule_abandoned": 0.13062276643138174,
+     "best_fixed": "robot e-L [awake]",
+     "best_fixed_items": 853.8031496223009,
+     "best_fixed_abandoned": 0.15340151515151518,
+     "rule_vs_best_fixed": 0.00980836492039372,
+     "e_prewake_items": 847.6383708988199,
+     "rule_vs_e_prewake": 0.017152587806685826
+    },
+    "0.7": {
+     "rule_mode": "battery-limited TL",
+     "rule_items": 863.3018556336309,
+     "rule_abandoned": 0.12981732281379033,
+     "best_fixed": "robot e-L [awake]",
+     "best_fixed_items": 853.8031496223008,
+     "best_fixed_abandoned": 0.15340151515151512,
+     "rule_vs_best_fixed": 0.011125170966553632,
+     "e_prewake_items": 847.63837089882,
+     "rule_vs_e_prewake": 0.018478970835406727
+    },
+    "0.75": {
+     "rule_mode": "battery-limited TL",
+     "rule_items": 864.4259980265083,
+     "rule_abandoned": 0.12901259827852454,
+     "best_fixed": "robot e-L [awake]",
+     "best_fixed_items": 853.8031496223008,
+     "best_fixed_abandoned": 0.15340151515151515,
+     "rule_vs_best_fixed": 0.012441800441830964,
+     "e_prewake_items": 847.6383708988202,
+     "rule_vs_e_prewake": 0.01980517600906473
+    },
+    "0.8": {
+     "rule_mode": "battery-limited TL",
+     "rule_items": 865.5499752041877,
+     "rule_abandoned": 0.1282086015174139,
+     "best_fixed": "robot e-L [awake]",
+     "best_fixed_items": 853.8031496223008,
+     "best_fixed_abandoned": 0.15340151515151515,
+     "rule_vs_best_fixed": 0.013758236412085623,
+     "e_prewake_items": 847.63837089882,
+     "rule_vs_e_prewake": 0.021131186270360258
+    },
+    "0.85": {
+     "rule_mode": "battery-limited TL",
+     "rule_items": 866.6737759805352,
+     "rule_abandoned": 0.1274053390161883,
+     "best_fixed": "robot e-L [awake]",
+     "best_fixed_items": 853.8031496223008,
+     "best_fixed_abandoned": 0.15340151515151526,
+     "rule_vs_best_fixed": 0.015074465775779755,
+     "e_prewake_items": 847.6383708988199,
+     "rule_vs_e_prewake": 0.022456988422469015
+    },
+    "0.9": {
+     "rule_mode": "battery-limited TL",
+     "rule_items": 867.7973915701037,
+     "rule_abandoned": 0.1266028156426195,
+     "best_fixed": "robot e-L [awake]",
+     "best_fixed_items": 853.8031496223009,
+     "best_fixed_abandoned": 0.15340151515151507,
+     "rule_vs_best_fixed": 0.016390478243133,
+     "e_prewake_items": 847.63837089882,
+     "rule_vs_e_prewake": 0.023782572100774058
+    },
+    "0.95": {
+     "rule_mode": "battery-limited TL",
+     "rule_items": 868.9208149808862,
+     "rule_abandoned": 0.1258010350562843,
+     "best_fixed": "robot e-L [awake]",
+     "best_fixed_items": 853.8031496223009,
+     "best_fixed_abandoned": 0.15340151515151518,
+     "rule_vs_best_fixed": 0.017706265624896078,
+     "e_prewake_items": 847.6383708988202,
+     "rule_vs_e_prewake": 0.025107929056465972
+    }
+   },
+   "outage 120 s, 4 h": {
+    "0.25": {
+     "rule_mode": "time-limited",
+     "rule_items": 579.592543585417,
+     "rule_abandoned": 0.13708892342951368,
+     "best_fixed": "robot e-L [awake]",
+     "best_fixed_items": 578.3286361810458,
+     "best_fixed_abandoned": 0.15340151515151515,
+     "rule_vs_best_fixed": 0.002185448420326086,
+     "e_prewake_items": 575.5365156685083,
+     "rule_vs_e_prewake": 0.007047385885146751
+    },
+    "0.35": {
+     "rule_mode": "time-limited",
+     "rule_items": 581.2386100729406,
+     "rule_abandoned": 0.13546940693366497,
+     "best_fixed": "robot e-L [awake]",
+     "best_fixed_items": 578.3286361810458,
+     "best_fixed_abandoned": 0.1534015151515151,
+     "rule_vs_best_fixed": 0.005031696011303488,
+     "e_prewake_items": 575.5365156685085,
+     "rule_vs_e_prewake": 0.009907441577028164
+    },
+    "0.45": {
+     "rule_mode": "time-limited",
+     "rule_items": 582.8865522425906,
+     "rule_abandoned": 0.13385141747379128,
+     "best_fixed": "robot e-L [awake]",
+     "best_fixed_items": 578.3286361810459,
+     "best_fixed_abandoned": 0.15340151515151512,
+     "rule_vs_best_fixed": 0.00788118688301953,
+     "e_prewake_items": 575.5365156685083,
+     "rule_vs_e_prewake": 0.012770756283891016
+    },
+    "0.5": {
+     "rule_mode": "time-limited",
+     "rule_items": 583.7109020541914,
+     "rule_abandoned": 0.13304327026174367,
+     "best_fixed": "robot e-L [awake]",
+     "best_fixed_items": 578.3286361810458,
+     "best_fixed_abandoned": 0.15340151515151512,
+     "rule_vs_best_fixed": 0.009306587183175008,
+     "e_prewake_items": 575.5365156685084,
+     "rule_vs_e_prewake": 0.014203071678585033
+    },
+    "0.55": {
+     "rule_mode": "time-limited",
+     "rule_items": 584.5354188353195,
+     "rule_abandoned": 0.13223575949176747,
+     "best_fixed": "robot e-L [awake]",
+     "best_fixed_items": 578.3286361810459,
+     "best_fixed_abandoned": 0.1534015151515151,
+     "rule_vs_best_fixed": 0.010732276193791357,
+     "e_prewake_items": 575.5365156685083,
+     "rule_vs_e_prewake": 0.01563567718437242
+    },
+    "0.6": {
+     "rule_mode": "time-limited",
+     "rule_items": 585.3600634463044,
+     "rule_abandoned": 0.13142891736929563,
+     "best_fixed": "robot e-L [awake]",
+     "best_fixed_items": 578.3286361810458,
+     "best_fixed_abandoned": 0.15340151515151512,
+     "rule_vs_best_fixed": 0.012158186237655633,
+     "e_prewake_items": 575.5365156685084,
+     "rule_vs_e_prewake": 0.01706850479571309
+    },
+    "0.65": {
+     "rule_mode": "time-limited",
+     "rule_items": 586.1848080801348,
+     "rule_abandoned": 0.13062276643138174,
+     "best_fixed": "robot e-L [awake]",
+     "best_fixed_items": 578.3286361810458,
+     "best_fixed_abandoned": 0.15340151515151518,
+     "rule_vs_best_fixed": 0.013584269233089863,
+     "e_prewake_items": 575.5365156685084,
+     "rule_vs_e_prewake": 0.018501506197670103
+    },
+    "0.7": {
+     "rule_mode": "time-limited",
+     "rule_items": 587.0096324419433,
+     "rule_abandoned": 0.12981732281379033,
+     "best_fixed": "robot e-L [awake]",
+     "best_fixed_items": 578.3286361810458,
+     "best_fixed_abandoned": 0.15340151515151512,
+     "rule_vs_best_fixed": 0.015010490087818962,
+     "e_prewake_items": 575.5365156685084,
+     "rule_vs_e_prewake": 0.019934646127723887
+    },
+    "0.75": {
+     "rule_mode": "time-limited",
+     "rule_items": 587.8345213749667,
+     "rule_abandoned": 0.12901259827852454,
+     "best_fixed": "robot e-L [awake]",
+     "best_fixed_items": 578.3286361810458,
+     "best_fixed_abandoned": 0.15340151515151515,
+     "rule_vs_best_fixed": 0.016436822593970835,
+     "e_prewake_items": 575.5365156685084,
+     "rule_vs_e_prewake": 0.021367898250858497
+    },
+    "0.8": {
+     "rule_mode": "time-limited",
+     "rule_items": 588.6594633325554,
+     "rule_abandoned": 0.1282086015174139,
+     "best_fixed": "robot e-L [awake]",
+     "best_fixed_items": 578.3286361810458,
+     "best_fixed_abandoned": 0.15340151515151515,
+     "rule_vs_best_fixed": 0.01786324678599449,
+     "e_prewake_items": 575.5365156685082,
+     "rule_vs_e_prewake": 0.02280124250466442
+    },
+    "0.85": {
+     "rule_mode": "time-limited",
+     "rule_items": 589.4844493644614,
+     "rule_abandoned": 0.1274053390161883,
+     "best_fixed": "robot e-L [awake]",
+     "best_fixed_items": 578.3286361810458,
+     "best_fixed_abandoned": 0.15340151515151526,
+     "rule_vs_best_fixed": 0.019289747187831274,
+     "e_prewake_items": 575.5365156685085,
+     "rule_vs_e_prewake": 0.024234663338001727
+    },
+    "0.9": {
+     "rule_mode": "time-limited",
+     "rule_items": 590.3094724263262,
+     "rule_abandoned": 0.1266028156426195,
+     "best_fixed": "robot e-L [awake]",
+     "best_fixed_items": 578.3286361810458,
+     "best_fixed_abandoned": 0.15340151515151507,
+     "rule_vs_best_fixed": 0.02071631161893528,
+     "e_prewake_items": 575.5365156685084,
+     "rule_vs_e_prewake": 0.025668148511234667
+    },
+    "0.95": {
+     "rule_mode": "time-limited",
+     "rule_items": 591.1345268982864,
+     "rule_abandoned": 0.1258010350562843,
+     "best_fixed": "robot e-L [awake]",
+     "best_fixed_items": 578.3286361810458,
+     "best_fixed_abandoned": 0.15340151515151518,
+     "rule_vs_best_fixed": 0.022142930361884527,
+     "e_prewake_items": 575.5365156685084,
+     "rule_vs_e_prewake": 0.02710168825979742
+    }
+   },
+   "intervals_8h_5s": {
+    "0.5:rule_vs_best_fixed": {
+     "estimate": 0.0056421719106150015,
+     "ci95_objects_resampled": [
+      -0.030476628075558194,
+      0.03617054646410638
+     ]
+    },
+    "0.5:rule_vs_e_prewake": {
+     "estimate": 0.012956094542805108,
+     "ci95_objects_resampled": [
+      -0.00603298845021282,
+      0.030355774049752253
+     ]
+    },
+    "0.75:rule_vs_best_fixed": {
+     "estimate": 0.01226747216556201,
+     "ci95_objects_resampled": [
+      -0.030441194315015373,
+      0.049493825141104654
+     ]
+    },
+    "0.75:rule_vs_e_prewake": {
+     "estimate": 0.019629579862810997,
+     "ci95_objects_resampled": [
+      -0.00859334442969011,
+      0.04568626279937586
+     ]
+    },
+    "0.95:rule_vs_best_fixed": {
+     "estimate": 0.017661461270799705,
+     "ci95_objects_resampled": [
+      -0.0314305296895358,
+      0.0605931977377778
+     ]
+    },
+    "0.95:rule_vs_e_prewake": {
+     "estimate": 0.025062798845331802,
+     "ci95_objects_resampled": [
+      -0.010695711847175758,
+      0.05815062020728525
+     ]
+    }
+   }
+  },
+  "note": "secondary, exploratory; selection half = even placement seeds, evaluation half = odd; [A] mixed items use each method's own measured attempt rates; cap = e-e-e (GPU awake) + 1 point; latency limit 5% of attempts over 1 s; theta margin = max(1 point, 2 x selection-half bootstrap SE)"
+ },
+ "mc_check": {
+  "light:aaa:A0.991:D5.0": {
+   "mc_delivery_per_s": 0.03513916681199888,
+   "cf_delivery_per_s": 0.03512261581288166,
+   "mc_energy_w": 50.26706180057928,
+   "cf_energy_w": 50.26710137959205,
+   "within_0.5pct": true
+  },
+  "light:aaa:A0.5:D120.0": {
+   "mc_delivery_per_s": 0.035138498401642924,
+   "cf_delivery_per_s": 0.03512261581288167,
+   "mc_energy_w": 50.26708793217259,
+   "cf_energy_w": 50.26710137959206,
+   "within_0.5pct": true
+  },
+  "light:eee:A0.991:D5.0": {
+   "mc_delivery_per_s": 0.04016581295740073,
+   "cf_delivery_per_s": 0.040163958210652405,
+   "mc_energy_w": 50.268247554552104,
+   "cf_energy_w": 50.2682733240015,
+   "within_0.5pct": true
+  },
+  "light:eee:A0.5:D120.0": {
+   "mc_delivery_per_s": 0.040172560742921595,
+   "cf_delivery_per_s": 0.040163958210652405,
+   "mc_energy_w": 50.2682610824169,
+   "cf_energy_w": 50.2682733240015,
+   "within_0.5pct": true
+  },
+  "light:eee_prewake:A0.991:D5.0": {
+   "mc_delivery_per_s": 0.04016581295740073,
+   "cf_delivery_per_s": 0.040163958210652405,
+   "mc_energy_w": 45.628012555593735,
+   "cf_energy_w": 45.62851399250296,
+   "within_0.5pct": true
+  },
+  "light:eee_prewake:A0.5:D120.0": {
+   "mc_delivery_per_s": 0.040172560742921595,
+   "cf_delivery_per_s": 0.040163958210652405,
+   "mc_energy_w": 45.62827579102297,
+   "cf_energy_w": 45.62851399250297,
+   "within_0.5pct": true
+  },
+  "light:LLL:A0.991:D5.0": {
+   "mc_delivery_per_s": 0.0344579341897452,
+   "cf_delivery_per_s": 0.034451082989136364,
+   "mc_energy_w": 44.34467912066822,
+   "cf_energy_w": 44.3446997897608,
+   "within_0.5pct": true
+  },
+  "light:LLL:A0.5:D120.0": {
+   "mc_delivery_per_s": 0.034482541693905744,
+   "cf_delivery_per_s": 0.034451082989136364,
+   "mc_energy_w": 44.34468647110446,
+   "cf_energy_w": 44.344699789760796,
+   "within_0.5pct": true
+  },
+  "light:O:A0.991:D5.0": {
+   "mc_delivery_per_s": 0.040020788090162976,
+   "cf_delivery_per_s": 0.040013787258427656,
+   "mc_energy_w": 44.3164301442687,
+   "cf_energy_w": 44.31618248551179,
+   "within_0.5pct": true
+  },
+  "light:O:A0.5:D120.0": {
+   "mc_delivery_per_s": 0.03694490034926622,
+   "cf_delivery_per_s": 0.03694922274007743,
+   "mc_energy_w": 44.87290777970918,
+   "cf_energy_w": 44.87012449007721,
+   "within_0.5pct": true
+  },
+  "industrial:aaa:A0.991:D5.0": {
+   "mc_delivery_per_s": 0.03502362897979557,
+   "cf_delivery_per_s": 0.0350058962720856,
+   "mc_energy_w": 249.4505184871584,
+   "cf_energy_w": 249.47424329881738,
+   "within_0.5pct": true
+  },
+  "industrial:aaa:A0.5:D120.0": {
+   "mc_delivery_per_s": 0.0350203627730213,
+   "cf_delivery_per_s": 0.0350058962720856,
+   "mc_energy_w": 249.47556856428147,
+   "cf_energy_w": 249.47424329881733,
+   "within_0.5pct": true
+  },
+  "industrial:eee:A0.991:D5.0": {
+   "mc_delivery_per_s": 0.039998255393304316,
+   "cf_delivery_per_s": 0.039997515492253284,
+   "mc_energy_w": 249.36055009026092,
+   "cf_energy_w": 249.38008532939625,
+   "within_0.5pct": true
+  },
+  "industrial:eee:A0.5:D120.0": {
+   "mc_delivery_per_s": 0.04000561145556457,
+   "cf_delivery_per_s": 0.03999751549225327,
+   "mc_energy_w": 249.37878889175914,
+   "cf_energy_w": 249.3800853293962,
+   "within_0.5pct": true
+  },
+  "industrial:LLL:A0.991:D5.0": {
+   "mc_delivery_per_s": 0.034388944619916324,
+   "cf_delivery_per_s": 0.03438254213007127,
+   "mc_energy_w": 251.00840019692646,
+   "cf_energy_w": 251.03609853179339,
+   "within_0.5pct": true
+  },
+  "industrial:LLL:A0.5:D120.0": {
+   "mc_delivery_per_s": 0.03441489136374455,
+   "cf_delivery_per_s": 0.03438254213007126,
+   "mc_energy_w": 251.03780229969158,
+   "cf_energy_w": 251.03609853179339,
+   "within_0.5pct": true
+  },
+  "industrial:O:A0.991:D5.0": {
+   "mc_delivery_per_s": 0.04004947221580444,
+   "cf_delivery_per_s": 0.040041735958899524,
+   "mc_energy_w": 249.26366177907008,
+   "cf_energy_w": 249.2740910970427,
+   "within_0.5pct": true
+  },
+  "industrial:O:A0.5:D120.0": {
+   "mc_delivery_per_s": 0.04003068256274567,
+   "cf_delivery_per_s": 0.040018472931583254,
+   "mc_energy_w": 249.33074710208814,
+   "cf_energy_w": 249.32660640792474,
+   "within_0.5pct": true
+  }
+ },
+ "mc_check_all_within_0.5pct": true,
+ "posthoc": {
+  "P1_all_scenes": {
+   "0.5": {
+    "rule": {
+     "items": 620.9228943536854,
+     "items_ci95": [
+      562.9825657840255,
+      669.6876888854372
+     ],
+     "abandoned": 0.1389448359840369,
+     "over_1s_share": 0.0,
+     "ends_by_time": false,
+     "vs e pre-wake": -0.092845540471996,
+     "vs e pre-wake ci95": [
+      -0.10635306937533494,
+      -0.07997269859995912
+     ],
+     "abandoned diff vs e pre-wake (points)": 0.23707619099628818,
+     "vs e awake": -0.0006010643666131132,
+     "vs e awake ci95": [
+      -0.015784863464497857,
+      0.013749774157777925
+     ],
+     "abandoned diff vs e awake (points)": 0.23707619099628818
+    },
+    "O on-demand": {
+     "items": 636.0457409578485,
+     "items_ci95": [
+      574.9934093519198,
+      687.4868040887478
+     ],
+     "abandoned": 0.13894872976501613,
+     "over_1s_share": 0.4994324996863076,
+     "ends_by_time": false,
+     "vs e pre-wake": -0.07075139985892642,
+     "vs e pre-wake ci95": [
+      -0.08555434257722451,
+      -0.05695195001438127
+     ],
+     "abandoned diff vs e pre-wake (points)": 0.23746556909421124,
+     "vs e awake": 0.02373973050080669,
+     "vs e awake ci95": [
+      0.007053343664153944,
+      0.039149098431362474
+     ],
+     "abandoned diff vs e awake (points)": 0.23746556909421124
+    },
+    "ideal rule": {
+     "items": 693.7124059864892,
+     "items_ci95": [
+      628.7405441745939,
+      748.3968404823977
+     ],
+     "abandoned": 0.1389448359840369,
+     "over_1s_share": 0.0,
+     "ends_by_time": false,
+     "vs e pre-wake": 0.013498307830288159,
+     "vs e pre-wake ci95": [
+      -0.0017766133384922195,
+      0.02797522282774983
+     ],
+     "abandoned diff vs e pre-wake (points)": 0.23707619099628818,
+     "vs e awake": 0.11655641382046333,
+     "vs e awake ci95": [
+      0.09958939513234755,
+      0.13262685922643178
+     ],
+     "abandoned diff vs e awake (points)": 0.23707619099628818
+    },
+    "e awake": {
+     "items": 621.296333440824,
+     "items_ci95": [
+      566.0875544547246,
+      668.664492961772
+     ],
+     "abandoned": 0.13657407407407401,
+     "over_1s_share": 0.0,
+     "ends_by_time": false,
+     "vs e pre-wake": -0.0922999543189641,
+     "vs e pre-wake ci95": [
+      -0.09297922167284509,
+      -0.09144425892113604
+     ],
+     "abandoned diff vs e pre-wake (points)": 0.0
+    },
+    "e pre-wake": {
+     "items": 684.4731763505346,
+     "items_ci95": [
+      623.0503460024837,
+      737.1661633980327
+     ],
+     "abandoned": 0.13657407407407401,
+     "over_1s_share": 0.0,
+     "ends_by_time": false,
+     "vs e awake": 0.1016855234921934,
+     "vs e awake ci95": [
+      0.10064793472390672,
+      0.10251057516498474
+     ],
+     "abandoned diff vs e awake (points)": 0.0
+    }
+   },
+   "0.75": {
+    "rule": {
+     "items": 620.8162997215956,
+     "items_ci95": [
+      561.9381186988171,
+      670.833942624513
+     ],
+     "abandoned": 0.14008495529119724,
+     "over_1s_share": 0.0,
+     "ends_by_time": false,
+     "vs e pre-wake": -0.09300127284511561,
+     "vs e pre-wake ci95": [
+      -0.11331255484469191,
+      -0.07365388309581948
+     ],
+     "abandoned diff vs e pre-wake (points)": 0.3510881217123202,
+     "vs e awake": -0.0007726324676180507,
+     "vs e awake ci95": [
+      -0.02342051513913414,
+      0.020659919416028807
+     ],
+     "abandoned diff vs e awake (points)": 0.3510881217123202
+    },
+    "O on-demand": {
+     "items": 668.1736651212652,
+     "items_ci95": [
+      603.7503307870742,
+      722.7910495832671
+     ],
+     "abandoned": 0.14009442586431753,
+     "over_1s_share": 0.24846750294915904,
+     "ends_by_time": false,
+     "vs e pre-wake": -0.02381322131011021,
+     "vs e pre-wake ci95": [
+      -0.04617573114801373,
+      -0.0026269750460667703
+     ],
+     "abandoned diff vs e pre-wake (points)": 0.35203517902434867,
+     "vs e awake": 0.07545084230712917,
+     "vs e awake ci95": [
+      0.050568675302588566,
+      0.09893320331763739
+     ],
+     "abandoned diff vs e awake (points)": 0.35203517902434867
+    },
+    "ideal rule": {
+     "items": 698.5107652720486,
+     "items_ci95": [
+      632.1229047239868,
+      754.8932051616996
+     ],
+     "abandoned": 0.14008495529119724,
+     "over_1s_share": 0.0,
+     "ends_by_time": false,
+     "vs e pre-wake": 0.02050860341432159,
+     "vs e pre-wake ci95": [
+      -0.0023761523849885496,
+      0.042304646345407516
+     ],
+     "abandoned diff vs e pre-wake (points)": 0.3510881217123202,
+     "vs e awake": 0.12427955498079402,
+     "vs e awake ci95": [
+      0.09870630722175022,
+      0.1485181492254474
+     ],
+     "abandoned diff vs e awake (points)": 0.3510881217123202
+    },
+    "e awake": {
+     "items": 621.296333440824,
+     "items_ci95": [
+      566.0875544547246,
+      668.664492961772
+     ],
+     "abandoned": 0.13657407407407404,
+     "over_1s_share": 0.0,
+     "ends_by_time": false,
+     "vs e pre-wake": -0.0922999543189641,
+     "vs e pre-wake ci95": [
+      -0.0929792216728453,
+      -0.09144425892113604
+     ],
+     "abandoned diff vs e pre-wake (points)": 0.0
+    },
+    "e pre-wake": {
+     "items": 684.4731763505346,
+     "items_ci95": [
+      623.0503460024838,
+      737.1661633980325
+     ],
+     "abandoned": 0.13657407407407404,
+     "over_1s_share": 0.0,
+     "ends_by_time": false,
+     "vs e awake": 0.1016855234921934,
+     "vs e awake ci95": [
+      0.10064793472390672,
+      0.10251057516498496
+     ],
+     "abandoned diff vs e awake (points)": 0.0
+    }
+   },
+   "0.95": {
+    "rule": {
+     "items": 620.7693043494842,
+     "items_ci95": [
+      560.7678763021372,
+      672.0181244127248
+     ],
+     "abandoned": 0.14098127113143155,
+     "over_1s_share": 0.0,
+     "ends_by_time": false,
+     "vs e pre-wake": -0.09306993203255398,
+     "vs e pre-wake ci95": [
+      -0.11893757929904432,
+      -0.06844756248760897
+     ],
+     "abandoned diff vs e pre-wake (points)": 0.4407197057357565,
+     "vs e awake": -0.0008482733004735454,
+     "vs e awake ci95": [
+      -0.02949670046125475,
+      0.0262576014904559
+     ],
+     "abandoned diff vs e awake (points)": 0.4407197057357565
+    },
+    "O on-demand": {
+     "items": 696.1356454268501,
+     "items_ci95": [
+      628.6602859361886,
+      753.732721439906
+     ],
+     "abandoned": 0.14098532759804588,
+     "over_1s_share": 0.049293057228677016,
+     "ends_by_time": false,
+     "vs e pre-wake": 0.017038606448388727,
+     "vs e pre-wake ci95": [
+      -0.011974067857822115,
+      0.04464143458022541
+     ],
+     "abandoned diff vs e pre-wake (points)": 0.44112535239718975,
+     "vs e awake": 0.12045670955686427,
+     "vs e awake ci95": [
+      0.08824805130866653,
+      0.15091994401103184
+     ],
+     "abandoned diff vs e awake (points)": 0.44112535239718975
+    },
+    "ideal rule": {
+     "items": 702.435866761312,
+     "items_ci95": [
+      634.5076684523154,
+      760.4441095439821
+     ],
+     "abandoned": 0.14098127113143155,
+     "over_1s_share": 0.0,
+     "ends_by_time": false,
+     "vs e pre-wake": 0.026243088891445554,
+     "vs e pre-wake ci95": [
+      -0.0030260110052553716,
+      0.05410339132337705
+     ],
+     "abandoned diff vs e pre-wake (points)": 0.4407197057357565,
+     "vs e awake": 0.13059715461561794,
+     "vs e awake ci95": [
+      0.09818197527581235,
+      0.16127329003447266
+     ],
+     "abandoned diff vs e awake (points)": 0.4407197057357565
+    },
+    "e awake": {
+     "items": 621.2963334408241,
+     "items_ci95": [
+      566.0875544547246,
+      668.664492961772
+     ],
+     "abandoned": 0.136574074074074,
+     "over_1s_share": 0.0,
+     "ends_by_time": false,
+     "vs e pre-wake": -0.0922999543189642,
+     "vs e pre-wake ci95": [
+      -0.09297922167284507,
+      -0.09144425892113626
+     ],
+     "abandoned diff vs e pre-wake (points)": 0.0
+    },
+    "e pre-wake": {
+     "items": 684.4731763505348,
+     "items_ci95": [
+      623.0503460024836,
+      737.1661633980326
+     ],
+     "abandoned": 0.136574074074074,
+     "over_1s_share": 0.0,
+     "ends_by_time": false,
+     "vs e awake": 0.10168552349219362,
+     "vs e awake ci95": [
+      0.10064793472390694,
+      0.10251057516498474
+     ],
+     "abandoned diff vs e awake (points)": 0.0
+    }
+   },
+   "0.991": {
+    "rule": {
+     "items": 620.7635211351064,
+     "items_ci95": [
+      560.5481917125454,
+      672.3537629387484
+     ],
+     "abandoned": 0.1411637079389194,
+     "over_1s_share": 0.0,
+     "ends_by_time": false,
+     "vs e pre-wake": -0.0930783811793977,
+     "vs e pre-wake ci95": [
+      -0.12004387242499336,
+      -0.0674304655051098
+     ],
+     "abandoned diff vs e pre-wake (points)": 0.4589633864845344,
+     "vs e awake": -0.0008575816032372341,
+     "vs e awake ci95": [
+      -0.030769879480728405,
+      0.027444084762786418
+     ],
+     "abandoned diff vs e awake (points)": 0.4589633864845344
+    },
+    "O on-demand": {
+     "items": 702.1074295450793,
+     "items_ci95": [
+      633.9693298429677,
+      760.4821177245616
+     ],
+     "abandoned": 0.14116453598622536,
+     "over_1s_share": 0.008853852129913044,
+     "ends_by_time": false,
+     "vs e pre-wake": 0.02576324946518249,
+     "vs e pre-wake ci95": [
+      -0.00474111535874927,
+      0.05475303355899343
+     ],
+     "abandoned diff vs e pre-wake (points)": 0.4590461912151289,
+     "vs e awake": 0.13006852246610312,
+     "vs e awake ci95": [
+      0.09624622747872065,
+      0.16209251164340563
+     ],
+     "abandoned diff vs e awake (points)": 0.4590461912151289
+    },
+    "ideal rule": {
+     "items": 703.2497733778024,
+     "items_ci95": [
+      635.0295949406194,
+      761.7001414393553
+     ],
+     "abandoned": 0.1411637079389194,
+     "over_1s_share": 0.0,
+     "ends_by_time": false,
+     "vs e pre-wake": 0.027432188252256573,
+     "vs e pre-wake ci95": [
+      -0.0031162180565440724,
+      0.05648504118913247
+     ],
+     "abandoned diff vs e pre-wake (points)": 0.4589633864845344,
+     "vs e awake": 0.1319071681674171,
+     "vs e awake ci95": [
+      0.0980231503126954,
+      0.1639707251313176
+     ],
+     "abandoned diff vs e awake (points)": 0.4589633864845344
+    },
+    "e awake": {
+     "items": 621.296333440824,
+     "items_ci95": [
+      566.0875544547246,
+      668.6644929617721
+     ],
+     "abandoned": 0.13657407407407407,
+     "over_1s_share": 0.0,
+     "ends_by_time": false,
+     "vs e pre-wake": -0.0922999543189641,
+     "vs e pre-wake ci95": [
+      -0.09297922167284486,
+      -0.09144425892113626
+     ],
+     "abandoned diff vs e pre-wake (points)": 0.0
+    },
+    "e pre-wake": {
+     "items": 684.4731763505346,
+     "items_ci95": [
+      623.0503460024837,
+      737.1661633980326
+     ],
+     "abandoned": 0.13657407407407407,
+     "over_1s_share": 0.0,
+     "ends_by_time": false,
+     "vs e awake": 0.1016855234921934,
+     "vs e awake ci95": [
+      0.10064793472390694,
+      0.10251057516498453
+     ],
+     "abandoned diff vs e awake (points)": 0.0
+    }
+   }
+  },
+  "P1_evaluation_half": {
+   "0.5": {
+    "rule": {
+     "items": 628.8812587256864,
+     "items_ci95": [
+      570.7831251787483,
+      679.6819777702932
+     ],
+     "abandoned": 0.133165253953726,
+     "over_1s_share": 0.0,
+     "ends_by_time": false,
+     "vs e pre-wake": -0.08066923608695942,
+     "vs e pre-wake ci95": [
+      -0.09942830806775861,
+      -0.06183962204193455
+     ],
+     "abandoned diff vs e pre-wake (points)": -0.7933230894758891,
+     "vs e awake": 0.012976847907687716,
+     "vs e awake ci95": [
+      -0.007782584028736175,
+      0.033704533085701864
+     ],
+     "abandoned diff vs e awake (points)": -0.7933230894758891
+    },
+    "O on-demand": {
+     "items": 644.534733633335,
+     "items_ci95": [
+      583.3004796848265,
+      698.1609342320661
+     ],
+     "abandoned": 0.1331846261711745,
+     "over_1s_share": 0.49947228252138265,
+     "ends_by_time": false,
+     "vs e pre-wake": -0.05778618647294742,
+     "vs e pre-wake ci95": [
+      -0.07756411745617811,
+      -0.03806781009357709
+     ],
+     "abandoned diff vs e pre-wake (points)": -0.7913858677310398,
+     "vs e awake": 0.038190840932193604,
+     "vs e awake ci95": [
+      0.016253358022922815,
+      0.06002652248524737
+     ],
+     "abandoned diff vs e awake (points)": -0.7913858677310398
+    },
+    "ideal rule": {
+     "items": 702.6589036737666,
+     "items_ci95": [
+      637.4228368154952,
+      759.6533850773247
+     ],
+     "abandoned": 0.133165253953726,
+     "over_1s_share": 0.0,
+     "ends_by_time": false,
+     "vs e pre-wake": 0.02718269581392252,
+     "vs e pre-wake ci95": [
+      0.006258815155872033,
+      0.04823490499380488
+     ],
+     "abandoned diff vs e pre-wake (points)": -0.7933230894758891,
+     "vs e awake": 0.1318149356843783,
+     "vs e awake ci95": [
+      0.10854002851410771,
+      0.15511501753623919
+     ],
+     "abandoned diff vs e awake (points)": -0.7933230894758891
+    },
+    "e awake": {
+     "items": 620.8249083132018,
+     "items_ci95": [
+      563.1819328059725,
+      670.46337703967
+     ],
+     "abandoned": 0.1410984848484849,
+     "over_1s_share": 0.0,
+     "ends_by_time": false,
+     "vs e pre-wake": -0.09244642085164523,
+     "vs e pre-wake ci95": [
+      -0.09311173849068662,
+      -0.09160188892549025
+     ],
+     "abandoned diff vs e pre-wake (points)": 0.0
+    },
+    "e pre-wake": {
+     "items": 684.0641947506634,
+     "items_ci95": [
+      620.0244629642206,
+      739.1949709526821
+     ],
+     "abandoned": 0.1410984848484849,
+     "over_1s_share": 0.0,
+     "ends_by_time": false,
+     "vs e awake": 0.10186332022225786,
+     "vs e awake ci95": [
+      0.1008389249259447,
+      0.1026716768124476
+     ],
+     "abandoned diff vs e awake (points)": 0.0
+    }
+   },
+   "0.75": {
+    "rule": {
+     "items": 633.0388078823742,
+     "items_ci95": [
+      573.5602478580269,
+      685.9741199096566
+     ],
+     "abandoned": 0.12911073593558894,
+     "over_1s_share": 0.0,
+     "ends_by_time": false,
+     "vs e pre-wake": -0.0745915182520086,
+     "vs e pre-wake ci95": [
+      -0.10282435069399387,
+      -0.046379472712397264
+     ],
+     "abandoned diff vs e pre-wake (points)": -1.1987748912895835,
+     "vs e awake": 0.019673662260681235,
+     "vs e awake ci95": [
+      -0.011521375125137873,
+      0.050679863522325674
+     ],
+     "abandoned diff vs e awake (points)": -1.1987748912895835
+    },
+    "O on-demand": {
+     "items": 681.4987787010265,
+     "items_ci95": [
+      616.5228732165662,
+      739.3633818069042
+     ],
+     "abandoned": 0.1291432686670704,
+     "over_1s_share": 0.24854959336560004,
+     "ends_by_time": false,
+     "vs e pre-wake": -0.003750256290745435,
+     "vs e pre-wake ci95": [
+      -0.03442716323549784,
+      0.026860952145937356
+     ],
+     "abandoned diff vs e pre-wake (points)": -1.1955216181414374,
+     "vs e awake": 0.09773105037405339,
+     "vs e awake ci95": [
+      0.06383522531951798,
+      0.1314633157195604
+     ],
+     "abandoned diff vs e awake (points)": -1.1955216181414374
+    },
+    "ideal rule": {
+     "items": 712.2897786648332,
+     "items_ci95": [
+      645.2190769990104,
+      771.9560262347171
+     ],
+     "abandoned": 0.12911073593558894,
+     "over_1s_share": 0.0,
+     "ends_by_time": false,
+     "vs e pre-wake": 0.04126160107598875,
+     "vs e pre-wake ci95": [
+      0.009506354508758036,
+      0.07299452890508858
+     ],
+     "abandoned diff vs e pre-wake (points)": -1.1987748912895835,
+     "vs e awake": 0.14732796498153378,
+     "vs e awake ci95": [
+      0.1121850525770544,
+      0.18225073669726766
+     ],
+     "abandoned diff vs e awake (points)": -1.1987748912895835
+    },
+    "e awake": {
+     "items": 620.8249083132018,
+     "items_ci95": [
+      563.1819328059726,
+      670.46337703967
+     ],
+     "abandoned": 0.14109848484848478,
+     "over_1s_share": 0.0,
+     "ends_by_time": false,
+     "vs e pre-wake": -0.09244642085164578,
+     "vs e pre-wake ci95": [
+      -0.0931117384906865,
+      -0.09160188892548982
+     ],
+     "abandoned diff vs e pre-wake (points)": 0.0
+    },
+    "e pre-wake": {
+     "items": 684.0641947506639,
+     "items_ci95": [
+      620.0244629642208,
+      739.1949709526822
+     ],
+     "abandoned": 0.14109848484848478,
+     "over_1s_share": 0.0,
+     "ends_by_time": false,
+     "vs e awake": 0.10186332022225875,
+     "vs e awake ci95": [
+      0.10083892492594429,
+      0.1026716768124474
+     ],
+     "abandoned diff vs e awake (points)": 0.0
+    }
+   },
+   "0.95": {
+    "rule": {
+     "items": 636.4286523554605,
+     "items_ci95": [
+      575.337857094928,
+      690.9201986584608
+     ],
+     "abandoned": 0.12582617807197824,
+     "over_1s_share": 0.0,
+     "ends_by_time": false,
+     "vs e pre-wake": -0.06963607035823005,
+     "vs e pre-wake ci95": [
+      -0.10561180307349254,
+      -0.03391889805383579
+     ],
+     "abandoned diff vs e pre-wake (points)": -1.5272306776506568,
+     "vs e awake": 0.025133888530108228,
+     "vs e awake ci95": [
+      -0.01453694115228479,
+      0.0645110774264965
+     ],
+     "abandoned diff vs e awake (points)": -1.5272306776506568
+    },
+    "O on-demand": {
+     "items": 713.7324269797078,
+     "items_ci95": [
+      645.0660876573025,
+      775.0055608533665
+     ],
+     "abandoned": 0.1258349120525221,
+     "over_1s_share": 0.04932173548851259,
+     "ends_by_time": false,
+     "vs e pre-wake": 0.04337053811135094,
+     "vs e pre-wake ci95": [
+      0.002991462533349182,
+      0.08348570072713421
+     ],
+     "abandoned diff vs e pre-wake (points)": -1.5263572795962714,
+     "vs e awake": 0.14965172534545723,
+     "vs e awake ci95": [
+      0.10512043221867229,
+      0.19391616979697326
+     ],
+     "abandoned diff vs e awake (points)": -1.5263572795962714
+    },
+    "ideal rule": {
+     "items": 720.1605683161258,
+     "items_ci95": [
+      651.0089302181071,
+      781.8456787601743
+     ],
+     "abandoned": 0.12582617807197824,
+     "over_1s_share": 0.0,
+     "ends_by_time": false,
+     "vs e pre-wake": 0.05276752363660697,
+     "vs e pre-wake ci95": [
+      0.012059189517210866,
+      0.0931810755725379
+     ],
+     "abandoned diff vs e pre-wake (points)": -1.5272306776506568,
+     "vs e awake": 0.1600059190163965,
+     "vs e awake ci95": [
+      0.1151162732036635,
+      0.20457244647842487
+     ],
+     "abandoned diff vs e awake (points)": -1.5272306776506568
+    },
+    "e awake": {
+     "items": 620.8249083132018,
+     "items_ci95": [
+      563.1819328059726,
+      670.4633770396699
+     ],
+     "abandoned": 0.1410984848484848,
+     "over_1s_share": 0.0,
+     "ends_by_time": false,
+     "vs e pre-wake": -0.09244642085164545,
+     "vs e pre-wake ci95": [
+      -0.09311173849068662,
+      -0.09160188892549058
+     ],
+     "abandoned diff vs e pre-wake (points)": 0.0
+    },
+    "e pre-wake": {
+     "items": 684.0641947506637,
+     "items_ci95": [
+      620.0244629642206,
+      739.1949709526821
+     ],
+     "abandoned": 0.1410984848484848,
+     "over_1s_share": 0.0,
+     "ends_by_time": false,
+     "vs e awake": 0.1018633202222583,
+     "vs e awake ci95": [
+      0.10083892492594515,
+      0.1026716768124476
+     ],
+     "abandoned diff vs e awake (points)": 0.0
+    }
+   },
+   "0.991": {
+    "rule": {
+     "items": 637.1301331697521,
+     "items_ci95": [
+      575.8028747240559,
+      692.024196696575
+     ],
+     "abandoned": 0.1251488494314292,
+     "over_1s_share": 0.0,
+     "ends_by_time": false,
+     "vs e pre-wake": -0.06861060985368295,
+     "vs e pre-wake ci95": [
+      -0.10616925651279262,
+      -0.03137325599601287
+     ],
+     "abandoned diff vs e pre-wake (points)": -1.5949635417055603,
+     "vs e awake": 0.026263805846405086,
+     "vs e awake ci95": [
+      -0.015104151033364467,
+      0.067418788102258
+     ],
+     "abandoned diff vs e awake (points)": -1.5949635417055603
+    },
+    "O on-demand": {
+     "items": 720.6254146928324,
+     "items_ci95": [
+      651.2250835711706,
+      782.7530387408109
+     ],
+     "abandoned": 0.1251504377559475,
+     "over_1s_share": 0.008859449810767852,
+     "ends_by_time": false,
+     "vs e pre-wake": 0.05344705982673892,
+     "vs e pre-wake ci95": [
+      0.010950649443313054,
+      0.09556084606975436
+     ],
+     "abandoned diff vs e pre-wake (points)": -1.5948047092537303,
+     "vs e awake": 0.16075467501906648,
+     "vs e awake ci95": [
+      0.11395393332087822,
+      0.20730469039132998
+     ],
+     "abandoned diff vs e awake (points)": -1.5948047092537303
+    },
+    "ideal rule": {
+     "items": 721.7921364438738,
+     "items_ci95": [
+      652.3100893807501,
+      783.9856353754086
+     ],
+     "abandoned": 0.1251488494314292,
+     "over_1s_share": 0.0,
+     "ends_by_time": false,
+     "vs e pre-wake": 0.05515263330945386,
+     "vs e pre-wake ci95": [
+      0.012601852566488103,
+      0.09734187728350532
+     ],
+     "abandoned diff vs e pre-wake (points)": -1.5949635417055603,
+     "vs e awake": 0.1626339838796138,
+     "vs e awake ci95": [
+      0.11577283123522732,
+      0.20926277271103927
+     ],
+     "abandoned diff vs e awake (points)": -1.5949635417055603
+    },
+    "e awake": {
+     "items": 620.8249083132018,
+     "items_ci95": [
+      563.1819328059725,
+      670.46337703967
+     ],
+     "abandoned": 0.1410984848484848,
+     "over_1s_share": 0.0,
+     "ends_by_time": false,
+     "vs e pre-wake": -0.09244642085164545,
+     "vs e pre-wake ci95": [
+      -0.09311173849068684,
+      -0.09160188892549025
+     ],
+     "abandoned diff vs e pre-wake (points)": 0.0
+    },
+    "e pre-wake": {
+     "items": 684.0641947506637,
+     "items_ci95": [
+      620.0244629642207,
+      739.1949709526822
+     ],
+     "abandoned": 0.1410984848484848,
+     "over_1s_share": 0.0,
+     "ends_by_time": false,
+     "vs e awake": 0.1018633202222583,
+     "vs e awake ci95": [
+      0.1008389249259447,
+      0.10267167681244782
+     ],
+     "abandoned diff vs e awake (points)": 0.0
+    }
+   }
+  },
+  "P2_prewake_vs_awake": {
+   "main (7 W awake, 1.1 W asleep, 3.5 s wake, 0.5 s sleep entry)": {
+    "estimate": 0.1016855234921934,
+    "ci95_objects_resampled": [
+     0.100637765266664,
+     0.10251446000583603
+    ],
+    "ci95_objects_fixed": [
+     0.1014705675402054,
+     0.10189794249719296
+    ],
+    "items_prewake": 684.4731763505346,
+    "items_awake": 621.296333440824,
+    "prewake_over_1s_share": 0.0,
+    "B": 50000
+   },
+   "gpu_grid (B = 2,000, objects resampled)": {
+    "awake 4 W, asleep 0.5 W": {
+     "estimate": 0.06182962106300294,
+     "ci95_objects_resampled": [
+      0.06119177105179695,
+      0.06231963918559732
+     ]
+    },
+    "awake 4 W, asleep 1.1 W": {
+     "estimate": 0.050692944500934756,
+     "ci95_objects_resampled": [
+      0.05017541218549153,
+      0.05109045440785266
+     ]
+    },
+    "awake 4 W, asleep 3 W": {
+     "estimate": 0.016918420634558506,
+     "ci95_objects_resampled": [
+      0.016751195089928384,
+      0.01704678991256971
+     ]
+    },
+    "awake 7 W, asleep 0.5 W": {
+     "estimate": 0.11319698294583169,
+     "ci95_objects_resampled": [
+      0.11197371472037726,
+      0.11413756323356605
+     ]
+    },
+    "awake 7 W, asleep 1.1 W": {
+     "estimate": 0.1016855234921934,
+     "ci95_objects_resampled": [
+      0.10059789611954596,
+      0.10252164319357243
+     ]
+    },
+    "awake 7 W, asleep 3 W": {
+     "estimate": 0.06675341814536706,
+     "ci95_objects_resampled": [
+      0.06606182891076419,
+      0.06728476244070722
+     ]
+    },
+    "awake 10 W, asleep 0.5 W": {
+     "estimate": 0.16312687591204256,
+     "ci95_objects_resampled": [
+      0.1612863724359892,
+      0.1645432589927949
+     ]
+    },
+    "awake 10 W, asleep 1.1 W": {
+     "estimate": 0.1512656734288076,
+     "ci95_objects_resampled": [
+      0.14957620552886747,
+      0.15256556045465428
+     ]
+    },
+    "awake 10 W, asleep 3 W": {
+     "estimate": 0.11525123137739657,
+     "ci95_objects_resampled": [
+      0.11400383621908224,
+      0.11621039173539047
+     ]
+    }
+   },
+   "sleep_entry (B = 2,000, objects resampled)": {
+    "0 s": {
+     "estimate": 0.10545493183949883,
+     "ci95_objects_resampled": [
+      0.10449407562841341,
+      0.10619344114590092
+     ]
+    },
+    "0.5 s": {
+     "estimate": 0.1016855234921934,
+     "ci95_objects_resampled": [
+      0.10059789611954596,
+      0.10252164319357243
+     ]
+    },
+    "2 s": {
+     "estimate": 0.09052997296359244,
+     "ci95_objects_resampled": [
+      0.08907255900365668,
+      0.09165106129778677
+     ]
+    }
+   },
+   "note": "POST HOC, shift-model result: pre-wake assumes the robot predicts each perception 3.5 s ahead and wakes the GPU during the motion before it; the 7 W, 1.1 W and 3.5 s figures come from forum posts"
+  }
+ },
+ "theta": {
+  "eee_awake": 0.13224637681159418,
+  "O_with_e_fallback": 0.15648335050656068,
+  "branch_O_up_L_down_A0.25": 0.17533183614300232,
+  "branch_O_up_L_down_A0.35": 0.1729539552835433,
+  "branch_O_up_L_down_A0.45": 0.1705485566568796,
+  "branch_O_up_L_down_A0.5": 0.16933482402301253,
+  "branch_O_up_L_down_A0.55": 0.16811312214432492,
+  "branch_O_up_L_down_A0.6": 0.16688294587879837,
+  "branch_O_up_L_down_A0.65": 0.16564382816626325,
+  "branch_O_up_L_down_A0.7": 0.16439538653401475,
+  "branch_O_up_L_down_A0.75": 0.1631373529309091,
+  "branch_O_up_L_down_A0.8": 0.16186958840487659,
+  "branch_O_up_L_down_A0.85": 0.1605920858103738,
+  "branch_O_up_L_down_A0.9": 0.15930496402904312,
+  "branch_O_up_L_down_A0.95": 0.1580084567926675,
+  "note": "POST HOC explanation; selection half; light robot costs (abandonment does not depend on the robot)"
+ },
+ "t1_split": {
+  "estimate": {
+   "light|first|gain": 0.12306390679521662,
+   "light|first|aband_diff": -0.05423231066887782,
+   "light|first|items": 610.1880983741956,
+   "light|retries|gain": 0.034603862979690314,
+   "light|retries|aband_diff": -0.01942541856925417,
+   "light|retries|items": 562.1255922324714,
+   "light|both|gain": 0.143508844847543,
+   "light|both|aband_diff": -0.0648148148148148,
+   "light|both|items": 621.296333440824,
+   "light|aaa|items": 543.3244668288138,
+   "light|first_share": 0.8082041525367374,
+   "industrial|first|gain": 0.12315547668424065,
+   "industrial|first|aband_diff": -0.05423231066887779,
+   "industrial|first|items": 832.315497802228,
+   "industrial|retries|gain": 0.033688384352356326,
+   "industrial|retries|aband_diff": -0.019425418569254255,
+   "industrial|retries|items": 766.015818873569,
+   "industrial|both|gain": 0.1430250769153727,
+   "industrial|both|aband_diff": -0.06481481481481483,
+   "industrial|both|items": 847.0398850761329,
+   "industrial|aaa|items": 741.0510077014225,
+   "industrial|first_share": 0.8127671533601816
+  },
+  "ci95_objects_fixed": {
+   "light|first|gain": [
+    0.0910298347018807,
+    0.1559130944633343
+   ],
+   "light|first|aband_diff": [
+    -0.07234831506524636,
+    -0.03602641067102336
+   ],
+   "light|first|items": [
+    598.2798935851015,
+    621.8728789524696
+   ],
+   "light|retries|gain": [
+    0.01351873898665209,
+    0.05579726800993406
+   ],
+   "light|retries|aband_diff": [
+    -0.03327191132777415,
+    -0.005208333333333313
+   ],
+   "light|retries|items": [
+    547.2736063186047,
+    576.8566874214229
+   ],
+   "light|both|gain": [
+    0.10941087173591618,
+    0.1785897409866094
+   ],
+   "light|both|aband_diff": [
+    -0.08472222222222223,
+    -0.04490740740740734
+   ],
+   "light|both|items": [
+    610.299157886482,
+    632.1428714586161
+   ],
+   "light|aaa|items": [
+    529.6654367443896,
+    557.2194383794752
+   ],
+   "light|first_share": [
+    0.7004785573257725,
+    0.9191243104012478
+   ],
+   "industrial|first|gain": [
+    0.09240517467671265,
+    0.1546789136888104
+   ],
+   "industrial|first|aband_diff": [
+    -0.07234831506524624,
+    -0.03602641067102327
+   ],
+   "industrial|first|items": [
+    816.8219993764022,
+    847.4536947491562
+   ],
+   "industrial|retries|gain": [
+    0.014010931214622508,
+    0.053443176286249
+   ],
+   "industrial|retries|aband_diff": [
+    -0.03327191132777413,
+    -0.005208333333333314
+   ],
+   "industrial|retries|items": [
+    746.6936263376055,
+    785.097090730913
+   ],
+   "industrial|both|gain": [
+    0.1104443743544439,
+    0.17639626379710707
+   ],
+   "industrial|both|aband_diff": [
+    -0.08472222222222223,
+    -0.04490740740740731
+   ],
+   "industrial|both|items": [
+    832.9679425521947,
+    860.9047221981425
+   ],
+   "industrial|aaa|items": [
+    723.1422125556315,
+    759.2751998149718
+   ],
+   "industrial|first_share": [
+    0.7110832186865023,
+    0.9163156907894312
+   ]
+  },
+  "ci95_objects_resampled": {
+   "light|first|gain": [
+    0.04566008503432077,
+    0.20429136084660868
+   ],
+   "light|first|aband_diff": [
+    -0.09354637817447173,
+    -0.014013702539202852
+   ],
+   "light|first|items": [
+    556.4317207239072,
+    654.8200165198167
+   ],
+   "light|retries|gain": [
+    -0.001137890596923287,
+    0.08067436034705576
+   ],
+   "light|retries|aband_diff": [
+    -0.047727285637561685,
+    0.0029101241107819392
+   ],
+   "light|retries|items": [
+    508.0364847559862,
+    612.1710082561797
+   ],
+   "light|both|gain": [
+    0.0609075192663323,
+    0.22974442607400916
+   ],
+   "light|both|aband_diff": [
+    -0.10694444444444443,
+    -0.02129629629629634
+   ],
+   "light|both|items": [
+    564.5178229797834,
+    669.1886684028453
+   ],
+   "light|aaa|items": [
+    496.4932515922024,
+    584.0997378613398
+   ],
+   "light|first_share": [
+    0.5819461036156771,
+    1.0078794368183146
+   ],
+   "industrial|first|gain": [
+    0.04747988178874127,
+    0.20259329558984157
+   ],
+   "industrial|first|aband_diff": [
+    -0.09354637817447167,
+    -0.014013702539202737
+   ],
+   "industrial|first|items": [
+    760.3153253298243,
+    891.5280938583063
+   ],
+   "industrial|retries|gain": [
+    0.00025345422601704174,
+    0.07680752066677425
+   ],
+   "industrial|retries|aband_diff": [
+    -0.047727285637561685,
+    0.00291012411078199
+   ],
+   "industrial|retries|items": [
+    693.5500399299439,
+    831.9904850478238
+   ],
+   "industrial|both|gain": [
+    0.06257037346207442,
+    0.22671364357407667
+   ],
+   "industrial|both|aband_diff": [
+    -0.10694444444444443,
+    -0.021296296296296313
+   ],
+   "industrial|both|items": [
+    771.4620876885192,
+    910.2468563835857
+   ],
+   "industrial|aaa|items": [
+    677.7851241868874,
+    795.7292868005563
+   ],
+   "industrial|first_share": [
+    0.6009176668975685,
+    0.9974766146963672
+   ]
+  },
+  "note": "POST HOC split of T1 (owner, 2026-12-25); frozen shift model; GPU awake; B = 50,000 with the main analysis's weights (seed 20261224 objects fixed, 20261225 objects resampled); the retry part mixes better perception with different leftover states"
+ },
+ "spec_prewake": {
+  "O:items": {
+   "estimate": 702.1074295450793,
+   "ci95_objects_resampled": [
+    633.0266585200894,
+    761.5774708772954
+   ]
+  },
+  "O:abandoned": {
+   "estimate": 0.14116453598622536,
+   "ci95_objects_resampled": [
+    0.09259621880444835,
+    0.19981697454231298
+   ]
+  },
+  "O:over_1s": {
+   "estimate": 0.008853852129913044,
+   "ci95_objects_resampled": [
+    0.008812248832325802,
+    0.008890699743249122
+   ]
+  },
+  "eee:items": {
+   "estimate": 621.296333440824,
+   "ci95_objects_resampled": [
+    564.5178229797834,
+    669.1886684028453
+   ]
+  },
+  "eee:abandoned": {
+   "estimate": 0.13657407407407407,
+   "ci95_objects_resampled": [
+    0.09259259259259259,
+    0.19027777777777785
+   ]
+  },
+  "eee:over_1s": {
+   "estimate": 0.0,
+   "ci95_objects_resampled": [
+    0.0,
+    0.0
+   ]
+  },
+  "eee_prewake:items": {
+   "estimate": 684.4731763505346,
+   "ci95_objects_resampled": [
+    621.3416389973856,
+    737.7414543121814
+   ]
+  },
+  "eee_prewake:abandoned": {
+   "estimate": 0.13657407407407407,
+   "ci95_objects_resampled": [
+    0.09259259259259259,
+    0.19027777777777785
+   ]
+  },
+  "eee_prewake:over_1s": {
+   "estimate": 0.0,
+   "ci95_objects_resampled": [
+    0.0,
+    0.0
+   ]
+  },
+  "eee_prewake_spec:items": {
+   "estimate": 668.9012744964201,
+   "ci95_objects_resampled": [
+    608.0815541967713,
+    720.1433155960742
+   ]
+  },
+  "eee_prewake_spec:abandoned": {
+   "estimate": 0.13657407407407407,
+   "ci95_objects_resampled": [
+    0.09259259259259259,
+    0.19027777777777785
+   ]
+  },
+  "eee_prewake_spec:over_1s": {
+   "estimate": 0.0,
+   "ci95_objects_resampled": [
+    0.0,
+    0.0
+   ]
+  },
+  "rule:items": {
+   "estimate": 620.7635211351064,
+   "ci95_objects_resampled": [
+    559.7155183100817,
+    673.3128892329446
+   ]
+  },
+  "rule:abandoned": {
+   "estimate": 0.1411637079389194,
+   "ci95_objects_resampled": [
+    0.09260119414405169,
+    0.19980779369413523
+   ]
+  },
+  "rule:over_1s": {
+   "estimate": 0.0,
+   "ci95_objects_resampled": [
+    0.0,
+    0.0
+   ]
+  },
+  "O_vs_e_prewake_spec:gain": {
+   "estimate": 0.049642834174083994,
+   "ci95_objects_resampled": [
+    0.019294025552754647,
+    0.0798394254213311
+   ]
+  },
+  "O_vs_e_prewake:gain": {
+   "estimate": 0.02576324946518249,
+   "ci95_objects_resampled": [
+    -0.0036563664477349362,
+    0.05498335558242647
+   ]
+  },
+  "e_prewake_spec_vs_e_awake:gain": {
+   "estimate": 0.07662195717775022,
+   "ci95_objects_resampled": [
+    0.07611423144936842,
+    0.07725631210477785
+   ]
+  },
+  "e_prewake_spec_vs_e_prewake:gain": {
+   "estimate": -0.022750200288549682,
+   "ci95_objects_resampled": [
+    -0.023912074661249026,
+    -0.021269903664289234
+   ]
+  },
+  "rule_vs_e_prewake_spec:gain": {
+   "estimate": -0.07196540834453335,
+   "ci95_objects_resampled": [
+    -0.09878627615280895,
+    -0.04527830744611144
+   ]
+  }
+ },
+ "seconds": 1300.2674391269684,
+ "k": null,
+ "scale": 2.571428571428572,
+ "reproduces_frozen": {
+  "main": {
+   "mismatches": 0,
+   "first": []
+  },
+  "sensitivity": {
+   "mismatches": 0,
+   "first": []
+  },
+  "rule": {
+   "mismatches": 0,
+   "first": []
+  },
+  "posthoc_tables": {
+   "mismatches": 0,
+   "first": []
+  },
+  "theta": {
+   "mismatches": 0,
+   "first": []
+  },
+  "t1_split": {
+   "mismatches": 0,
+   "first": []
+  },
+  "mc_check_flags": {
+   "mismatches": 0,
+   "first": []
+  }
+ },
+ "reproduces_frozen_all": true
+}

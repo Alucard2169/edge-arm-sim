@@ -1,0 +1,306 @@
+"""POST HOC: build docs/phase2/thesis_numbers_B.md from docs/phase2/thesis_numbers.md (read only, never edited) and the
+model files in results/q11-time-check/ (scripts/q11b_model_B_full.py). Each thesis number gets its frozen value, its
+value under the corrected model B(k) at k = 0.64, 1 and 2.571 (k = 1.5 and 2 are in the JSON and enter the "holds"
+column), and whether the frozen conclusion holds across k = 0.64-2.571. Rows that do not depend on the time model, or
+that come from another simulator, are marked so. Model A is computed by the same code and must equal the frozen value."""
+from __future__ import annotations
+
+import json
+import os
+import re
+
+OUT = "results/q11-time-check"
+DOC_IN, DOC_OUT = "docs/phase2/thesis_numbers.md", "docs/phase2/thesis_numbers_B.md"
+SHOW = ["B0.64", "B1", "B2.571"]
+ALL = ["B0.64", "B1", "B1.5", "B2", "B2.571"]
+P2KEY = "main (7 W awake, 1.1 W asleep, 3.5 s wake, 0.5 s sleep entry)"
+AV3 = ("0.5", "0.75", "0.95")
+AV4 = ("0.5", "0.75", "0.95", "0.991")
+
+SAME = {"3", "12x", "14", "15", "16", "17", "18", "19", "20", "21", "22", "35", "36", "37", "38", "39", "40", "54f", "55",
+        "59", "60", "61", "62", "66", "67", "68", "69", "70", "71", "72", "75", "76", "83", "88", "89", "90", "91", "93"}
+PILOT = {"41", "42", "43", "44", "45", "46", "56", "57", "58", "63", "64", "65", "73", "74", "77", "78"}
+PHASE1 = {"79", "80", "81", "82", "84", "85", "86", "87"}
+
+
+def pct(x, d=1):
+    return f"{100 * x:+.{d}f}%"
+
+
+def gi(v, ci=None):
+    return pct(v) + (f" ({pct(ci[0])}, {pct(ci[1])})" if ci else "")
+
+
+def below(ci):
+    return ci[1] < 0
+
+
+def above(ci):
+    return ci[0] > 0
+
+
+def incl(ci):
+    return ci[0] <= 0 <= ci[1]
+
+
+# each getter: model json -> (display string, reading used for "holds")
+def t1(rn):
+    def f(r):
+        x = r["main"]["tests"][f"T1-{rn}"]
+        return (f"{pct(x['estimate'])}; objects fixed {pct(x['ci95_conditional'][0])} to {pct(x['ci95_conditional'][1])}; "
+                f"objects resampled {pct(x['ci95_objects_resampled'][0])} to {pct(x['ci95_objects_resampled'][1])}; "
+                f"{'passes' if x['passes_3pct_test'] else 'FAILS'}"), x["passes_3pct_test"]
+    return f
+
+
+def t1_upper(r):
+    t = r["main"]["tests"]
+    return f"{pct(t['T1-light']['upper_bound_holm_level'])} / {pct(t['T1-industrial']['upper_bound_holm_level'])}", None
+
+
+def t2(part):
+    def f(r):
+        t = r["main"]["tests"]["T2-light"]
+        x = t["parts"][part]
+        return (f"{gi(x['estimate'], x['ci95_objects_resampled'])}; Holm bound {pct(x['holm_bound'])}; T2 "
+                f"{'passes' if t['passes_3pct_test'] else 'FAILS'} (p = {t['holm']['p_one_sided']:.1g})"), t["passes_3pct_test"]
+    return f
+
+
+def pw(r):
+    x = r["main"]["O_vs_e_prewake_light"]
+    return f"{gi(x['estimate'], x['ci95_objects_resampled'])}; reading: \"{x['reading']}\"", x["reading"]
+
+
+def ind(part, rule):
+    def f(r):
+        x = r["main"]["T2_industrial_descriptive"][part]
+        return gi(x["estimate"], x["ci95_objects_resampled"]), rule(x["ci95_objects_resampled"])
+    return f
+
+
+def levels(rn, pols):
+    def f(r):
+        L = r["main"]["levels"]
+        return " / ".join(f"{L[f'{rn}:{p}']['items']:.0f}" for p in pols), None
+    return f
+
+
+def aband(r):
+    L = r["main"]["levels"]
+    return " / ".join(f"{100 * L[f'light:{p}']['abandoned']:.1f}%" for p in ("aaa", "eee", "LLL", "O")), None
+
+
+def over1(r):
+    v = r["main"]["levels"]["light:O"]["over_1s_share"]
+    return f"{100 * v:.1f}%", v <= 0.05
+
+
+def durs(r):
+    return (" / ".join(f"{x:.1f}" for x in (r["t_type"][0], r["t_type"][1], r["t_type"][2], r["t_type"][4])) + " s (arm moving "
+            + " / ".join(f"{x:.1f}" for x in (r["mv_type"][0], r["mv_type"][1], r["mv_type"][2], r["mv_type"][4])) + " s)"), None
+
+
+def gpu_grid(key):
+    def f(r):
+        G = r["sensitivity"]["gpu"]
+        vals = {k: v[key] for k, v in G.items()}
+        lo = min(vals.items(), key=lambda kv: kv[1]["estimate"])
+        hi = max(vals.items(), key=lambda kv: kv[1]["estimate"])
+        s = f"{pct(lo[1]['estimate'])} ({lo[0]}) to {pct(hi[1]['estimate'])} ({hi[0]})"
+        if key == "light:O_vs_e_prewake:gain":
+            ok = sorted(k for k, v in vals.items() if v["estimate"] >= 0.03 and v["ci95_objects_resampled"][0] > 0)
+            s += f"; reaches 3% with an interval above 0 in {len(ok)} of 9 cells"
+            return s, len(ok)
+        return s, None
+    return f
+
+
+def sleep_entry(r):
+    S = r["sensitivity"]["sleep_entry"]
+    return " / ".join(pct(S[k]["light:O_vs_e_prewake:gain"]["estimate"]) for k in ("0.0 s", "0.5 s", "2.0 s")), None
+
+
+def tfac(r):
+    T = r["sensitivity"]["timing_factor"]
+    return " / ".join(pct(T[k]["light:e_vs_a:gain"]["estimate"]) for k in ("x1", "x5", "x10")), None
+
+
+def theta(r):
+    return f"light {r['rule']['light']['theta']}, industrial {r['rule']['industrial']['theta']}", (r["rule"]["light"]["theta"], r["rule"]["industrial"]["theta"])
+
+
+def rule_iv(rn, key, rule):
+    def f(r):
+        iv = r["rule"][rn]["intervals_8h_5s"]
+        vals = [iv[f"{A}:{key}"] for A in AV3]
+        return " / ".join(gi(v["estimate"], v["ci95_objects_resampled"]) for v in vals), tuple(rule(v["ci95_objects_resampled"]) for v in vals)
+    return f
+
+
+def rule4h(r):
+    rows = r["rule"]["light"]["outage 5 s, 4 h"]
+    v = [x["rule_vs_best_fixed"] for x in rows.values() if x["rule_vs_best_fixed"] is not None]
+    return f"{pct(min(v))} to {pct(max(v))}", None
+
+
+def rule_ab(r):
+    rows = r["rule"]["light"]["outage 5 s, 8 h"]
+    ra = [x["rule_abandoned"] for x in rows.values()]
+    bf = rows["0.5"]["best_fixed_abandoned"]
+    return f"{100 * min(ra):.1f}–{100 * max(ra):.1f}% / {100 * bf:.1f}% (best fixed: {rows['0.5']['best_fixed']})", None
+
+
+def mc(r):
+
+    n_ok = sum(v["within_0.5pct"] for v in r["mc_check"].values())
+    return f"{n_ok} of {len(r['mc_check'])} within 0.5%", n_ok == len(r["mc_check"])
+
+
+def p2(r):
+    x = r["posthoc"]["P2_prewake_vs_awake"][P2KEY]
+    return gi(x["estimate"], x["ci95_objects_resampled"]), above(x["ci95_objects_resampled"])
+
+
+def p2grid(r):
+    G = r["posthoc"]["P2_prewake_vs_awake"]["gpu_grid (B = 2,000, objects resampled)"]
+    lo = min(G.items(), key=lambda kv: kv[1]["estimate"])
+    hi = max(G.items(), key=lambda kv: kv[1]["estimate"])
+    return f"{pct(lo[1]['estimate'])} ({lo[0]}) to {pct(hi[1]['estimate'])} ({hi[0]})", None
+
+
+def p2se(r):
+    S = r["posthoc"]["P2_prewake_vs_awake"]["sleep_entry (B = 2,000, objects resampled)"]
+    return " / ".join(pct(S[k]["estimate"]) for k in ("0 s", "0.5 s", "2 s")), None
+
+
+def p1(table, pol, ref, rule):
+    def f(r):
+        T = r["posthoc"][table]
+        vals = [T[A][pol] for A in AV4]
+        return " / ".join(gi(v[f"vs {ref}"], v[f"vs {ref} ci95"]) for v in vals), tuple(rule(v[f"vs {ref} ci95"]) for v in vals)
+    return f
+
+
+def p1_rule(r):
+    T = r["posthoc"]["P1_all_scenes"]
+    a = [T[A]["rule"]["vs e awake"] for A in AV4]
+    b = [T[A]["rule"]["vs e pre-wake"] for A in AV4]
+    return f"{pct(min(a))} to {pct(max(a))} / {pct(min(b))} to {pct(max(b))}", None
+
+
+def p1_od(r):
+    T = r["posthoc"]["P1_all_scenes"]
+    return " / ".join(f"{pct(T[A]['O on-demand']['vs e pre-wake'])} ({100 * T[A]['O on-demand']['over_1s_share']:.1f}% over 1 s)" for A in AV4), None
+
+
+def p1_items(r):
+    T = r["posthoc"]["P1_all_scenes"]
+    g = lambda p: [T[A][p]["items"] for A in AV4]   # noqa: E731
+    return (f"rule {g('rule')[-1]:.0f}; e awake {g('e awake')[-1]:.0f}; e pre-wake {g('e pre-wake')[-1]:.0f}; ideal "
+            f"{min(g('ideal rule')):.0f}–{max(g('ideal rule')):.0f}; O on-demand {min(g('O on-demand')):.0f}–{max(g('O on-demand')):.0f}"), None
+
+
+def theta_x(r):
+    t = r["theta"]
+    br = [v for k, v in t.items() if k.startswith("branch")]
+    return f"{100 * t['eee_awake']:.1f}% / {100 * t['O_with_e_fallback']:.1f}% / {100 * min(br):.1f}–{100 * max(br):.1f}%", None
+
+
+def split(rn):
+    def f(r):
+        s = r["t1_split"]
+        e, cf, co = s["estimate"], s["ci95_objects_fixed"], s["ci95_objects_resampled"]
+        parts = [f"{pct(e[f'{rn}|{k}|gain'])} (objects {pct(co[f'{rn}|{k}|gain'][0])}, {pct(co[f'{rn}|{k}|gain'][1])})" for k in ("first", "retries", "both")]
+        return " / ".join(parts), None
+    return f
+
+
+def share(r):
+    s = r["t1_split"]
+    e, co = s["estimate"], s["ci95_objects_resampled"]
+    return " ; ".join(f"{rn} {100 * e[f'{rn}|first_share']:.1f}% (objects {100 * co[f'{rn}|first_share'][0]:.1f}–{100 * co[f'{rn}|first_share'][1]:.1f})"
+                      for rn in ("light", "industrial")), e["light|first_share"] > 0.5
+
+
+def inputs(r):
+    t = r["t_type"]
+    return f"8 h; 8 s; success {t[0]:.2f} s (failures {t[1]:.2f}–{t[4]:.2f} s)", None
+
+
+GET = {"1": t1("light"), "2": t1("industrial"), "4": t1_upper, "5": t2("O vs e"), "6": t2("O vs L"), "7": pw,
+       "8": ind("O vs e", incl), "9": ind("O vs L", above),
+       "10": levels("light", ("aaa", "eee", "eee_prewake", "LLL", "O")), "11": levels("industrial", ("aaa", "eee", "LLL", "O")),
+       "12": aband, "13": over1, "23": durs, "24": gpu_grid("light:O_vs_e:gain"), "25": gpu_grid("light:O_vs_e_prewake:gain"),
+       "26": sleep_entry, "27": tfac, "28": theta,
+       "29": rule_iv("light", "rule_vs_best_fixed", below), "30": rule_iv("light", "rule_vs_e_prewake", below),
+       "31": rule_iv("industrial", "rule_vs_best_fixed", incl), "32": rule4h, "33": rule_ab, "34": mc,
+       "47": p2, "48": p2grid, "49": p2se,
+       "50": p1("P1_all_scenes", "ideal rule", "e pre-wake", incl), "51": p1("P1_evaluation_half", "ideal rule", "e pre-wake", above),
+       "52": p1_rule, "53": p1_od, "54": p1_items, "54b": theta_x, "54c": split("light"), "54d": split("industrial"),
+       "54e": share, "92": inputs}
+
+NEW = [("N1", "Offload vs pre-wake with cap-compliant retries (speculative wake before every non-final attempt ends), light",
+        "O_vs_e_prewake_spec:gain", "reading"),
+       ("N2", "Pre-wake with cap-compliant retries vs e awake, light", "e_prewake_spec_vs_e_awake:gain", above),
+       ("N3", "Pre-wake with cap-compliant retries vs frozen pre-wake (foresight), light", "e_prewake_spec_vs_e_prewake:gain", None),
+       ("N4", "Rule (as run) vs pre-wake with cap-compliant retries, light, all scenes", "rule_vs_e_prewake_spec:gain", below)]
+
+
+def reading_of(est, ci):
+    return ("depends on the GPU staying awake" if (est < 0.03 or ci[0] <= 0) else "gains ≥ 3%, interval above 0")
+
+
+def main():
+    R = {m: json.load(open(os.path.join(OUT, f"model_{m}.json"))) for m in ["A"] + ALL}
+    rows = []
+    for ln in open(DOC_IN):
+        ln = ln.rstrip("\n").replace("\\|", "\x00")          # keep escaped pipes inside cells
+        if not re.match(r"^\| \d+[a-z]? \|", ln):
+            continue
+        cells = [c.strip().replace("\x00", "\\|") for c in ln.strip().strip("|").split("|")]
+        rows.append(tuple(cells[:5]) if len(cells) >= 5 else tuple(cells + [""] * (5 - len(cells))))
+    out = []
+    for rid, name, val, typ, note in rows:
+        if rid in GET:
+            fA = GET[rid](R["A"])
+            vals = {k: GET[rid](R[k]) for k in ALL}
+            if fA[1] is None:
+                verdict = "descriptive (values change with k; no test or reading attached)"
+            else:
+                bad = [k[1:] for k in ALL if vals[k][1] != fA[1]]
+                verdict = "**holds** across k = 0.64–2.571" if not bad else f"**changes** at k = {', '.join(bad)}"
+            out.append(f"| {rid} | {name} | {val} | {fA[0]} | " + " | ".join(vals[k][0] for k in SHOW) + f" | {verdict} |")
+        elif rid in SAME:
+            out.append(f"| {rid} | {name} | {val} | — | same | same | same | does not depend on the time model |")
+        elif rid in PILOT:
+            out.append(f"| {rid} | {name} | {val} | — | not recomputed | not recomputed | not recomputed | pilot data or the pilot's shift simulator; not rerun under B(k) |")
+        elif rid in PHASE1:
+            out.append(f"| {rid} | {name} | {val} | — | not recomputed | not recomputed | not recomputed | Phase 1 simulator (uses the same 12 s and 8 s); not rerun |")
+        else:
+            out.append(f"| {rid} | {name} | {val} | — | ? | ? | ? | unclassified |")
+    new = []
+    for rid, name, key, rule in NEW:
+        def cell(r, key=key):
+            x = r["spec_prewake"][key]
+            return gi(x["estimate"], x["ci95_objects_resampled"])
+        def rd(r, key=key, rule=rule):
+            x = r["spec_prewake"][key]
+            if rule == "reading":
+                return reading_of(x["estimate"], x["ci95_objects_resampled"])
+            return None if rule is None else rule(x["ci95_objects_resampled"])
+        a, ks = rd(R["A"]), {k: rd(R[k]) for k in ALL}
+        verdict = ("descriptive" if a is None else ("**holds** across k" if all(v == a for v in ks.values())
+                                                    else "**changes** at k = " + ", ".join(k[1:] for k, v in ks.items() if v != a)))
+        if rule == "reading":
+            verdict += f" (A: {a}; " + "; ".join(f"k {k[1:]}: {v}" for k, v in ks.items()) + ")"
+        new.append(f"| {rid} | {name} | (new) | {cell(R['A'])} | " + " | ".join(cell(R[k]) for k in SHOW) + f" | {verdict} |")
+    head = open(os.path.join(os.path.dirname(__file__), "q11d_header.md")).read()
+    tab = ("| # | Number | Frozen value (thesis_numbers.md) | Model A recomputed | B(k = 0.64) | B(k = 1) | B(k = 2.571) | Conclusion across k = 0.64–2.571 |\n"
+           "|---|---|---|---|---|---|---|---|\n")
+    open(DOC_OUT, "w").write(head + "\n## Every thesis number\n\n" + tab + "\n".join(out) + "\n\n## New numbers (post hoc)\n\n" + tab + "\n".join(new) + "\n")
+    print(f"wrote {DOC_OUT}: {len(out)} rows + {len(new)} new; reproduces frozen: {R['A'].get('reproduces_frozen_all')}")
+
+
+if __name__ == "__main__":
+    main()

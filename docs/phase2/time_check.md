@@ -1,5 +1,14 @@
 # Time-model check: what the 12 s and 8 s stand for, and what changes without the ×2.571 stretch (POST HOC)
 
+> **SUPERSEDED, in part (owner, 2026-12-26).**
+> - **What is superseded:** the model B and C numbers in this file (§2, §3 and §5) use the first definition, in which
+>   the whole attempt duration was divided by 2.571 and a success's arm-moving time was set equal to its duration.
+>   They were shown to the owner before being superseded.
+> - **What replaces them:** the owner reframed the check as a structural correction plus an arm-speed range B(k). B(k)
+>   was then redefined as attempt time = (duration − moving) + k × moving, from the trial data's `moving_s`. The
+>   current numbers are in `time_check_sweep.md`, `thesis_numbers_B.md` and `results/q11-time-check/model_B*.json`.
+> - **What still stands:** §1 (sources of the 12 s and 8 s) and the model A reproduction check.
+
 Owner's request 2026-12-26. Branch `phase2-time-check`, created 09:55 IST from `phase2-c1-pilot` at `b386214` (tree
 clean). **Post hoc. No new trials. Frozen files, frozen numbers and `guide_summary.md` are unchanged.**
 - **Code:** `scripts/q11_time_models.py`, which imports the frozen `q10b_final_analysis.py`.

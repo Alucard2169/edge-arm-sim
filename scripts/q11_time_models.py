@@ -1,4 +1,5 @@
-"""POST HOC time-model check (owner, 2026-12-26; branch phase2-time-check from phase2-c1-pilot b386214).
+"""SUPERSEDED FOR MODELS B AND C (owner, 2026-12-26): see scripts/q11b_model_B_full.py for the redefined B(k).
+POST HOC time-model check (owner, 2026-12-26; branch phase2-time-check from phase2-c1-pilot b386214).
 No new trials. Frozen files are not changed: scripts/q10b_final_analysis.py is imported, and inside this process only
 its module constant TRAVEL and two functions (attempt_cost, perception_terms) are swapped for the variants below.
 Inputs: results/q10-final/trials.jsonl and timing.json (frozen).

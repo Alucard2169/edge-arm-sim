@@ -1,0 +1,1217 @@
+{
+ "models": [
+  "A",
+  "B0.64",
+  "B1",
+  "B1.5",
+  "B2",
+  "B2.571"
+ ],
+ "headlines": {
+  "camera fix e vs a, light": {
+   "A": {
+    "estimate": 0.143508844847543,
+    "ci95": [
+     0.0609075192663323,
+     0.22974442607400916
+    ],
+    "passes": true,
+    "ci95_conditional": [
+     0.10941087173591618,
+     0.1785897409866094
+    ],
+    "holm_rejected": true
+   },
+   "B0.64": {
+    "estimate": 0.07129207505765378,
+    "ci95": [
+     0.028207871400343348,
+     0.11487946183878497
+    ],
+    "passes": true,
+    "ci95_conditional": [
+     0.05272546481056321,
+     0.0902648073109759
+    ],
+    "holm_rejected": true,
+    "holds": true
+   },
+   "B1": {
+    "estimate": 0.07934704080725585,
+    "ci95": [
+     0.032334503317119456,
+     0.1270044793642742
+    ],
+    "passes": true,
+    "ci95_conditional": [
+     0.05933506664613471,
+     0.09973628025837246
+    ],
+    "holm_rejected": true,
+    "holds": true
+   },
+   "B1.5": {
+    "estimate": 0.08900631428464423,
+    "ci95": [
+     0.03718008406785021,
+     0.14172932704111194
+    ],
+    "passes": true,
+    "ci95_conditional": [
+     0.06728025550476394,
+     0.11122397833662243
+    ],
+    "holm_rejected": true,
+    "holds": true
+   },
+   "B2": {
+    "estimate": 0.09724424216164085,
+    "ci95": [
+     0.04133760304268602,
+     0.15447733358565205
+    ],
+    "passes": true,
+    "ci95_conditional": [
+     0.07402396492952126,
+     0.12102442042126219
+    ],
+    "holm_rejected": true,
+    "holds": true
+   },
+   "B2.571": {
+    "estimate": 0.10528425587736323,
+    "ci95": [
+     0.04537796203159914,
+     0.16695680583211492
+    ],
+    "passes": true,
+    "ci95_conditional": [
+     0.08053318334504089,
+     0.13058889889968137
+    ],
+    "holm_rejected": true,
+    "holds": true
+   },
+   "holds_across_sweep": true
+  },
+  "camera fix e vs a, industrial": {
+   "A": {
+    "estimate": 0.1430250769153727,
+    "ci95": [
+     0.06257037346207442,
+     0.22671364357407667
+    ],
+    "passes": true,
+    "ci95_conditional": [
+     0.1104443743544439,
+     0.17639626379710707
+    ],
+    "holm_rejected": true
+   },
+   "B0.64": {
+    "estimate": 0.07048243382333674,
+    "ci95": [
+     0.027266960354921838,
+     0.11415897295754934
+    ],
+    "passes": true,
+    "ci95_conditional": [
+     0.05188310901064758,
+     0.08948310831964876
+    ],
+    "holm_rejected": true,
+    "holds": true
+   },
+   "B1": {
+    "estimate": 0.07856362722203647,
+    "ci95": [
+     0.03145854883910223,
+     0.1263367674558623
+    ],
+    "passes": true,
+    "ci95_conditional": [
+     0.05853962802097622,
+     0.09899068899321935
+    ],
+    "holm_rejected": true,
+    "holds": true
+   },
+   "B1.5": {
+    "estimate": 0.11625624830432657,
+    "ci95": [
+     0.04984142432501959,
+     0.178347344203376
+    ],
+    "passes": true,
+    "ci95_conditional": [
+     0.08917052376526759,
+     0.14255336389159315
+    ],
+    "holm_rejected": true,
+    "holds": true
+   },
+   "B2": {
+    "estimate": 0.1268071864516338,
+    "ci95": [
+     0.05562061605345574,
+     0.20075666154415875
+    ],
+    "passes": true,
+    "ci95_conditional": [
+     0.09774916202619802,
+     0.15652623942621943
+    ],
+    "holm_rejected": true,
+    "holds": true
+   },
+   "B2.571": {
+    "estimate": 0.13604224999804293,
+    "ci95": [
+     0.059983816336937924,
+     0.21518834043042975
+    ],
+    "passes": true,
+    "ci95_conditional": [
+     0.10516587522285424,
+     0.1675761160625962
+    ],
+    "holm_rejected": true,
+    "holds": true
+   },
+   "holds_across_sweep": true
+  },
+  "offload vs awake, light": {
+   "A": {
+    "estimate": 0.13006852246610312,
+    "ci95": [
+     0.09748178283838588,
+     0.16244035619658898
+    ],
+    "passes": true
+   },
+   "B0.64": {
+    "estimate": 0.13051861366287154,
+    "ci95": [
+     0.11092379541884725,
+     0.14947858001303913
+    ],
+    "passes": true,
+    "holds": true
+   },
+   "B1": {
+    "estimate": 0.13081967010241913,
+    "ci95": [
+     0.11032625312431679,
+     0.15073466055512244
+    ],
+    "passes": true,
+    "holds": true
+   },
+   "B1.5": {
+    "estimate": 0.13118786373554836,
+    "ci95": [
+     0.10954899362388462,
+     0.15225589054433902
+    ],
+    "passes": true,
+    "holds": true
+   },
+   "B2": {
+    "estimate": 0.13150750019542423,
+    "ci95": [
+     0.10883079869924829,
+     0.15368659105920343
+    ],
+    "passes": true,
+    "holds": true
+   },
+   "B2.571": {
+    "estimate": 0.13182389781685133,
+    "ci95": [
+     0.108165104742756,
+     0.15503485503156297
+    ],
+    "passes": true,
+    "holds": true
+   },
+   "holds_across_sweep": true
+  },
+  "offload vs L, light": {
+   "A": {
+    "estimate": 0.1622141457622044,
+    "ci95": [
+     0.07996900682114097,
+     0.24289706731274288
+    ]
+   },
+   "B0.64": {
+    "estimate": 0.07195104257636653,
+    "ci95": [
+     0.030819699373440368,
+     0.11131570611084399
+    ],
+    "holds": true
+   },
+   "B1": {
+    "estimate": 0.08333102473408993,
+    "ci95": [
+     0.03829668833643601,
+     0.12654466468575795
+    ],
+    "holds": true
+   },
+   "B1.5": {
+    "estimate": 0.0969923064502538,
+    "ci95": [
+     0.047222256770409345,
+     0.1450272327138137
+    ],
+    "holds": true
+   },
+   "B2": {
+    "estimate": 0.10865570744394404,
+    "ci95": [
+     0.054743113244594,
+     0.1609715817800363
+    ],
+    "holds": true
+   },
+   "B2.571": {
+    "estimate": 0.12004947738607141,
+    "ci95": [
+     0.062047261117065516,
+     0.1764793483424386
+    ],
+    "holds": true
+   },
+   "holds_across_sweep": true
+  },
+  "offload vs awake, industrial": {
+   "A": {
+    "estimate": 0.0015312620312268876,
+    "ci95": [
+     -0.02447156614839276,
+     0.027488721821426643
+    ]
+   },
+   "B0.64": {
+    "estimate": 0.00195912265158249,
+    "ci95": [
+     -0.015339792356877316,
+     0.01874931654393812
+    ],
+    "holds": true
+   },
+   "B1": {
+    "estimate": 0.0019773316042301925,
+    "ci95": [
+     -0.01611913376277915,
+     0.019598197718785904
+    ],
+    "holds": true
+   },
+   "B1.5": {
+    "estimate": 0.0021382906008993174,
+    "ci95": [
+     -0.019074272008674332,
+     0.02209553975653439
+    ],
+    "holds": true
+   },
+   "B2": {
+    "estimate": 0.002320632365955033,
+    "ci95": [
+     -0.021001065316808207,
+     0.02557248258263204
+    ],
+    "holds": true
+   },
+   "B2.571": {
+    "estimate": 0.002312092559059842,
+    "ci95": [
+     -0.02204462076567279,
+     0.026687164164973944
+    ],
+    "holds": true
+   },
+   "holds_across_sweep": true
+  },
+  "offload vs pre-wake (frozen foresight), light": {
+   "A": {
+    "estimate": 0.02576324946518249,
+    "ci95": [
+     -0.0036563664477349362,
+     0.05498335558242647
+    ],
+    "reading": "offloading's gain depends on the on-robot GPU staying awake"
+   },
+   "B0.64": {
+    "estimate": 0.11552746366400224,
+    "ci95": [
+     0.09634471759507618,
+     0.135564990952751
+    ],
+    "reading": "offloading gains at least 3% over e with pre-wake, with an interval above 0",
+    "holds": false
+   },
+   "B1": {
+    "estimate": 0.05345450216840408,
+    "ci95": [
+     0.03471584987690935,
+     0.07207218745708618
+    ],
+    "reading": "offloading gains at least 3% over e with pre-wake, with an interval above 0",
+    "holds": false
+   },
+   "B1.5": {
+    "estimate": 0.0262033217704436,
+    "ci95": [
+     0.006862101798765414,
+     0.04527113099561195
+    ],
+    "reading": "offloading's gain depends on the on-robot GPU staying awake",
+    "holds": true
+   },
+   "B2": {
+    "estimate": 0.02443529659528232,
+    "ci95": [
+     0.0042024818403139826,
+     0.044428080291890194
+    ],
+    "reading": "offloading's gain depends on the on-robot GPU staying awake",
+    "holds": true
+   },
+   "B2.571": {
+    "estimate": 0.022712638918221062,
+    "ci95": [
+     0.0015756257510975763,
+     0.043674215885797556
+    ],
+    "reading": "offloading's gain depends on the on-robot GPU staying awake",
+    "holds": true
+   },
+   "holds_across_sweep": false
+  },
+  "offload vs pre-wake (cap-compliant retries), light": {
+   "A": {
+    "estimate": 0.049642834174083994,
+    "ci95": [
+     0.019294025552754647,
+     0.0798394254213311
+    ],
+    "reading": "offloading gains at least 3% over e with pre-wake, with an interval above 0"
+   },
+   "B0.64": {
+    "estimate": 0.14263764505426924,
+    "ci95": [
+     0.12306240880972472,
+     0.16295133701116202
+    ],
+    "reading": "offloading gains at least 3% over e with pre-wake, with an interval above 0",
+    "holds": true
+   },
+   "B1": {
+    "estimate": 0.0788875532772566,
+    "ci95": [
+     0.059638829007884475,
+     0.09797256307912852
+    ],
+    "reading": "offloading gains at least 3% over e with pre-wake, with an interval above 0",
+    "holds": true
+   },
+   "B1.5": {
+    "estimate": 0.04962417452137968,
+    "ci95": [
+     0.029699703680365515,
+     0.06922671567305697
+    ],
+    "reading": "offloading gains at least 3% over e with pre-wake, with an interval above 0",
+    "holds": true
+   },
+   "B2": {
+    "estimate": 0.04613911115014879,
+    "ci95": [
+     0.025289218522088302,
+     0.06668601410633097
+    ],
+    "reading": "offloading gains at least 3% over e with pre-wake, with an interval above 0",
+    "holds": true
+   },
+   "B2.571": {
+    "estimate": 0.0427398062521831,
+    "ci95": [
+     0.021077230717052704,
+     0.06414641941982192
+    ],
+    "reading": "offloading gains at least 3% over e with pre-wake, with an interval above 0",
+    "holds": true
+   },
+   "holds_across_sweep": true
+  },
+  "pre-wake (frozen foresight) vs awake, light": {
+   "A": {
+    "estimate": 0.1016855234921934,
+    "ci95": [
+     0.100637765266664,
+     0.10251446000583603
+    ]
+   },
+   "B0.64": {
+    "estimate": 0.013438620282489877,
+    "ci95": [
+     0.004915315129955417,
+     0.0198939706347889
+    ],
+    "holds": true
+   },
+   "B1": {
+    "estimate": 0.07343949622386958,
+    "ci95": [
+     0.06920348490776615,
+     0.07664623675146216
+    ],
+    "holds": true
+   },
+   "B1.5": {
+    "estimate": 0.10230384148823601,
+    "ci95": [
+     0.1002326848262512,
+     0.10388180696590534
+    ],
+    "holds": true
+   },
+   "B2": {
+    "estimate": 0.10451826870471681,
+    "ci95": [
+     0.10273023171619777,
+     0.10588747071499573
+    ],
+    "holds": true
+   },
+   "B2.571": {
+    "estimate": 0.10668809081507313,
+    "ci95": [
+     0.10515857327896808,
+     0.1078663061000258
+    ],
+    "holds": true
+   },
+   "holds_across_sweep": true
+  },
+  "pre-wake (cap-compliant retries) vs awake, light": {
+   "A": {
+    "estimate": 0.07662195717775022,
+    "ci95": [
+     0.07611423144936842,
+     0.07725631210477785
+    ]
+   },
+   "B0.64": {
+    "estimate": -0.010606189498353125,
+    "ci95": [
+     -0.018198459212794733,
+     -0.0047816182736789776
+    ],
+    "holds": false
+   },
+   "B1": {
+    "estimate": 0.04813487435962349,
+    "ci95": [
+     0.044756075248465296,
+     0.05076643588918946
+    ],
+    "holds": true
+   },
+   "B1.5": {
+    "estimate": 0.07770751778974727,
+    "ci95": [
+     0.07647783613760274,
+     0.07871420534293558
+    ],
+    "holds": true
+   },
+   "B2": {
+    "estimate": 0.08160328596396638,
+    "ci95": [
+     0.08068849486334542,
+     0.08236735019165164
+    ],
+    "holds": true
+   },
+   "B2.571": {
+    "estimate": 0.08543271392396012,
+    "ci95": [
+     0.08478882048383148,
+     0.08598621833711423
+    ],
+    "holds": true
+   },
+   "holds_across_sweep": false
+  },
+  "rule vs best fixed, light, availability 0.5": {
+   "A": {
+    "estimate": -0.08726097365059049,
+    "ci95": [
+     -0.12165844429593835,
+     -0.057210638692801005
+    ],
+    "best_fixed": "robot e-L [prewake]",
+    "theta": null
+   },
+   "B0.64": {
+    "estimate": 0.010870011146826064,
+    "ci95": [
+     -0.007855421447517483,
+     0.027873112988141737
+    ],
+    "best_fixed": "robot e-L-L [awake]",
+    "theta": null,
+    "holds": false
+   },
+   "B1": {
+    "estimate": -0.06302776767107432,
+    "ci95": [
+     -0.08162521952616773,
+     -0.0460283523161835
+    ],
+    "best_fixed": "robot e-L-L [prewake]",
+    "theta": null,
+    "holds": true
+   },
+   "B1.5": {
+    "estimate": -0.08695858862448336,
+    "ci95": [
+     -0.10822400803105843,
+     -0.068383630852435
+    ],
+    "best_fixed": "robot e-L [prewake]",
+    "theta": null,
+    "holds": true
+   },
+   "B2": {
+    "estimate": -0.08907664926979308,
+    "ci95": [
+     -0.11189540305940784,
+     -0.06940043385855049
+    ],
+    "best_fixed": "robot e-L [prewake]",
+    "theta": null,
+    "holds": true
+   },
+   "B2.571": {
+    "estimate": -0.09114658777624396,
+    "ci95": [
+     -0.11544717889526691,
+     -0.07039586687384143
+    ],
+    "best_fixed": "robot e-L [prewake]",
+    "theta": null,
+    "holds": true
+   },
+   "holds_across_sweep": false
+  },
+  "rule vs best fixed, light, availability 0.75": {
+   "A": {
+    "estimate": -0.08122683395152475,
+    "ci95": [
+     -0.12226291204007976,
+     -0.04480979163137657
+    ],
+    "best_fixed": "robot e-L [prewake]",
+    "theta": null
+   },
+   "B0.64": {
+    "estimate": 0.014903612042104886,
+    "ci95": [
+     -0.007685515476425367,
+     0.035832113161217205
+    ],
+    "best_fixed": "robot e-L-L [awake]",
+    "theta": null,
+    "holds": false
+   },
+   "B1": {
+    "estimate": -0.059046125911331404,
+    "ci95": [
+     -0.08152593442168549,
+     -0.0384251268641312
+    ],
+    "best_fixed": "robot e-L-L [prewake]",
+    "theta": null,
+    "holds": true
+   },
+   "B1.5": {
+    "estimate": -0.08279503140969635,
+    "ci95": [
+     -0.10806864185805294,
+     -0.05979502004954071
+    ],
+    "best_fixed": "robot e-L [prewake]",
+    "theta": null,
+    "holds": true
+   },
+   "B2": {
+    "estimate": -0.08468116515699253,
+    "ci95": [
+     -0.11183246727795958,
+     -0.06037260427726949
+    ],
+    "best_fixed": "robot e-L [prewake]",
+    "theta": null,
+    "holds": true
+   },
+   "B2.571": {
+    "estimate": -0.08652533995953604,
+    "ci95": [
+     -0.11547818547585313,
+     -0.0607955744244717
+    ],
+    "best_fixed": "robot e-L [prewake]",
+    "theta": null,
+    "holds": true
+   },
+   "holds_across_sweep": false
+  },
+  "rule vs best fixed, light, availability 0.95": {
+   "A": {
+    "estimate": -0.07630691735214912,
+    "ci95": [
+     -0.12391963978464685,
+     -0.03384618366048803
+    ],
+    "best_fixed": "robot e-L [prewake]",
+    "theta": null
+   },
+   "B0.64": {
+    "estimate": 0.018148384699617992,
+    "ci95": [
+     -0.008344827448917694,
+     0.04262266163041081
+    ],
+    "best_fixed": "robot e-L-L [awake]",
+    "theta": null,
+    "holds": false
+   },
+   "B1": {
+    "estimate": -0.05583569872087235,
+    "ci95": [
+     -0.08189848152738596,
+     -0.03176200046386067
+    ],
+    "best_fixed": "robot e-L-L [prewake]",
+    "theta": null,
+    "holds": true
+   },
+   "B1.5": {
+    "estimate": -0.07942976616191333,
+    "ci95": [
+     -0.10949758311326928,
+     -0.052893127134067464
+    ],
+    "best_fixed": "robot e-L [prewake]",
+    "theta": null,
+    "holds": true
+   },
+   "B2": {
+    "estimate": -0.08112225509056203,
+    "ci95": [
+     -0.11325238781739318,
+     -0.05305837133343213
+    ],
+    "best_fixed": "robot e-L [prewake]",
+    "theta": null,
+    "holds": true
+   },
+   "B2.571": {
+    "estimate": -0.08277831475859498,
+    "ci95": [
+     -0.1163518038311105,
+     -0.052910849645912014
+    ],
+    "best_fixed": "robot e-L [prewake]",
+    "theta": null,
+    "holds": true
+   },
+   "holds_across_sweep": false
+  },
+  "rule vs best fixed, industrial, availability 0.5": {
+   "A": {
+    "estimate": 0.0056421719106150015,
+    "ci95": [
+     -0.030476628075558194,
+     0.03617054646410638
+    ],
+    "best_fixed": "robot e-L [awake]",
+    "theta": null
+   },
+   "B0.64": {
+    "estimate": 0.0117909290704723,
+    "ci95": [
+     -0.007000618920641669,
+     0.02886913041147209
+    ],
+    "best_fixed": "robot e-L-L [awake]",
+    "theta": null,
+    "holds": true
+   },
+   "B1": {
+    "estimate": 0.012680216413510026,
+    "ci95": [
+     -0.007489302919035695,
+     0.030950678747496026
+    ],
+    "best_fixed": "robot e-L-L [awake]",
+    "theta": null,
+    "holds": true
+   },
+   "B1.5": {
+    "estimate": 0.004834044303673846,
+    "ci95": [
+     -0.018017477304595426,
+     0.01977427804289676
+    ],
+    "best_fixed": "robot e-e [awake]",
+    "theta": null,
+    "holds": true
+   },
+   "B2": {
+    "estimate": 0.007300142133147114,
+    "ci95": [
+     -0.024570727569703292,
+     0.03410092193899657
+    ],
+    "best_fixed": "robot e-L [awake]",
+    "theta": null,
+    "holds": true
+   },
+   "B2.571": {
+    "estimate": 0.006605194844440776,
+    "ci95": [
+     -0.02731281361394397,
+     0.035114567067097195
+    ],
+    "best_fixed": "robot e-L [awake]",
+    "theta": null,
+    "holds": true
+   },
+   "holds_across_sweep": true
+  },
+  "rule vs best fixed, industrial, availability 0.75": {
+   "A": {
+    "estimate": 0.01226747216556201,
+    "ci95": [
+     -0.030441194315015373,
+     0.049493825141104654
+    ],
+    "best_fixed": "robot e-L [awake]",
+    "theta": null
+   },
+   "B0.64": {
+    "estimate": 0.01639856802134787,
+    "ci95": [
+     -0.00627042278791991,
+     0.03741217952378132
+    ],
+    "best_fixed": "robot e-L-L [awake]",
+    "theta": null,
+    "holds": true
+   },
+   "B1": {
+    "estimate": 0.01751779138048981,
+    "ci95": [
+     -0.0065622234817443725,
+     0.03965767214014597
+    ],
+    "best_fixed": "robot e-L-L [awake]",
+    "theta": null,
+    "holds": true
+   },
+   "B1.5": {
+    "estimate": 0.009903415871666876,
+    "ci95": [
+     -0.01824901943530139,
+     0.030935760208617123
+    ],
+    "best_fixed": "robot e-e [awake]",
+    "theta": null,
+    "holds": true
+   },
+   "B2": {
+    "estimate": 0.013530226017874014,
+    "ci95": [
+     -0.024617498786909896,
+     0.04591578537830969
+    ],
+    "best_fixed": "robot e-L [awake]",
+    "theta": null,
+    "holds": true
+   },
+   "B2.571": {
+    "estimate": 0.013084058526820819,
+    "ci95": [
+     -0.0271545288950583,
+     0.047234017743915765
+    ],
+    "best_fixed": "robot e-L [awake]",
+    "theta": null,
+    "holds": true
+   },
+   "holds_across_sweep": true
+  },
+  "rule vs best fixed, industrial, availability 0.95": {
+   "A": {
+    "estimate": 0.017661461270799705,
+    "ci95": [
+     -0.0314305296895358,
+     0.0605931977377778
+    ],
+    "best_fixed": "robot e-L [awake]",
+    "theta": null
+   },
+   "B0.64": {
+    "estimate": 0.02010834211215995,
+    "ci95": [
+     -0.0064493915274928095,
+     0.044643230800567334
+    ],
+    "best_fixed": "robot e-L-L [awake]",
+    "theta": null,
+    "holds": true
+   },
+   "B1": {
+    "estimate": 0.02142065286552608,
+    "ci95": [
+     -0.006782324787407657,
+     0.047418598490440854
+    ],
+    "best_fixed": "robot e-L-L [awake]",
+    "theta": null,
+    "holds": true
+   },
+   "B1.5": {
+    "estimate": 0.014001976661834892,
+    "ci95": [
+     -0.019090199298106767,
+     0.03932389379405355
+    ],
+    "best_fixed": "robot e-e [awake]",
+    "theta": null,
+    "holds": true
+   },
+   "B2": {
+    "estimate": 0.018585174768221746,
+    "ci95": [
+     -0.024753009910614025,
+     0.05641610935886094
+    ],
+    "best_fixed": "robot e-L [awake]",
+    "theta": null,
+    "holds": true
+   },
+   "B2.571": {
+    "estimate": 0.01834844252375567,
+    "ci95": [
+     -0.02744196548902756,
+     0.05822326055437324
+    ],
+    "best_fixed": "robot e-L [awake]",
+    "theta": null,
+    "holds": true
+   },
+   "holds_across_sweep": true
+  }
+ },
+ "holm_tests": {
+  "A": {
+   "T1-light": {
+    "estimate": 0.143508844847543,
+    "passes": true,
+    "holm": {
+     "p_one_sided": 1e-08,
+     "level": 0.004166666666666667,
+     "bound": 0.09790932200066543,
+     "rejected": true
+    }
+   },
+   "T1-industrial": {
+    "estimate": 0.1430250769153727,
+    "passes": true,
+    "holm": {
+     "p_one_sided": 1e-08,
+     "level": 0.00625,
+     "bound": 0.1016960154428374,
+     "rejected": true
+    }
+   },
+   "T2-light": {
+    "estimate": null,
+    "passes": true,
+    "holm": {
+     "p_one_sided": 5.699765741557798e-05,
+     "level": 0.0125,
+     "bound": 0.06696386608745977,
+     "rejected": true
+    }
+   }
+  },
+  "B0.64": {
+   "T1-light": {
+    "estimate": 0.07129207505765378,
+    "passes": true,
+    "holm": {
+     "p_one_sided": 1e-08,
+     "level": 0.004166666666666667,
+     "bound": 0.04639500327521172,
+     "rejected": true
+    }
+   },
+   "T1-industrial": {
+    "estimate": 0.07048243382333674,
+    "passes": true,
+    "holm": {
+     "p_one_sided": 1e-08,
+     "level": 0.00625,
+     "bound": 0.04673503364365094,
+     "rejected": true
+    }
+   },
+   "T2-light": {
+    "estimate": null,
+    "passes": true,
+    "holm": {
+     "p_one_sided": 0.0007439768410138409,
+     "level": 0.0125,
+     "bound": 0.024429451117454634,
+     "rejected": true
+    }
+   }
+  },
+  "B1": {
+   "T1-light": {
+    "estimate": 0.07934704080725585,
+    "passes": true,
+    "holm": {
+     "p_one_sided": 1e-08,
+     "level": 0.004166666666666667,
+     "bound": 0.05257909766155019,
+     "rejected": true
+    }
+   },
+   "T1-industrial": {
+    "estimate": 0.07856362722203647,
+    "passes": true,
+    "holm": {
+     "p_one_sided": 1e-08,
+     "level": 0.00625,
+     "bound": 0.05304719183071763,
+     "rejected": true
+    }
+   },
+   "T2-light": {
+    "estimate": null,
+    "passes": true,
+    "holm": {
+     "p_one_sided": 0.00028619898197442456,
+     "level": 0.0125,
+     "bound": 0.031273083817224254,
+     "rejected": true
+    }
+   }
+  },
+  "B1.5": {
+   "T1-light": {
+    "estimate": 0.08900631428464423,
+    "passes": true,
+    "holm": {
+     "p_one_sided": 1e-08,
+     "level": 0.004166666666666667,
+     "bound": 0.0599954316870628,
+     "rejected": true
+    }
+   },
+   "T1-industrial": {
+    "estimate": 0.11625624830432657,
+    "passes": true,
+    "holm": {
+     "p_one_sided": 1e-08,
+     "level": 0.00625,
+     "bound": 0.08196582688012997,
+     "rejected": true
+    }
+   },
+   "T2-light": {
+    "estimate": null,
+    "passes": true,
+    "holm": {
+     "p_one_sided": 0.00010453961135276517,
+     "level": 0.0125,
+     "bound": 0.03948643097373594,
+     "rejected": true
+    }
+   }
+  },
+  "B2": {
+   "T1-light": {
+    "estimate": 0.09724424216164085,
+    "passes": true,
+    "holm": {
+     "p_one_sided": 1e-08,
+     "level": 0.004166666666666667,
+     "bound": 0.06627188623219282,
+     "rejected": true
+    }
+   },
+   "T1-industrial": {
+    "estimate": 0.1268071864516338,
+    "passes": true,
+    "holm": {
+     "p_one_sided": 1e-08,
+     "level": 0.00625,
+     "bound": 0.09005179628866962,
+     "rejected": true
+    }
+   },
+   "T2-light": {
+    "estimate": null,
+    "passes": true,
+    "holm": {
+     "p_one_sided": 4.763674444589686e-05,
+     "level": 0.0125,
+     "bound": 0.046225062398365116,
+     "rejected": true
+    }
+   }
+  },
+  "B2.571": {
+   "T1-light": {
+    "estimate": 0.10528425587736323,
+    "passes": true,
+    "holm": {
+     "p_one_sided": 1e-08,
+     "level": 0.004166666666666667,
+     "bound": 0.0722924251934857,
+     "rejected": true
+    }
+   },
+   "T1-industrial": {
+    "estimate": 0.13604224999804293,
+    "passes": true,
+    "holm": {
+     "p_one_sided": 1e-08,
+     "level": 0.00625,
+     "bound": 0.09705880354805903,
+     "rejected": true
+    }
+   },
+   "T2-light": {
+    "estimate": null,
+    "passes": true,
+    "holm": {
+     "p_one_sided": 3.795859625059427e-05,
+     "level": 0.0125,
+     "bound": 0.05286785342832695,
+     "rejected": true
+    }
+   }
+  }
+ },
+ "model_A_reproduces_frozen_all": true,
+ "durations": {
+  "A": {
+   "t_type": [
+    12.0,
+    9.12857142857143,
+    13.55892857142858,
+    13.55892857142858,
+    30.10714285714286
+   ],
+   "mv_type": [
+    12.0,
+    7.0285714285714285,
+    9.342857142857143,
+    9.342857142857143,
+    7.928571428571431
+   ]
+  },
+  "B0.64": {
+   "t_type": [
+    11.568666666666665,
+    2.566,
+    3.964916666666669,
+    3.964916666666669,
+    10.598333333333331
+   ],
+   "mv_type": [
+    1.9519999999999993,
+    1.7493333333333327,
+    2.325333333333333,
+    2.325333333333333,
+    1.9733333333333334
+   ]
+  },
+  "B1": {
+   "t_type": [
+    12.666666666666664,
+    3.55,
+    5.272916666666669,
+    5.272916666666669,
+    11.708333333333332
+   ],
+   "mv_type": [
+    3.049999999999999,
+    2.7333333333333325,
+    3.633333333333333,
+    3.633333333333333,
+    3.0833333333333335
+   ]
+  },
+  "B1.5": {
+   "t_type": [
+    14.191666666666665,
+    4.916666666666666,
+    7.089583333333335,
+    7.089583333333335,
+    13.249999999999998
+   ],
+   "mv_type": [
+    4.574999999999998,
+    4.099999999999999,
+    5.449999999999999,
+    5.449999999999999,
+    4.625
+   ]
+  },
+  "B2": {
+   "t_type": [
+    15.716666666666665,
+    6.283333333333332,
+    8.906250000000002,
+    8.906250000000002,
+    14.791666666666664
+   ],
+   "mv_type": [
+    6.099999999999998,
+    5.466666666666665,
+    7.266666666666666,
+    7.266666666666666,
+    6.166666666666667
+   ]
+  },
+  "B2.571": {
+   "t_type": [
+    17.458216666666665,
+    7.844066666666666,
+    10.980883333333335,
+    10.980883333333335,
+    16.55225
+   ],
+   "mv_type": [
+    7.841549999999998,
+    7.027399999999998,
+    9.341299999999999,
+    9.341299999999999,
+    7.927250000000001
+   ]
+  }
+ }
+}
