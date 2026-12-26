@@ -1,0 +1,832 @@
+{
+ "main": {
+  "points": 18144,
+  "max_gain_1s": {
+   "light": 0.0069122172849138686,
+   "industrial": 0.007901631912130336
+  },
+  "argmax_gain_1s": {
+   "light": {
+    "E": 30.3147,
+    "S": 20000000.0,
+    "R": 20.0,
+    "duty": "cont",
+    "best_fixed_1s_name": "L-L [asleep]",
+    "ideal_1s_used": "0:L;1:L;1:O;2:L;3:L;4:None;5:None",
+    "gain_1s": 0.0069122172849138686
+   },
+   "industrial": {
+    "E": 134.866,
+    "S": 20000000.0,
+    "R": 20.0,
+    "duty": "cont",
+    "best_fixed_1s_name": "L-L [awake]",
+    "ideal_1s_used": "0:L;1:L;1:O;2:L;3:L;4:None;5:None",
+    "gain_1s": 0.007901631912130336
+   }
+  },
+  "max_gain_none": {
+   "light": 0.0021658670144983905,
+   "industrial": 6.661338147750939e-16
+  },
+  "max_gain_guard": {
+   "light": 0.030596061254049012,
+   "industrial": 0.010260803418935538
+  },
+  "slices_with_5pct_threshold_1s": 0,
+  "slices": 864,
+  "slices_with_2pct_threshold_1s": 0,
+  "slices_with_10pct_threshold_1s": 0,
+  "slices_with_5pct_threshold_none": 0,
+  "adaptive_only_points_1s": 0,
+  "fixed_within_1pct_everywhere_1s": true,
+  "share_points_gain_le_1pct_1s": 1.0
+ },
+ "today": [
+  {
+   "robot": "light",
+   "E": 1.1500000000000001,
+   "best_fixed_1s_name": "O-O|down L [asleep]",
+   "best_fixed_1s_items": 711.6528633114939,
+   "ideal_1s_items": 712.6858643122702,
+   "gain_1s": 0.001451551808517193,
+   "best_local_1s_name": "e-L [spec]",
+   "best_local_1s_items": 690.6809997998703,
+   "best_offload_1s_name": "O-O|down L [asleep]",
+   "best_offload_1s_items": 711.6528633114939,
+   "eee_awake_items": 621.296333440824,
+   "rule_TL_items": 620.7635306906269,
+   "gain_guard": 0.009206932011441182,
+   "eee_prewakeF_items": 684.4731763505346,
+   "eee_spec_items": 657.2211999713327,
+   "eee_hold_items": 636.4582406933586,
+   "eee_nfwait_items": 670.2970279028261,
+   "eee_nfwait_over": 0.11800734993875049,
+   "O_e_ondemand_items": 702.1074403425241,
+   "O_e_ondemand_over": 0.00885385211265865
+  },
+  {
+   "robot": "industrial",
+   "E": 0.931,
+   "best_fixed_1s_name": "O|down e [awake]",
+   "best_fixed_1s_items": 867.3151889295809,
+   "ideal_1s_items": 867.3151889295808,
+   "gain_1s": -1.1102230246251565e-16,
+   "best_local_1s_name": "e [awake]",
+   "best_local_1s_items": 862.3152741047005,
+   "best_offload_1s_name": "O|down e [awake]",
+   "best_offload_1s_items": 867.3151889295809,
+   "eee_awake_items": 847.0398850761329,
+   "rule_TL_items": 848.3369322860399,
+   "gain_guard": 9.831912733004877e-05,
+   "eee_prewakeF_items": NaN,
+   "eee_spec_items": NaN,
+   "eee_hold_items": NaN,
+   "eee_nfwait_items": NaN,
+   "eee_nfwait_over": NaN,
+   "O_e_ondemand_items": 848.3369322860399,
+   "O_e_ondemand_over": 0.0
+  }
+ ],
+ "capture": {
+  "points_with_room_over_0.5pct": 15199,
+  "share_offload_captures_over_half": 0.9748009737482729
+ },
+ "tmax": {
+  "points": 2268,
+  "max_gain_1s": {
+   "light": 0.0039085744097488995,
+   "industrial": 0.00699060523219619
+  },
+  "points_gain_ge_5pct_1s": 0,
+  "points_gain_ge_2pct_1s": 0,
+  "max_gain_none": {
+   "light": 0.003572700771761861,
+   "industrial": 4.440892098500626e-16
+  },
+  "adaptive_only_points_1s": 0
+ },
+ "edge": {
+  "points": 2268,
+  "max_gain_1s": {
+   "light": 0.006741919825446585,
+   "industrial": 0.00787492324310124
+  },
+  "points_gain_ge_5pct_1s": 0,
+  "points_gain_ge_2pct_1s": 0,
+  "max_gain_none": {
+   "light": 0.0021529108873981073,
+   "industrial": 4.440892098500626e-16
+  },
+  "adaptive_only_points_1s": 0
+ },
+ "avail": {
+  "points": 3024,
+  "max_gain_1s": {
+   "light": 0.036797294693066585,
+   "industrial": 0.007493687152348771
+  },
+  "points_gain_ge_5pct_1s": 0,
+  "points_gain_ge_2pct_1s": 172,
+  "max_gain_none": {
+   "light": 0.036797294693066585,
+   "industrial": 4.440892098500626e-16
+  },
+  "adaptive_only_points_1s": 0,
+  "by_A_D": [
+   {
+    "robot": "industrial",
+    "A": 0.5,
+    "D": 5.0,
+    "gain_1s": 0.007493687152348105
+   },
+   {
+    "robot": "industrial",
+    "A": 0.5,
+    "D": 120.0,
+    "gain_1s": 0.007493687152348549
+   },
+   {
+    "robot": "industrial",
+    "A": 0.75,
+    "D": 5.0,
+    "gain_1s": 0.007493687152348549
+   },
+   {
+    "robot": "industrial",
+    "A": 0.75,
+    "D": 120.0,
+    "gain_1s": 0.007493687152348327
+   },
+   {
+    "robot": "industrial",
+    "A": 0.95,
+    "D": 5.0,
+    "gain_1s": 0.007493687152348105
+   },
+   {
+    "robot": "industrial",
+    "A": 0.95,
+    "D": 120.0,
+    "gain_1s": 0.007493687152348771
+   },
+   {
+    "robot": "industrial",
+    "A": 0.976,
+    "D": 5.0,
+    "gain_1s": 0.007493687152348771
+   },
+   {
+    "robot": "industrial",
+    "A": 0.976,
+    "D": 120.0,
+    "gain_1s": 0.007493687152348549
+   },
+   {
+    "robot": "light",
+    "A": 0.5,
+    "D": 5.0,
+    "gain_1s": 0.036797294693066585
+   },
+   {
+    "robot": "light",
+    "A": 0.5,
+    "D": 120.0,
+    "gain_1s": 0.03611101864498312
+   },
+   {
+    "robot": "light",
+    "A": 0.75,
+    "D": 5.0,
+    "gain_1s": 0.027767501944011563
+   },
+   {
+    "robot": "light",
+    "A": 0.75,
+    "D": 120.0,
+    "gain_1s": 0.02656157529785519
+   },
+   {
+    "robot": "light",
+    "A": 0.95,
+    "D": 5.0,
+    "gain_1s": 0.00702818495431945
+   },
+   {
+    "robot": "light",
+    "A": 0.95,
+    "D": 120.0,
+    "gain_1s": 0.0068279826916739506
+   },
+   {
+    "robot": "light",
+    "A": 0.976,
+    "D": 5.0,
+    "gain_1s": 0.003932523036926927
+   },
+   {
+    "robot": "light",
+    "A": 0.976,
+    "D": 120.0,
+    "gain_1s": 0.0038341993525168316
+   }
+  ]
+ },
+ "gpu": {
+  "points": 30618,
+  "max_gain_1s": {
+   "light": 0.004147830066084435
+  },
+  "points_gain_ge_5pct_1s": 0,
+  "points_gain_ge_2pct_1s": 0,
+  "max_gain_none": {
+   "light": 0.004147830066084435
+  },
+  "adaptive_only_points_1s": 0,
+  "max_by_combo_top": [
+   {
+    "awake": 7.0,
+    "asleep": 0.5,
+    "wake": 7.0,
+    "duty": "cont",
+    "gain_1s": 0.00390779613462966
+   },
+   {
+    "awake": 10.0,
+    "asleep": 0.5,
+    "wake": 7.0,
+    "duty": "cont",
+    "gain_1s": 0.00390779613462966
+   },
+   {
+    "awake": 10.0,
+    "asleep": 0.5,
+    "wake": 2.0,
+    "duty": "cont",
+    "gain_1s": 0.00390779613462966
+   },
+   {
+    "awake": 4.0,
+    "asleep": 3.0,
+    "wake": 5.0,
+    "duty": "once",
+    "gain_1s": 0.003998615092973168
+   },
+   {
+    "awake": 4.0,
+    "asleep": 3.0,
+    "wake": 3.5,
+    "duty": "once",
+    "gain_1s": 0.004147830066084435
+   }
+  ]
+ },
+ "robot": {
+  "points": 24948,
+  "max_gain_1s": {
+   "light": 0.08448749659693378,
+   "industrial": 0.006342239255001214
+  },
+  "points_gain_ge_5pct_1s": 39,
+  "points_gain_ge_2pct_1s": 133,
+  "max_gain_none": {
+   "light": 0.08448749659693378,
+   "industrial": 6.827773091444556e-05
+  },
+  "adaptive_only_points_1s": 0,
+  "region_ge_5pct": [
+   {
+    "robot": "light",
+    "P_bg": 15.0,
+    "duty": "1.0",
+    "E": 20.8733,
+    "S": 20000000.0,
+    "R": 8.45,
+    "gain_1s": 0.07384139529173317,
+    "best_fixed_1s_name": "L-e [awake]"
+   },
+   {
+    "robot": "light",
+    "P_bg": 15.0,
+    "duty": "1.0",
+    "E": 20.8733,
+    "S": 20000000.0,
+    "R": 10.0,
+    "gain_1s": 0.07384139529173317,
+    "best_fixed_1s_name": "L-e [awake]"
+   },
+   {
+    "robot": "light",
+    "P_bg": 20.0,
+    "duty": "1.0",
+    "E": 9.8962,
+    "S": 20000000.0,
+    "R": 8.45,
+    "gain_1s": 0.07082733601335756,
+    "best_fixed_1s_name": "L-e [spec]"
+   },
+   {
+    "robot": "light",
+    "P_bg": 20.0,
+    "duty": "1.0",
+    "E": 9.8962,
+    "S": 20000000.0,
+    "R": 10.0,
+    "gain_1s": 0.07082733601335756,
+    "best_fixed_1s_name": "L-e [spec]"
+   },
+   {
+    "robot": "light",
+    "P_bg": 20.0,
+    "duty": "1.0",
+    "E": 14.3724,
+    "S": 20000000.0,
+    "R": 8.45,
+    "gain_1s": 0.05258875415777475,
+    "best_fixed_1s_name": "L-e [spec]"
+   },
+   {
+    "robot": "light",
+    "P_bg": 20.0,
+    "duty": "1.0",
+    "E": 14.3724,
+    "S": 20000000.0,
+    "R": 10.0,
+    "gain_1s": 0.05258875415777475,
+    "best_fixed_1s_name": "L-e [spec]"
+   },
+   {
+    "robot": "light",
+    "P_bg": 15.0,
+    "duty": "0.5",
+    "E": 9.8962,
+    "S": 20000000.0,
+    "R": 8.45,
+    "gain_1s": 0.08448749659693378,
+    "best_fixed_1s_name": "L-e [awake]"
+   },
+   {
+    "robot": "light",
+    "P_bg": 15.0,
+    "duty": "0.5",
+    "E": 9.8962,
+    "S": 20000000.0,
+    "R": 10.0,
+    "gain_1s": 0.08448749659693378,
+    "best_fixed_1s_name": "L-e [awake]"
+   },
+   {
+    "robot": "light",
+    "P_bg": 15.0,
+    "duty": "0.5",
+    "E": 9.8962,
+    "S": 20000000.0,
+    "R": 42.25,
+    "gain_1s": 0.08448749659693378,
+    "best_fixed_1s_name": "L-e [awake]"
+   },
+   {
+    "robot": "light",
+    "P_bg": 20.0,
+    "duty": "0.5",
+    "E": 4.6918,
+    "S": 20000000.0,
+    "R": 8.45,
+    "gain_1s": 0.07174579992627805,
+    "best_fixed_1s_name": "L-e [spec]"
+   },
+   {
+    "robot": "light",
+    "P_bg": 20.0,
+    "duty": "0.5",
+    "E": 4.6918,
+    "S": 20000000.0,
+    "R": 10.0,
+    "gain_1s": 0.07174579992627805,
+    "best_fixed_1s_name": "L-e [spec]"
+   },
+   {
+    "robot": "light",
+    "P_bg": 20.0,
+    "duty": "0.5",
+    "E": 4.6918,
+    "S": 20000000.0,
+    "R": 42.25,
+    "gain_1s": 0.07174579992627805,
+    "best_fixed_1s_name": "L-e [spec]"
+   },
+   {
+    "robot": "light",
+    "P_bg": 20.0,
+    "duty": "0.5",
+    "E": 6.814,
+    "S": 20000000.0,
+    "R": 8.45,
+    "gain_1s": 0.05380543760844514,
+    "best_fixed_1s_name": "L-e [spec]"
+   },
+   {
+    "robot": "light",
+    "P_bg": 20.0,
+    "duty": "0.5",
+    "E": 6.814,
+    "S": 20000000.0,
+    "R": 10.0,
+    "gain_1s": 0.05380543760844514,
+    "best_fixed_1s_name": "L-e [spec]"
+   },
+   {
+    "robot": "light",
+    "P_bg": 20.0,
+    "duty": "0.5",
+    "E": 6.814,
+    "S": 20000000.0,
+    "R": 42.25,
+    "gain_1s": 0.05380543760844514,
+    "best_fixed_1s_name": "L-e [spec]"
+   },
+   {
+    "robot": "light",
+    "P_bg": 10.0,
+    "duty": "cont",
+    "E": 20.8733,
+    "S": 20000000.0,
+    "R": 8.45,
+    "gain_1s": 0.05042392305097909,
+    "best_fixed_1s_name": "e-L-L [spec]"
+   },
+   {
+    "robot": "light",
+    "P_bg": 10.0,
+    "duty": "cont",
+    "E": 20.8733,
+    "S": 20000000.0,
+    "R": 10.0,
+    "gain_1s": 0.05042392305097909,
+    "best_fixed_1s_name": "e-L-L [spec]"
+   },
+   {
+    "robot": "light",
+    "P_bg": 15.0,
+    "duty": "cont",
+    "E": 2.2244,
+    "S": 1000000.0,
+    "R": 8.45,
+    "gain_1s": 0.061831118411825425,
+    "best_fixed_1s_name": "L-e [spec]"
+   },
+   {
+    "robot": "light",
+    "P_bg": 15.0,
+    "duty": "cont",
+    "E": 2.2244,
+    "S": 1000000.0,
+    "R": 10.0,
+    "gain_1s": 0.061831118411825425,
+    "best_fixed_1s_name": "L-e [spec]"
+   },
+   {
+    "robot": "light",
+    "P_bg": 15.0,
+    "duty": "cont",
+    "E": 2.2244,
+    "S": 20000000.0,
+    "R": 8.45,
+    "gain_1s": 0.061831118411825425,
+    "best_fixed_1s_name": "L-e [spec]"
+   },
+   {
+    "robot": "light",
+    "P_bg": 15.0,
+    "duty": "cont",
+    "E": 2.2244,
+    "S": 20000000.0,
+    "R": 10.0,
+    "gain_1s": 0.061831118411825425,
+    "best_fixed_1s_name": "L-e [spec]"
+   },
+   {
+    "robot": "light",
+    "P_bg": 15.0,
+    "duty": "cont",
+    "E": 2.2244,
+    "S": 20000000.0,
+    "R": 42.25,
+    "gain_1s": 0.061831118411825425,
+    "best_fixed_1s_name": "L-e [spec]"
+   },
+   {
+    "robot": "light",
+    "P_bg": 15.0,
+    "duty": "cont",
+    "E": 3.2306,
+    "S": 1000000.0,
+    "R": 8.45,
+    "gain_1s": 0.06923592601186512,
+    "best_fixed_1s_name": "L-e [spec]"
+   },
+   {
+    "robot": "light",
+    "P_bg": 15.0,
+    "duty": "cont",
+    "E": 3.2306,
+    "S": 20000000.0,
+    "R": 8.45,
+    "gain_1s": 0.06923592601186512,
+    "best_fixed_1s_name": "L-e [spec]"
+   },
+   {
+    "robot": "light",
+    "P_bg": 15.0,
+    "duty": "cont",
+    "E": 3.2306,
+    "S": 20000000.0,
+    "R": 10.0,
+    "gain_1s": 0.06923592601186512,
+    "best_fixed_1s_name": "L-e [spec]"
+   },
+   {
+    "robot": "light",
+    "P_bg": 15.0,
+    "duty": "cont",
+    "E": 3.2306,
+    "S": 20000000.0,
+    "R": 42.25,
+    "gain_1s": 0.06923592601186512,
+    "best_fixed_1s_name": "L-e [spec]"
+   },
+   {
+    "robot": "light",
+    "P_bg": 15.0,
+    "duty": "cont",
+    "E": 4.6918,
+    "S": 20000000.0,
+    "R": 8.45,
+    "gain_1s": 0.07355192798314891,
+    "best_fixed_1s_name": "L-e [awake]"
+   },
+   {
+    "robot": "light",
+    "P_bg": 15.0,
+    "duty": "cont",
+    "E": 4.6918,
+    "S": 20000000.0,
+    "R": 10.0,
+    "gain_1s": 0.07355192798314891,
+    "best_fixed_1s_name": "L-e [awake]"
+   },
+   {
+    "robot": "light",
+    "P_bg": 15.0,
+    "duty": "cont",
+    "E": 4.6918,
+    "S": 20000000.0,
+    "R": 42.25,
+    "gain_1s": 0.07355192798314891,
+    "best_fixed_1s_name": "L-e [awake]"
+   },
+   {
+    "robot": "light",
+    "P_bg": 15.0,
+    "duty": "cont",
+    "E": 6.814,
+    "S": 20000000.0,
+    "R": 8.45,
+    "gain_1s": 0.07462573736348621,
+    "best_fixed_1s_name": "L-e [awake]"
+   },
+   {
+    "robot": "light",
+    "P_bg": 15.0,
+    "duty": "cont",
+    "E": 6.814,
+    "S": 20000000.0,
+    "R": 10.0,
+    "gain_1s": 0.07462573736348621,
+    "best_fixed_1s_name": "L-e [awake]"
+   },
+   {
+    "robot": "light",
+    "P_bg": 15.0,
+    "duty": "cont",
+    "E": 6.814,
+    "S": 20000000.0,
+    "R": 42.25,
+    "gain_1s": 0.07462573736348621,
+    "best_fixed_1s_name": "L-e [awake]"
+   },
+   {
+    "robot": "light",
+    "P_bg": 15.0,
+    "duty": "cont",
+    "E": 9.8962,
+    "S": 20000000.0,
+    "R": 8.45,
+    "gain_1s": 0.07411127436839182,
+    "best_fixed_1s_name": "L-e [awake]"
+   },
+   {
+    "robot": "light",
+    "P_bg": 15.0,
+    "duty": "cont",
+    "E": 9.8962,
+    "S": 20000000.0,
+    "R": 10.0,
+    "gain_1s": 0.07411127436839182,
+    "best_fixed_1s_name": "L-e [awake]"
+   },
+   {
+    "robot": "light",
+    "P_bg": 15.0,
+    "duty": "cont",
+    "E": 9.8962,
+    "S": 20000000.0,
+    "R": 42.25,
+    "gain_1s": 0.07411127436839182,
+    "best_fixed_1s_name": "L-e [awake]"
+   },
+   {
+    "robot": "light",
+    "P_bg": 15.0,
+    "duty": "cont",
+    "E": 14.3724,
+    "S": 20000000.0,
+    "R": 8.45,
+    "gain_1s": 0.07302820812521937,
+    "best_fixed_1s_name": "L-e [awake]"
+   },
+   {
+    "robot": "light",
+    "P_bg": 15.0,
+    "duty": "cont",
+    "E": 14.3724,
+    "S": 20000000.0,
+    "R": 10.0,
+    "gain_1s": 0.07302820812521937,
+    "best_fixed_1s_name": "L-e [awake]"
+   },
+   {
+    "robot": "light",
+    "P_bg": 15.0,
+    "duty": "cont",
+    "E": 20.8733,
+    "S": 20000000.0,
+    "R": 8.45,
+    "gain_1s": 0.06579387611854681,
+    "best_fixed_1s_name": "L-e [awake]"
+   },
+   {
+    "robot": "light",
+    "P_bg": 15.0,
+    "duty": "cont",
+    "E": 20.8733,
+    "S": 20000000.0,
+    "R": 10.0,
+    "gain_1s": 0.06579387611854681,
+    "best_fixed_1s_name": "L-e [awake]"
+   }
+  ]
+ },
+ "noL": {
+  "points": 3402,
+  "max_gain_1s": {
+   "light": 0.09227342348669643,
+   "industrial": 0.0797129459056043
+  },
+  "points_gain_ge_5pct_1s": 46,
+  "points_gain_ge_2pct_1s": 190,
+  "max_gain_none": {
+   "light": 0.554225182094441,
+   "industrial": 0.5973465928592756
+  },
+  "adaptive_only_points_1s": 773,
+  "by_A_duty": [
+   {
+    "robot": "industrial",
+    "A": 0.5,
+    "duty": "once",
+    "gain_1s": 2.220446049250313e-16
+   },
+   {
+    "robot": "industrial",
+    "A": 0.75,
+    "duty": "once",
+    "gain_1s": 4.440892098500626e-16
+   },
+   {
+    "robot": "industrial",
+    "A": 0.95,
+    "duty": "once",
+    "gain_1s": 0.0797129459056043
+   },
+   {
+    "robot": "industrial",
+    "A": 0.991,
+    "duty": "0.5",
+    "gain_1s": 4.440892098500626e-16
+   },
+   {
+    "robot": "industrial",
+    "A": 0.991,
+    "duty": "1.0",
+    "gain_1s": 6.661338147750939e-16
+   },
+   {
+    "robot": "industrial",
+    "A": 0.991,
+    "duty": "3.0",
+    "gain_1s": 4.440892098500626e-16
+   },
+   {
+    "robot": "industrial",
+    "A": 0.991,
+    "duty": "6.0",
+    "gain_1s": 4.440892098500626e-16
+   },
+   {
+    "robot": "industrial",
+    "A": 0.991,
+    "duty": "cont",
+    "gain_1s": 0.014525564797224222
+   },
+   {
+    "robot": "industrial",
+    "A": 0.991,
+    "duty": "once",
+    "gain_1s": 0.014525564797224222
+   },
+   {
+    "robot": "light",
+    "A": 0.5,
+    "duty": "once",
+    "gain_1s": 0.053718589205285605
+   },
+   {
+    "robot": "light",
+    "A": 0.75,
+    "duty": "once",
+    "gain_1s": 0.07628282965480238
+   },
+   {
+    "robot": "light",
+    "A": 0.95,
+    "duty": "once",
+    "gain_1s": 0.09227342348669643
+   },
+   {
+    "robot": "light",
+    "A": 0.991,
+    "duty": "0.5",
+    "gain_1s": 0.0017302721909233654
+   },
+   {
+    "robot": "light",
+    "A": 0.991,
+    "duty": "1.0",
+    "gain_1s": 0.0017519237186485181
+   },
+   {
+    "robot": "light",
+    "A": 0.991,
+    "duty": "3.0",
+    "gain_1s": 0.005671814577099976
+   },
+   {
+    "robot": "light",
+    "A": 0.991,
+    "duty": "6.0",
+    "gain_1s": 0.0038424521275988166
+   },
+   {
+    "robot": "light",
+    "A": 0.991,
+    "duty": "cont",
+    "gain_1s": 0.016975284835894167
+   },
+   {
+    "robot": "light",
+    "A": 0.991,
+    "duty": "once",
+    "gain_1s": 0.016971977540293226
+   }
+  ]
+ },
+ "bootstrap_today": {
+  "light": {
+   "B": 1000,
+   "ci95": [
+    0.0004443367126691689,
+    0.009037233560085426
+   ],
+   "median": 0.0011046621447948768
+  },
+  "industrial": {
+   "B": 1000,
+   "ci95": [
+    -4.440892098500626e-16,
+    2.6339159339106003e-05
+   ],
+   "median": 0.0
+  }
+ }
+}

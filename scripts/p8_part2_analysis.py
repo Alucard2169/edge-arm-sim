@@ -19,11 +19,38 @@ OUT = "results/phase8"
 BLUE, ORANGE, AQUA, GREY, INK, INK2 = "#257de0", "#f47230", "#00b894", "#9c9c9c", "#191919", "#666666"
 
 
+def fields(robot, no_L=False):
+    """Column order point() emits for one robot (industrial rows carry fewer named-policy columns)."""
+    return list(Q.point(robot, 1.0, 1.0 / G.costs(robot)["inc_h"], 19152.0, 10.0, None, no_L=no_L)) + ["section"]
+
+
 def load(sec):
+    """The grid runner wrote one header (the light robot's) per file, but industrial rows have fewer columns, so
+    each row is parsed with its own robot's field order; every row's length is checked against it."""
+    import csv
+    import gzip
     p = os.path.join(OUT, f"part2_{sec}.csv.gz")
     if not os.path.exists(p):
         return None
-    df = pd.read_csv(p)
+    hdr = {r: fields(r, no_L=(sec == "noL")) for r in ("light", "industrial")}
+    recs = {"light": [], "industrial": []}
+    with gzip.open(p, "rt", newline="") as f:
+        rd = csv.reader(f)
+        head = next(rd)
+        assert head == hdr["light"] or sec not in ("main", "tmax", "edge", "avail", "robot", "gpu", "noL"), \
+            f"{sec}: header differs from the light field order"
+        for row in rd:
+            if len(row) == len(head):            # written under the file header (fixed writer, or light rows)
+                recs[row[0]].append(dict(zip(head, row)))
+                continue
+            assert len(row) == len(hdr[row[0]]) and row[-1] == sec, f"{sec}: row length {len(row)} for {row[0]}"
+            recs[row[0]].append(dict(zip(hdr[row[0]], row)))
+    parts = [pd.DataFrame(v) for v in recs.values() if v]
+    df = pd.concat(parts, ignore_index=True)
+    for c in df.columns:
+        if c.endswith("_name") or c.endswith("_used") or c in ("robot", "duty", "section"):
+            continue
+        df[c] = df[c].replace("", np.nan).astype(float)
     df["duty"] = df["duty"].astype(str)
     return df
 
@@ -157,8 +184,11 @@ def fig_gain(df, path):
                 sl = df[(df.robot == robot) & (df.duty == duty) & np.isclose(df.R, R) & np.isclose(df.S, 19152.0)]
                 sl = sl.sort_values("E")
                 ax.plot(sl.E, 100 * sl.gain_1s, color=col, lw=2, marker="o", ms=3.5, label=lab)
+            env = df[(df.robot == robot) & (df.duty == duty) & (df.section != "plot_low_E")].groupby("E").gain_1s.max()
+            ax.plot(env.index, 100 * env.values, color=GREY, lw=1.5, ls="-", label="max over every payload (19.2 kbit-20 Mbit) and rate (2-200 Mbps)")
             ax.axhline(5, color=INK2, lw=1, ls="--")
-            ax.text(0.011, 5.3, "5% threshold", color=INK2, fontsize=8)
+            ax.text(590, 5.25, "5% threshold", color=INK2, fontsize=8, ha="right")
+            ax.set_ylim(-0.3, 6)
             for E, lab, colr in MARKS[robot]:
                 ax.axvline(E, color=GREY, lw=0.8, ls=":")
                 if ri == 0:
@@ -174,7 +204,7 @@ def fig_gain(df, path):
                 ax.set_xlabel("on-robot inference energy per call, J (log)  [grid ASSUMED]", fontsize=9, color=INK2)
             if ci == 0:
                 ax.set_ylabel("ideal adaptive vs best fixed, % items / 8 h", fontsize=9, color=INK2)
-    axes[0, 0].legend(fontsize=8, frameon=False, loc="center left")
+    axes[0, 1].legend(fontsize=8, frameon=False, loc="center right", bbox_to_anchor=(1.0, 0.45))
     fig.suptitle("Gain of the ideal adaptive policy over the best fixed policy (1 s cap; upload 19.2 kbit, measured "
                  "JPEG-20 depth frame) [CALCULATED]", fontsize=10, color=INK, x=0.01, ha="left")
     fig.text(0.01, 0.005, "Unplaced (an input not reported by the source): E3GNet, GraspNet, HGGD (Xavier NX latency only); "
@@ -186,12 +216,17 @@ def fig_gain(df, path):
     plt.close(fig)
 
 
-def fig_heat(tab, rows, cols, val, title, path, row_label, col_label, fmt="{:.1f}"):
+ROBOT_MARKS = {30.0: "  Stretch 3, Pohland 30 W [S-pre]", 43.2: "  Stretch 3, 43.2 W [C from S-ds]",
+               60.0: "  (Stretch 4, 64-85 W [C from S-ds])", 120.0: "  (MiR250, 125 W [C from S-ds])",
+               160.0: "  (TIAGo, 144-180 W [C from S-ds])"}
+
+
+def fig_heat(tab, rows, cols, val, title, path, row_label, col_label, fmt="{:.1f}", row_names=None):
     import matplotlib
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
     piv = tab.pivot_table(index=rows, columns=cols, values=val, aggfunc="max")
-    fig, ax = plt.subplots(figsize=(1.0 + 0.75 * piv.shape[1], 1.0 + 0.45 * piv.shape[0]))
+    fig, ax = plt.subplots(figsize=(1.0 + 0.75 * piv.shape[1] + (3.2 if row_names else 0), 1.0 + 0.45 * piv.shape[0]))
     v = 100 * piv.to_numpy()
     im = ax.imshow(np.clip(v, 0, 10), cmap="Blues", vmin=0, vmax=10, aspect="auto")
     for i in range(v.shape[0]):
@@ -199,7 +234,7 @@ def fig_heat(tab, rows, cols, val, title, path, row_label, col_label, fmt="{:.1f
             ax.text(j, i, fmt.format(v[i, j]), ha="center", va="center", fontsize=7,
                     color="white" if v[i, j] > 6 else INK)
     ax.set_xticks(range(piv.shape[1]), [str(c) for c in piv.columns], fontsize=8)
-    ax.set_yticks(range(piv.shape[0]), [str(r) for r in piv.index], fontsize=8)
+    ax.set_yticks(range(piv.shape[0]), [row_names(r) if row_names else str(r) for r in piv.index], fontsize=8)
     ax.set_xlabel(col_label, fontsize=8, color=INK2)
     ax.set_ylabel(row_label, fontsize=8, color=INK2)
     ax.set_title(title, fontsize=9, color=INK, loc="left")
@@ -208,6 +243,26 @@ def fig_heat(tab, rows, cols, val, title, path, row_label, col_label, fmt="{:.1f
     fig.savefig(path + ".png", dpi=150)
     fig.savefig(path + ".pdf")
     plt.close(fig)
+
+
+def robot_maps(g):
+    for robot in g.robot.unique():
+        off = 0.0 if robot == "light" else 4.04          # industrial P_bg = P_robot + compute standby
+        fig_heat(g[g.robot == robot], "P_bg", "duty", "gain_1s",
+                 f"{robot} anchor: largest gain over the workload grid,\n1 s cap [CALCULATED]",
+                 os.path.join(OUT, f"fig_robot_map_{robot}"),
+                 "base + arm power P_robot, W [ASSUMED grid]" + ("" if robot == "light" else " (+4.04 W standby)"),
+                 "perception period, s\n(once = once per attempt; cont = back to back)",
+                 row_names=lambda r, off=off: f"{r - off:g}" + ROBOT_MARKS.get(round(r - off, 1), ""))
+
+
+def figs_only():
+    """Redraw the figures from the written CSVs (no bootstrap)."""
+    main_df = load("main")
+    low = pd.read_csv(os.path.join(OUT, "part2_plot_low_E.csv.gz"))
+    low["duty"] = low["duty"].astype(str)
+    fig_gain(pd.concat([main_df, low], ignore_index=True), os.path.join(OUT, "fig_gain_vs_workload"))
+    robot_maps(pd.read_csv(os.path.join(OUT, "part2_robot_maxgain.csv")).assign(duty=lambda x: x.duty.astype(str)))
 
 
 def main():
@@ -251,13 +306,17 @@ def main():
     fail = failing(main_df)
     fail.to_csv(os.path.join(OUT, "part2_failing_pairs.csv"), index=False)
     # sensitivity sections
-    for sec in ("tmax", "edge", "avail", "gpu", "robot"):
+    for sec in ("tmax", "edge", "avail", "gpu", "robot", "noL"):   # noL is POST HOC (part1 §15)
         d = load(sec)
         if d is None:
             continue
         S[sec] = {"points": len(d), "max_gain_1s": {r: float(d[d.robot == r].gain_1s.max()) for r in d.robot.unique()},
                   "points_gain_ge_5pct_1s": int((d.gain_1s >= 0.05).sum()),
-                  "points_gain_ge_2pct_1s": int((d.gain_1s >= 0.02).sum())}
+                  "points_gain_ge_2pct_1s": int((d.gain_1s >= 0.02).sum()),
+                  "max_gain_none": {r: float(d[d.robot == r].gain_none.max()) for r in d.robot.unique()},
+                  "adaptive_only_points_1s": int((d.best_fixed_1s_items.isna() & (d.ideal_1s_items > 0)).sum())}
+        if sec == "noL":
+            S[sec]["by_A_duty"] = d.groupby(["robot", "A", "duty"]).gain_1s.max().reset_index().to_dict("records")
         if sec == "avail":
             S[sec]["by_A_D"] = d.groupby(["robot", "A", "D"]).gain_1s.max().reset_index().to_dict("records")
         if sec == "gpu":
@@ -274,11 +333,7 @@ def main():
             g.to_csv(os.path.join(OUT, "part2_robot_maxgain.csv"), index=False)
             reg = d[d.gain_1s >= 0.05]
             S[sec]["region_ge_5pct"] = reg[["robot", "P_bg", "duty", "E", "S", "R", "gain_1s", "best_fixed_1s_name"]].head(40).to_dict("records")
-            for robot in d.robot.unique():
-                fig_heat(g[g.robot == robot], "P_bg", "duty", "gain_1s",
-                         f"{robot} anchor: largest gain over the workload grid (1 s cap)",
-                         os.path.join(OUT, f"fig_robot_map_{robot}"), "base + arm (+ standby) power, W [ASSUMED grid]",
-                         "perception duty (period, s)")
+            robot_maps(g)
     low = extra_low_E()
     low.to_csv(os.path.join(OUT, "part2_plot_low_E.csv.gz"), index=False)
     fig_gain(pd.concat([main_df, low], ignore_index=True), os.path.join(OUT, "fig_gain_vs_workload"))
@@ -288,4 +343,5 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    import sys
+    figs_only() if "--figs" in sys.argv else main()

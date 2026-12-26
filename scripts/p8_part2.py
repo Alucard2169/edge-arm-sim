@@ -124,9 +124,17 @@ def jobs(section, quick=False):
 
 
 def write(path, rows):
+    # Fixed after the Part 2 run: the first chunk's header (light) had been reused for industrial rows, which have
+    # fewer named-policy columns. Now later chunks are written under the file's existing header (missing columns
+    # empty). Files written before the fix are read row by row per robot (p8_part2_analysis.load).
     new = not os.path.exists(path)
+    if new:
+        header = list(rows[0])
+    else:
+        with gzip.open(path, "rt", newline="") as f:
+            header = next(csv.reader(f))
     with gzip.open(path, "at", newline="") as f:
-        w = csv.DictWriter(f, fieldnames=list(rows[0]))
+        w = csv.DictWriter(f, fieldnames=header, restval="")
         if new:
             w.writeheader()
         w.writerows(rows)
