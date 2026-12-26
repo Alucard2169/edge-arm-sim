@@ -362,3 +362,12 @@ own retry rate. No trial ran a mixed retry, so this is unmeasured. It also appli
 **Scope:** no further per-pair corrections for this assumption. Any new case falls under this bracket. The
 GR-ConvNet-only comparison (§12) was requested earlier and is kept as computed. It still mixes edge and on-robot
 retries, so the bracket applies to it.
+- **"Edge only" redefined (owner, 2026-12-26, before any bracket output).**
+  - **Definition:** it never runs on the robot. If the link is down when an attempt starts, the robot waits at the
+    station until it returns, with the wait charged at background power and the GPU asleep.
+  - **What is reused:** the structure of phase 8's outage-wait model (`p8_d7.py` 'Owait'): the wait counts in that
+    attempt's latency, and the attempt then starts with the link up.
+  - **The wait distribution** is the frozen link's remaining outage, exponential with a mean of 5 s. Phase 8's D7 waits
+    came from the Phase I radio trace, a different link model, so they are not used here.
+  - **Check:** a Monte Carlo of the same plan.
+  - **The skip-on-outage version was never computed** and is not used.
