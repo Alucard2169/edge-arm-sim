@@ -292,7 +292,7 @@ they stay [A] and are swept.
 
 ## 16. D7 answered by the owner (2026-12-26, about 13:10 IST): time-varying upload rate. POST HOC
 - **When:** after the first Part 2 chunk had been seen (best gain 0.66%), as the owner asked us to record. Also, in
-  fairness: the whole Part 2 grid had been run and its verdict (NOT WORTH PURSUING, `part2_result.md`, commit d742d39)
+  fairness: the whole Part 2 grid had been run and its verdict (NOT WORTH PURSUING, `part2_result.md`, commit e58509c after the history rewrite that removed PDFs)
   computed and reported in the session before this answer arrived. The owner asked for D7 to be answered before they
   read that verdict.
 - **The case:** the per-attempt upload rate comes from the Phase I 3GPP InF / 802.11ac model along the ping-pong route,

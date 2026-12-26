@@ -102,7 +102,7 @@ heavy on-robot models, within modelled links, bounded energies and responses no 
 
 ![gain vs workload](../../results/phase8/fig_gain_vs_workload.png)
 
-`results/phase8/fig_gain_vs_workload.png` (.pdf):
+`results/phase8/fig_gain_vs_workload.png` (PDF copies kept locally, not committed):
 - **Coloured lines** are the frozen 19.2 kbit payload [M] at the 3GPP-model 5th-percentile rate (8.45 Mbps), the frozen
   10 Mbps [A], and the median rate (42.25 Mbps).
 - **The grey line** is the largest gain over every payload (19.2 kbit to 20 Mbit) and rate (2 to 200 Mbps) in the grid.
@@ -149,7 +149,7 @@ heavy on-robot models, within modelled links, bounded energies and responses no 
 
 ![D7 gain vs payload](../../results/phase8/fig_d7_gain_vs_payload.png)
 
-`results/phase8/fig_d7_gain_vs_payload.png` (.pdf):
+`results/phase8/fig_d7_gain_vs_payload.png` (PDF copies kept locally, not committed):
 - Solid lines: ideal adaptive vs best fixed policy. Dashed lines: the tuned threshold rule vs best fixed.
 - Both at today's GR-ConvNet energy [A] and at 20.9 J, once per attempt, 1 s cap.
 - Grey solid: the largest ideal gain over every energy, once per attempt.
