@@ -263,7 +263,12 @@ MIX_NOTE = ("**Modelling assumption (mixed retries; applies to the frozen rule e
             "or location than the failed attempt (edge after on-robot, on-robot after edge, GG-CNN2 after GR-ConvNet) is "
             "given the retrying method's own retry rate. No trial ran a mixed retry, so this is unmeasured. Rows N11-N28 "
             "bracket it: (a) as modelled; (b) the retrying method's first-attempt rate; (c) the lower of the two methods' "
-            "retry rates (scripts/q11g_mixed_retry_bracket.py).")
+            "retry rates (scripts/q11g_mixed_retry_bracket.py). **What the bracket tests:** the edge/robot switches. For "
+            "GG-CNN2 after a GR-ConvNet failure it is no two-sided test: on these data GG-CNN2's own attempt-2 retry rate "
+            "(0.477) is already below GR-ConvNet's (0.525), so (c) equals (a) at the step e-L and e-L-L use, and (b) only "
+            "raises it (to GG-CNN2's first-attempt rate). Plans that switch to GG-CNN2 after a failure (e-L, e-L-L) are "
+            "therefore sensitivity only, labelled 'assumes GG-CNN2 after a GR-ConvNet failure performs as after its own "
+            "failures (unmeasured)'.")
 
 
 def main():
@@ -294,8 +299,8 @@ def main():
                     verdict += (f"; best fixed here: {desc}"
                                 + (f"; where it switches to GG-CNN2 after a GR-ConvNet failure ({', '.join(('A' if k == 'A' else 'k ' + k[1:]) for k in sw)}), it "
                                    "**assumes GG-CNN2 after a GR-ConvNet failure performs as after its own failures (unmeasured)**" if sw else "")
-                                + f"; against the best GR-ConvNet-only policy see {'N9' if rid == '29' else 'N10'}; "
-                                  "mixed-retry bracket: N11-N28")
+                                + "; so this row is SENSITIVITY; the robust comparison is the rule vs the never-switching "
+                                  f"on-robot plan ({'N11-N13' if rid == '29' else 'N20-N22'}); best GR-ConvNet-only: {'N9' if rid == '29' else 'N10'}")
                 if rid == "7":
                     verdict += ("; the pre-registered wording rule's reading (below the 3% bar) holds, but unlike the record "
                                 "(interval including zero) every B(k) interval is above zero")
@@ -353,16 +358,19 @@ def main():
             verdict = (("**holds** across k" if not bad else "**changes** at k = " + ", ".join(bad))
                        + "; post hoc; candidates restricted to GR-ConvNet only (robot e or edge O, never GG-CNN2); "
                        + ("the rule loses (interval below 0)" if rn == "light" else "no clear difference (interval includes 0)")
-                       + " is the reading tested; these plans and the rule still mix edge and on-robot GR-ConvNet retries, "
-                         "so the mixed-retry assumption and its bracket (N11-N28) apply")
+                       + " is the reading tested; the chosen plan (robot e-e, never switches) needs no mixed-retry assumption; "
+                         "the rule's own edge/robot switches are bracketed in N11-N28")
             new.append(f"| {rid} | Rule vs best GR-ConvNet-only fixed policy, {rn}, 8 h, availability 0.5 / 0.75 / 0.95 | (new; "
                        f"frozen comparison is row {'29' if rn == 'light' else '31'}) | {celle('A')} | " + " | ".join(celle(k) for k in SHOW) + f" | {verdict} |")
     if MIXB is not None:
         n = 11
         BR = {"a": "(a) as modelled", "b": "(b) first-attempt rate", "c": "(c) lower retry rate"}
         for rn, rule in (("light", below), ("industrial", incl)):
-            for lab, short in (("best fixed", "best fixed (re-chosen)"), ("robot e-e-e (never switches)", "robot e-e-e (never switches)"),
-                               ("edge only (waits at the station for the link)", "edge only, waiting for the link (never switches)")):
+            for lab, short in (("robot e-e-e (never switches)", "robot e-e-e with pre-wake (never switches; no mixed-retry assumption on this side)"
+                                if rn == "light" else "robot e-e-e (never switches; no mixed-retry assumption on this side)"),
+                               ("edge only (waits at the station for the link)", "edge only, waiting for the link (never switches)"),
+                               ("best fixed", "best fixed re-chosen, SENSITIVITY: may switch to GG-CNN2 after a failure (e-L, e-L-L); "
+                                "assumes GG-CNN2 after a GR-ConvNet failure performs as after its own failures (unmeasured)")):
                 for br in ("a", "b", "c"):
                     def cellm(m, rn=rn, lab=lab, br=br):
                         t = MIXB["models"][m][br]
@@ -388,7 +396,22 @@ def main():
                     n += 1
     head = open(os.path.join(os.path.dirname(__file__), "q11d_header.md")).read()
     if MIXB is not None:
-        head = head.rstrip("\n") + "\n\n" + MIX_NOTE + "\n"
+        lab = "robot e-e-e (never switches)"
+        vals = [(MIXB["models"][m][br]["intervals"][f"light:{A}:rule_vs_{lab}:gain"]) for m in ["A"] + ALL for br in "abc" for A in AV3]
+        allbelow = all(v["ci95_objects_resampled"][1] < 0 for v in vals)
+        lo_, hi_ = min(v["estimate"] for v in vals), max(v["estimate"] for v in vals)
+        ROB = (f"**Robustness of the rule's loss (light robot) rests on the comparison with the never-switching on-robot plan, "
+               f"robot e-e-e with pre-wake (rows N11-N13), which needs no mixed-retry assumption on its side; the rule's own "
+               f"edge/robot switches are bracketed.** Across (a)-(c), availability 0.5 / 0.75 / 0.95 and every k: rule vs e-e-e "
+               f"with pre-wake {pct(lo_)} to {pct(hi_)}, " + ("every interval below 0." if allbelow else "NOT every interval below 0.")
+               + " The frozen comparison against the best fixed policy (rows 29, 31; e-L or e-L-L) is sensitivity: it assumes "
+               "GG-CNN2 after a GR-ConvNet failure performs as after its own failures (unmeasured).")
+        iv_ = {(m, br, A): MIXB["models"][m][br]["intervals"][f"industrial:{A}:rule_vs_{lab}:gain"] for m in ["A"] + ALL for br in "abc" for A in AV3}
+        gains = sorted({(br, A) for (m, br, A), v in iv_.items() if v["ci95_objects_resampled"][0] > 0})
+        ROB += (" Industrial robot, rule vs robot e-e-e (rows N20-N22): intervals include 0 except "
+                + (", ".join(f"bracket ({br}) at availability {A}" for br, A in gains) if gains else "nowhere")
+                + " (a gain for the rule, in at least one k)." if gains else " Industrial robot, rule vs robot e-e-e: every interval includes 0.")
+        head = head.rstrip("\n") + "\n\n" + ROB + "\n\n" + MIX_NOTE + "\n"
     tab = ("| # | Number | Frozen value (thesis_numbers.md) | Model A recomputed | B(k = 0.64) | B(k = 1) | B(k = 2.571) | Conclusion across k = 0.64–2.571 |\n"
            "|---|---|---|---|---|---|---|---|\n")
     open(DOC_OUT, "w").write(head + "\n## Every thesis number\n\n" + tab + "\n".join(out) + "\n\n## New numbers (post hoc)\n\n" + tab + "\n".join(new) + "\n")
