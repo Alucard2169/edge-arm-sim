@@ -66,6 +66,9 @@ def evaluate_mixed(pol, P, c, t_type, mv_type, A=N.A_MAIN, D=N.D_MAIN, T=None, b
     gpu = pol["gpu"]
     if gpu == "sleep_impl":
         raise ValueError("sleep_impl is not supported here")
+    spec_all = gpu == "spec_all"        # cap-compliant pre-wake for a policy that may run on the robot at any attempt
+    if spec_all:
+        gpu = "prewake"
     act = pol["act"]
     Pbg = c["P_bg"] + N.gpu_base(c, gpu)
     ctrl = bool(c["gating"] and gpu == "prewake")
@@ -100,7 +103,9 @@ def evaluate_mixed(pol, P, c, t_type, mv_type, A=N.A_MAIN, D=N.D_MAIN, T=None, b
                 mprev = "O" if mprev == "Owait" else mprev
                 own_h = ctrl and PF._is_h(m)
                 base_lat = (N.perception_terms(m, gpu, c, t_type)[0] - fw) if own_h else None
-                nxt_h = {b: (ctrl and k < 2 and PF._is_h(act.get((k + 1, b)))) for b in (0, 1)}
+                nxt_h = {b: (ctrl and k < 2 and (PF._is_h(act.get((k + 1, b))) or (spec_all and act.get((k + 1, b)) is not None)))
+                         for b in (0, 1)}
+                gap_src = own_h or (spec_all and ctrl)
                 Pk = _rate(P, m, mprev, k, br)
                 lat = 0.0
                 for y in range(5):
@@ -113,7 +118,11 @@ def evaluate_mixed(pol, P, c, t_type, mv_type, A=N.A_MAIN, D=N.D_MAIN, T=None, b
                         t = t - fw
                         e = e - Pbg * fw + (adj_first if k == 0 else 0.0)
                     end = y in (0, 3) or k == 2
-                    if own_h and not end and y in CONT and (nxt_h[0] or nxt_h[1]):
+                    if spec_all and ctrl and not own_h:
+                        e = e + dP * need                      # speculative wake before an offloaded perception (unused)
+                    if spec_all and ctrl and k < 2 and y in (0, 3) and any(act.get((k + 1, b)) is not None for b in (0, 1)):
+                        e = e + dP * need                      # wake started for a possible retry that does not happen
+                    if gap_src and not end and y in CONT and (nxt_h[0] or nxt_h[1]):
                         pu0 = N.link_up_next(A, D, bool(up), t)
                         e = e + (pu0 * nxt_h[1] + (1 - pu0) * nxt_h[0]) * adj_y[y]
                     pu = N.link_up_next(A, D, bool(up_eff), t - (D if wait else 0.0))
