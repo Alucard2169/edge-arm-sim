@@ -78,7 +78,7 @@ Done: `sources.md` §1.
 |---|---|---|---|---|
 | F0 none | 0 | the full input error | nothing | — |
 | F1 VL-marker docking | **swept, 5–25 s** for dock plus undock. The sheet gives only maxima (up to 14 + 11 s). **Reported only,** at each time and as a break-even time (§8; owner-approved). | uniform within ±3 mm X, ±3 mm Y, ±0.5° yaw, independent of the input error | **a VL-marker at every station** | Maxima and bounds [S]. Shape inside the bounds [A]. Sweep range set by the owner. |
-| F2 arm-mounted marker, seen by the station camera | The arm holds the marker at a fixed pose over the bin, the station camera captures it, and the arm moves to the camera-clear pose before the grasp image. Arm time **measured in the sim** (Stage 0); detection [A] 0.05 s | marker pose noise [A], **swept**. Main: 1 mm per axis and 0.5° yaw (SD), with the yaw rotating about the marker point. Sweep: 0.5×, 2× and 4× both values | **nothing extra.** One marker per robot; the station camera already exists | The owner's definition (2026-12-26). Reason for the noise values below. |
+| F2 arm-mounted marker, seen by the station camera | The arm holds the marker at a fixed pose over the bin, the station camera captures it, and the arm moves to the camera-clear pose before the grasp image. Arm time **measured in the sim** (Stage 0); capture [A] 1/30 s; detection [A] 0.05 s | marker pose noise [A], **swept**. Main: 1 mm per axis and 0.5° yaw (SD), with the yaw rotating about the marker point. Sweep: 0.5×, 2× and 4× both values | **nothing extra.** One marker per robot; the station camera already exists | The owner's definition (2026-12-26). Reason for the noise values below. |
 | F3 camera on the robot | The arm holds the camera at the view pose. **The robot camera's image there is the grasp image, followed directly by the grasp; there is no move back** (owner, 2026-12-26). After a failed attempt the gripper opens and the arm goes straight back to the view pose for the next image. Path **measured in the sim** (Stage 0); perception as frozen; camera power [A] 3.5 W during each attempt | hand-eye calibration error [A], **swept**. Main: 1 mm per axis and 0.2° yaw (SD). Sweep: 0.5×, 2× and 4× both values. Kim et al. (2021) report that a residual remains but give no number we could read | a camera on every robot; no station camera needed | The view moves with the base, so the networks see a shifted, rotated bin. Their response is reported separately (claim 2). |
 | F4 existing camera correction | **defined as nothing; not run** until `parking_test.zip` arrives | — | — | Owner, 2026-12-26 |
 
@@ -88,8 +88,21 @@ Done: `sources.md` §1.
   - so F3 arrives with the arm at its view pose, and F2 arrives holding the marker at its pose. Neither adds a step the
     fix would not need;
   - **variant (reported beside it):** each item also pays the move from the camera-clear pose to the F2 or F3 pose.
-- **Sim time to model time:** arm times measured in the sim are multiplied by the frozen duration scale, as q10b does
-  for every attempt duration. The scale is 12 s ÷ the median simulated success, 2.571 [C from M].
+- **Sim time to model time** (owner, 2026-12-26, recorded before any Stage 0 number was read):
+  - The frozen stretch of 2.571 applies to F2's and F3's **arm motion only**, the same as all other arm motion. The
+    stretch is 12 s ÷ the median simulated success [C from M].
+  - **Not stretched:** camera capture, marker detection and perception times.
+  - **Capture** [A]: one frame at 30 fps (1/30 s) for F2's extra marker image. F3 adds no capture, because its image
+    replaces the station camera's. The frozen model charges no capture time for any grasp image.
+  - **Reporting:** each fix's extra time per visit is reported both unscaled and scaled, broken into arm motion, capture
+    and detection.
+  - **Where the 12 s comes from: it is assumed, not sourced.**
+    - `sim/params.py` `TaskParams.motion_s` (`FIXED_MOTION_TIME_S`) is labelled "code". Its note cites an earlier
+      simulated cycle, "s8 physics run took 10.9–11.9 s per cycle" (`results/baseline-a1581a4/s8_adaptive_grasp_log.txt`).
+    - That logged cycle includes two 4 s AGV legs (transit 3.07→7.07 s, return 8.37→12.37 s), while q10b uses 12 s for
+      the arm cycle alone and adds 8 s of travel separately.
+    - So every checkpoint prediction is reported at both **1×** (every arm motion, frozen and new, at simulated speed)
+      and **2.571×** (every arm motion stretched, as frozen).
 - **F2 marker mount and pose** [A], checked in Stage 0:
   - **Marker:** a 50 mm plate, face up, on a bracket 0.10 m from the tool axis (+x of the gripper at yaw 0), at flange
     height.
@@ -209,7 +222,7 @@ Done: `sources.md` §1.
    - F2: the four marker corners are inside the station image and in its line of sight.
 4. **Paths:** the arm and gripper stay at least 3 mm from the bin walls along the F2 and F3 paths.
 
-**Measurements** [M in the sim, then scaled by 2.571]:
+**Measurements** [M in the sim; reported unscaled and with the arm-motion stretch, §4]:
 - **F2:** the arm time from the marker pose to the camera-clear pose. Variant: the time from the clear pose to the
   marker pose.
 - **F3** (GR-ConvNet, zero error, full F3 items on the same scenes):
@@ -218,13 +231,13 @@ Done: `sources.md` §1.
   - variant: the move from the clear pose to the view pose at the start of each item.
 
 **Checkpoint** (owner, 2026-12-26). It is committed before Stage 0 and reported before any tuning trial:
-- the measured extra time per station visit for F2 and F3. F3's per-attempt terms are weighted by the frozen e-e-e
-  zero-error attempt counts [C from M];
+- the measured extra time per station visit for F2 and F3, unscaled and scaled, broken into arm motion, capture and
+  detection. F3's per-attempt terms are weighted by the frozen e-e-e zero-error attempt counts [C from M];
 - **the predicted Δ = items per shift (F2) ÷ items per shift (F3) − 1, from time and the energy it draws alone.** It
-  assumes zero-error grasp success for both (the frozen e-e-e outcomes, light robot, pre-wake) [C]. The industrial
-  robot is reported beside it;
-- **if |Δ| > 10% either way, stop and show the owner before any tuning or scoring.** This round the owner asked for
-  Stage 0 only, so the run stops after Stage 0 in any case.
+  assumes zero-error grasp success for both (the frozen e-e-e outcomes, light robot, pre-wake) [C]. It is given at
+  1× and 2.571× (§4), with the industrial robot beside it;
+- **if |Δ| > 10% either way, pause for the owner's review before tuning.** The pause does not stop the study
+  (owner, 2026-12-26). This round the owner asked for Stage 0 only, so the run ends after Stage 0 in any case.
 
 ## 8. Decision rule (fixed now; not to be changed after results)
 Δ = items per shift (best) ÷ items per shift (runner-up) − 1, among the eligible fixes of F0, F2 and F3, both chosen on
@@ -280,6 +293,21 @@ the tuning objects. The scoring objects are paired by scene, and the interval re
 | 2 | F3 has no move back after the view pose. The robot camera's image there is the grasp image, followed directly by the grasp. The path is measured in Stage 0, with no steps F3 would not need. | §4, §7 |
 | 3 | F3's calibration error is swept at 0.5×, 2× and 4× like F2's marker noise (GR-ConvNet, 24 × 15) and reported beside F2's sweep. | §4, §5, §8 |
 | + | A checkpoint after Stage 0, before tuning: F2 and F3 extra time per visit and their predicted Δ from time alone. If it exceeds 10% either way, stop and show the owner. Committed first. Then Stage 0 only. | §7 |
+
+**Round 3 (2026-12-26): scaling, recorded before any Stage 0 number was read:**
+
+| # | Rule | Applied in |
+|---|---|---|
+| 1 | The frozen 2.571 stretch applies to F2's and F3's arm motion only, as to all other arm motion. Camera capture, marker detection and perception are not stretched. | §4 |
+| 2 | Each fix's extra time per visit is reported unscaled and scaled, broken into arm motion, capture and detection. | §4, §7 |
+| 3 | State the source of the 12 s. It is assumed (§4), so the checkpoint is reported at 1× and 2.571×. | §4, §7 |
+| 4 | The 10% checkpoint only pauses for the owner's review; it does not stop the study. | §7 |
+
+**What had been seen when these rules arrived:**
+- The full Stage 0 run had started (09:47 IST) and was still running. None of its numbers had been read.
+- A one-scene fail-fast test of the harness had been read before the rules arrived (scratch output, not kept). It gave
+  raw simulated arm times: marker to clear pose 0.39 s, clear pose to view pose 0.23 s, and retract to the view pose
+  0.36 s longer than to the clear pose. These rules were not changed in response to it.
 
 **Added here to make Stage 0 runnable** (not owner decisions; open to change before tuning): the alternating object
 split, the Stage 0 scenes, the arrival-pose rule for F2 and F3, the sim-to-model time scale, and the F2 and F3 mounts
