@@ -289,3 +289,35 @@ they stay [A] and are swept.
   section `noL` in `scripts/p8_part2.py`.
 - It is **POST HOC**, it never decides, and it is reported as such.
 - Nothing else in the plan was changed after seeing output.
+
+## 16. D7 answered by the owner (2026-12-26, about 13:10 IST): time-varying upload rate. POST HOC
+- **When:** after the first Part 2 chunk had been seen (best gain 0.66%), as the owner asked us to record. Also, in
+  fairness: the whole Part 2 grid had been run and its verdict (NOT WORTH PURSUING, `part2_result.md`, commit d742d39)
+  computed and reported in the session before this answer arrived. The owner asked for D7 to be answered before they
+  read that verdict.
+- **The case:** the per-attempt upload rate comes from the Phase I 3GPP InF / 802.11ac model along the ping-pong route,
+  correlated as in Phase I (spatial and temporal AR(1) shadowing), with the AP mid-floor and at the end of the floor.
+  The rate takes only 10 values in that model (outage and 9 MCS goodputs). So the link state is the rate level at the
+  start of each attempt, with transitions measured from the trace (retry: same station; next item: next station).
+  This is not the three-level fallback. Details are in `scripts/p8_d7.py`.
+- **Policies:**
+  - best fixed policy: no rate information; it falls back only when the link is down, as frozen;
+  - simple rate-threshold rule: offload if the current rate ≥ θ, else run locally. θ, the local method, the number
+    of attempts and the GPU mode are tuned on seeds 0–14 and reported on seeds 15–29;
+  - ideal adaptive policy: the LP upper bound over the same states.
+  - Report: all three, and the share of the ideal's gain the rule captures.
+- **Decision (owner's extension of §9, made after Part 2 output was seen):**
+  - Apply the committed rule (ideal vs best fixed, 5%, a deciding workload, its latency cap) separately to the
+    constant-rate grid at the Phase I rates (8.45 and 42.25 Mbps) and to this varying-rate case.
+  - WORTH PURSUING if either passes. Both are reported separately.
+- **If the threshold rule gets within 1 point of the ideal,** that is stated: a simple rule then already captures
+  the value, and ML or RL is not needed.
+- **Owner clarification (2026-12-26, before any D7 output):**
+  - The deciding "best fixed" policy is the Part 2 one: it offloads when the link is up, falls back on the robot when
+    the link is down, and never uses the link speed. The earlier "no runtime information" wording was loose.
+  - **Sensitivity only:** a policy that also ignores outages. It always offloads and waits for the link to return
+    (1–3 attempts per item, no on-robot fallback). This shows what outage fallback alone is worth, especially with
+    the AP at the end of the floor.
+  - The wait is the time until the rate at the same station is above zero again, measured on the Phase I trace. The
+    attempt then offloads at that rate. An attempt counts as over 1 s if the wait plus its upload latency is over
+    1 s. The policy is reported with and without the cap.

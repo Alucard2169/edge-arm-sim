@@ -1,0 +1,46 @@
+{
+ "mid-ap|tune": {
+  "n_outage_starts": 17770,
+  "share_never_within_series": 0.0,
+  "mean_wait_s": 5.386522228474958,
+  "p_wait_le_1s": 0.32960045019696116,
+  "wait_quantiles_s": {
+   "0.5": 2.5,
+   "0.9": 13.0,
+   "0.99": 43.0
+  }
+ },
+ "mid-ap|test": {
+  "n_outage_starts": 34709,
+  "share_never_within_series": 0.0,
+  "mean_wait_s": 14.319700942118757,
+  "p_wait_le_1s": 0.2578581923996658,
+  "wait_quantiles_s": {
+   "0.5": 3.5,
+   "0.9": 27.5,
+   "0.99": 229.41808873720137
+  }
+ },
+ "end-ap|tune": {
+  "n_outage_starts": 243846,
+  "share_never_within_series": 0.002997793689459741,
+  "mean_wait_s": 154.37637894408766,
+  "p_wait_le_1s": 0.1520426826767714,
+  "wait_quantiles_s": {
+   "0.5": 8.5,
+   "0.9": 146.73297201100146,
+   "0.99": 8023.594857810674
+  }
+ },
+ "end-ap|test": {
+  "n_outage_starts": 289218,
+  "share_never_within_series": 0.0,
+  "mean_wait_s": 96.04239189815296,
+  "p_wait_le_1s": 0.1253656411426675,
+  "wait_quantiles_s": {
+   "0.5": 11.0,
+   "0.9": 146.70539671985816,
+   "0.99": 2520.4432387312186
+  }
+ }
+}

@@ -13,7 +13,17 @@ Labels:
 - **NR** not reported;
 - **POST HOC** added after Part 2 output was seen; never decides.
 
-## Decision: NOT WORTH PURSUING (rule as committed in part1 §9, with the owner's clarification in §13)
+## Decision: UNCLEAR once D7 is included; NOT WORTH PURSUING at a constant rate
+
+| Case | Outcome | Basis |
+|---|---|---|
+| **Constant upload rate** (the committed Part 2 grid, including the Phase I rates 8.45 and 42.25 Mbps) | **NOT WORTH PURSUING** | No 5% threshold anywhere. At the Phase I rates the largest gain is 0.29% / 0.22% (light) and 0.75% / 0.00% (industrial) [C] |
+| **Upload rate varying along the route** (D7: Phase I 3GPP InF / 802.11ac trace, AP mid-floor and at the end of the floor) | **UNCLEAR** | A 5% threshold exists, but only for uploads ≥ 7.4 Mbit per call with heavy on-robot calls (§0). Whether a deciding workload lies there depends on NR values |
+| **Overall** (owner's D7 rule: WORTH PURSUING if either case passes) | **UNCLEAR** | Neither case passes. The varying-rate case cannot be decided without the values listed in §0 |
+
+- The D7 case and the "either passes" extension were added after Part 2 output had been seen (part1 §16). They are
+  labelled POST HOC.
+- The verdict below, NOT WORTH PURSUING for a constant rate, is unchanged and applies to that case only.
 
 ![gain vs workload](../../results/phase8/fig_gain_vs_workload.png)
 
@@ -59,6 +69,121 @@ Labels:
    - Neither decides under the rule.
 
 **No follow-on experiment is proposed** (the brief asks for one only if WORTH PURSUING).
+
+## 0. D7: upload rate varying along the route (POST HOC, owner request; part1 §16)
+
+![D7 gain vs payload](../../results/phase8/fig_d7_gain_vs_payload.png)
+
+`results/phase8/fig_d7_gain_vs_payload.png` (.pdf):
+- Solid lines: ideal adaptive vs best fixed policy. Dashed lines: the tuned threshold rule vs best fixed.
+- Both at today's GR-ConvNet energy [A] and at 20.9 J, once per attempt, 1 s cap.
+- Grey solid: the largest ideal gain over every energy, once per attempt.
+- Grey dotted: the largest over every duty. Its high values at small payloads are the keep-up band (below).
+
+**How it is computed** (`scripts/p8_d7.py`; frozen `sim/radio.py`, `p8_engine` and q10b inputs, unchanged):
+- **Link state:** the goodput level at the start of each attempt. In the Phase I model it takes only 10 values:
+  outage, or one of the nine 802.11ac goodputs from 4.2 to 50.7 Mbps. So no rate is rounded.
+- **Transitions** are measured from the Phase I trace along the ping-pong route. A retry stays at the same station;
+  the next item moves to the next station.
+  - Correlation is as in Phase I: spatial AR(1) with a 10 m correlation distance, temporal AR(1) with τ = 5 s.
+  - Lags run up to 40 s on the World's 0.5 s grid.
+  - Seeds 0–14 tune; seeds 15–29 test. Every reported number is on the test seeds.
+  - The trace was usable, so the three-level fallback was not needed.
+- **Trace shares** [C via the Phase I model; test seeds]:
+  - AP mid-floor: outage 3.2%, below 10 Mbps 9.0%, median 42.25 Mbps.
+  - AP at the end of the floor: outage 26.8%, median 16.9 Mbps.
+- **Checks:**
+  - The level chain is first-order Markov. Running the chosen fixed policy and the tuned rule along the actual trace
+    (15 test seeds × 4 outcome draws, 8 points) agrees with the chain to within 0.3%. The trace's standard error is
+    1.5–2 items (`d7_trace_check.json`).
+  - At today's workload, the best fixed policy is within 0.3% of its Part 2 value, under a different link model
+    (trace outages instead of A = 0.991).
+- **Policies:**
+  - **Best fixed:** the Part 2 family (owner's clarification, part1 §16). It offloads when the link is up, falls
+    back on the robot when it is down, and never sees the rate.
+  - **Threshold rule:** any fixed offload policy, plus one threshold θ. It offloads only when the current goodput is
+    ≥ θ; otherwise it runs that policy's link-down fallback. The policy and θ are tuned on the tuning seeds.
+  - **Ideal:** the LP bound over (attempt, rate level).
+
+**Results** (1 s cap; all [C]; `d7_summary.json`, `d7_thresholds.csv`):
+
+| Once per attempt (frozen duty) | Light, AP mid-floor | Light, AP at end | Industrial, AP mid-floor | Industrial, AP at end |
+|---|---|---|---|---|
+| Today's workload (19.2 kbit [M], GR-ConvNet [A]): ideal gain | 0.40% | 2.3% | 0.0% | 0.0% |
+| Smallest payload reaching 5% (grid) | 20 Mbit | 7.4 Mbit | 20 Mbit | 7.4 Mbit |
+| 5% threshold E* at that payload | 20.9 J (t = 0.91 s) | 20.9 J | 9.9 J (t = 1.06 s) | 9.9 J |
+| Largest ideal gain | 10.7% | 9.7% | 12.5% | 11.3% |
+| Largest threshold-rule gain | 10.1% | 9.4% | 11.8% | 10.7% |
+
+- **Mechanism.** With a large upload, every fixed offload policy misses the 1 s cap whenever the rate drops. At
+  20 Mbit, rates below 25.35 Mbps occur about a quarter of the time with the AP mid-floor (25%, test seeds). So the best fixed policy has
+  to stay on the robot: GG-CNN2 once the heavy model itself misses the cap. The threshold rule offloads only when
+  the rate is high (θ = 25.35 Mbps at 20 Mbit; 8.45 Mbps at 7.4 Mbit).
+- **At small payloads the rate barely matters** (ideal gain ≤ 0.4% mid-floor).
+  - With the AP at the end of the floor, the ideal gains 2–3% at ≤ 10 J. That comes from its perfect GPU
+    foreknowledge during frequent outages, not from the rate; the rule gets 0%.
+- **Faster perception** (every 0.5–6 s or continuous): up to 16.7% (light) and 15.9% (industrial). Continuous
+  perception gives up to 34.8%.
+  - At these duties a fixed offload policy is also ruled out whenever it cannot keep up with the perception period
+    at a low rate.
+  - The largest values (continuous, 15–35% at small payloads) sit on a narrow band where the period (the on-robot
+    inference time) is about the upload time.
+  - Letting keep-up shortfalls share the 5% budget (sensitivity, `d7_keeptol.csv.gz`) leaves it at 33.5%.
+  - These points need a duty no deciding workload's source gives.
+- **The threshold rule captures the value.** Where the ideal reaches 5%, the rule is within 1 percentage point of
+  it at:
+  - 100% (industrial, AP at end), 98% (industrial, mid-floor), 92% (light, mid-floor) and 88% (light, at end) of
+    those points;
+  - median capture 95–100% of the ideal's gain; largest shortfall 2.9 points (light, AP at end).
+  - **So a simple rate-threshold rule already gets the value in this model; ML or RL is not needed.**
+  - On the test seeds, the tuned rule misses the cap at 1–3% of grid points (out-of-sample); those points are
+    counted as missing it.
+
+**Deciding workloads at their sourced latencies** (D3 bound test; `d7_workload_bounds.csv.gz`):
+- **Setup:** each workload runs on its own robot's module at its sourced latency. Energy per call (NR) is swept at
+  10–100% of the module-maximum bound; payload (NR) runs from 19.2 kbit to 20 Mbit.
+
+| Workload (module, sourced latency) | Largest ideal gain, once per attempt (AP mid / at end) | Continuous | Reaches 5% only if |
+|---|---|---|---|
+| Cosmos-Policy (Orin, 2.56 s [S-pub accepted]) | 10.7% / 9.7% | 10.9% / 10.0% | payload ≥ 7.4–20 Mbit |
+| π0 (Orin, 0.92 s [S-pre]) | 8.5% / 7.7% | 14.8% / 10.0% | payload ≥ 7.4–20 Mbit and energy ≥ 25–50% of bound (once) |
+| OpenVLA (Orin, 1.20 Hz [S-pub]) | 7.7% / 7.0% | 14.6% / 9.4% | payload ≥ 7.4–20 Mbit, energy ≥ 50% of bound (once) |
+| OpenVLA-OFT (Orin, 0.53 s [S-pub accepted]) | 4.97% / 4.7% (just below) | 16.6% / 11.3% | continuous, payload ≥ 2.7 Mbit |
+| π0.5 (Orin, 0.44 s [S-pre]) | 4.2% / 4.0% | 16.9% / 11.5% | continuous, payload ≥ 2.7 Mbit |
+| GR00T N1.6 (Orin, 0.21 s [S-pub accepted]) | 2.1% / 2.8% | 19.9% / 13.5% | continuous, payload ≥ 1 Mbit |
+| E3GNet / GraspNet / HGGD (Xavier NX, 0.13 / 0.36 / 0.42 s [S-pub]) | ≤ 0.5% | ≤ 5.4% | continuous, 2.7 Mbit, full bound (GraspNet, HGGD) |
+
+**Why UNCLEAR.** Every VLA reaches 5% for some values its source does not report, and stays below 5% for others,
+for example at a 19.2 kbit payload. So the decision depends on values that are NR:
+1. **Upload per call** (bits) for every deciding workload. π0.5's source gives camera streams (3 × 640×480 at
+   30 FPS, about 100 Mbit/s lossless, part1 §4) but not the per-request payload. Lossless, one frame set would be
+   about 3.3 Mbit [C, not a sourced input], which is in the range where the gain appears.
+2. **On-robot energy per call** on the robot's module (NR for all; bounded by datasheet maximum × latency).
+3. **Calls per attempt** (perception duty) for VLA policies (NR).
+4. **Needed response time** (NR; the 1 s cap is [A]).
+5. **Whether an on-robot lean fallback can do the task.** In this model the fallback is GG-CNN2, which cannot do a
+   VLA task (§7). The gains above assume it can.
+6. **The site's link.** The trace is the Phase I model [S via 3GPP TR 38.901 / IEEE 802.11], not a measurement.
+
+**Outage fallback alone** (sensitivity only; owner's clarification; `d7_outage_fallback.json`):
+- **Comparison:** the same offload sequence, falling back on the robot when the link is down versus waiting at the
+  station for the link to return. Today's workload, no cap [C]:
+
+| | Light, mid-floor | Light, at end | Industrial, mid-floor | Industrial, at end |
+|---|---|---|---|---|
+| Fallback (O-O, down → GG-CNN2 / O, down → GR-ConvNet) | 709.4 | 685.9 | 867.2 | 866.0 |
+| Always offload, wait for the link | 700.6 (2.0% of attempts over 1 s) | 398.8 (14.6% over 1 s, fails the cap) | 859.2 (2.0%) | 602.2 (15.2%, fails the cap) |
+| **Outage fallback is worth** | **1.3%** | **72%** | **0.9%** | **44%** |
+
+- **Wait times** (trace, test seeds; `d7_waits_summary.json`):
+  - AP mid-floor: mean 14 s, median 3.5 s.
+  - AP at the end of the floor: mean 96 s, median 11 s, 99th percentile 2,520 s. A few stations sit in deep shadow.
+
+**Limits of this case:**
+- Every call in an attempt uploads at the rate at the attempt's start.
+- Position on the route is not in the state, so the ideal is an upper bound within the level chain only.
+- Tuning and test seeds differ: outage 1.6% vs 3.2% mid-floor, because of the per-seed spatial shadowing.
+- Success rates stay the frozen 2D-grasp ones for every workload.
 
 ## 1. What computes what
 - **Shift model:** a q10b renewal-reward chain. Its pieces are `scripts/q10b_final_analysis.py` (`robot_costs`,
