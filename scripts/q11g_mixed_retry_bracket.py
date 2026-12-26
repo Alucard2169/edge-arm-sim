@@ -61,15 +61,20 @@ def _rate(P, m, mprev, k, br):
 
 
 def evaluate_mixed(pol, P, c, t_type, mv_type, A=N.A_MAIN, D=N.D_MAIN, T=None, br="a"):
-    """q11e evaluate_fixed with the state extended by the link state at the previous attempt; mixed retries per br."""
+    """q11e evaluate_fixed with the state extended by the link state at the previous attempt; mixed retries per br.
+    pol may carry "spec": True (q11b speculative wake for retries, as the cap-compliant pre-wake)."""
+    spec = bool(pol.get("spec"))         # speculative wake for a possible on-robot retry (policy-aware q11b wake)
     Bn = next(iter(P.values())).shape[0]
     gpu = pol["gpu"]
-    if gpu == "sleep_impl":
-        raise ValueError("sleep_impl is not supported here")
+    impl = gpu == "sleep_impl"            # q11e: GPU sleeps while offloading; the wake starts at an unforeseen drop
+    if impl:
+        gpu = "prewake" if c["gating"] else "awake"
+        impl = bool(c["gating"])
     spec_all = gpu == "spec_all"        # cap-compliant pre-wake for a policy that may run on the robot at any attempt
     if spec_all:
         gpu = "prewake"
     act = pol["act"]
+    can_h = lambda k: k < 3 and (PF._is_h(act.get((k, 0))) or PF._is_h(act.get((k, 1))))   # noqa: E731
     Pbg = c["P_bg"] + N.gpu_base(c, gpu)
     ctrl = bool(c["gating"] and gpu == "prewake")
     fw = PF._frozen_wait(c, t_type) if ctrl else 0.0
@@ -103,11 +108,12 @@ def evaluate_mixed(pol, P, c, t_type, mv_type, A=N.A_MAIN, D=N.D_MAIN, T=None, b
                 mprev = "O" if mprev == "Owait" else mprev
                 own_h = ctrl and PF._is_h(m)
                 base_lat = (N.perception_terms(m, gpu, c, t_type)[0] - fw) if own_h else None
-                nxt_h = {b: (ctrl and k < 2 and (PF._is_h(act.get((k + 1, b))) or (spec_all and act.get((k + 1, b)) is not None)))
+                nxt_h = {b: (ctrl and k < 2 and (PF._is_h(act.get((k + 1, b))) or (spec_all and can_h(k + 1) and act.get((k + 1, b)) is not None)))
                          for b in (0, 1)}
                 gap_src = own_h or (spec_all and ctrl)
                 Pk = _rate(P, m, mprev, k, br)
                 lat = 0.0
+                over_next = np.zeros(Bn)
                 for y in range(5):
                     p = Pk[:, y]
                     t, e, lat = N.attempt_cost(m, gpu, c, t_type, mv_type, k, y)
@@ -118,13 +124,25 @@ def evaluate_mixed(pol, P, c, t_type, mv_type, A=N.A_MAIN, D=N.D_MAIN, T=None, b
                         t = t - fw
                         e = e - Pbg * fw + (adj_first if k == 0 else 0.0)
                     end = y in (0, 3) or k == 2
-                    if spec_all and ctrl and not own_h:
+                    if spec_all and ctrl and not own_h and can_h(k):
                         e = e + dP * need                      # speculative wake before an offloaded perception (unused)
-                    if spec_all and ctrl and k < 2 and y in (0, 3) and any(act.get((k + 1, b)) is not None for b in (0, 1)):
+                    if spec_all and ctrl and k < 2 and y in (0, 3) and can_h(k + 1):
                         e = e + dP * need                      # wake started for a possible retry that does not happen
+                    if spec and ctrl and own_h and k < 2 and y in (0, 3) and can_h(k + 1):
+                        e = e + dP * need                      # q11b speculative wake, only where an on-robot retry can follow
                     if gap_src and not end and y in CONT and (nxt_h[0] or nxt_h[1]):
                         pu0 = N.link_up_next(A, D, bool(up), t)
                         e = e + (pu0 * nxt_h[1] + (1 - pu0) * nxt_h[0]) * adj_y[y]
+                    if impl and not PF._is_h(m):               # q11e: an unforeseen drop; the wake starts at the drop
+                        nk_ = 0 if end else k + 1
+                        m_dn = act.get((nk_, 0))
+                        if PF._is_h(m_dn):
+                            pdn = 1 - N.link_up_next(A, D, bool(up), t)
+                            base_next = N.perception_terms(m_dn, gpu, c, t_type)[0] - fw
+                            W, P1 = PF.wait_after_drop(t, A, D, c["wake"], 1.0 - base_next)
+                            t = t + pdn * W
+                            e = e + Pbg * pdn * W
+                            over_next = over_next + p * pdn * P1
                     pu = N.link_up_next(A, D, bool(up_eff), t - (D if wait else 0.0))
                     if end:
                         M[:, i, idx(0, 1, 0)] += p * pu
@@ -140,7 +158,7 @@ def evaluate_mixed(pol, P, c, t_type, mv_type, A=N.A_MAIN, D=N.D_MAIN, T=None, b
                 if wait:                                       # P(wait + perception latency > 1 s), wait ~ Exp(mean D)
                     R["over"][:, i] += float(np.exp(-max(0.0, 1.0 - lat) / D))
                 else:
-                    R["over"][:, i] += (float(base_lat > 1.0) if own_h else float(lat > 1.0))
+                    R["over"][:, i] += (float(base_lat > 1.0) if own_h else float(lat > 1.0)) + over_next
     Am = np.transpose(M, (0, 2, 1)) - np.eye(S)[None]
     Am[:, -1, :] = 1.0
     b = np.zeros((Bn, S))
