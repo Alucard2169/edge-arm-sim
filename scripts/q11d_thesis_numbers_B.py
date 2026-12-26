@@ -257,6 +257,29 @@ def reading_of(est, ci):
 
 _EF = os.path.join(OUT, "rule_gr_convnet_only.json")
 EONLY = json.load(open(_EF)) if os.path.exists(_EF) else None
+_PF = os.path.join(OUT, "rule_prewake.json")
+PREW = json.load(open(_PF)) if os.path.exists(_PF) else None
+PREWAKE_TABLE = """**Pre-wake used by each comparison** (light robot; the industrial robot has no GPU gating, so every industrial row runs
+with the GPU awake). Every B(k) column uses the q11e controller: the GPU sleeps only if the gap is at least 4 s.
+
+| Rows | Pre-wake on each side |
+|---|---|
+| 5, 24 (O vs e), 8 | O: GPU asleep, woken on demand for an on-robot fallback; e-e-e: GPU always awake |
+| 6 (O vs L) | O as above; L-L-L: GPU asleep (no on-robot GR-ConvNet) |
+| 7, 25, 26 (O vs e with pre-wake) | O as above; e-e-e: frozen pre-wake, retries foreseen (best case) |
+| 29, 31, 33 (rule vs best fixed) | rule as registered: GPU awake; best fixed chosen from frozen candidates (GPU awake, on-demand or frozen pre-wake); chosen: e-L [frozen pre-wake] |
+| 30 (rule vs e with pre-wake) | rule: GPU awake; e-e-e: frozen pre-wake (best case) |
+| 50-54 (table P1) | ideal rule: frozen pre-wake, link drops and retries foreseen (reference); e-e-e: frozen pre-wake |
+| N1-N3 | e-e-e: cap-compliant pre-wake (speculative wake for retries) against O (on demand), GPU awake, or frozen pre-wake |
+| N4 | rule: GPU awake; e-e-e: cap-compliant pre-wake |
+| N5-N7 | implementable rule: GPU sleeps while offloading, wake starts at an unforeseen drop; best fixed: frozen candidates plus implementable baselines |
+| N8 | ideal-rule reference: frozen pre-wake, drops foreseen |
+| N9, N11-N13, N17-N19 | rule: GPU awake; plan: frozen pre-wake (best case for the plan) |
+| N14-N16 | rule: GPU awake; edge only: GPU asleep |
+| N29-N31 (MAIN) | rule and e-e-e both cap-compliant pre-wake (the rule's GPU is woken before every attempt, since link drops cannot be foreseen) |
+| N32-N34 | rule: cap-compliant; e-e-e: frozen pre-wake, retries foreseen (UPPER BOUND for e-e-e) |
+| N35 | both best case: rule with drops and retries foreseen; e-e-e with retries foreseen |
+"""
 _MF = os.path.join(OUT, "mixed_retry_bracket.json")
 MIXB = json.load(open(_MF)) if os.path.exists(_MF) else None
 MIX_NOTE = ("**Modelling assumption (mixed retries; applies to the frozen rule evaluation too):** a retry by a different method "
@@ -394,6 +417,29 @@ def main():
                     new.append(f"| N{n} | Rule vs {short}, {rn}, 8 h, availability 0.5 / 0.75 / 0.95, {BR[br]} | (new) | {cellm('A')} | "
                                + " | ".join(cellm(k) for k in SHOW) + f" | {verdict} |")
                     n += 1
+    if PREW is not None:
+        n = 29
+        BRP = {"a": "(a) as modelled", "b": "(b) first-attempt rate", "c": "(c) lower retry rate"}
+        rowsp = [("MAIN", "MAIN: rule vs e-e-e, both with the cap-compliant pre-wake", "abc"),
+                 ("e-e-e upper bound", "Rule (cap-compliant pre-wake) vs e-e-e with the frozen pre-wake, retries foreseen (UPPER BOUND for e-e-e)", "abc"),
+                 ("both best case", "Rule vs e-e-e, both best case (rule: link drops and retries foreseen; e-e-e: retries foreseen)", "a")]
+        for key, name, brs in rowsp:
+            for br in brs:
+                def cellp(m, key=key, br=br):
+                    iv = PREW["models"][m][br]
+                    return " / ".join(gi(iv[f"light:{A}:{key}:gain"]["estimate"], iv[f"light:{A}:{key}:gain"]["ci95_objects_resampled"]) for A in AV3) + \
+                        "; rule over 1 s " + " / ".join(f"{100 * iv[f'light:{A}:{key}:x_over_1s']['estimate']:.1f}%" for A in AV3)
+                def rdp(m, key=key, br=br):
+                    iv = PREW["models"][m][br]
+                    return tuple(("below" if below(iv[f"light:{A}:{key}:gain"]["ci95_objects_resampled"]) else
+                                  "above" if above(iv[f"light:{A}:{key}:gain"]["ci95_objects_resampled"]) else "includes 0") for A in AV3)
+                a = rdp("A")
+                bad = [k[1:] for k in ALL if rdp(k) != a]
+                verdict = (("**holds** across k" if not bad else "**changes** at k = " + ", ".join(bad))
+                           + f" (A: interval {' / '.join(a)}); post hoc; mixed-retry bracket {BRP[br]}")
+                new.append(f"| N{n} | {name}, light, 8 h, availability 0.5 / 0.75 / 0.95, {BRP[br]} | (new) | {cellp('A')} | "
+                           + " | ".join(cellp(k) for k in SHOW) + f" | {verdict} |")
+                n += 1
     head = open(os.path.join(os.path.dirname(__file__), "q11d_header.md")).read()
     if MIXB is not None:
         lab = "robot e-e-e (never switches)"
@@ -411,7 +457,19 @@ def main():
         ROB += (" Industrial robot, rule vs robot e-e-e (rows N20-N22): intervals include 0 except "
                 + (", ".join(f"bracket ({br}) at availability {A}" for br, A in gains) if gains else "nowhere")
                 + " (a gain for the rule, in at least one k)." if gains else " Industrial robot, rule vs robot e-e-e: every interval includes 0.")
+        if PREW is not None:
+            vv = [PREW["models"][m][br][f"light:{A}:MAIN:gain"] for m in ["A"] + ALL for br in "abc" for A in AV3]
+            nb = sum(below(v["ci95_objects_resampled"]) for v in vv)
+            na = sum(above(v["ci95_objects_resampled"]) for v in vv)
+            ROB = (f"**Main comparison (owner): the rule against the never-switching on-robot plan e-e-e, both with the cap-compliant "
+                   f"pre-wake of the final time model (rows N29-N31).** Across (a)-(c), availability 0.5 / 0.75 / 0.95 and every k: "
+                   f"{pct(min(v['estimate'] for v in vv))} to {pct(max(v['estimate'] for v in vv))}; intervals below 0 in {nb} of "
+                   f"{len(vv)} cells, above 0 in {na}, including 0 in {len(vv) - nb - na}. With e-e-e at its best case (frozen, retries "
+                   f"foreseen; an upper bound for e-e-e) see N32-N34. The comparisons below with the rule as registered (GPU awake) "
+                   f"against a best-case pre-wake plan are kept for reference: ") + ROB
         head = head.rstrip("\n") + "\n\n" + ROB + "\n\n" + MIX_NOTE + "\n"
+        if PREW is not None:
+            head = head + "\n" + PREWAKE_TABLE
     tab = ("| # | Number | Frozen value (thesis_numbers.md) | Model A recomputed | B(k = 0.64) | B(k = 1) | B(k = 2.571) | Conclusion across k = 0.64–2.571 |\n"
            "|---|---|---|---|---|---|---|---|\n")
     open(DOC_OUT, "w").write(head + "\n## Every thesis number\n\n" + tab + "\n".join(out) + "\n\n## New numbers (post hoc)\n\n" + tab + "\n".join(new) + "\n")
