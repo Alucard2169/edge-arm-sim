@@ -257,6 +257,8 @@ def reading_of(est, ci):
 
 _EF = os.path.join(OUT, "rule_gr_convnet_only.json")
 EONLY = json.load(open(_EF)) if os.path.exists(_EF) else None
+_FF = os.path.join(OUT, "rule_forms.json")
+FORMS = json.load(open(_FF)) if os.path.exists(_FF) else None
 _PF = os.path.join(OUT, "rule_prewake.json")
 PREW = json.load(open(_PF)) if os.path.exists(_PF) else None
 PREWAKE_TABLE = """**Pre-wake used by each comparison** (light robot; the industrial robot has no GPU gating, so every industrial row runs
@@ -279,6 +281,7 @@ with the GPU awake). Every B(k) column uses the q11e controller: the GPU sleeps 
 | N29-N31 (MAIN) | rule and e-e-e both cap-compliant pre-wake (the rule's GPU is woken before every attempt, since link drops cannot be foreseen) |
 | N32-N34 | rule: cap-compliant; e-e-e: frozen pre-wake, retries foreseen (UPPER BOUND for e-e-e) |
 | N35 | both best case: rule with drops and retries foreseen; e-e-e with retries foreseen |
+| N36-N49 | rule forms (NOT the pre-registered rule): (i) GPU woken before every attempt; (ii) GPU asleep while offloading, wake at the drop, cap-compliant pre-wake for on-robot retries; fixed plans in their best cap-compliant form (GPU awake, cap-compliant pre-wake, on demand, (i) or (ii)); e-e-e cap-compliant |
 """
 _MF = os.path.join(OUT, "mixed_retry_bracket.json")
 MIXB = json.load(open(_MF)) if os.path.exists(_MF) else None
@@ -440,6 +443,46 @@ def main():
                 new.append(f"| N{n} | {name}, light, 8 h, availability 0.5 / 0.75 / 0.95, {BRP[br]} | (new) | {cellp('A')} | "
                            + " | ".join(cellp(k) for k in SHOW) + f" | {verdict} |")
                 n += 1
+    if FORMS is not None:
+        n = 36
+        BRF = {"a": "(a) as modelled", "b": "(b) first-attempt rate", "c": "(c) lower retry rate"}
+        for form in ("(i) wake before every attempt", "(ii) wake at the drop"):
+            def cello(m, form=form):
+                iv = FORMS["models"][m]["a"]["intervals"]
+                return "attempts over 1 s " + " / ".join(f"{100 * iv[f'light:{A}:rule form {form}:over_1s']['estimate']:.1f}%" for A in AV3)
+            new.append(f"| N{n} | Rule form {form} (NOT the pre-registered rule), light, availability 0.5 / 0.75 / 0.95 | (new) | {cello('A')} | "
+                       + " | ".join(cello(k) for k in SHOW) + " | post hoc; a form counts only where at most 5% of attempts exceed 1 s |")
+            n += 1
+        for rn, rule in (("light", None), ("industrial", None)):
+            for other in ("best fixed (best cap-compliant forms)", "cap-compliant e-e-e"):
+                for br in "abc":
+                    def cellf(m, rn=rn, other=other, br=br):
+                        t = FORMS["models"][m][br]
+                        iv, rows = t["intervals"], t[rn]["rows"]
+                        parts = []
+                        for A in AV3:
+                            k = f"{rn}:{A}:rule best form vs {other}:gain"
+                            parts.append(gi(iv[k]["estimate"], iv[k]["ci95_objects_resampled"]) if k in iv else "no compliant form")
+                        forms_ = "/".join((rows[A]["rule_best_form"] or "none").split(" ")[0] for A in AV3)
+                        extra = f"; rule form {forms_}"
+                        if other.startswith("best fixed"):
+                            extra += "; best fixed " + " / ".join(" ".join(rows[A]["best_fixed"]) if rows[A]["best_fixed"] else "none" for A in AV3)
+                        return " / ".join(parts) + extra
+                    def rdf(m, rn=rn, other=other, br=br):
+                        iv = FORMS["models"][m][br]["intervals"]
+                        out_ = []
+                        for A in AV3:
+                            k = f"{rn}:{A}:rule best form vs {other}:gain"
+                            out_.append("n/a" if k not in iv else "below" if below(iv[k]["ci95_objects_resampled"])
+                                        else "above" if above(iv[k]["ci95_objects_resampled"]) else "includes 0")
+                        return tuple(out_)
+                    a = rdf("A")
+                    bad = [k[1:] for k in ALL if rdf(k) != a]
+                    verdict = (("**holds** across k" if not bad else "**changes** at k = " + ", ".join(bad))
+                               + f" (A: interval {' / '.join(a)}); post hoc; NOT the pre-registered rule; mixed-retry bracket {BRF[br]}")
+                    new.append(f"| N{n} | Rule's best cap-compliant form vs {other}, {rn}, 8 h, availability 0.5 / 0.75 / 0.95, {BRF[br]} | (new) | "
+                               f"{cellf('A')} | " + " | ".join(cellf(k) for k in SHOW) + f" | {verdict} |")
+                    n += 1
     head = open(os.path.join(os.path.dirname(__file__), "q11d_header.md")).read()
     if MIXB is not None:
         lab = "robot e-e-e (never switches)"
