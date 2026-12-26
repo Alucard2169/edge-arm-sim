@@ -63,7 +63,7 @@ method after a failure.
 | Offloading vs pre-wake (cap-compliant), light | +4.1% (+1.0, +5.9) holds | +5.3% holds | +5.3% (+1.2, +7.2) holds | +4.0% (+0.4, +7.4) holds | **+2.2% (−0.0, +7.7), no clear difference** |
 | Offloading vs pre-wake (retries foreseen), light | +1.7%, below the bar | +2.7%, below the bar | +2.8% (+0.3, +4.6), below the bar | **+2.0% (−0.1, +4.9), no clear difference** | **+1.0% (−0.4, +5.4), no clear difference** |
 | Pre-wake (cap-compliant) vs always awake, light | +7.6% holds | +7.6% holds | +7.3% holds | +7.1% holds | +6.9% (+6.4, +7.4) holds |
-| **Rule vs best GR-ConvNet-only fixed** (main, §12), light, availability 0.75 | −8.9% loses | −8.3% loses | −8.4% (−10.2, −6.0) loses | −7.9% loses | −7.9% (−10.0, −4.4) loses |
+| **Rule vs the never-switching on-robot plan** (best GR-ConvNet-only fixed: robot e-e-e or e-e with pre-wake; main, §12), light, availability 0.75 | −8.9% loses | −8.3% loses | −8.4% (−10.2, −6.0) loses | −7.9% loses | −7.9% (−10.0, −4.4) loses |
 | Offloading vs on-robot, industrial | −0.4%, no clear difference | +0.3% | +0.2% | −0.5% | −0.8% (−1.5, +2.2), no clear difference |
 | Rule vs best GR-ConvNet-only fixed, industrial, 0.75 | +0.7%, no clear difference | +1.3% | +1.0% | +1.2% | +0.9% (−1.5, +4.6), no clear difference |
 | *Sensitivity:* rule vs best fixed incl. a switch to GG-CNN2, light, 0.75 [†] | −8.9% loses | −8.3% loses | −8.0% (−10.1, −2.6) loses | −9.6% (−13.7, −0.6) loses | −11.2% (−17.0, +0.1), no clear difference |
@@ -74,9 +74,11 @@ method after a failure.
 - **Offloading beats an always-awake GPU** by at least 3% at equal abandonment. Its size falls on hard mixes, to
   +6.0% (+1.2, +15.2) at 0.61 under B(1) and +5.5% under A.
 - **Pre-wake beats an always-awake GPU** by +6.6% to +8.7%.
-- **The rule loses to the best GR-ConvNet-only fixed policy on the light robot** by about 8% at every availability.
-  - That policy is robot e-e-e or e-e with pre-wake, which never switches method.
+- **The rule loses to the never-switching on-robot plan on the light robot** by about 8% at every availability.
+  - That plan is the best GR-ConvNet-only fixed policy, robot e-e-e or e-e with pre-wake. It never switches method,
+    so it needs no mixed-retry assumption.
   - **This loss does not grow on harder mixes.**
+  - **This is the comparison the robustness claim rests on.** The rule's own edge/robot switches are bracketed below.
 - **The industrial nulls hold:** offloading against on-robot inference, and the rule against the best GR-ConvNet-only
   policy. θ_rule stays undefined, so the rule never switches tables.
 
@@ -135,6 +137,14 @@ because abandonment does not depend on time.
 - (b) the retrying method's first-attempt rate;
 - (c) the lower of the two methods' retry rates.
 
+**What the bracket tests: the edge/robot switches.** For GG-CNN2 after a GR-ConvNet failure it is no two-sided test.
+- **At the base mix and at 0.95–0.80,** GG-CNN2's own attempt-2 retry rate is already the lower one (0.477 against
+  0.525 at the base) [M]. So (c) equals (a) at the step that e-L and e-L-L use, and (b) only raises it.
+- **At 0.70 and 0.61,** GR-ConvNet's retry rate is the lower one (0.297 against 0.335 at 0.61), so (c) does lower it
+  there.
+- **Consequence:** the plans that switch to GG-CNN2 after a failure (e-L, e-L-L) stay sensitivity only, labelled
+  **"assumes GG-CNN2 after a GR-ConvNet failure performs as after its own failures (unmeasured)"**.
+
 **Checks:**
 - Under (a) the extended chain equals the frozen evaluator to 7e-15, and reproduces every model file's rule
   comparison exactly.
@@ -142,38 +152,50 @@ because abandonment does not depend on time.
   outage (mean 5 s). Its Monte Carlo agrees within 0.5%.
 - Results: `results/q11-time-check/mixed_retry_bracket.json` and `results/p9-part2/q1_bracket.json`.
 
+**The robustness claim rests on the never-switching on-robot plan.** That is robot e-e-e with pre-wake, which needs no
+mixed-retry assumption on its side. The bracket covers the rule's own edge/robot switches.
+- **At the base mix:** the rule loses to it under (a), (b) and (c), at every availability and under every time model.
+  The losses run from −5.6% to −8.9%, and every interval is below 0.
+- **At 0.61:** the loss holds under (a) and (c). Under (b), the optimistic end for the rule's own switches, there is no
+  clear difference:
+  - at availability 0.5 and 0.75, under all four models;
+  - under A, also at 0.95: −6.4% (−13.6, +0.7);
+  - under A at availability 0.5, the point estimate turns positive: +1.1% (−8.6, +14.2).
+
 **Light robot, B(1): the rule against three plans, under (a) / (b) / (c)**, at availability 0.5 / 0.95:
 
-| Mix | vs best fixed (re-chosen) | vs robot e-e-e with pre-wake (never switches) | vs edge only, waiting for the link (never switches) |
+| Mix | **vs robot e-e-e with pre-wake** (never switches; the robustness comparison) | vs edge only, waiting for the link (never switches) | *Sensitivity:* vs best fixed re-chosen, which may switch to GG-CNN2 (e-L, e-L-L) [†] |
 |---|---|---|---|
-| Base | (a) −8.3 / −7.6; (b) −9.2 / −9.6; (c) −8.4 / −7.6. All intervals below 0. | (a) −8.4 / −7.6; (b) −7.1 / −7.5; (c) −8.4 / −7.7. All intervals below 0. | (a) −0.7 (−2.1, +0.8) / −10.7; (b) +0.6 (−1.5, +3.5) / −10.5; (c) −0.8 / −10.7. Edge only puts 40% / 4% of attempts over 1 s. |
-| 0.61 | (a) −11.4 / −11.0; (b) −13.7 / −17.3; (c) −9.8 / −9.1. All intervals below 0. | (a) −8.1 / −7.7, below 0; **(b) −3.0 (−8.9, +5.9) / −7.0 (−11.9, −2.0)**; (c) −8.6 / −7.8, below 0 | (a) +1.9 (−1.6, +6.3) / −10.5; (b) +7.7 (−1.0, +19.1) / −9.8; (c) +1.5 / −10.6. Over 1 s as above. |
+| Base | (a) −8.4 / −7.6; (b) −7.1 / −7.5; (c) −8.4 / −7.7. All intervals below 0. | (a) −0.7 (−2.1, +0.8) / −10.7; (b) +0.6 (−1.5, +3.5) / −10.5; (c) −0.8 / −10.7. Edge only puts 40% / 4% of attempts over 1 s. | (a) −8.3 / −7.6; (b) −9.2 / −9.6; (c) −8.4 / −7.6. All intervals below 0. |
+| 0.61 | (a) −8.1 / −7.7, below 0; **(b) −3.0 (−8.9, +5.9) / −7.0 (−11.9, −2.0)**; (c) −8.6 / −7.8, below 0. | (a) +1.9 (−1.6, +6.3) / −10.5; (b) +7.7 (−1.0, +19.1) / −9.8; (c) +1.5 / −10.6. Over 1 s as above. | (a) −11.4 / −11.0; (b) −13.7 / −17.3; (c) −9.8 / −9.1. All intervals below 0. |
 
-**Does the sign of the rule's loss hold across all three brackets?**
-- **Against the best fixed plan:** yes, at the base and at 0.61, under all four models, on the light robot.
-- **Against robot e-e-e (never switches):** yes at the base, under every model.
-  - **At 0.61, (b) leaves no clear difference** at availability 0.5 and 0.75 under all four models, and under A also at
-    0.95: −6.4% (−13.6, +0.7).
-  - **Under A at 0.61 and 0.5, (b) turns the point estimate positive:** +1.1% (−8.6, +14.2).
-- **Against edge only:** the rule is not distinguishable from it at availability 0.5 under any bracket, and loses at
-  0.75 and 0.95. But edge only breaks the 1 s latency limit at 0.5 and 0.75 (40% and 20% of attempts over 1 s), and
-  meets it only at 0.95 (3.9–4.0%).
+[†] **Assumes GG-CNN2 after a GR-ConvNet failure performs as after its own failures (unmeasured).** The bracket does
+not test that assumption two-sidedly (see above).
+
+**Against edge only, waiting for the link:**
+- The rule is not distinguishable from it at availability 0.5 under any bracket, and loses at 0.75 and 0.95.
+- But edge only breaks the 1 s latency limit at 0.5 and 0.75 (40% and 20% of attempts over 1 s), and meets it only at
+  0.95 (3.9–4.0%).
 
 **Industrial robot:**
-- **Against the best fixed plan:** no clear difference under (a), (b) and (c), at both mixes.
-- **Against robot e-e-e:** under (b) the rule gains at availability 0.5. Under A that is +3.8% (+1.0, +7.2) at the
-  base and +10.4% (+0.9, +23.5) at 0.61. This is the one industrial reading the bracket changes.
+- **Against robot e-e-e (never switches):** no clear difference under (a) and (c). Under (b) the rule gains at
+  availability 0.5 and 0.75. Under A that is +3.8% (+1.0, +7.2) at the base and +10.4% (+0.9, +23.5) at 0.61, at
+  availability 0.5. This is the one industrial reading the bracket changes.
 - **Against edge only:** the rule gains at every availability.
+- **Sensitivity [†]:** against the best fixed plan, no clear difference under (a), (b) and (c), at both mixes.
 
-**For the thesis** (`phase2-time-check` `1f814d3`, `thesis_numbers_B.md`):
+**For the thesis** (`phase2-time-check` `162e5bd`, `thesis_numbers_B.md`):
 - **What the frozen −8% compares against:** the frozen "best fixed policy" behind the rule's loss (rows 29 and 31) is
   robot e-L [prewake] on the light robot and robot e-L [awake] on the industrial robot. Both switch to GG-CNN2 after a
-  failure.
-- **The GR-ConvNet-only comparison** (N9–N10): against the best such policy, robot e-e [prewake], which never
-  switches, the frozen data give −9.2% (−11.7, −7.0) / −8.6% (−11.9, −5.6) / −8.1% (−12.1, −4.5) under A, at
-  availability 0.5 / 0.75 / 0.95.
+  failure, so those rows are now labelled sensitivity [†].
+- **The robustness statement in that file now leads with the never-switching on-robot plan** (rows N11–N13). Across
+  (a)–(c), availability 0.5 / 0.75 / 0.95 and every k, the rule loses −5.6% to −8.9% against e-e-e with pre-wake, with
+  every interval below 0.
+- **The best GR-ConvNet-only policy** (N9–N10) is robot e-e [prewake], which also never switches: −9.2% (−11.7, −7.0) /
+  −8.6% / −8.1% under A.
 - **So the thesis's ~8% loss does not rest on the GG-CNN2 assumption.**
-- **The bracket** is in rows N11–N28, and the assumption is stated once in that file. No frozen file was edited.
+- **Where the rest is:** the edge-only rows are N14–N16 and N23–N25, and the e-L / e-L-L sensitivity rows are N17–N19
+  and N26–N28. The assumption and what the bracket tests are stated once. No frozen file was edited.
 
 ## Clustering check [C from M]
 | Target | Attempt-2 success after a first failure | Attempt-3 success after two failures | Items reaching attempt 2 |
