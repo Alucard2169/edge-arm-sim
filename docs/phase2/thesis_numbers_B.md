@@ -41,6 +41,10 @@ Owner's request, 2026-12-26, on branch `phase2-time-check`. **Post hoc throughou
 **Model C** (B without the station travel) stays a reference only, until the Phase 1 report's Table 3.3 is on file.
 It is not shown here.
 
+**Under review:** k = 0.64 values that involve pre-wake or the rule's best fixed choice come from the frozen
+pre-wake timing rule, under which 100% of pre-wake attempts exceed 1 s at that k. A post hoc per-attempt timing fix
+is being rerun.
+
 **Rounding:** the "Model A recomputed" column prints values from the code, so a few differ from the frozen text
 only by rounding (light e pre-wake: 684.47 items, printed 684, frozen text 685).
 

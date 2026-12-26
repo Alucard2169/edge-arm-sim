@@ -5,6 +5,13 @@
 approves this draft.
 
 ## Correction (post hoc, 26 December 2026)
+
+> **Under review (post hoc modelling fix in progress).**
+> - **The problem:** at the fastest arm speed, the frozen pre-wake timing rule makes every pre-woken grasp wait 1.43 s,
+>   which is over the 1 s limit.
+> - **What this draft therefore omits:** results at that arm speed for pre-wake, and for the rule against the best
+>   fixed choice. In particular, it makes no claim that the rule ties there.
+> - **What happens next:** they will be replaced once the per-attempt timing fix is rerun.
 1. **The record.** The results in the summary below are the pre-registered record. They were computed once with the
    frozen time model and are reported unchanged.
 2. **A structural correction.**
@@ -30,15 +37,16 @@ approves this draft.
 | Claim | Pre-registered record | Corrected, across arm speeds |
 |---|---|---|
 | Setup correction (camera, crop, wall check), light / industrial | +14.4% / +14.3% | +7.1% to +10.5% / +7.0% to +13.6%; test passes throughout |
-| GPU sleep with wake 3.5 s ahead vs GPU always awake, light | +10.2% | +1.3% (fastest arm) to +10.7% (slowest) |
-| Offloading vs the GPU-sleeping robot, light | +2.6% (−0.4 to +5.5) | +11.6% and +5.3% at the two fastest arm speeds; +2.3% to +2.6% at the slower ones |
-| The same, if retries cannot be foreseen but no grasp waits more than 1 s | +5.0% (+1.9 to +8.0) | +4.3% to +14.3%, every interval above 0 |
-| Rule vs best fixed choice, light | −7.6% to −8.7%, all intervals below 0 | below 0 at every arm speed except the fastest, where they tie (+1.1% to +1.8%) |
+| GPU sleep with wake 3.5 s ahead vs GPU always awake, light | +10.2% | +7.3% to +10.7% at arm speeds from the simulator's down to the slowest; fastest arm under review |
+| Offloading vs the GPU-sleeping robot, light | +2.6% (−0.4 to +5.5) | +5.3% at the simulator's arm speed; +2.3% to +2.6% at slower ones; fastest arm under review |
+| The same, if retries cannot be foreseen but no grasp waits more than 1 s | +5.0% (+1.9 to +8.0) | +4.3% to +7.9%, every interval above 0, at the simulator's speed and slower; fastest arm under review |
+| Rule vs best fixed choice, light | −7.6% to −8.7%, all intervals below 0 | −5.6% to −9.1%, intervals below 0, at the simulator's speed and slower; fastest arm under review |
 
 **Reading:**
-- "Offloading pays mostly because the GPU can sleep" holds only for slow arms, and only if the robot foresees every
-  retry.
-- With a fast arm, or with retries that cannot be foreseen, offloading keeps a gain of its own.
+- "Offloading pays mostly because the GPU can sleep" holds only if the robot foresees every retry, and only at the
+  slower arm speeds checked so far.
+- With retries that cannot be foreseen, offloading keeps a gain of its own at every arm speed checked so far.
+- The fastest arm speed is under review.
 
 Details: `time_check.md` (the sources of the 12 s and 8 s), `time_check_sweep.md` and `thesis_numbers_B.md`.
 

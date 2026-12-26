@@ -8,6 +8,14 @@ frozen numbers, `thesis_numbers.md` and `guide_summary.md` are unchanged.
 - **Labels:** [S] sourced, [M] measured in the frozen trials, [C] calculated, [A] assumed. Intervals are 95%, objects
   resampled, with the frozen seeds and B.
 
+> **Under review (post hoc modelling fix found after this sweep).**
+> - **The problem:** at k = 0.64, the frozen pre-wake rule hides the wake in the *shortest* motion of any kind
+>   (2.57 s). Every pre-woken perception then waits 1.43 s, and 100% of pre-wake attempts go over 1 s; at every
+>   other k the share is 0%.
+> - **What is affected:** every k = 0.64 number involving pre-wake or the rule's best fixed choice. That includes
+>   the "tie" at the rated maximum, which is not claimed.
+> - **What happens next:** a per-attempt timing fix is being rerun, and those numbers will be replaced.
+
 ## Summary
 - **The record.** Model A (frozen, ×2.571) is the pre-registered record. Recomputed through the same code, it
   equals every frozen value (0 mismatches).
