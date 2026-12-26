@@ -257,6 +257,13 @@ def reading_of(est, ci):
 
 _EF = os.path.join(OUT, "rule_gr_convnet_only.json")
 EONLY = json.load(open(_EF)) if os.path.exists(_EF) else None
+_MF = os.path.join(OUT, "mixed_retry_bracket.json")
+MIXB = json.load(open(_MF)) if os.path.exists(_MF) else None
+MIX_NOTE = ("**Modelling assumption (mixed retries; applies to the frozen rule evaluation too):** a retry by a different method "
+            "or location than the failed attempt (edge after on-robot, on-robot after edge, GG-CNN2 after GR-ConvNet) is "
+            "given the retrying method's own retry rate. No trial ran a mixed retry, so this is unmeasured. Rows N11-N28 "
+            "bracket it: (a) as modelled; (b) the retrying method's first-attempt rate; (c) the lower of the two methods' "
+            "retry rates (scripts/q11g_mixed_retry_bracket.py).")
 
 
 def main():
@@ -287,7 +294,8 @@ def main():
                     verdict += (f"; best fixed here: {desc}"
                                 + (f"; where it switches to GG-CNN2 after a GR-ConvNet failure ({', '.join(('A' if k == 'A' else 'k ' + k[1:]) for k in sw)}), it "
                                    "**assumes GG-CNN2 after a GR-ConvNet failure performs as after its own failures (unmeasured)**" if sw else "")
-                                + f"; against the best GR-ConvNet-only policy see {'N9' if rid == '29' else 'N10'}")
+                                + f"; against the best GR-ConvNet-only policy see {'N9' if rid == '29' else 'N10'}; "
+                                  "mixed-retry bracket: N11-N28")
                 if rid == "7":
                     verdict += ("; the pre-registered wording rule's reading (below the 3% bar) holds, but unlike the record "
                                 "(interval including zero) every B(k) interval is above zero")
@@ -345,10 +353,41 @@ def main():
             verdict = (("**holds** across k" if not bad else "**changes** at k = " + ", ".join(bad))
                        + "; post hoc; candidates restricted to GR-ConvNet only (robot e or edge O, never GG-CNN2); "
                        + ("the rule loses (interval below 0)" if rn == "light" else "no clear difference (interval includes 0)")
-                       + " is the reading tested")
+                       + " is the reading tested; these plans and the rule still mix edge and on-robot GR-ConvNet retries, "
+                         "so the mixed-retry assumption and its bracket (N11-N28) apply")
             new.append(f"| {rid} | Rule vs best GR-ConvNet-only fixed policy, {rn}, 8 h, availability 0.5 / 0.75 / 0.95 | (new; "
                        f"frozen comparison is row {'29' if rn == 'light' else '31'}) | {celle('A')} | " + " | ".join(celle(k) for k in SHOW) + f" | {verdict} |")
+    if MIXB is not None:
+        n = 11
+        BR = {"a": "(a) as modelled", "b": "(b) first-attempt rate", "c": "(c) lower retry rate"}
+        for rn, rule in (("light", below), ("industrial", incl)):
+            for lab, short in (("best fixed", "best fixed (re-chosen)"), ("robot e-e-e (never switches)", "robot e-e-e (never switches)"),
+                               ("edge only (O while the link is up; item given up when it is down)", "edge only (never switches)")):
+                for br in ("a", "b", "c"):
+                    def cellm(m, rn=rn, lab=lab, br=br):
+                        t = MIXB["models"][m][br]
+                        iv = t["intervals"]
+                        parts = [gi(iv[f"{rn}:{A}:rule_vs_{lab}:gain"]["estimate"], iv[f"{rn}:{A}:rule_vs_{lab}:gain"]["ci95_objects_resampled"]) for A in AV3]
+                        extra = ""
+                        if lab == "best fixed":
+                            extra = "; best: " + " / ".join(sorted({t[rn]["rows"][A]["best_fixed"] for A in AV3}))
+                        else:
+                            extra = "; plan abandons " + " / ".join(f"{100 * iv[f'{rn}:{A}:rule_vs_{lab}:other_abandoned']['estimate']:.1f}%" for A in AV3)
+                        return " / ".join(parts) + extra
+                    def rdm(m, rn=rn, lab=lab, br=br, rule=rule):
+                        iv = MIXB["models"][m][br]["intervals"]
+                        return tuple(rule(iv[f"{rn}:{A}:rule_vs_{lab}:gain"]["ci95_objects_resampled"]) for A in AV3)
+                    a = rdm("A")
+                    bad = [k[1:] for k in ALL if rdm(k) != a]
+                    verdict = (("**holds** across k" if not bad else "**changes** at k = " + ", ".join(bad))
+                               + f"; post hoc; mixed-retry bracket {BR[br]}; reading tested: "
+                               + ("the rule loses (interval below 0)" if rn == "light" else "no clear difference (interval includes 0)"))
+                    new.append(f"| N{n} | Rule vs {short}, {rn}, 8 h, availability 0.5 / 0.75 / 0.95, {BR[br]} | (new) | {cellm('A')} | "
+                               + " | ".join(cellm(k) for k in SHOW) + f" | {verdict} |")
+                    n += 1
     head = open(os.path.join(os.path.dirname(__file__), "q11d_header.md")).read()
+    if MIXB is not None:
+        head = head.rstrip("\n") + "\n\n" + MIX_NOTE + "\n"
     tab = ("| # | Number | Frozen value (thesis_numbers.md) | Model A recomputed | B(k = 0.64) | B(k = 1) | B(k = 2.571) | Conclusion across k = 0.64–2.571 |\n"
            "|---|---|---|---|---|---|---|---|\n")
     open(DOC_OUT, "w").write(head + "\n## Every thesis number\n\n" + tab + "\n".join(out) + "\n\n## New numbers (post hoc)\n\n" + tab + "\n".join(new) + "\n")
