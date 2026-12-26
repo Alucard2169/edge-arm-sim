@@ -232,3 +232,39 @@ This supersedes §4 where they differ.
 - **Q2:** the whole cross-fit, B = 2,000. The decision is re-evaluated with that target's interval replaced.
 - **Q1:** main case B(1) only (both robots, every comparison), screened at B = 2,000. Any change found in the screen is
   rechecked at the full B. Models A, B(0.64) and B(2.571) are not run leave-one-out.
+
+## 10. Q2 decision rule withdrawn (owner, 2026-12-26; recorded before any Q2 output)
+**Why the owner withdrew it:** REVISIT was unreachable by design.
+- The chooser could only stop earlier than the fixed rule.
+- The abandonment cap allows only about 1 point more abandonment.
+- Third-attempt data are missing for 22 of the 24 scoring objects, so they cannot support a chooser that retries more.
+
+**Q2 is now descriptive only, at each target:**
+- the perfect-retry upper bound, labelled as an upper bound;
+- per-object second-attempt success after a failure, and how unevenly it is spread across objects (the clustering
+  check);
+- the number of post-failure states per object.
+
+**Statement for the report:** deciding whether retry choice pays at realistic failure rates needs new trials that
+record several post-failure attempts per object.
+
+**Q1 runs as planned (§9).** The Q2 cross-fitting, the chooser and the Q2 leave-one-out of §9 are not run.
+
+**How the descriptive Q2 is computed** (fixed before any Q2 output):
+- **Bound:** as phase 5b, on all 48 weighted objects.
+  - Light robot, B(1), q11e controller, cap-compliant wake only where the policy can still retry; A = 1.
+  - Compared with e-e-e and with the best of e, e-e and e-e-e within the cap (e-e-e + 1 point), chosen in each draw.
+  - Interval: the frozen `boot` (objects, then placements), B = 2,000, seed 20261226. The industrial robot is beside it.
+- **Clustering:**
+  - **Weighted mean attempt-2 success:** with an interval (same bootstrap).
+  - **Per-object values:** attempt-2 success with its state count, and its weight at each target.
+  - **State-weighted spread:** the 10th, 50th and 90th percentiles of attempt-2 success, and the share of
+    post-failure states on objects that never recovered at attempt 2.
+  - **Homogeneity test:** across objects, a permutation chi-square test with 10,000 permutations. It is unweighted
+    because it is a property of the data, not of the tilt.
+  - **Spearman correlation** of first-attempt with attempt-2 success, on objects with at least 3 states.
+- **Post-failure states:**
+  - per object (attempt 2 and attempt 3);
+  - per target: the weighted share of items reaching a retry;
+  - the effective number of objects supplying post-failure states, Kish over w_o × n2_o;
+  - the share of states from the top 5 objects.
