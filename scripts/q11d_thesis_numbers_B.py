@@ -297,6 +297,21 @@ MIX_NOTE = ("**Modelling assumption (mixed retries; applies to the frozen rule e
             "failures (unmeasured)'.")
 
 
+def SW_TXT(SWV, gs):
+    """Where the switching gain's interval is above 0, against the pre-registered 3% bar (generated from the data)."""
+    pos = [(k, v) for k, v in SWV.items() if v is not None and v["ci95_objects_resampled"][0] > 0]
+    pa = [(k, v) for k, v in pos if k[3] == "a"]
+    txt = ("Under (a) the switching gain's interval is above 0 only for "
+           + ", ".join(f"{k[0]}, {k[1]}, availability {k[2]}: {gs(*k)}" for k, v in pa) if pa else "Under (a) no switching-gain interval is above 0")
+    big = [k for k, v in pa if v["estimate"] >= 0.03]
+    txt += ("; " + ("none of these reaches" if not big else "some reach") + " the pre-registered 3% bar.")
+    pb = [(k, v) for k, v in pos if k[3] == "b" and v["estimate"] >= 0.03]
+    if pb:
+        txt += (" Only under (b), the unmeasured optimistic end, does it reach 3% with an interval above 0: "
+                + ", ".join(f"{k[0]}, {k[1]}, availability {k[2]}: {gs(*k)}" for k, v in pb) + ".")
+    return txt
+
+
 def main():
     R = {m: json.load(open(os.path.join(OUT, f"model_{m}.json"))) for m in ["A"] + ALL}
     rows = []
@@ -517,23 +532,41 @@ def main():
             mixes = [("base mix", FORMS["models"]["B1"])] + ([("0.61 (phase 9)", F61)] if F61 else [])
             key = lambda rn, A: f"{rn}:{A}:rule best form vs cap-compliant e-e-e:gain"          # noqa: E731
             FN = {"(i)": "wake before every attempt", "(ii)": "wake on link drop"}
-            T = ["| Robot | Mix | Availability | Rule form used (its best cap-compliant form) | (a) as modelled | (b) first-attempt rate | (c) lower retry rate |",
-                 "|---|---|---|---|---|---|---|"]
-            V = {}
+            SWp, SW61p = os.path.join(OUT, "rule_switching_gain.json"), os.path.join(OUT, "phase9_switching_gain_0.61_B1.json")
+            SWD = {"base mix": json.load(open(SWp)) if os.path.exists(SWp) else None,
+                   "0.61 (phase 9)": json.load(open(SW61p)) if os.path.exists(SW61p) else None}
+            T = ["| Robot | Mix | Availability | Rule form used (its best cap-compliant form) | Rule vs cap-compliant e-e-e: (a); (b); (c) "
+                 "| Rule vs edge only, waiting for the link: (a); (b); (c) | Better never-switching baseline (meets the 1 s cap; chosen on the "
+                 "selection half) | **Switching gain** (rule vs the better baseline): (a); (b); (c) |",
+                 "|---|---|---|---|---|---|---|---|"]
+            V, SWV = {}, {}
+            abc = lambda f_: "; ".join(f"({br}) {f_(br)}" for br in "abc")        # noqa: E731
             for rn in ("light", "industrial"):
                 for mn, D in mixes:
                     for A in AV3:
-                        cells = []
                         for br in "abc":
-                            iv = D[br]["intervals"]
-                            x = iv[key(rn, A)]
-                            cells.append(gi(x["estimate"], x["ci95_objects_resampled"]))
-                            V[(rn, mn, A, br)] = x
+                            V[(rn, mn, A, br)] = D[br]["intervals"][key(rn, A)]
+                        c_ee = abc(lambda br: gi(V[(rn, mn, A, br)]["estimate"], V[(rn, mn, A, br)]["ci95_objects_resampled"]))
+                        S_ = SWD.get(mn)
+                        if S_ is not None:
+                            ivs = {br: S_[br]["intervals"] for br in "abc"}
+                            ke, ks = f"{rn}:{A}:vs edge only, waiting for the link:gain", f"{rn}:{A}:switching gain:gain"
+                            for br in "abc":
+                                SWV[(rn, mn, A, br)] = ivs[br].get(ks)
+                            eo = ivs["a"][f"{rn}:{A}:vs edge only, waiting for the link:other_over_1s"]["estimate"]
+                            c_eo = abc(lambda br: gi(ivs[br][ke]["estimate"], ivs[br][ke]["ci95_objects_resampled"])) + f" [edge only: {100 * eo:.1f}% of attempts over 1 s]"
+                            bb = S_["a"][rn]["rows"][A]["better_baseline"] or "none"
+                            ksq = ks.replace(":gain", ":gain_equal_abandonment")
+                            c_sw = ("**" + abc(lambda br: gi(ivs[br][ks]["estimate"], ivs[br][ks]["ci95_objects_resampled"])) + "**"
+                                    + f" [at equal abandonment (a): {gi(ivs['a'][ksq]['estimate'], ivs['a'][ksq]['ci95_objects_resampled'])}]")
+                        else:
+                            c_eo = bb = c_sw = "not computed"
                         frm = D["a"][rn]["rows"][A]["rule_best_form"].split(" ")[0]
                         ov = D["a"]["intervals"][f"{rn}:{A}:rule best form vs cap-compliant e-e-e:rule_over_1s"]["estimate"]
                         fdesc = (f"{frm} {FN[frm]}; {100 * ov:.1f}% of attempts over 1 s" if rn == "light"
                                  else "no GPU gating: both forms run with the GPU awake")
-                        T.append(f"| {rn} | {mn} | {A} | {fdesc} | " + " | ".join(cells) + " |")
+                        T.append(f"| {rn} | {mn} | {A} | {fdesc} | {c_ee} | {c_eo} | {bb} | {c_sw} |")
+            gs = lambda rn, mn, A, br: gi(SWV[(rn, mn, A, br)]["estimate"], SWV[(rn, mn, A, br)]["ci95_objects_resampled"])   # noqa: E731
             g = lambda rn, mn, A, br: gi(V[(rn, mn, A, br)]["estimate"], V[(rn, mn, A, br)]["ci95_objects_resampled"])   # noqa: E731
             rec = R["A"]["rule"]["light"]["intervals_8h_5s"]
             recs = " / ".join(gi(rec[f"{A}:rule_vs_best_fixed"]["estimate"], rec[f"{A}:rule_vs_best_fixed"]["ci95_objects_resampled"]) for A in AV3)
@@ -541,7 +574,8 @@ def main():
             ROB = ("**Main statement: the rule against the never-switching on-robot plan e-e-e, both with the cap-compliant pre-wake "
                    "of the final time model; time model B(1); mixed-retry case (a), with (b) and (c) beside it as the bracket.** "
                    "Each cell uses the rule's best cap-compliant form at that availability (rows N41-N43 and N47-N49; the 0.61 mix is "
-                   "phase 9's object reweighting, results/q11-time-check/phase9_rule_forms_0.61_B1.json).\n\n" + "\n".join(T) + "\n\n"
+                   "phase 9's object reweighting, results/q11-time-check/phase9_rule_forms_0.61_B1.json and "
+                   "phase9_switching_gain_0.61_B1.json; edge only and the switching gain: scripts/q11j_switching_gain.py).\n\n" + "\n".join(T) + "\n\n"
                    + "Under the corrected time model and a cap-compliant, never-switching baseline, the rule is not distinguishable "
                    f"from on-robot e-e-e at availability 0.5 and 0.75 (light robot, base mix: {g('light', 'base mix', '0.5', 'a')} and "
                    f"{g('light', 'base mix', '0.75', 'a')}; industrial: {g('industrial', 'base mix', '0.5', 'a')} and {g('industrial', 'base mix', '0.75', 'a')}); "
@@ -554,7 +588,16 @@ def main():
                    f"GPU kept ready, not a gain from switching; the industrial robot (no GPU gating) shows no difference there "
                    f"({g('industrial', 'base mix', '0.95', 'a')}). The pre-registered result (rule vs best fixed policy, about -8%: "
                    f"{recs} at availability 0.5 / 0.75 / 0.95) is kept as the record; it was measured against a baseline using "
-                   "best-case pre-wake or a GG-CNN2 switch.")
+                   "best-case pre-wake or a GG-CNN2 switch."
+                   + ("\n\n**Only the switching-gain column measures what switching adds;** the rule-vs-e-e-e column at high "
+                      "availability measures offloading over on-robot execution. The better never-switching baseline is chosen by the "
+                      "1 s latency cap only: edge only fails the abandonment cap for the same reason as the rule's own fixed twin (GR-ConvNet "
+                      "on the edge loses more objects), and the rule is not held to that cap, so abandonment is handled by the "
+                      "equal-abandonment gain shown beside it. Switching gain, B(1), (a), light robot: "
+                      + " / ".join(gs("light", "base mix", A, "a") for A in AV3) + " at availability 0.5 / 0.75 / 0.95 (base mix)"
+                      + ("; " + " / ".join(gs("light", m61, A, "a") for A in AV3) + " at 0.61" if (rn and SWD.get(m61)) else "")
+                      + "; industrial robot: " + " / ".join(gs("industrial", "base mix", A, "a") for A in AV3) + " (base mix). "
+                      + SW_TXT(SWV, gs) if SWD.get("base mix") else ""))
             ROB = (ROB + "\n\n" + FORMS_TXT + "\n\n" + "**Reference:** rule form (i) at every availability against cap-compliant e-e-e "
                    "(rows N29-N31), and against e-e-e at its best case (frozen pre-wake, retries foreseen; an upper bound for e-e-e; "
                    "rows N32-N34). " + ROB_REF)
