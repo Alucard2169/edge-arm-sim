@@ -1313,10 +1313,1784 @@
    "reading": "not established (interval includes 0)"
   }
  },
- "q1_loo_flips": {},
- "q1_loo_recheck_pending": [
-  "0.95:EgadEvalA0",
-  "0.95:EgadEvalA1"
- ],
- "q1_loo_files": 2
+ "q1_loo_flips": {
+  "0.61 | light: SENSITIVITY rule vs best fixed incl. switch to GG-CNN2 (assumes GG-CNN2 after a GR-ConvNet failure performs as after its own failures, unmeasured), availability 0.75": [
+   {
+    "object": "EgadEvalA0",
+    "category": "loss",
+    "eq": [
+     -0.11462794994919567,
+     -0.17366235555654644,
+     -0.003136932446726716
+    ],
+    "B": "2,000 (as the main run)"
+   },
+   {
+    "object": "EgadEvalA2",
+    "category": "loss",
+    "eq": [
+     -0.11423413423059192,
+     -0.17453352859696905,
+     -0.0021707411812253254
+    ],
+    "B": "2,000 (as the main run)"
+   },
+   {
+    "object": "EgadEvalB6",
+    "category": "loss",
+    "eq": [
+     -0.11162588020671294,
+     -0.17211788120661103,
+     -0.0009442614853338697
+    ],
+    "B": "2,000 (as the main run)"
+   },
+   {
+    "object": "EgadEvalC0",
+    "category": "loss",
+    "eq": [
+     -0.11154417800595495,
+     -0.1712868488102954,
+     -0.0013169019526707664
+    ],
+    "B": "2,000 (as the main run)"
+   },
+   {
+    "object": "EgadEvalC2",
+    "category": "loss",
+    "eq": [
+     -0.11239058467220964,
+     -0.17165359318450488,
+     -0.0014703500591622483
+    ],
+    "B": "2,000 (as the main run)"
+   },
+   {
+    "object": "EgadEvalC3",
+    "category": "loss",
+    "eq": [
+     -0.11203363883569128,
+     -0.17171070240404993,
+     -0.0005481621948362992
+    ],
+    "B": "2,000 (as the main run)"
+   },
+   {
+    "object": "EgadEvalC4",
+    "category": "loss",
+    "eq": [
+     -0.11277347168175877,
+     -0.17319102725524566,
+     -0.0014741834275497955
+    ],
+    "B": "2,000 (as the main run)"
+   },
+   {
+    "object": "EgadEvalC6",
+    "category": "loss",
+    "eq": [
+     -0.11101753425601568,
+     -0.17066332847329307,
+     -6.649447286955523e-05
+    ],
+    "B": "2,000 (as the main run)"
+   },
+   {
+    "object": "EgadEvalD1",
+    "category": "loss",
+    "eq": [
+     -0.1106436209980558,
+     -0.16905172030899898,
+     -0.00014124232750473682
+    ],
+    "B": "2,000 (as the main run)"
+   },
+   {
+    "object": "EgadEvalD2",
+    "category": "loss",
+    "eq": [
+     -0.11110452238419433,
+     -0.16997658823520903,
+     -0.0004568967992309715
+    ],
+    "B": "2,000 (as the main run)"
+   },
+   {
+    "object": "EgadEvalD3",
+    "category": "loss",
+    "eq": [
+     -0.11130119172607633,
+     -0.1712065242062891,
+     -9.614792822904472e-05
+    ],
+    "B": "2,000 (as the main run)"
+   },
+   {
+    "object": "EgadEvalD4",
+    "category": "loss",
+    "eq": [
+     -0.11252783205428174,
+     -0.17134849067974023,
+     -0.0012392936657860554
+    ],
+    "B": "2,000 (as the main run)"
+   },
+   {
+    "object": "EgadEvalE1",
+    "category": "loss",
+    "eq": [
+     -0.1131771448542711,
+     -0.1716768784474464,
+     -3.2898480330536314e-05
+    ],
+    "B": "2,000 (as the main run)"
+   },
+   {
+    "object": "EgadEvalE2",
+    "category": "loss",
+    "eq": [
+     -0.11445760801846627,
+     -0.17343645430752752,
+     -0.0012219593700360401
+    ],
+    "B": "2,000 (as the main run)"
+   },
+   {
+    "object": "EgadEvalG2",
+    "category": "loss",
+    "eq": [
+     -0.11540521115678015,
+     -0.16799557852585068,
+     -0.019080952329496945
+    ],
+    "B": "2,000 (as the main run)"
+   }
+  ],
+  "0.61 | light: offload vs pre-wake, cap-compliant": [
+   {
+    "object": "EgadEvalB0",
+    "category": "holds: 3% or more at equal abandonment",
+    "eq": [
+     0.04357867849814734,
+     0.0014119802104613113,
+     0.08306508947034885
+    ],
+    "B": "50,000 (rechecked)"
+   },
+   {
+    "object": "EgadEvalG0",
+    "category": "gain below the bar",
+    "eq": [
+     0.025611242442184823,
+     9.798315005350483e-05,
+     0.08206852455086996
+    ],
+    "B": "50,000 (rechecked)"
+   },
+   {
+    "object": "EgadEvalG2",
+    "category": "gain below the bar",
+    "eq": [
+     0.028662181329318415,
+     0.0004093236133551895,
+     0.0807446145076438
+    ],
+    "B": "50,000 (rechecked)"
+   },
+   {
+    "object": "YcbScissors",
+    "category": "holds: 3% or more at equal abandonment",
+    "eq": [
+     0.03313189320188914,
+     0.00038757168367784575,
+     0.08180517996011552
+    ],
+    "B": "50,000 (rechecked)"
+   }
+  ],
+  "0.61 | light: SENSITIVITY rule vs best fixed incl. switch to GG-CNN2 (assumes GG-CNN2 after a GR-ConvNet failure performs as after its own failures, unmeasured), availability 0.5": [
+   {
+    "object": "EgadEvalE0",
+    "category": "no clear difference",
+    "eq": [
+     -0.11184404136118486,
+     -0.21340201440033932,
+     0.014754809187939533
+    ],
+    "B": "2,000 (as the main run)"
+   },
+   {
+    "object": "EgadEvalG0",
+    "category": "no clear difference",
+    "eq": [
+     -0.10637673584718776,
+     -0.17289408164114634,
+     0.0019285153365343653
+    ],
+    "B": "2,000 (as the main run)"
+   }
+  ],
+  "0.61 | light: rule vs best GR-ConvNet-only fixed, availability 0.75": [
+   {
+    "object": "EgadEvalG0",
+    "category": "no clear difference",
+    "eq": [
+     -0.06430641286605565,
+     -0.1260443629367114,
+     0.0029999078141001727
+    ],
+    "B": "2,000 (as the main run)"
+   }
+  ],
+  "0.61 | light: rule vs best GR-ConvNet-only fixed, availability 0.95": [
+   {
+    "object": "EgadEvalG0",
+    "category": "no clear difference",
+    "eq": [
+     -0.060633751923993784,
+     -0.1252026318881168,
+     0.013531110211822801
+    ],
+    "B": "2,000 (as the main run)"
+   }
+  ],
+  "0.61 | light: SENSITIVITY rule vs best fixed incl. switch to GG-CNN2 (assumes GG-CNN2 after a GR-ConvNet failure performs as after its own failures, unmeasured), availability 0.95": [
+   {
+    "object": "EgadEvalG2",
+    "category": "loss",
+    "eq": [
+     -0.11364766971162599,
+     -0.16693171126610656,
+     -0.01575525805069861
+    ],
+    "B": "2,000 (as the main run)"
+   }
+  ],
+  "0.7 | light: SENSITIVITY rule vs best fixed incl. switch to GG-CNN2 (assumes GG-CNN2 after a GR-ConvNet failure performs as after its own failures, unmeasured), availability 0.95": [
+   {
+    "object": "EgadEvalA1",
+    "category": "no clear difference",
+    "eq": [
+     -0.09443609484819493,
+     -0.13810571942935748,
+     0.0010180451712416075
+    ],
+    "B": "2,000 (as the main run)"
+   },
+   {
+    "object": "EgadEvalA3",
+    "category": "no clear difference",
+    "eq": [
+     -0.09370777945313402,
+     -0.137108104646359,
+     0.0021818960264649054
+    ],
+    "B": "2,000 (as the main run)"
+   },
+   {
+    "object": "EgadEvalA4",
+    "category": "no clear difference",
+    "eq": [
+     -0.09393728965665205,
+     -0.13859766620971808,
+     0.0008452457763331491
+    ],
+    "B": "2,000 (as the main run)"
+   },
+   {
+    "object": "EgadEvalA5",
+    "category": "no clear difference",
+    "eq": [
+     -0.09064804885916533,
+     -0.13626484875506573,
+     0.005341852126890056
+    ],
+    "B": "2,000 (as the main run)"
+   },
+   {
+    "object": "EgadEvalA6",
+    "category": "no clear difference",
+    "eq": [
+     -0.09302285676242128,
+     -0.13712058868881774,
+     0.003161643428429135
+    ],
+    "B": "2,000 (as the main run)"
+   },
+   {
+    "object": "EgadEvalB0",
+    "category": "no clear difference",
+    "eq": [
+     -0.09591868542585069,
+     -0.1426859536701709,
+     0.00017702970039380688
+    ],
+    "B": "2,000 (as the main run)"
+   },
+   {
+    "object": "EgadEvalB1",
+    "category": "no clear difference",
+    "eq": [
+     -0.09469680652833479,
+     -0.13853322911947144,
+     0.0018872307690632078
+    ],
+    "B": "2,000 (as the main run)"
+   },
+   {
+    "object": "EgadEvalB2",
+    "category": "no clear difference",
+    "eq": [
+     -0.09343326785502848,
+     -0.13582729882826433,
+     0.0012169082705045864
+    ],
+    "B": "2,000 (as the main run)"
+   },
+   {
+    "object": "EgadEvalB3",
+    "category": "no clear difference",
+    "eq": [
+     -0.09197994646926289,
+     -0.13445006370396181,
+     0.0028814245136052096
+    ],
+    "B": "2,000 (as the main run)"
+   },
+   {
+    "object": "EgadEvalB4",
+    "category": "no clear difference",
+    "eq": [
+     -0.09379038871592371,
+     -0.1350184264363603,
+     0.0023076488628009143
+    ],
+    "B": "2,000 (as the main run)"
+   },
+   {
+    "object": "EgadEvalB5",
+    "category": "no clear difference",
+    "eq": [
+     -0.09257181926733637,
+     -0.13409539528658773,
+     0.003933859678065129
+    ],
+    "B": "2,000 (as the main run)"
+   },
+   {
+    "object": "EgadEvalB6",
+    "category": "no clear difference",
+    "eq": [
+     -0.09388125131472658,
+     -0.1358689555581168,
+     0.001275040153845257
+    ],
+    "B": "2,000 (as the main run)"
+   },
+   {
+    "object": "EgadEvalC0",
+    "category": "no clear difference",
+    "eq": [
+     -0.0938566242680654,
+     -0.1347027364152933,
+     0.0011357470793567303
+    ],
+    "B": "2,000 (as the main run)"
+   },
+   {
+    "object": "EgadEvalC2",
+    "category": "no clear difference",
+    "eq": [
+     -0.09480784354928151,
+     -0.13691130494436488,
+     0.0002032845922962771
+    ],
+    "B": "2,000 (as the main run)"
+   },
+   {
+    "object": "EgadEvalC3",
+    "category": "no clear difference",
+    "eq": [
+     -0.09433741075738189,
+     -0.13656109848665376,
+     0.0010665497389591137
+    ],
+    "B": "2,000 (as the main run)"
+   },
+   {
+    "object": "EgadEvalC5",
+    "category": "no clear difference",
+    "eq": [
+     -0.09328419398106502,
+     -0.13596228397331306,
+     0.002009592205339844
+    ],
+    "B": "2,000 (as the main run)"
+   },
+   {
+    "object": "EgadEvalC6",
+    "category": "no clear difference",
+    "eq": [
+     -0.09282481585940827,
+     -0.13491462159589215,
+     0.0018255932216668946
+    ],
+    "B": "2,000 (as the main run)"
+   },
+   {
+    "object": "EgadEvalD0",
+    "category": "no clear difference",
+    "eq": [
+     -0.09135126964137197,
+     -0.1337668246842721,
+     0.003652792677904554
+    ],
+    "B": "2,000 (as the main run)"
+   },
+   {
+    "object": "EgadEvalD1",
+    "category": "no clear difference",
+    "eq": [
+     -0.09283854542111014,
+     -0.13499160748213743,
+     0.0028859481357100024
+    ],
+    "B": "2,000 (as the main run)"
+   },
+   {
+    "object": "EgadEvalD2",
+    "category": "no clear difference",
+    "eq": [
+     -0.09296174338601015,
+     -0.13583199449855227,
+     0.0013886902094126159
+    ],
+    "B": "2,000 (as the main run)"
+   },
+   {
+    "object": "EgadEvalD3",
+    "category": "no clear difference",
+    "eq": [
+     -0.09319906824135038,
+     -0.13677811192441924,
+     0.00155692880526897
+    ],
+    "B": "2,000 (as the main run)"
+   },
+   {
+    "object": "EgadEvalD4",
+    "category": "no clear difference",
+    "eq": [
+     -0.09519588740386575,
+     -0.1382103510713658,
+     0.00019821221875809006
+    ],
+    "B": "2,000 (as the main run)"
+   },
+   {
+    "object": "EgadEvalD5",
+    "category": "no clear difference",
+    "eq": [
+     -0.09297287796871945,
+     -0.13636447196731474,
+     0.003449740758044939
+    ],
+    "B": "2,000 (as the main run)"
+   },
+   {
+    "object": "EgadEvalD6",
+    "category": "no clear difference",
+    "eq": [
+     -0.0926863370320058,
+     -0.13593937141403026,
+     0.003064436931668759
+    ],
+    "B": "2,000 (as the main run)"
+   },
+   {
+    "object": "EgadEvalE0",
+    "category": "no clear difference",
+    "eq": [
+     -0.07498907173851532,
+     -0.12161524959568598,
+     0.00869711297617138
+    ],
+    "B": "2,000 (as the main run)"
+   },
+   {
+    "object": "EgadEvalE3",
+    "category": "no clear difference",
+    "eq": [
+     -0.09259372379065844,
+     -0.13610947475418597,
+     0.0038916115410006433
+    ],
+    "B": "2,000 (as the main run)"
+   },
+   {
+    "object": "EgadEvalE4",
+    "category": "no clear difference",
+    "eq": [
+     -0.09361065933726953,
+     -0.1380410144886522,
+     0.003612241410057024
+    ],
+    "B": "2,000 (as the main run)"
+   },
+   {
+    "object": "EgadEvalE5",
+    "category": "no clear difference",
+    "eq": [
+     -0.09468260666085393,
+     -0.1382145942824349,
+     0.0028573313835963655
+    ],
+    "B": "2,000 (as the main run)"
+   },
+   {
+    "object": "EgadEvalE6",
+    "category": "no clear difference",
+    "eq": [
+     -0.09373079164526799,
+     -0.13745939432509213,
+     0.003119832669697407
+    ],
+    "B": "2,000 (as the main run)"
+   },
+   {
+    "object": "EgadEvalF1",
+    "category": "no clear difference",
+    "eq": [
+     -0.09298084450032451,
+     -0.13660032563093796,
+     0.003601502746893735
+    ],
+    "B": "2,000 (as the main run)"
+   },
+   {
+    "object": "EgadEvalF2",
+    "category": "no clear difference",
+    "eq": [
+     -0.09266433428906462,
+     -0.13566244295114285,
+     0.004335777577533095
+    ],
+    "B": "2,000 (as the main run)"
+   },
+   {
+    "object": "EgadEvalF3",
+    "category": "no clear difference",
+    "eq": [
+     -0.09382271814315024,
+     -0.13723148991305037,
+     0.0029312854694641868
+    ],
+    "B": "2,000 (as the main run)"
+   },
+   {
+    "object": "EgadEvalF4",
+    "category": "no clear difference",
+    "eq": [
+     -0.0926165659619489,
+     -0.13606882764743175,
+     0.004314570555876414
+    ],
+    "B": "2,000 (as the main run)"
+   },
+   {
+    "object": "EgadEvalF5",
+    "category": "no clear difference",
+    "eq": [
+     -0.09380144855567762,
+     -0.13897748361194218,
+     0.004824377796126977
+    ],
+    "B": "2,000 (as the main run)"
+   },
+   {
+    "object": "EgadEvalF6",
+    "category": "no clear difference",
+    "eq": [
+     -0.0943821868438468,
+     -0.14027382783901526,
+     0.0037386603190893877
+    ],
+    "B": "2,000 (as the main run)"
+   },
+   {
+    "object": "EgadEvalG0",
+    "category": "no clear difference",
+    "eq": [
+     -0.0853398472938538,
+     -0.13195952703526007,
+     0.012443387721659198
+    ],
+    "B": "2,000 (as the main run)"
+   },
+   {
+    "object": "YcbBanana",
+    "category": "no clear difference",
+    "eq": [
+     -0.09255034811735163,
+     -0.13960078768006584,
+     0.0033423167571160857
+    ],
+    "B": "2,000 (as the main run)"
+   },
+   {
+    "object": "YcbFoamBrick",
+    "category": "no clear difference",
+    "eq": [
+     -0.09271861153788585,
+     -0.13992934967735737,
+     0.0033410895305952945
+    ],
+    "B": "2,000 (as the main run)"
+   },
+   {
+    "object": "YcbGelatinBox",
+    "category": "no clear difference",
+    "eq": [
+     -0.09339695205361942,
+     -0.14034347421000556,
+     0.002157281107385639
+    ],
+    "B": "2,000 (as the main run)"
+   },
+   {
+    "object": "YcbMediumClamp",
+    "category": "no clear difference",
+    "eq": [
+     -0.092868179619783,
+     -0.13971644440477798,
+     0.0026015272974823735
+    ],
+    "B": "2,000 (as the main run)"
+   },
+   {
+    "object": "YcbScissors",
+    "category": "no clear difference",
+    "eq": [
+     -0.09362527719295943,
+     -0.14189891133113938,
+     0.004567836219832307
+    ],
+    "B": "2,000 (as the main run)"
+   },
+   {
+    "object": "YcbStrawberry",
+    "category": "no clear difference",
+    "eq": [
+     -0.093979611559312,
+     -0.1415401811487863,
+     0.0013416752782942816
+    ],
+    "B": "2,000 (as the main run)"
+   }
+  ],
+  "0.7 | light: offload vs pre-wake, retries foreseen": [
+   {
+    "object": "EgadEvalB0",
+    "category": "gain below the bar",
+    "eq": [
+     0.02856156202908222,
+     0.0001749081802750464,
+     0.05350807785290314
+    ],
+    "B": "50,000 (rechecked)"
+   }
+  ],
+  "0.7 | light: offload vs pre-wake, cap-compliant": [
+   {
+    "object": "EgadEvalE0",
+    "category": "gain below the bar",
+    "eq": [
+     0.02194605864412158,
+     4.906537383884699e-05,
+     0.07509097425977042
+    ],
+    "B": "50,000 (rechecked)"
+   }
+  ],
+  "0.7 | light: SENSITIVITY rule vs best fixed incl. switch to GG-CNN2 (assumes GG-CNN2 after a GR-ConvNet failure performs as after its own failures, unmeasured), availability 0.75": [
+   {
+    "object": "EgadEvalE0",
+    "category": "no clear difference",
+    "eq": [
+     -0.07617861132426429,
+     -0.11953402960352591,
+     0.0017624418327597362
+    ],
+    "B": "2,000 (as the main run)"
+   },
+   {
+    "object": "EgadEvalG0",
+    "category": "no clear difference",
+    "eq": [
+     -0.08907362665456098,
+     -0.1344658648545806,
+     0.005233575279236299
+    ],
+    "B": "2,000 (as the main run)"
+   }
+  ],
+  "0.8 | light: offload vs pre-wake, retries foreseen": [
+   {
+    "object": "EgadEvalB0",
+    "category": "holds: 3% or more at equal abandonment",
+    "eq": [
+     0.03085976066237084,
+     0.005818044356288266,
+     0.04874647156923094
+    ],
+    "B": "50,000 (rechecked)"
+   }
+  ],
+  "0.95 | industrial: rule vs best GR-ConvNet-only fixed, availability 0.5": [
+   {
+    "object": "YcbBanana",
+    "category": "gain",
+    "eq": [
+     0.006061484513750104,
+     9.336510428864257e-05,
+     0.01372034363953267
+    ],
+    "B": "2,000 (as the main run)"
+   }
+  ],
+  "0.95 | industrial: rule vs best GR-ConvNet-only fixed, availability 0.75": [
+   {
+    "object": "YcbBanana",
+    "category": "gain",
+    "eq": [
+     0.009039461619242184,
+     0.00020165876736160111,
+     0.020404600973476496
+    ],
+    "B": "2,000 (as the main run)"
+   }
+  ],
+  "0.95 | industrial: rule vs best GR-ConvNet-only fixed, availability 0.95": [
+   {
+    "object": "YcbBanana",
+    "category": "gain",
+    "eq": [
+     0.011399528669650438,
+     0.00023082570608331526,
+     0.02567785177980297
+    ],
+    "B": "2,000 (as the main run)"
+   }
+  ],
+  "0.95 | industrial: SENSITIVITY rule vs best fixed incl. switch to GG-CNN2 (assumes GG-CNN2 after a GR-ConvNet failure performs as after its own failures, unmeasured), availability 0.5": [
+   {
+    "object": "YcbBanana",
+    "category": "gain",
+    "eq": [
+     0.006061484513750104,
+     9.336510428864257e-05,
+     0.01372034363953267
+    ],
+    "B": "2,000 (as the main run)"
+   }
+  ],
+  "0.95 | industrial: SENSITIVITY rule vs best fixed incl. switch to GG-CNN2 (assumes GG-CNN2 after a GR-ConvNet failure performs as after its own failures, unmeasured), availability 0.75": [
+   {
+    "object": "YcbBanana",
+    "category": "gain",
+    "eq": [
+     0.009039461619242184,
+     0.00020165876736160111,
+     0.020404600973476496
+    ],
+    "B": "2,000 (as the main run)"
+   }
+  ],
+  "0.95 | industrial: SENSITIVITY rule vs best fixed incl. switch to GG-CNN2 (assumes GG-CNN2 after a GR-ConvNet failure performs as after its own failures, unmeasured), availability 0.95": [
+   {
+    "object": "YcbBanana",
+    "category": "gain",
+    "eq": [
+     0.011399528669650438,
+     0.00023082570608331526,
+     0.02567785177980297
+    ],
+    "B": "2,000 (as the main run)"
+   }
+  ],
+  "0.9 | industrial: rule vs best GR-ConvNet-only fixed, availability 0.5": [
+   {
+    "object": "EgadEvalA5",
+    "category": "gain",
+    "eq": [
+     0.01056278534324906,
+     0.0019595825698647375,
+     0.021056149707213687
+    ],
+    "B": "2,000 (as the main run)"
+   },
+   {
+    "object": "EgadEvalB3",
+    "category": "gain",
+    "eq": [
+     0.009623940716245283,
+     0.00047082556149288807,
+     0.01984125513295323
+    ],
+    "B": "2,000 (as the main run)"
+   },
+   {
+    "object": "EgadEvalC4",
+    "category": "gain",
+    "eq": [
+     0.009070587453541279,
+     3.6413280167679774e-06,
+     0.019116673863242433
+    ],
+    "B": "2,000 (as the main run)"
+   },
+   {
+    "object": "EgadEvalD0",
+    "category": "gain",
+    "eq": [
+     0.009480419967196507,
+     0.0004956775356450727,
+     0.019673129414014955
+    ],
+    "B": "2,000 (as the main run)"
+   },
+   {
+    "object": "EgadEvalD3",
+    "category": "gain",
+    "eq": [
+     0.009090113443496195,
+     0.00013605153960143392,
+     0.019208727897688165
+    ],
+    "B": "2,000 (as the main run)"
+   },
+   {
+    "object": "EgadEvalD6",
+    "category": "gain",
+    "eq": [
+     0.009386648438742151,
+     0.0005907671258739368,
+     0.019857031624464012
+    ],
+    "B": "2,000 (as the main run)"
+   },
+   {
+    "object": "EgadEvalE0",
+    "category": "gain",
+    "eq": [
+     0.008772168141900405,
+     0.0001638577507316053,
+     0.018896151394885805
+    ],
+    "B": "2,000 (as the main run)"
+   },
+   {
+    "object": "EgadEvalE3",
+    "category": "gain",
+    "eq": [
+     0.00928406002705695,
+     0.0005277626084044141,
+     0.01934714379523915
+    ],
+    "B": "2,000 (as the main run)"
+   },
+   {
+    "object": "EgadEvalE6",
+    "category": "gain",
+    "eq": [
+     0.008853824699117885,
+     4.563342875678057e-05,
+     0.019187841874565896
+    ],
+    "B": "2,000 (as the main run)"
+   },
+   {
+    "object": "EgadEvalF1",
+    "category": "gain",
+    "eq": [
+     0.009093571433872905,
+     0.00039283580284414936,
+     0.01921140438366243
+    ],
+    "B": "2,000 (as the main run)"
+   },
+   {
+    "object": "EgadEvalF4",
+    "category": "gain",
+    "eq": [
+     0.00933874349621755,
+     0.000507845994431877,
+     0.01901287194627277
+    ],
+    "B": "2,000 (as the main run)"
+   },
+   {
+    "object": "EgadEvalG0",
+    "category": "gain",
+    "eq": [
+     0.00892953435020516,
+     0.00017810357672377045,
+     0.018879034017676224
+    ],
+    "B": "2,000 (as the main run)"
+   },
+   {
+    "object": "EgadEvalG2",
+    "category": "gain",
+    "eq": [
+     0.00878463187871481,
+     0.00015019188627560798,
+     0.018689553392530697
+    ],
+    "B": "2,000 (as the main run)"
+   },
+   {
+    "object": "YcbBanana",
+    "category": "gain",
+    "eq": [
+     0.009702237315477591,
+     0.0008922853531716402,
+     0.019583350414765468
+    ],
+    "B": "2,000 (as the main run)"
+   }
+  ],
+  "0.9 | industrial: rule vs best GR-ConvNet-only fixed, availability 0.75": [
+   {
+    "object": "EgadEvalA5",
+    "category": "gain",
+    "eq": [
+     0.015770314519459427,
+     0.0029869697132486883,
+     0.03107040245766642
+    ],
+    "B": "2,000 (as the main run)"
+   },
+   {
+    "object": "EgadEvalB3",
+    "category": "gain",
+    "eq": [
+     0.014283227503152585,
+     0.000680386670445249,
+     0.02951120005957433
+    ],
+    "B": "2,000 (as the main run)"
+   },
+   {
+    "object": "EgadEvalC4",
+    "category": "gain",
+    "eq": [
+     0.013537989655055593,
+     5.137479815548202e-05,
+     0.02851916591071451
+    ],
+    "B": "2,000 (as the main run)"
+   },
+   {
+    "object": "EgadEvalD0",
+    "category": "gain",
+    "eq": [
+     0.014226895801837225,
+     0.0010166521519113518,
+     0.02921283798427777
+    ],
+    "B": "2,000 (as the main run)"
+   },
+   {
+    "object": "EgadEvalD3",
+    "category": "gain",
+    "eq": [
+     0.013593941315687808,
+     0.00038054430815040463,
+     0.028614826797275592
+    ],
+    "B": "2,000 (as the main run)"
+   },
+   {
+    "object": "EgadEvalD6",
+    "category": "gain",
+    "eq": [
+     0.014002767505352676,
+     0.0009013469198805191,
+     0.029385386355142245
+    ],
+    "B": "2,000 (as the main run)"
+   },
+   {
+    "object": "EgadEvalE0",
+    "category": "gain",
+    "eq": [
+     0.013092393287383208,
+     0.0002551154197145356,
+     0.028058051988814833
+    ],
+    "B": "2,000 (as the main run)"
+   },
+   {
+    "object": "EgadEvalE3",
+    "category": "gain",
+    "eq": [
+     0.013839122031967577,
+     0.0008622815557893961,
+     0.028798735174958952
+    ],
+    "B": "2,000 (as the main run)"
+   },
+   {
+    "object": "EgadEvalE6",
+    "category": "gain",
+    "eq": [
+     0.013213472638307744,
+     3.789896522411746e-05,
+     0.02843609434283399
+    ],
+    "B": "2,000 (as the main run)"
+   },
+   {
+    "object": "EgadEvalF1",
+    "category": "gain",
+    "eq": [
+     0.01357473196407799,
+     0.00051292637031633,
+     0.028530270727398836
+    ],
+    "B": "2,000 (as the main run)"
+   },
+   {
+    "object": "EgadEvalF4",
+    "category": "gain",
+    "eq": [
+     0.01394180426409064,
+     0.0009102442353447204,
+     0.02834731157338156
+    ],
+    "B": "2,000 (as the main run)"
+   },
+   {
+    "object": "EgadEvalF5",
+    "category": "gain",
+    "eq": [
+     0.01308972829730859,
+     1.2272807216365323e-05,
+     0.027636025774617882
+    ],
+    "B": "2,000 (as the main run)"
+   },
+   {
+    "object": "EgadEvalF6",
+    "category": "gain",
+    "eq": [
+     0.013185368481039905,
+     0.00017709322947181977,
+     0.027747864433078827
+    ],
+    "B": "2,000 (as the main run)"
+   },
+   {
+    "object": "EgadEvalG0",
+    "category": "gain",
+    "eq": [
+     0.013306361625521124,
+     0.0003614294966478362,
+     0.027919264543321696
+    ],
+    "B": "2,000 (as the main run)"
+   },
+   {
+    "object": "EgadEvalG2",
+    "category": "gain",
+    "eq": [
+     0.013113956603098442,
+     0.00020610586398260306,
+     0.027830404626951213
+    ],
+    "B": "2,000 (as the main run)"
+   },
+   {
+    "object": "YcbBanana",
+    "category": "gain",
+    "eq": [
+     0.014497946986954169,
+     0.0013807013950175695,
+     0.029024128927225924
+    ],
+    "B": "2,000 (as the main run)"
+   }
+  ],
+  "0.9 | industrial: rule vs best GR-ConvNet-only fixed, availability 0.95": [
+   {
+    "object": "EgadEvalA5",
+    "category": "gain",
+    "eq": [
+     0.019913085325411695,
+     0.003947928514644689,
+     0.03905706301860633
+    ],
+    "B": "2,000 (as the main run)"
+   },
+   {
+    "object": "EgadEvalB3",
+    "category": "gain",
+    "eq": [
+     0.017971406631746678,
+     0.0008434656743040949,
+     0.03724731483750174
+    ],
+    "B": "2,000 (as the main run)"
+   },
+   {
+    "object": "EgadEvalC4",
+    "category": "gain",
+    "eq": [
+     0.017090334269191265,
+     8.266502421185325e-05,
+     0.03597828706468256
+    ],
+    "B": "2,000 (as the main run)"
+   },
+   {
+    "object": "EgadEvalD0",
+    "category": "gain",
+    "eq": [
+     0.01801475919476747,
+     0.0014484247571263935,
+     0.03667363534460905
+    ],
+    "B": "2,000 (as the main run)"
+   },
+   {
+    "object": "EgadEvalD3",
+    "category": "gain",
+    "eq": [
+     0.01718166224783424,
+     0.0005592749907014639,
+     0.03613030659367133
+    ],
+    "B": "2,000 (as the main run)"
+   },
+   {
+    "object": "EgadEvalD6",
+    "category": "gain",
+    "eq": [
+     0.017671526393300052,
+     0.0011031449388317573,
+     0.036759348385075434
+    ],
+    "B": "2,000 (as the main run)"
+   },
+   {
+    "object": "EgadEvalE0",
+    "category": "gain",
+    "eq": [
+     0.01652718995269087,
+     0.00032077338253524437,
+     0.03544220479493814
+    ],
+    "B": "2,000 (as the main run)"
+   },
+   {
+    "object": "EgadEvalE3",
+    "category": "gain",
+    "eq": [
+     0.017461889583791024,
+     0.0012074858265064606,
+     0.03607092907970559
+    ],
+    "B": "2,000 (as the main run)"
+   },
+   {
+    "object": "EgadEvalE6",
+    "category": "gain",
+    "eq": [
+     0.01667975152805279,
+     4.6993607126588657e-05,
+     0.03576737945311809
+    ],
+    "B": "2,000 (as the main run)"
+   },
+   {
+    "object": "EgadEvalF1",
+    "category": "gain",
+    "eq": [
+     0.017138866178728618,
+     0.0006785533349708718,
+     0.035832336204240145
+    ],
+    "B": "2,000 (as the main run)"
+   },
+   {
+    "object": "EgadEvalF2",
+    "category": "gain",
+    "eq": [
+     0.01663996200681872,
+     2.3335210449962503e-05,
+     0.03588517336353633
+    ],
+    "B": "2,000 (as the main run)"
+   },
+   {
+    "object": "EgadEvalF4",
+    "category": "gain",
+    "eq": [
+     0.01760241780971694,
+     0.00137583607552072,
+     0.03583840087578676
+    ],
+    "B": "2,000 (as the main run)"
+   },
+   {
+    "object": "EgadEvalF5",
+    "category": "gain",
+    "eq": [
+     0.016542007129564995,
+     0.00017345281723133997,
+     0.03490292972403965
+    ],
+    "B": "2,000 (as the main run)"
+   },
+   {
+    "object": "EgadEvalF6",
+    "category": "gain",
+    "eq": [
+     0.016626630108099283,
+     0.0002586076284710859,
+     0.03501280876297083
+    ],
+    "B": "2,000 (as the main run)"
+   },
+   {
+    "object": "EgadEvalG0",
+    "category": "gain",
+    "eq": [
+     0.016780310102794793,
+     0.00018702171304942896,
+     0.035210834930976875
+    ],
+    "B": "2,000 (as the main run)"
+   },
+   {
+    "object": "EgadEvalG2",
+    "category": "gain",
+    "eq": [
+     0.016556449461081257,
+     0.00016629476370527704,
+     0.03500992295706232
+    ],
+    "B": "2,000 (as the main run)"
+   },
+   {
+    "object": "YcbBanana",
+    "category": "gain",
+    "eq": [
+     0.01831185689187942,
+     0.0018849206548106291,
+     0.03676840320261304
+    ],
+    "B": "2,000 (as the main run)"
+   },
+   {
+    "object": "YcbScissors",
+    "category": "gain",
+    "eq": [
+     0.016718590453440596,
+     8.47960805329285e-05,
+     0.03544496721316233
+    ],
+    "B": "2,000 (as the main run)"
+   }
+  ],
+  "0.9 | industrial: SENSITIVITY rule vs best fixed incl. switch to GG-CNN2 (assumes GG-CNN2 after a GR-ConvNet failure performs as after its own failures, unmeasured), availability 0.5": [
+   {
+    "object": "EgadEvalA5",
+    "category": "gain",
+    "eq": [
+     0.01056278534324906,
+     0.0019595825698647375,
+     0.021056149707213687
+    ],
+    "B": "2,000 (as the main run)"
+   },
+   {
+    "object": "EgadEvalB3",
+    "category": "gain",
+    "eq": [
+     0.009623940716245283,
+     0.00047082556149288807,
+     0.01984125513295323
+    ],
+    "B": "2,000 (as the main run)"
+   },
+   {
+    "object": "EgadEvalC4",
+    "category": "gain",
+    "eq": [
+     0.009070587453541279,
+     3.6413280167679774e-06,
+     0.019116673863242433
+    ],
+    "B": "2,000 (as the main run)"
+   },
+   {
+    "object": "EgadEvalD0",
+    "category": "gain",
+    "eq": [
+     0.009480419967196507,
+     0.0004956775356450727,
+     0.019673129414014955
+    ],
+    "B": "2,000 (as the main run)"
+   },
+   {
+    "object": "EgadEvalD3",
+    "category": "gain",
+    "eq": [
+     0.009090113443496195,
+     0.00013605153960143392,
+     0.019208727897688165
+    ],
+    "B": "2,000 (as the main run)"
+   },
+   {
+    "object": "EgadEvalD6",
+    "category": "gain",
+    "eq": [
+     0.009386648438742151,
+     0.0005907671258739368,
+     0.019857031624464012
+    ],
+    "B": "2,000 (as the main run)"
+   },
+   {
+    "object": "EgadEvalE0",
+    "category": "gain",
+    "eq": [
+     0.008772168141900405,
+     0.0001638577507316053,
+     0.018896151394885805
+    ],
+    "B": "2,000 (as the main run)"
+   },
+   {
+    "object": "EgadEvalE3",
+    "category": "gain",
+    "eq": [
+     0.00928406002705695,
+     0.0005277626084044141,
+     0.01934714379523915
+    ],
+    "B": "2,000 (as the main run)"
+   },
+   {
+    "object": "EgadEvalE6",
+    "category": "gain",
+    "eq": [
+     0.008853824699117885,
+     4.563342875678057e-05,
+     0.019187841874565896
+    ],
+    "B": "2,000 (as the main run)"
+   },
+   {
+    "object": "EgadEvalF1",
+    "category": "gain",
+    "eq": [
+     0.009093571433872905,
+     0.00039283580284414936,
+     0.01921140438366243
+    ],
+    "B": "2,000 (as the main run)"
+   },
+   {
+    "object": "EgadEvalF4",
+    "category": "gain",
+    "eq": [
+     0.00933874349621755,
+     0.000507845994431877,
+     0.01901287194627277
+    ],
+    "B": "2,000 (as the main run)"
+   },
+   {
+    "object": "EgadEvalG0",
+    "category": "gain",
+    "eq": [
+     0.00892953435020516,
+     0.00017810357672377045,
+     0.018879034017676224
+    ],
+    "B": "2,000 (as the main run)"
+   },
+   {
+    "object": "EgadEvalG2",
+    "category": "gain",
+    "eq": [
+     0.00878463187871481,
+     0.00015019188627560798,
+     0.018689553392530697
+    ],
+    "B": "2,000 (as the main run)"
+   },
+   {
+    "object": "YcbBanana",
+    "category": "gain",
+    "eq": [
+     0.009702237315477591,
+     0.0008922853531716402,
+     0.019583350414765468
+    ],
+    "B": "2,000 (as the main run)"
+   }
+  ],
+  "0.9 | industrial: SENSITIVITY rule vs best fixed incl. switch to GG-CNN2 (assumes GG-CNN2 after a GR-ConvNet failure performs as after its own failures, unmeasured), availability 0.75": [
+   {
+    "object": "EgadEvalA5",
+    "category": "gain",
+    "eq": [
+     0.015770314519459427,
+     0.0029869697132486883,
+     0.03107040245766642
+    ],
+    "B": "2,000 (as the main run)"
+   },
+   {
+    "object": "EgadEvalB3",
+    "category": "gain",
+    "eq": [
+     0.014283227503152585,
+     0.000680386670445249,
+     0.02951120005957433
+    ],
+    "B": "2,000 (as the main run)"
+   },
+   {
+    "object": "EgadEvalC4",
+    "category": "gain",
+    "eq": [
+     0.013537989655055593,
+     5.137479815548202e-05,
+     0.02851916591071451
+    ],
+    "B": "2,000 (as the main run)"
+   },
+   {
+    "object": "EgadEvalD0",
+    "category": "gain",
+    "eq": [
+     0.014226895801837225,
+     0.0010166521519113518,
+     0.02921283798427777
+    ],
+    "B": "2,000 (as the main run)"
+   },
+   {
+    "object": "EgadEvalD3",
+    "category": "gain",
+    "eq": [
+     0.013593941315687808,
+     0.00038054430815040463,
+     0.028614826797275592
+    ],
+    "B": "2,000 (as the main run)"
+   },
+   {
+    "object": "EgadEvalD6",
+    "category": "gain",
+    "eq": [
+     0.014002767505352676,
+     0.0009013469198805191,
+     0.029385386355142245
+    ],
+    "B": "2,000 (as the main run)"
+   },
+   {
+    "object": "EgadEvalE0",
+    "category": "gain",
+    "eq": [
+     0.013092393287383208,
+     0.0002551154197145356,
+     0.028058051988814833
+    ],
+    "B": "2,000 (as the main run)"
+   },
+   {
+    "object": "EgadEvalE3",
+    "category": "gain",
+    "eq": [
+     0.013839122031967577,
+     0.0008622815557893961,
+     0.028798735174958952
+    ],
+    "B": "2,000 (as the main run)"
+   },
+   {
+    "object": "EgadEvalE6",
+    "category": "gain",
+    "eq": [
+     0.013213472638307744,
+     3.789896522411746e-05,
+     0.02843609434283399
+    ],
+    "B": "2,000 (as the main run)"
+   },
+   {
+    "object": "EgadEvalF1",
+    "category": "gain",
+    "eq": [
+     0.01357473196407799,
+     0.00051292637031633,
+     0.028530270727398836
+    ],
+    "B": "2,000 (as the main run)"
+   },
+   {
+    "object": "EgadEvalF4",
+    "category": "gain",
+    "eq": [
+     0.01394180426409064,
+     0.0009102442353447204,
+     0.02834731157338156
+    ],
+    "B": "2,000 (as the main run)"
+   },
+   {
+    "object": "EgadEvalF5",
+    "category": "gain",
+    "eq": [
+     0.01308972829730859,
+     1.2272807216365323e-05,
+     0.027636025774617882
+    ],
+    "B": "2,000 (as the main run)"
+   },
+   {
+    "object": "EgadEvalF6",
+    "category": "gain",
+    "eq": [
+     0.013185368481039905,
+     0.00017709322947181977,
+     0.027747864433078827
+    ],
+    "B": "2,000 (as the main run)"
+   },
+   {
+    "object": "EgadEvalG0",
+    "category": "gain",
+    "eq": [
+     0.013306361625521124,
+     0.0003614294966478362,
+     0.027919264543321696
+    ],
+    "B": "2,000 (as the main run)"
+   },
+   {
+    "object": "EgadEvalG2",
+    "category": "gain",
+    "eq": [
+     0.013113956603098442,
+     0.00020610586398260306,
+     0.027830404626951213
+    ],
+    "B": "2,000 (as the main run)"
+   },
+   {
+    "object": "YcbBanana",
+    "category": "gain",
+    "eq": [
+     0.014497946986954169,
+     0.0013807013950175695,
+     0.029024128927225924
+    ],
+    "B": "2,000 (as the main run)"
+   }
+  ],
+  "0.9 | industrial: SENSITIVITY rule vs best fixed incl. switch to GG-CNN2 (assumes GG-CNN2 after a GR-ConvNet failure performs as after its own failures, unmeasured), availability 0.95": [
+   {
+    "object": "EgadEvalA5",
+    "category": "gain",
+    "eq": [
+     0.019913085325411695,
+     0.003947928514644689,
+     0.03905706301860633
+    ],
+    "B": "2,000 (as the main run)"
+   },
+   {
+    "object": "EgadEvalB3",
+    "category": "gain",
+    "eq": [
+     0.017971406631746678,
+     0.0008434656743040949,
+     0.03724731483750174
+    ],
+    "B": "2,000 (as the main run)"
+   },
+   {
+    "object": "EgadEvalC4",
+    "category": "gain",
+    "eq": [
+     0.017090334269191265,
+     8.266502421185325e-05,
+     0.03597828706468256
+    ],
+    "B": "2,000 (as the main run)"
+   },
+   {
+    "object": "EgadEvalD0",
+    "category": "gain",
+    "eq": [
+     0.01801475919476747,
+     0.0014484247571263935,
+     0.03667363534460905
+    ],
+    "B": "2,000 (as the main run)"
+   },
+   {
+    "object": "EgadEvalD3",
+    "category": "gain",
+    "eq": [
+     0.01718166224783424,
+     0.0005592749907014639,
+     0.03613030659367133
+    ],
+    "B": "2,000 (as the main run)"
+   },
+   {
+    "object": "EgadEvalD6",
+    "category": "gain",
+    "eq": [
+     0.017671526393300052,
+     0.0011031449388317573,
+     0.036759348385075434
+    ],
+    "B": "2,000 (as the main run)"
+   },
+   {
+    "object": "EgadEvalE0",
+    "category": "gain",
+    "eq": [
+     0.01652718995269087,
+     0.00032077338253524437,
+     0.03544220479493814
+    ],
+    "B": "2,000 (as the main run)"
+   },
+   {
+    "object": "EgadEvalE3",
+    "category": "gain",
+    "eq": [
+     0.017461889583791024,
+     0.0012074858265064606,
+     0.03607092907970559
+    ],
+    "B": "2,000 (as the main run)"
+   },
+   {
+    "object": "EgadEvalE6",
+    "category": "gain",
+    "eq": [
+     0.01667975152805279,
+     4.6993607126588657e-05,
+     0.03576737945311809
+    ],
+    "B": "2,000 (as the main run)"
+   },
+   {
+    "object": "EgadEvalF1",
+    "category": "gain",
+    "eq": [
+     0.017138866178728618,
+     0.0006785533349708718,
+     0.035832336204240145
+    ],
+    "B": "2,000 (as the main run)"
+   },
+   {
+    "object": "EgadEvalF2",
+    "category": "gain",
+    "eq": [
+     0.01663996200681872,
+     2.3335210449962503e-05,
+     0.03588517336353633
+    ],
+    "B": "2,000 (as the main run)"
+   },
+   {
+    "object": "EgadEvalF4",
+    "category": "gain",
+    "eq": [
+     0.01760241780971694,
+     0.00137583607552072,
+     0.03583840087578676
+    ],
+    "B": "2,000 (as the main run)"
+   },
+   {
+    "object": "EgadEvalF5",
+    "category": "gain",
+    "eq": [
+     0.016542007129564995,
+     0.00017345281723133997,
+     0.03490292972403965
+    ],
+    "B": "2,000 (as the main run)"
+   },
+   {
+    "object": "EgadEvalF6",
+    "category": "gain",
+    "eq": [
+     0.016626630108099283,
+     0.0002586076284710859,
+     0.03501280876297083
+    ],
+    "B": "2,000 (as the main run)"
+   },
+   {
+    "object": "EgadEvalG0",
+    "category": "gain",
+    "eq": [
+     0.016780310102794793,
+     0.00018702171304942896,
+     0.035210834930976875
+    ],
+    "B": "2,000 (as the main run)"
+   },
+   {
+    "object": "EgadEvalG2",
+    "category": "gain",
+    "eq": [
+     0.016556449461081257,
+     0.00016629476370527704,
+     0.03500992295706232
+    ],
+    "B": "2,000 (as the main run)"
+   },
+   {
+    "object": "YcbBanana",
+    "category": "gain",
+    "eq": [
+     0.01831185689187942,
+     0.0018849206548106291,
+     0.03676840320261304
+    ],
+    "B": "2,000 (as the main run)"
+   },
+   {
+    "object": "YcbScissors",
+    "category": "gain",
+    "eq": [
+     0.016718590453440596,
+     8.47960805329285e-05,
+     0.03544496721316233
+    ],
+    "B": "2,000 (as the main run)"
+   }
+  ]
+ },
+ "q1_loo_recheck_pending": [],
+ "q1_loo_files": 240
 }

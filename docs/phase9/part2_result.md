@@ -7,8 +7,8 @@
   for phase 9. If Phase 1 Table 3.3 shows that the station travel duplicates the delivery drive, phase 9 is rerun.
 - **Plan and every dated change:** `docs/phase9/part1_plan.md`.
   - §§8–10 were recorded before any Part 2 output.
-  - §§11–13 (abandonment flags, the GR-ConvNet-only comparison, the mixed-retry bracket) were requested after the
-    Q1 output was seen, so they are **post hoc**.
+  - §§11–15 were requested after the Q1 output was seen, so they are **post hoc**: abandonment flags, the
+    GR-ConvNet-only comparison, the mixed-retry bracket, the same-pre-wake rule comparison, and the rule forms.
 - **Labels:** [M] measured in the frozen trials, [C] calculated, [A] assumed, [S] sourced.
 - **Intervals:** 95%, objects resampled, then placements.
 - **Main case:** time model B(1).
@@ -79,7 +79,7 @@ method after a failure.
 | Offloading vs pre-wake (cap-compliant), light | +4.1% (+1.0, +5.9) holds | +5.3% holds | +5.3% (+1.2, +7.2) holds | +4.0% (+0.4, +7.4) holds | **+2.2% (−0.0, +7.7), no clear difference** |
 | Offloading vs pre-wake (retries foreseen), light | +1.7%, below the bar | +2.7%, below the bar | +2.8% (+0.3, +4.6), below the bar | **+2.0% (−0.1, +4.9), no clear difference** | **+1.0% (−0.4, +5.4), no clear difference** |
 | Pre-wake (cap-compliant) vs always awake, light | +7.6% holds | +7.6% holds | +7.3% holds | +7.1% holds | +6.9% (+6.4, +7.4) holds |
-| **Rule vs the never-switching on-robot plan** (best GR-ConvNet-only fixed: robot e-e-e or e-e with pre-wake; main, §12), light, availability 0.75 | −8.9% loses | −8.3% loses | −8.4% (−10.2, −6.0) loses | −7.9% loses | −7.9% (−10.0, −4.4) loses |
+| *Reference:* rule as registered (GPU awake) vs the never-switching on-robot plan with the frozen pre-wake (best GR-ConvNet-only fixed: robot e-e-e or e-e), light, availability 0.75 | −8.9% loses | −8.3% loses | −8.4% (−10.2, −6.0) loses | −7.9% loses | −7.9% (−10.0, −4.4) loses |
 | Offloading vs on-robot, industrial | −0.4%, no clear difference | +0.3% | +0.2% | −0.5% | −0.8% (−1.5, +2.2), no clear difference |
 | Rule vs best GR-ConvNet-only fixed, industrial, 0.75 | +0.7%, no clear difference | +1.3% | +1.0% | +1.2% | +0.9% (−1.5, +4.6), no clear difference |
 | *Sensitivity:* rule vs best fixed incl. a switch to GG-CNN2, light, 0.75 [†] | −8.9% loses | −8.3% loses | −8.0% (−10.1, −2.6) loses | −9.6% (−13.7, −0.6) loses | −11.2% (−17.0, +0.1), no clear difference |
@@ -90,11 +90,12 @@ method after a failure.
 - **Offloading beats an always-awake GPU** by at least 3% at equal abandonment. Its size falls on hard mixes, to
   +6.0% (+1.2, +15.2) at 0.61 under B(1) and +5.5% under A.
 - **Pre-wake beats an always-awake GPU** by +6.6% to +8.7%.
-- **The rule loses to the never-switching on-robot plan on the light robot** by about 8% at every availability.
-  - That plan is the best GR-ConvNet-only fixed policy, robot e-e-e or e-e with pre-wake. It never switches method,
-    so it needs no mixed-retry assumption.
-  - **This loss does not grow on harder mixes.**
-  - **This is the comparison the robustness claim rests on.** The rule's own edge/robot switches are bracketed below.
+- **The rule as registered loses about 8% to the never-switching on-robot plan on the light robot,** and the loss does
+  not grow on harder mixes.
+  - The rule as registered keeps the GPU awake. The plan is e-e-e or e-e on the frozen pre-wake, which foresees
+    retries, its best case.
+  - **This is a GPU-mode effect, not a switching effect.** With the same cap-compliant pre-wake on both sides (the
+    main comparison below) there is no clear difference.
 - **The industrial nulls hold:** offloading against on-robot inference, and the rule against the best GR-ConvNet-only
   policy. θ_rule stays undefined, so the rule never switches tables.
 
@@ -111,6 +112,107 @@ method after a failure.
      on the unmeasured GG-CNN2 switch.
    - **At equal abandonment:** its interval reaches 0 at 0.61 under B(1). Under A it already does so at 0.80.
 5. **No reading changes sign** except the industrial nulls' point estimates, whose intervals still include 0.
+
+### The rule against e-e-e with the same pre-wake (MAIN rule comparison; owner, §14)
+**Both sides use the final time model's cap-compliant pre-wake.** That is a speculative wake for retries, with the GPU
+sleeping only if the gap is long enough.
+- **The rule's on-robot branch:** a link drop cannot be foreseen. So the GPU is woken before every attempt, offloaded
+  ones included, and no on-robot perception waits.
+- **e-e-e** never switches, so it needs no mixed-retry assumption. The rule's own edge/robot switches are bracketed
+  (a)–(c).
+- **Checks:**
+  - the pre-wake paths equal the frozen evaluator (within 1e-15);
+  - the cap-compliant rule's Monte Carlo agrees within 0.5% at availability 0.5 and 0.95.
+- **Latency:** no attempt on either side exceeds 1 s.
+- **Results:** `results/p9-part2/q1_prewake.json` and `results/q11-time-check/rule_prewake.json`.
+
+**Light robot, rule vs e-e-e, gain at availability 0.5 / 0.75 / 0.95:**
+
+| Mix, model | (a) as modelled | (b) first-attempt rate | (c) lower retry rate | e-e-e at its best case (frozen, retries foreseen; UPPER BOUND for e-e-e), (a) | Rule as registered (GPU awake) vs cap-compliant e-e-e, (a) |
+|---|---|---|---|---|---|
+| Base, B(1) | +0.9 (−0.4, +2.1) / +1.3 (−0.6, +3.1) / +1.7 (−0.8, +3.9) | **+2.2 (+0.5, +4.3) / +2.2 (+0.2, +4.2)** / +1.9 (−0.6, +4.1) | +0.8 / +1.3 / +1.7, all include 0 | **−1.6 (−2.8, −0.4)** / −1.1 (−3.0, +0.6) / −0.8 (−3.2, +1.4) | −6.1 / −5.7 / −5.4, all below 0 |
+| Base, A | +1.3 / +2.0 / +2.6, all include 0 | **+4.0 (+1.0, +7.7) / +3.9 (+0.6, +7.6)** / +3.0 (−0.9, +6.6) | +1.1 / +1.8 / +2.5, all include 0 | −1.0 / −0.3 / +0.2, all include 0 | −5.9 / −5.3 / −4.8, all below 0 |
+| 0.61, B(1) | +0.5 (−2.2, +3.0) / +0.7 (−3.3, +4.5) / +1.0 (−4.2, +5.7) | **+6.2 (+0.1, +15.1)** / +4.3 (−1.1, +11.0) / +1.8 (−3.5, +6.9) | +0.0 / +0.5 / +0.9, all include 0 | −1.7 / −1.5 / −1.3, all include 0 | −6.1 / −5.8 / −5.6, all below 0 |
+| 0.61, A | +0.6 / +0.9 / +1.2, all include 0 | **+11.0 (+0.7, +25.0)** / +8.3 (−1.0, +19.7) / +2.9 (−4.9, +10.6) | −0.3 / +0.3 / +1.0, all include 0 | −1.3 / −1.0 / −0.7, all include 0 | −6.8 / −6.5 / −6.2 (−13.4, +0.4) |
+
+**Reading:**
+- **With the same cap-compliant pre-wake, the rule and the never-switching on-robot plan cannot be told apart** under
+  (a) and (c), at the base mix and at 0.61, under every model.
+- **Where the rule gains:** only under (b), the optimistic end for its own switches.
+  - At the base, by about +2%, with intervals above 0 at availability 0.5 and 0.75.
+  - Under A, +4.0% (+1.0, +7.7) at availability 0.5 and +3.9% (+0.6, +7.6) at 0.75. These are the only cells at or
+    above 3% with an interval above 0.
+  - At 0.61 at availability 0.5, +6.2% (B(1)) and +11.0% (A), each with a wide interval.
+- **Against e-e-e's upper bound** (retries foreseen), the rule's difference is −1.7% to +0.2%. Only the base mix at
+  availability 0.5 under B(1) shows a loss: −1.6% (−2.8, −0.4).
+- **The earlier ~8% loss** comes from comparing a GPU-awake rule with a best-case pre-wake plan. Against the
+  cap-compliant e-e-e the GPU-awake rule still loses 5–7%.
+- **Both sides at their best case** (the rule also foreseeing link drops) gives +2.3% (+1.0, +3.5) to +4.5% (+2.0,
+  +6.8) at the base under B(1). That is a reference, not a method.
+- **Industrial robot** (no gating; both sides with the GPU awake): +0.9% to +1.8% under (a) and (c), every interval
+  including 0. Under (b) the rule gains +2.3% (+0.6, +4.3) at availability 0.5 under B(1).
+- **Leave-one-object-out** (B(1), (a), B = 2,000, base and 0.61): removing any single object changes no reading,
+  either for this comparison, for e-e-e's upper bound, or on the industrial robot.
+
+### Rule forms (owner, §15; post hoc; NEITHER IS THE PRE-REGISTERED RULE, which keeps the GPU awake)
+**The two forms:**
+- **(i) Wake before every attempt:** the GPU is woken before every attempt, as above.
+- **(ii) Wake at the drop:** the GPU sleeps while offloading and starts the wake when the link drops. So the first
+  on-robot attempt after an unforeseen drop may wait. On-robot retries use the cap-compliant pre-wake.
+- **Fixed plans:** each competes in its best cap-compliant form: GPU awake, cap-compliant pre-wake, on demand, (i) or
+  (ii). The frozen pre-wake that foresees retries is not a candidate.
+- **The latency cap:** a form counts only where at most 5% of its attempts exceed 1 s.
+- **Checks:** (ii) equals q11e's `sleep_impl` (within 1e-15).
+- **Results:** `results/p9-part2/q1_forms.json` and `results/q11-time-check/rule_forms.json`.
+
+| Light robot, B(1) | Availability 0.5 | 0.75 | 0.95 |
+|---|---|---|---|
+| Attempts over 1 s, (i) / (ii), base | 0.0% / **10.5%** | 0.0% / **7.7%** | 0.0% / 1.9% |
+| Rule's best compliant form | (i) | (i) | (ii) |
+| Best fixed plan (cap-compliant) | robot e-L-L, cap-compliant pre-wake [†] | the same | the same |
+| Rule vs best fixed [†], base | −1.5% (−3.5, +0.3) | −1.1% (−3.5, +1.2) | **+4.2% (+1.3, +6.8)**; at equal abandonment +4.2% (−0.4, +10.3) |
+| Rule vs cap-compliant e-e-e, base | +0.9% (−0.4, +2.1) | +1.3% (−0.6, +3.1) | **+6.7% (+4.1, +9.0)** |
+| Rule vs best fixed [†], 0.61 | −5.2% (−11.9, +0.9) | −4.9% (−11.9, +1.7) | +0.2% (−7.2, +7.5) |
+| Rule vs cap-compliant e-e-e, 0.61 | +0.5% (−2.2, +3.0) | +0.7% (−3.3, +4.5) | **+6.3% (+0.8, +11.3)** |
+
+- **(ii) is not the pre-registered rule.** It counts only at availability 0.95; at 0.5 and 0.75 it breaks the 5% latency
+  cap.
+- **Where the rule's best form beats the best fixed plan with an interval above 0:** availability 0.95, base mix, light
+  robot only.
+  - It does so under k = 0.64, 1, 1.5 and 2, brackets (a) and (c), by +3.6% to +4.2%.
+  - It does not under A, B(2.571), bracket (b), at 0.61, or on the industrial robot.
+- **In every such cell, the gain comes from the cap, not from switching.** The rule's identical fixed twin (offload O x3
+  | down e-e-e in form (ii)) was excluded by the abandonment cap on the selection half: 15.5% against a cap of 14.2%.
+  The rule is not held to that cap, as frozen.
+- **The best fixed plan there switches to GG-CNN2 after a failure** (e-L or e-L-L), so the comparison is sensitivity
+  [†].
+- **At equal abandonment** the interval includes 0 under B(0.64), B(1) and B(2), and is just above 0 under B(1.5):
+  +5.9% (+0.1, +12.2).
+- **Against cap-compliant e-e-e,** form (ii) at availability 0.95 gains +6.7% (base) and +6.3% (0.61). This is
+  offloading's gain over a sleeping on-robot GPU, as in the "offloading vs pre-wake" rows. At 0.95 the link is almost
+  always up, so the rule mostly offloads.
+
+### Check of the phase 2 "+4%, 1.9% over 1 s at availability 0.95" figure
+- **Where it comes from:** `time_check_sweep.md`; row N7 of `thesis_numbers_B.md`. It is the implementable rule
+  against the best fixed plan including implementable baselines, light robot, 8 h, 5 s outages.
+- **Time model:** reported under every model.
+
+  | Model | Gain (95% interval) |
+  |---|---|
+  | A | +4.3% (−1.1, +9.1) |
+  | B(0.64) | +4.3% (+1.6, +6.8) |
+  | B(1) | +4.3% (+1.4, +6.9) |
+  | B(1.5) | +3.9% (+0.5, +6.9) |
+  | B(2) | +3.8% (+0.1, +6.9) |
+  | B(2.571) | +3.6% (−0.2, +7.0) |
+
+- **Pre-wake:**
+  - The rule's GPU sleeps while offloading and wakes at the drop.
+  - Its on-robot retries used the frozen pre-wake with retries foreseen, not the cap-compliant one.
+  - The best fixed plan, robot e-L-L or e-L, also used the frozen pre-wake and switches to GG-CNN2.
+- **Interval:** yes, objects resampled, B = 2,000, evaluation half. 1.9% of the rule's attempts were over 1 s, against
+  0.0% for the best fixed plan.
+- **The same caveat:** the identical fixed twin was excluded by the abandonment cap (15.6% against 14.2%).
 
 ### Abandonment flags (owner, §11)
 **O vs e on the light robot** (cap = e + 1 point, from the main run's bootstrap). The industrial robot is the same,
@@ -168,8 +270,8 @@ because abandonment does not depend on time.
   outage (mean 5 s). Its Monte Carlo agrees within 0.5%.
 - Results: `results/q11-time-check/mixed_retry_bracket.json` and `results/p9-part2/q1_bracket.json`.
 
-**The robustness claim rests on the never-switching on-robot plan.** That is robot e-e-e with pre-wake, which needs no
-mixed-retry assumption on its side. The bracket covers the rule's own edge/robot switches.
+**Reference only: the rule as registered (GPU awake) against the never-switching on-robot plan on the frozen pre-wake.**
+The main rule comparison is the same-pre-wake one above.
 - **At the base mix:** the rule loses to it under (a), (b) and (c), at every availability and under every time model.
   The losses run from −5.6% to −8.9%, and every interval is below 0.
 - **At 0.61:** the loss holds under (a) and (c). Under (b), the optimistic end for the rule's own switches, there is no
@@ -180,7 +282,7 @@ mixed-retry assumption on its side. The bracket covers the rule's own edge/robot
 
 **Light robot, B(1): the rule against three plans, under (a) / (b) / (c)**, at availability 0.5 / 0.95:
 
-| Mix | **vs robot e-e-e with pre-wake** (never switches; the robustness comparison) | vs edge only, waiting for the link (never switches) | *Sensitivity:* vs best fixed re-chosen, which may switch to GG-CNN2 (e-L, e-L-L) [†] |
+| Mix | vs robot e-e-e with the frozen pre-wake (never switches; reference) | vs edge only, waiting for the link (never switches) | *Sensitivity:* vs best fixed re-chosen, which may switch to GG-CNN2 (e-L, e-L-L) [†] |
 |---|---|---|---|
 | Base | (a) −8.4 / −7.6; (b) −7.1 / −7.5; (c) −8.4 / −7.7. All intervals below 0. | (a) −0.7 (−2.1, +0.8) / −10.7; (b) +0.6 (−1.5, +3.5) / −10.5; (c) −0.8 / −10.7. Edge only puts 40% / 4% of attempts over 1 s. | (a) −8.3 / −7.6; (b) −9.2 / −9.6; (c) −8.4 / −7.6. All intervals below 0. |
 | 0.61 | (a) −8.1 / −7.7, below 0; **(b) −3.0 (−8.9, +5.9) / −7.0 (−11.9, −2.0)**; (c) −8.6 / −7.8, below 0. | (a) +1.9 (−1.6, +6.3) / −10.5; (b) +7.7 (−1.0, +19.1) / −9.8; (c) +1.5 / −10.6. Over 1 s as above. | (a) −11.4 / −11.0; (b) −13.7 / −17.3; (c) −9.8 / −9.1. All intervals below 0. |
@@ -201,18 +303,19 @@ not test that assumption two-sidedly (see above).
 - **Against edge only:** the rule gains at every availability.
 - **Sensitivity [†]:** against the best fixed plan, no clear difference under (a), (b) and (c), at both mixes.
 
-**For the thesis** (`phase2-time-check` `162e5bd`, `thesis_numbers_B.md`):
+**For the thesis** (`phase2-time-check` `7b0087b`, `thesis_numbers_B.md`; no frozen file edited):
 - **What the frozen −8% compares against:** the frozen "best fixed policy" behind the rule's loss (rows 29 and 31) is
-  robot e-L [prewake] on the light robot and robot e-L [awake] on the industrial robot. Both switch to GG-CNN2 after a
-  failure, so those rows are now labelled sensitivity [†].
-- **The robustness statement in that file now leads with the never-switching on-robot plan** (rows N11–N13). Across
-  (a)–(c), availability 0.5 / 0.75 / 0.95 and every k, the rule loses −5.6% to −8.9% against e-e-e with pre-wake, with
-  every interval below 0.
-- **The best GR-ConvNet-only policy** (N9–N10) is robot e-e [prewake], which also never switches: −9.2% (−11.7, −7.0) /
-  −8.6% / −8.1% under A.
-- **So the thesis's ~8% loss does not rest on the GG-CNN2 assumption.**
-- **Where the rest is:** the edge-only rows are N14–N16 and N23–N25, and the e-L / e-L-L sensitivity rows are N17–N19
-  and N26–N28. The assumption and what the bracket tests are stated once. No frozen file was edited.
+  robot e-L [prewake] on the light robot and robot e-L [awake] on the industrial robot. Both switch to GG-CNN2, so those
+  rows are labelled sensitivity [†].
+- **The file now leads with the main comparison** (N29–N31): the rule against e-e-e, both on the cap-compliant
+  pre-wake.
+  - Across (a)–(c), availability 0.5 / 0.75 / 0.95 and every k: +0.8% to +4.0%.
+  - No interval is below 0. 12 of 54 are above 0, all under (b). The other 42 include 0.
+- **Also in the file:**
+  - e-e-e's upper bound (N32–N34);
+  - the rule forms (N36–N49), stated not to be the pre-registered rule;
+  - which pre-wake every row uses.
+- **Kept for reference:** the GPU-awake comparisons (N9–N13), −5.6% to −9.2%.
 
 ## Clustering check [C from M]
 | Target | Attempt-2 success after a first failure | Attempt-3 success after two failures | Items reaching attempt 2 |
@@ -248,9 +351,40 @@ not test that assumption two-sidedly (see above).
 - **Every target is reliable by the plan's rule.**
 - **But the retry part rests on about 4–6 effective objects at 0.70 and 0.61.**
 
-## Leave-one-object-out
-(pending: B(1), 48 objects × 5 targets, equal-abandonment readings, B = 2,000, with changes and near-boundary cases
-rechecked at B = 50,000)
+## Leave-one-object-out (B(1); owner, §8 item 4)
+**Method:** at each target each object was left out, θ re-solved on the other 47, and every Q1 reading recomputed.
+- **Screen:** B = 2,000, all 240 cases, using the equal-abandonment readings.
+- **Rechecks:** the 15 offloading or pre-wake cases whose category changed were rechecked at B = 50,000.
+- **Rule rows:** these use B = 2,000 in the main run as well, so their screen result is final.
+- **Not rechecked:** near-boundary cases without a change. The screen's Monte Carlo error is about ±0.2 points.
+- **The same-pre-wake main rule comparison** had its own leave-one-out (above): no reading changes at the base mix or
+  at 0.61.
+
+**Changes that survive** (`results/p9-part2/summary.json`):
+
+| Target | Reading (full data) | Object whose removal changes it | Reading without it |
+|---|---|---|---|
+| 0.61 | Offloading vs cap-compliant pre-wake: +2.2% (−0.0, +7.7), no clear difference | EgadEvalB0, YcbScissors | holds: +4.4% (+0.1, +8.3); +3.3% (+0.0, +8.2) |
+| 0.61 | the same | EgadEvalG0, EgadEvalG2 | gain below the bar: +2.6% (+0.0, +8.2); +2.9% (+0.0, +8.1) |
+| 0.70 | Offloading vs cap-compliant pre-wake: holds, +4.0% (+0.4, +7.4) | EgadEvalE0 | gain below the bar: +2.2% (+0.0, +7.5) |
+| 0.70 | Offloading vs pre-wake, retries foreseen: no clear difference | EgadEvalB0 | gain below the bar: +2.9% (+0.0, +5.4) |
+| 0.80 | Offloading vs pre-wake, retries foreseen: gain below the bar, +2.8% | EgadEvalB0 | holds: +3.1% (+0.6, +4.9) |
+| 0.61 | Reference rule (GPU awake) vs never-switching plan, availability 0.75 / 0.95: loses | EgadEvalG0 | no clear difference: −6.4% (−12.6, +0.3) / −6.1% (−12.5, +1.4) |
+| 0.90 | Industrial: rule vs best GR-ConvNet-only plan: no clear difference, lower limit −0.1 | 14–18 of the 48 objects (by availability), each alone | a small gain, +0.9% to +2.0%, lower limits +0.0 to +0.4 |
+| 0.95 | the same, lower limit −0.2 to −0.3 | YcbBanana | a small gain, lower limit +0.0 |
+
+**Reading:**
+- **Every surviving change sits on an interval end within about 0.4 points of 0 or of the 3% bar.**
+- **None reverses a sign.**
+- **The headline readings do not depend on any single object:**
+  - offloading against an always-awake GPU;
+  - pre-wake against an always-awake GPU;
+  - offloading against GG-CNN2 from 0.70 down;
+  - the industrial offloading null;
+  - the same-pre-wake rule comparison.
+- **Most fragile:** offloading against the cap-compliant pre-wake at 0.61, which sits exactly on the boundary.
+- **The GG-CNN2 sensitivity rows also change with single objects at 0.61 and 0.70.** Their equal-abandonment intervals
+  end near 0 there. They are sensitivity only.
 
 ## Limits
 - **Harder items, not a worse robot.** The tilt changes only which objects are common.
@@ -262,6 +396,9 @@ rechecked at B = 50,000)
 - **Weights from the same data.** The weights come from measured first-grasp success.
 - **Few objects at hard targets.** Hard-target retry numbers rest on few effective objects.
 - **The edge-only plan's wait** uses the frozen two-state link's remaining outage, not a measured one.
+- **The cap-compliant rule wakes the GPU before every attempt** because a drop cannot be foreseen. A robot with a
+  better link predictor would sit between that and the best case.
+- **The GPU powers and the 3.5 s wake** come from forum posts (sim/params.py); phase 2 varied them.
 - **Simulation only.**
 - **Q1 is sensitivity only,** with no Holm correction. The leave-one-out check ran at B(1) only.
 
