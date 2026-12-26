@@ -54,6 +54,22 @@ method after a failure.
   every equal-abandonment file reproduces the Q1 gains exactly.
 - **Tables:** `results/p9-part2/tables.md` has all four models.
 
+**Pre-wake used by each comparison** (light robot):
+- **Industrial robot:** it has no GPU gating, so every industrial comparison runs with the GPU awake.
+- **Controller:** every time model uses the q11e controller, so the GPU sleeps only if the gap is at least 4 s.
+
+| Comparison | Pre-wake on each side |
+|---|---|
+| Offloading vs always awake | O: GPU asleep, woken on demand for an on-robot fallback; e-e-e: GPU always awake |
+| Offloading vs GG-CNN2 | O as above; L-L-L: GPU asleep (no on-robot GR-ConvNet) |
+| Offloading vs pre-wake, cap-compliant | O as above; e-e-e: cap-compliant pre-wake (speculative wake for retries) |
+| Offloading vs pre-wake, retries foreseen | O as above; e-e-e: frozen pre-wake, retries foreseen (best case) |
+| Pre-wake vs always awake | e-e-e cap-compliant pre-wake; e-e-e GPU awake |
+| Rule vs never-switching on-robot plan (table below; §12) | rule as registered: GPU awake; e-e-e or e-e: frozen pre-wake (best case for the plan) |
+| Rule vs e-e-e with the same pre-wake (§14) | MAIN: both cap-compliant. Beside: e-e-e best case (upper bound); both best case; rule as registered |
+| Mixed-retry bracket section | rule as registered: GPU awake; e-e-e: frozen pre-wake; edge only: GPU asleep; best fixed: frozen candidates |
+| Q2 bound and fixed rules | e, e-e, e-e-e: cap-compliant pre-wake (speculative wake only where the policy can still retry) |
+
 **B(1), gain at equal abandonment** (gain before equalising in brackets, where different):
 
 | Comparison | 0.95 | 0.90 | 0.80 (base) | 0.70 | 0.61 |
