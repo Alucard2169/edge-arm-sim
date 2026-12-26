@@ -58,6 +58,13 @@ It is not shown here.
 - **Not applicable:** the link is a two-state Markov process in time, not tied to position, so a radio-map variant
   does not apply.
 
+**Which pre-wake:**
+- Rows 7, 24–26, 29–30 and 47–54 use pre-wake with retries foreseen (frozen meaning), timed by the controller under
+  B(k).
+- The cap-compliant speculative variant is in rows N1–N4.
+- Offloading against the two, across k: +2.3% to +2.9% (foreseen; every B(k) interval above zero, below the 3% bar)
+  and +4.3% to +5.6% (speculative; every interval above zero). The pre-registered record is +2.6% (−0.4 to +5.5).
+
 **Rounding:** the "Model A recomputed" column prints values from the code, so a few differ from the frozen text
 only by rounding (light e pre-wake: 684.47 items, printed 684, frozen text 685).
 
@@ -74,7 +81,7 @@ this reframing. They are superseded by this file and `time_check_sweep.md`.
 | 4 | T1 Holm-level upper bounds | +19.2% (light), +18.6% (industrial) | +19.2% / +18.6% | +9.7% / +9.5% | +10.7% / +10.5% | +14.0% / +17.6% | descriptive (values change with k; no test or reading attached) |
 | 5 | T2-light, O vs e | **+13.0%** (+9.7, +16.2) | +13.0% (+9.7%, +16.2%); Holm bound +9.3%; T2 passes (p = 6e-05) | +13.1% (+11.1%, +14.9%); Holm bound +10.8%; T2 passes (p = 0.0007) | +13.1% (+11.0%, +15.1%); Holm bound +10.7%; T2 passes (p = 0.0003) | +13.2% (+10.8%, +15.5%); Holm bound +10.5%; T2 passes (p = 4e-05) | **holds** across k = 0.64–2.571 |
 | 6 | T2-light, O vs L | **+16.2%** (+8.0, +24.3) | +16.2% (+8.0%, +24.3%); Holm bound +6.7%; T2 passes (p = 6e-05) | +7.2% (+3.1%, +11.1%); Holm bound +2.4%; T2 passes (p = 0.0007) | +8.3% (+3.8%, +12.7%); Holm bound +3.1%; T2 passes (p = 0.0003) | +12.0% (+6.2%, +17.6%); Holm bound +5.3%; T2 passes (p = 4e-05) | **holds** across k = 0.64–2.571 |
-| 7 | O vs e with pre-wake, light | **+2.6%** (−0.4, +5.5); objects fixed +0.6 to +4.6 | +2.6% (-0.4%, +5.5%); reading: "offloading's gain depends on the on-robot GPU staying awake" | +2.9% (+1.1%, +4.6%); reading: "offloading's gain depends on the on-robot GPU staying awake" | +2.8% (+1.0%, +4.6%); reading: "offloading's gain depends on the on-robot GPU staying awake" | +2.3% (+0.2%, +4.4%); reading: "offloading's gain depends on the on-robot GPU staying awake" | **holds** across k = 0.64–2.571 |
+| 7 | O vs e with pre-wake, light | **+2.6%** (−0.4, +5.5); objects fixed +0.6 to +4.6 | +2.6% (-0.4%, +5.5%); can't be told from zero (pre-wake with retries foreseen) | +2.9% (+1.1%, +4.6%); a small further gain, every interval above zero, below the pre-registered 3% bar (pre-wake with retries foreseen) | +2.8% (+1.0%, +4.6%); a small further gain, every interval above zero, below the pre-registered 3% bar (pre-wake with retries foreseen) | +2.3% (+0.2%, +4.4%); a small further gain, every interval above zero, below the pre-registered 3% bar (pre-wake with retries foreseen) | **holds** across k = 0.64–2.571; the pre-registered wording rule's reading (below the 3% bar) holds, but unlike the record (interval including zero) every B(k) interval is above zero |
 | 8 | T2-industrial, O vs e | +0.2% (−2.4, +2.7) | +0.2% (-2.4%, +2.7%) | +0.2% (-1.5%, +1.9%) | +0.2% (-1.6%, +2.0%) | +0.2% (-2.2%, +2.7%) | **holds** across k = 0.64–2.571 |
 | 9 | T2-industrial, O vs L | +17.3% (+9.3, +25.2) | +17.3% (+9.3%, +25.2%) | +7.4% (+3.3%, +11.4%) | +8.6% (+4.1%, +12.9%) | +16.6% (+9.1%, +24.0%) | **holds** across k = 0.64–2.571 |
 | 10 | Items per shift, light: a / e / e pre-wake / L / O | 543 / 621 / 685 / 604 / 702 | 543 / 621 / 684 / 604 / 702 | 658 / 705 / 775 / 744 / 797 | 613 / 661 / 727 / 690 / 748 | 471 / 520 / 576 / 526 / 589 | descriptive (values change with k; no test or reading attached) |

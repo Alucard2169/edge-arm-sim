@@ -33,7 +33,8 @@ frozen numbers, `thesis_numbers.md` and `guide_summary.md` are unchanged.
   - all three confirmatory tests pass;
   - offloading against an awake GPU is about +13%;
   - pre-wake against awake is +9.9% to +10.7%;
-  - offloading against frozen pre-wake is +2.3% to +2.9%, under the 3% bar;
+  - against pre-wake with retries foreseen, offloading gives a small further gain of +2.3% to +2.9%, every
+    interval above zero, below the pre-registered 3% bar;
   - the rule as registered loses 7.6% to 9.1% to the best fixed choice;
   - the industrial robot shows no clear difference from offloading or from the rule;
   - first grasps give 79–81% of the setup gain;
@@ -182,7 +183,7 @@ Light robot unless stated. "Rule vs best fixed" in the first table is the pre-re
 |---|---|
 | 1a. Offloading +13% over on-robot inference with the GPU awake, light | **Holds:** +13.1% to +13.2% |
 | 1b. Pre-wake about +10% over an awake GPU | **Holds:** +9.9% to +10.7% |
-| 1c. Against pre-wake, offloading adds 2.6%, which can't be told from zero | **Holds with the frozen pre-wake** (+2.3% to +2.9%, under the 3% bar). **Changes if retries cannot be foreseen:** with the cap-compliant retry pre-wake, offloading gains +4.3% to +5.6%, with intervals above 0 at every k, model A included. |
+| 1c. Against pre-wake, offloading adds 2.6% (−0.4 to +5.5), which can't be told from zero (pre-registered record) | **Against pre-wake with retries foreseen:** a small further gain, about 2–3% (+2.3% to +2.9%), every interval above zero, below the pre-registered 3% bar. **Changes if retries cannot be foreseen:** with the cap-compliant retry pre-wake, offloading gains +4.3% to +5.6%, with intervals above 0 at every k, model A included. |
 | 1d. Industrial: offloading adds nothing measurable | **Holds:** +0.2% |
 | 2. The rule loses about 8% to the best fixed choice (light); no clear difference (industrial); θ undefined | **Holds for the rule as registered:** light −7.6% to −9.1% with intervals below 0; industrial intervals include 0; θ undefined. The implementable rule (post hoc) is reported separately above. Where it stays within the latency limit, its "gain" comes from the abandonment cap, not from switching. |
 | 4. Correcting the setup gives about 14% more items, mostly from first grasps | **Test and direction hold; size +7% to +14%** (light +7.1% to +10.5%, industrial +7.0% to +13.6%); the first-grasp share is 79–81% |

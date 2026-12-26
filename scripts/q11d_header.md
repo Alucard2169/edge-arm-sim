@@ -58,6 +58,13 @@ It is not shown here.
 - **Not applicable:** the link is a two-state Markov process in time, not tied to position, so a radio-map variant
   does not apply.
 
+**Which pre-wake:**
+- Rows 7, 24–26, 29–30 and 47–54 use pre-wake with retries foreseen (frozen meaning), timed by the controller under
+  B(k).
+- The cap-compliant speculative variant is in rows N1–N4.
+- Offloading against the two, across k: +2.3% to +2.9% (foreseen; every B(k) interval above zero, below the 3% bar)
+  and +4.3% to +5.6% (speculative; every interval above zero). The pre-registered record is +2.6% (−0.4 to +5.5).
+
 **Rounding:** the "Model A recomputed" column prints values from the code, so a few differ from the frozen text
 only by rounding (light e pre-wake: 684.47 items, printed 684, frozen text 685).
 

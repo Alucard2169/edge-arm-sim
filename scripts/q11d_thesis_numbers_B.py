@@ -69,7 +69,11 @@ def t2(part):
 
 def pw(r):
     x = r["main"]["O_vs_e_prewake_light"]
-    return f"{gi(x['estimate'], x['ci95_objects_resampled'])}; reading: \"{x['reading']}\"", x["reading"]
+    ci = x["ci95_objects_resampled"]
+    words = ("can't be told from zero" if ci[0] <= 0 else
+             "a small further gain, every interval above zero, below the pre-registered 3% bar" if x["estimate"] < 0.03 else
+             "at least 3%, interval above zero")
+    return f"{gi(x['estimate'], ci)}; {words} (pre-wake with retries foreseen)", x["reading"]
 
 
 def ind(part, rule):
@@ -270,6 +274,9 @@ def main():
             else:
                 bad = [k[1:] for k in ALL if vals[k][1] != fA[1]]
                 verdict = "**holds** across k = 0.64–2.571" if not bad else f"**changes** at k = {', '.join(bad)}"
+                if rid == "7":
+                    verdict += ("; the pre-registered wording rule's reading (below the 3% bar) holds, but unlike the record "
+                                "(interval including zero) every B(k) interval is above zero")
             out.append(f"| {rid} | {name} | {val} | {fA[0]} | " + " | ".join(vals[k][0] for k in SHOW) + f" | {verdict} |")
         elif rid in SAME:
             out.append(f"| {rid} | {name} | {val} | — | same | same | same | does not depend on the time model |")

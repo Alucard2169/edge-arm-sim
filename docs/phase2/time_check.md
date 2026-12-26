@@ -8,6 +8,18 @@
 >   was then redefined as attempt time = (duration − moving) + k × moving, from the trial data's `moving_s`. The
 >   current numbers are in `time_check_sweep.md`, `thesis_numbers_B.md` and `results/q11-time-check/model_B*.json`.
 > - **What still stands:** §1 (sources of the 12 s and 8 s) and the model A reproduction check.
+>
+> **Also superseded: the +5.3% (owner, 2026-12-26).** The model B figure for offloading against pre-wake on the light
+> robot, +5.3% (+3.5 to +7.2), is kept below as it was shown.
+> - **Why it was inflated:** it came from the frozen pre-wake timing, which gave every pre-woken perception the wait
+>   of the shortest motion of any kind. Under model B, a failed grasp of 3.55 s made every pre-woken perception wait
+>   0.45 s.
+> - **The fix:** a post hoc sleep-only-if-worthwhile controller, in which no perception waits.
+>   - With retries foreseen, the same comparison at simulator arm speed is +2.8% (+1.0 to +4.6).
+>   - Against the cap-compliant speculative variant it is +5.3% (+3.4 to +7.2). The match with the old +5.3% is a
+>     coincidence: a different pre-wake, a different interval.
+> - **Other figures affected the same way:** the model B and C figures here for pre-wake against awake, and for the
+>   rule against pre-wake.
 
 Owner's request 2026-12-26. Branch `phase2-time-check`, created 09:55 IST from `phase2-c1-pilot` at `b386214` (tree
 clean). **Post hoc. No new trials. Frozen files, frozen numbers and `guide_summary.md` are unchanged.**
