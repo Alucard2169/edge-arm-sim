@@ -371,3 +371,32 @@ retries, so the bracket applies to it.
     came from the Phase I radio trace, a different link model, so they are not used here.
   - **Check:** a Monte Carlo of the same plan.
   - **The skip-on-outage version was never computed** and is not used.
+
+## 14. Rule against the never-switching on-robot plan with the same pre-wake (owner, 2026-12-26; post hoc)
+**Main comparison:** both the rule's on-robot branch and e-e-e use the final time model's cap-compliant pre-wake. That
+is a speculative wake for retries and sleep only if the gap is long enough. It is computed with intervals for both
+robots, at the base mix and at 0.61.
+- **For the rule:**
+  - **The problem:** a link drop cannot be foreseen. So no on-robot perception waits only if the GPU is woken before
+    every attempt, offloaded ones included.
+  - **The cost:** (P_awake − P_asleep) × min(gap, 4 s) before each perception, a wasted wake for each possible retry
+    that does not happen, and inference at awake power as frozen. This is `spec_all` in `q11g.evaluate_mixed`.
+- **For e-e-e:** pre-wake with q11b's speculative wake.
+- **The industrial robot** has no GPU gating, so pre-wake does not apply there. The rule and e-e-e both run with the
+  GPU awake.
+
+**Reported beside the main comparison:**
+- the best case (frozen pre-wake, retries foreseen), labelled an upper bound for e-e-e;
+- both sides at their best case (the rule also foresees link drops; it is the ideal-rule reference);
+- the rule as registered (GPU awake), against both e-e-e versions.
+
+**How it is run:**
+- the evaluation half, seed and B of the frozen rule comparison;
+- the mixed-retry bracket (a)–(c), because the rule switches between edge and robot;
+- models B(1), A, B(0.64) and B(2.571); for the thesis, every k at the base mix.
+
+**Checks:**
+- the pre-wake paths must equal `evaluate_fixed`;
+- `spec_all` against a Monte Carlo of the same accounting.
+
+**Reporting:** both documents say which pre-wake each comparison uses.
