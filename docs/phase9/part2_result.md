@@ -126,33 +126,51 @@ sleeping only if the gap is long enough.
 - **Latency:** no attempt on either side exceeds 1 s.
 - **Results:** `results/p9-part2/q1_prewake.json` and `results/q11-time-check/rule_prewake.json`.
 
-**Light robot, rule vs e-e-e, gain at availability 0.5 / 0.75 / 0.95:**
+**Main statement.**
+- **Setup:** time model B(1), mixed-retry case (a), with (b) and (c) beside it as the bracket.
+- **Rule form:** each cell uses the rule's best cap-compliant form at that availability (§15). That is (i), wake before
+  every attempt, at 0.5 and 0.75, and (ii), wake on link drop, at 0.95, where (ii) meets the 5% latency cap.
+- **Industrial robot:** it has no GPU gating, so both forms run with the GPU awake there.
 
-| Mix, model | (a) as modelled | (b) first-attempt rate | (c) lower retry rate | e-e-e at its best case (frozen, retries foreseen; UPPER BOUND for e-e-e), (a) | Rule as registered (GPU awake) vs cap-compliant e-e-e, (a) |
-|---|---|---|---|---|---|
-| Base, B(1) | +0.9 (−0.4, +2.1) / +1.3 (−0.6, +3.1) / +1.7 (−0.8, +3.9) | **+2.2 (+0.5, +4.3) / +2.2 (+0.2, +4.2)** / +1.9 (−0.6, +4.1) | +0.8 / +1.3 / +1.7, all include 0 | **−1.6 (−2.8, −0.4)** / −1.1 (−3.0, +0.6) / −0.8 (−3.2, +1.4) | −6.1 / −5.7 / −5.4, all below 0 |
-| Base, A | +1.3 / +2.0 / +2.6, all include 0 | **+4.0 (+1.0, +7.7) / +3.9 (+0.6, +7.6)** / +3.0 (−0.9, +6.6) | +1.1 / +1.8 / +2.5, all include 0 | −1.0 / −0.3 / +0.2, all include 0 | −5.9 / −5.3 / −4.8, all below 0 |
-| 0.61, B(1) | +0.5 (−2.2, +3.0) / +0.7 (−3.3, +4.5) / +1.0 (−4.2, +5.7) | **+6.2 (+0.1, +15.1)** / +4.3 (−1.1, +11.0) / +1.8 (−3.5, +6.9) | +0.0 / +0.5 / +0.9, all include 0 | −1.7 / −1.5 / −1.3, all include 0 | −6.1 / −5.8 / −5.6, all below 0 |
-| 0.61, A | +0.6 / +0.9 / +1.2, all include 0 | **+11.0 (+0.7, +25.0)** / +8.3 (−1.0, +19.7) / +2.9 (−4.9, +10.6) | −0.3 / +0.3 / +1.0, all include 0 | −1.3 / −1.0 / −0.7, all include 0 | −6.8 / −6.5 / −6.2 (−13.4, +0.4) |
+| Robot | Mix | Availability | Rule form used (its best cap-compliant form) | (a) as modelled | (b) first-attempt rate | (c) lower retry rate |
+|---|---|---|---|---|---|---|
+| light | base | 0.5 | (i) wake before every attempt; 0.0% over 1 s | +0.9% (−0.4, +2.1) | +2.2% (+0.5, +4.3) | +0.8% (−0.7, +2.0) |
+| light | base | 0.75 | (i); 0.0% over 1 s | +1.3% (−0.6, +3.1) | +2.2% (+0.2, +4.2) | +1.3% (−0.8, +3.1) |
+| light | base | 0.95 | (ii) wake on link drop; 1.9% over 1 s | +6.7% (+4.1, +9.0) | +6.9% (+4.4, +9.2) | +6.7% (+4.1, +9.0) |
+| light | 0.61 | 0.5 | (i); 0.0% over 1 s | +0.5% (−2.2, +3.0) | +6.2% (+0.1, +15.1) | +0.0% (−3.1, +2.6) |
+| light | 0.61 | 0.75 | (i); 0.0% over 1 s | +0.7% (−3.3, +4.5) | +4.3% (−1.1, +11.0) | +0.5% (−3.9, +4.2) |
+| light | 0.61 | 0.95 | (ii); 1.9% over 1 s | +6.3% (+0.8, +11.3) | +7.1% (+1.6, +12.7) | +6.2% (+0.6, +11.2) |
+| industrial | base | 0.5 | no GPU gating (GPU awake) | +0.9% (−0.3, +2.1) | +2.3% (+0.6, +4.3) | +0.8% (−0.6, +2.0) |
+| industrial | base | 0.75 | no GPU gating | +1.4% (−0.5, +3.2) | +2.3% (+0.3, +4.3) | +1.4% (−0.6, +3.1) |
+| industrial | base | 0.95 | no GPU gating | +1.8% (−0.6, +4.0) | +2.0% (−0.4, +4.2) | +1.8% (−0.6, +4.0) |
+| industrial | 0.61 | 0.5 | no GPU gating | +0.6% (−2.1, +3.1) | +6.3% (+0.2, +16.5) | +0.1% (−3.2, +2.7) |
+| industrial | 0.61 | 0.75 | no GPU gating | +0.9% (−3.2, +4.6) | +4.4% (−0.9, +12.0) | +0.6% (−3.8, +4.4) |
+| industrial | 0.61 | 0.95 | no GPU gating | +1.1% (−4.1, +5.9) | +1.9% (−3.2, +7.2) | +1.1% (−4.2, +5.8) |
 
-**Reading:**
-- **With the same cap-compliant pre-wake, the rule and the never-switching on-robot plan cannot be told apart** under
-  (a) and (c), at the base mix and at 0.61, under every model.
-- **Where the rule gains:** only under (b), the optimistic end for its own switches.
-  - At the base, by about +2%, with intervals above 0 at availability 0.5 and 0.75.
-  - Under A, +4.0% (+1.0, +7.7) at availability 0.5 and +3.9% (+0.6, +7.6) at 0.75. These are the only cells at or
-    above 3% with an interval above 0.
-  - At 0.61 at availability 0.5, +6.2% (B(1)) and +11.0% (A), each with a wide interval.
-- **Against e-e-e's upper bound** (retries foreseen), the rule's difference is −1.7% to +0.2%. Only the base mix at
-  availability 0.5 under B(1) shows a loss: −1.6% (−2.8, −0.4).
-- **The earlier ~8% loss** comes from comparing a GPU-awake rule with a best-case pre-wake plan. Against the
-  cap-compliant e-e-e the GPU-awake rule still loses 5–7%.
-- **Both sides at their best case** (the rule also foreseeing link drops) gives +2.3% (+1.0, +3.5) to +4.5% (+2.0,
-  +6.8) at the base under B(1). That is a reference, not a method.
-- **Industrial robot** (no gating; both sides with the GPU awake): +0.9% to +1.8% under (a) and (c), every interval
-  including 0. Under (b) the rule gains +2.3% (+0.6, +4.3) at availability 0.5 under B(1).
-- **Leave-one-object-out** (B(1), (a), B = 2,000, base and 0.61): removing any single object changes no reading,
-  either for this comparison, for e-e-e's upper bound, or on the industrial robot.
+**Under the corrected time model and a cap-compliant, never-switching baseline, the rule is not distinguishable from
+on-robot e-e-e at availability 0.5 and 0.75.**
+- **When it comes out ahead there:** only if a retry after switching method succeeds as often as a first attempt.
+  That is case (b), and it is unmeasured.
+- **At availability 0.95,** the light robot's best cap-compliant form wakes the GPU only on a link drop, and the rule is
+  ahead in every case: +6.7% (+4.1, +9.0) at the base mix and +6.3% (+0.8, +11.3) at 0.61.
+  - The rule is then almost always offloading with the GPU asleep.
+  - So this is offloading's gain over an on-robot GPU kept ready, not a gain from switching.
+  - The industrial robot, with no GPU gating, shows no difference there.
+- **The pre-registered result is kept as the record:** the rule against the best fixed policy, about −8%: −8.7%
+  (−12.2, −5.7) / −8.1% (−12.2, −4.5) / −7.6% (−12.4, −3.4) at availability 0.5 / 0.75 / 0.95. It was measured against
+  a baseline using best-case pre-wake or a GG-CNN2 switch.
+
+**Beside it (B(1), (a), base mix):**
+
+| Comparison | Availability 0.5 | 0.75 | 0.95 |
+|---|---|---|---|
+| Rule form (i) at every availability vs cap-compliant e-e-e | +0.9% (−0.4, +2.1) | +1.3% (−0.6, +3.1) | +1.7% (−0.8, +3.9) |
+| Rule form (i) vs e-e-e at its best case (frozen pre-wake, retries foreseen; UPPER BOUND for e-e-e) | −1.6% (−2.8, −0.4) | −1.1% (−3.0, +0.6) | −0.8% (−3.2, +1.4) |
+| Both at their best case (the rule also foreseeing link drops; a reference, not a method) | +2.3% (+1.0, +3.5) | +3.5% (+1.6, +5.3) | +4.5% (+2.0, +6.8) |
+| Rule as registered (GPU awake) vs cap-compliant e-e-e | −6.1% | −5.7% | −5.4% |
+
+**Leave-one-object-out:** removing any single object changes no reading of the form (i) comparison, of the e-e-e upper
+bound, or on the industrial robot, at the base mix or at 0.61 (B(1), (a), B = 2,000).
 
 ### Rule forms (owner, §15; post hoc; NEITHER IS THE PRE-REGISTERED RULE, which keeps the GPU awake)
 **The two forms:**
@@ -303,15 +321,15 @@ not test that assumption two-sidedly (see above).
 - **Against edge only:** the rule gains at every availability.
 - **Sensitivity [†]:** against the best fixed plan, no clear difference under (a), (b) and (c), at both mixes.
 
-**For the thesis** (`phase2-time-check` `7b0087b`, `thesis_numbers_B.md`; no frozen file edited):
+**For the thesis** (`phase2-time-check` `44bf8f8`, `thesis_numbers_B.md`; no frozen file edited):
 - **What the frozen −8% compares against:** the frozen "best fixed policy" behind the rule's loss (rows 29 and 31) is
   robot e-L [prewake] on the light robot and robot e-L [awake] on the industrial robot. Both switch to GG-CNN2, so those
   rows are labelled sensitivity [†].
-- **The file now leads with the main comparison** (N29–N31): the rule against e-e-e, both on the cap-compliant
-  pre-wake.
-  - Across (a)–(c), availability 0.5 / 0.75 / 0.95 and every k: +0.8% to +4.0%.
-  - No interval is below 0. 12 of 54 are above 0, all under (b). The other 42 include 0.
+- **The file now leads with the main statement** above: B(1), case (a), both robots, base mix and 0.61, each
+  availability, with the form used in each cell and (b) and (c) beside it (rows N41–N43 and N47–N49). Its 0.61 values
+  are copied from phase 9 with their provenance.
 - **Also in the file:**
+  - rule form (i) at every availability (N29–N31);
   - e-e-e's upper bound (N32–N34);
   - the rule forms (N36–N49), stated not to be the pre-registered rule;
   - which pre-wake every row uses.
