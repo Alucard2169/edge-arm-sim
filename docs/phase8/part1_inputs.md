@@ -267,3 +267,17 @@ sleep options").
    PowerEstimator (labelled "NVIDIA estimate", on a new branch, frozen parameters unchanged), with the GPU
    sensitivity map rerun and the estimate marked on it. The tool requires an NVIDIA login (it redirects to
    login.nvidia.com), so the values must come from the owner's session. Waiting for them.
+
+## 13. Owner clarification of the committed rule (2026-12-26, before any Part 2 result was read)
+1. **Only robot manipulation perception workloads count toward the decision:** 2D grasp networks, 3D grasp planners
+   and VLA policies with sourced values. MLPerf models are reference marks on the plot, not deciding workloads.
+2. **Latency in the decision:** a deciding workload must meet its sourced response time or, if none is sourced, the
+   1 s cap [A]. Results without a cap are sensitivity only and never decide.
+3. **Seen before this clarification: no Part 2 output.**
+   - The only runs so far reproduce the frozen numbers at frozen inputs (`results/phase8/reuse_check.json`).
+   - An engine check (`scripts/p8_engine.py`, frozen inputs) stopped with an error before it printed anything.
+   - No workload grid point had been computed. Nothing in Part 2 is post hoc on this account.
+
+## 14. Open sources added at the owner's request (2026-12-26; PowerEstimator skipped, it needs a login)
+Details are in `sources_open.md` on branch `phase8-open-sources`. Sleep power and wake time have no open source;
+they stay [A] and are swept.
