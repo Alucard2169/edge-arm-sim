@@ -1,0 +1,63 @@
+{
+ "note": "Phase 8: GR-ConvNet and GG-CNN2 energy per inference on Jetson AGX Orin from the Pagoda energy roofline",
+ "params": {
+  "eps_flop_pJ": 3.86,
+  "eps_mop_pJ_per_B": 141.38,
+  "pi0_W": 17.9,
+  "peak_TFLOPs": 14.7,
+  "BW_GBs": 164.4,
+  "mode": "AGX Orin 32GB dev kit, MAXN, FP32/TF32 (Pagoda)"
+ },
+ "GR-ConvNet (Jacquard-d, 32 ch)": {
+  "W_GFLOP": 21.299958176,
+  "Q_MB": 271.284624,
+  "intensity_flop_per_byte": 78.51516927844757,
+  "T_roofline_ms": 1.650149781021898,
+  "bound": "memory",
+  "E_flop_J": 0.08221783855936,
+  "E_mop_J": 0.03835422014112,
+  "E_dynamic_J": 0.12057205870048,
+  "E_static_at_T_roofline_J": 0.029537681080291967,
+  "E_total_at_T_roofline_J": 0.15010973978077197,
+  "layers": 50,
+  "input": [
+   1,
+   1,
+   224,
+   224
+  ]
+ },
+ "GG-CNN2": {
+  "W_GFLOP": 3.1788,
+  "Q_MB": 178.466704,
+  "intensity_flop_per_byte": 17.811725821977415,
+  "T_roofline_ms": 1.085563892944039,
+  "bound": "memory",
+  "E_flop_J": 0.012270168,
+  "E_mop_J": 0.02523162261152,
+  "E_dynamic_J": 0.03750179061152,
+  "E_static_at_T_roofline_J": 0.019431593683698296,
+  "E_total_at_T_roofline_J": 0.0569333842952183,
+  "layers": 32,
+  "input": [
+   1,
+   1,
+   300,
+   300
+  ]
+ },
+ "frozen_assumed": {
+  "GR-ConvNet light": {
+   "J": 1.1500000000000001,
+   "basis": "23 W x 50 ms [A]"
+  },
+  "GR-ConvNet industrial": {
+   "J": 0.931,
+   "basis": "9.31 W x 100 ms [A]"
+  },
+  "GG-CNN2 light": {
+   "J": 0.6,
+   "basis": "20 W CPU x 30 ms [A]"
+  }
+ }
+}

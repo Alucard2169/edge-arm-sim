@@ -281,3 +281,11 @@ sleep options").
 ## 14. Open sources added at the owner's request (2026-12-26; PowerEstimator skipped, it needs a login)
 Details are in `sources_open.md` on branch `phase8-open-sources`. Sleep power and wake time have no open source;
 they stay [A] and are swept.
+
+## 15. Post hoc addition (2026-12-26, 10:12 IST, after the first Part 2 chunk was seen)
+- The first chunk (light robot, perception once per attempt) showed that the best fixed policy is offloading with a
+  GG-CNN2 fallback almost everywhere.
+- So a sensitivity **without GG-CNN2** (the heavy model either on the robot or offloaded, nothing else) was added as
+  section `noL` in `scripts/p8_part2.py`.
+- It is **POST HOC**, it never decides, and it is reported as such.
+- Nothing else in the plan was changed after seeing output.

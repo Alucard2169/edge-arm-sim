@@ -1,0 +1,51 @@
+{
+ "attempt_cost_max_rel_diff": 0.0,
+ "chain_vs_q10b_evaluate_max_rel_diff": 0.0007583231176062633,
+ "chain_policies_checked": 98,
+ "light_eee": {
+  "prewake": 684.4731763505346,
+  "nfwait": 670.2970279028261,
+  "spec": 657.2211999713327,
+  "hold": 636.4582406933586,
+  "awake": 621.296333440824
+ },
+ "light_eee_over_1s": {
+  "prewake": 0.0,
+  "nfwait": 0.11800734993875049,
+  "spec": 0.0,
+  "hold": 0.0,
+  "awake": 0.0
+ },
+ "lp_vs_fluid": [
+  {
+   "robot": "light",
+   "E": null,
+   "tables": 1728,
+   "front": 1,
+   "fluid_best_mix": 712.6858543748826,
+   "best_single": 712.6858543748826,
+   "lp": 712.6858543748828,
+   "rel_diff": 2.220446049250313e-16
+  },
+  {
+   "robot": "light",
+   "E": 60.0,
+   "tables": 1728,
+   "front": 2,
+   "fluid_best_mix": 711.6528524777871,
+   "best_single": 711.6528524777871,
+   "lp": 711.6528524777872,
+   "rel_diff": 2.220446049250313e-16
+  },
+  {
+   "robot": "industrial",
+   "E": 200.0,
+   "tables": 1728,
+   "front": 15,
+   "fluid_best_mix": 866.2555772393813,
+   "best_single": 866.2555772393813,
+   "lp": 866.255577239381,
+   "rel_diff": -4.440892098500626e-16
+  }
+ ]
+}
