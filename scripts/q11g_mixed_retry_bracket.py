@@ -20,8 +20,13 @@ the rule's table, the best fixed policy re-chosen on the selection half from the
 (e-e-e awake + 1 point) and the latency limit; then on the evaluation half (8 h, 5 s outages, availability 0.5 / 0.75 /
 0.95; objects resampled, B = 2,000, seed 20261224 + 13): rule vs best fixed, and rule vs two never-switching plans:
   robot e-e-e [prewake] (light; [awake] on the industrial robot, which has no GPU gating);
-  edge only: O on all attempts while the link is up, the item is given up when the link is down at an attempt start
-  (the only never-switching edge plan in the frozen action set; GPU asleep).
+  edge only (owner): never runs on the robot; if the link is down when an attempt starts, the robot waits at the
+  station until it returns, then offloads. Phase 8's outage-wait model (scripts/p8_d7.py 'Owait': the wait is charged
+  at background power with the GPU asleep, it counts in that attempt's perception latency, and the attempt then starts
+  with the link up), with the wait distribution of the link used here: the frozen two-state Markov link's remaining
+  outage, exponential with mean D = 5 s (memoryless). Phase 8's D7 waits came from the Phase I radio trace, a different
+  link, so they are not used at these availabilities. Checked against a Monte Carlo of the same plan.
+  (A skip-on-outage version was never computed.)
 Abandonment of each side, the cap, and the gain at equal abandonment (a side above the cap mixed in time shares with
 e-e-e awake just enough to meet it) are beside every comparison.
 Usage: python -m scripts.q11g_mixed_retry_bracket   Output: results/q11-time-check/mixed_retry_bracket.json
@@ -87,6 +92,12 @@ def evaluate_mixed(pol, P, c, t_type, mv_type, A=N.A_MAIN, D=N.D_MAIN, T=None, b
                     M[:, i, idx(0, 0, 0)] += 1 - pu
                     continue
                 mprev = act.get((k - 1, pu_prev)) if k > 0 else None
+                wait = m == "Owait"
+                if wait:
+                    m = "O"
+                    if up:
+                        raise ValueError("Owait is a link-down action")
+                mprev = "O" if mprev == "Owait" else mprev
                 own_h = ctrl and PF._is_h(m)
                 base_lat = (N.perception_terms(m, gpu, c, t_type)[0] - fw) if own_h else None
                 nxt_h = {b: (ctrl and k < 2 and PF._is_h(act.get((k + 1, b)))) for b in (0, 1)}
@@ -95,6 +106,9 @@ def evaluate_mixed(pol, P, c, t_type, mv_type, A=N.A_MAIN, D=N.D_MAIN, T=None, b
                 for y in range(5):
                     p = Pk[:, y]
                     t, e, lat = N.attempt_cost(m, gpu, c, t_type, mv_type, k, y)
+                    up_eff = up
+                    if wait:                                   # wait for the link (mean D), then offload with it up
+                        t, e, up_eff = t + D, e + Pbg * D, 1
                     if own_h:
                         t = t - fw
                         e = e - Pbg * fw + (adj_first if k == 0 else 0.0)
@@ -102,7 +116,7 @@ def evaluate_mixed(pol, P, c, t_type, mv_type, A=N.A_MAIN, D=N.D_MAIN, T=None, b
                     if own_h and not end and y in CONT and (nxt_h[0] or nxt_h[1]):
                         pu0 = N.link_up_next(A, D, bool(up), t)
                         e = e + (pu0 * nxt_h[1] + (1 - pu0) * nxt_h[0]) * adj_y[y]
-                    pu = N.link_up_next(A, D, bool(up), t)
+                    pu = N.link_up_next(A, D, bool(up_eff), t - (D if wait else 0.0))
                     if end:
                         M[:, i, idx(0, 1, 0)] += p * pu
                         M[:, i, idx(0, 0, 0)] += p * (1 - pu)
@@ -114,7 +128,10 @@ def evaluate_mixed(pol, P, c, t_type, mv_type, A=N.A_MAIN, D=N.D_MAIN, T=None, b
                     R["d"][:, i] += p * (y == 0)
                     R["a"][:, i] += p * (end and y != 0)
                 R["att"][:, i] += 1.0
-                R["over"][:, i] += (float(base_lat > 1.0) if own_h else float(lat > 1.0))
+                if wait:                                       # P(wait + perception latency > 1 s), wait ~ Exp(mean D)
+                    R["over"][:, i] += float(np.exp(-max(0.0, 1.0 - lat) / D))
+                else:
+                    R["over"][:, i] += (float(base_lat > 1.0) if own_h else float(lat > 1.0))
     Am = np.transpose(M, (0, 2, 1)) - np.eye(S)[None]
     Am[:, -1, :] = 1.0
     b = np.zeros((Bn, S))
@@ -137,7 +154,7 @@ def can_mix(pol):
 def never_switching(c):
     sp = N.seq_policy
     return {"robot e-e-e (never switches)": sp(("e",) * 3, ("e",) * 3, "prewake" if c["gating"] else "awake"),
-            "edge only (O while the link is up; item given up when it is down)": sp(("O",) * 3, (), "asleep")}
+            "edge only (waits at the station for the link)": sp(("O",) * 3, ("Owait",) * 3, "asleep")}
 
 
 def _mix(vx, vref, cap, c):
@@ -229,7 +246,7 @@ def check_a(C, costs, tt, mt):
     worst = 0.0
     for rn, c in costs.items():
         pols = dict(N.fixed_candidates(c["gating"]), TL=sp(("O",) * 3, ("e",) * 3, "awake"), BL=sp(("O",) * 3, ("L",) * 3, "asleep"),
-                    O=N.main_policies()["O"], **never_switching(c))
+                    O=N.main_policies()["O"], **{k: v for k, v in never_switching(c).items() if not k.startswith("edge only")})
         for n, pol in pols.items():
             for A in (0.5, 0.95):
                 a = PF.evaluate_fixed(pol, P0, c, tt, mt, A, 5.0)
@@ -237,6 +254,50 @@ def check_a(C, costs, tt, mt):
                 for key in ("items", "abandoned", "over_1s_share"):
                     worst = max(worst, float(abs(b[key][0] - a[key][0]) / max(1e-12, abs(a[key][0]))))
     return worst
+
+
+def mc_edge_only(C, c, tt, mt, A, D=N.D_MAIN, seeds=range(9400, 9405), items=20_000):
+    """Monte Carlo of the edge-only plan with a continuous-time link: long-run delivery and energy rates against the
+    closed form (within 0.5%)."""
+    pooled = C.sum(0)
+    P0 = {a: (pooled[i] / np.maximum(pooled[i].sum(-1, keepdims=True), 1e-300))[None] for i, a in enumerate(N.ARMS)}
+    pol = never_switching(c)["edge only (waits at the station for the link)"]
+    Pbg = c["P_bg"] + N.gpu_base(c, "asleep")
+    mu, lam = 1.0 / D, (1.0 - A) / (A * D)
+    cum = np.cumsum(P0["O"][0], axis=1)
+    tt_, ee_, dd_, oo_, aa_ = 0.0, 0.0, 0.0, 0.0, 0.0
+    for sd in seeds:
+        rng = np.random.default_rng(sd)
+        up = bool(rng.random() < A)
+
+        def advance(up, dt):
+            while True:
+                w_ = rng.exponential(1.0 / (lam if up else mu))
+                if w_ >= dt:
+                    return up
+                dt -= w_
+                up = not up
+        for _ in range(items):
+            for k in range(3):
+                w = 0.0
+                if not up:
+                    w = rng.exponential(1.0 / mu)               # remaining outage
+                    up = True
+                y = min(int(np.searchsorted(cum[k], rng.random() * cum[k][-1], side="right")), 4)
+                t, e, lat = N.attempt_cost("O", "asleep", c, tt, mt, k, y)
+                tt_ += t + w
+                ee_ += e + Pbg * w
+                dd_ += y == 0
+                aa_ += 1
+                oo_ += (lat + w) > 1.0
+                up = advance(up, t)
+                if y in (0, 3) or k == 2:
+                    break
+    cf = evaluate_mixed(pol, P0, c, tt, mt, A, D)
+    md, me = dd_ / tt_, ee_ / tt_
+    return {"mc_delivery_per_s": md, "cf_delivery_per_s": float(cf["d_rate"][0]), "mc_energy_w": me, "cf_energy_w": float(cf["e_rate"][0]),
+            "mc_over_1s": oo_ / aa_, "cf_over_1s": float(cf["over_1s_share"][0]),
+            "within_0.5pct": bool(abs(md / cf["d_rate"][0] - 1) <= 0.005 and abs(me / cf["e_rate"][0] - 1) <= 0.005)}
 
 
 def setup():
@@ -258,6 +319,9 @@ def main():
         tt, mt = np.array(mf["t_type"]), np.array(mf["mv_type"])
         wa = check_a(C, costs, tt, mt)
         r = {"check_bracket_a_vs_evaluate_fixed_max_rel_diff": wa}
+        if m in ("A", "B1"):
+            r["mc_edge_only"] = {f"{rn}|A={A}": mc_edge_only(C, c, tt, mt, A) for rn, c in costs.items() for A in (0.5, 0.95)}
+            print(m, "edge-only Monte Carlo within 0.5%:", all(v["within_0.5pct"] for v in r["mc_edge_only"].values()), flush=True)
         for br in BRACKETS:
             Q.pace() if hasattr(Q, "pace") else None
             r[br] = bracket_table(C, objs, scenes, costs, tt, mt, br)
