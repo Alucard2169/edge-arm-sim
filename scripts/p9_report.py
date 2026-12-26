@@ -36,11 +36,19 @@ def comparisons(ra):
     """name -> dict(kind, gain, eq (equal-abandonment gain), abx, aby, cap, exx, exy, mixx, mixy) from a q1_aband file."""
     out = {}
     blocks = [(n, k, ra["main"], key) for n, (k, key) in PAIRS.items()]
+    rb = dict(ra["rule"])
+    rb.update(ra.get("rule_gr_convnet_only", {}))
+    for rn in ("light", "industrial"):
+        for A in AV:
+            key = f"{rn}:{A}:rule_vs_best_gr_convnet_only"
+            if f"{key}:gain" in rb:
+                blocks.append((f"{rn}: rule vs best GR-ConvNet-only fixed, availability {A}", "rule", rb, key))
     for rn in ("light", "industrial"):
         for A in AV:
             key = f"{rn}:{A}:rule_vs_best_fixed"
-            if f"{key}:gain" in ra["rule"]:
-                blocks.append((f"{rn}: rule vs best fixed, availability {A}", "rule", ra["rule"], key))
+            if f"{key}:gain" in rb:
+                blocks.append((f"{rn}: SENSITIVITY rule vs best fixed incl. switch to GG-CNN2 (assumes GG-CNN2 after a "
+                               f"GR-ConvNet failure performs as after its own failures, unmeasured), availability {A}", "rule", rb, key))
     for n, k, b, key in blocks:
         out[n] = {"kind": k, "gain": ec(b[f"{key}:gain"]), "eq": ec(b[f"{key}:gain_equal_abandonment"]),
                   "abx": ec(b[f"{key}:aband_x"]), "aby": ec(b[f"{key}:aband_y"]), "cap": ec(b[f"{key}:cap"]),
@@ -138,10 +146,10 @@ def fig_q1(rd, path):
     import matplotlib.pyplot as plt
     names = ["light: offload vs always awake (O vs e)", "light: offload vs GG-CNN2 (O vs L)", "light: offload vs pre-wake, cap-compliant",
              "light: offload vs pre-wake, retries foreseen", "light: pre-wake (cap-compliant) vs always awake",
-             "light: rule vs best fixed, availability 0.75", "industrial: offload vs on-robot (O vs e)",
-             "industrial: rule vs best fixed, availability 0.75"]
+             "light: rule vs best GR-ConvNet-only fixed, availability 0.75", "industrial: offload vs on-robot (O vs e)",
+             "industrial: rule vs best GR-ConvNet-only fixed, availability 0.75"]
     col = {"B1": "#257de0", "A": "#f47230", "B0.64": "#00b894", "B2.571": "#6a4ce2"}
-    fig, axs = plt.subplots(2, 4, figsize=(15, 6.8), sharex=True)
+    fig, axs = plt.subplots(2, 4, figsize=(16, 6.8), sharex=True)
     for ax, n in zip(axs.flat, names):
         for m in MODELS:
             pts = [(rd[(m, t)][n], t) for t in TARGETS if (m, t) in rd and n in rd[(m, t)]]
@@ -161,7 +169,8 @@ def fig_q1(rd, path):
         if "rule" not in n and "industrial" not in n:
             ax.axhline(3, color="#666666", lw=0.8, ls=":")
             ax.text(0.99, 3, " 3% bar", fontsize=7, color="#666666", ha="right", va="bottom", transform=ax.get_yaxis_transform())
-        ax.set_title(n.replace("light: ", "Light: ").replace("industrial: ", "Industrial: "), fontsize=9, loc="left")
+        ax.set_title(n.replace("light: ", "Light: ").replace("industrial: ", "Industrial: ")
+                     .replace("best GR-ConvNet-only fixed, availability", "best GR-ConvNet-only, availability"), fontsize=9, loc="left")
         ax.grid(axis="y", color="#e6e6e6", lw=0.6)
         for s_ in ("top", "right"):
             ax.spines[s_].set_visible(False)
@@ -264,7 +273,9 @@ def main():
             L.append(f"| {n} | " + " | ".join(cells) + " |")
         r0 = [q1[(m, t)] for t in TARGETS if (m, t) in q1]
         L.append("| θ_rule (light / industrial) | " + " | ".join(f"{r['rule']['light']['theta']} / {r['rule']['industrial']['theta']}" for r in r0) + " |")
-        L.append("| best fixed, light, 0.75 | " + " | ".join(str(r["rule"]["light"]["outage 5 s, 8 h"]["0.75"]["best_fixed"]) for r in r0) + " |")
+        L.append("| best fixed, light, 0.75 (GR-ConvNet only / incl. GG-CNN2 switch) | " + " | ".join(
+            f"{ab[(m, t)].get('rule_best_fixed', {}).get('light:0.75:rule_vs_best_gr_convnet_only', '?')} / {q1[(m, t)]['rule']['light']['outage 5 s, 8 h']['0.75']['best_fixed']}"
+            for t in TARGETS if (m, t) in q1 and (m, t) in ab) + " |")
         L += [""]
     for m in MODELS:
         if (m, 0.8) not in rd:

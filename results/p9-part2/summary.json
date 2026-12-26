@@ -1,64 +1,33 @@
 {
  "q1_changes_vs_0.80": {
   "B1 | light: offload vs always awake (O vs e)": {
-   "at_0.80": "passes the 3% bar",
-   "changes": [
-    {
-     "target": 0.95,
-     "category": "gain of 3% or more, abandonment guard fails",
-     "estimate": 0.12425791202507797,
-     "sign_change": false
-    },
-    {
-     "target": 0.7,
-     "category": "gain of 3% or more, abandonment guard fails",
-     "estimate": 0.12198824568644273,
-     "sign_change": false
-    },
-    {
-     "target": 0.61,
-     "category": "gain of 3% or more, abandonment guard fails",
-     "estimate": 0.1123338768855704,
-     "sign_change": false
-    }
-   ]
+   "at_0.80": "holds: 3% or more at equal abandonment",
+   "changes": []
   },
   "B1 | light: offload vs GG-CNN2 (O vs L)": {
-   "at_0.80": "passes the 3% bar",
+   "at_0.80": "holds: 3% or more at equal abandonment",
    "changes": [
     {
      "target": 0.7,
      "category": "no clear difference",
-     "estimate": 0.05189268635475819,
+     "eq": 0.05189268635475819,
      "sign_change": false
     },
     {
      "target": 0.61,
      "category": "no clear difference",
-     "estimate": 0.020739143222524348,
+     "eq": 0.020739143222524348,
      "sign_change": false
     }
    ]
   },
   "B1 | light: offload vs pre-wake, cap-compliant": {
-   "at_0.80": "passes the 3% bar",
+   "at_0.80": "holds: 3% or more at equal abandonment",
    "changes": [
-    {
-     "target": 0.95,
-     "category": "gain of 3% or more, abandonment guard fails",
-     "estimate": 0.04439840172338916,
-     "sign_change": false
-    },
-    {
-     "target": 0.7,
-     "category": "gain of 3% or more, abandonment guard fails",
-     "estimate": 0.047489607359145536,
-     "sign_change": false
-    },
     {
      "target": 0.61,
      "category": "no clear difference",
-     "estimate": 0.04061218121526,
+     "eq": 0.022323365707714427,
      "sign_change": false
     }
    ]
@@ -69,19 +38,19 @@
     {
      "target": 0.7,
      "category": "no clear difference",
-     "estimate": 0.02325605686740606,
+     "eq": 0.01956528904758703,
      "sign_change": false
     },
     {
      "target": 0.61,
      "category": "no clear difference",
-     "estimate": 0.01765138962523749,
+     "eq": 0.009799843667545716,
      "sign_change": false
     }
    ]
   },
   "B1 | light: pre-wake (cap-compliant) vs always awake": {
-   "at_0.80": "passes the 3% bar",
+   "at_0.80": "holds: 3% or more at equal abandonment",
    "changes": []
   },
   "B1 | industrial: offload vs on-robot (O vs e)": {
@@ -90,139 +59,152 @@
     {
      "target": 0.95,
      "category": "no clear difference",
-     "estimate": -0.004253874334003038,
+     "eq": -0.003933394023464598,
      "sign_change": true
     },
     {
      "target": 0.7,
      "category": "no clear difference",
-     "estimate": -0.005388159830749695,
+     "eq": -0.0045604567403572105,
      "sign_change": true
     },
     {
      "target": 0.61,
      "category": "no clear difference",
-     "estimate": -0.01350625550839546,
+     "eq": -0.007616055336914451,
      "sign_change": true
     }
    ]
   },
-  "B1 | light: rule vs best fixed, availability 0.5": {
+  "B1 | light: rule vs best GR-ConvNet-only fixed, availability 0.5": {
    "at_0.80": "loss",
    "changes": []
   },
-  "B1 | light: rule vs best fixed, availability 0.75": {
+  "B1 | light: rule vs best GR-ConvNet-only fixed, availability 0.75": {
    "at_0.80": "loss",
    "changes": []
   },
-  "B1 | light: rule vs best fixed, availability 0.95": {
+  "B1 | light: rule vs best GR-ConvNet-only fixed, availability 0.95": {
    "at_0.80": "loss",
    "changes": []
   },
-  "B1 | industrial: rule vs best fixed, availability 0.5": {
+  "B1 | industrial: rule vs best GR-ConvNet-only fixed, availability 0.5": {
+   "at_0.80": "no clear difference",
+   "changes": []
+  },
+  "B1 | industrial: rule vs best GR-ConvNet-only fixed, availability 0.75": {
+   "at_0.80": "no clear difference",
+   "changes": []
+  },
+  "B1 | industrial: rule vs best GR-ConvNet-only fixed, availability 0.95": {
+   "at_0.80": "no clear difference",
+   "changes": []
+  },
+  "B1 | light: SENSITIVITY rule vs best fixed incl. switch to GG-CNN2 (assumes GG-CNN2 after a GR-ConvNet failure performs as after its own failures, unmeasured), availability 0.5": {
+   "at_0.80": "loss",
+   "changes": []
+  },
+  "B1 | light: SENSITIVITY rule vs best fixed incl. switch to GG-CNN2 (assumes GG-CNN2 after a GR-ConvNet failure performs as after its own failures, unmeasured), availability 0.75": {
+   "at_0.80": "loss",
+   "changes": [
+    {
+     "target": 0.61,
+     "category": "no clear difference",
+     "eq": -0.11155096307558021,
+     "sign_change": false
+    }
+   ]
+  },
+  "B1 | light: SENSITIVITY rule vs best fixed incl. switch to GG-CNN2 (assumes GG-CNN2 after a GR-ConvNet failure performs as after its own failures, unmeasured), availability 0.95": {
+   "at_0.80": "loss",
+   "changes": [
+    {
+     "target": 0.61,
+     "category": "no clear difference",
+     "eq": -0.10981648052092163,
+     "sign_change": false
+    }
+   ]
+  },
+  "B1 | industrial: SENSITIVITY rule vs best fixed incl. switch to GG-CNN2 (assumes GG-CNN2 after a GR-ConvNet failure performs as after its own failures, unmeasured), availability 0.5": {
    "at_0.80": "no clear difference",
    "changes": [
     {
      "target": 0.7,
      "category": "no clear difference",
-     "estimate": -0.006039068899029165,
+     "eq": -0.006039068899029165,
      "sign_change": true
     },
     {
      "target": 0.61,
      "category": "no clear difference",
-     "estimate": -0.022807794190975783,
+     "eq": -0.022807794190975783,
      "sign_change": true
     }
    ]
   },
-  "B1 | industrial: rule vs best fixed, availability 0.75": {
+  "B1 | industrial: SENSITIVITY rule vs best fixed incl. switch to GG-CNN2 (assumes GG-CNN2 after a GR-ConvNet failure performs as after its own failures, unmeasured), availability 0.75": {
    "at_0.80": "no clear difference",
    "changes": [
     {
      "target": 0.7,
      "category": "no clear difference",
-     "estimate": -0.0021261874482413345,
+     "eq": -0.0021261874482413345,
      "sign_change": true
     },
     {
      "target": 0.61,
      "category": "no clear difference",
-     "estimate": -0.019845210250131085,
+     "eq": -0.019845210250131085,
      "sign_change": true
     }
    ]
   },
-  "B1 | industrial: rule vs best fixed, availability 0.95": {
+  "B1 | industrial: SENSITIVITY rule vs best fixed incl. switch to GG-CNN2 (assumes GG-CNN2 after a GR-ConvNet failure performs as after its own failures, unmeasured), availability 0.95": {
    "at_0.80": "no clear difference",
    "changes": [
     {
      "target": 0.61,
      "category": "no clear difference",
-     "estimate": -0.017403060962664307,
+     "eq": -0.017403060962664307,
      "sign_change": true
     }
    ]
   },
   "A | light: offload vs always awake (O vs e)": {
-   "at_0.80": "passes the 3% bar",
-   "changes": [
-    {
-     "target": 0.95,
-     "category": "gain of 3% or more, abandonment guard fails",
-     "estimate": 0.11721089192213596,
-     "sign_change": false
-    },
-    {
-     "target": 0.7,
-     "category": "gain of 3% or more, abandonment guard fails",
-     "estimate": 0.11653255948098429,
-     "sign_change": false
-    },
-    {
-     "target": 0.61,
-     "category": "gain of 3% or more, abandonment guard fails",
-     "estimate": 0.10318824137548188,
-     "sign_change": false
-    }
-   ]
+   "at_0.80": "holds: 3% or more at equal abandonment",
+   "changes": []
   },
   "A | light: offload vs GG-CNN2 (O vs L)": {
-   "at_0.80": "passes the 3% bar",
+   "at_0.80": "holds: 3% or more at equal abandonment",
    "changes": [
     {
      "target": 0.7,
      "category": "no clear difference",
-     "estimate": 0.1023653714746402,
+     "eq": 0.1023653714746402,
      "sign_change": false
     },
     {
      "target": 0.61,
      "category": "no clear difference",
-     "estimate": 0.05010791659163205,
+     "eq": 0.05010791659163205,
      "sign_change": false
     }
    ]
   },
   "A | light: offload vs pre-wake, cap-compliant": {
-   "at_0.80": "passes the 3% bar",
+   "at_0.80": "holds: 3% or more at equal abandonment",
    "changes": [
-    {
-     "target": 0.95,
-     "category": "gain of 3% or more, abandonment guard fails",
-     "estimate": 0.03852953257264291,
-     "sign_change": false
-    },
     {
      "target": 0.7,
      "category": "no clear difference",
-     "estimate": 0.03615618029062362,
+     "eq": 0.03038718349473979,
      "sign_change": false
     },
     {
      "target": 0.61,
      "category": "no clear difference",
-     "estimate": 0.022987915938658787,
+     "eq": 0.012747942526274425,
      "sign_change": false
     }
    ]
@@ -233,13 +215,13 @@
     {
      "target": 0.9,
      "category": "gain below the bar",
-     "estimate": 0.02604582193361482,
+     "eq": 0.02604582193361482,
      "sign_change": false
     }
    ]
   },
   "A | light: pre-wake (cap-compliant) vs always awake": {
-   "at_0.80": "passes the 3% bar",
+   "at_0.80": "holds: 3% or more at equal abandonment",
    "changes": []
   },
   "A | industrial: offload vs on-robot (O vs e)": {
@@ -248,145 +230,196 @@
     {
      "target": 0.95,
      "category": "no clear difference",
-     "estimate": -0.010987583908451781,
+     "eq": -0.01016401083208418,
      "sign_change": true
     },
     {
      "target": 0.7,
      "category": "no clear difference",
-     "estimate": -0.008328131265329053,
+     "eq": -0.007051077382347226,
      "sign_change": true
     },
     {
      "target": 0.61,
      "category": "no clear difference",
-     "estimate": -0.018802197954437494,
+     "eq": -0.010626058550812778,
      "sign_change": true
     }
    ]
   },
-  "A | light: rule vs best fixed, availability 0.5": {
+  "A | light: rule vs best GR-ConvNet-only fixed, availability 0.5": {
    "at_0.80": "loss",
    "changes": []
   },
-  "A | light: rule vs best fixed, availability 0.75": {
+  "A | light: rule vs best GR-ConvNet-only fixed, availability 0.75": {
    "at_0.80": "loss",
    "changes": []
   },
-  "A | light: rule vs best fixed, availability 0.95": {
+  "A | light: rule vs best GR-ConvNet-only fixed, availability 0.95": {
    "at_0.80": "loss",
    "changes": []
   },
-  "A | industrial: rule vs best fixed, availability 0.5": {
+  "A | industrial: rule vs best GR-ConvNet-only fixed, availability 0.5": {
+   "at_0.80": "no clear difference",
+   "changes": [
+    {
+     "target": 0.95,
+     "category": "no clear difference",
+     "eq": 0.005128778876380302,
+     "sign_change": true
+    },
+    {
+     "target": 0.9,
+     "category": "no clear difference",
+     "eq": 0.00980851918245218,
+     "sign_change": true
+    },
+    {
+     "target": 0.7,
+     "category": "no clear difference",
+     "eq": 0.009623472378617715,
+     "sign_change": true
+    },
+    {
+     "target": 0.61,
+     "category": "no clear difference",
+     "eq": 0.00642587929000471,
+     "sign_change": true
+    }
+   ]
+  },
+  "A | industrial: rule vs best GR-ConvNet-only fixed, availability 0.75": {
+   "at_0.80": "no clear difference",
+   "changes": []
+  },
+  "A | industrial: rule vs best GR-ConvNet-only fixed, availability 0.95": {
+   "at_0.80": "no clear difference",
+   "changes": []
+  },
+  "A | light: SENSITIVITY rule vs best fixed incl. switch to GG-CNN2 (assumes GG-CNN2 after a GR-ConvNet failure performs as after its own failures, unmeasured), availability 0.5": {
+   "at_0.80": "loss",
+   "changes": [
+    {
+     "target": 0.61,
+     "category": "no clear difference",
+     "eq": -0.14597122456852407,
+     "sign_change": false
+    }
+   ]
+  },
+  "A | light: SENSITIVITY rule vs best fixed incl. switch to GG-CNN2 (assumes GG-CNN2 after a GR-ConvNet failure performs as after its own failures, unmeasured), availability 0.75": {
+   "at_0.80": "no clear difference",
+   "changes": [
+    {
+     "target": 0.95,
+     "category": "loss",
+     "eq": -0.0848715870882657,
+     "sign_change": false
+    },
+    {
+     "target": 0.9,
+     "category": "loss",
+     "eq": -0.07562199600597108,
+     "sign_change": false
+    }
+   ]
+  },
+  "A | light: SENSITIVITY rule vs best fixed incl. switch to GG-CNN2 (assumes GG-CNN2 after a GR-ConvNet failure performs as after its own failures, unmeasured), availability 0.95": {
+   "at_0.80": "no clear difference",
+   "changes": [
+    {
+     "target": 0.95,
+     "category": "loss",
+     "eq": -0.08268018835492508,
+     "sign_change": false
+    },
+    {
+     "target": 0.9,
+     "category": "loss",
+     "eq": -0.07096591184755252,
+     "sign_change": false
+    }
+   ]
+  },
+  "A | industrial: SENSITIVITY rule vs best fixed incl. switch to GG-CNN2 (assumes GG-CNN2 after a GR-ConvNet failure performs as after its own failures, unmeasured), availability 0.5": {
    "at_0.80": "no clear difference",
    "changes": [
     {
      "target": 0.7,
      "category": "no clear difference",
-     "estimate": -0.028215070451242275,
+     "eq": -0.028215070451242275,
      "sign_change": true
     },
     {
      "target": 0.61,
      "category": "no clear difference",
-     "estimate": -0.05921536204308864,
+     "eq": -0.05921536204308864,
      "sign_change": true
     }
    ]
   },
-  "A | industrial: rule vs best fixed, availability 0.75": {
+  "A | industrial: SENSITIVITY rule vs best fixed incl. switch to GG-CNN2 (assumes GG-CNN2 after a GR-ConvNet failure performs as after its own failures, unmeasured), availability 0.75": {
    "at_0.80": "no clear difference",
    "changes": [
     {
      "target": 0.7,
      "category": "no clear difference",
-     "estimate": -0.023372720504827416,
+     "eq": -0.023372720504827416,
      "sign_change": true
     },
     {
      "target": 0.61,
      "category": "no clear difference",
-     "estimate": -0.05600485541749467,
+     "eq": -0.05600485541749467,
      "sign_change": true
     }
    ]
   },
-  "A | industrial: rule vs best fixed, availability 0.95": {
+  "A | industrial: SENSITIVITY rule vs best fixed incl. switch to GG-CNN2 (assumes GG-CNN2 after a GR-ConvNet failure performs as after its own failures, unmeasured), availability 0.95": {
    "at_0.80": "no clear difference",
    "changes": [
     {
      "target": 0.7,
      "category": "no clear difference",
-     "estimate": -0.01938959914329763,
+     "eq": -0.01938959914329763,
      "sign_change": true
     },
     {
      "target": 0.61,
      "category": "no clear difference",
-     "estimate": -0.05332344343263673,
+     "eq": -0.05332344343263673,
      "sign_change": true
     }
    ]
   },
   "B0.64 | light: offload vs always awake (O vs e)": {
-   "at_0.80": "passes the 3% bar",
-   "changes": [
-    {
-     "target": 0.95,
-     "category": "gain of 3% or more, abandonment guard fails",
-     "estimate": 0.1249374940093535,
-     "sign_change": false
-    },
-    {
-     "target": 0.7,
-     "category": "gain of 3% or more, abandonment guard fails",
-     "estimate": 0.1218479491222979,
-     "sign_change": false
-    },
-    {
-     "target": 0.61,
-     "category": "gain of 3% or more, abandonment guard fails",
-     "estimate": 0.11242238198238064,
-     "sign_change": false
-    }
-   ]
+   "at_0.80": "holds: 3% or more at equal abandonment",
+   "changes": []
   },
   "B0.64 | light: offload vs GG-CNN2 (O vs L)": {
-   "at_0.80": "passes the 3% bar",
+   "at_0.80": "holds: 3% or more at equal abandonment",
    "changes": [
     {
      "target": 0.7,
      "category": "no clear difference",
-     "estimate": 0.04235475801656219,
+     "eq": 0.04235475801656219,
      "sign_change": false
     },
     {
      "target": 0.61,
      "category": "no clear difference",
-     "estimate": 0.012791919077269398,
+     "eq": 0.012791919077269398,
      "sign_change": false
     }
    ]
   },
   "B0.64 | light: offload vs pre-wake, cap-compliant": {
-   "at_0.80": "passes the 3% bar",
+   "at_0.80": "holds: 3% or more at equal abandonment",
    "changes": [
     {
-     "target": 0.95,
-     "category": "gain of 3% or more, abandonment guard fails",
-     "estimate": 0.04792108324649447,
-     "sign_change": false
-    },
-    {
-     "target": 0.7,
-     "category": "gain of 3% or more, abandonment guard fails",
-     "estimate": 0.049994404619080335,
-     "sign_change": false
-    },
-    {
      "target": 0.61,
-     "category": "gain of 3% or more, abandonment guard fails",
-     "estimate": 0.04312446357047106,
+     "category": "gain below the bar",
+     "eq": 0.023668876988114596,
      "sign_change": false
     }
    ]
@@ -397,19 +430,19 @@
     {
      "target": 0.7,
      "category": "no clear difference",
-     "estimate": 0.023956221516830523,
+     "eq": 0.020145413366174703,
      "sign_change": false
     },
     {
      "target": 0.61,
      "category": "no clear difference",
-     "estimate": 0.018263781047214156,
+     "eq": 0.010133035119085143,
      "sign_change": false
     }
    ]
   },
   "B0.64 | light: pre-wake (cap-compliant) vs always awake": {
-   "at_0.80": "passes the 3% bar",
+   "at_0.80": "holds: 3% or more at equal abandonment",
    "changes": []
   },
   "B0.64 | industrial: offload vs on-robot (O vs e)": {
@@ -418,127 +451,139 @@
     {
      "target": 0.95,
      "category": "no clear difference",
-     "estimate": -0.0034495190231801365,
+     "eq": -0.0031895478711866376,
      "sign_change": true
     },
     {
      "target": 0.7,
      "category": "no clear difference",
-     "estimate": -0.005214300565490992,
+     "eq": -0.004413398108101707,
      "sign_change": true
     },
     {
      "target": 0.61,
      "category": "no clear difference",
-     "estimate": -0.013076459468442048,
+     "eq": -0.0073726135353054945,
      "sign_change": true
     }
    ]
   },
-  "B0.64 | light: rule vs best fixed, availability 0.5": {
+  "B0.64 | light: rule vs best GR-ConvNet-only fixed, availability 0.5": {
    "at_0.80": "loss",
    "changes": []
   },
-  "B0.64 | light: rule vs best fixed, availability 0.75": {
+  "B0.64 | light: rule vs best GR-ConvNet-only fixed, availability 0.75": {
    "at_0.80": "loss",
    "changes": []
   },
-  "B0.64 | light: rule vs best fixed, availability 0.95": {
+  "B0.64 | light: rule vs best GR-ConvNet-only fixed, availability 0.95": {
    "at_0.80": "loss",
    "changes": []
   },
-  "B0.64 | industrial: rule vs best fixed, availability 0.5": {
+  "B0.64 | industrial: rule vs best GR-ConvNet-only fixed, availability 0.5": {
+   "at_0.80": "no clear difference",
+   "changes": []
+  },
+  "B0.64 | industrial: rule vs best GR-ConvNet-only fixed, availability 0.75": {
+   "at_0.80": "no clear difference",
+   "changes": []
+  },
+  "B0.64 | industrial: rule vs best GR-ConvNet-only fixed, availability 0.95": {
+   "at_0.80": "no clear difference",
+   "changes": []
+  },
+  "B0.64 | light: SENSITIVITY rule vs best fixed incl. switch to GG-CNN2 (assumes GG-CNN2 after a GR-ConvNet failure performs as after its own failures, unmeasured), availability 0.5": {
+   "at_0.80": "loss",
+   "changes": []
+  },
+  "B0.64 | light: SENSITIVITY rule vs best fixed incl. switch to GG-CNN2 (assumes GG-CNN2 after a GR-ConvNet failure performs as after its own failures, unmeasured), availability 0.75": {
+   "at_0.80": "loss",
+   "changes": []
+  },
+  "B0.64 | light: SENSITIVITY rule vs best fixed incl. switch to GG-CNN2 (assumes GG-CNN2 after a GR-ConvNet failure performs as after its own failures, unmeasured), availability 0.95": {
+   "at_0.80": "loss",
+   "changes": [
+    {
+     "target": 0.61,
+     "category": "no clear difference",
+     "eq": -0.10373305649930631,
+     "sign_change": false
+    }
+   ]
+  },
+  "B0.64 | industrial: SENSITIVITY rule vs best fixed incl. switch to GG-CNN2 (assumes GG-CNN2 after a GR-ConvNet failure performs as after its own failures, unmeasured), availability 0.5": {
    "at_0.80": "no clear difference",
    "changes": [
     {
      "target": 0.61,
      "category": "no clear difference",
-     "estimate": -0.017944804961921523,
+     "eq": -0.017944804961921523,
      "sign_change": true
     }
    ]
   },
-  "B0.64 | industrial: rule vs best fixed, availability 0.75": {
+  "B0.64 | industrial: SENSITIVITY rule vs best fixed incl. switch to GG-CNN2 (assumes GG-CNN2 after a GR-ConvNet failure performs as after its own failures, unmeasured), availability 0.75": {
    "at_0.80": "no clear difference",
    "changes": [
     {
      "target": 0.61,
      "category": "no clear difference",
-     "estimate": -0.015031907056709759,
+     "eq": -0.015031907056709759,
      "sign_change": true
     }
    ]
   },
-  "B0.64 | industrial: rule vs best fixed, availability 0.95": {
+  "B0.64 | industrial: SENSITIVITY rule vs best fixed incl. switch to GG-CNN2 (assumes GG-CNN2 after a GR-ConvNet failure performs as after its own failures, unmeasured), availability 0.95": {
    "at_0.80": "no clear difference",
    "changes": [
     {
      "target": 0.61,
      "category": "no clear difference",
-     "estimate": -0.012643187176204163,
+     "eq": -0.012643187176204163,
      "sign_change": true
     }
    ]
   },
   "B2.571 | light: offload vs always awake (O vs e)": {
-   "at_0.80": "passes the 3% bar",
-   "changes": [
-    {
-     "target": 0.95,
-     "category": "gain of 3% or more, abandonment guard fails",
-     "estimate": 0.12201453923021055,
-     "sign_change": false
-    },
-    {
-     "target": 0.7,
-     "category": "gain of 3% or more, abandonment guard fails",
-     "estimate": 0.1224877360736063,
-     "sign_change": false
-    },
-    {
-     "target": 0.61,
-     "category": "gain of 3% or more, abandonment guard fails",
-     "estimate": 0.11215566505296248,
-     "sign_change": false
-    }
-   ]
+   "at_0.80": "holds: 3% or more at equal abandonment",
+   "changes": []
   },
   "B2.571 | light: offload vs GG-CNN2 (O vs L)": {
-   "at_0.80": "passes the 3% bar",
+   "at_0.80": "holds: 3% or more at equal abandonment",
    "changes": [
     {
      "target": 0.7,
      "category": "no clear difference",
-     "estimate": 0.08169466081104249,
+     "eq": 0.08169466081104249,
      "sign_change": false
     },
     {
      "target": 0.61,
      "category": "no clear difference",
-     "estimate": 0.04484294828925872,
+     "eq": 0.04484294828925872,
      "sign_change": false
     }
    ]
   },
   "B2.571 | light: offload vs pre-wake, cap-compliant": {
-   "at_0.80": "passes the 3% bar",
+   "at_0.80": "holds: 3% or more at equal abandonment",
    "changes": [
     {
      "target": 0.95,
-     "category": "gain of 3% or more, abandonment guard fails",
-     "estimate": 0.03230202401293947,
+     "category": "gain below the bar",
+     "eq": 0.02978572361267995,
      "sign_change": false
     },
     {
      "target": 0.7,
-     "category": "gain of 3% or more, abandonment guard fails",
-     "estimate": 0.035146240828516584,
+     "category": "gain below the bar",
+     "eq": 0.029539365324598776,
      "sign_change": false
     },
     {
      "target": 0.61,
      "category": "no clear difference",
-     "estimate": 0.026473759914152017,
+     "eq": 0.014656488204442875,
      "sign_change": false
     }
    ]
@@ -549,25 +594,25 @@
     {
      "target": 0.95,
      "category": "no clear difference",
-     "estimate": 0.011688601058340131,
+     "eq": 0.010794860544076634,
      "sign_change": false
     },
     {
      "target": 0.7,
      "category": "no clear difference",
-     "estimate": 0.016539068033711635,
+     "eq": 0.013940568703640466,
      "sign_change": false
     },
     {
      "target": 0.61,
      "category": "no clear difference",
-     "estimate": 0.009253871280661796,
+     "eq": 0.00516181128098947,
      "sign_change": false
     }
    ]
   },
   "B2.571 | light: pre-wake (cap-compliant) vs always awake": {
-   "at_0.80": "passes the 3% bar",
+   "at_0.80": "holds: 3% or more at equal abandonment",
    "changes": []
   },
   "B2.571 | industrial: offload vs on-robot (O vs e)": {
@@ -576,93 +621,702 @@
     {
      "target": 0.95,
      "category": "no clear difference",
-     "estimate": -0.010126030256820795,
+     "eq": -0.009366543205751698,
      "sign_change": true
     },
     {
      "target": 0.7,
      "category": "no clear difference",
-     "estimate": -0.006331540798341084,
+     "eq": -0.005359100939766992,
      "sign_change": true
     },
     {
      "target": 0.61,
      "category": "no clear difference",
-     "estimate": -0.015988681819132156,
+     "eq": -0.009024903528374706,
      "sign_change": true
     }
    ]
   },
-  "B2.571 | light: rule vs best fixed, availability 0.5": {
+  "B2.571 | light: rule vs best GR-ConvNet-only fixed, availability 0.5": {
    "at_0.80": "loss",
    "changes": []
   },
-  "B2.571 | light: rule vs best fixed, availability 0.75": {
+  "B2.571 | light: rule vs best GR-ConvNet-only fixed, availability 0.75": {
    "at_0.80": "loss",
    "changes": []
   },
-  "B2.571 | light: rule vs best fixed, availability 0.95": {
+  "B2.571 | light: rule vs best GR-ConvNet-only fixed, availability 0.95": {
    "at_0.80": "loss",
    "changes": []
   },
-  "B2.571 | industrial: rule vs best fixed, availability 0.5": {
+  "B2.571 | industrial: rule vs best GR-ConvNet-only fixed, availability 0.5": {
+   "at_0.80": "no clear difference",
+   "changes": [
+    {
+     "target": 0.95,
+     "category": "no clear difference",
+     "eq": 0.004901991160965569,
+     "sign_change": true
+    },
+    {
+     "target": 0.9,
+     "category": "no clear difference",
+     "eq": 0.009368398839089354,
+     "sign_change": true
+    },
+    {
+     "target": 0.7,
+     "category": "no clear difference",
+     "eq": 0.009779644392991171,
+     "sign_change": true
+    },
+    {
+     "target": 0.61,
+     "category": "no clear difference",
+     "eq": 0.006736019312363117,
+     "sign_change": true
+    }
+   ]
+  },
+  "B2.571 | industrial: rule vs best GR-ConvNet-only fixed, availability 0.75": {
+   "at_0.80": "no clear difference",
+   "changes": []
+  },
+  "B2.571 | industrial: rule vs best GR-ConvNet-only fixed, availability 0.95": {
+   "at_0.80": "no clear difference",
+   "changes": []
+  },
+  "B2.571 | light: SENSITIVITY rule vs best fixed incl. switch to GG-CNN2 (assumes GG-CNN2 after a GR-ConvNet failure performs as after its own failures, unmeasured), availability 0.5": {
+   "at_0.80": "loss",
+   "changes": []
+  },
+  "B2.571 | light: SENSITIVITY rule vs best fixed incl. switch to GG-CNN2 (assumes GG-CNN2 after a GR-ConvNet failure performs as after its own failures, unmeasured), availability 0.75": {
+   "at_0.80": "loss",
+   "changes": [
+    {
+     "target": 0.61,
+     "category": "no clear difference",
+     "eq": -0.1302861994150315,
+     "sign_change": false
+    }
+   ]
+  },
+  "B2.571 | light: SENSITIVITY rule vs best fixed incl. switch to GG-CNN2 (assumes GG-CNN2 after a GR-ConvNet failure performs as after its own failures, unmeasured), availability 0.95": {
+   "at_0.80": "loss",
+   "changes": [
+    {
+     "target": 0.7,
+     "category": "no clear difference",
+     "eq": -0.10578698831889322,
+     "sign_change": false
+    },
+    {
+     "target": 0.61,
+     "category": "no clear difference",
+     "eq": -0.1282962341096311,
+     "sign_change": false
+    }
+   ]
+  },
+  "B2.571 | industrial: SENSITIVITY rule vs best fixed incl. switch to GG-CNN2 (assumes GG-CNN2 after a GR-ConvNet failure performs as after its own failures, unmeasured), availability 0.5": {
    "at_0.80": "no clear difference",
    "changes": [
     {
      "target": 0.7,
      "category": "no clear difference",
-     "estimate": -0.024589035245404012,
+     "eq": -0.024589035245404012,
      "sign_change": true
     },
     {
      "target": 0.61,
      "category": "no clear difference",
-     "estimate": -0.053736130696592,
+     "eq": -0.053736130696592,
      "sign_change": true
     }
    ]
   },
-  "B2.571 | industrial: rule vs best fixed, availability 0.75": {
+  "B2.571 | industrial: SENSITIVITY rule vs best fixed incl. switch to GG-CNN2 (assumes GG-CNN2 after a GR-ConvNet failure performs as after its own failures, unmeasured), availability 0.75": {
    "at_0.80": "no clear difference",
    "changes": [
     {
      "target": 0.7,
      "category": "no clear difference",
-     "estimate": -0.01966398096673383,
+     "eq": -0.01966398096673383,
      "sign_change": true
     },
     {
      "target": 0.61,
      "category": "no clear difference",
-     "estimate": -0.05036939688294606,
+     "eq": -0.05036939688294606,
      "sign_change": true
     }
    ]
   },
-  "B2.571 | industrial: rule vs best fixed, availability 0.95": {
+  "B2.571 | industrial: SENSITIVITY rule vs best fixed incl. switch to GG-CNN2 (assumes GG-CNN2 after a GR-ConvNet failure performs as after its own failures, unmeasured), availability 0.95": {
    "at_0.80": "no clear difference",
    "changes": [
     {
      "target": 0.7,
      "category": "no clear difference",
-     "estimate": -0.01562275400464963,
+     "eq": -0.01562275400464963,
      "sign_change": true
     },
     {
      "target": 0.61,
      "category": "no clear difference",
-     "estimate": -0.04756826268429448,
+     "eq": -0.04756826268429448,
      "sign_change": true
     }
    ]
   }
  },
+ "q1_cap_exceedances": {
+  "B1 | 0.95 | light: offload vs always awake (O vs e)": {
+   "side": "x",
+   "excess": [
+    0.0008073121425083846,
+    -0.017507875685866967,
+    0.020447665588103514
+   ],
+   "reading": "not established (interval includes 0)"
+  },
+  "B1 | 0.95 | light: offload vs pre-wake, cap-compliant": {
+   "side": "x",
+   "excess": [
+    0.0008073121425083846,
+    -0.01750787568586692,
+    0.020447665588103545
+   ],
+   "reading": "not established (interval includes 0)"
+  },
+  "B1 | 0.95 | light: offload vs pre-wake, retries foreseen": {
+   "side": "x",
+   "excess": [
+    0.0008073121425083846,
+    -0.01750787568586692,
+    0.020447665588103545
+   ],
+   "reading": "not established (interval includes 0)"
+  },
+  "B1 | 0.95 | industrial: offload vs on-robot (O vs e)": {
+   "side": "x",
+   "excess": [
+    0.0008091213992783425,
+    -0.017502982117336523,
+    0.020446640812370544
+   ],
+   "reading": "not established (interval includes 0)"
+  },
+  "B1 | 0.7 | light: offload vs always awake (O vs e)": {
+   "side": "x",
+   "excess": [
+    0.0018153987669726201,
+    -0.025686025179807417,
+    0.03019993003218889
+   ],
+   "reading": "not established (interval includes 0)"
+  },
+  "B1 | 0.7 | light: offload vs pre-wake, cap-compliant": {
+   "side": "x",
+   "excess": [
+    0.0018153987669727034,
+    -0.02568602517980731,
+    0.030199930032188894
+   ],
+   "reading": "not established (interval includes 0)"
+  },
+  "B1 | 0.7 | light: offload vs pre-wake, retries foreseen": {
+   "side": "x",
+   "excess": [
+    0.0018153987669727034,
+    -0.02568602517980731,
+    0.030199930032188894
+   ],
+   "reading": "not established (interval includes 0)"
+  },
+  "B1 | 0.7 | industrial: offload vs on-robot (O vs e)": {
+   "side": "x",
+   "excess": [
+    0.0017970037580968268,
+    -0.02567727006794473,
+    0.03016453111938496
+   ],
+   "reading": "not established (interval includes 0)"
+  },
+  "B1 | 0.61 | light: offload vs always awake (O vs e)": {
+   "side": "x",
+   "excess": [
+    0.0076724798889724055,
+    -0.02536311209720764,
+    0.0410715044620015
+   ],
+   "reading": "not established (interval includes 0)"
+  },
+  "B1 | 0.61 | light: offload vs pre-wake, cap-compliant": {
+   "side": "x",
+   "excess": [
+    0.0076724798889724055,
+    -0.025363112097207645,
+    0.0410715044620015
+   ],
+   "reading": "not established (interval includes 0)"
+  },
+  "B1 | 0.61 | light: offload vs pre-wake, retries foreseen": {
+   "side": "x",
+   "excess": [
+    0.0076724798889724055,
+    -0.025363112097207645,
+    0.0410715044620015
+   ],
+   "reading": "not established (interval includes 0)"
+  },
+  "B1 | 0.61 | industrial: offload vs on-robot (O vs e)": {
+   "side": "x",
+   "excess": [
+    0.007640554615237882,
+    -0.02534738917430642,
+    0.04100625363019904
+   ],
+   "reading": "not established (interval includes 0)"
+  },
+  "A | 0.95 | light: offload vs always awake (O vs e)": {
+   "side": "x",
+   "excess": [
+    0.0008102441068540758,
+    -0.0175016210670809,
+    0.020447146528649145
+   ],
+   "reading": "not established (interval includes 0)"
+  },
+  "A | 0.95 | light: offload vs pre-wake, cap-compliant": {
+   "side": "x",
+   "excess": [
+    0.0008102441068540758,
+    -0.0175016210670809,
+    0.020447146528649145
+   ],
+   "reading": "not established (interval includes 0)"
+  },
+  "A | 0.95 | light: offload vs pre-wake, retries foreseen": {
+   "side": "x",
+   "excess": [
+    0.0008102441068540758,
+    -0.0175016210670809,
+    0.020447146528649145
+   ],
+   "reading": "not established (interval includes 0)"
+  },
+  "A | 0.95 | industrial: offload vs on-robot (O vs e)": {
+   "side": "x",
+   "excess": [
+    0.0008101458780050835,
+    -0.01750017456413951,
+    0.02044556445096743
+   ],
+   "reading": "not established (interval includes 0)"
+  },
+  "A | 0.8 | light: SENSITIVITY rule vs best fixed incl. switch to GG-CNN2 (assumes GG-CNN2 after a GR-ConvNet failure performs as after its own failures, unmeasured), availability 0.5": {
+   "side": "y",
+   "excess": [
+    0.0021029190690673993,
+    -0.015229071659950326,
+    0.01921067642389631
+   ],
+   "reading": "not established (interval includes 0)"
+  },
+  "A | 0.8 | light: SENSITIVITY rule vs best fixed incl. switch to GG-CNN2 (assumes GG-CNN2 after a GR-ConvNet failure performs as after its own failures, unmeasured), availability 0.75": {
+   "side": "y",
+   "excess": [
+    0.0021029190690673716,
+    -0.015229071659950272,
+    0.019210676423896338
+   ],
+   "reading": "not established (interval includes 0)"
+  },
+  "A | 0.8 | light: SENSITIVITY rule vs best fixed incl. switch to GG-CNN2 (assumes GG-CNN2 after a GR-ConvNet failure performs as after its own failures, unmeasured), availability 0.95": {
+   "side": "y",
+   "excess": [
+    0.0021029190690673993,
+    -0.0152290716599503,
+    0.019210676423896338
+   ],
+   "reading": "not established (interval includes 0)"
+  },
+  "A | 0.8 | industrial: SENSITIVITY rule vs best fixed incl. switch to GG-CNN2 (assumes GG-CNN2 after a GR-ConvNet failure performs as after its own failures, unmeasured), availability 0.5": {
+   "side": "y",
+   "excess": [
+    0.002102919069067344,
+    -0.015229071659950326,
+    0.01921067642389631
+   ],
+   "reading": "not established (interval includes 0)"
+  },
+  "A | 0.8 | industrial: SENSITIVITY rule vs best fixed incl. switch to GG-CNN2 (assumes GG-CNN2 after a GR-ConvNet failure performs as after its own failures, unmeasured), availability 0.75": {
+   "side": "y",
+   "excess": [
+    0.002102919069067344,
+    -0.015229071659950326,
+    0.019210676423896286
+   ],
+   "reading": "not established (interval includes 0)"
+  },
+  "A | 0.8 | industrial: SENSITIVITY rule vs best fixed incl. switch to GG-CNN2 (assumes GG-CNN2 after a GR-ConvNet failure performs as after its own failures, unmeasured), availability 0.95": {
+   "side": "y",
+   "excess": [
+    0.002102919069067316,
+    -0.015229071659950355,
+    0.01921067642389637
+   ],
+   "reading": "not established (interval includes 0)"
+  },
+  "A | 0.7 | light: offload vs always awake (O vs e)": {
+   "side": "x",
+   "excess": [
+    0.0018043335701127539,
+    -0.025670141257435147,
+    0.0301767664599206
+   ],
+   "reading": "not established (interval includes 0)"
+  },
+  "A | 0.7 | light: offload vs pre-wake, cap-compliant": {
+   "side": "x",
+   "excess": [
+    0.0018043335701127539,
+    -0.025670141257435147,
+    0.0301767664599206
+   ],
+   "reading": "not established (interval includes 0)"
+  },
+  "A | 0.7 | light: offload vs pre-wake, retries foreseen": {
+   "side": "x",
+   "excess": [
+    0.0018043335701127539,
+    -0.025670141257435147,
+    0.0301767664599206
+   ],
+   "reading": "not established (interval includes 0)"
+  },
+  "A | 0.7 | industrial: offload vs on-robot (O vs e)": {
+   "side": "x",
+   "excess": [
+    0.0017985447344578964,
+    -0.0256688982584054,
+    0.030166116249134674
+   ],
+   "reading": "not established (interval includes 0)"
+  },
+  "A | 0.61 | light: offload vs always awake (O vs e)": {
+   "side": "x",
+   "excess": [
+    0.007652438632070768,
+    -0.025354961384549103,
+    0.041030109063912475
+   ],
+   "reading": "not established (interval includes 0)"
+  },
+  "A | 0.61 | light: offload vs pre-wake, cap-compliant": {
+   "side": "x",
+   "excess": [
+    0.007652438632070768,
+    -0.025354961384549103,
+    0.041030109063912475
+   ],
+   "reading": "not established (interval includes 0)"
+  },
+  "A | 0.61 | light: offload vs pre-wake, retries foreseen": {
+   "side": "x",
+   "excess": [
+    0.007652438632070768,
+    -0.025354961384549103,
+    0.041030109063912475
+   ],
+   "reading": "not established (interval includes 0)"
+  },
+  "A | 0.61 | industrial: offload vs on-robot (O vs e)": {
+   "side": "x",
+   "excess": [
+    0.007642536139869371,
+    -0.025352064396907858,
+    0.041009941433070574
+   ],
+   "reading": "not established (interval includes 0)"
+  },
+  "B0.64 | 0.95 | light: offload vs always awake (O vs e)": {
+   "side": "x",
+   "excess": [
+    0.0008065645145628048,
+    -0.017510407995889186,
+    0.02044973319050408
+   ],
+   "reading": "not established (interval includes 0)"
+  },
+  "B0.64 | 0.95 | light: offload vs pre-wake, cap-compliant": {
+   "side": "x",
+   "excess": [
+    0.0008065645145628048,
+    -0.017510407995889186,
+    0.02044973319050408
+   ],
+   "reading": "not established (interval includes 0)"
+  },
+  "B0.64 | 0.95 | light: offload vs pre-wake, retries foreseen": {
+   "side": "x",
+   "excess": [
+    0.0008065645145628048,
+    -0.017510407995889186,
+    0.02044973319050408
+   ],
+   "reading": "not established (interval includes 0)"
+  },
+  "B0.64 | 0.95 | industrial: offload vs on-robot (O vs e)": {
+   "side": "x",
+   "excess": [
+    0.0008087705024903483,
+    -0.017504039101241313,
+    0.020447013823767197
+   ],
+   "reading": "not established (interval includes 0)"
+  },
+  "B0.64 | 0.7 | light: offload vs always awake (O vs e)": {
+   "side": "x",
+   "excess": [
+    0.0018192117227969484,
+    -0.02568146626143649,
+    0.03021249776481606
+   ],
+   "reading": "not established (interval includes 0)"
+  },
+  "B0.64 | 0.7 | light: offload vs pre-wake, cap-compliant": {
+   "side": "x",
+   "excess": [
+    0.0018192117227969484,
+    -0.02568146626143649,
+    0.03021249776481606
+   ],
+   "reading": "not established (interval includes 0)"
+  },
+  "B0.64 | 0.7 | light: offload vs pre-wake, retries foreseen": {
+   "side": "x",
+   "excess": [
+    0.0018192117227969484,
+    -0.02568146626143649,
+    0.03021249776481606
+   ],
+   "reading": "not established (interval includes 0)"
+  },
+  "B0.64 | 0.7 | industrial: offload vs on-robot (O vs e)": {
+   "side": "x",
+   "excess": [
+    0.0017964439886183903,
+    -0.02567989653704056,
+    0.03016284799194316
+   ],
+   "reading": "not established (interval includes 0)"
+  },
+  "B0.64 | 0.61 | light: offload vs always awake (O vs e)": {
+   "side": "x",
+   "excess": [
+    0.007679357559580213,
+    -0.025364312618633762,
+    0.0410859328194859
+   ],
+   "reading": "not established (interval includes 0)"
+  },
+  "B0.64 | 0.61 | light: offload vs pre-wake, cap-compliant": {
+   "side": "x",
+   "excess": [
+    0.007679357559580213,
+    -0.025364312618633762,
+    0.0410859328194859
+   ],
+   "reading": "not established (interval includes 0)"
+  },
+  "B0.64 | 0.61 | light: offload vs pre-wake, retries foreseen": {
+   "side": "x",
+   "excess": [
+    0.007679357559580213,
+    -0.025364312618633762,
+    0.0410859328194859
+   ],
+   "reading": "not established (interval includes 0)"
+  },
+  "B0.64 | 0.61 | industrial: offload vs on-robot (O vs e)": {
+   "side": "x",
+   "excess": [
+    0.007639809757602811,
+    -0.02534520429960447,
+    0.04100487164681366
+   ],
+   "reading": "not established (interval includes 0)"
+  },
+  "B2.571 | 0.95 | light: offload vs always awake (O vs e)": {
+   "side": "x",
+   "excess": [
+    0.0008092373391966404,
+    -0.01750193978612028,
+    0.020445512634929962
+   ],
+   "reading": "not established (interval includes 0)"
+  },
+  "B2.571 | 0.95 | light: offload vs pre-wake, cap-compliant": {
+   "side": "x",
+   "excess": [
+    0.0008092373391966404,
+    -0.01750193978612028,
+    0.020445512634929962
+   ],
+   "reading": "not established (interval includes 0)"
+  },
+  "B2.571 | 0.95 | light: offload vs pre-wake, retries foreseen": {
+   "side": "x",
+   "excess": [
+    0.0008092373391966404,
+    -0.01750193978612028,
+    0.020445512634929962
+   ],
+   "reading": "not established (interval includes 0)"
+  },
+  "B2.571 | 0.95 | industrial: offload vs on-robot (O vs e)": {
+   "side": "x",
+   "excess": [
+    0.0008100076877063239,
+    -0.017500528119395495,
+    0.020445801580292543
+   ],
+   "reading": "not established (interval includes 0)"
+  },
+  "B2.571 | 0.8 | light: SENSITIVITY rule vs best fixed incl. switch to GG-CNN2 (assumes GG-CNN2 after a GR-ConvNet failure performs as after its own failures, unmeasured), availability 0.5": {
+   "side": "y",
+   "excess": [
+    0.0021029190690673716,
+    -0.015229071659950353,
+    0.01921067642389623
+   ],
+   "reading": "not established (interval includes 0)"
+  },
+  "B2.571 | 0.8 | light: SENSITIVITY rule vs best fixed incl. switch to GG-CNN2 (assumes GG-CNN2 after a GR-ConvNet failure performs as after its own failures, unmeasured), availability 0.75": {
+   "side": "y",
+   "excess": [
+    0.0021029190690673716,
+    -0.015229071659950326,
+    0.019210676423896365
+   ],
+   "reading": "not established (interval includes 0)"
+  },
+  "B2.571 | 0.8 | light: SENSITIVITY rule vs best fixed incl. switch to GG-CNN2 (assumes GG-CNN2 after a GR-ConvNet failure performs as after its own failures, unmeasured), availability 0.95": {
+   "side": "y",
+   "excess": [
+    0.0021029190690673993,
+    -0.0152290716599503,
+    0.019210676423896338
+   ],
+   "reading": "not established (interval includes 0)"
+  },
+  "B2.571 | 0.8 | industrial: SENSITIVITY rule vs best fixed incl. switch to GG-CNN2 (assumes GG-CNN2 after a GR-ConvNet failure performs as after its own failures, unmeasured), availability 0.5": {
+   "side": "y",
+   "excess": [
+    0.0021029190690673993,
+    -0.015229071659950327,
+    0.019210676423896282
+   ],
+   "reading": "not established (interval includes 0)"
+  },
+  "B2.571 | 0.8 | industrial: SENSITIVITY rule vs best fixed incl. switch to GG-CNN2 (assumes GG-CNN2 after a GR-ConvNet failure performs as after its own failures, unmeasured), availability 0.75": {
+   "side": "y",
+   "excess": [
+    0.002102919069067316,
+    -0.015229071659950353,
+    0.019210676423896365
+   ],
+   "reading": "not established (interval includes 0)"
+  },
+  "B2.571 | 0.8 | industrial: SENSITIVITY rule vs best fixed incl. switch to GG-CNN2 (assumes GG-CNN2 after a GR-ConvNet failure performs as after its own failures, unmeasured), availability 0.95": {
+   "side": "y",
+   "excess": [
+    0.002102919069067344,
+    -0.015229071659950353,
+    0.019210676423896286
+   ],
+   "reading": "not established (interval includes 0)"
+  },
+  "B2.571 | 0.7 | light: offload vs always awake (O vs e)": {
+   "side": "x",
+   "excess": [
+    0.001805716051438977,
+    -0.025670526017200688,
+    0.030178535272184566
+   ],
+   "reading": "not established (interval includes 0)"
+  },
+  "B2.571 | 0.7 | light: offload vs pre-wake, cap-compliant": {
+   "side": "x",
+   "excess": [
+    0.001805716051438977,
+    -0.025670526017200688,
+    0.030178535272184566
+   ],
+   "reading": "not established (interval includes 0)"
+  },
+  "B2.571 | 0.7 | light: offload vs pre-wake, retries foreseen": {
+   "side": "x",
+   "excess": [
+    0.001805716051438977,
+    -0.025670526017200688,
+    0.030178535272184566
+   ],
+   "reading": "not established (interval includes 0)"
+  },
+  "B2.571 | 0.7 | industrial: offload vs on-robot (O vs e)": {
+   "side": "x",
+   "excess": [
+    0.0017983115728049948,
+    -0.02567006810301742,
+    0.03016586977607709
+   ],
+   "reading": "not established (interval includes 0)"
+  },
+  "B2.571 | 0.61 | light: offload vs always awake (O vs e)": {
+   "side": "x",
+   "excess": [
+    0.007655073793255807,
+    -0.025355949957590912,
+    0.04103476888984512
+   ],
+   "reading": "not established (interval includes 0)"
+  },
+  "B2.571 | 0.61 | light: offload vs pre-wake, cap-compliant": {
+   "side": "x",
+   "excess": [
+    0.007655073793255807,
+    -0.025355949957590912,
+    0.04103476888984512
+   ],
+   "reading": "not established (interval includes 0)"
+  },
+  "B2.571 | 0.61 | light: offload vs pre-wake, retries foreseen": {
+   "side": "x",
+   "excess": [
+    0.007655073793255807,
+    -0.025355949957590912,
+    0.04103476888984512
+   ],
+   "reading": "not established (interval includes 0)"
+  },
+  "B2.571 | 0.61 | industrial: offload vs on-robot (O vs e)": {
+   "side": "x",
+   "excess": [
+    0.00764223610968473,
+    -0.02535276044955878,
+    0.04100945115708733
+   ],
+   "reading": "not established (interval includes 0)"
+  }
+ },
  "q1_loo_flips": {},
  "q1_loo_recheck_pending": [
   "0.95:EgadEvalA0",
-  "0.95:EgadEvalA1",
-  "0.95:EgadEvalA2",
-  "0.95:EgadEvalA3"
+  "0.95:EgadEvalA1"
  ],
- "q1_loo_files": 4
+ "q1_loo_files": 2
 }
