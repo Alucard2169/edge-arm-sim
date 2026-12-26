@@ -268,3 +268,40 @@ record several post-failure attempts per object.
   - per target: the weighted share of items reaching a retry;
   - the effective number of objects supplying post-failure states, Kish over w_o × n2_o;
   - the share of states from the top 5 objects.
+
+## 11. Q1 abandonment flags (owner, 2026-12-26; requested AFTER the Q1 output was seen, so post hoc)
+**Owner's instructions:**
+1. For each comparison and target, report both policies' abandonment shares, the cap and the excess.
+2. Where a policy exceeds the cap, also report its gain at equal abandonment, mixing policies to equalise abandonment
+   as `q4_headroom.py` does, with intervals. Say what drives the extra abandonment.
+3. In the summary, a conclusion holds at a target only if the equal-abandonment gain meets its bar. Otherwise, state
+   the gain and the extra abandonment side by side.
+4. Give a 95% interval (objects resampled) on each policy's extra abandonment against its cap. Say whether each flip
+   still holds when the interval is taken into account.
+
+**Implementation, fixed before any of this output:**
+- **Cap.**
+  - For X vs Y in the offloading and pre-wake comparisons: Y's abandonment + 1 point (the T2 guard).
+  - For the rule vs the best fixed policy: e-e-e (GPU awake) on the evaluation half + 1 point (the frozen cap).
+  - **Excess** = abandonment − cap, with a 95% interval from the same bootstrap.
+  - **A flip holds with its interval** only if the excess interval lies entirely above 0. Otherwise the flip is "not
+    established".
+- **Equal-abandonment gain.**
+  - **Mixing:** in each draw, a side above the cap is mixed in time shares with the policy that defines the cap: Y
+    for X vs Y, and e-e-e awake for the rule comparison. It is mixed just enough to meet the cap.
+  - **Items** = mixed delivery rate × min(shift, battery / mixed power). This is q4's `mix_metrics`, applied with the
+    frozen `evaluate` rates.
+  - **Gain** = mixed items / the other side's items − 1.
+  - **Beside it:** strict equality, in which X is mixed with Y down to Y's own abandonment.
+- **Reading.** A comparison holds at a target only if its equal-abandonment gain (mixed to the cap) meets its bar.
+  - **The bars:** at least 3% with a lower limit above 0 for the offloading and pre-wake readings; an interval below 0
+    for "the rule loses"; an interval including 0 for the industrial nulls.
+- **Drivers.**
+  - Per policy and target: the weighted share of items abandoned through a loss at attempt 1, 2 or 3, or through three
+    failures.
+  - The three objects contributing most to the weighted difference.
+- **Same bootstrap as the Q1 main run:** seed 20261225, B = 50,000. For the rule: the evaluation half, seed 20261237,
+  B = 2,000. The gains must reproduce the Q1 values exactly.
+- **Leave-one-object-out:** for the bar comparisons (offloading and pre-wake) it is recomputed with the same mixing at
+  B(1), with B = 2,000. Near-boundary cases are rechecked at full B. The rule and null readings come from the running
+  leave-one-out screen.
