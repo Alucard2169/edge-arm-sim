@@ -400,3 +400,42 @@ robots, at the base mix and at 0.61.
 - `spec_all` against a Monte Carlo of the same accounting.
 
 **Reporting:** both documents say which pre-wake each comparison uses.
+
+## 15. Rule variants in cap-compliant forms (owner, 2026-12-26; post hoc; NOT the pre-registered rule)
+**The two forms of the rule:**
+- **(i) Wake before every attempt.** The GPU is woken before every attempt, offloaded ones included, so no on-robot
+  perception waits.
+- **(ii) Wake at the drop.** The GPU sleeps while offloading, and the wake starts when the link drops. So the first
+  on-robot attempt after an unforeseen drop may wait max(0, 3.5 s − time since the drop). This is q11e's
+  `sleep_impl`, with the speculative wake for on-robot retries.
+- **The latency cap:** each form's share of attempts over 1 s is reported, and a form counts only where it meets the
+  5% cap.
+
+**Fixed plans:** every frozen candidate sequence, in each cap-compliant form it can take.
+- **On-robot plans:** GPU awake, or the cap-compliant pre-wake.
+- **Offload plans:** GPU awake, on demand, (i), or (ii).
+- **GG-CNN2-only plans:** GPU asleep.
+- **Not a candidate:** the frozen pre-wake that foresees retries. It is a best case, not a cap-compliant form.
+
+**Selection** follows the frozen rule comparison, on the selection half.
+- **The rule's best form:** at each availability, the one of (i) and (ii) with more items among those meeting the
+  latency cap.
+- **The best fixed plan:** the best (plan, form) pair meeting both the latency cap and the frozen abandonment cap.
+- **The rule is not held to the abandonment cap,** as frozen.
+- **The rule's twin:** "offload O x3 | down e-e-e" in the same form is among the fixed plans. It is reported with
+  whether a cap excluded it.
+
+**Reported, with intervals:** the rule's best form against the best fixed plan and against cap-compliant e-e-e.
+- On the evaluation half, B = 2,000, as frozen.
+- For both robots, at the base mix and at 0.61.
+- Under models B(1), A, B(0.64) and B(2.571), with the mixed-retry bracket.
+
+**Wording rules:**
+- Form (ii) is stated plainly not to be the pre-registered rule.
+- If the rule's best form beats the best fixed plan with an interval above zero anywhere, the report says where and by
+  how much, and the cap status of its twin.
+- No frozen statement changes.
+
+**Speculative wakes are now policy-aware** (`evaluate_mixed`). The wake for a possible retry, and form (i)'s wake
+before an attempt, are charged only where that attempt could run GR-ConvNet on the robot. q11b's flag charged them for
+any e attempt, including before a GG-CNN2 retry. For e-e-e and the rule the two are identical.
