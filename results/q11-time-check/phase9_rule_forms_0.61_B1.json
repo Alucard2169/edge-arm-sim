@@ -1,0 +1,2631 @@
+{
+ "provenance": "phase9-failure-rates commit a549b27, results/p9-part2/q1_forms.json, key \"0.61 | B1\" (scripts/p9_q1_forms.py -> scripts/q11i_rule_forms.forms_table on object-weighted counts)",
+ "note": "POST HOC, phase 9 (outside the frozen thesis): the existing objects reweighted so that GR-ConvNet first-grasp success is 0.61; time model B(1); same method as rule_forms.json",
+ "theta": 2.740352935723588,
+ "n_eff": 22.592194549098842,
+ "a": {
+  "light": {
+   "theta": null,
+   "rows": {
+    "0.5": {
+     "rule_table": "TL",
+     "rule_forms_selection_half": {
+      "(i) wake before every attempt": {
+       "items": 569.4351675565656,
+       "over_1s": 0.0,
+       "abandoned": 0.3245206087622155,
+       "meets_latency_cap": true
+      },
+      "(ii) wake at the drop": {
+       "items": 575.210299668321,
+       "over_1s": 0.11027231710787706,
+       "abandoned": 0.32441731475704755,
+       "meets_latency_cap": false
+      }
+     },
+     "rule_best_form": "(i) wake before every attempt",
+     "best_fixed": [
+      "robot e-L",
+      "cap-compliant pre-wake"
+     ],
+     "abandonment_cap": 0.31433035296558326,
+     "rule_twin_among_fixed_plans": {
+      "(i) wake before every attempt": {
+       "items": 569.4351675565656,
+       "abandoned": 0.3245206087622155,
+       "over_1s": 0.0,
+       "meets_latency_cap": true,
+       "meets_abandonment_cap": false
+      },
+      "(ii) wake at the drop": {
+       "items": 575.210299668321,
+       "abandoned": 0.32441731475704755,
+       "over_1s": 0.11027231710787706,
+       "meets_latency_cap": false,
+       "meets_abandonment_cap": false
+      }
+     }
+    },
+    "0.75": {
+     "rule_table": "TL",
+     "rule_forms_selection_half": {
+      "(i) wake before every attempt": {
+       "items": 563.6639623614263,
+       "over_1s": 0.0,
+       "abandoned": 0.3343111862392845,
+       "meets_latency_cap": true
+      },
+      "(ii) wake at the drop": {
+       "items": 580.626391007001,
+       "over_1s": 0.07888889683591575,
+       "abandoned": 0.33426748331318323,
+       "meets_latency_cap": false
+      }
+     },
+     "rule_best_form": "(i) wake before every attempt",
+     "best_fixed": [
+      "robot e-L",
+      "cap-compliant pre-wake"
+     ],
+     "abandonment_cap": 0.3143303529655832,
+     "rule_twin_among_fixed_plans": {
+      "(i) wake before every attempt": {
+       "items": 563.6639623614263,
+       "abandoned": 0.3343111862392845,
+       "over_1s": 0.0,
+       "meets_latency_cap": true,
+       "meets_abandonment_cap": false
+      },
+      "(ii) wake at the drop": {
+       "items": 580.626391007001,
+       "abandoned": 0.33426748331318323,
+       "over_1s": 0.07888889683591575,
+       "meets_latency_cap": false,
+       "meets_abandonment_cap": false
+      }
+     }
+    },
+    "0.95": {
+     "rule_table": "TL",
+     "rule_forms_selection_half": {
+      "(i) wake before every attempt": {
+       "items": 559.076475331081,
+       "over_1s": 0.0,
+       "abandoned": 0.3420781780512389,
+       "meets_latency_cap": true
+      },
+      "(ii) wake at the drop": {
+       "items": 588.7211860236596,
+       "over_1s": 0.019215946132785898,
+       "abandoned": 0.3420758803109086,
+       "meets_latency_cap": true
+      }
+     },
+     "rule_best_form": "(ii) wake at the drop",
+     "best_fixed": [
+      "robot e-L",
+      "cap-compliant pre-wake"
+     ],
+     "abandonment_cap": 0.3143303529655832,
+     "rule_twin_among_fixed_plans": {
+      "(i) wake before every attempt": {
+       "items": 559.076475331081,
+       "abandoned": 0.3420781780512389,
+       "over_1s": 0.0,
+       "meets_latency_cap": true,
+       "meets_abandonment_cap": false
+      },
+      "(ii) wake at the drop": {
+       "items": 588.7211860236596,
+       "abandoned": 0.3420758803109086,
+       "over_1s": 0.019215946132785898,
+       "meets_latency_cap": true,
+       "meets_abandonment_cap": false
+      }
+     }
+    }
+   }
+  },
+  "industrial": {
+   "theta": null,
+   "rows": {
+    "0.5": {
+     "rule_table": "TL",
+     "rule_forms_selection_half": {
+      "(i) wake before every attempt": {
+       "items": 987.9797895698109,
+       "over_1s": 0.0,
+       "abandoned": 0.324533610104363,
+       "meets_latency_cap": true
+      },
+      "(ii) wake at the drop": {
+       "items": 987.9797895698109,
+       "over_1s": 0.0,
+       "abandoned": 0.324533610104363,
+       "meets_latency_cap": true
+      }
+     },
+     "rule_best_form": "(i) wake before every attempt",
+     "best_fixed": [
+      "robot e-L",
+      "GPU awake"
+     ],
+     "abandonment_cap": 0.31433035296558326,
+     "rule_twin_among_fixed_plans": {}
+    },
+    "0.75": {
+     "rule_table": "TL",
+     "rule_forms_selection_half": {
+      "(i) wake before every attempt": {
+       "items": 978.4753862925029,
+       "over_1s": 0.0,
+       "abandoned": 0.3343228998529325,
+       "meets_latency_cap": true
+      },
+      "(ii) wake at the drop": {
+       "items": 978.4753862925029,
+       "over_1s": 0.0,
+       "abandoned": 0.3343228998529325,
+       "meets_latency_cap": true
+      }
+     },
+     "rule_best_form": "(i) wake before every attempt",
+     "best_fixed": [
+      "robot e-L",
+      "GPU awake"
+     ],
+     "abandonment_cap": 0.31433035296558315,
+     "rule_twin_among_fixed_plans": {}
+    },
+    "0.95": {
+     "rule_table": "TL",
+     "rule_forms_selection_half": {
+      "(i) wake before every attempt": {
+       "items": 970.9351389878411,
+       "over_1s": 0.0,
+       "abandoned": 0.34208142599261954,
+       "meets_latency_cap": true
+      },
+      "(ii) wake at the drop": {
+       "items": 970.9351389878411,
+       "over_1s": 0.0,
+       "abandoned": 0.34208142599261954,
+       "meets_latency_cap": true
+      }
+     },
+     "rule_best_form": "(i) wake before every attempt",
+     "best_fixed": [
+      "robot e-L",
+      "GPU awake"
+     ],
+     "abandonment_cap": 0.3143303529655833,
+     "rule_twin_among_fixed_plans": {}
+    }
+   }
+  },
+  "intervals": {
+   "light:0.5:rule best form vs best fixed (best cap-compliant forms):gain": {
+    "estimate": -0.05194751677066234,
+    "ci95_objects_resampled": [
+     -0.11939312878047187,
+     0.008858619091013877
+    ]
+   },
+   "light:0.5:rule best form vs best fixed (best cap-compliant forms):gain_equal_abandonment": {
+    "estimate": -0.05194751677066234,
+    "ci95_objects_resampled": [
+     -0.12101211043004895,
+     0.06404626346118583
+    ]
+   },
+   "light:0.5:rule best form vs best fixed (best cap-compliant forms):rule_abandoned": {
+    "estimate": 0.30522446593517916,
+    "ci95_objects_resampled": [
+     0.12750119469813329,
+     0.48542247887312234
+    ]
+   },
+   "light:0.5:rule best form vs best fixed (best cap-compliant forms):other_abandoned": {
+    "estimate": 0.3108251947455627,
+    "ci95_objects_resampled": [
+     0.153263452751235,
+     0.48256208124403566
+    ]
+   },
+   "light:0.5:rule best form vs best fixed (best cap-compliant forms):rule_over_1s": {
+    "estimate": 0.0,
+    "ci95_objects_resampled": [
+     0.0,
+     0.0
+    ]
+   },
+   "light:0.5:rule best form vs best fixed (best cap-compliant forms):other_over_1s": {
+    "estimate": 0.0,
+    "ci95_objects_resampled": [
+     0.0,
+     0.0
+    ]
+   },
+   "light:0.5:rule best form vs cap-compliant e-e-e:gain": {
+    "estimate": 0.0048571842574614,
+    "ci95_objects_resampled": [
+     -0.022139528083483337,
+     0.030012536483046467
+    ]
+   },
+   "light:0.5:rule best form vs cap-compliant e-e-e:gain_equal_abandonment": {
+    "estimate": 0.0048571842574614,
+    "ci95_objects_resampled": [
+     -0.04536661355488733,
+     0.030012536483046467
+    ]
+   },
+   "light:0.5:rule best form vs cap-compliant e-e-e:rule_abandoned": {
+    "estimate": 0.30522446593517916,
+    "ci95_objects_resampled": [
+     0.12750119469813329,
+     0.48542247887312234
+    ]
+   },
+   "light:0.5:rule best form vs cap-compliant e-e-e:other_abandoned": {
+    "estimate": 0.3075991360666105,
+    "ci95_objects_resampled": [
+     0.1326509210670607,
+     0.48850846166262535
+    ]
+   },
+   "light:0.5:rule best form vs cap-compliant e-e-e:rule_over_1s": {
+    "estimate": 0.0,
+    "ci95_objects_resampled": [
+     0.0,
+     0.0
+    ]
+   },
+   "light:0.5:rule best form vs cap-compliant e-e-e:other_over_1s": {
+    "estimate": 0.0,
+    "ci95_objects_resampled": [
+     0.0,
+     0.0
+    ]
+   },
+   "light:0.5:rule form (i) wake before every attempt:over_1s": {
+    "estimate": 0.0,
+    "ci95_objects_resampled": [
+     0.0,
+     0.0
+    ]
+   },
+   "light:0.5:rule form (i) wake before every attempt:items": {
+    "estimate": 584.267609133436,
+    "ci95_objects_resampled": [
+     440.80417038673045,
+     719.7339869732562
+    ]
+   },
+   "light:0.5:rule form (ii) wake at the drop:over_1s": {
+    "estimate": 0.10969064788607046,
+    "ci95_objects_resampled": [
+     0.10278224650128681,
+     0.11471253345340868
+    ]
+   },
+   "light:0.5:rule form (ii) wake at the drop:items": {
+    "estimate": 590.4503625081986,
+    "ci95_objects_resampled": [
+     444.16489254587736,
+     728.9227959043947
+    ]
+   },
+   "light:0.75:rule best form vs best fixed (best cap-compliant forms):gain": {
+    "estimate": -0.049494819205935014,
+    "ci95_objects_resampled": [
+     -0.11876671893088689,
+     0.016717227452555765
+    ]
+   },
+   "light:0.75:rule best form vs best fixed (best cap-compliant forms):gain_equal_abandonment": {
+    "estimate": -0.049494819205935014,
+    "ci95_objects_resampled": [
+     -0.12396545695465681,
+     0.07255362434682566
+    ]
+   },
+   "light:0.75:rule best form vs best fixed (best cap-compliant forms):rule_abandoned": {
+    "estimate": 0.3038968860584804,
+    "ci95_objects_resampled": [
+     0.122398829923304,
+     0.48723172853153585
+    ]
+   },
+   "light:0.75:rule best form vs best fixed (best cap-compliant forms):other_abandoned": {
+    "estimate": 0.3108251947455627,
+    "ci95_objects_resampled": [
+     0.15326345275123504,
+     0.48256208124403566
+    ]
+   },
+   "light:0.75:rule best form vs best fixed (best cap-compliant forms):rule_over_1s": {
+    "estimate": 0.0,
+    "ci95_objects_resampled": [
+     0.0,
+     0.0
+    ]
+   },
+   "light:0.75:rule best form vs best fixed (best cap-compliant forms):other_over_1s": {
+    "estimate": 0.0,
+    "ci95_objects_resampled": [
+     0.0,
+     0.0
+    ]
+   },
+   "light:0.75:rule best form vs cap-compliant e-e-e:gain": {
+    "estimate": 0.0074568407240867,
+    "ci95_objects_resampled": [
+     -0.033307681968089344,
+     0.044979615312571615
+    ]
+   },
+   "light:0.75:rule best form vs cap-compliant e-e-e:gain_equal_abandonment": {
+    "estimate": 0.0074568407240867,
+    "ci95_objects_resampled": [
+     -0.05542898171100864,
+     0.044979615312571615
+    ]
+   },
+   "light:0.75:rule best form vs cap-compliant e-e-e:rule_abandoned": {
+    "estimate": 0.3038968860584804,
+    "ci95_objects_resampled": [
+     0.122398829923304,
+     0.48723172853153585
+    ]
+   },
+   "light:0.75:rule best form vs cap-compliant e-e-e:other_abandoned": {
+    "estimate": 0.30759913606661055,
+    "ci95_objects_resampled": [
+     0.13265092106706075,
+     0.4885084616626254
+    ]
+   },
+   "light:0.75:rule best form vs cap-compliant e-e-e:rule_over_1s": {
+    "estimate": 0.0,
+    "ci95_objects_resampled": [
+     0.0,
+     0.0
+    ]
+   },
+   "light:0.75:rule best form vs cap-compliant e-e-e:other_over_1s": {
+    "estimate": 0.0,
+    "ci95_objects_resampled": [
+     0.0,
+     0.0
+    ]
+   },
+   "light:0.75:rule form (i) wake before every attempt:over_1s": {
+    "estimate": 0.0,
+    "ci95_objects_resampled": [
+     0.0,
+     0.0
+    ]
+   },
+   "light:0.75:rule form (i) wake before every attempt:items": {
+    "estimate": 585.7791623094685,
+    "ci95_objects_resampled": [
+     440.29545583084473,
+     723.5062259675268
+    ]
+   },
+   "light:0.75:rule form (ii) wake at the drop:over_1s": {
+    "estimate": 0.07866970243462727,
+    "ci95_objects_resampled": [
+     0.07615147108681443,
+     0.08050216124890285
+    ]
+   },
+   "light:0.75:rule form (ii) wake at the drop:items": {
+    "estimate": 603.4172857130611,
+    "ci95_objects_resampled": [
+     453.71973736401964,
+     745.4290595054896
+    ]
+   },
+   "light:0.95:rule best form vs best fixed (best cap-compliant forms):gain": {
+    "estimate": 0.002469366149240315,
+    "ci95_objects_resampled": [
+     -0.07196801231837446,
+     0.07514643827724979
+    ]
+   },
+   "light:0.95:rule best form vs best fixed (best cap-compliant forms):gain_equal_abandonment": {
+    "estimate": 0.002469366149240315,
+    "ci95_objects_resampled": [
+     -0.10500254408770313,
+     0.13464317017887592
+    ]
+   },
+   "light:0.95:rule best form vs best fixed (best cap-compliant forms):rule_abandoned": {
+    "estimate": 0.302784594507682,
+    "ci95_objects_resampled": [
+     0.11800321009332335,
+     0.4898262500828248
+    ]
+   },
+   "light:0.95:rule best form vs best fixed (best cap-compliant forms):other_abandoned": {
+    "estimate": 0.31082519474556264,
+    "ci95_objects_resampled": [
+     0.15326345275123499,
+     0.48256208124403577
+    ]
+   },
+   "light:0.95:rule best form vs best fixed (best cap-compliant forms):rule_over_1s": {
+    "estimate": 0.019205374695199187,
+    "ci95_objects_resampled": [
+     0.019085838383648284,
+     0.01929218029983102
+    ]
+   },
+   "light:0.95:rule best form vs best fixed (best cap-compliant forms):other_over_1s": {
+    "estimate": 0.0,
+    "ci95_objects_resampled": [
+     0.0,
+     0.0
+    ]
+   },
+   "light:0.95:rule best form vs cap-compliant e-e-e:gain": {
+    "estimate": 0.06253457734935286,
+    "ci95_objects_resampled": [
+     0.00762706316356071,
+     0.11321298370435755
+    ]
+   },
+   "light:0.95:rule best form vs cap-compliant e-e-e:gain_equal_abandonment": {
+    "estimate": 0.06253457734935286,
+    "ci95_objects_resampled": [
+     -0.04828061879990291,
+     0.11321298370435755
+    ]
+   },
+   "light:0.95:rule best form vs cap-compliant e-e-e:rule_abandoned": {
+    "estimate": 0.302784594507682,
+    "ci95_objects_resampled": [
+     0.11800321009332335,
+     0.4898262500828248
+    ]
+   },
+   "light:0.95:rule best form vs cap-compliant e-e-e:other_abandoned": {
+    "estimate": 0.3075991360666106,
+    "ci95_objects_resampled": [
+     0.13265092106706086,
+     0.4885084616626254
+    ]
+   },
+   "light:0.95:rule best form vs cap-compliant e-e-e:rule_over_1s": {
+    "estimate": 0.019205374695199187,
+    "ci95_objects_resampled": [
+     0.019085838383648284,
+     0.01929218029983102
+    ]
+   },
+   "light:0.95:rule best form vs cap-compliant e-e-e:other_over_1s": {
+    "estimate": 0.0,
+    "ci95_objects_resampled": [
+     0.0,
+     0.0
+    ]
+   },
+   "light:0.95:rule form (i) wake before every attempt:over_1s": {
+    "estimate": 0.0,
+    "ci95_objects_resampled": [
+     0.0,
+     0.0
+    ]
+   },
+   "light:0.95:rule form (i) wake before every attempt:items": {
+    "estimate": 587.0215259004642,
+    "ci95_objects_resampled": [
+     440.7428981654713,
+     726.8940889333967
+    ]
+   },
+   "light:0.95:rule form (ii) wake at the drop:over_1s": {
+    "estimate": 0.019205374695199187,
+    "ci95_objects_resampled": [
+     0.019085838383648284,
+     0.01929218029983102
+    ]
+   },
+   "light:0.95:rule form (ii) wake at the drop:items": {
+    "estimate": 617.8037504784872,
+    "ci95_objects_resampled": [
+     465.28402722851024,
+     762.4049736259277
+    ]
+   },
+   "industrial:0.5:rule best form vs best fixed (best cap-compliant forms):gain": {
+    "estimate": -0.02280779419097545,
+    "ci95_objects_resampled": [
+     -0.10259279567712809,
+     0.03827880752474278
+    ]
+   },
+   "industrial:0.5:rule best form vs best fixed (best cap-compliant forms):gain_equal_abandonment": {
+    "estimate": -0.02280779419097545,
+    "ci95_objects_resampled": [
+     -0.10237875324754508,
+     0.023109110095897174
+    ]
+   },
+   "industrial:0.5:rule best form vs best fixed (best cap-compliant forms):rule_abandoned": {
+    "estimate": 0.3052535439893409,
+    "ci95_objects_resampled": [
+     0.12750167805250134,
+     0.48545490555430915
+    ]
+   },
+   "industrial:0.5:rule best form vs best fixed (best cap-compliant forms):other_abandoned": {
+    "estimate": 0.31082519474556264,
+    "ci95_objects_resampled": [
+     0.15326345275123507,
+     0.48256208124403566
+    ]
+   },
+   "industrial:0.5:rule best form vs best fixed (best cap-compliant forms):rule_over_1s": {
+    "estimate": 0.0,
+    "ci95_objects_resampled": [
+     0.0,
+     0.0
+    ]
+   },
+   "industrial:0.5:rule best form vs best fixed (best cap-compliant forms):other_over_1s": {
+    "estimate": 0.0,
+    "ci95_objects_resampled": [
+     0.0,
+     0.0
+    ]
+   },
+   "industrial:0.5:rule best form vs cap-compliant e-e-e:gain": {
+    "estimate": 0.00570957268365424,
+    "ci95_objects_resampled": [
+     -0.021265411602880983,
+     0.030711552459523304
+    ]
+   },
+   "industrial:0.5:rule best form vs cap-compliant e-e-e:gain_equal_abandonment": {
+    "estimate": 0.00570957268365424,
+    "ci95_objects_resampled": [
+     -0.012730099877941863,
+     0.030711552459523304
+    ]
+   },
+   "industrial:0.5:rule best form vs cap-compliant e-e-e:rule_abandoned": {
+    "estimate": 0.3052535439893409,
+    "ci95_objects_resampled": [
+     0.12750167805250134,
+     0.48545490555430915
+    ]
+   },
+   "industrial:0.5:rule best form vs cap-compliant e-e-e:other_abandoned": {
+    "estimate": 0.30759913606661055,
+    "ci95_objects_resampled": [
+     0.13265092106706075,
+     0.4885084616626254
+    ]
+   },
+   "industrial:0.5:rule best form vs cap-compliant e-e-e:rule_over_1s": {
+    "estimate": 0.0,
+    "ci95_objects_resampled": [
+     0.0,
+     0.0
+    ]
+   },
+   "industrial:0.5:rule best form vs cap-compliant e-e-e:other_over_1s": {
+    "estimate": 0.0,
+    "ci95_objects_resampled": [
+     0.0,
+     0.0
+    ]
+   },
+   "industrial:0.5:rule form (i) wake before every attempt:over_1s": {
+    "estimate": 0.0,
+    "ci95_objects_resampled": [
+     0.0,
+     0.0
+    ]
+   },
+   "industrial:0.5:rule form (i) wake before every attempt:items": {
+    "estimate": 1013.1725561289023,
+    "ci95_objects_resampled": [
+     752.2497395284618,
+     1242.9605881423015
+    ]
+   },
+   "industrial:0.5:rule form (ii) wake at the drop:over_1s": {
+    "estimate": 0.0,
+    "ci95_objects_resampled": [
+     0.0,
+     0.0
+    ]
+   },
+   "industrial:0.5:rule form (ii) wake at the drop:items": {
+    "estimate": 1013.1725561289023,
+    "ci95_objects_resampled": [
+     752.2497395284618,
+     1242.9605881423015
+    ]
+   },
+   "industrial:0.75:rule best form vs best fixed (best cap-compliant forms):gain": {
+    "estimate": -0.019845210250131085,
+    "ci95_objects_resampled": [
+     -0.1019846496712051,
+     0.046224568415098435
+    ]
+   },
+   "industrial:0.75:rule best form vs best fixed (best cap-compliant forms):gain_equal_abandonment": {
+    "estimate": -0.019845210250131085,
+    "ci95_objects_resampled": [
+     -0.09932675050621637,
+     0.033646077010776806
+    ]
+   },
+   "industrial:0.75:rule best form vs best fixed (best cap-compliant forms):rule_abandoned": {
+    "estimate": 0.30392103037640794,
+    "ci95_objects_resampled": [
+     0.12239751076978127,
+     0.4872547507427703
+    ]
+   },
+   "industrial:0.75:rule best form vs best fixed (best cap-compliant forms):other_abandoned": {
+    "estimate": 0.31082519474556264,
+    "ci95_objects_resampled": [
+     0.15326345275123507,
+     0.48256208124403577
+    ]
+   },
+   "industrial:0.75:rule best form vs best fixed (best cap-compliant forms):rule_over_1s": {
+    "estimate": 0.0,
+    "ci95_objects_resampled": [
+     0.0,
+     0.0
+    ]
+   },
+   "industrial:0.75:rule best form vs best fixed (best cap-compliant forms):other_over_1s": {
+    "estimate": 0.0,
+    "ci95_objects_resampled": [
+     0.0,
+     0.0
+    ]
+   },
+   "industrial:0.75:rule best form vs cap-compliant e-e-e:gain": {
+    "estimate": 0.008758613610786226,
+    "ci95_objects_resampled": [
+     -0.032163604619789725,
+     0.0461713131544065
+    ]
+   },
+   "industrial:0.75:rule best form vs cap-compliant e-e-e:gain_equal_abandonment": {
+    "estimate": 0.008758613610786226,
+    "ci95_objects_resampled": [
+     -0.014794075225447099,
+     0.0461713131544065
+    ]
+   },
+   "industrial:0.75:rule best form vs cap-compliant e-e-e:rule_abandoned": {
+    "estimate": 0.30392103037640794,
+    "ci95_objects_resampled": [
+     0.12239751076978127,
+     0.4872547507427703
+    ]
+   },
+   "industrial:0.75:rule best form vs cap-compliant e-e-e:other_abandoned": {
+    "estimate": 0.3075991360666105,
+    "ci95_objects_resampled": [
+     0.13265092106706064,
+     0.4885084616626254
+    ]
+   },
+   "industrial:0.75:rule best form vs cap-compliant e-e-e:rule_over_1s": {
+    "estimate": 0.0,
+    "ci95_objects_resampled": [
+     0.0,
+     0.0
+    ]
+   },
+   "industrial:0.75:rule best form vs cap-compliant e-e-e:other_over_1s": {
+    "estimate": 0.0,
+    "ci95_objects_resampled": [
+     0.0,
+     0.0
+    ]
+   },
+   "industrial:0.75:rule form (i) wake before every attempt:over_1s": {
+    "estimate": 0.0,
+    "ci95_objects_resampled": [
+     0.0,
+     0.0
+    ]
+   },
+   "industrial:0.75:rule form (i) wake before every attempt:items": {
+    "estimate": 1016.2442228145848,
+    "ci95_objects_resampled": [
+     754.0941804094688,
+     1250.4741986685651
+    ]
+   },
+   "industrial:0.75:rule form (ii) wake at the drop:over_1s": {
+    "estimate": 0.0,
+    "ci95_objects_resampled": [
+     0.0,
+     0.0
+    ]
+   },
+   "industrial:0.75:rule form (ii) wake at the drop:items": {
+    "estimate": 1016.2442228145848,
+    "ci95_objects_resampled": [
+     754.0941804094688,
+     1250.4741986685651
+    ]
+   },
+   "industrial:0.95:rule best form vs best fixed (best cap-compliant forms):gain": {
+    "estimate": -0.017403060962664307,
+    "ci95_objects_resampled": [
+     -0.10247696815236401,
+     0.053620786164907175
+    ]
+   },
+   "industrial:0.95:rule best form vs best fixed (best cap-compliant forms):gain_equal_abandonment": {
+    "estimate": -0.017403060962664307,
+    "ci95_objects_resampled": [
+     -0.09679224607822788,
+     0.04331543339320384
+    ]
+   },
+   "industrial:0.95:rule best form vs best fixed (best cap-compliant forms):rule_abandoned": {
+    "estimate": 0.3027952992753003,
+    "ci95_objects_resampled": [
+     0.11800679618633625,
+     0.4898468249758164
+    ]
+   },
+   "industrial:0.95:rule best form vs best fixed (best cap-compliant forms):other_abandoned": {
+    "estimate": 0.31082519474556264,
+    "ci95_objects_resampled": [
+     0.15326345275123507,
+     0.48256208124403577
+    ]
+   },
+   "industrial:0.95:rule best form vs best fixed (best cap-compliant forms):rule_over_1s": {
+    "estimate": 0.0,
+    "ci95_objects_resampled": [
+     0.0,
+     0.0
+    ]
+   },
+   "industrial:0.95:rule best form vs best fixed (best cap-compliant forms):other_over_1s": {
+    "estimate": 0.0,
+    "ci95_objects_resampled": [
+     0.0,
+     0.0
+    ]
+   },
+   "industrial:0.95:rule best form vs cap-compliant e-e-e:gain": {
+    "estimate": 0.011272032057768167,
+    "ci95_objects_resampled": [
+     -0.040584754205805824,
+     0.058868116811866066
+    ]
+   },
+   "industrial:0.95:rule best form vs cap-compliant e-e-e:gain_equal_abandonment": {
+    "estimate": 0.011272032057768167,
+    "ci95_objects_resampled": [
+     -0.016027182185410674,
+     0.058868116811866066
+    ]
+   },
+   "industrial:0.95:rule best form vs cap-compliant e-e-e:rule_abandoned": {
+    "estimate": 0.3027952992753003,
+    "ci95_objects_resampled": [
+     0.11800679618633625,
+     0.4898468249758164
+    ]
+   },
+   "industrial:0.95:rule best form vs cap-compliant e-e-e:other_abandoned": {
+    "estimate": 0.3075991360666105,
+    "ci95_objects_resampled": [
+     0.13265092106706072,
+     0.4885084616626255
+    ]
+   },
+   "industrial:0.95:rule best form vs cap-compliant e-e-e:rule_over_1s": {
+    "estimate": 0.0,
+    "ci95_objects_resampled": [
+     0.0,
+     0.0
+    ]
+   },
+   "industrial:0.95:rule best form vs cap-compliant e-e-e:other_over_1s": {
+    "estimate": 0.0,
+    "ci95_objects_resampled": [
+     0.0,
+     0.0
+    ]
+   },
+   "industrial:0.95:rule form (i) wake before every attempt:over_1s": {
+    "estimate": 0.0,
+    "ci95_objects_resampled": [
+     0.0,
+     0.0
+    ]
+   },
+   "industrial:0.95:rule form (i) wake before every attempt:items": {
+    "estimate": 1018.7762923719574,
+    "ci95_objects_resampled": [
+     751.1127257670348,
+     1256.3877422023056
+    ]
+   },
+   "industrial:0.95:rule form (ii) wake at the drop:over_1s": {
+    "estimate": 0.0,
+    "ci95_objects_resampled": [
+     0.0,
+     0.0
+    ]
+   },
+   "industrial:0.95:rule form (ii) wake at the drop:items": {
+    "estimate": 1018.7762923719574,
+    "ci95_objects_resampled": [
+     751.1127257670348,
+     1256.3877422023056
+    ]
+   }
+  }
+ },
+ "b": {
+  "light": {
+   "theta": null,
+   "rows": {
+    "0.5": {
+     "rule_table": "TL",
+     "rule_forms_selection_half": {
+      "(i) wake before every attempt": {
+       "items": 603.0211924831336,
+       "over_1s": 0.0,
+       "abandoned": 0.2742179806170172,
+       "meets_latency_cap": true
+      },
+      "(ii) wake at the drop": {
+       "items": 610.4772465784608,
+       "over_1s": 0.10912832126085006,
+       "abandoned": 0.27268241935519916,
+       "meets_latency_cap": false
+      }
+     },
+     "rule_best_form": "(i) wake before every attempt",
+     "best_fixed": [
+      "robot L-e-L",
+      "cap-compliant pre-wake"
+     ],
+     "abandonment_cap": 0.31433035296558326,
+     "rule_twin_among_fixed_plans": {
+      "(i) wake before every attempt": {
+       "items": 603.0211924831336,
+       "abandoned": 0.2742179806170172,
+       "over_1s": 0.0,
+       "meets_latency_cap": true,
+       "meets_abandonment_cap": true
+      },
+      "(ii) wake at the drop": {
+       "items": 610.4772465784608,
+       "abandoned": 0.27268241935519916,
+       "over_1s": 0.10912832126085006,
+       "meets_latency_cap": false,
+       "meets_abandonment_cap": true
+      }
+     }
+    },
+    "0.75": {
+     "rule_table": "TL",
+     "rule_forms_selection_half": {
+      "(i) wake before every attempt": {
+       "items": 585.0280533069396,
+       "over_1s": 0.0,
+       "abandoned": 0.3026300190894418,
+       "meets_latency_cap": true
+      },
+      "(ii) wake at the drop": {
+       "items": 603.0888778096006,
+       "over_1s": 0.07884225586470149,
+       "abandoned": 0.30186161863523864,
+       "meets_latency_cap": false
+      }
+     },
+     "rule_best_form": "(i) wake before every attempt",
+     "best_fixed": [
+      "robot L-e-L",
+      "cap-compliant pre-wake"
+     ],
+     "abandonment_cap": 0.3143303529655832,
+     "rule_twin_among_fixed_plans": {
+      "(i) wake before every attempt": {
+       "items": 585.0280533069396,
+       "abandoned": 0.3026300190894418,
+       "over_1s": 0.0,
+       "meets_latency_cap": true,
+       "meets_abandonment_cap": true
+      },
+      "(ii) wake at the drop": {
+       "items": 603.0888778096006,
+       "abandoned": 0.30186161863523864,
+       "over_1s": 0.07884225586470149,
+       "meets_latency_cap": false,
+       "meets_abandonment_cap": true
+      }
+     }
+    },
+    "0.95": {
+     "rule_table": "TL",
+     "rule_forms_selection_half": {
+      "(i) wake before every attempt": {
+       "items": 563.8860221850359,
+       "over_1s": 0.0,
+       "abandoned": 0.33502766891159436,
+       "meets_latency_cap": true
+      },
+      "(ii) wake at the drop": {
+       "items": 593.7526222372084,
+       "over_1s": 0.019227156614012232,
+       "abandoned": 0.3349879549655141,
+       "meets_latency_cap": true
+      }
+     },
+     "rule_best_form": "(ii) wake at the drop",
+     "best_fixed": [
+      "robot L-e-L",
+      "cap-compliant pre-wake"
+     ],
+     "abandonment_cap": 0.3143303529655832,
+     "rule_twin_among_fixed_plans": {
+      "(i) wake before every attempt": {
+       "items": 563.8860221850359,
+       "abandoned": 0.33502766891159436,
+       "over_1s": 0.0,
+       "meets_latency_cap": true,
+       "meets_abandonment_cap": false
+      },
+      "(ii) wake at the drop": {
+       "items": 593.7526222372084,
+       "abandoned": 0.3349879549655141,
+       "over_1s": 0.019227156614012232,
+       "meets_latency_cap": true,
+       "meets_abandonment_cap": false
+      }
+     }
+    }
+   }
+  },
+  "industrial": {
+   "theta": null,
+   "rows": {
+    "0.5": {
+     "rule_table": "TL",
+     "rule_forms_selection_half": {
+      "(i) wake before every attempt": {
+       "items": 1045.8358542575786,
+       "over_1s": 0.0,
+       "abandoned": 0.273982943579404,
+       "meets_latency_cap": true
+      },
+      "(ii) wake at the drop": {
+       "items": 1045.8358542575786,
+       "over_1s": 0.0,
+       "abandoned": 0.273982943579404,
+       "meets_latency_cap": true
+      }
+     },
+     "rule_best_form": "(i) wake before every attempt",
+     "best_fixed": [
+      "robot e-L-e",
+      "GPU awake"
+     ],
+     "abandonment_cap": 0.31433035296558326,
+     "rule_twin_among_fixed_plans": {}
+    },
+    "0.75": {
+     "rule_table": "TL",
+     "rule_forms_selection_half": {
+      "(i) wake before every attempt": {
+       "items": 1015.3369154010769,
+       "over_1s": 0.0,
+       "abandoned": 0.30245211655142595,
+       "meets_latency_cap": true
+      },
+      "(ii) wake at the drop": {
+       "items": 1015.3369154010769,
+       "over_1s": 0.0,
+       "abandoned": 0.30245211655142595,
+       "meets_latency_cap": true
+      }
+     },
+     "rule_best_form": "(i) wake before every attempt",
+     "best_fixed": [
+      "robot e-L-e",
+      "GPU awake"
+     ],
+     "abandonment_cap": 0.31433035296558315,
+     "rule_twin_among_fixed_plans": {}
+    },
+    "0.95": {
+     "rule_table": "TL",
+     "rule_forms_selection_half": {
+      "(i) wake before every attempt": {
+       "items": 979.2417744563465,
+       "over_1s": 0.0,
+       "abandoned": 0.33498661017944137,
+       "meets_latency_cap": true
+      },
+      "(ii) wake at the drop": {
+       "items": 979.2417744563465,
+       "over_1s": 0.0,
+       "abandoned": 0.33498661017944137,
+       "meets_latency_cap": true
+      }
+     },
+     "rule_best_form": "(i) wake before every attempt",
+     "best_fixed": [
+      "robot e-L-e",
+      "GPU awake"
+     ],
+     "abandonment_cap": 0.3143303529655833,
+     "rule_twin_among_fixed_plans": {}
+    }
+   }
+  },
+  "intervals": {
+   "light:0.5:rule best form vs best fixed (best cap-compliant forms):gain": {
+    "estimate": -0.07617592954090124,
+    "ci95_objects_resampled": [
+     -0.15804527948077174,
+     0.010803720280153258
+    ]
+   },
+   "light:0.5:rule best form vs best fixed (best cap-compliant forms):gain_equal_abandonment": {
+    "estimate": -0.07617592954090124,
+    "ci95_objects_resampled": [
+     -0.15804527948077174,
+     0.04142244060534617
+    ]
+   },
+   "light:0.5:rule best form vs best fixed (best cap-compliant forms):rule_abandoned": {
+    "estimate": 0.2559323022964758,
+    "ci95_objects_resampled": [
+     0.11837470030987353,
+     0.4142894920846298
+    ]
+   },
+   "light:0.5:rule best form vs best fixed (best cap-compliant forms):other_abandoned": {
+    "estimate": 0.19751601014376696,
+    "ci95_objects_resampled": [
+     0.12612840927146765,
+     0.3059390837572986
+    ]
+   },
+   "light:0.5:rule best form vs best fixed (best cap-compliant forms):rule_over_1s": {
+    "estimate": 0.0,
+    "ci95_objects_resampled": [
+     0.0,
+     0.0
+    ]
+   },
+   "light:0.5:rule best form vs best fixed (best cap-compliant forms):other_over_1s": {
+    "estimate": 0.0,
+    "ci95_objects_resampled": [
+     0.0,
+     0.0
+    ]
+   },
+   "light:0.5:rule best form vs cap-compliant e-e-e:gain": {
+    "estimate": 0.06202682828057782,
+    "ci95_objects_resampled": [
+     0.0008669595534039787,
+     0.15142525108459817
+    ]
+   },
+   "light:0.5:rule best form vs cap-compliant e-e-e:gain_equal_abandonment": {
+    "estimate": 0.06202682828057782,
+    "ci95_objects_resampled": [
+     0.000852258715339599,
+     0.15142525108459817
+    ]
+   },
+   "light:0.5:rule best form vs cap-compliant e-e-e:rule_abandoned": {
+    "estimate": 0.2559323022964758,
+    "ci95_objects_resampled": [
+     0.11837470030987353,
+     0.4142894920846298
+    ]
+   },
+   "light:0.5:rule best form vs cap-compliant e-e-e:other_abandoned": {
+    "estimate": 0.3075991360666105,
+    "ci95_objects_resampled": [
+     0.1326509210670607,
+     0.48850846166262535
+    ]
+   },
+   "light:0.5:rule best form vs cap-compliant e-e-e:rule_over_1s": {
+    "estimate": 0.0,
+    "ci95_objects_resampled": [
+     0.0,
+     0.0
+    ]
+   },
+   "light:0.5:rule best form vs cap-compliant e-e-e:other_over_1s": {
+    "estimate": 0.0,
+    "ci95_objects_resampled": [
+     0.0,
+     0.0
+    ]
+   },
+   "light:0.5:rule form (i) wake before every attempt:over_1s": {
+    "estimate": 0.0,
+    "ci95_objects_resampled": [
+     0.0,
+     0.0
+    ]
+   },
+   "light:0.5:rule form (i) wake before every attempt:items": {
+    "estimate": 617.5085231177238,
+    "ci95_objects_resampled": [
+     490.66993556072833,
+     725.2453146278134
+    ]
+   },
+   "light:0.5:rule form (ii) wake at the drop:over_1s": {
+    "estimate": 0.10889177720929145,
+    "ci95_objects_resampled": [
+     0.10261011916894458,
+     0.11390340385403978
+    ]
+   },
+   "light:0.5:rule form (ii) wake at the drop:items": {
+    "estimate": 625.2338104955218,
+    "ci95_objects_resampled": [
+     496.2270320458257,
+     734.8020103300365
+    ]
+   },
+   "light:0.75:rule best form vs best fixed (best cap-compliant forms):gain": {
+    "estimate": -0.09248806454740444,
+    "ci95_objects_resampled": [
+     -0.191808377093271,
+     0.012319190527351635
+    ]
+   },
+   "light:0.75:rule best form vs best fixed (best cap-compliant forms):gain_equal_abandonment": {
+    "estimate": -0.09248806454740444,
+    "ci95_objects_resampled": [
+     -0.19223083725961862,
+     0.03755248514154195
+    ]
+   },
+   "light:0.75:rule best form vs best fixed (best cap-compliant forms):rule_abandoned": {
+    "estimate": 0.2730994444576321,
+    "ci95_objects_resampled": [
+     0.1175476657533159,
+     0.44400435684073514
+    ]
+   },
+   "light:0.75:rule best form vs best fixed (best cap-compliant forms):other_abandoned": {
+    "estimate": 0.19751601014376696,
+    "ci95_objects_resampled": [
+     0.1261284092714676,
+     0.30593908375729867
+    ]
+   },
+   "light:0.75:rule best form vs best fixed (best cap-compliant forms):rule_over_1s": {
+    "estimate": 0.0,
+    "ci95_objects_resampled": [
+     0.0,
+     0.0
+    ]
+   },
+   "light:0.75:rule best form vs best fixed (best cap-compliant forms):other_over_1s": {
+    "estimate": 0.0,
+    "ci95_objects_resampled": [
+     0.0,
+     0.0
+    ]
+   },
+   "light:0.75:rule best form vs cap-compliant e-e-e:gain": {
+    "estimate": 0.043274421239666294,
+    "ci95_objects_resampled": [
+     -0.010523288038760683,
+     0.11044145281254103
+    ]
+   },
+   "light:0.75:rule best form vs cap-compliant e-e-e:gain_equal_abandonment": {
+    "estimate": 0.043274421239666294,
+    "ci95_objects_resampled": [
+     -0.030149052212400815,
+     0.11044145281254103
+    ]
+   },
+   "light:0.75:rule best form vs cap-compliant e-e-e:rule_abandoned": {
+    "estimate": 0.2730994444576321,
+    "ci95_objects_resampled": [
+     0.1175476657533159,
+     0.44400435684073514
+    ]
+   },
+   "light:0.75:rule best form vs cap-compliant e-e-e:other_abandoned": {
+    "estimate": 0.30759913606661055,
+    "ci95_objects_resampled": [
+     0.13265092106706075,
+     0.4885084616626254
+    ]
+   },
+   "light:0.75:rule best form vs cap-compliant e-e-e:rule_over_1s": {
+    "estimate": 0.0,
+    "ci95_objects_resampled": [
+     0.0,
+     0.0
+    ]
+   },
+   "light:0.75:rule best form vs cap-compliant e-e-e:other_over_1s": {
+    "estimate": 0.0,
+    "ci95_objects_resampled": [
+     0.0,
+     0.0
+    ]
+   },
+   "light:0.75:rule form (i) wake before every attempt:over_1s": {
+    "estimate": 0.0,
+    "ci95_objects_resampled": [
+     0.0,
+     0.0
+    ]
+   },
+   "light:0.75:rule form (i) wake before every attempt:items": {
+    "estimate": 606.6050592236115,
+    "ci95_objects_resampled": [
+     472.8419615676297,
+     726.2460873448047
+    ]
+   },
+   "light:0.75:rule form (ii) wake at the drop:over_1s": {
+    "estimate": 0.07870205790805701,
+    "ci95_objects_resampled": [
+     0.07614013731058025,
+     0.08058942398704388
+    ]
+   },
+   "light:0.75:rule form (ii) wake at the drop:items": {
+    "estimate": 625.264628926262,
+    "ci95_objects_resampled": [
+     487.64077190304715,
+     748.1555472671826
+    ]
+   },
+   "light:0.95:rule best form vs best fixed (best cap-compliant forms):gain": {
+    "estimate": -0.06847972390357338,
+    "ci95_objects_resampled": [
+     -0.19266237624661975,
+     0.06409987980974356
+    ]
+   },
+   "light:0.95:rule best form vs best fixed (best cap-compliant forms):gain_equal_abandonment": {
+    "estimate": -0.06847972390357338,
+    "ci95_objects_resampled": [
+     -0.20383400949811598,
+     0.08468328425187939
+    ]
+   },
+   "light:0.95:rule best form vs best fixed (best cap-compliant forms):rule_abandoned": {
+    "estimate": 0.2959206408590033,
+    "ci95_objects_resampled": [
+     0.11708940722540744,
+     0.4802799221357196
+    ]
+   },
+   "light:0.95:rule best form vs best fixed (best cap-compliant forms):other_abandoned": {
+    "estimate": 0.19751601014376705,
+    "ci95_objects_resampled": [
+     0.1261284092714676,
+     0.3059390837572986
+    ]
+   },
+   "light:0.95:rule best form vs best fixed (best cap-compliant forms):rule_over_1s": {
+    "estimate": 0.01921864187399122,
+    "ci95_objects_resampled": [
+     0.019087193019204734,
+     0.019310427315287045
+    ]
+   },
+   "light:0.95:rule best form vs best fixed (best cap-compliant forms):other_over_1s": {
+    "estimate": 0.0,
+    "ci95_objects_resampled": [
+     0.0,
+     0.0
+    ]
+   },
+   "light:0.95:rule best form vs cap-compliant e-e-e:gain": {
+    "estimate": 0.07087437525859186,
+    "ci95_objects_resampled": [
+     0.015641704991250973,
+     0.12651666315351778
+    ]
+   },
+   "light:0.95:rule best form vs cap-compliant e-e-e:gain_equal_abandonment": {
+    "estimate": 0.07087437525859186,
+    "ci95_objects_resampled": [
+     -0.04404432914492334,
+     0.12651666315351778
+    ]
+   },
+   "light:0.95:rule best form vs cap-compliant e-e-e:rule_abandoned": {
+    "estimate": 0.2959206408590033,
+    "ci95_objects_resampled": [
+     0.11708940722540744,
+     0.4802799221357196
+    ]
+   },
+   "light:0.95:rule best form vs cap-compliant e-e-e:other_abandoned": {
+    "estimate": 0.3075991360666106,
+    "ci95_objects_resampled": [
+     0.13265092106706086,
+     0.4885084616626254
+    ]
+   },
+   "light:0.95:rule best form vs cap-compliant e-e-e:rule_over_1s": {
+    "estimate": 0.01921864187399122,
+    "ci95_objects_resampled": [
+     0.019087193019204734,
+     0.019310427315287045
+    ]
+   },
+   "light:0.95:rule best form vs cap-compliant e-e-e:other_over_1s": {
+    "estimate": 0.0,
+    "ci95_objects_resampled": [
+     0.0,
+     0.0
+    ]
+   },
+   "light:0.95:rule form (i) wake before every attempt:over_1s": {
+    "estimate": 0.0,
+    "ci95_objects_resampled": [
+     0.0,
+     0.0
+    ]
+   },
+   "light:0.95:rule form (i) wake before every attempt:items": {
+    "estimate": 591.6644636410022,
+    "ci95_objects_resampled": [
+     449.1703633177286,
+     727.3987423370579
+    ]
+   },
+   "light:0.95:rule form (ii) wake at the drop:over_1s": {
+    "estimate": 0.01921864187399122,
+    "ci95_objects_resampled": [
+     0.019087193019204734,
+     0.019310427315287045
+    ]
+   },
+   "light:0.95:rule form (ii) wake at the drop:items": {
+    "estimate": 622.6528711907881,
+    "ci95_objects_resampled": [
+     474.4944056633559,
+     763.1545463304816
+    ]
+   },
+   "industrial:0.5:rule best form vs best fixed (best cap-compliant forms):gain": {
+    "estimate": -0.0352252031922583,
+    "ci95_objects_resampled": [
+     -0.10131781128955954,
+     0.015114432647200237
+    ]
+   },
+   "industrial:0.5:rule best form vs best fixed (best cap-compliant forms):gain_equal_abandonment": {
+    "estimate": -0.0352252031922583,
+    "ci95_objects_resampled": [
+     -0.10131781128955954,
+     0.015102579853115965
+    ]
+   },
+   "industrial:0.5:rule best form vs best fixed (best cap-compliant forms):rule_abandoned": {
+    "estimate": 0.25569955449949433,
+    "ci95_objects_resampled": [
+     0.11834129008013267,
+     0.4138912628606504
+    ]
+   },
+   "industrial:0.5:rule best form vs best fixed (best cap-compliant forms):other_abandoned": {
+    "estimate": 0.21628034836588625,
+    "ci95_objects_resampled": [
+     0.11980967193288622,
+     0.33352783943947034
+    ]
+   },
+   "industrial:0.5:rule best form vs best fixed (best cap-compliant forms):rule_over_1s": {
+    "estimate": 0.0,
+    "ci95_objects_resampled": [
+     0.0,
+     0.0
+    ]
+   },
+   "industrial:0.5:rule best form vs best fixed (best cap-compliant forms):other_over_1s": {
+    "estimate": 0.0,
+    "ci95_objects_resampled": [
+     0.0,
+     0.0
+    ]
+   },
+   "industrial:0.5:rule best form vs cap-compliant e-e-e:gain": {
+    "estimate": 0.0625868736324382,
+    "ci95_objects_resampled": [
+     0.0020576317113624567,
+     0.1649737345909877
+    ]
+   },
+   "industrial:0.5:rule best form vs cap-compliant e-e-e:gain_equal_abandonment": {
+    "estimate": 0.0625868736324382,
+    "ci95_objects_resampled": [
+     0.0020411074819260194,
+     0.1649737345909877
+    ]
+   },
+   "industrial:0.5:rule best form vs cap-compliant e-e-e:rule_abandoned": {
+    "estimate": 0.25569955449949433,
+    "ci95_objects_resampled": [
+     0.11834129008013267,
+     0.4138912628606504
+    ]
+   },
+   "industrial:0.5:rule best form vs cap-compliant e-e-e:other_abandoned": {
+    "estimate": 0.30759913606661055,
+    "ci95_objects_resampled": [
+     0.13265092106706075,
+     0.4885084616626254
+    ]
+   },
+   "industrial:0.5:rule best form vs cap-compliant e-e-e:rule_over_1s": {
+    "estimate": 0.0,
+    "ci95_objects_resampled": [
+     0.0,
+     0.0
+    ]
+   },
+   "industrial:0.5:rule best form vs cap-compliant e-e-e:other_over_1s": {
+    "estimate": 0.0,
+    "ci95_objects_resampled": [
+     0.0,
+     0.0
+    ]
+   },
+   "industrial:0.5:rule form (i) wake before every attempt:over_1s": {
+    "estimate": 0.0,
+    "ci95_objects_resampled": [
+     0.0,
+     0.0
+    ]
+   },
+   "industrial:0.5:rule form (i) wake before every attempt:items": {
+    "estimate": 1070.4719216248682,
+    "ci95_objects_resampled": [
+     847.3802129036407,
+     1252.9392872657224
+    ]
+   },
+   "industrial:0.5:rule form (ii) wake at the drop:over_1s": {
+    "estimate": 0.0,
+    "ci95_objects_resampled": [
+     0.0,
+     0.0
+    ]
+   },
+   "industrial:0.5:rule form (ii) wake at the drop:items": {
+    "estimate": 1070.4719216248682,
+    "ci95_objects_resampled": [
+     847.3802129036407,
+     1252.9392872657224
+    ]
+   },
+   "industrial:0.75:rule best form vs best fixed (best cap-compliant forms):gain": {
+    "estimate": -0.05169798619341126,
+    "ci95_objects_resampled": [
+     -0.14384967628303844,
+     0.020765593877800206
+    ]
+   },
+   "industrial:0.75:rule best form vs best fixed (best cap-compliant forms):gain_equal_abandonment": {
+    "estimate": -0.05169798619341126,
+    "ci95_objects_resampled": [
+     -0.14384967628303844,
+     0.020765593877800206
+    ]
+   },
+   "industrial:0.75:rule best form vs best fixed (best cap-compliant forms):rule_abandoned": {
+    "estimate": 0.27292434883536626,
+    "ci95_objects_resampled": [
+     0.11751203300293826,
+     0.44376197406810697
+    ]
+   },
+   "industrial:0.75:rule best form vs best fixed (best cap-compliant forms):other_abandoned": {
+    "estimate": 0.21628034836588628,
+    "ci95_objects_resampled": [
+     0.11980967193288622,
+     0.33352783943947034
+    ]
+   },
+   "industrial:0.75:rule best form vs best fixed (best cap-compliant forms):rule_over_1s": {
+    "estimate": 0.0,
+    "ci95_objects_resampled": [
+     0.0,
+     0.0
+    ]
+   },
+   "industrial:0.75:rule best form vs best fixed (best cap-compliant forms):other_over_1s": {
+    "estimate": 0.0,
+    "ci95_objects_resampled": [
+     0.0,
+     0.0
+    ]
+   },
+   "industrial:0.75:rule best form vs cap-compliant e-e-e:gain": {
+    "estimate": 0.04444402511780288,
+    "ci95_objects_resampled": [
+     -0.009118337111790291,
+     0.11956028063753657
+    ]
+   },
+   "industrial:0.75:rule best form vs cap-compliant e-e-e:gain_equal_abandonment": {
+    "estimate": 0.04444402511780288,
+    "ci95_objects_resampled": [
+     -0.0057810015099033964,
+     0.11956028063753657
+    ]
+   },
+   "industrial:0.75:rule best form vs cap-compliant e-e-e:rule_abandoned": {
+    "estimate": 0.27292434883536626,
+    "ci95_objects_resampled": [
+     0.11751203300293826,
+     0.44376197406810697
+    ]
+   },
+   "industrial:0.75:rule best form vs cap-compliant e-e-e:other_abandoned": {
+    "estimate": 0.3075991360666105,
+    "ci95_objects_resampled": [
+     0.13265092106706064,
+     0.4885084616626254
+    ]
+   },
+   "industrial:0.75:rule best form vs cap-compliant e-e-e:rule_over_1s": {
+    "estimate": 0.0,
+    "ci95_objects_resampled": [
+     0.0,
+     0.0
+    ]
+   },
+   "industrial:0.75:rule best form vs cap-compliant e-e-e:other_over_1s": {
+    "estimate": 0.0,
+    "ci95_objects_resampled": [
+     0.0,
+     0.0
+    ]
+   },
+   "industrial:0.75:rule form (i) wake before every attempt:over_1s": {
+    "estimate": 0.0,
+    "ci95_objects_resampled": [
+     0.0,
+     0.0
+    ]
+   },
+   "industrial:0.75:rule form (i) wake before every attempt:items": {
+    "estimate": 1052.1944420181246,
+    "ci95_objects_resampled": [
+     813.5668652548351,
+     1255.2578376804677
+    ]
+   },
+   "industrial:0.75:rule form (ii) wake at the drop:over_1s": {
+    "estimate": 0.0,
+    "ci95_objects_resampled": [
+     0.0,
+     0.0
+    ]
+   },
+   "industrial:0.75:rule form (ii) wake at the drop:items": {
+    "estimate": 1052.1944420181246,
+    "ci95_objects_resampled": [
+     813.5668652548351,
+     1255.2578376804677
+    ]
+   },
+   "industrial:0.95:rule best form vs best fixed (best cap-compliant forms):gain": {
+    "estimate": -0.0745874178009357,
+    "ci95_objects_resampled": [
+     -0.19832164101106145,
+     0.024289807864374527
+    ]
+   },
+   "industrial:0.95:rule best form vs best fixed (best cap-compliant forms):gain_equal_abandonment": {
+    "estimate": -0.0745874178009357,
+    "ci95_objects_resampled": [
+     -0.19225844744891493,
+     0.024289807864374527
+    ]
+   },
+   "industrial:0.95:rule best form vs best fixed (best cap-compliant forms):rule_abandoned": {
+    "estimate": 0.2959189840167052,
+    "ci95_objects_resampled": [
+     0.11708552087521093,
+     0.4802673889755307
+    ]
+   },
+   "industrial:0.95:rule best form vs best fixed (best cap-compliant forms):other_abandoned": {
+    "estimate": 0.21628034836588625,
+    "ci95_objects_resampled": [
+     0.11980967193288622,
+     0.33352783943947045
+    ]
+   },
+   "industrial:0.95:rule best form vs best fixed (best cap-compliant forms):rule_over_1s": {
+    "estimate": 0.0,
+    "ci95_objects_resampled": [
+     0.0,
+     0.0
+    ]
+   },
+   "industrial:0.95:rule best form vs best fixed (best cap-compliant forms):other_over_1s": {
+    "estimate": 0.0,
+    "ci95_objects_resampled": [
+     0.0,
+     0.0
+    ]
+   },
+   "industrial:0.95:rule best form vs cap-compliant e-e-e:gain": {
+    "estimate": 0.019233986825405225,
+    "ci95_objects_resampled": [
+     -0.03245181830410544,
+     0.0715297264426869
+    ]
+   },
+   "industrial:0.95:rule best form vs cap-compliant e-e-e:gain_equal_abandonment": {
+    "estimate": 0.019233986825405225,
+    "ci95_objects_resampled": [
+     -0.013266412030757038,
+     0.0715297264426869
+    ]
+   },
+   "industrial:0.95:rule best form vs cap-compliant e-e-e:rule_abandoned": {
+    "estimate": 0.2959189840167052,
+    "ci95_objects_resampled": [
+     0.11708552087521093,
+     0.4802673889755307
+    ]
+   },
+   "industrial:0.95:rule best form vs cap-compliant e-e-e:other_abandoned": {
+    "estimate": 0.3075991360666105,
+    "ci95_objects_resampled": [
+     0.13265092106706072,
+     0.4885084616626255
+    ]
+   },
+   "industrial:0.95:rule best form vs cap-compliant e-e-e:rule_over_1s": {
+    "estimate": 0.0,
+    "ci95_objects_resampled": [
+     0.0,
+     0.0
+    ]
+   },
+   "industrial:0.95:rule best form vs cap-compliant e-e-e:other_over_1s": {
+    "estimate": 0.0,
+    "ci95_objects_resampled": [
+     0.0,
+     0.0
+    ]
+   },
+   "industrial:0.95:rule form (i) wake before every attempt:over_1s": {
+    "estimate": 0.0,
+    "ci95_objects_resampled": [
+     0.0,
+     0.0
+    ]
+   },
+   "industrial:0.95:rule form (i) wake before every attempt:items": {
+    "estimate": 1026.7973297398169,
+    "ci95_objects_resampled": [
+     767.8017419882688,
+     1257.6525001161644
+    ]
+   },
+   "industrial:0.95:rule form (ii) wake at the drop:over_1s": {
+    "estimate": 0.0,
+    "ci95_objects_resampled": [
+     0.0,
+     0.0
+    ]
+   },
+   "industrial:0.95:rule form (ii) wake at the drop:items": {
+    "estimate": 1026.7973297398169,
+    "ci95_objects_resampled": [
+     767.8017419882688,
+     1257.6525001161644
+    ]
+   }
+  }
+ },
+ "c": {
+  "light": {
+   "theta": null,
+   "rows": {
+    "0.5": {
+     "rule_table": "TL",
+     "rule_forms_selection_half": {
+      "(i) wake before every attempt": {
+       "items": 567.6413966320791,
+       "over_1s": 0.0,
+       "abandoned": 0.32666892726083296,
+       "meets_latency_cap": true
+      },
+      "(ii) wake at the drop": {
+       "items": 573.2613497910303,
+       "over_1s": 0.11010809698271096,
+       "abandoned": 0.32670532010367803,
+       "meets_latency_cap": false
+      }
+     },
+     "rule_best_form": "(i) wake before every attempt",
+     "best_fixed": [
+      "robot e-L-L",
+      "cap-compliant pre-wake"
+     ],
+     "abandonment_cap": 0.31433035296558326,
+     "rule_twin_among_fixed_plans": {
+      "(i) wake before every attempt": {
+       "items": 567.6413966320791,
+       "abandoned": 0.32666892726083296,
+       "over_1s": 0.0,
+       "meets_latency_cap": true,
+       "meets_abandonment_cap": false
+      },
+      "(ii) wake at the drop": {
+       "items": 573.2613497910303,
+       "abandoned": 0.32670532010367803,
+       "over_1s": 0.11010809698271096,
+       "meets_latency_cap": false,
+       "meets_abandonment_cap": false
+      }
+     }
+    },
+    "0.75": {
+     "rule_table": "TL",
+     "rule_forms_selection_half": {
+      "(i) wake before every attempt": {
+       "items": 562.5661107635868,
+       "over_1s": 0.0,
+       "abandoned": 0.3356169793987811,
+       "meets_latency_cap": true
+      },
+      "(ii) wake at the drop": {
+       "items": 579.4610614836204,
+       "over_1s": 0.07879706057493507,
+       "abandoned": 0.3356268589332799,
+       "meets_latency_cap": false
+      }
+     },
+     "rule_best_form": "(i) wake before every attempt",
+     "best_fixed": [
+      "robot e-L-L",
+      "cap-compliant pre-wake"
+     ],
+     "abandonment_cap": 0.3143303529655832,
+     "rule_twin_among_fixed_plans": {
+      "(i) wake before every attempt": {
+       "items": 562.5661107635868,
+       "abandoned": 0.3356169793987811,
+       "over_1s": 0.0,
+       "meets_latency_cap": true,
+       "meets_abandonment_cap": false
+      },
+      "(ii) wake at the drop": {
+       "items": 579.4610614836204,
+       "abandoned": 0.3356268589332799,
+       "over_1s": 0.07879706057493507,
+       "meets_latency_cap": false,
+       "meets_abandonment_cap": false
+      }
+     }
+    },
+    "0.95": {
+     "rule_table": "TL",
+     "rule_forms_selection_half": {
+      "(i) wake before every attempt": {
+       "items": 558.8355430970198,
+       "over_1s": 0.0,
+       "abandoned": 0.3423633557706416,
+       "meets_latency_cap": true
+      },
+      "(ii) wake at the drop": {
+       "items": 588.4733259238592,
+       "over_1s": 0.01921032680598324,
+       "abandoned": 0.3423634848458262,
+       "meets_latency_cap": true
+      }
+     },
+     "rule_best_form": "(ii) wake at the drop",
+     "best_fixed": [
+      "robot e-L-L",
+      "cap-compliant pre-wake"
+     ],
+     "abandonment_cap": 0.3143303529655832,
+     "rule_twin_among_fixed_plans": {
+      "(i) wake before every attempt": {
+       "items": 558.8355430970198,
+       "abandoned": 0.3423633557706416,
+       "over_1s": 0.0,
+       "meets_latency_cap": true,
+       "meets_abandonment_cap": false
+      },
+      "(ii) wake at the drop": {
+       "items": 588.4733259238592,
+       "abandoned": 0.3423634848458262,
+       "over_1s": 0.01921032680598324,
+       "meets_latency_cap": true,
+       "meets_abandonment_cap": false
+      }
+     }
+    }
+   }
+  },
+  "industrial": {
+   "theta": null,
+   "rows": {
+    "0.5": {
+     "rule_table": "TL",
+     "rule_forms_selection_half": {
+      "(i) wake before every attempt": {
+       "items": 984.8327429278213,
+       "over_1s": 0.0,
+       "abandoned": 0.3266876797490679,
+       "meets_latency_cap": true
+      },
+      "(ii) wake at the drop": {
+       "items": 984.8327429278213,
+       "over_1s": 0.0,
+       "abandoned": 0.3266876797490679,
+       "meets_latency_cap": true
+      }
+     },
+     "rule_best_form": "(i) wake before every attempt",
+     "best_fixed": [
+      "robot e-L-L",
+      "GPU awake"
+     ],
+     "abandonment_cap": 0.31433035296558326,
+     "rule_twin_among_fixed_plans": {}
+    },
+    "0.75": {
+     "rule_table": "TL",
+     "rule_forms_selection_half": {
+      "(i) wake before every attempt": {
+       "items": 976.5475547499359,
+       "over_1s": 0.0,
+       "abandoned": 0.3356332158783435,
+       "meets_latency_cap": true
+      },
+      "(ii) wake at the drop": {
+       "items": 976.5475547499359,
+       "over_1s": 0.0,
+       "abandoned": 0.3356332158783435,
+       "meets_latency_cap": true
+      }
+     },
+     "rule_best_form": "(i) wake before every attempt",
+     "best_fixed": [
+      "robot e-L-L",
+      "GPU awake"
+     ],
+     "abandonment_cap": 0.31433035296558315,
+     "rule_twin_among_fixed_plans": {}
+    },
+    "0.95": {
+     "rule_table": "TL",
+     "rule_forms_selection_half": {
+      "(i) wake before every attempt": {
+       "items": 970.5118362644723,
+       "over_1s": 0.0,
+       "abandoned": 0.3423676755131665,
+       "meets_latency_cap": true
+      },
+      "(ii) wake at the drop": {
+       "items": 970.5118362644723,
+       "over_1s": 0.0,
+       "abandoned": 0.3423676755131665,
+       "meets_latency_cap": true
+      }
+     },
+     "rule_best_form": "(i) wake before every attempt",
+     "best_fixed": [
+      "robot e-L-L",
+      "GPU awake"
+     ],
+     "abandonment_cap": 0.3143303529655833,
+     "rule_twin_among_fixed_plans": {}
+    }
+   }
+  },
+  "intervals": {
+   "light:0.5:rule best form vs best fixed (best cap-compliant forms):gain": {
+    "estimate": -0.035405244386038426,
+    "ci95_objects_resampled": [
+     -0.06552875843554819,
+     0.007104734349092613
+    ]
+   },
+   "light:0.5:rule best form vs best fixed (best cap-compliant forms):gain_equal_abandonment": {
+    "estimate": -0.035405244386038426,
+    "ci95_objects_resampled": [
+     -0.08168407647610305,
+     0.053158454819229
+    ]
+   },
+   "light:0.5:rule best form vs best fixed (best cap-compliant forms):rule_abandoned": {
+    "estimate": 0.30895805116442776,
+    "ci95_objects_resampled": [
+     0.12969806465151337,
+     0.4929164174104904
+    ]
+   },
+   "light:0.5:rule best form vs best fixed (best cap-compliant forms):other_abandoned": {
+    "estimate": 0.3074793588783387,
+    "ci95_objects_resampled": [
+     0.14536904762128366,
+     0.4940250470021829
+    ]
+   },
+   "light:0.5:rule best form vs best fixed (best cap-compliant forms):rule_over_1s": {
+    "estimate": 0.0,
+    "ci95_objects_resampled": [
+     0.0,
+     0.0
+    ]
+   },
+   "light:0.5:rule best form vs best fixed (best cap-compliant forms):other_over_1s": {
+    "estimate": 0.0,
+    "ci95_objects_resampled": [
+     0.0,
+     0.0
+    ]
+   },
+   "light:0.5:rule best form vs cap-compliant e-e-e:gain": {
+    "estimate": 0.00019526723332652374,
+    "ci95_objects_resampled": [
+     -0.03126747498802981,
+     0.026111078371199796
+    ]
+   },
+   "light:0.5:rule best form vs cap-compliant e-e-e:gain_equal_abandonment": {
+    "estimate": 0.00019526723332652374,
+    "ci95_objects_resampled": [
+     -0.05428464481746833,
+     0.026111078371199796
+    ]
+   },
+   "light:0.5:rule best form vs cap-compliant e-e-e:rule_abandoned": {
+    "estimate": 0.30895805116442776,
+    "ci95_objects_resampled": [
+     0.12969806465151337,
+     0.4929164174104904
+    ]
+   },
+   "light:0.5:rule best form vs cap-compliant e-e-e:other_abandoned": {
+    "estimate": 0.3075991360666105,
+    "ci95_objects_resampled": [
+     0.1326509210670607,
+     0.48850846166262535
+    ]
+   },
+   "light:0.5:rule best form vs cap-compliant e-e-e:rule_over_1s": {
+    "estimate": 0.0,
+    "ci95_objects_resampled": [
+     0.0,
+     0.0
+    ]
+   },
+   "light:0.5:rule best form vs cap-compliant e-e-e:other_over_1s": {
+    "estimate": 0.0,
+    "ci95_objects_resampled": [
+     0.0,
+     0.0
+    ]
+   },
+   "light:0.5:rule form (i) wake before every attempt:over_1s": {
+    "estimate": 0.0,
+    "ci95_objects_resampled": [
+     0.0,
+     0.0
+    ]
+   },
+   "light:0.5:rule form (i) wake before every attempt:items": {
+    "estimate": 581.5569681027084,
+    "ci95_objects_resampled": [
+     434.4791981706955,
+     718.0655282129383
+    ]
+   },
+   "light:0.5:rule form (ii) wake at the drop:over_1s": {
+    "estimate": 0.10964771041589097,
+    "ci95_objects_resampled": [
+     0.1028345678479082,
+     0.11462696969307955
+    ]
+   },
+   "light:0.5:rule form (ii) wake at the drop:items": {
+    "estimate": 587.5401016999566,
+    "ci95_objects_resampled": [
+     437.35947066674623,
+     727.3693058153091
+    ]
+   },
+   "light:0.75:rule best form vs best fixed (best cap-compliant forms):gain": {
+    "estimate": -0.031130469353470525,
+    "ci95_objects_resampled": [
+     -0.07022036366216469,
+     0.01778404408809668
+    ]
+   },
+   "light:0.75:rule best form vs best fixed (best cap-compliant forms):gain_equal_abandonment": {
+    "estimate": -0.031130469353470525,
+    "ci95_objects_resampled": [
+     -0.08624081940133026,
+     0.06175061887765589
+    ]
+   },
+   "light:0.75:rule best form vs best fixed (best cap-compliant forms):rule_abandoned": {
+    "estimate": 0.3061629368793754,
+    "ci95_objects_resampled": [
+     0.12272280260994063,
+     0.4912942327161407
+    ]
+   },
+   "light:0.75:rule best form vs best fixed (best cap-compliant forms):other_abandoned": {
+    "estimate": 0.3074793588783387,
+    "ci95_objects_resampled": [
+     0.14536904762128364,
+     0.49402504700218286
+    ]
+   },
+   "light:0.75:rule best form vs best fixed (best cap-compliant forms):rule_over_1s": {
+    "estimate": 0.0,
+    "ci95_objects_resampled": [
+     0.0,
+     0.0
+    ]
+   },
+   "light:0.75:rule best form vs best fixed (best cap-compliant forms):other_over_1s": {
+    "estimate": 0.0,
+    "ci95_objects_resampled": [
+     0.0,
+     0.0
+    ]
+   },
+   "light:0.75:rule best form vs cap-compliant e-e-e:gain": {
+    "estimate": 0.004627812331853942,
+    "ci95_objects_resampled": [
+     -0.03902602698015028,
+     0.04211167862747041
+    ]
+   },
+   "light:0.75:rule best form vs cap-compliant e-e-e:gain_equal_abandonment": {
+    "estimate": 0.004627812331853942,
+    "ci95_objects_resampled": [
+     -0.058055040501804364,
+     0.04211167862747041
+    ]
+   },
+   "light:0.75:rule best form vs cap-compliant e-e-e:rule_abandoned": {
+    "estimate": 0.3061629368793754,
+    "ci95_objects_resampled": [
+     0.12272280260994063,
+     0.4912942327161407
+    ]
+   },
+   "light:0.75:rule best form vs cap-compliant e-e-e:other_abandoned": {
+    "estimate": 0.30759913606661055,
+    "ci95_objects_resampled": [
+     0.13265092106706075,
+     0.4885084616626254
+    ]
+   },
+   "light:0.75:rule best form vs cap-compliant e-e-e:rule_over_1s": {
+    "estimate": 0.0,
+    "ci95_objects_resampled": [
+     0.0,
+     0.0
+    ]
+   },
+   "light:0.75:rule best form vs cap-compliant e-e-e:other_over_1s": {
+    "estimate": 0.0,
+    "ci95_objects_resampled": [
+     0.0,
+     0.0
+    ]
+   },
+   "light:0.75:rule form (i) wake before every attempt:over_1s": {
+    "estimate": 0.0,
+    "ci95_objects_resampled": [
+     0.0,
+     0.0
+    ]
+   },
+   "light:0.75:rule form (i) wake before every attempt:items": {
+    "estimate": 584.1342423339777,
+    "ci95_objects_resampled": [
+     436.9642300956607,
+     723.1489468931229
+    ]
+   },
+   "light:0.75:rule form (ii) wake at the drop:over_1s": {
+    "estimate": 0.07864481942959797,
+    "ci95_objects_resampled": [
+     0.07614871388405538,
+     0.08045324266739562
+    ]
+   },
+   "light:0.75:rule form (ii) wake at the drop:items": {
+    "estimate": 601.6618762047087,
+    "ci95_objects_resampled": [
+     449.8713914578592,
+     745.0424734739933
+    ]
+   },
+   "light:0.95:rule best form vs best fixed (best cap-compliant forms):gain": {
+    "estimate": 0.024090474031347897,
+    "ci95_objects_resampled": [
+     -0.02390688823104785,
+     0.08137324853216599
+    ]
+   },
+   "light:0.95:rule best form vs best fixed (best cap-compliant forms):gain_equal_abandonment": {
+    "estimate": 0.024090474031347897,
+    "ci95_objects_resampled": [
+     -0.0735651185487788,
+     0.12352650133217587
+    ]
+   },
+   "light:0.95:rule best form vs best fixed (best cap-compliant forms):rule_abandoned": {
+    "estimate": 0.30328368468778016,
+    "ci95_objects_resampled": [
+     0.11820152256556157,
+     0.4906179446502429
+    ]
+   },
+   "light:0.95:rule best form vs best fixed (best cap-compliant forms):other_abandoned": {
+    "estimate": 0.30747935887833866,
+    "ci95_objects_resampled": [
+     0.14536904762128366,
+     0.49402504700218297
+    ]
+   },
+   "light:0.95:rule best form vs best fixed (best cap-compliant forms):rule_over_1s": {
+    "estimate": 0.019203810064516224,
+    "ci95_objects_resampled": [
+     0.019084967869909143,
+     0.019289289283486975
+    ]
+   },
+   "light:0.95:rule best form vs best fixed (best cap-compliant forms):other_over_1s": {
+    "estimate": 0.0,
+    "ci95_objects_resampled": [
+     0.0,
+     0.0
+    ]
+   },
+   "light:0.95:rule best form vs cap-compliant e-e-e:gain": {
+    "estimate": 0.061886807266468224,
+    "ci95_objects_resampled": [
+     0.006253783355023396,
+     0.11246667622379418
+    ]
+   },
+   "light:0.95:rule best form vs cap-compliant e-e-e:gain_equal_abandonment": {
+    "estimate": 0.061886807266468224,
+    "ci95_objects_resampled": [
+     -0.049080481502930234,
+     0.11246667622379418
+    ]
+   },
+   "light:0.95:rule best form vs cap-compliant e-e-e:rule_abandoned": {
+    "estimate": 0.30328368468778016,
+    "ci95_objects_resampled": [
+     0.11820152256556157,
+     0.4906179446502429
+    ]
+   },
+   "light:0.95:rule best form vs cap-compliant e-e-e:other_abandoned": {
+    "estimate": 0.3075991360666106,
+    "ci95_objects_resampled": [
+     0.13265092106706086,
+     0.4885084616626254
+    ]
+   },
+   "light:0.95:rule best form vs cap-compliant e-e-e:rule_over_1s": {
+    "estimate": 0.019203810064516224,
+    "ci95_objects_resampled": [
+     0.019084967869909143,
+     0.019289289283486975
+    ]
+   },
+   "light:0.95:rule best form vs cap-compliant e-e-e:other_over_1s": {
+    "estimate": 0.0,
+    "ci95_objects_resampled": [
+     0.0,
+     0.0
+    ]
+   },
+   "light:0.95:rule form (i) wake before every attempt:over_1s": {
+    "estimate": 0.0,
+    "ci95_objects_resampled": [
+     0.0,
+     0.0
+    ]
+   },
+   "light:0.95:rule form (i) wake before every attempt:items": {
+    "estimate": 586.6625944867558,
+    "ci95_objects_resampled": [
+     440.0292994545279,
+     726.7706531772257
+    ]
+   },
+   "light:0.95:rule form (ii) wake at the drop:over_1s": {
+    "estimate": 0.019203810064516224,
+    "ci95_objects_resampled": [
+     0.019084967869909143,
+     0.019289289283486975
+    ]
+   },
+   "light:0.95:rule form (ii) wake at the drop:items": {
+    "estimate": 617.4271088188322,
+    "ci95_objects_resampled": [
+     464.52703322158186,
+     762.2770041170143
+    ]
+   },
+   "industrial:0.5:rule best form vs best fixed (best cap-compliant forms):gain": {
+    "estimate": -0.0049587716681746,
+    "ci95_objects_resampled": [
+     -0.0351561359515483,
+     0.0379644941824964
+    ]
+   },
+   "industrial:0.5:rule best form vs best fixed (best cap-compliant forms):gain_equal_abandonment": {
+    "estimate": -0.0049587716681746,
+    "ci95_objects_resampled": [
+     -0.029072181638281118,
+     0.0266147054716209
+    ]
+   },
+   "industrial:0.5:rule best form vs best fixed (best cap-compliant forms):rule_abandoned": {
+    "estimate": 0.30899814425771727,
+    "ci95_objects_resampled": [
+     0.1297114739828267,
+     0.49298385535506756
+    ]
+   },
+   "industrial:0.5:rule best form vs best fixed (best cap-compliant forms):other_abandoned": {
+    "estimate": 0.3074793588783386,
+    "ci95_objects_resampled": [
+     0.14536904762128364,
+     0.49402504700218286
+    ]
+   },
+   "industrial:0.5:rule best form vs best fixed (best cap-compliant forms):rule_over_1s": {
+    "estimate": 0.0,
+    "ci95_objects_resampled": [
+     0.0,
+     0.0
+    ]
+   },
+   "industrial:0.5:rule best form vs best fixed (best cap-compliant forms):other_over_1s": {
+    "estimate": 0.0,
+    "ci95_objects_resampled": [
+     0.0,
+     0.0
+    ]
+   },
+   "industrial:0.5:rule best form vs cap-compliant e-e-e:gain": {
+    "estimate": 0.001062734648519248,
+    "ci95_objects_resampled": [
+     -0.03162993219531903,
+     0.027367495826141574
+    ]
+   },
+   "industrial:0.5:rule best form vs cap-compliant e-e-e:gain_equal_abandonment": {
+    "estimate": 0.001062734648519248,
+    "ci95_objects_resampled": [
+     -0.01584582784183017,
+     0.027367495826141574
+    ]
+   },
+   "industrial:0.5:rule best form vs cap-compliant e-e-e:rule_abandoned": {
+    "estimate": 0.30899814425771727,
+    "ci95_objects_resampled": [
+     0.1297114739828267,
+     0.49298385535506756
+    ]
+   },
+   "industrial:0.5:rule best form vs cap-compliant e-e-e:other_abandoned": {
+    "estimate": 0.30759913606661055,
+    "ci95_objects_resampled": [
+     0.13265092106706075,
+     0.4885084616626254
+    ]
+   },
+   "industrial:0.5:rule best form vs cap-compliant e-e-e:rule_over_1s": {
+    "estimate": 0.0,
+    "ci95_objects_resampled": [
+     0.0,
+     0.0
+    ]
+   },
+   "industrial:0.5:rule best form vs cap-compliant e-e-e:other_over_1s": {
+    "estimate": 0.0,
+    "ci95_objects_resampled": [
+     0.0,
+     0.0
+    ]
+   },
+   "industrial:0.5:rule form (i) wake before every attempt:over_1s": {
+    "estimate": 0.0,
+    "ci95_objects_resampled": [
+     0.0,
+     0.0
+    ]
+   },
+   "industrial:0.5:rule form (i) wake before every attempt:items": {
+    "estimate": 1008.4912356981823,
+    "ci95_objects_resampled": [
+     742.4998586187347,
+     1240.6087950788083
+    ]
+   },
+   "industrial:0.5:rule form (ii) wake at the drop:over_1s": {
+    "estimate": 0.0,
+    "ci95_objects_resampled": [
+     0.0,
+     0.0
+    ]
+   },
+   "industrial:0.5:rule form (ii) wake at the drop:items": {
+    "estimate": 1008.4912356981823,
+    "ci95_objects_resampled": [
+     742.4998586187347,
+     1240.6087950788083
+    ]
+   },
+   "industrial:0.75:rule best form vs best fixed (best cap-compliant forms):gain": {
+    "estimate": -0.00011397712143546013,
+    "ci95_objects_resampled": [
+     -0.040150468825381744,
+     0.04956025160351188
+    ]
+   },
+   "industrial:0.75:rule best form vs best fixed (best cap-compliant forms):gain_equal_abandonment": {
+    "estimate": -0.00011397712143546013,
+    "ci95_objects_resampled": [
+     -0.028309524330958836,
+     0.0418052962496789
+    ]
+   },
+   "industrial:0.75:rule best form vs best fixed (best cap-compliant forms):rule_abandoned": {
+    "estimate": 0.3061947113988005,
+    "ci95_objects_resampled": [
+     0.12272687090513032,
+     0.49133141124644114
+    ]
+   },
+   "industrial:0.75:rule best form vs best fixed (best cap-compliant forms):other_abandoned": {
+    "estimate": 0.3074793588783386,
+    "ci95_objects_resampled": [
+     0.1453690476212836,
+     0.4940250470021829
+    ]
+   },
+   "industrial:0.75:rule best form vs best fixed (best cap-compliant forms):rule_over_1s": {
+    "estimate": 0.0,
+    "ci95_objects_resampled": [
+     0.0,
+     0.0
+    ]
+   },
+   "industrial:0.75:rule best form vs best fixed (best cap-compliant forms):other_over_1s": {
+    "estimate": 0.0,
+    "ci95_objects_resampled": [
+     0.0,
+     0.0
+    ]
+   },
+   "industrial:0.75:rule best form vs cap-compliant e-e-e:gain": {
+    "estimate": 0.005936847539197876,
+    "ci95_objects_resampled": [
+     -0.03765973710761548,
+     0.044025435913245856
+    ]
+   },
+   "industrial:0.75:rule best form vs cap-compliant e-e-e:gain_equal_abandonment": {
+    "estimate": 0.005936847539197876,
+    "ci95_objects_resampled": [
+     -0.016083724643980078,
+     0.044025435913245856
+    ]
+   },
+   "industrial:0.75:rule best form vs cap-compliant e-e-e:rule_abandoned": {
+    "estimate": 0.3061947113988005,
+    "ci95_objects_resampled": [
+     0.12272687090513032,
+     0.49133141124644114
+    ]
+   },
+   "industrial:0.75:rule best form vs cap-compliant e-e-e:other_abandoned": {
+    "estimate": 0.3075991360666105,
+    "ci95_objects_resampled": [
+     0.13265092106706064,
+     0.4885084616626254
+    ]
+   },
+   "industrial:0.75:rule best form vs cap-compliant e-e-e:rule_over_1s": {
+    "estimate": 0.0,
+    "ci95_objects_resampled": [
+     0.0,
+     0.0
+    ]
+   },
+   "industrial:0.75:rule best form vs cap-compliant e-e-e:other_over_1s": {
+    "estimate": 0.0,
+    "ci95_objects_resampled": [
+     0.0,
+     0.0
+    ]
+   },
+   "industrial:0.75:rule form (i) wake before every attempt:over_1s": {
+    "estimate": 0.0,
+    "ci95_objects_resampled": [
+     0.0,
+     0.0
+    ]
+   },
+   "industrial:0.75:rule form (i) wake before every attempt:items": {
+    "estimate": 1013.4015175036269,
+    "ci95_objects_resampled": [
+     748.1250845689829,
+     1249.8788198576901
+    ]
+   },
+   "industrial:0.75:rule form (ii) wake at the drop:over_1s": {
+    "estimate": 0.0,
+    "ci95_objects_resampled": [
+     0.0,
+     0.0
+    ]
+   },
+   "industrial:0.75:rule form (ii) wake at the drop:items": {
+    "estimate": 1013.4015175036269,
+    "ci95_objects_resampled": [
+     748.1250845689829,
+     1249.8788198576901
+    ]
+   },
+   "industrial:0.95:rule best form vs best fixed (best cap-compliant forms):gain": {
+    "estimate": 0.0045769741816446,
+    "ci95_objects_resampled": [
+     -0.043564049564817305,
+     0.06122328553667777
+    ]
+   },
+   "industrial:0.95:rule best form vs best fixed (best cap-compliant forms):gain_equal_abandonment": {
+    "estimate": 0.0045769741816446,
+    "ci95_objects_resampled": [
+     -0.027704868835659643,
+     0.054377054743646125
+    ]
+   },
+   "industrial:0.95:rule best form vs best fixed (best cap-compliant forms):rule_abandoned": {
+    "estimate": 0.30329153109902823,
+    "ci95_objects_resampled": [
+     0.11820405058130252,
+     0.49064075008582136
+    ]
+   },
+   "industrial:0.95:rule best form vs best fixed (best cap-compliant forms):other_abandoned": {
+    "estimate": 0.30747935887833877,
+    "ci95_objects_resampled": [
+     0.1453690476212836,
+     0.4940250470021829
+    ]
+   },
+   "industrial:0.95:rule best form vs best fixed (best cap-compliant forms):rule_over_1s": {
+    "estimate": 0.0,
+    "ci95_objects_resampled": [
+     0.0,
+     0.0
+    ]
+   },
+   "industrial:0.95:rule best form vs best fixed (best cap-compliant forms):other_over_1s": {
+    "estimate": 0.0,
+    "ci95_objects_resampled": [
+     0.0,
+     0.0
+    ]
+   },
+   "industrial:0.95:rule best form vs cap-compliant e-e-e:gain": {
+    "estimate": 0.010656186201613238,
+    "ci95_objects_resampled": [
+     -0.04234259999310755,
+     0.05813884847499898
+    ]
+   },
+   "industrial:0.95:rule best form vs cap-compliant e-e-e:gain_equal_abandonment": {
+    "estimate": 0.010656186201613238,
+    "ci95_objects_resampled": [
+     -0.016377089771780044,
+     0.05813884847499898
+    ]
+   },
+   "industrial:0.95:rule best form vs cap-compliant e-e-e:rule_abandoned": {
+    "estimate": 0.30329153109902823,
+    "ci95_objects_resampled": [
+     0.11820405058130252,
+     0.49064075008582136
+    ]
+   },
+   "industrial:0.95:rule best form vs cap-compliant e-e-e:other_abandoned": {
+    "estimate": 0.3075991360666105,
+    "ci95_objects_resampled": [
+     0.13265092106706072,
+     0.4885084616626255
+    ]
+   },
+   "industrial:0.95:rule best form vs cap-compliant e-e-e:rule_over_1s": {
+    "estimate": 0.0,
+    "ci95_objects_resampled": [
+     0.0,
+     0.0
+    ]
+   },
+   "industrial:0.95:rule best form vs cap-compliant e-e-e:other_over_1s": {
+    "estimate": 0.0,
+    "ci95_objects_resampled": [
+     0.0,
+     0.0
+    ]
+   },
+   "industrial:0.95:rule form (i) wake before every attempt:over_1s": {
+    "estimate": 0.0,
+    "ci95_objects_resampled": [
+     0.0,
+     0.0
+    ]
+   },
+   "industrial:0.95:rule form (i) wake before every attempt:items": {
+    "estimate": 1018.155876560863,
+    "ci95_objects_resampled": [
+     749.9356972402161,
+     1256.1699686914887
+    ]
+   },
+   "industrial:0.95:rule form (ii) wake at the drop:over_1s": {
+    "estimate": 0.0,
+    "ci95_objects_resampled": [
+     0.0,
+     0.0
+    ]
+   },
+   "industrial:0.95:rule form (ii) wake at the drop:items": {
+    "estimate": 1018.155876560863,
+    "ci95_objects_resampled": [
+     749.9356972402161,
+     1256.1699686914887
+    ]
+   }
+  }
+ }
+}
