@@ -1,4 +1,4 @@
-# Phase 7 Part 1 plan: which parking fix is worth its time? (approved 2026-12-26 with three changes; Stage 0 only)
+# Phase 7 Part 1 plan: which parking fix is worth its time? (approved 2026-12-26 with three changes; Stage 0 done, see stage0_report.md; no tuning run)
 
 Exploratory, outside the thesis. Labels: [S] sourced, [M] measured (frozen runs or Stage 0), [C] calculated,
 [A] assumed. Sources and hashes: `sources.md`. Prior work: `related_work.md`. The owner's answers are in §9.
