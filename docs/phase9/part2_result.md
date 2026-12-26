@@ -178,9 +178,10 @@ not test that assumption two-sidedly (see above).
   0.95 (3.9–4.0%).
 
 **Industrial robot:**
-- **Against robot e-e-e (never switches):** no clear difference under (a) and (c). Under (b) the rule gains at
-  availability 0.5 and 0.75. Under A that is +3.8% (+1.0, +7.2) at the base and +10.4% (+0.9, +23.5) at 0.61, at
-  availability 0.5. This is the one industrial reading the bracket changes.
+- **Against robot e-e-e (never switches):** no clear difference under (a) and (c).
+  - **Under (b) the rule gains:** at the base at availability 0.5 and 0.75, and at 0.61 at availability 0.5.
+  - **Under A at availability 0.5:** +3.8% (+1.0, +7.2) at the base and +10.4% (+0.9, +23.5) at 0.61.
+  - This is the one industrial reading the bracket changes.
 - **Against edge only:** the rule gains at every availability.
 - **Sensitivity [†]:** against the best fixed plan, no clear difference under (a), (b) and (c), at both mixes.
 
