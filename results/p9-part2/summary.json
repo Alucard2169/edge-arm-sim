@@ -1,0 +1,668 @@
+{
+ "q1_changes_vs_0.80": {
+  "B1 | light: offload vs always awake (O vs e)": {
+   "at_0.80": "passes the 3% bar",
+   "changes": [
+    {
+     "target": 0.95,
+     "category": "gain of 3% or more, abandonment guard fails",
+     "estimate": 0.12425791202507797,
+     "sign_change": false
+    },
+    {
+     "target": 0.7,
+     "category": "gain of 3% or more, abandonment guard fails",
+     "estimate": 0.12198824568644273,
+     "sign_change": false
+    },
+    {
+     "target": 0.61,
+     "category": "gain of 3% or more, abandonment guard fails",
+     "estimate": 0.1123338768855704,
+     "sign_change": false
+    }
+   ]
+  },
+  "B1 | light: offload vs GG-CNN2 (O vs L)": {
+   "at_0.80": "passes the 3% bar",
+   "changes": [
+    {
+     "target": 0.7,
+     "category": "no clear difference",
+     "estimate": 0.05189268635475819,
+     "sign_change": false
+    },
+    {
+     "target": 0.61,
+     "category": "no clear difference",
+     "estimate": 0.020739143222524348,
+     "sign_change": false
+    }
+   ]
+  },
+  "B1 | light: offload vs pre-wake, cap-compliant": {
+   "at_0.80": "passes the 3% bar",
+   "changes": [
+    {
+     "target": 0.95,
+     "category": "gain of 3% or more, abandonment guard fails",
+     "estimate": 0.04439840172338916,
+     "sign_change": false
+    },
+    {
+     "target": 0.7,
+     "category": "gain of 3% or more, abandonment guard fails",
+     "estimate": 0.047489607359145536,
+     "sign_change": false
+    },
+    {
+     "target": 0.61,
+     "category": "no clear difference",
+     "estimate": 0.04061218121526,
+     "sign_change": false
+    }
+   ]
+  },
+  "B1 | light: offload vs pre-wake, retries foreseen": {
+   "at_0.80": "gain below the bar",
+   "changes": [
+    {
+     "target": 0.7,
+     "category": "no clear difference",
+     "estimate": 0.02325605686740606,
+     "sign_change": false
+    },
+    {
+     "target": 0.61,
+     "category": "no clear difference",
+     "estimate": 0.01765138962523749,
+     "sign_change": false
+    }
+   ]
+  },
+  "B1 | light: pre-wake (cap-compliant) vs always awake": {
+   "at_0.80": "passes the 3% bar",
+   "changes": []
+  },
+  "B1 | industrial: offload vs on-robot (O vs e)": {
+   "at_0.80": "no clear difference",
+   "changes": [
+    {
+     "target": 0.95,
+     "category": "no clear difference",
+     "estimate": -0.004253874334003038,
+     "sign_change": true
+    },
+    {
+     "target": 0.7,
+     "category": "no clear difference",
+     "estimate": -0.005388159830749695,
+     "sign_change": true
+    },
+    {
+     "target": 0.61,
+     "category": "no clear difference",
+     "estimate": -0.01350625550839546,
+     "sign_change": true
+    }
+   ]
+  },
+  "B1 | light: rule vs best fixed, availability 0.5": {
+   "at_0.80": "loss",
+   "changes": []
+  },
+  "B1 | light: rule vs best fixed, availability 0.75": {
+   "at_0.80": "loss",
+   "changes": []
+  },
+  "B1 | light: rule vs best fixed, availability 0.95": {
+   "at_0.80": "loss",
+   "changes": []
+  },
+  "B1 | industrial: rule vs best fixed, availability 0.5": {
+   "at_0.80": "no clear difference",
+   "changes": [
+    {
+     "target": 0.7,
+     "category": "no clear difference",
+     "estimate": -0.006039068899029165,
+     "sign_change": true
+    },
+    {
+     "target": 0.61,
+     "category": "no clear difference",
+     "estimate": -0.022807794190975783,
+     "sign_change": true
+    }
+   ]
+  },
+  "B1 | industrial: rule vs best fixed, availability 0.75": {
+   "at_0.80": "no clear difference",
+   "changes": [
+    {
+     "target": 0.7,
+     "category": "no clear difference",
+     "estimate": -0.0021261874482413345,
+     "sign_change": true
+    },
+    {
+     "target": 0.61,
+     "category": "no clear difference",
+     "estimate": -0.019845210250131085,
+     "sign_change": true
+    }
+   ]
+  },
+  "B1 | industrial: rule vs best fixed, availability 0.95": {
+   "at_0.80": "no clear difference",
+   "changes": [
+    {
+     "target": 0.61,
+     "category": "no clear difference",
+     "estimate": -0.017403060962664307,
+     "sign_change": true
+    }
+   ]
+  },
+  "A | light: offload vs always awake (O vs e)": {
+   "at_0.80": "passes the 3% bar",
+   "changes": [
+    {
+     "target": 0.95,
+     "category": "gain of 3% or more, abandonment guard fails",
+     "estimate": 0.11721089192213596,
+     "sign_change": false
+    },
+    {
+     "target": 0.7,
+     "category": "gain of 3% or more, abandonment guard fails",
+     "estimate": 0.11653255948098429,
+     "sign_change": false
+    },
+    {
+     "target": 0.61,
+     "category": "gain of 3% or more, abandonment guard fails",
+     "estimate": 0.10318824137548188,
+     "sign_change": false
+    }
+   ]
+  },
+  "A | light: offload vs GG-CNN2 (O vs L)": {
+   "at_0.80": "passes the 3% bar",
+   "changes": [
+    {
+     "target": 0.7,
+     "category": "no clear difference",
+     "estimate": 0.1023653714746402,
+     "sign_change": false
+    },
+    {
+     "target": 0.61,
+     "category": "no clear difference",
+     "estimate": 0.05010791659163205,
+     "sign_change": false
+    }
+   ]
+  },
+  "A | light: offload vs pre-wake, cap-compliant": {
+   "at_0.80": "passes the 3% bar",
+   "changes": [
+    {
+     "target": 0.95,
+     "category": "gain of 3% or more, abandonment guard fails",
+     "estimate": 0.03852953257264291,
+     "sign_change": false
+    },
+    {
+     "target": 0.7,
+     "category": "no clear difference",
+     "estimate": 0.03615618029062362,
+     "sign_change": false
+    },
+    {
+     "target": 0.61,
+     "category": "no clear difference",
+     "estimate": 0.022987915938658787,
+     "sign_change": false
+    }
+   ]
+  },
+  "A | light: offload vs pre-wake, retries foreseen": {
+   "at_0.80": "no clear difference",
+   "changes": [
+    {
+     "target": 0.9,
+     "category": "gain below the bar",
+     "estimate": 0.02604582193361482,
+     "sign_change": false
+    }
+   ]
+  },
+  "A | light: pre-wake (cap-compliant) vs always awake": {
+   "at_0.80": "passes the 3% bar",
+   "changes": []
+  },
+  "A | industrial: offload vs on-robot (O vs e)": {
+   "at_0.80": "no clear difference",
+   "changes": [
+    {
+     "target": 0.95,
+     "category": "no clear difference",
+     "estimate": -0.010987583908451781,
+     "sign_change": true
+    },
+    {
+     "target": 0.7,
+     "category": "no clear difference",
+     "estimate": -0.008328131265329053,
+     "sign_change": true
+    },
+    {
+     "target": 0.61,
+     "category": "no clear difference",
+     "estimate": -0.018802197954437494,
+     "sign_change": true
+    }
+   ]
+  },
+  "A | light: rule vs best fixed, availability 0.5": {
+   "at_0.80": "loss",
+   "changes": []
+  },
+  "A | light: rule vs best fixed, availability 0.75": {
+   "at_0.80": "loss",
+   "changes": []
+  },
+  "A | light: rule vs best fixed, availability 0.95": {
+   "at_0.80": "loss",
+   "changes": []
+  },
+  "A | industrial: rule vs best fixed, availability 0.5": {
+   "at_0.80": "no clear difference",
+   "changes": [
+    {
+     "target": 0.7,
+     "category": "no clear difference",
+     "estimate": -0.028215070451242275,
+     "sign_change": true
+    },
+    {
+     "target": 0.61,
+     "category": "no clear difference",
+     "estimate": -0.05921536204308864,
+     "sign_change": true
+    }
+   ]
+  },
+  "A | industrial: rule vs best fixed, availability 0.75": {
+   "at_0.80": "no clear difference",
+   "changes": [
+    {
+     "target": 0.7,
+     "category": "no clear difference",
+     "estimate": -0.023372720504827416,
+     "sign_change": true
+    },
+    {
+     "target": 0.61,
+     "category": "no clear difference",
+     "estimate": -0.05600485541749467,
+     "sign_change": true
+    }
+   ]
+  },
+  "A | industrial: rule vs best fixed, availability 0.95": {
+   "at_0.80": "no clear difference",
+   "changes": [
+    {
+     "target": 0.7,
+     "category": "no clear difference",
+     "estimate": -0.01938959914329763,
+     "sign_change": true
+    },
+    {
+     "target": 0.61,
+     "category": "no clear difference",
+     "estimate": -0.05332344343263673,
+     "sign_change": true
+    }
+   ]
+  },
+  "B0.64 | light: offload vs always awake (O vs e)": {
+   "at_0.80": "passes the 3% bar",
+   "changes": [
+    {
+     "target": 0.95,
+     "category": "gain of 3% or more, abandonment guard fails",
+     "estimate": 0.1249374940093535,
+     "sign_change": false
+    },
+    {
+     "target": 0.7,
+     "category": "gain of 3% or more, abandonment guard fails",
+     "estimate": 0.1218479491222979,
+     "sign_change": false
+    },
+    {
+     "target": 0.61,
+     "category": "gain of 3% or more, abandonment guard fails",
+     "estimate": 0.11242238198238064,
+     "sign_change": false
+    }
+   ]
+  },
+  "B0.64 | light: offload vs GG-CNN2 (O vs L)": {
+   "at_0.80": "passes the 3% bar",
+   "changes": [
+    {
+     "target": 0.7,
+     "category": "no clear difference",
+     "estimate": 0.04235475801656219,
+     "sign_change": false
+    },
+    {
+     "target": 0.61,
+     "category": "no clear difference",
+     "estimate": 0.012791919077269398,
+     "sign_change": false
+    }
+   ]
+  },
+  "B0.64 | light: offload vs pre-wake, cap-compliant": {
+   "at_0.80": "passes the 3% bar",
+   "changes": [
+    {
+     "target": 0.95,
+     "category": "gain of 3% or more, abandonment guard fails",
+     "estimate": 0.04792108324649447,
+     "sign_change": false
+    },
+    {
+     "target": 0.7,
+     "category": "gain of 3% or more, abandonment guard fails",
+     "estimate": 0.049994404619080335,
+     "sign_change": false
+    },
+    {
+     "target": 0.61,
+     "category": "gain of 3% or more, abandonment guard fails",
+     "estimate": 0.04312446357047106,
+     "sign_change": false
+    }
+   ]
+  },
+  "B0.64 | light: offload vs pre-wake, retries foreseen": {
+   "at_0.80": "gain below the bar",
+   "changes": [
+    {
+     "target": 0.7,
+     "category": "no clear difference",
+     "estimate": 0.023956221516830523,
+     "sign_change": false
+    },
+    {
+     "target": 0.61,
+     "category": "no clear difference",
+     "estimate": 0.018263781047214156,
+     "sign_change": false
+    }
+   ]
+  },
+  "B0.64 | light: pre-wake (cap-compliant) vs always awake": {
+   "at_0.80": "passes the 3% bar",
+   "changes": []
+  },
+  "B0.64 | industrial: offload vs on-robot (O vs e)": {
+   "at_0.80": "no clear difference",
+   "changes": [
+    {
+     "target": 0.95,
+     "category": "no clear difference",
+     "estimate": -0.0034495190231801365,
+     "sign_change": true
+    },
+    {
+     "target": 0.7,
+     "category": "no clear difference",
+     "estimate": -0.005214300565490992,
+     "sign_change": true
+    },
+    {
+     "target": 0.61,
+     "category": "no clear difference",
+     "estimate": -0.013076459468442048,
+     "sign_change": true
+    }
+   ]
+  },
+  "B0.64 | light: rule vs best fixed, availability 0.5": {
+   "at_0.80": "loss",
+   "changes": []
+  },
+  "B0.64 | light: rule vs best fixed, availability 0.75": {
+   "at_0.80": "loss",
+   "changes": []
+  },
+  "B0.64 | light: rule vs best fixed, availability 0.95": {
+   "at_0.80": "loss",
+   "changes": []
+  },
+  "B0.64 | industrial: rule vs best fixed, availability 0.5": {
+   "at_0.80": "no clear difference",
+   "changes": [
+    {
+     "target": 0.61,
+     "category": "no clear difference",
+     "estimate": -0.017944804961921523,
+     "sign_change": true
+    }
+   ]
+  },
+  "B0.64 | industrial: rule vs best fixed, availability 0.75": {
+   "at_0.80": "no clear difference",
+   "changes": [
+    {
+     "target": 0.61,
+     "category": "no clear difference",
+     "estimate": -0.015031907056709759,
+     "sign_change": true
+    }
+   ]
+  },
+  "B0.64 | industrial: rule vs best fixed, availability 0.95": {
+   "at_0.80": "no clear difference",
+   "changes": [
+    {
+     "target": 0.61,
+     "category": "no clear difference",
+     "estimate": -0.012643187176204163,
+     "sign_change": true
+    }
+   ]
+  },
+  "B2.571 | light: offload vs always awake (O vs e)": {
+   "at_0.80": "passes the 3% bar",
+   "changes": [
+    {
+     "target": 0.95,
+     "category": "gain of 3% or more, abandonment guard fails",
+     "estimate": 0.12201453923021055,
+     "sign_change": false
+    },
+    {
+     "target": 0.7,
+     "category": "gain of 3% or more, abandonment guard fails",
+     "estimate": 0.1224877360736063,
+     "sign_change": false
+    },
+    {
+     "target": 0.61,
+     "category": "gain of 3% or more, abandonment guard fails",
+     "estimate": 0.11215566505296248,
+     "sign_change": false
+    }
+   ]
+  },
+  "B2.571 | light: offload vs GG-CNN2 (O vs L)": {
+   "at_0.80": "passes the 3% bar",
+   "changes": [
+    {
+     "target": 0.7,
+     "category": "no clear difference",
+     "estimate": 0.08169466081104249,
+     "sign_change": false
+    },
+    {
+     "target": 0.61,
+     "category": "no clear difference",
+     "estimate": 0.04484294828925872,
+     "sign_change": false
+    }
+   ]
+  },
+  "B2.571 | light: offload vs pre-wake, cap-compliant": {
+   "at_0.80": "passes the 3% bar",
+   "changes": [
+    {
+     "target": 0.95,
+     "category": "gain of 3% or more, abandonment guard fails",
+     "estimate": 0.03230202401293947,
+     "sign_change": false
+    },
+    {
+     "target": 0.7,
+     "category": "gain of 3% or more, abandonment guard fails",
+     "estimate": 0.035146240828516584,
+     "sign_change": false
+    },
+    {
+     "target": 0.61,
+     "category": "no clear difference",
+     "estimate": 0.026473759914152017,
+     "sign_change": false
+    }
+   ]
+  },
+  "B2.571 | light: offload vs pre-wake, retries foreseen": {
+   "at_0.80": "gain below the bar",
+   "changes": [
+    {
+     "target": 0.95,
+     "category": "no clear difference",
+     "estimate": 0.011688601058340131,
+     "sign_change": false
+    },
+    {
+     "target": 0.7,
+     "category": "no clear difference",
+     "estimate": 0.016539068033711635,
+     "sign_change": false
+    },
+    {
+     "target": 0.61,
+     "category": "no clear difference",
+     "estimate": 0.009253871280661796,
+     "sign_change": false
+    }
+   ]
+  },
+  "B2.571 | light: pre-wake (cap-compliant) vs always awake": {
+   "at_0.80": "passes the 3% bar",
+   "changes": []
+  },
+  "B2.571 | industrial: offload vs on-robot (O vs e)": {
+   "at_0.80": "no clear difference",
+   "changes": [
+    {
+     "target": 0.95,
+     "category": "no clear difference",
+     "estimate": -0.010126030256820795,
+     "sign_change": true
+    },
+    {
+     "target": 0.7,
+     "category": "no clear difference",
+     "estimate": -0.006331540798341084,
+     "sign_change": true
+    },
+    {
+     "target": 0.61,
+     "category": "no clear difference",
+     "estimate": -0.015988681819132156,
+     "sign_change": true
+    }
+   ]
+  },
+  "B2.571 | light: rule vs best fixed, availability 0.5": {
+   "at_0.80": "loss",
+   "changes": []
+  },
+  "B2.571 | light: rule vs best fixed, availability 0.75": {
+   "at_0.80": "loss",
+   "changes": []
+  },
+  "B2.571 | light: rule vs best fixed, availability 0.95": {
+   "at_0.80": "loss",
+   "changes": []
+  },
+  "B2.571 | industrial: rule vs best fixed, availability 0.5": {
+   "at_0.80": "no clear difference",
+   "changes": [
+    {
+     "target": 0.7,
+     "category": "no clear difference",
+     "estimate": -0.024589035245404012,
+     "sign_change": true
+    },
+    {
+     "target": 0.61,
+     "category": "no clear difference",
+     "estimate": -0.053736130696592,
+     "sign_change": true
+    }
+   ]
+  },
+  "B2.571 | industrial: rule vs best fixed, availability 0.75": {
+   "at_0.80": "no clear difference",
+   "changes": [
+    {
+     "target": 0.7,
+     "category": "no clear difference",
+     "estimate": -0.01966398096673383,
+     "sign_change": true
+    },
+    {
+     "target": 0.61,
+     "category": "no clear difference",
+     "estimate": -0.05036939688294606,
+     "sign_change": true
+    }
+   ]
+  },
+  "B2.571 | industrial: rule vs best fixed, availability 0.95": {
+   "at_0.80": "no clear difference",
+   "changes": [
+    {
+     "target": 0.7,
+     "category": "no clear difference",
+     "estimate": -0.01562275400464963,
+     "sign_change": true
+    },
+    {
+     "target": 0.61,
+     "category": "no clear difference",
+     "estimate": -0.04756826268429448,
+     "sign_change": true
+    }
+   ]
+  }
+ },
+ "q1_loo_flips": {},
+ "q1_loo_recheck_pending": [
+  "0.95:EgadEvalA0",
+  "0.95:EgadEvalA1",
+  "0.95:EgadEvalA2",
+  "0.95:EgadEvalA3"
+ ],
+ "q1_loo_files": 4
+}
