@@ -161,3 +161,74 @@ counts. Retries therefore keep each object's measured behaviour.
 4. **Clustering check.** Sanders' 27% is a per-pick reliability on objects that fail repeatedly, not a retry success
    after a failure. Compare with that label (proposed), or drop the comparison?
 5. **Push** `phase9-failure-rates` to the public remote?
+
+---
+
+## 8. Owner's decisions on Part 1 (2026-12-26; recorded before any Part 2 output)
+1. **Time model.** `ff6c20e` is final for phase 9.
+   - Phase 1 Table 3.3 is still unchecked.
+   - If it shows that the station travel duplicates the delivery drive, phase 9 is rerun.
+2. **Q2 uses two-fold cross-fitting** over object halves. The chooser's placement halves within each object are
+   cross-fitted the same way. Both scoring halves are combined for the estimate and the interval.
+3. **Chooser options:** per object, stop after the first failure, or continue with the fixed rule. There is no
+   separate retry-twice option.
+4. **Leave-one-object-out:** at each target, report whether removing any single object changes a Q1 conclusion or
+   the Q2 decision, and name the object if it does.
+5. **Run Part 2.**
+
+## 9. Implementation fixed before any Part 2 output
+This supersedes §4 where they differ.
+
+**Q2**
+- **Weights:** one θ for all 48 objects (the §3 values). The cross-fitted estimate uses all 48 objects, so reliability
+  uses the 48-object effective counts, and **all five targets are reliable**.
+- **Halves:** the §4 stratified object halves H1 and H2, and placement halves of even or odd placement seed.
+- **Four scoring cells:** (scoring object half S, scoring placement half Q).
+  - **Fixed rule F_S:** the best of e, e-e and e-e-e by items, chosen on the other object half (both placement halves)
+    within that half's cap (its e-e-e abandonment + 1 point).
+  - **Chooser:** for each object in S, either "stop after the first failure" (e) or "continue with F_S". It uses the
+    object's other placement half, and maximises items per shift on those choosing data within their cap (e-e-e + 1
+    point).
+  - **Solver:** a Lagrange multiplier on the cap (the smallest that meets it) with a Dinkelbach iteration on the items
+    ratio; both the battery-limited and the time-limited case are checked.
+  - **Ties:** an object with no retriable failure in its choosing half continues, keeping the fixed rule.
+  - **If F_S = e,** the chooser equals the fixed rule.
+- **Combining:** per side, add the weighted totals over the four cells (deliveries, time, energy, abandoned). Then
+  items = deliveries × min(shift / time, battery / energy).
+  - **Cap at scoring:** e-e-e on all the data + 1 point.
+  - **Equal abandonment:** a side above the cap is mixed with e-e-e in time shares just enough to meet it.
+  - **Uncapped** is a sensitivity only.
+- **Gain** = chooser items / fixed items − 1.
+- **Perfect-retry bound:** over the same cells, every retriable first failure succeeds at attempt 2 at e's cost. It
+  is compared with the same fixed side.
+- **Interval:** B = 2,000, seed 20261226.
+  - Objects are resampled (each keeps its half), then placements within each placement half.
+  - **Both the fixed rules and the chooser are re-chosen in every draw.** This changes §4, which kept the fixed rule
+    as chosen.
+- **Time and robots:** light robot, B(1), q11e controller. The cap-compliant wake is charged only where the policy can
+  still retry. The link is not used (A = 1). The industrial robot is shown beside it, descriptive only.
+- **Self-checks:**
+  - Per-item totals from rates must equal those from counts.
+  - A single policy must reproduce the frozen `evaluate_fixed` at A = 1 to 1e-9.
+
+**Q1**
+- **Validation:** θ = 0 at B(1) must reproduce `results/q11-time-check/model_B1.json` (the main, cap-compliant and
+  rule blocks).
+- **Readings:**
+  - **Gains with the 3% bar** (O vs e awake, O vs L, O vs pre-wake in both variants, pre-wake vs awake), in one of four
+    categories:
+    - passes the bar: estimate ≥ 3%, lower limit > 0, abandonment difference ≤ +1 point;
+    - gain below the bar: lower limit > 0, otherwise;
+    - no clear difference: the interval includes 0;
+    - loss: upper limit < 0.
+  - **The rule against the best fixed policy:** loses, no clear difference, or gains.
+  - **The industrial nulls:** no clear difference, gain, or loss.
+- **What counts as a change:** a category that differs from the reading at the 0.80 target (θ ≈ 0), or a sign change
+  of the estimate.
+
+**Leave-one-object-out**
+- **Method:** for each target and object, drop the object, re-solve θ on the other 47 so they sit at the target, and
+  rerun.
+- **Q2:** the whole cross-fit, B = 2,000. The decision is re-evaluated with that target's interval replaced.
+- **Q1:** main case B(1) only (both robots, every comparison), screened at B = 2,000. Any change found in the screen is
+  rechecked at the full B. Models A, B(0.64) and B(2.571) are not run leave-one-out.
