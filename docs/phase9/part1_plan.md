@@ -1,0 +1,163 @@
+# Phase 9, Part 1: do the results hold at real-world grasp failure rates? (plan; stopped for the owner)
+
+**Status:** Part 1 is done. Work has stopped. This is follow-on work outside the frozen thesis.
+- **No Q1 or Q2 number has been computed.** No trial was run, and no frozen file, script, parameter or number was changed.
+- **Branch:** `phase9-failure-rates` (worktree `~/phase9-failure-rates`), cut from `phase2-time-check` at `ff6c20e`.
+- **Only computation:** `scripts/p9_part1.py`, which covers the tilt, the effective object counts, the data inventory
+  and the Q2 object split. Output: `results/p9-part1/part1.json`. It ran single-threaded under `nice` in 0.3 s.
+- **Labels:** [M] measured in the final experiment's trials, [C] calculated, [A] assumed, [S] sourced.
+
+## 1. Time model (confirmed against `phase2-time-check`)
+`ff6c20e` was pushed, and its tree is clean. It implements the model the brief describes:
+- **B(k):** attempt time = (median duration − median moving) + k × median moving. A success adds the 8 s delivery
+  drive at base power, and the 8 s station travel is kept (`q11b_model_B_full.durations_k`).
+- **Sleep only if the gap is long enough:** the GPU sleeps only when the gap is at least 4 s; no perception waits
+  (`q11e_prewake_fix.evaluate_fixed`).
+- **Cap-compliant retry variant:** a speculative wake before every non-final attempt ends, with the wasted wake
+  charged (`q11b` SPEC).
+- **Earlier versions are marked superseded** in `time_check.md` and `time_check_sweep.md`.
+- **Phase 9 uses** B(1) as the main case, B(0.64) and B(2.571) beside it, and frozen model A as the reference.
+  Model A runs through the same controller and reproduces the frozen values exactly.
+- **No file records the owner calling this model final.** I branched on the match above. If the model changes,
+  this branch is rebased.
+
+## 2. Per-object data available (final experiment, 48 objects × 45 placements = 2,160 scenes) [M]
+| Item | What exists |
+|---|---|
+| Arms | a, e (GR-ConvNet, corrected setup), O (GR-ConvNet on the edge server from a JPEG frame), L (GG-CNN2). Each arm uses one method on all three attempts. **No row switches method after a failure.** |
+| Rows per attempt 1 / 2 / 3 | a 2,160 / 402 / 190; e 2,160 / 219 / 70; O 2,160 / 189 / 81; L 2,160 / 535 / 227 |
+| First-grasp success p_o (arm e) | 45 placements per object. Range 0.02–1.00, median 0.87, unweighted mean 0.804. 4 objects at 1.00 and 4 below 0.50. |
+| After an e failure, **same network** | Attempt 2: 219 states, success 0.525. Attempt 3: 70 states, success 0.186. Per object: 11 of 48 objects have no attempt-2 state; median 3, maximum 34. |
+| After an e failure, **switch to GG-CNN2** | **None.** L only follows its own failures (attempt 2: 535 states, success 0.477). The owner has ruled it out of Q2. |
+| **Skip** | Needs no data. |
+| O as "repeats" of e | No. On the same scene its first attempt agrees with e's only 82.3% of the time (different perception input), so it is not used as a repeat. |
+| Durations by outcome | `duration_s` and `moving_s` are on every row. The time model uses medians by outcome type, pooled over arms, as frozen. Reweighting changes the outcome mix, not the per-type durations. |
+| Both robots | Same physics and the same rows. They differ only in power, perception latency and CPU factor (`sim/params.py`, `timing.json`). |
+
+**Sparse retry data for Q2.** On the proposed scoring objects (§4), counting only the choosing half (even placements):
+- attempt 2: 51 states in all; 11 of 24 objects have none; median 1 per object;
+- attempt 3: 15 states in all; 22 of 24 objects have none.
+
+## 3. Tilt w_o ∝ exp(−θ p_o) [C]
+| Target | θ | Effective objects (of 48) | Reliable (≥ 10) | Objects holding half the weight | Largest single object's weight share | Items reaching attempt 2 (weighted) | Q2 scoring half: effective objects, θ solved within the half |
+|---|---|---|---|---|---|---|---|
+| 0.95 | −15.23 | 18.6 | yes | 7 | 8.8% | 2.2% | **9.6** (θ −14.79) |
+| 0.90 | −5.47 | 35.9 | yes | 14 | 4.4% | 4.4% | 18.1 |
+| 0.80 | +0.10 | 48.0 | yes | 24 | 2.3% | 10.4% | 24.0 |
+| 0.70 | +1.79 | 37.1 | yes | 17 | 7.8% | 17.6% | 19.0 |
+| 0.61 | +2.74 | 22.6 | yes | 12 | **14.2%** (one object, p_o = 0.02) | 24.4% | 12.0 (θ +2.44) |
+
+- **All five targets are reliable on the 48 objects.**
+- **On the Q2 scoring half, 0.95 falls below 10.**
+- **With one θ for all 48 objects,** the 0.61 scoring half sits at 0.572, not at the target, with 9.7 effective
+  objects. Hence the per-half θ proposed in §4.
+- **The tilt changes only which objects are common.** It models a warehouse with harder items, not a worse robot.
+  The report will say so.
+
+## 4. Part 2 method, fixed now (before any Part 2 output)
+**Weights.** Every row of object o is multiplied by w_o (weights normalised to mean 1). The frozen `boot`, `evaluate`
+(with the q11e controller), `comparisons`, `spec_table` and `rule_comparison` then run unchanged on the weighted
+counts. Retries therefore keep each object's measured behaviour.
+- **Intervals:** objects resampled, then placements (the frozen `weights()`).
+- **θ stays at its full-data value,** the literal reading of "resample objects with the weights applied" (decision 3).
+
+**Q1** (sensitivity only; no Holm; light and industrial robots; models A, B(0.64), B(1), B(2.571); 5 targets).
+- **Comparisons:**
+  - offloading vs always awake (O vs e, and O vs L)
+  - offloading vs pre-wake (cap-compliant; the foresight variant beside it)
+  - pre-wake (cap-compliant) vs always awake
+  - the rule as registered vs the best fixed policy at availability 0.5, 0.75 and 0.95. θ_rule is re-derived on the
+    weighted selection half, so the rule may now switch. The implementable rule is shown beside it.
+  - the industrial nulls (O vs e; rule vs best fixed)
+- **Beside every comparison:** the abandonment difference and the share of attempts over 1 s.
+- **Bars as pre-registered:** at least 3% with an interval above 0 for the offloading and pre-wake readings; an
+  interval below 0 for "the rule loses"; an interval including 0 for the industrial nulls.
+- **Reported:** the first target at which a reading changes sign or crosses its bar.
+- **B:** 50,000 (frozen `B_MAIN`) and 2,000 for the rule (frozen `B_SEC`).
+- **Clustering check:** the weighted success of attempt 2 (and 3) after an e failure, with intervals, at each target.
+
+**Q2** (owner's redesign of 2026-12-26, recorded before any Part 2 output). How it will be implemented:
+- **Light robot, B(1).** Q11e controller; on-robot only, link not used (A = 1, as in phase 5b).
+  - The cap-compliant wake is charged only where the object's policy can still retry.
+  - The industrial robot is shown beside it, descriptive only.
+- **Object split.** Sort the objects by p_o, pair neighbours, and let a coin (seed 20261226) send one of each pair to
+  tuning and the other to scoring. The lists are in `part1.json`.
+  - θ is solved within each half, so that each half sits at the target (decision 2).
+- **Placements.** The chooser chooses on even placement seeds and is scored on odd ones, the frozen selection and
+  evaluation convention.
+- **Fixed rule.** The best of skip (e), retry-once (e-e) and retry-twice (e-e-e) on the tuning objects, within the cap
+  (tuning e-e-e abandonment + 1 point), then frozen.
+- **Chooser.**
+  - **What it uses:** for each scoring object, attempt rates from its even placements. An attempt with no state there
+    uses the tuning objects' pooled weighted rates [A, fallback].
+  - **How it chooses:** skip, retry-once or retry-twice per object, to maximise items per shift of the scoring set
+    within the cap on the even placements. This is a Lagrangian over the cap plus a ratio iteration over the items
+    objective.
+  - **How the choices are combined:** per-item expectations add up, which is exact at A = 1.
+  - **Self-check:** one common policy must reproduce the pooled frozen `evaluate` to 1e-9.
+- **Scoring.**
+  - **Data:** the chooser and the fixed rule are both scored on the scoring objects' odd placements.
+  - **Equal abandonment:** a side that is above the scoring cap (odd-placement e-e-e + 1 point) is mixed in time
+    shares with e-e-e (`q4` `mix_metrics`) just enough to meet the cap.
+  - **Uncapped** results are a sensitivity only.
+- **Interval.** B = 2,000, seed 20261226. Scoring objects are resampled, then placements within each half.
+  - The chooser re-chooses in every draw.
+  - The fixed rule stays as chosen.
+- **Beside it:** the perfect-retry upper bound, in which every retriable state succeeds at attempt 2 at e's cost.
+  It is labelled as a bound that cannot support REVISIT.
+- **Decision (owner):**
+  - **REVISIT:** at 0.61, the lower limit is above 5% with at least 10 effective objects.
+  - **NOT AT REALISTIC RATES:** the upper limit is below 5% at every reliable target.
+  - **INCONCLUSIVE:** anything else.
+  - **Gain at every target** is reported.
+- **Wording:** "the gain from knowing each object's retry behaviour, which a robot could learn over time". It is not
+  a deployable method.
+- **Precision warning (before results).**
+  - **The data are thin:** the chooser sees about one retry state per object (§2).
+  - **Phase 5b's precedent:** on a 24-object half, even a perfect chooser's lower limit stayed at +0.9% to +2.4%.
+  - **What this implies:** wide intervals, so INCONCLUSIVE is a likely outcome. The run is cheap enough to do anyway.
+
+## 5. Run time (calculation only) [C from M]
+- **Measured on 1,000 bootstrap draws:** the comparisons 0.5 s, the cap-compliant table 0.5 s. The rule comparison
+  took 2.9 s with 200 draws.
+- **Q1:** 20 model × target runs at about 1–1.5 min each, so **about 25–35 min**.
+- **Q2:** about 5–10 min (estimate).
+- **Pacing:** one job, single thread, `nice` 19, pause at 75 °C (resume at 70 °C), battery rule.
+- **Total:** under about 1 h, including pauses.
+
+## 6. Sources (checked 2026-12-26)
+**Published**
+- **Sanders, Danielczuk, Mahler, Tanwani, Goldberg,** "Non-Markov Policies to Reduce Sequential Failures in Robot Bin
+  Picking", **IEEE CASE 2020** (arXiv:2007.10420 comments). Pre-2021, so flagged as older. Full text read.
+  - **86.8%:** 76 failures in 576 picks, with the Dex-Net 4.0 (Markov) policy over 20 physical trials of 25 objects.
+  - **27%:** the Markov policy's average reliability on the 12 sequential-failure objects, against 95% for standard
+    objects. **This is a per-pick reliability, not the success of a retry after a failure.**
+  - **107%:** the gain in mean picks per hour of the most effective non-Markov policy over the Dex-Net Markov policy,
+    on 50 physical heaps of 12 sequential-failure objects.
+- **Mahler et al.,** "Learning ambidextrous robot grasping policies", **Science Robotics 4(26), 2019.** Pre-2021,
+  flagged. Only the project-page overview was read (science.org returned 403).
+  - "reliability greater than 95%", clearing bins of up to 25 novel objects, at more than 300 mean picks per hour, on a
+    physical robot.
+
+**Preprint**
+- **Huang, Cheng et al. (Toyota Research Institute),** "SHOPPER: Practical Insights on Grasp Strategies for Mobile
+  Manipulation in the Wild", arXiv:2504.12512v2. Read: the HTML (about 70% verbatim) and the project page.
+  - **Venue:** arXiv says "submitted to IROS 2025", while the project page's BibTeX says ICRA 2026. No proceedings
+    entry was confirmed, so it stays labelled a preprint until checked.
+  - **Success rate:** "SHOPPER attempted 335 distinct pick attempts, with a 61% success rate" (latest field test,
+    three nights, more than 10 h).
+  - **Failure causes:** heavy, bulky or incompatible items account for 36% of failed picks. The simulator cannot
+    produce this.
+  - **Cost of a failure:** no time per failed attempt is reported.
+
+## 7. Decisions for the owner
+1. **Q2 reliability.** Is "at least 10 effective objects" counted on the scoring half (proposed) or on all 48? Under
+   the proposal, 0.95 drops out of Q2 (9.6) and 0.61 stays in (12.0).
+2. **Q2 weights and split.** θ within each half on one stratified split (proposed). The alternative is two-fold
+   cross-fitting: swap the object halves and the placement halves, and pool. That uses all 48 objects (22.6 effective
+   at 0.61) and is never scored on its own choosing data, at about twice the time.
+3. **Q1 intervals.** θ fixed at the full-data value (proposed), or re-solved in every draw so that each draw sits
+   exactly at the target?
+4. **Clustering check.** Sanders' 27% is a per-pick reliability on objects that fail repeatedly, not a retry success
+   after a failure. Compare with that label (proposed), or drop the comparison?
+5. **Push** `phase9-failure-rates` to the public remote?
