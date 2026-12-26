@@ -416,3 +416,7 @@ they stay [A] and are swept.
       from about 6.9 J to 6.7 J.
   - **The approved thesis paragraph is not edited.** A POST HOC note under it gives the B(1) figures; whether to
     replace them is the owner's decision.
+- **Later edit (owner, after §T was seen):**
+  - The thesis paragraph now quotes the B(1) figures. The 5% thresholds are interpolated crossings, not the next
+    grid point: about 6.7 J (light robot) and about 9 J (industrial robot, the cap step).
+  - One line under the paragraph keeps the model A figures.

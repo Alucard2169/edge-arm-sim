@@ -15,9 +15,10 @@ Labels:
 
 ## Verdict on the deciding workloads (owner decisions 2026-12-26, part1 §17)
 
-> **Time model (POST HOC, part1 §19).** Everything in this report except §T was computed under the frozen time model
-> A (q10b durations, ×2.571 stretch). §T reruns the decision and the thesis-paragraph figures under the final
-> corrected model B(1) (`phase2-time-check` ff6c20e). **The verdict is unchanged.** Some figures change (§T).
+> **Time model (POST HOC, part1 §19).** Everything in this report except §T and the thesis paragraph was computed
+> under the frozen time model A (q10b durations, ×2.571 stretch). §T reruns the decision and the thesis-paragraph
+> figures under the final corrected model B(1) (`phase2-time-check` ff6c20e). **The verdict is unchanged.** Some
+> figures change (§T).
 
 **Deciding workloads are 2D grasp networks and 3D grasp planners only.** VLA policies are context (§0b).
 
@@ -81,36 +82,23 @@ the table above.
 
 ## For the thesis discussion
 Phase 8 asked whether heavier perception models make adaptive offloading worth more than a fixed policy, and within
-this shift model the answer for grasp perception is no: across compute energies up to the module's datasheet power,
-any payload, both access-point placements and a link rate that varies along the route as in Phase I, an ideal
-adaptive policy beats the best fixed "offload, fall back on the robot when the link is down" policy by at most 2.8%
-for 2D grasp networks and 1.6% for 3D grasp planners run once per attempt. What value there is lies in offloading
-with a fallback: at the thesis workload (GR-ConvNet, 19.2 kbit, 10 Mbps), offloading beats running on the robot by
-about 3% on the light robot (711.7 vs 690.7 items; 95% interval 0.6–6.0%) and 0.6% on the industrial robot (867.3
-vs 862.3; −1.2 to 2.9%), and with the access point at the end of the floor the fallback is worth 44–72% against
-waiting for the link. Offloading's value grows with the workload (same upload and rate), first exceeding 5% at about
-10 J per call and rising most where on-robot execution misses the latency cap. Where large uploads (≥ 7.4 Mbit) do open a gain for
-adaptation, one rate threshold comes within 2.9 points of the ideal at worst, so no learned controller is needed. As
-context only, for VLA policies without a 2D-grasp backup the one gain no rate rule could reach came from perfectly
-timed GPU wake-up during outages, pointing to wake timing rather than offload choice as the open question for heavy
-on-robot models; all of this holds within modelled links, bounded energies, and tasks that do not need responses
-faster than 0.13–0.42 s.
+this shift model (corrected time model B(1)) the answer for grasp perception is no: across compute energies up to the
+module's datasheet power, any payload, both access-point placements and a link rate that varies along the route as in
+Phase I, an ideal adaptive policy beats the best fixed "offload, fall back on the robot when the link is down" policy
+by at most 1.6% for 2D grasp networks and 2.0% for 3D grasp planners run once per attempt. What value there is lies
+in offloading with a fallback: at the thesis workload (GR-ConvNet, 19.2 kbit, 10 Mbps), offloading beats running on
+the robot by about 3% on the light robot (751.1 vs 729.2 items; 95% interval 1.5–4.8%) and 0.4% on the industrial
+robot (1,234.3 vs 1,228.8; −0.4 to 1.9%), and with the access point at the end of the floor the fallback is worth
+78–81% against waiting for the link. Offloading's value grows with the workload (same upload and rate), crossing 5%
+at about 6.7 J per call on the light robot and at about 9 J on the industrial robot, where on-robot GR-ConvNet misses
+the latency cap, and it levels off near 9% once GG-CNN2 alone is the best on-robot policy. Once per attempt, no
+upload size gives adaptation a 5% gain (at most 4.9%); where faster perception duties do, one rate threshold comes
+within 1.8 points of the ideal at worst, so no learned controller is needed. As context only, for VLA policies
+without a 2D-grasp backup the one gain no rate rule could reach came from perfectly timed GPU wake-up during
+outages, pointing to wake timing rather than offload choice as the open question for heavy on-robot models; all of
+this holds within modelled links, bounded energies, and tasks that do not need responses faster than 0.13–0.42 s.
 
-> **Under the corrected time model B(1)** (POST HOC, §T), the paragraph's conclusion holds, but some of its figures
-> change. The paragraph above is the approved text and is not edited here.
-> - 2D networks: at most 1.6% (was 2.8%). 3D planners: at most 2.0% (was 1.6%).
-> - Thesis workload, light robot: 3.0% (751.1 vs 729.2; 1.5–4.8%). Industrial robot: 0.4% (1,234.3 vs 1,228.8;
->   −0.4 to 1.9%).
-> - The fallback with the AP at the end of the floor is worth 78–81% (was 44–72%).
-> - The 5% crossover:
->   - industrial robot: 9.9 J, unchanged (the step where on-robot GR-ConvNet passes 1 s, at 9.0 J);
->   - light robot: 6.8 J, the first grid point that reaches it (5.04%). Interpolated, the light crossing moves only
->     from about 6.9 J (A) to 6.7 J (B1); 9.9 J was the first grid point above 5% under A.
-> - Above the cap, offloading's value is about 8.9%, not 16–17%. On the light robot it levels off at about 21 J,
->   where GG-CNN2 alone becomes the best on-robot policy, before GR-ConvNet misses the cap.
-> - Once per attempt, no upload opens a 5% gain for adaptation (largest 4.9%). At 0.5–1 s duties it still does
->   (up to 8.7%, uploads ≥ 2.7 Mbit), and the rate rule comes within 1.8 points of the ideal (was 2.9).
-> - VLA context: unchanged. Once per attempt, the ideal reaches up to 12.0% and no rate rule reaches any of it.
+Frozen time model A gave 3.0% (0.6–6.0%), 0.6% and about 10 J (first grid point); see section T.
 
 ## T. Rerun under the corrected time model B(1) (POST HOC, owner 2026-12-26; part1 §19)
 
@@ -182,6 +170,15 @@ faster than 0.13–0.42 s.
   - VLAs, continuous, corrected cap: ideal 75% → 34%, rule 47% → 16%.
 - The gap-charge bracket (part1 §19) changes none of the thesis-workload or crossover values: they are identical
   under the full and short charges.
+- **No upload threshold is quoted for adaptation under B(1).** Once per attempt, no upload reaches 5%.
+  - At 0.5–1 s duties the gain jumps between upload grid points, from about 0.1% to 5–9%: 1.0 → 2.7 Mbit at a 0.5 s
+    duty, 2.7 → 7.4 Mbit at a 1 s duty.
+  - That jump is where the rate-blind fixed policy stops keeping up at the lowest goodput, under the strict keep-up
+    rule.
+  - A step has no interpolated crossing.
+- **Crossings in the thesis paragraph are interpolated, not grid points** (owner, after §T was seen):
+  - light robot: between 6.5 J (4.93%) and 6.8 J (5.04%), about 6.7 J;
+  - industrial robot: the step where on-robot GR-ConvNet passes 1 s, at 9.0 J.
 
 ## Earlier decision (all workloads, before §17): UNCLEAR once D7 is included; NOT WORTH PURSUING at a constant rate
 
