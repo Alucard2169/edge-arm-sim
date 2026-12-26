@@ -15,6 +15,10 @@ Labels:
 
 ## Verdict on the deciding workloads (owner decisions 2026-12-26, part1 §17)
 
+> **Time model (POST HOC, part1 §19).** Everything in this report except §T was computed under the frozen time model
+> A (q10b durations, ×2.571 stretch). §T reruns the decision and the thesis-paragraph figures under the final
+> corrected model B(1) (`phase2-time-check` ff6c20e). **The verdict is unchanged.** Some figures change (§T).
+
 **Deciding workloads are 2D grasp networks and 3D grasp planners only.** VLA policies are context (§0b).
 
 | Deciding workloads | Constant rate (Part 2 grid, incl. Phase I rates 8.45 / 42.25 Mbps) | Rate varying along the route (D7) |
@@ -91,6 +95,93 @@ context only, for VLA policies without a 2D-grasp backup the one gain no rate ru
 timed GPU wake-up during outages, pointing to wake timing rather than offload choice as the open question for heavy
 on-robot models; all of this holds within modelled links, bounded energies, and tasks that do not need responses
 faster than 0.13–0.42 s.
+
+> **Under the corrected time model B(1)** (POST HOC, §T), the paragraph's conclusion holds, but some of its figures
+> change. The paragraph above is the approved text and is not edited here.
+> - 2D networks: at most 1.6% (was 2.8%). 3D planners: at most 2.0% (was 1.6%).
+> - Thesis workload, light robot: 3.0% (751.1 vs 729.2; 1.5–4.8%). Industrial robot: 0.4% (1,234.3 vs 1,228.8;
+>   −0.4 to 1.9%).
+> - The fallback with the AP at the end of the floor is worth 78–81% (was 44–72%).
+> - The 5% crossover:
+>   - industrial robot: 9.9 J, unchanged (the step where on-robot GR-ConvNet passes 1 s, at 9.0 J);
+>   - light robot: 6.8 J, the first grid point that reaches it (5.04%). Interpolated, the light crossing moves only
+>     from about 6.9 J (A) to 6.7 J (B1); 9.9 J was the first grid point above 5% under A.
+> - Above the cap, offloading's value is about 8.9%, not 16–17%. On the light robot it levels off at about 21 J,
+>   where GG-CNN2 alone becomes the best on-robot policy, before GR-ConvNet misses the cap.
+> - Once per attempt, no upload opens a 5% gain for adaptation (largest 4.9%). At 0.5–1 s duties it still does
+>   (up to 8.7%, uploads ≥ 2.7 Mbit), and the rate rule comes within 1.8 points of the ideal (was 2.9).
+> - VLA context: unchanged. Once per attempt, the ideal reaches up to 12.0% and no rate rule reaches any of it.
+
+## T. Rerun under the corrected time model B(1) (POST HOC, owner 2026-12-26; part1 §19)
+
+**Was it rerun before? No.**
+- Phase 8 branched from b386214, before the time check, and every result above uses the frozen time model A.
+- The time check did not cover phase 8 either.
+
+**What this rerun does:**
+- It reruns the Part 2 decision, D7 and the thesis-paragraph figures under B(1): `phase2-time-check` ff6c20e, B(k)
+  at k = 1, with its pre-wake controller.
+- The code, grids, seeds and decision rule are the same. Only the time model differs.
+- Outputs: `results/phase8/time_B1/` (`comparison_A_vs_B1.json`). Code: `P8_TIME_MODEL=B1`, `scripts/p8_timeB1.py`.
+- **Checks** (part1 §19):
+  - model A still reproduces this report exactly;
+  - B1 reproduces the time check's own B(1) items exactly for 8 policies, and brackets its pre-wake value;
+  - the D7 chain agrees with the trace-driven check within 0.15%.
+- All values are [C].
+
+**Why figures move:**
+- B(1) removes the ×2.571 stretch, so a failed attempt costs 3.55–11.7 s instead of 9.1–30.1 s.
+- Items per shift rise: light robot about 690–712 → 729–751; industrial robot 862–867 → 1,229–1,234.
+- Cheaper failures make GG-CNN2's lower grasp success cost less. So GG-CNN2 caps what offloading or adapting can
+  add, and the large-upload adaptation gains roughly halve.
+
+**Deciding workloads** (largest gain of the ideal over the best fixed policy):
+
+| Case | A (record) | B(1) |
+|---|---|---|
+| Constant rate, once per attempt: grid (every energy, payload, rate) | 0.66% / 0.79% (light / industrial) | 0.25% / 0.25% |
+| Constant rate, once: 3D planners at their bounds | 0.0% | 0.0% |
+| Varying rate (D7), once: 2D networks at 19.2 kbit (grid, module-max latency, 36 GPU combinations) | ≤ 2.8% | ≤ 1.6% |
+| D7, once: 3D planners on the payload grid | ≤ 0.5% | ≤ 0.5% |
+| D7, once: 3D planners, any payload (room bound; HGGD / GraspNet / E3GNet, AP mid) | 1.6% / 1.4% / 0.7% | 2.0% / 1.7% / 0.6% |
+| Continuous, constant rate: 2D at 19.2 kbit / planners (context) | 0.02% / 0.08% | 0.01% / 0.0% |
+| Continuous, D7: 2D at 19.2 kbit / planners (context) | 0.9% / 3.7% | 0.5% / 0.5% |
+
+**Verdict: unchanged.**
+- NOT WORTH PURSUING within datasheet bounds, for both modes and both link cases. Every deciding value is below 5%
+  under B(1) as under A.
+- The UNCLEAR-by-placement reading is also unchanged. It depends on which inputs are sourced, not on time.
+- The planners' room bound rises from 1.6% to 2.0%, still far below 5%.
+
+**Thesis-paragraph figures:**
+
+| Figure | A (record) | B(1) | Changes? |
+|---|---|---|---|
+| Thesis workload, light: best offload vs best on-robot | 3.0%: 711.7 vs 690.7 (0.6–6.0%) | 3.0%: 751.1 vs 729.2 (1.5–4.8%) | % unchanged; items and interval change |
+| Thesis workload, industrial | 0.6%: 867.3 vs 862.3 (−1.2 to 2.9%) | 0.4%: 1,234.3 vs 1,228.8 (−0.4 to 1.9%) | yes, slightly |
+| First energy with offload value ≥ 5% (19.2 kbit, 10 Mbps; same at 8.45 and 42.25 Mbps), light | 9.9 J (grid; 4.97% at 6.8 J; crossing ≈ 6.9 J) | 6.8 J (grid; 5.04%; crossing ≈ 6.7 J) | grid point yes; crossing about 0.2 J |
+| Same, industrial | 9.9 J (cap step at 9.0 J) | 9.9 J (cap step at 9.0 J) | no |
+| Offload value above the cap | 16% / 17% | 8.8% / 8.9% | yes |
+| Largest gain for 2D / 3D planners, once per attempt | 2.8% / 1.6% | 1.6% / 2.0% | yes |
+| Fallback vs waiting for the link, thesis workload, same sequence (`d7_outage_fallback.json`), AP mid / at end | 0.9–1.3% / 44–72% | 1.5–1.7% / 78–81% | yes |
+| D7 once per attempt: uploads that open ≥ 5% for adaptation | ≥ 7.4 Mbit (up to 10.7–12.5%) | none (largest 4.6–4.9%) | yes |
+| D7, any duty: the rule's worst shortfall where the ideal reaches 5% | 2.9 points | 1.8 points | yes |
+| VLA context (no GG-CNN2), once per attempt: ideal / rule | up to 11.7% / 0% | up to 12.0% / 0% | no |
+
+**Other runs:**
+- Ideal vs best fixed at the thesis workload: light 0.15% (A) → 0.05% (B1); industrial 0 → 0.
+- Part 2 sensitivities, largest gain, A → B1:
+  - module-max latency 0.70% → 0.16%;
+  - edge latency 0.79% → 0.25%;
+  - link availability down to 0.5: 3.7% → 2.1%;
+  - GPU sweep 0.41% → 0.27%.
+- Robot-power sweep: 8.4% → 4.7%. No robot power reaches 5% under B(1); under A, 10–20 W robots did.
+- POST HOC sensitivities, never deciding:
+  - no GG-CNN2 at all: light 9.2% → 9.3%, industrial 8.0% → 13.7% (only at availability ≤ 0.95);
+  - keep-up tolerance: 33.5% → 15.6%;
+  - VLAs, continuous, corrected cap: ideal 75% → 34%, rule 47% → 16%.
+- The gap-charge bracket (part1 §19) changes none of the thesis-workload or crossover values: they are identical
+  under the full and short charges.
 
 ## Earlier decision (all workloads, before §17): UNCLEAR once D7 is included; NOT WORTH PURSUING at a constant rate
 

@@ -13,7 +13,7 @@ import pandas as pd
 
 import scripts.p8_part2_analysis as A
 
-OUT = "results/phase8"
+OUT = os.environ.get("P8_OUT", "results/phase8")
 BLUE, ORANGE, GREY, INK, INK2 = "#257de0", "#f47230", "#9c9c9c", "#191919", "#666666"
 E_REF = {"light": 1.15, "industrial": 0.931}
 

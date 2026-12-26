@@ -41,6 +41,18 @@ EDGE = 0.020
 # own latency (late perceptions reuse the previous estimate; only the first perception of an attempt blocks, as
 # frozen), and at most 5% of perceptions may exceed 1 s.
 PERCEPTION_CAP = False
+# Time model (POST HOC, owner 2026-12-26, after phase 8 was closed). "A" = the frozen q10b durations (x2.571 stretch;
+# every phase 8 result before results/phase8/time_B1/). "B1" = the final corrected model of branch phase2-time-check
+# (ff6c20e): B(k) at k = 1 (scripts/q11b_model_B_full.py durations_k) with its sleep-only-if-worthwhile pre-wake
+# controller (scripts/q11e_prewake_fix.py: no perception waits for a wake). Set by the environment, before import.
+TIME_MODEL = os.environ.get("P8_TIME_MODEL", "A")
+assert TIME_MODEL in ("A", "B1"), TIME_MODEL
+DRIVE = 8.0                  # B(k): the s8 delivery drive, 8 s at base power, on successes only
+# B1 only, a bracket for the controller's gap charge (the exact charge needs the previous attempt's outcome, which the
+# chain state does not carry): "full" = wake + sleep entry (4 s at awake power) before every foreseen on-robot
+# perception, as frozen (upper); "short" = min(4 s, shortest failed attempt) before every foreseen retry (lower).
+GAP_CHARGE = os.environ.get("P8_GAP", "full")
+assert GAP_CHARGE in ("full", "short"), GAP_CHARGE
 
 
 # ------------------------------------------------------------------ inputs
@@ -51,12 +63,41 @@ def frozen_inputs():
     timing = json.load(open(os.path.join(N.OUT, "timing.json")))
     scenes, objs, C = N.tensor(rows)
     t_type, mv_type, _ = N.durations(rows)
+    if TIME_MODEL == "B1":
+        t_type, mv_type = durations_k(rows, 1.0)
     checks = N.mean_checks(rows)
     fb = float(np.mean([r["encoded_bytes"] for r in rows if r.get("arm") == "O" and r.get("encoded_bytes")]))
     pooled = C.sum(0)
     P0 = {a: pooled[i] / np.maximum(pooled[i].sum(-1, keepdims=True), 1e-300) for i, a in enumerate(N.ARMS)}
     return {"timing": timing, "checks": checks, "fb": fb, "t_type": t_type, "mv_type": mv_type, "P0": P0,
             "C": C, "objs": objs, "scenes": scenes}
+
+
+def durations_k(rows, k):
+    """B(k) attempt-time and arm-moving-time vectors, copied from phase2-time-check ff6c20e
+    scripts/q11b_model_B_full.py durations_k: per outcome type, (median duration - median moving) + k x median moving,
+    plus the 8 s delivery drive on a success; moving time k x median moving."""
+    from collections import defaultdict
+    d, m = defaultdict(list), defaultdict(list)
+    for r in rows:
+        if r.get("kind", "final") != "final" or r["outcome"] == "error" or "duration_s" not in r:
+            continue
+        o = "dropped_in_bin_a" if r["outcome"] == "lost" else r["outcome"]
+        d[o].append(r["duration_s"])
+        m[o].append(r.get("moving_s", r["duration_s"]))
+    tt, mt = [], []
+    for o in N.TYPES:
+        key = "dropped_in_bin_a" if o == "lost" else o
+        D, M = float(np.median(d[key])), float(np.median(m[key]))
+        tt.append((D - M) + k * M + (DRIVE if o == "success" else 0.0))
+        mt.append(k * M)
+    return np.array(tt), np.array(mt)
+
+
+def arm_time(t_type, y):
+    """Arm attempt time of outcome y: under B1 a success's delivery drive is left out (the outcome is known when the
+    arm attempt ends, and perception does not run during the drive) [A]; under A, the frozen attempt time."""
+    return float(t_type[y]) - (DRIVE if TIME_MODEL == "B1" and y == 0 else 0.0)
 
 
 def costs(robot, E=None, t=None, S_bits=None, R_mbps=10.0, edge=EDGE, tau=None, awake=None, asleep=None,
@@ -120,40 +161,45 @@ def attempt_cost8n(m, mode, c, t_type, mv_type, k, y, sched=True, nxt_e=False):
     te = tau_eff(c)
     n, keep = 1, True
     pe = te
+    ta = arm_time(t_type, y)
     if te is not None:
         if PERCEPTION_CAP:
             pe = max(te, lat1)
-            n = max(1, math.ceil(t_type[y] / pe - 1e-12))
+            n = max(1, math.ceil(ta / pe - 1e-12))
         else:
             keep = lat1 <= te + 1e-12
-            n = max(1, math.ceil(t_type[y] / te - 1e-12))
+            n = max(1, math.ceil(ta / te - 1e-12))
     e_p = n * eps
     lat = lat1
     gating = c["gating"]
     if gating and m == "e" and mode != "awake":
         dG, W, SE = c["P_gi"] - c["P_gs"], c["wake"], c["sleep_entry"]
-        A = W + n * c["lat_h"] + SE
+        periodic = te is not None                       # calls on a clock: every call is foreseen
+        unforeseen = (not sched) or mode == "ondemand" or (mode == "nfwait" and k > 0 and not periodic)
+        gap0 = W + SE
+        if TIME_MODEL == "B1" and GAP_CHARGE == "short" and k > 0 and not unforeseen:
+            gap0 = min(W + SE, float(min(t_type[r] for r in RETRY)))
+        A = gap0 + n * c["lat_h"]
         if n > 1:
             A += (n - 1) * min(pe - c["lat_h"], W + SE)
         e_p += dG * A
-        periodic = te is not None                       # calls on a clock: every call is foreseen
-        unforeseen = (not sched) or mode == "ondemand" or (mode == "nfwait" and k > 0 and not periodic)
         if unforeseen:
             lat += W
-        else:
+        elif TIME_MODEL == "A":
             avail_min = min(N.TRAVEL, float(min(t_type[1:])))
             lat += max(0.0, W + SE - avail_min)          # frozen pre-wake wait (0 at the frozen values)
+        # B1: the controller sleeps only if the gap allows sleep entry + wake, else stays awake; no perception waits
     if gating and mode in ("spec", "hold") and nxt_e and k < 2 and te is None:
         dG, W, SE = c["P_gi"] - c["P_gs"], c["wake"], c["sleep_entry"]
         t_min = float(min(t_type[r] for r in RETRY))
         if mode == "hold" and m == "e":
-            extra = t_type[y] - SE - W if y in RETRY else t_type[y]
+            extra = ta - SE - W if y in RETRY else ta
         else:                                            # speculative wake (also hold after a non-GPU attempt)
             Ts = max(0.0, t_min - W)
             if y in RETRY:
-                extra = t_type[y] - t_min
+                extra = ta - t_min
             else:
-                extra = (t_type[y] - Ts + SE) if t_type[y] > Ts else 0.0
+                extra = (ta - Ts + SE) if ta > Ts else 0.0
         e_p += dG * extra
     Pbg = c["P_bg"] + gpu_base8(c, mode)
     t = lat + t_type[y]

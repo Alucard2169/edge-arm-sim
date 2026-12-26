@@ -359,3 +359,60 @@ they stay [A] and are swept.
   - They quote offloading's value at the thesis workload instead: 3.0% (light, 95% interval 0.6–6.0%) and 0.6%
     (industrial, −1.2 to 2.9%), B = 1,000 objects resampled.
   - For heavier workloads they give the pattern and the 5% crossover: 9.9 J per call on both robots.
+
+## 19. Rerun under the corrected time model B(1) (owner, 2026-12-26, after phase 8 was closed; POST HOC)
+- **Owner's question:** were the Part 2 decision and the thesis-paragraph figures rerun under the final corrected time
+  model (branch `phase2-time-check`, ff6c20e, B(k) at k = 1)?
+- **Answer: no.**
+  - Phase 8 branched from `phase2-c1-pilot` b386214, before the time check.
+  - Every phase 8 result through 5601381 uses the frozen time model A: q10b durations, the ×2.571 stretch, 12 s per
+    success.
+  - The time check did not touch phase 8 either (`time_check_sweep.md`: "D7 is not covered here").
+- **Rerun (POST HOC):** `P8_TIME_MODEL=B1` in `scripts/p8_engine.py`; outputs in `results/phase8/time_B1/`.
+  The model A record in `results/phase8/` is unchanged.
+- **What B1 takes from ff6c20e:**
+  - B(1) attempt times, per outcome: (median duration − median moving) + 1 × median moving. A success adds the 8 s
+    delivery drive at base power. Arm-motion energy uses the median moving time. `durations_k` is copied from
+    `q11b_model_B_full.py`.
+  - Attempt times: 12.67 s (success), 3.55 s (not lifted), 5.27 s (dropped or lost), 11.71 s (timeout). The 8 s
+    station travel is kept.
+  - The sleep-only-if-worthwhile pre-wake controller (`q11e_prewake_fix.py`): no perception waits for a wake. The
+    frozen rule would have made every pre-woken perception wait 0.45 s under B(1).
+- **Phase 8 definitions carried over, each [A]:**
+  - Perceptions per attempt are counted over the arm attempt, without the success's delivery drive: n = ceil(arm
+    time ÷ duty).
+  - The speculative and hold modes keep the GPU awake only until the arm attempt's outcome is known, also without
+    the drive.
+  - **The controller's gap charge is bracketed.** The exact charge needs the previous attempt's outcome, which the
+    chain state does not carry.
+    - "Full" charges 4 s at awake power before every foreseen on-robot perception, as frozen (upper bound).
+    - "Short" charges min(4 s, 3.55 s) before every foreseen retry (lower bound).
+    - All runs use "full". The bracket is reported where it matters.
+- **Checks:**
+  - Model A still reproduces phase 8 exactly:
+    - engine check: attempt cost 0, chain 0, LP against fluid_regime 2e-16;
+    - light e-e-e values unchanged;
+    - 40 random main-grid rows, difference 0.
+  - B1 equals the time check's `model_B1.json` exactly for light e-e-e awake (661.27), L-L-L (690.26), O
+    (747.78), the rule as registered (661.20), the ideal-rule reference (749.05), and industrial e-e-e (1,225.83),
+    L-L-L (1,131.27) and O (1,228.26).
+  - Light e-e-e with pre-wake: 727.22 (full) to 727.50 (short), bracketing the time check's 727.47.
+- **What was rerun:**
+  - Part 2 main grid and every sensitivity;
+  - D7 grid, workload bounds, the corrected-cap runs and the deciding-workload robustness runs;
+  - the thesis-workload bootstrap (same seed, B = 1,000);
+  - the planners at constant rate;
+  - the D7 trace check.
+  - Same code, grids, seeds and decision rule. Only the time model differs.
+- **Result** (`part2_result.md` §T; `results/phase8/time_B1/comparison_A_vs_B1.json`):
+  - **The verdict is unchanged:** NOT WORTH PURSUING within datasheet bounds. Every deciding value stays below 5%:
+    2D networks ≤ 1.6% (was 2.8%), 3D planners ≤ 2.0% (was 1.6%). The UNCLEAR-by-placement reading is unchanged.
+  - **Thesis workload:**
+    - light robot: 3.0% (751.1 vs 729.2; 1.5–4.8%), was 3.0% (711.7 vs 690.7; 0.6–6.0%);
+    - industrial robot: 0.4% (1,234.3 vs 1,228.8; −0.4 to 1.9%), was 0.6% (867.3 vs 862.3; −1.2 to 2.9%).
+  - **5% crossover:**
+    - industrial robot: 9.9 J, unchanged (the cap step at 9.0 J);
+    - light robot: the first grid point moves from 9.9 J to 6.8 J. Between grid points the crossing moves only
+      from about 6.9 J to 6.7 J.
+  - **The approved thesis paragraph is not edited.** A POST HOC note under it gives the B(1) figures; whether to
+    replace them is the owner's decision.

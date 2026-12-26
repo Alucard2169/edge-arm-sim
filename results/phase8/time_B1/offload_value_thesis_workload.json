@@ -1,0 +1,28 @@
+{
+ "time_model": "B1",
+ "gap_charge": "full",
+ "light": {
+  "best_offload": 751.1360479084339,
+  "best_offload_name": "O-O|down L [asleep]",
+  "best_local": 729.2259720065641,
+  "best_local_name": "e-L [spec]",
+  "value_pct": 3.004566038916745,
+  "ci95_pct": [
+   1.4587028296265359,
+   4.793297764278116
+  ],
+  "B": 1000
+ },
+ "industrial": {
+  "best_offload": 1234.2841066363408,
+  "best_offload_name": "O-e|down e [awake]",
+  "best_local": 1228.8357993642921,
+  "best_local_name": "e-e [awake]",
+  "value_pct": 0.4433714638576669,
+  "ci95_pct": [
+   -0.44213069905038366,
+   1.9352603114211169
+  ],
+  "B": 1000
+ }
+}

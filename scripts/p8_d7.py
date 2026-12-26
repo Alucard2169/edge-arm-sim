@@ -46,7 +46,8 @@ import numpy as np
 import scripts.p8_engine as G
 import scripts.q10b_final_analysis as N
 
-OUT = "results/phase8"
+OUT = os.environ.get("P8_OUT", "results/phase8")
+CHAIN_DIR = "results/phase8"       # link chains and waits: time-model independent (tabulated by lag)
 NL = 10
 LAG_MAX_S = 40.0
 T_STEP = 0.5
@@ -158,7 +159,7 @@ def save_waits():
 
 
 def chains_path():
-    return os.path.join(OUT, "d7_chains.npz")
+    return os.path.join(CHAIN_DIR, "d7_chains.npz")
 
 
 def save_chains():
@@ -189,7 +190,7 @@ def chain(env, tag):
         z = np.load(chains_path())
         for k in z.files:
             _CH[k] = z[k]
-        wp = os.path.join(OUT, "d7_waits.npz")
+        wp = os.path.join(CHAIN_DIR, "d7_waits.npz")
         if os.path.exists(wp):
             z = np.load(wp)
             for k in z.files:

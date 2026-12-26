@@ -15,7 +15,7 @@ import pandas as pd
 import scripts.p8_engine as G
 import scripts.p8_part2 as Q
 
-OUT = "results/phase8"
+OUT = os.environ.get("P8_OUT", "results/phase8")
 BLUE, ORANGE, AQUA, GREY, INK, INK2 = "#257de0", "#f47230", "#00b894", "#9c9c9c", "#191919", "#666666"
 
 

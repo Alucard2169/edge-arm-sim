@@ -22,7 +22,7 @@ import numpy as np
 
 import scripts.p8_engine as G
 
-OUT = "results/phase8"
+OUT = os.environ.get("P8_OUT", "results/phase8")
 E_GRID = np.round(np.logspace(np.log10(0.5), np.log10(600.0), 20), 4).tolist()
 S_GRID = np.round(np.logspace(np.log10(19152.0), np.log10(20e6), 8), 0).tolist()
 S_RED = [19152.0, 1e6, 20e6]
