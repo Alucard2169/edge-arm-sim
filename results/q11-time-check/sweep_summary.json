@@ -346,22 +346,22 @@
     "reading": "offloading's gain depends on the on-robot GPU staying awake"
    },
    "B0.64": {
-    "estimate": 0.11552746366400224,
+    "estimate": 0.028819043756208362,
     "ci95": [
-     0.09634471759507618,
-     0.135564990952751
+     0.011290530310169744,
+     0.046012153700996254
     ],
-    "reading": "offloading gains at least 3% over e with pre-wake, with an interval above 0",
-    "holds": false
+    "reading": "offloading's gain depends on the on-robot GPU staying awake",
+    "holds": true
    },
    "B1": {
-    "estimate": 0.05345450216840408,
+    "estimate": 0.027929075520135793,
     "ci95": [
-     0.03471584987690935,
-     0.07207218745708618
+     0.009608326034715637,
+     0.04595410401951939
     ],
-    "reading": "offloading gains at least 3% over e with pre-wake, with an interval above 0",
-    "holds": false
+    "reading": "offloading's gain depends on the on-robot GPU staying awake",
+    "holds": true
    },
    "B1.5": {
     "estimate": 0.0262033217704436,
@@ -390,7 +390,7 @@
     "reading": "offloading's gain depends on the on-robot GPU staying awake",
     "holds": true
    },
-   "holds_across_sweep": false
+   "holds_across_sweep": true
   },
   "offload vs pre-wake (cap-compliant retries), light": {
    "A": {
@@ -402,19 +402,19 @@
     "reading": "offloading gains at least 3% over e with pre-wake, with an interval above 0"
    },
    "B0.64": {
-    "estimate": 0.14263764505426924,
+    "estimate": 0.05592922514647514,
     "ci95": [
-     0.12306240880972472,
-     0.16295133701116202
+     0.03778001985222826,
+     0.07371986049000091
     ],
     "reading": "offloading gains at least 3% over e with pre-wake, with an interval above 0",
     "holds": true
    },
    "B1": {
-    "estimate": 0.0788875532772566,
+    "estimate": 0.053362126628988094,
     "ci95": [
-     0.059638829007884475,
-     0.09797256307912852
+     0.03445688182011222,
+     0.07199594632525687
     ],
     "reading": "offloading gains at least 3% over e with pre-wake, with an interval above 0",
     "holds": true
@@ -457,18 +457,18 @@
     ]
    },
    "B0.64": {
-    "estimate": 0.013438620282489877,
+    "estimate": 0.0988507848137794,
     "ci95": [
-     0.004915315129955417,
-     0.0198939706347889
+     0.09688968921524954,
+     0.1003394712533321
     ],
     "holds": true
    },
    "B1": {
-    "estimate": 0.07343949622386958,
+    "estimate": 0.10009503285060806,
     "ci95": [
-     0.06920348490776615,
-     0.07664623675146216
+     0.09789303691095615,
+     0.1017612967133101
     ],
     "holds": true
    },
@@ -507,18 +507,18 @@
     ]
    },
    "B0.64": {
-    "estimate": -0.010606189498353125,
+    "estimate": 0.07063862495713158,
     "ci95": [
-     -0.018198459212794733,
-     -0.0047816182736789776
+     0.06931712057083109,
+     0.07173988090142328
     ],
-    "holds": false
+    "holds": true
    },
    "B1": {
-    "estimate": 0.04813487435962349,
+    "estimate": 0.07353363246627609,
     "ci95": [
-     0.044756075248465296,
-     0.05076643588918946
+     0.07209904612943611,
+     0.0747036896918054
     ],
     "holds": true
    },
@@ -546,7 +546,7 @@
     ],
     "holds": true
    },
-   "holds_across_sweep": false
+   "holds_across_sweep": true
   },
   "rule vs best fixed, light, availability 0.5": {
    "A": {
@@ -559,20 +559,20 @@
     "theta": null
    },
    "B0.64": {
-    "estimate": 0.010870011146826064,
+    "estimate": -0.08225850690261027,
     "ci95": [
-     -0.007855421447517483,
-     0.027873112988141737
+     -0.09921586901497746,
+     -0.06663097774684024
     ],
-    "best_fixed": "robot e-L-L [awake]",
+    "best_fixed": "robot e-L-L [prewake]",
     "theta": null,
-    "holds": false
+    "holds": true
    },
    "B1": {
-    "estimate": -0.06302776767107432,
+    "estimate": -0.08300001295966142,
     "ci95": [
-     -0.08162521952616773,
-     -0.0460283523161835
+     -0.10122728898479737,
+     -0.066478184439763
     ],
     "best_fixed": "robot e-L-L [prewake]",
     "theta": null,
@@ -608,7 +608,7 @@
     "theta": null,
     "holds": true
    },
-   "holds_across_sweep": false
+   "holds_across_sweep": true
   },
   "rule vs best fixed, light, availability 0.75": {
    "A": {
@@ -621,20 +621,20 @@
     "theta": null
    },
    "B0.64": {
-    "estimate": 0.014903612042104886,
+    "estimate": -0.07859650994219736,
     "ci95": [
-     -0.007685515476425367,
-     0.035832113161217205
+     -0.09925764012126448,
+     -0.05961788447147259
     ],
-    "best_fixed": "robot e-L-L [awake]",
+    "best_fixed": "robot e-L-L [prewake]",
     "theta": null,
-    "holds": false
+    "holds": true
    },
    "B1": {
-    "estimate": -0.059046125911331404,
+    "estimate": -0.07910324279283576,
     "ci95": [
-     -0.08152593442168549,
-     -0.0384251268641312
+     -0.10099642135954182,
+     -0.058919852205490474
     ],
     "best_fixed": "robot e-L-L [prewake]",
     "theta": null,
@@ -670,7 +670,7 @@
     "theta": null,
     "holds": true
    },
-   "holds_across_sweep": false
+   "holds_across_sweep": true
   },
   "rule vs best fixed, light, availability 0.95": {
    "A": {
@@ -683,20 +683,20 @@
     "theta": null
    },
    "B0.64": {
-    "estimate": 0.018148384699617992,
+    "estimate": -0.07565066876516069,
     "ci95": [
-     -0.008344827448917694,
-     0.04262266163041081
+     -0.09957294363200746,
+     -0.05353366257072075
     ],
-    "best_fixed": "robot e-L-L [awake]",
+    "best_fixed": "robot e-L-L [prewake]",
     "theta": null,
-    "holds": false
+    "holds": true
    },
    "B1": {
-    "estimate": -0.05583569872087235,
+    "estimate": -0.07596124819527161,
     "ci95": [
-     -0.08189848152738596,
-     -0.03176200046386067
+     -0.10147846885108731,
+     -0.052503732596827696
     ],
     "best_fixed": "robot e-L-L [prewake]",
     "theta": null,
@@ -732,7 +732,7 @@
     "theta": null,
     "holds": true
    },
-   "holds_across_sweep": false
+   "holds_across_sweep": true
   },
   "rule vs best fixed, industrial, availability 0.5": {
    "A": {
@@ -1213,5 +1213,39 @@
     7.927250000000001
    ]
   }
+ },
+ "over_1s": {
+  "A": {
+   "eee_prewake": 0.0,
+   "eee_prewake_spec": 0.0
+  },
+  "B0.64": {
+   "eee_prewake": 0.0,
+   "eee_prewake_spec": 0.0
+  },
+  "B1": {
+   "eee_prewake": 0.0,
+   "eee_prewake_spec": 0.0
+  },
+  "B1.5": {
+   "eee_prewake": 0.0,
+   "eee_prewake_spec": 0.0
+  },
+  "B2": {
+   "eee_prewake": 0.0,
+   "eee_prewake_spec": 0.0
+  },
+  "B2.571": {
+   "eee_prewake": 0.0,
+   "eee_prewake_spec": 0.0
+  }
+ },
+ "prewake_timing": {
+  "A": "frozen",
+  "B0.64": "sleep-only-if-worthwhile controller (post hoc modelling fix, scripts/q11e_prewake_fix.py)",
+  "B1": "sleep-only-if-worthwhile controller (post hoc modelling fix, scripts/q11e_prewake_fix.py)",
+  "B1.5": "sleep-only-if-worthwhile controller (post hoc modelling fix, scripts/q11e_prewake_fix.py)",
+  "B2": "sleep-only-if-worthwhile controller (post hoc modelling fix, scripts/q11e_prewake_fix.py)",
+  "B2.571": "sleep-only-if-worthwhile controller (post hoc modelling fix, scripts/q11e_prewake_fix.py)"
  }
 }

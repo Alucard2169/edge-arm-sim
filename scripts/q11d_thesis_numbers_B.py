@@ -280,6 +280,20 @@ def main():
         else:
             out.append(f"| {rid} | {name} | {val} | — | ? | ? | ? | unclassified |")
     new = []
+    for rid, name, A_, ver in (("N5", "Implementable rule (GPU sleeps, wake at an unforeseen drop) vs best fixed incl. implementable baselines, light, 8 h", "0.5", "implementable"),
+                                ("N6", "Same, availability 0.75", "0.75", "implementable"), ("N7", "Same, availability 0.95", "0.95", "implementable"),
+                                ("N8", "Ideal-rule reference (drops foreseen; not a method) vs the same best fixed, availability 0.95", "0.95", "ideal-rule reference")):
+        def cellr(r, A_=A_, ver=ver):
+            if "rule_impl" not in r:
+                return "—"
+            x = r["rule_impl"]["light"][f"{A_}:{ver}_vs_best_fixed"]
+            o = r["rule_impl"]["light"]["point"][A_][f"{ver}: over_1s"]
+            return gi(x["estimate"], x["ci95_objects_resampled"]) + f"; {100 * o:.1f}% over 1 s"
+        new.append(f"| {rid} | {name} | (new) | {cellr(R['A'])} | " + " | ".join(cellr(R[k]) for k in SHOW)
+                   + " | post hoc; "
+                   + ("over the 5% latency limit at every k (excluded from best-policy claims)" if A_ in ("0.5", "0.75") and ver == "implementable"
+                      else "within the latency limit; identical to an outage-fallback baseline that the cap excluded on the selection half" if ver == "implementable"
+                      else "reference only") + " |")
     for rid, name, key, rule in NEW:
         def cell(r, key=key):
             x = r["spec_prewake"][key]

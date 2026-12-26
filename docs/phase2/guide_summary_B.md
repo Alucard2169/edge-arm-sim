@@ -12,13 +12,40 @@ approves this draft.
      included two 4 s drives to deliver the object.
    - Stretching every attempt to match it charged failed grasps part of a delivery drive too.
    - Corrected: the 8 s drive is charged to successful picks only.
-3. **The arm-speed range: results pending.**
-   - How fast the arm moves is an assumption, so the corrected model will be reported across a range of arm speeds,
-     not at one value.
-   - Those results are being rerun after a post hoc modelling fix to how the GPU's sleep and wake are timed. This
-     draft gives no corrected-model numbers until that rerun is done.
+3. **The arm-speed range.**
+   - How fast the arm moves is an assumption. The xArm 6 is rated up to 180°/s per joint, and the simulator moves at
+     about two-thirds of that.
+   - The corrected model is reported across arm speeds from the arm's rated maximum to the frozen model's implied
+     speed (arm motion 0.64× to 2.57× the simulator's), not at one value.
+   - It uses a post hoc fix to how the GPU's sleep and wake are timed: the GPU sleeps only when there is time to wake
+     again before the next grasp, so no grasp waits for it.
 
-Details so far: `time_check.md` (the sources of the 12 s and 8 s) and `time_check_sweep.md` (marked under review).
+**What holds across the whole range:**
+- all three confirmatory tests pass;
+- offloading gives about 13% more items than an always-awake GPU on the light robot, and nothing measurable on the
+  industrial robot;
+- a GPU that sleeps and wakes 3.5 s ahead gains about 10% (9.9–10.7%), and offloading adds only 2.3–2.9% on top of
+  it;
+- the rule, as registered, loses about 8% to the best fixed choice on the light robot (7.6–9.1%, intervals below
+  zero) and shows no clear difference on the industrial robot;
+- its threshold still cannot be set.
+
+**What changes:**
+- **The setup correction's size.** It gives 7–14% more items (light 7.1–10.5%, industrial 7.0–13.6%) instead of
+  about 14%. Its test still passes, and first grasps still give about four-fifths of it.
+- **Foresight.**
+  - "Offloading pays mostly because the GPU can sleep" assumes the robot foresees every retry. If the GPU instead
+    starts waking before every attempt that might fail, without breaking the 1 s limit, offloading beats it by 4–6%,
+    with intervals above zero at every arm speed, the frozen model included.
+  - A rule that sleeps the GPU while offloading, and wakes it only when the Wi-Fi drops, breaks the 1 s limit when
+    the link is down a quarter or half of the time.
+  - At 95% availability it stays within the limit and comes out 3.6–4.3% ahead of the best fixed choice. But it is
+    the same policy as a fixed choice that the pre-registered cap on items given up had excluded, so this is not a
+    gain from switching.
+  - The rule with perfect foresight of Wi-Fi drops is a reference only.
+
+Details: `time_check.md` (the sources of the 12 s and 8 s), `time_check_sweep.md` and `thesis_numbers_B.md`. The
+Phase 1 report's Table 3.3, which the 12 s and 8 s are cited to, is still to be checked.
 
 ---
 
@@ -40,13 +67,13 @@ Details so far: `time_check.md` (the sources of the 12 s and 8 s) and `time_chec
   - The camera and crop checks were exploratory, with dated plan changes.
   - In Phase 1, the objectives, hypotheses and two study protocols were committed before their runs.
 
-**Results** (‡ = under review after the correction; see above).
-1. **Offloading pays mostly because the robot's GPU can sleep.** ‡
+**Results** (‡ = changed or qualified by the correction; see above).
+1. **Offloading pays mostly because the robot's GPU can sleep.** ‡ (assumes retries are foreseen)
    - On the light robot, offloading gave 13% more items than running the network on the robot (95% interval 10–16%).
-   - A robot that sleeps its GPU between grasps and wakes it 3.5 s before each one gets about 10% more items than one whose GPU stays awake, with no network. ‡ Against that robot, offloading added only 2.6%, which the data can't tell from zero (−0.4% to +5.5%). ‡
+   - A robot that sleeps its GPU between grasps and wakes it 3.5 s before each one gets about 10% more items than one whose GPU stays awake, with no network. Against that robot, offloading added only 2.6%, which the data can't tell from zero (−0.4% to +5.5%). ‡
    - On the industrial robot, offloading added nothing measurable.
 2. **The battery- and Wi-Fi-aware rule did not beat strong fixed choices.** Its threshold could not be set on either robot, so it never switched plans.
-   - Light robot: about 8% fewer items than the best fixed choice, with every interval below zero. ‡ It gave up slightly fewer items (13% against 15%).
+   - Light robot: about 8% fewer items than the best fixed choice, with every interval below zero. It gave up slightly fewer items (13% against 15%).
    - Industrial robot: no clear difference.
    - The reason: it kept the GPU awake while offloading.
 3. **Diagnosis: the pilot's drop in grasp success after a failure, near the bin walls, came mostly from our own camera view and image crop.** The camera never saw the walls and the network saw only the image centre, so objects near a wall were partly out of view.
@@ -56,6 +83,6 @@ Details so far: `time_check.md` (the sources of the 12 s and 8 s) and `time_chec
    - The camera, crop and wall check were changed together, so the experiment can't say which of them helped.
 5. **Open simulator, data and method.** Code, raw data, frozen analyses and plans are public, including the negative results. The two shift models used give the same test outcomes.
 
-**Limits:** simulation only; one bin, gripper and camera, and objects never start near a wall; the GPU power and wake figures come from online forum posts; the "wake 3.5 s ahead" robot assumes each grasp can be predicted that early; result 4 holds only for these 48 objects; no recharging. **Added:** the grasp timing behind the shift model is a simulated assumption (corrected-model results pending); the Phase 1 report's Table 3.3, which the 12 s and 8 s are cited to, is still to be checked.
+**Limits:** simulation only; one bin, gripper and camera, and objects never start near a wall; the GPU power and wake figures come from online forum posts; the "wake 3.5 s ahead" robot assumes each grasp can be predicted that early; result 4 holds only for these 48 objects; no recharging. **Added:** the grasp timing behind the shift model is a simulated assumption, reported across arm speeds after a structural correction and a post hoc fix to GPU sleep timing; the Phase 1 report's Table 3.3, which the 12 s and 8 s are cited to, is still to be checked.
 
 **Proposed chapters:** (1) Introduction; (2) Background; (3) Open testbed and method; (4) Phase 1: energy- and network-aware placement; (5) The pre-registered pilot, and how a camera and crop error looked like a wall problem; (6) Correcting perception on complete items; (7) When offloading pays: GPU sleep; (8) The rule-based policy against strong fixed policies (negative); (9) Discussion and limits; (10) Conclusion and future work.

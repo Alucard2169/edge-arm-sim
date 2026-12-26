@@ -3295,5 +3295,347 @@
    "first": []
   }
  },
- "reproduces_frozen_all": true
+ "reproduces_frozen_all": true,
+ "policies": {
+  "light|a-a-a awake": {
+   "items": 543.3244668288138,
+   "abandoned": 0.20138888888888887,
+   "over_1s_share": 0.0
+  },
+  "light|e-e-e awake": {
+   "items": 621.296333440824,
+   "abandoned": 0.13657407407407407,
+   "over_1s_share": 0.0
+  },
+  "light|e-e-e pre-wake": {
+   "items": 684.4731763505346,
+   "abandoned": 0.13657407407407407,
+   "over_1s_share": 0.0
+  },
+  "light|e-e-e speculative": {
+   "items": 668.9012744964201,
+   "abandoned": 0.13657407407407407,
+   "over_1s_share": 0.0
+  },
+  "light|L-L-L": {
+   "items": 604.1119290323408,
+   "abandoned": 0.19490740740740747,
+   "over_1s_share": 0.0
+  },
+  "light|O (on-demand e when down)": {
+   "items": 702.1074295450793,
+   "abandoned": 0.14116453598622536,
+   "over_1s_share": 0.008853852129913044
+  },
+  "light|rule as registered (O up, e awake down)": {
+   "items": 620.7635211351064,
+   "abandoned": 0.1411637079389194,
+   "over_1s_share": 0.0
+  },
+  "light|ideal-rule reference (O up, e pre-wake down, drops foreseen 3.5 s ahead)": {
+   "items": 703.2497733778024,
+   "abandoned": 0.1411637079389194,
+   "over_1s_share": 0.0
+  },
+  "light|rule / outage-fallback baseline, implementable (O up, e down, GPU sleeps, wake starts at an unforeseen drop)": {
+   "items": 702.9262271516889,
+   "abandoned": 0.14116370555939234,
+   "over_1s_share": 0.0035721214128941795
+  },
+  "industrial|a-a-a awake": {
+   "items": 741.0510077014225,
+   "abandoned": 0.20138888888888884,
+   "over_1s_share": 0.0
+  },
+  "industrial|e-e-e awake": {
+   "items": 847.0398850761329,
+   "abandoned": 0.13657407407407401,
+   "over_1s_share": 0.0
+  },
+  "industrial|L-L-L": {
+   "items": 723.3265755774777,
+   "abandoned": 0.1949074074074075,
+   "over_1s_share": 0.0
+  },
+  "industrial|O (on-demand e when down)": {
+   "items": 848.3369250910848,
+   "abandoned": 0.14116372891493403,
+   "over_1s_share": 0.0
+  },
+  "industrial|rule as registered (O up, e awake down)": {
+   "items": 848.3369250910848,
+   "abandoned": 0.14116372891493403,
+   "over_1s_share": 0.0
+  },
+  "industrial|rule / outage-fallback baseline, implementable (O up, e down, GPU sleeps, wake starts at an unforeseen drop)": {
+   "items": 848.3369250910848,
+   "abandoned": 0.14116372891493403,
+   "over_1s_share": 0.0
+  }
+ },
+ "rule_sleeping": {
+  "light": {
+   "best_fixed": {
+    "0.5": "robot e-L [prewake]",
+    "0.75": "robot e-L [prewake]",
+    "0.95": "robot e-L [prewake]"
+   },
+   "0.5:rule_sleeping_vs_best_fixed": {
+    "estimate": 0.01981764394522556,
+    "ci95_objects_resampled": [
+     -0.018935378726630887,
+     0.05364116530231662
+    ]
+   },
+   "0.5:rule_sleeping_vs_rule_as_registered": {
+    "estimate": 0.11731569978341727,
+    "ci95_objects_resampled": [
+     0.11675362764432344,
+     0.1177160238331294
+    ]
+   },
+   "0.5:rule_sleeping_over_1s": {
+    "estimate": 0.0,
+    "ci95_objects_resampled": [
+     0.0,
+     0.0
+    ]
+   },
+   "0.5:best_fixed_over_1s": {
+    "estimate": 0.0,
+    "ci95_objects_resampled": [
+     0.0,
+     0.0
+    ]
+   },
+   "0.75:rule_sleeping_vs_best_fixed": {
+    "estimate": 0.033795601374027484,
+    "ci95_objects_resampled": [
+     -0.012551096815521778,
+     0.07488273321762495
+    ]
+   },
+   "0.75:rule_sleeping_vs_rule_as_registered": {
+    "estimate": 0.1251913307614858,
+    "ci95_objects_resampled": [
+     0.12490400560122418,
+     0.12539387861546536
+    ]
+   },
+   "0.75:rule_sleeping_over_1s": {
+    "estimate": 0.0,
+    "ci95_objects_resampled": [
+     0.0,
+     0.0
+    ]
+   },
+   "0.75:best_fixed_over_1s": {
+    "estimate": 0.0,
+    "ci95_objects_resampled": [
+     0.0,
+     0.0
+    ]
+   },
+   "0.95:rule_sleeping_vs_best_fixed": {
+    "estimate": 0.045219024767942706,
+    "ci95_objects_resampled": [
+     -0.008671295606040269,
+     0.09328127267165276
+    ]
+   },
+   "0.95:rule_sleeping_vs_rule_as_registered": {
+    "estimate": 0.13156528332086959,
+    "ci95_objects_resampled": [
+     0.1315055633528292,
+     0.13160573327887365
+    ]
+   },
+   "0.95:rule_sleeping_over_1s": {
+    "estimate": 0.0,
+    "ci95_objects_resampled": [
+     0.0,
+     0.0
+    ]
+   },
+   "0.95:best_fixed_over_1s": {
+    "estimate": 0.0,
+    "ci95_objects_resampled": [
+     0.0,
+     0.0
+    ]
+   }
+  }
+ },
+ "rule_impl": {
+  "light": {
+   "theta": null,
+   "point": {
+    "0.5": {
+     "best_fixed": "robot e-L [prewake]",
+     "best_fixed_over_1s": 0.0,
+     "implementable: over_1s": 0.10052974693148772,
+     "implementable: abandoned": 0.133160569378444,
+     "as registered: over_1s": 0.0,
+     "as registered: abandoned": 0.133165253953726,
+     "ideal-rule reference: over_1s": 0.0,
+     "ideal-rule reference: abandoned": 0.133165253953726
+    },
+    "0.75": {
+     "best_fixed": "robot e-L [prewake]",
+     "best_fixed_over_1s": 0.0,
+     "implementable: over_1s": 0.07549106488346534,
+     "implementable: abandoned": 0.12910730392517988,
+     "as registered: over_1s": 0.0,
+     "as registered: abandoned": 0.12911073593558894,
+     "ideal-rule reference: over_1s": 0.0,
+     "ideal-rule reference: abandoned": 0.12911073593558894
+    },
+    "0.95": {
+     "best_fixed": "robot e-L [prewake]",
+     "best_fixed_over_1s": 0.0,
+     "implementable: over_1s": 0.019051709080535637,
+     "implementable: abandoned": 0.12582601418593434,
+     "as registered: over_1s": 0.0,
+     "as registered: abandoned": 0.12582617807197824,
+     "ideal-rule reference: over_1s": 0.0,
+     "ideal-rule reference: abandoned": 0.12582617807197824
+    }
+   },
+   "0.5:implementable_vs_best_fixed": {
+    "estimate": 0.007010086230729851,
+    "ci95_objects_resampled": [
+     -0.031523125753799563,
+     0.04068500594081139
+    ]
+   },
+   "0.5:as registered_vs_best_fixed": {
+    "estimate": -0.08726097365059049,
+    "ci95_objects_resampled": [
+     -0.12165844429593835,
+     -0.057210638692801005
+    ]
+   },
+   "0.5:ideal-rule reference_vs_best_fixed": {
+    "estimate": 0.01981764394522556,
+    "ci95_objects_resampled": [
+     -0.018935378726630887,
+     0.05364116530231662
+    ]
+   },
+   "0.75:implementable_vs_best_fixed": {
+    "estimate": 0.023952124762831817,
+    "ci95_objects_resampled": [
+     -0.022168731625952363,
+     0.06480458435578304
+    ]
+   },
+   "0.75:as registered_vs_best_fixed": {
+    "estimate": -0.08122683395152475,
+    "ci95_objects_resampled": [
+     -0.12226291204007976,
+     -0.04480979163137657
+    ]
+   },
+   "0.75:ideal-rule reference_vs_best_fixed": {
+    "estimate": 0.033795601374027484,
+    "ci95_objects_resampled": [
+     -0.012551096815521778,
+     0.07488273321762495
+    ]
+   },
+   "0.95:implementable_vs_best_fixed": {
+    "estimate": 0.04267525842464592,
+    "ci95_objects_resampled": [
+     -0.01110485140532315,
+     0.09057357613779665
+    ]
+   },
+   "0.95:as registered_vs_best_fixed": {
+    "estimate": -0.07630691735214912,
+    "ci95_objects_resampled": [
+     -0.12391963978464685,
+     -0.03384618366048803
+    ]
+   },
+   "0.95:ideal-rule reference_vs_best_fixed": {
+    "estimate": 0.045219024767942706,
+    "ci95_objects_resampled": [
+     -0.008671295606040269,
+     0.09328127267165276
+    ]
+   }
+  },
+  "industrial": {
+   "theta": null,
+   "point": {
+    "0.5": {
+     "best_fixed": "robot e-L [awake]",
+     "best_fixed_over_1s": 0.0,
+     "implementable: over_1s": 0.0,
+     "implementable: abandoned": 0.13316588105222796,
+     "as registered: over_1s": 0.0,
+     "as registered: abandoned": 0.13316588105222796
+    },
+    "0.75": {
+     "best_fixed": "robot e-L [awake]",
+     "best_fixed_over_1s": 0.0,
+     "implementable: over_1s": 0.0,
+     "implementable: abandoned": 0.1291116286589281,
+     "as registered: over_1s": 0.0,
+     "as registered: abandoned": 0.1291116286589281
+    },
+    "0.95": {
+     "best_fixed": "robot e-L [awake]",
+     "best_fixed_over_1s": 0.0,
+     "implementable: over_1s": 0.0,
+     "implementable: abandoned": 0.12582640483813004,
+     "as registered: over_1s": 0.0,
+     "as registered: abandoned": 0.12582640483813004
+    }
+   },
+   "0.5:implementable_vs_best_fixed": {
+    "estimate": 0.0056421719106150015,
+    "ci95_objects_resampled": [
+     -0.030476628075558194,
+     0.03617054646410638
+    ]
+   },
+   "0.5:as registered_vs_best_fixed": {
+    "estimate": 0.0056421719106150015,
+    "ci95_objects_resampled": [
+     -0.030476628075558194,
+     0.03617054646410638
+    ]
+   },
+   "0.75:implementable_vs_best_fixed": {
+    "estimate": 0.01226747216556201,
+    "ci95_objects_resampled": [
+     -0.030441194315015373,
+     0.049493825141104654
+    ]
+   },
+   "0.75:as registered_vs_best_fixed": {
+    "estimate": 0.01226747216556201,
+    "ci95_objects_resampled": [
+     -0.030441194315015373,
+     0.049493825141104654
+    ]
+   },
+   "0.95:implementable_vs_best_fixed": {
+    "estimate": 0.017661461270799705,
+    "ci95_objects_resampled": [
+     -0.0314305296895358,
+     0.0605931977377778
+    ]
+   },
+   "0.95:as registered_vs_best_fixed": {
+    "estimate": 0.017661461270799705,
+    "ci95_objects_resampled": [
+     -0.0314305296895358,
+     0.0605931977377778
+    ]
+   }
+  }
+ },
+ "extra_blocks_timing": "sleep-only-if-worthwhile controller"
 }

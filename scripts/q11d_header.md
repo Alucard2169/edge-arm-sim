@@ -41,9 +41,22 @@ Owner's request, 2026-12-26, on branch `phase2-time-check`. **Post hoc throughou
 **Model C** (B without the station travel) stays a reference only, until the Phase 1 report's Table 3.3 is on file.
 It is not shown here.
 
-**Under review:** k = 0.64 values that involve pre-wake or the rule's best fixed choice come from the frozen
-pre-wake timing rule, under which 100% of pre-wake attempts exceed 1 s at that k. A post hoc per-attempt timing fix
-is being rerun.
+**Pre-wake timing: a post hoc modelling fix** (owner, 2026-12-26), applied to every B(k) value here.
+- **The problem:** the frozen model gave every pre-woken perception the wait of the shortest motion of any kind. At
+  k = 0.64 that put 100% of pre-wake attempts over 1 s.
+- **The fix:** B(k) uses a sleep-only-if-worthwhile controller (`scripts/q11e_prewake_fix.py`).
+  - The GPU sleeps after a perception only if the gap to the next one is at least sleep entry + wake (4 s);
+    otherwise it stays awake.
+  - First attempts use the drive and travel before them; retries use the failed attempt's duration.
+  - No perception waits.
+- **The checks:** k = 2.571 reproduces the frozen-timing results exactly (0 mismatches). k = 2 also matches exactly,
+  and k = 1.5 differs only in the 2 s sleep-entry sensitivity. Model A is unaffected.
+- **The ideal rule** (offload when the link is up, pre-woken GR-ConvNet when it is down, every drop foreseen 3.5 s
+  ahead) stays a reference, as in the frozen thesis. It does not decide anything.
+- **The implementable rule and outage-fallback baselines** sleep the GPU while offloading. They wake it when the link
+  drops, and the on-robot perception waits for whatever is left of the wake.
+- **Not applicable:** the link is a two-state Markov process in time, not tied to position, so a radio-map variant
+  does not apply.
 
 **Rounding:** the "Model A recomputed" column prints values from the code, so a few differ from the frozen text
 only by rounding (light e pre-wake: 684.47 items, printed 684, frozen text 685).

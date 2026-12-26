@@ -123,6 +123,52 @@ def main():
                 cell = "**" + cell + "**"
             cells.append(cell)
         lines.append(f"| {name} | " + " | ".join(cells) + f" | {'yes' if row['holds_across_sweep'] else '**no**'} |")
+    # latency limit: share of attempts over 1 s (the pre-registered limit is 5%)
+    lines += ["", "| Share of attempts over 1 s (limit 5%) | " + " | ".join("A (frozen)" if m == "A" else f"B(k = {m[1:]})" for m in cols) + " |",
+              "|---|" + "---|" * len(cols)]
+    for label, get in (("e with pre-wake (frozen foresight)", lambda r: r["main"]["levels"]["light:eee_prewake"]["over_1s_share"]),
+                       ("e with cap-compliant (speculative) retries", lambda r: r["spec_prewake"]["eee_prewake_spec:over_1s"]["estimate"]),
+                       ("O (offload; e with on-demand wake when the link is down)", lambda r: r["main"]["levels"]["light:O"]["over_1s_share"])):
+        lines.append(f"| {label} | " + " | ".join(f"{100 * get(R[m]):.1f}%" for m in cols) + " |")
+    # per policy (light robot, pooled rates): items per shift and share of attempts over 1 s
+    pnames = [k.split("|", 1)[1] for k in R[cols[-1]].get("policies", {}) if k.startswith("light|")]
+    if pnames:
+        lines += ["", "| Policy, light robot (pooled rates) | " + " | ".join("A (frozen)" if m == "A" else f"B(k = {m[1:]})" for m in cols) + " |",
+                  "|---|" + "---|" * len(cols)]
+        for pn in pnames:
+            cells = []
+            for m in cols:
+                v = R[m].get("policies", {}).get(f"light|{pn}")
+                cells.append("—" if v is None else f"{v['items']:.0f} items; {100 * v['over_1s_share']:.1f}% over 1 s")
+            lines.append(f"| {pn} | " + " | ".join(cells) + " |")
+    if any("rule_impl" in R[m] for m in cols):
+        hdr = " | ".join("A (frozen)" if m == "A" else f"B(k = {m[1:]})" for m in cols)
+        lines += ["", f"| Rule vs best fixed, light, evaluation half (8 h, 5 s outages) | {hdr} |", "|---|" + "---|" * len(cols)]
+
+        def ivc(iv):
+            return f"{pct(iv['estimate'])} ({pct(iv['ci95_objects_resampled'][0])}, {pct(iv['ci95_objects_resampled'][1])})"
+        for A in AVS:
+            lines.append(f"| rule as registered (GPU awake) vs frozen-candidate best fixed, availability {A} | "
+                         + " | ".join(ivc(R[m]["rule"]["light"]["intervals_8h_5s"][f"{A}:rule_vs_best_fixed"]) for m in cols) + " |")
+        for A in AVS:
+            lines.append(f"| **implementable rule** (GPU sleeps, wake at an unforeseen drop) vs best fixed incl. implementable baselines, availability {A} | "
+                         + " | ".join(ivc(R[m]["rule_impl"]["light"][f"{A}:implementable_vs_best_fixed"]) if "rule_impl" in R[m] else "—" for m in cols) + " |")
+        for A in AVS:
+            lines.append(f"| ideal-rule reference (drops foreseen; not a method) vs the same best fixed, availability {A} | "
+                         + " | ".join(ivc(R[m]["rule_impl"]["light"][f"{A}:ideal-rule reference_vs_best_fixed"]) if "rule_impl" in R[m] else "—" for m in cols) + " |")
+        for A in AVS:
+            lines.append(f"| over 1 s: implementable rule / best fixed, availability {A} | "
+                         + " | ".join((f"{100 * R[m]['rule_impl']['light']['point'][A]['implementable: over_1s']:.1f}% / "
+                                       f"{100 * R[m]['rule_impl']['light']['point'][A]['best_fixed_over_1s']:.1f}%") if "rule_impl" in R[m] else "—" for m in cols) + " |")
+        lines.append("| best fixed (incl. implementable baselines), availability 0.5 / 0.95 | "
+                     + " | ".join((R[m]["rule_impl"]["light"]["point"]["0.5"]["best_fixed"] + " / " + R[m]["rule_impl"]["light"]["point"]["0.95"]["best_fixed"]) if "rule_impl" in R[m] else "—" for m in cols) + " |")
+        for A in AVS:
+            lines.append(f"| industrial: implementable rule vs best fixed, availability {A} | "
+                         + " | ".join(ivc(R[m]["rule_impl"]["industrial"][f"{A}:implementable_vs_best_fixed"]) if "rule_impl" in R[m] else "—" for m in cols) + " |")
+    summ["over_1s"] = {m: {"eee_prewake": R[m]["main"]["levels"]["light:eee_prewake"]["over_1s_share"],
+                           "eee_prewake_spec": R[m]["spec_prewake"]["eee_prewake_spec:over_1s"]["estimate"]} for m in cols}
+    summ["prewake_timing"] = {m: R[m].get("prewake_timing", "frozen") for m in cols}
+    json.dump(summ, open(os.path.join(OUT, "sweep_summary.json"), "w"), indent=1)
     open(os.path.join(OUT, "sweep_tables.md"), "w").write("\n".join(lines) + "\n")
     print("\n".join(lines))
 
