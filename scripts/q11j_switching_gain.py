@@ -8,10 +8,13 @@ never switch:
   - cap-compliant e-e-e: always on the robot (cap-compliant pre-wake; GPU awake on the industrial robot, no gating);
   - edge only, waiting for the link: never runs on the robot; if the link is down when an attempt starts, the robot
     waits at the station until it returns (q11g 'Owait'; the wait counts in that attempt's latency).
-SWITCHING GAIN = the rule against the better of the two in each cell. The better one is chosen on the selection half,
-as every fixed plan is: among those meeting the latency cap (at most 5% of attempts over 1 s) and the frozen
-abandonment cap (e-e-e awake + 1 point), the one with more items. Only this column measures what switching adds; the
-rule against e-e-e at high availability measures offloading over on-robot execution.
+SWITCHING GAIN = the rule against the better of the two in each cell: on the selection half, the one with more items
+among those meeting the latency cap (at most 5% of attempts over 1 s). The abandonment cap is NOT used to choose it:
+edge only fails it for the same reason as the rule's own twin (GR-ConvNet on the edge loses more objects), and the rule
+is not held to it, so choosing by it would let offloading's gain into the switching column. Abandonment is handled as
+everywhere in phase 9: both sides' abandonment and the gain at equal abandonment are reported beside it. Only this
+column measures what switching adds; the rule against e-e-e at high availability measures offloading over on-robot
+execution.
 Check: the rule against cap-compliant e-e-e reproduces q11i's 'rule best form vs cap-compliant e-e-e' exactly.
 Usage: python -m scripts.q11j_switching_gain   Output: results/q11-time-check/rule_switching_gain.json
 switching_table() is reused by phase 9 with object-weighted counts.
@@ -61,7 +64,7 @@ def switching_table(C, objs, scenes, costs, tt, mt, br, forms_rows, B=None, seed
                 v = ev_(pol, Ps, c, float(A), 8 * 3600.0)
                 cand[nm] = {"items": float(v["items"][0]), "over_1s": float(v["over_1s_share"][0]), "abandoned": float(v["abandoned"][0]),
                             "meets_latency_cap": float(v["over_1s_share"][0]) <= LAT_CAP, "meets_abandonment_cap": float(v["abandoned"][0]) <= cap + 1e-12}
-            ok = [n for n, v in cand.items() if v["meets_latency_cap"] and v["meets_abandonment_cap"]]
+            ok = [n for n, v in cand.items() if v["meets_latency_cap"]]
             better = max(ok, key=lambda n: cand[n]["items"]) if ok else None
             rows[A] = {"rule_form": fr["rule_best_form"], "rule_table": fr["rule_table"], "baselines_selection_half": cand,
                        "better_baseline": better, "abandonment_cap": float(cap)}
