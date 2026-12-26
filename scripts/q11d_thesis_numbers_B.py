@@ -489,17 +489,47 @@ def main():
         vals = [(MIXB["models"][m][br]["intervals"][f"light:{A}:rule_vs_{lab}:gain"]) for m in ["A"] + ALL for br in "abc" for A in AV3]
         allbelow = all(v["ci95_objects_resampled"][1] < 0 for v in vals)
         lo_, hi_ = min(v["estimate"] for v in vals), max(v["estimate"] for v in vals)
-        ROB = (f"**Robustness of the rule's loss (light robot) rests on the comparison with the never-switching on-robot plan, "
-               f"robot e-e-e with pre-wake (rows N11-N13), which needs no mixed-retry assumption on its side; the rule's own "
-               f"edge/robot switches are bracketed.** Across (a)-(c), availability 0.5 / 0.75 / 0.95 and every k: rule vs e-e-e "
-               f"with pre-wake {pct(lo_)} to {pct(hi_)}, " + ("every interval below 0." if allbelow else "NOT every interval below 0.")
-               + " The frozen comparison against the best fixed policy (rows 29, 31; e-L or e-L-L) is sensitivity: it assumes "
-               "GG-CNN2 after a GR-ConvNet failure performs as after its own failures (unmeasured).")
+        ROB = (f"**For reference (light robot): the rule as registered (GPU awake) against the never-switching on-robot plan "
+               f"robot e-e-e with the frozen pre-wake, retries foreseen (rows N11-N13).** Across (a)-(c), availability 0.5 / 0.75 / "
+               f"0.95 and every k: {pct(lo_)} to {pct(hi_)}, " + ("every interval below 0." if allbelow else "NOT every interval below 0.")
+               + " This loss compares a GPU-awake rule with a best-case pre-wake plan; with the same cap-compliant pre-wake on both "
+               "sides (main comparison above) it is not there. The frozen comparison against the best fixed policy (rows 29, 31; "
+               "e-L or e-L-L) is sensitivity: it assumes GG-CNN2 after a GR-ConvNet failure performs as after its own failures "
+               "(unmeasured).")
         iv_ = {(m, br, A): MIXB["models"][m][br]["intervals"][f"industrial:{A}:rule_vs_{lab}:gain"] for m in ["A"] + ALL for br in "abc" for A in AV3}
         gains = sorted({(br, A) for (m, br, A), v in iv_.items() if v["ci95_objects_resampled"][0] > 0})
         ROB += (" Industrial robot, rule vs robot e-e-e (rows N20-N22): intervals include 0 except "
                 + (", ".join(f"bracket ({br}) at availability {A}" for br, A in gains) if gains else "nowhere")
                 + " (a gain for the rule, in at least one k)." if gains else " Industrial robot, rule vs robot e-e-e: every interval includes 0.")
+        FORMS_TXT = ""
+        if FORMS is not None:
+            hits = []
+            for m in ["A"] + ALL:
+                for br in "abc":
+                    t = FORMS["models"][m][br]
+                    for A in AV3:
+                        k = f"light:{A}:rule best form vs best fixed (best cap-compliant forms):gain"
+                        if k in t["intervals"] and above(t["intervals"][k]["ci95_objects_resampled"]):
+                            row = t["light"]["rows"][A]
+                            tw = row["rule_twin_among_fixed_plans"].get(row["rule_best_form"], {})
+                            hits.append((m, br, A, t["intervals"][k]["estimate"], tw.get("meets_abandonment_cap"), tw.get("abandoned"), row["abandonment_cap"],
+                                         " ".join(row["best_fixed"])))
+            FORMS_TXT = ("**Rule forms (rows N36-N49; post hoc; NOT the pre-registered rule, which keeps the GPU awake).** (i) wakes the GPU "
+                         "before every attempt (no attempt over 1 s); (ii) sleeps while offloading and starts the wake at a link drop "
+                         "(10-11% / 7.5-7.7% / 1.9% of attempts over 1 s at availability 0.5 / 0.75 / 0.95, so it counts only at 0.95). "
+                         "Each fixed plan is in its best cap-compliant form. ")
+            if hits:
+                ks = sorted({h[0] for h in hits}, key=(["A"] + ALL).index)
+                FORMS_TXT += (f"The rule's best form beats the best fixed plan with an interval above 0 only at availability "
+                              f"{', '.join(sorted({h[2] for h in hits}))}, light robot, under {', '.join(('A' if k == 'A' else 'k ' + k[1:]) for k in ks)} "
+                              f"and brackets {', '.join(sorted({'(' + h[1] + ')' for h in hits}))}: {pct(min(h[3] for h in hits))} to "
+                              f"{pct(max(h[3] for h in hits))}, with form (ii) against {' / '.join(sorted({h[7] for h in hits}))} "
+                              f"(which switches to GG-CNN2 after a failure: unmeasured). In every such cell the rule's identical fixed twin "
+                              f"(offload O x3 | down e-e-e in the same form) was excluded by the abandonment cap on the selection half "
+                              f"({100 * max(h[5] for h in hits):.1f}% against a cap of {100 * max(h[6] for h in hits):.1f}%), while the rule is "
+                              f"not held to that cap. So this is not a gain from switching.")
+            else:
+                FORMS_TXT += "The rule's best form does not beat the best fixed plan with an interval above 0 anywhere."
         if PREW is not None:
             vv = [PREW["models"][m][br][f"light:{A}:MAIN:gain"] for m in ["A"] + ALL for br in "abc" for A in AV3]
             nb = sum(below(v["ci95_objects_resampled"]) for v in vv)
@@ -508,8 +538,7 @@ def main():
                    f"pre-wake of the final time model (rows N29-N31).** Across (a)-(c), availability 0.5 / 0.75 / 0.95 and every k: "
                    f"{pct(min(v['estimate'] for v in vv))} to {pct(max(v['estimate'] for v in vv))}; intervals below 0 in {nb} of "
                    f"{len(vv)} cells, above 0 in {na}, including 0 in {len(vv) - nb - na}. With e-e-e at its best case (frozen, retries "
-                   f"foreseen; an upper bound for e-e-e) see N32-N34. The comparisons below with the rule as registered (GPU awake) "
-                   f"against a best-case pre-wake plan are kept for reference: ") + ROB
+                   f"foreseen; an upper bound for e-e-e) see N32-N34.") + "\n\n" + FORMS_TXT + "\n\n" + ROB
         head = head.rstrip("\n") + "\n\n" + ROB + "\n\n" + MIX_NOTE + "\n"
         if PREW is not None:
             head = head + "\n" + PREWAKE_TABLE
