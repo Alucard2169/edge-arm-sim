@@ -278,10 +278,10 @@ with the GPU awake). Every B(k) column uses the q11e controller: the GPU sleeps 
 | N8 | ideal-rule reference: frozen pre-wake, drops foreseen |
 | N9, N11-N13, N17-N19 | rule: GPU awake; plan: frozen pre-wake (best case for the plan) |
 | N14-N16 | rule: GPU awake; edge only: GPU asleep |
-| N29-N31 (MAIN) | rule and e-e-e both cap-compliant pre-wake (the rule's GPU is woken before every attempt, since link drops cannot be foreseen) |
+| N29-N31 | rule form (i) and e-e-e both cap-compliant pre-wake (the rule's GPU is woken before every attempt, since link drops cannot be foreseen) |
 | N32-N34 | rule: cap-compliant; e-e-e: frozen pre-wake, retries foreseen (UPPER BOUND for e-e-e) |
 | N35 | both best case: rule with drops and retries foreseen; e-e-e with retries foreseen |
-| N36-N49 | rule forms (NOT the pre-registered rule): (i) GPU woken before every attempt; (ii) GPU asleep while offloading, wake at the drop, cap-compliant pre-wake for on-robot retries; fixed plans in their best cap-compliant form (GPU awake, cap-compliant pre-wake, on demand, (i) or (ii)); e-e-e cap-compliant |
+| N36-N49 (main statement: N41-N43, N47-N49) | rule forms (NOT the pre-registered rule): (i) GPU woken before every attempt; (ii) GPU asleep while offloading, wake at the drop, cap-compliant pre-wake for on-robot retries; fixed plans in their best cap-compliant form (GPU awake, cap-compliant pre-wake, on demand, (i) or (ii)); e-e-e cap-compliant |
 """
 _MF = os.path.join(OUT, "mixed_retry_bracket.json")
 MIXB = json.load(open(_MF)) if os.path.exists(_MF) else None
@@ -423,7 +423,7 @@ def main():
     if PREW is not None:
         n = 29
         BRP = {"a": "(a) as modelled", "b": "(b) first-attempt rate", "c": "(c) lower retry rate"}
-        rowsp = [("MAIN", "MAIN: rule vs e-e-e, both with the cap-compliant pre-wake", "abc"),
+        rowsp = [("MAIN", "Rule form (i) wake before every attempt vs e-e-e, both with the cap-compliant pre-wake", "abc"),
                  ("e-e-e upper bound", "Rule (cap-compliant pre-wake) vs e-e-e with the frozen pre-wake, retries foreseen (UPPER BOUND for e-e-e)", "abc"),
                  ("both best case", "Rule vs e-e-e, both best case (rule: link drops and retries foreseen; e-e-e: retries foreseen)", "a")]
         for key, name, brs in rowsp:
@@ -486,59 +486,78 @@ def main():
     head = open(os.path.join(os.path.dirname(__file__), "q11d_header.md")).read()
     if MIXB is not None:
         lab = "robot e-e-e (never switches)"
-        vals = [(MIXB["models"][m][br]["intervals"][f"light:{A}:rule_vs_{lab}:gain"]) for m in ["A"] + ALL for br in "abc" for A in AV3]
-        allbelow = all(v["ci95_objects_resampled"][1] < 0 for v in vals)
-        lo_, hi_ = min(v["estimate"] for v in vals), max(v["estimate"] for v in vals)
-        ROB = (f"**For reference (light robot): the rule as registered (GPU awake) against the never-switching on-robot plan "
-               f"robot e-e-e with the frozen pre-wake, retries foreseen (rows N11-N13).** Across (a)-(c), availability 0.5 / 0.75 / "
-               f"0.95 and every k: {pct(lo_)} to {pct(hi_)}, " + ("every interval below 0." if allbelow else "NOT every interval below 0.")
-               + " This loss compares a GPU-awake rule with a best-case pre-wake plan; with the same cap-compliant pre-wake on both "
-               "sides (main comparison above) it is not there. The frozen comparison against the best fixed policy (rows 29, 31; "
-               "e-L or e-L-L) is sensitivity: it assumes GG-CNN2 after a GR-ConvNet failure performs as after its own failures "
-               "(unmeasured).")
-        iv_ = {(m, br, A): MIXB["models"][m][br]["intervals"][f"industrial:{A}:rule_vs_{lab}:gain"] for m in ["A"] + ALL for br in "abc" for A in AV3}
-        gains = sorted({(br, A) for (m, br, A), v in iv_.items() if v["ci95_objects_resampled"][0] > 0})
-        ROB += (" Industrial robot, rule vs robot e-e-e (rows N20-N22): intervals include 0 except "
-                + (", ".join(f"bracket ({br}) at availability {A}" for br, A in gains) if gains else "nowhere")
-                + " (a gain for the rule, in at least one k)." if gains else " Industrial robot, rule vs robot e-e-e: every interval includes 0.")
+        b1 = MIXB["models"]["B1"]["a"]["intervals"]
+        ROB_REF = ("**For reference (light robot, B(1), (a)): the rule as registered (GPU awake) against robot e-e-e with the frozen "
+               "pre-wake, retries foreseen (rows N11-N13):** " + " / ".join(
+                   gi(b1[f"light:{A}:rule_vs_{lab}:gain"]["estimate"], b1[f"light:{A}:rule_vs_{lab}:gain"]["ci95_objects_resampled"]) for A in AV3)
+               + " at availability 0.5 / 0.75 / 0.95. It compares a GPU-awake rule with a best-case pre-wake plan. The frozen "
+               "comparison against the best fixed policy (rows 29, 31; e-L or e-L-L) is sensitivity: it assumes GG-CNN2 after a "
+               "GR-ConvNet failure performs as after its own failures (unmeasured).")
+        ROB = ROB_REF
         FORMS_TXT = ""
         if FORMS is not None:
-            hits = []
-            for m in ["A"] + ALL:
-                for br in "abc":
-                    t = FORMS["models"][m][br]
+            fb = FORMS["models"]["B1"]["a"]
+            k95 = "light:0.95:rule best form vs best fixed (best cap-compliant forms):gain"
+            row95 = fb["light"]["rows"]["0.95"]
+            tw = row95["rule_twin_among_fixed_plans"].get(row95["rule_best_form"], {})
+            FORMS_TXT = ("**Rule forms (rows N36-N49; post hoc; NOT the pre-registered rule, which keeps the GPU awake).** (i) wakes the "
+                         "GPU before every attempt; (ii) sleeps while offloading and starts the wake on a link drop. Share of attempts "
+                         "over 1 s (B(1)): (i) " + " / ".join(f"{100 * fb['intervals'][f'light:{A}:rule form (i) wake before every attempt:over_1s']['estimate']:.1f}%" for A in AV3)
+                         + "; (ii) " + " / ".join(f"{100 * fb['intervals'][f'light:{A}:rule form (ii) wake at the drop:over_1s']['estimate']:.1f}%" for A in AV3)
+                         + " at availability 0.5 / 0.75 / 0.95; a form counts only where at most 5% exceed 1 s. Against the best "
+                         f"fixed plan in its best cap-compliant form ({' '.join(row95['best_fixed'])}, which switches to GG-CNN2: "
+                         f"unmeasured), the rule's best form at availability 0.95 (form (ii)), B(1), (a): "
+                         f"{gi(fb['intervals'][k95]['estimate'], fb['intervals'][k95]['ci95_objects_resampled'])}. Its identical fixed twin "
+                         f"(offload O x3 | down e-e-e, form (ii)) was excluded by the abandonment cap on the selection half "
+                         f"({100 * tw.get('abandoned', float('nan')):.1f}% against {100 * row95['abandonment_cap']:.1f}%), while the rule is "
+                         "not held to that cap, so this is not a gain from switching. At 0.5 and 0.75 (form (i)) the intervals include 0.")
+            # MAIN statement: B(1), (a), both robots, base mix and 0.61, each availability; (b), (c) beside
+            F61p = os.path.join(OUT, "phase9_rule_forms_0.61_B1.json")
+            F61 = json.load(open(F61p)) if os.path.exists(F61p) else None
+            mixes = [("base mix", FORMS["models"]["B1"])] + ([("0.61 (phase 9)", F61)] if F61 else [])
+            key = lambda rn, A: f"{rn}:{A}:rule best form vs cap-compliant e-e-e:gain"          # noqa: E731
+            FN = {"(i)": "wake before every attempt", "(ii)": "wake on link drop"}
+            T = ["| Robot | Mix | Availability | Rule form used (its best cap-compliant form) | (a) as modelled | (b) first-attempt rate | (c) lower retry rate |",
+                 "|---|---|---|---|---|---|---|"]
+            V = {}
+            for rn in ("light", "industrial"):
+                for mn, D in mixes:
                     for A in AV3:
-                        k = f"light:{A}:rule best form vs best fixed (best cap-compliant forms):gain"
-                        if k in t["intervals"] and above(t["intervals"][k]["ci95_objects_resampled"]):
-                            row = t["light"]["rows"][A]
-                            tw = row["rule_twin_among_fixed_plans"].get(row["rule_best_form"], {})
-                            hits.append((m, br, A, t["intervals"][k]["estimate"], tw.get("meets_abandonment_cap"), tw.get("abandoned"), row["abandonment_cap"],
-                                         " ".join(row["best_fixed"])))
-            FORMS_TXT = ("**Rule forms (rows N36-N49; post hoc; NOT the pre-registered rule, which keeps the GPU awake).** (i) wakes the GPU "
-                         "before every attempt (no attempt over 1 s); (ii) sleeps while offloading and starts the wake at a link drop "
-                         "(10-11% / 7.5-7.7% / 1.9% of attempts over 1 s at availability 0.5 / 0.75 / 0.95, so it counts only at 0.95). "
-                         "Each fixed plan is in its best cap-compliant form. ")
-            if hits:
-                ks = sorted({h[0] for h in hits}, key=(["A"] + ALL).index)
-                FORMS_TXT += (f"The rule's best form beats the best fixed plan with an interval above 0 only at availability "
-                              f"{', '.join(sorted({h[2] for h in hits}))}, light robot, under {', '.join(('A' if k == 'A' else 'k ' + k[1:]) for k in ks)} "
-                              f"and brackets {', '.join(sorted({'(' + h[1] + ')' for h in hits}))}: {pct(min(h[3] for h in hits))} to "
-                              f"{pct(max(h[3] for h in hits))}, with form (ii) against {' / '.join(sorted({h[7] for h in hits}))} "
-                              f"(which switches to GG-CNN2 after a failure: unmeasured). In every such cell the rule's identical fixed twin "
-                              f"(offload O x3 | down e-e-e in the same form) was excluded by the abandonment cap on the selection half "
-                              f"({100 * max(h[5] for h in hits):.1f}% against a cap of {100 * max(h[6] for h in hits):.1f}%), while the rule is "
-                              f"not held to that cap. So this is not a gain from switching.")
-            else:
-                FORMS_TXT += "The rule's best form does not beat the best fixed plan with an interval above 0 anywhere."
-        if PREW is not None:
-            vv = [PREW["models"][m][br][f"light:{A}:MAIN:gain"] for m in ["A"] + ALL for br in "abc" for A in AV3]
-            nb = sum(below(v["ci95_objects_resampled"]) for v in vv)
-            na = sum(above(v["ci95_objects_resampled"]) for v in vv)
-            ROB = (f"**Main comparison (owner): the rule against the never-switching on-robot plan e-e-e, both with the cap-compliant "
-                   f"pre-wake of the final time model (rows N29-N31).** Across (a)-(c), availability 0.5 / 0.75 / 0.95 and every k: "
-                   f"{pct(min(v['estimate'] for v in vv))} to {pct(max(v['estimate'] for v in vv))}; intervals below 0 in {nb} of "
-                   f"{len(vv)} cells, above 0 in {na}, including 0 in {len(vv) - nb - na}. With e-e-e at its best case (frozen, retries "
-                   f"foreseen; an upper bound for e-e-e) see N32-N34.") + "\n\n" + FORMS_TXT + "\n\n" + ROB
+                        cells = []
+                        for br in "abc":
+                            iv = D[br]["intervals"]
+                            x = iv[key(rn, A)]
+                            cells.append(gi(x["estimate"], x["ci95_objects_resampled"]))
+                            V[(rn, mn, A, br)] = x
+                        frm = D["a"][rn]["rows"][A]["rule_best_form"].split(" ")[0]
+                        ov = D["a"]["intervals"][f"{rn}:{A}:rule best form vs cap-compliant e-e-e:rule_over_1s"]["estimate"]
+                        fdesc = (f"{frm} {FN[frm]}; {100 * ov:.1f}% of attempts over 1 s" if rn == "light"
+                                 else "no GPU gating: both forms run with the GPU awake")
+                        T.append(f"| {rn} | {mn} | {A} | {fdesc} | " + " | ".join(cells) + " |")
+            g = lambda rn, mn, A, br: gi(V[(rn, mn, A, br)]["estimate"], V[(rn, mn, A, br)]["ci95_objects_resampled"])   # noqa: E731
+            rec = R["A"]["rule"]["light"]["intervals_8h_5s"]
+            recs = " / ".join(gi(rec[f"{A}:rule_vs_best_fixed"]["estimate"], rec[f"{A}:rule_vs_best_fixed"]["ci95_objects_resampled"]) for A in AV3)
+            m61 = "0.61 (phase 9)"
+            ROB = ("**Main statement: the rule against the never-switching on-robot plan e-e-e, both with the cap-compliant pre-wake "
+                   "of the final time model; time model B(1); mixed-retry case (a), with (b) and (c) beside it as the bracket.** "
+                   "Each cell uses the rule's best cap-compliant form at that availability (rows N41-N43 and N47-N49; the 0.61 mix is "
+                   "phase 9's object reweighting, results/q11-time-check/phase9_rule_forms_0.61_B1.json).\n\n" + "\n".join(T) + "\n\n"
+                   + "Under the corrected time model and a cap-compliant, never-switching baseline, the rule is not distinguishable "
+                   f"from on-robot e-e-e at availability 0.5 and 0.75 (light robot, base mix: {g('light', 'base mix', '0.5', 'a')} and "
+                   f"{g('light', 'base mix', '0.75', 'a')}; industrial: {g('industrial', 'base mix', '0.5', 'a')} and {g('industrial', 'base mix', '0.75', 'a')}); "
+                   f"it comes out ahead there only if a retry after switching method succeeds as often as a first attempt (unmeasured; "
+                   f"case (b): light {g('light', 'base mix', '0.5', 'b')} and {g('light', 'base mix', '0.75', 'b')}). At availability 0.95 "
+                   f"the light robot's best cap-compliant form wakes the GPU only on a link drop, and the rule is ahead in every case "
+                   f"({g('light', 'base mix', '0.95', 'a')} under (a) at the base mix"
+                   + (f"; {g('light', m61, '0.95', 'a')} at 0.61" if F61 else "")
+                   + "): the rule then almost always offloads with the GPU asleep, so this is offloading's gain over an on-robot "
+                   f"GPU kept ready, not a gain from switching; the industrial robot (no GPU gating) shows no difference there "
+                   f"({g('industrial', 'base mix', '0.95', 'a')}). The pre-registered result (rule vs best fixed policy, about -8%: "
+                   f"{recs} at availability 0.5 / 0.75 / 0.95) is kept as the record; it was measured against a baseline using "
+                   "best-case pre-wake or a GG-CNN2 switch.")
+            ROB = (ROB + "\n\n" + FORMS_TXT + "\n\n" + "**Reference:** rule form (i) at every availability against cap-compliant e-e-e "
+                   "(rows N29-N31), and against e-e-e at its best case (frozen pre-wake, retries foreseen; an upper bound for e-e-e; "
+                   "rows N32-N34). " + ROB_REF)
         head = head.rstrip("\n") + "\n\n" + ROB + "\n\n" + MIX_NOTE + "\n"
         if PREW is not None:
             head = head + "\n" + PREWAKE_TABLE
