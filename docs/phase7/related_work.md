@@ -43,7 +43,7 @@ throughput against docking or calibration time.
 | H.-C. Kim, I.-H. Yoon, J.-B. Song, "Target position estimation for pick-and-place tasks using a mobile manipulator", 18th Int. Conf. on Ubiquitous Robots (UR), 2021, pp. 494–498. DOI 10.1109/UR52253.2021.9494680 | abstract | Marker detection and hand-eye calibration to compensate base position error in pick-and-place; "an error occurs due to the limitation of camera calibration" | No learned grasp networks; no time charge |
 | M. Shah, R. Bostelman, S. Legowik, T. Hong, "Calibration of mobile manipulators using 2D positional features", *Measurement* 124:322–328, 2018. DOI 10.1016/j.measurement.2018.04.024 | metadata only: **content unverified, not cited** | Title: calibration of a mobile manipulator using 2D features | Same gaps as the NIST items |
 | N. Guo, H. Jin, J. Jing, J. Wang, G. Dai, J. Chen, "Trajectory-level performance modelling and docking-error compensation for multi-placement mobile-manipulator cylindrical spraying", *Modelling* 7(6):264, 2026. DOI 10.3390/modelling7060264 | abstract | Docking-error compensation by bounded path reshaping | Spraying, not grasping |
-| N. Núñez-Calvo, G. Sorrosal, I. Cabanes, A. Mancisidor, J. Rodríguez-Guerra, "Enhancing accuracy in mobile manipulators: challenges, current solutions and future needs", *Robotics and Computer-Integrated Manufacturing* 96:103041, 2025. DOI 10.1016/j.rcim.2025.103041 | **not read** (paywalled; no open abstract) | A review of accuracy in mobile manipulators | **Unknown.** This is the one item that could already cover part of the question. The full text needs library access. |
+| N. Núñez-Calvo, G. Sorrosal, I. Cabanes, A. Mancisidor, J. Rodríguez-Guerra, "Enhancing accuracy in mobile manipulators: challenges, current solutions and future needs", *Robotics and Computer-Integrated Manufacturing* 96:103041, 2025. DOI 10.1016/j.rcim.2025.103041 | **not read** (paywalled; no open abstract) | A review of accuracy in mobile manipulators | **Unknown.** This is the one item that could already cover part of the question. **We found no author copy** (searched 2026-12-26): OpenAlex lists it as closed access with no repository full text; the ResearchGate entry (publication 392337517) blocks automated access with a CAPTCHA; and the UPV/EHU repository search could not be reached. **The owner is asked to get it through the institute.** |
 
 **Older work, flagged as pre-2015 foundational:**
 - F. Stulp, A. Fedrizzi, L. Mösenlechner, M. Beetz, "Learning and reasoning with action-related places for robust
@@ -65,8 +65,8 @@ throughput against docking or calibration time.
   picking robot by items per shift with each fix's time and energy charged. We also found none that measures how
   tolerant the grasps chosen by learned grasp networks (GR-ConvNet, GG-CNN2) are to a measured base offset. Among
   preprints, we found none either.
-- **One review was not read.** Núñez-Calvo et al. (2025) could not be checked. If the owner can obtain it, it should be
-  read before any claim.
+- **One review was not read.** Núñez-Calvo et al. (2025) could not be checked, and no author copy was found. The owner
+  will try to get it through the institute, and it must be read before any claim.
 - **The claim is limited to three things:**
   1. Grasp tolerance: the station-fixed camera sees the same image whatever the parking error, so this measures how
      tolerant each network's chosen grasp is to the offset, not how the network reacts to the error.

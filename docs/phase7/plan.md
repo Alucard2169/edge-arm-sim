@@ -1,7 +1,7 @@
-# Phase 7 Part 1 plan: which parking fix is worth its time? (waiting for approval; no trials run)
+# Phase 7 Part 1 plan: which parking fix is worth its time? (owner answers recorded; waiting for approval; no trials run)
 
 Exploratory, outside the thesis. Labels: [S] sourced, [M] measured (frozen runs), [C] calculated, [A] assumed.
-Sources and hashes: `sources.md`. Prior work: `related_work.md`.
+Sources and hashes: `sources.md`. Prior work: `related_work.md`. The owner's answers of 2026-12-26 are in §8.
 
 ## 0. Start state
 - **Branch and worktree:** branch `phase7-parking` in worktree `/home/gin/phase7-parking`, created 2026-12-26 07:13 IST
@@ -18,8 +18,8 @@ Sources and hashes: `sources.md`. Prior work: `related_work.md`.
 - **Parking scripts:** none in any branch.
   - The only parking code is phase 4's: `scripts/phase4/outside/fault_test.py` replays recorded grasps with the grasp
     point shifted, and `b_signals` does the same.
-  - **`parking_test.zip` is needed.** The fix "the existing camera correction" is defined there, and so is what the
-    owner's parking test changed.
+  - **`parking_test.zip` is still needed.** It defines F4, "the existing camera correction". **Until it arrives, F4 is
+    defined as nothing and is not run** (owner, 2026-12-26).
 - **The camera is station-fixed (confirmed in code).**
   - `OverheadCamera` (`sim/grasp_perception.py`) builds its view from fixed world coordinates over bin A:
     `computeViewMatrix([cx, cy, height], [cx, cy, 0], ...)`. Nothing ties it to the AGV.
@@ -32,8 +32,8 @@ Sources and hashes: `sources.md`. Prior work: `related_work.md`.
   - its arm joint angles, which give the exact arm pose relative to its own base;
   - the station camera's depth and RGB image of the bin, in the station frame;
   - grasp feedback: closing width, finger force, lift and slip;
-  - **only with a fix:** the marker-relative docking pose (VL-marker), a marker's pose in the station image, or its own
-    camera's image.
+  - **only with a fix:** the marker-relative docking pose (VL-marker), the pose of its arm-mounted marker in the station
+    image, or its own camera's image.
 - **How parking error is modelled** (this replaces phase 4's grasp-point shift):
   - The arm computes its target from the believed base pose, while the true base is displaced by (dx, dy, ψ).
   - The executed grasp is moved by the base error **and rotated by ψ about the base centre**.
@@ -60,29 +60,53 @@ Done: `sources.md` §1.
   - main case: random direction at each stop;
   - sensitivity: one fixed direction per shift.
 - **Other position levels:** median 10 mm (a better base) and 50 mm, same shape [A].
-- **Yaw shape** [A], within the ±4° bound:
-  - zero-mean normal, truncated at ±4°;
-  - **main case σψ = 1°.** This is consistent with NIST TN 2108's heading SD of 0.4–1.0° on another AMR (`sources.md`
-    §3), but it is not a MiR250 distribution;
-  - sweep: σψ = 0.5°, 1°, 2°, and uniform on ±4° as the worst case.
+- **Yaw shape** [A]: zero-mean normal, truncated at the sourced ±4° bound.
+  - **Main case σψ = 1.3°** [C, the owner's calculation]. The ±4° limit is taken as about 3 SD, matching how the
+    position limits compare with the measured median: 60 mm and 85 mm are 2.4 and 3.4 times 24.9 mm [C]. At this σψ,
+    truncation removes 0.2% of draws [C].
+  - **Sweep:** σψ = 0.5°, 1.0°, 2.0° and 2.5°.
+  - **For context:** NIST TN 2108 reports a heading SD of 0.4–1.0° on another AMR (`sources.md` §3). That is not a
+    MiR250 distribution.
 
 ## 4. Fixes: time cost, residual error, hardware
 
 | Fix | Time per station visit | Residual after the fix | Needs at every station | Source or reason |
 |---|---|---|---|---|
 | F0 none | 0 | the full input error | nothing | — |
-| F1 VL-marker docking | **25 s** (dock up to 14 s + undock up to 11 s; spec upper bounds) | uniform within ±3 mm X, ±3 mm Y, ±0.5° yaw, independent of the input error | **a VL-marker at every station** | Time and bounds [S]. Shape inside the bounds [A]. Sensitivity: half the time [A]. |
-| F2 marker seen by the station camera | arm moves a marker into view and back, plus detection. Motion time **measured in the sim**; detection [A] 0.05 s | marker pose error, **measured in the sim** by detecting the marker in the rendered image (1.2 mm px, depth noise as frozen) | one marker per robot; the station camera already exists | **Needs an owner decision (§8.2).** As written, a marker on the bin cannot show the parking error, because the bin and camera are both fixed to the station. Proposed: the marker on the arm or gripper. |
+| F1 VL-marker docking | **swept, 5–25 s** for dock plus undock. The sheet gives only maxima (up to 14 + 11 s). **No main time:** F1 is reported at each time and as a break-even time (§7). | uniform within ±3 mm X, ±3 mm Y, ±0.5° yaw, independent of the input error | **a VL-marker at every station** | Maxima and bounds [S]. Shape inside the bounds [A]. Sweep range set by the owner. |
+| F2 arm-mounted marker, seen by the station camera | The arm moves the marker to a fixed pose over the bin, the station camera captures it, and the arm clears the view before the grasp image. Arm time **measured in the sim** (Stage 0); capture time as frozen; detection [A] 0.05 s | marker pose noise [A], **swept**. Main: 1 mm per axis and 0.5° yaw (SD), with the yaw rotating about the marker point. Sweep: 0.5×, 2× and 4× both values | **nothing extra.** One marker per robot; the station camera already exists | The owner's definition (2026-12-26). Reason for the noise values below. |
 | F3 camera on the robot | arm to a view pose and back: **measured in the sim**; capture and perception as frozen; camera power [A] 3.5 W while on | hand-eye calibration error [A]: 1 mm per axis and 0.2° yaw (SD). Kim et al. (2021) report that a residual remains but give no number we could read | a camera on every robot; no station camera needed | The view moves with the base, so the networks see a shifted, rotated bin. Their response is reported separately (claim 2). |
-| F4 existing camera correction | from `parking_test.zip` | from `parking_test.zip` | from `parking_test.zip` | **Blocked until the zip arrives** |
+| F4 existing camera correction | **defined as nothing; not run** until `parking_test.zip` arrives | — | — | Owner, 2026-12-26 |
 
+- **F2 marker poses and noise:**
+  - **Fixed pose:** marker face up over the bin centre. Its height is set in Stage 0 so that the whole marker is in
+    view and the arm path is collision-free, then fixed before any tuning trial.
+  - **Why the main noise is 1 mm and 0.5°** [C, rough, then A]:
+    - a 50 mm marker [A] spans about 40 px at 1.2 mm per pixel;
+    - with a corner error of 0.5 px, a four-corner pose fit has about 0.3 mm of position error and 0.5° of yaw error
+      from detection alone [C];
+    - the 1 mm adds margin for the marker mount and the arm's own error [A].
+  - **What cancels:** camera-to-station calibration error, because the marker image and the grasp image come from the
+    same camera.
+  - **Why yaw noise matters little here:** it rotates about the marker point, not the base centre, so 0.5° moves a
+    grasp at the bin edge (about 0.15 m away) by about 1.3 mm [C].
+- **F3 view pose:** the arm holds the camera at the station camera's nominal pose (0.495 m up, looking down), computed
+  in the believed base frame. The image is then the corrected view displaced by the parking error. It is fixed in
+  Stage 0.
 - **Time dominates** [C, approximate, light robot, e-e-e with pre-wake]:
-  - one started item takes 21.5 s of shift life (17,042 s battery life ÷ 792.8 items started), so each extra second per
-    station visit costs about **4.4% of items** (1 s: −4.4%; 2 s: −8.5%);
-  - at the full spec upper bounds, VL-marker docking costs about −54% before any grasp gain.
-  - **So the measured arm-motion times of F2 and F3 matter as much as their residuals.**
-- **Energy:** the extra time is charged at the robot's power in that state (frozen q10b parameters). F3's camera power
-  is added on top.
+  - one started item takes 21.5 s of shift life (17,042 s battery life ÷ 792.8 items started). This assumes the added
+    time draws the robot's average power;
+  - extra time per station visit costs the following share of items:
+
+| Extra time per visit | 1 s | 2 s | 5 s | 10 s | 15 s | 20 s | 25 s |
+|---|---|---|---|---|---|---|---|
+| Change in items per shift [C] | −4.4% | −8.5% | −18.9% | −31.7% | −41.1% | −48.2% | −53.8% |
+
+  - **So the measured arm times of F2 and F3 matter as much as their residuals,** and docking pays off only with a
+    large grasp gain.
+- **Energy:** extra time is charged as the frozen q10b model charges travel and arm motion. Background power (with the
+  GPU state as frozen) applies to all extra time, and arm-motion power applies while the arm moves. F3's camera power is
+  added on top.
 
 ## 5. Power check and run budget
 - **Variance proxy** [C], from the closest frozen paired contrast with near-identical grasps, O against e on the light
@@ -97,67 +121,102 @@ Done: `sources.md` §1.
 |---|---|---|---|---|---|
 | Half-width (objects resampled) | ±6.1% | ±4.9% | **±4.4%** | ±3.8% | ±3.2% |
 
-- **±3% cannot be reached with 24 scoring objects** if the between-object spread is like O against e.
-  - It would need σ_b ≤ 5.0 at 90 placements, or about 48 scoring objects (96 in all) at 45 placements.
-  - Only the 49 EGAD evaluation meshes are prepared (q10 uses 48). More objects would mean bringing in EGAD training
-    meshes, which is a new data step.
-- **Design proposed:**
+- **±3% cannot be reached with 24 scoring objects.** It would need about 48 scoring objects at 45 placements. **The
+  owner accepted ±4.4% with δ = 6%** (2026-12-26), with no EGAD training meshes.
+- **Design:**
   - tuning: 24 objects × 15 placements;
   - scoring: 24 objects × 45 placements (seeds 2530–2574, as in q10);
   - expected half-width ±4.4%.
-- **Budget** [C; 3.18 s per item run, measured in q10 stage 0; F3 assumed +30% for its extra perception]:
+- **Budget** [C; 3.18 s per run, measured in q10 stage 0; F3 assumed +30% for its extra rendering and perception]:
 
 | Block | Runs | Hours |
 |---|---|---|
-| Stage 0: zero-error runs must reproduce q10 e and L outcomes exactly (20 scenes); view checks | about 100 | 0.1 |
-| Tuning: both networks, F0–F4 at the main error, 24 × 15 | 3,600 | 3.4 |
-| Scoring: GR-ConvNet, F0–F4, 24 × 45 | 5,400 | 5.0 |
-| Scoring: GG-CNN2, F0–F4, 24 × 20 | 2,400 | 2.2 |
-| Sensitivities: GR-ConvNet; 10 mm, 50 mm, yaw 0.5°/2°/±4°, fixed-direction offset; input-dependent fixes only; 24 × 5 | about 2,200 | 2.1 |
-| **Total** | | **≈ 12.8 h (< 15 h)**, plus thermal pauses |
+| Stage 0: zero-error runs must reproduce q10 e and L outcomes exactly (20 scenes); set the F2 and F3 poses; measure their arm times; view checks | about 100 | 0.1 |
+| Tuning: both networks, F0–F3 at the main error, 24 × 15 | 2,880 | 2.7 |
+| Scoring: GR-ConvNet, F0–F3, 24 × 45 | 4,320 | 4.1 |
+| Scoring: GG-CNN2, F0–F3, 24 × 20 | 1,920 | 1.8 |
+| Input-error sensitivities, GR-ConvNet, F0 and F3 only (F1's and F2's residuals do not depend on the input error): 10 mm, 50 mm, σψ 0.5°/1.0°/2.0°/2.5°, fixed-direction offset; 24 × 5 | 1,680 | 1.7 |
+| F2 marker-noise sweep, GR-ConvNet, three extra levels, 24 × 15 | 1,080 | 1.0 |
+| F1 docking-time sweep, 5–25 s | 0 (shift model only; F1's grasp outcomes do not depend on its time) | 0 |
+| **Total** | **≈ 12,000** | **≈ 11.4 h (< 15 h)**, plus thermal pauses |
 
-- **Runs and robots:** one job at a time, single-threaded, pausing at Tctl ≥ 75 °C until it is below 70 °C. The light
-  and industrial robots use the same trials, with different shift models.
+- **Runs and robots:** one job at a time, single-threaded, pausing at Tctl ≥ 75 °C until it is below 70 °C. No trial
+  runs while another experiment runs. The light and industrial robots use the same trials, with different shift models.
 
 ## 6. Fixed before any run
 - **Object split:** half to tune, half to score, by the frozen q10 object order.
-  - The tuning half (24 objects, 15 placements) is used only to choose fix settings, the best fix and the runner-up.
+  - The tuning half (24 objects, 15 placements) is used only to check the abandonment cap and to choose the best fix
+    and the runner-up. Fix settings (the F2 marker pose and the F3 view pose) are set in Stage 0 by geometry checks,
+    before any tuning trial.
   - Intervals resample objects (B = 50,000, percentile; placements stay with their object).
 - **Shift model:** the q10b model with pre-wake. GR-ConvNet runs e-e-e with pre-wake; GG-CNN2 runs L-L-L as in q10b
   (GPU asleep). The fix's time and energy are added per station visit. Light and industrial robots.
-- **Abandonment cap:** a fix is eligible only if its abandoned-item share on the tuning objects is at most e-e-e's
-  frozen share there + 1 point. For GG-CNN2, see §8.3.
+- **Abandonment cap:**
+  - **GR-ConvNet (main decision):** a fix is eligible only if its abandoned-item share on the tuning objects is at most
+    e-e-e's frozen share there + 1 point.
+  - **GG-CNN2 (secondary):** its own zero-error three-try (L-L-L) abandoned share on the tuning objects + 1 point.
+  - **Fixes are not compared across the two networks.**
 - **Main case:**
-  - the sourced error (σ = 21.1 mm per axis, random direction at each stop, yaw σψ = 1°);
+  - the sourced position error (σ = 21.1 mm per axis, random direction at each stop) with yaw σψ = 1.3°;
   - GR-ConvNet on the light robot;
-  - candidates: F0–F4, so "none" can be the runner-up.
-- **Main results**, both on scoring objects:
+  - F2 marker noise at 1 mm and 0.5°;
+  - deciding candidates: F0, F2 and F3, so "none" can be the runner-up. F1 is reported by break-even time (§7). F4 is
+    not run.
+- **Main results**, all on scoring objects:
   1. the best fix against no correction (reported with its interval; no decision);
-  2. **the best fix against the runner-up, which decides.**
+  2. **the best fix against the runner-up, which decides;**
+  3. docking (F1) at each swept time and its break-even time (reported).
 
 ## 7. Decision rule (fixed now; not to be changed after results)
-Δ = items per shift (best) ÷ items per shift (runner-up) − 1. The scoring objects are paired by scene, and the
-interval resamples objects.
+Δ = items per shift (best) ÷ items per shift (runner-up) − 1, among the eligible fixes of F0, F2 and F3, both chosen on
+the tuning objects. The scoring objects are paired by scene, and the interval resamples objects.
 - **GO:** the 95% lower limit of Δ is above 0. The best fix gives more items per shift than the runner-up.
 - **NO DIFFERENCE:** not GO, and the 90% interval lies inside ±6%. The two are equivalent within 6% of items per shift
   (TOST, 5% each side).
 - **INCONCLUSIVE:** anything else. There is no extra batch.
+- **Edge cases:**
+  - if only one fix is eligible, it is the best. The runner-up is the next fix by items per shift on the tuning
+    objects, whatever its abandonment, and the report says that it failed the cap;
+  - if none is eligible, the result is INCONCLUSIVE, and the report says that no fix met the cap.
 - **Why 6%:** with the expected ±4.4% half-width [C]:
   - GO is reached with probability 0.78 if the true advantage is 6%, 0.43 at 4% and 0.02 at 0;
   - NO DIFFERENCE is reached with probability 0.74 if the true difference is 0. At 5% that falls to 0.48, which is
     too low.
-- **Secondary (same rule, reported, not part of the decision):** GG-CNN2 on the light robot; both networks on the
-  industrial robot; all sensitivities.
+- **Docking (F1), reported, not part of the decision:**
+  - **Δ_F1(t)** = items per shift (F1 at dock-plus-undock time t) ÷ items per shift (the best of F0, F2 and F3) − 1. It
+    is reported at t = 5, 10, 15, 20 and 25 s, with 95% intervals.
+  - **Break-even time t\*:** the time at which Δ_F1(t) = 0. Items fall steadily as t grows, so there is one root. Its
+    95% interval uses the same object resampling. Values outside 5–25 s are reported as "below 5 s" or "above 25 s".
+  - **How to read it:**
+    - if the interval lies above 25 s, docking beats the best other fix at every time the sheet allows;
+    - if it lies below 5 s, docking loses across the whole sweep;
+    - otherwise the answer depends on the robot's real docking time, which the sheet does not give.
+  - **The cap applies to F1 too.** If F1 fails it, F1 is still reported, with a flag.
+- **Secondary (same rule, reported, not part of the decision):**
+  - GG-CNN2 on the light robot, with its own cap;
+  - both networks on the industrial robot;
+  - all sensitivities, including the F2 marker-noise sweep.
 - **The robot-camera network response** (claim 2) is reported separately as first-attempt and item success against the
   input error.
 
-## 8. Needed from the owner before any trial
-1. **`parking_test.zip`**, which defines F4 and the owner's existing parking test.
-2. **F2 wording.** "A marker on the bin seen by the station camera" cannot measure parking, because both are fixed to
-   the station. Is the marker on the robot's arm or gripper (proposed), or on the bin, seen by a robot camera (that is
-   F3 plus a marker)?
-3. **Abandonment cap for GG-CNN2.** L-L-L already abandons 19.5% at zero error, above e-e-e + 1 = 14.7%, so no
-   GG-CNN2 fix could be eligible. Proposed: L-L-L's own zero-error share + 1 point.
-4. **The ±3% target.** It is out of reach with 24 scoring objects. Accept ±4.4% with δ = 6% (proposed), or add EGAD
-   training meshes to reach about 48 scoring objects?
-5. **Main yaw σψ = 1°** [A]. Confirm, or name another value.
+## 8. Owner answers (2026-12-26, recorded before any trial) and what is still open
+
+| # | Question | Owner's answer | Applied in |
+|---|---|---|---|
+| 1 | `parking_test.zip` | The owner will provide it. Until then, F4 is defined as nothing and is not run. | §1, §4, §6 |
+| 2 | F2 marker | A marker on the arm, shown to the station camera at a fixed pose before the grasp image. Its arm time is measured in the sim. Marker pose noise is assumed and swept. | §4, §5 |
+| 3 | Abandonment cap | The main decision uses GR-ConvNet only, with the e-e-e + 1 point cap. GG-CNN2 is secondary, with its own zero-error three-try share + 1 point. Fixes are not compared across the networks. | §6, §7 |
+| 4 | Precision | Accept ±4.4% with δ = 6% and the 90%-interval equivalence rule. No EGAD training meshes. | §5, §7 |
+| 5 | Yaw | σψ = 1.3° for the main case [C]; sweep 0.5–2.5°. | §3, §5 |
+| — | Docking time | Sweep dock plus undock from 5 to 25 s and report the break-even time against the best other fix. 25 s is not the main case. | §4, §7 |
+| — | Núñez-Calvo et al. (2025) | List it as not read. Try an author copy, or ask the owner to get it through the institute. | `related_work.md` §2 |
+
+**Still open:**
+1. **`parking_test.zip`.**
+   - If it arrives before the trials start, F4 is added to this plan and shown to the owner first.
+   - If it arrives after they start, F4 is run as a separate, reported-only comparison.
+2. **Núñez-Calvo et al. (2025):** no author copy was found (`related_work.md` §2). The full text is needed through the
+   institute.
+3. **One choice made here, for approval:** with no main docking time, F1 is not in the deciding comparison. It is
+   reported at each swept time and as a break-even time (§7).
+4. **Approval of this plan.** No trials until then.

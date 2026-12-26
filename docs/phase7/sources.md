@@ -63,6 +63,8 @@ From arXiv:2609.03794v1 (preprint), Table 4.1 [S, preprint]:
   - goal MB2: −1.7° [SD 0.4].
 - **What this does and does not give:** these are not a distribution for the MiR250. The yaw shape stays [A] within the
   sourced ±4° bound.
+- **The plan's main yaw SD of 1.3° does not come from these values.** It is the owner's calculation [C]: the ±4° limit
+  taken as about 3 SD (`plan.md` §3).
 
 ## 4. Fix time costs found
 
