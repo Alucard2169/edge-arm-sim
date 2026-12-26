@@ -76,17 +76,22 @@ continuous, at both a constant and a varying link rate.
 the table above.
 
 ## For the thesis discussion
-Phase 8 asked whether heavier perception models make adaptive offloading worth more than a fixed policy. Within this
-shift model the answer for grasp perception is no: across compute energies up to the module's datasheet power, any
-payload, both access-point placements and a link rate that varies along the route as in Phase I, an ideal adaptive
-policy beats the best fixed "offload, fall back on the robot when the link is down" policy by at most 2.8% for 2D
-grasp networks and 1.6% for 3D grasp planners run once per attempt. The value lies in offloading with a fallback,
-not in adapting further: offloading is worth a median of about 16% over running on the robot, and the fallback is
-worth 44–72% when the access point is at the end of the floor, against waiting for the link. Where large uploads
-(≥ 7.4 Mbit) do open a gain, one rate threshold gets within one point of the ideal, so no learned controller is
-needed. As context only: for VLA policies without a 2D-grasp backup, the one gain no rate rule could reach came from
-perfectly timed GPU wake-up during outages, which points to wake timing, not offload choice, as the open question for
-heavy on-robot models, within modelled links, bounded energies and responses no faster than 0.13–0.42 s.
+Phase 8 asked whether heavier perception models make adaptive offloading worth more than a fixed policy, and within
+this shift model the answer for grasp perception is no: across compute energies up to the module's datasheet power,
+any payload, both access-point placements and a link rate that varies along the route as in Phase I, an ideal
+adaptive policy beats the best fixed "offload, fall back on the robot when the link is down" policy by at most 2.8%
+for 2D grasp networks and 1.6% for 3D grasp planners run once per attempt. What value there is lies in offloading
+with a fallback: at the thesis workload (GR-ConvNet, 19.2 kbit, 10 Mbps), offloading beats running on the robot by
+about 3% on the light robot (711.7 vs 690.7 items; 95% interval 0.6–6.0%) and 0.6% on the industrial robot (867.3
+vs 862.3; −1.2 to 2.9%), and with the access point at the end of the floor the fallback is worth 44–72% against
+waiting for the link. Offloading's value grows with the workload (same upload and rate), first exceeding 5% at about
+10 J per call and
+rising most where on-robot execution misses the latency cap. Where large uploads (≥ 7.4 Mbit) do open a gain for
+adaptation, one rate threshold comes within 2.9 points of the ideal at worst, so no learned controller is needed. As
+context only, for VLA policies without a 2D-grasp backup the one gain no rate rule could reach came from perfectly
+timed GPU wake-up during outages, pointing to wake timing rather than offload choice as the open question for heavy
+on-robot models; all of this holds within modelled links, bounded energies, and tasks that do not need responses
+faster than 0.13–0.42 s.
 
 ## Earlier decision (all workloads, before §17): UNCLEAR once D7 is included; NOT WORTH PURSUING at a constant rate
 
@@ -205,11 +210,12 @@ heavy on-robot models, within modelled links, bounded energies and responses no 
     inference time) is about the upload time.
   - Letting keep-up shortfalls share the 5% budget (sensitivity, `d7_keeptol.csv.gz`) leaves it at 33.5%.
   - These points need a duty no deciding workload's source gives.
-- **The threshold rule captures the value.** Where the ideal reaches 5%, the rule is within 1 percentage point of
-  it at:
-  - 100% (industrial, AP at end), 98% (industrial, mid-floor), 92% (light, mid-floor) and 88% (light, at end) of
-    those points;
-  - median capture 95–100% of the ideal's gain; largest shortfall 2.9 points (light, AP at end).
+- **The threshold rule captures the value.** Wherever the ideal reaches 5%, the rule's largest shortfall from the
+  ideal is [C]:
+  - 0.7 points (industrial, AP at end), 0.6 (industrial, mid-floor), 1.7 (light, mid-floor) and 2.9 (light, at end);
+  - lowest capture of the ideal's gain: 91%, 95%, 67% and 52% respectively.
+  - At the thesis workload there is no gain to capture: the rule equals the best fixed policy, and the ideal is
+    0.4% (mid-floor) or 2.3% (at end) above it.
   - **So a simple rate-threshold rule already gets the value in this model; ML or RL is not needed.**
   - On the test seeds, the tuned rule misses the cap at 1–3% of grid points (out-of-sample); those points are
     counted as missing it.
@@ -335,16 +341,25 @@ points [C].
   - link availability A ≤ 0.95 (light up to 3.7%);
   - the 10–20 W robot sweep (up to 8.4%);
   - the POST HOC run without GG-CNN2.
-- Which fixed policy wins changes with the workload:
-  - light robot: offload with a GG-CNN2 fallback wins 85% of points; GG-CNN2 alone wins 9%;
-  - industrial robot: offload wins 84% (41% with a GG-CNN2 fallback, the rest with GR-ConvNet).
+- Which fixed policy wins depends on the upload. Offload with an on-robot fallback wins at the thesis workload on
+  both robots (light: O-O, down → GG-CNN2; industrial: O, down → GR-ConvNet) and wherever the upload meets the cap.
+  On-robot policies win only where the upload is large for the rate. There, either no offload policy meets the cap,
+  or those that do are slower (by up to 6.9% [C]).
 
 **Where always-offload captures most of the gain.**
-- Offloading is worth a lot: the ideal beats the best on-robot policy by a median **15.7% (light) and 16.6%
-  (industrial)** [C].
-- At 15,199 of the 18,144 main-grid points, the room over the best on-robot policy exceeds 0.5%. At **97.5%** of
-  those, the best fixed offload policy captures more than half of that room [C].
-- The exceptions are:
+- **At the thesis workload** (GR-ConvNet [A], 19.2 kbit [M], 10 Mbps [A], once per attempt), the best offloading
+  policy beats the best on-robot policy [C]:
+  - light robot: **3.0%** (711.7 vs 690.7 items; 95% object-resampled interval 0.6–6.0%, B = 1,000);
+  - industrial robot: **0.6%** (867.3 vs 862.3; −1.2 to 2.9%);
+  - `offload_value_thesis_workload.json`.
+  - Offloading captures 95% (light) and 100% (industrial) of the ideal's room over on-robot policies there.
+- **Heavier workloads** (same upload and rate): offloading's value grows with energy per call and first exceeds 5%
+  at 9.9 J on both robots [C].
+  - Industrial robot: that is where on-robot GR-ConvNet misses the 1 s cap (t = 1.06 s).
+  - Light robot: it comes earlier (t = 0.43 s), because the battery-limited robot pays for on-robot energy, and the
+    value rises again where the cap is missed (30 J, t = 1.32 s).
+- A grid-wide median is not quoted: it would depend on the grid's chosen range.
+- The best fixed offload policy captures more than half of the room over on-robot policies everywhere except:
   - points where no offload policy meets the cap: large payloads at low rates, or calls that cannot keep up with
     the duty;
   - 8 light-robot points at perception every 3–6 s with payloads ≥ 2.7 Mbit.
@@ -357,7 +372,8 @@ points [C].
   source and stay [A].
 
 **Policy-workload pairs that fail their cap, by upload rate** (once per attempt; the share of grid points that fail,
-over 22 energies × 8 payloads; `part2_failing_pairs.csv` also gives all duties):
+over 22 energies × 8 payloads; `part2_failing_pairs.csv` also gives all duties). The shares depend on the grid's
+range; the last column, where failing starts, does not:
 
 | Policy | 2 Mbps | 5 | 8.45 | 10 | 20 | 42.25 | 50 | 100 | 200 | Fails from |
 |---|---|---|---|---|---|---|---|---|---|---|

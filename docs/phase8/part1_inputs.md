@@ -353,3 +353,9 @@ they stay [A] and are swept.
 - **The UNCLEAR reading** (no deciding workload placeable, item 4's wording) is kept beside it.
 - **This resolution of item 4's wording was made after the results were seen.**
 - No follow-on. Both branches pushed without PDFs.
+- **Later edit (owner):**
+  - The thesis paragraph and §3 no longer quote grid-wide medians or shares as headlines; a median depends on the
+    grid's chosen range.
+  - They quote offloading's value at the thesis workload instead: 3.0% (light, 95% interval 0.6–6.0%) and 0.6%
+    (industrial, −1.2 to 2.9%), B = 1,000 objects resampled.
+  - For heavier workloads they give the pattern and the 5% crossover: 9.9 J per call on both robots.
