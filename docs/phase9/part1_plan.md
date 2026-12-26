@@ -439,3 +439,21 @@ robots, at the base mix and at 0.61.
 **Speculative wakes are now policy-aware** (`evaluate_mixed`). The wake for a possible retry, and form (i)'s wake
 before an attempt, are charged only where that attempt could run GR-ConvNet on the robot. q11b's flag charged them for
 any e attempt, including before a GG-CNN2 retry. For e-e-e and the rule the two are identical.
+
+## 16. Switching gain (owner, 2026-12-26; post hoc)
+**What is added**, in both files:
+- the rule (its best cap-compliant form per cell) against edge only, waiting for the link and never running on the
+  robot;
+- reported at each availability, under B(1), cases (a)–(c), both robots and both mixes, with intervals.
+
+**The switching-gain column:** the rule against the better of e-e-e and edge only in each cell.
+- **How the better one is chosen:** on the selection half, by items, among plans meeting the 1 s latency cap.
+- **Why not also the abandonment cap:** edge only fails it for the same reason as the rule's own twin, and the rule is
+  not held to it, so choosing by it would let offloading's gain into the switching column. Equal abandonment is shown
+  beside it.
+- **Implementation choice:** this was decided after a first run that used both caps.
+  - In that run edge only was excluded at 0.95, and the column equalled the rule against e-e-e.
+  - The change was made before the column was reported.
+
+**Stated in both files:** only the switching-gain column measures what switching adds. The rule against e-e-e at high
+availability measures offloading over on-robot execution.

@@ -68,6 +68,7 @@ method after a failure.
 | Rule vs never-switching on-robot plan (table below; §12) | rule as registered: GPU awake; e-e-e or e-e: frozen pre-wake (best case for the plan) |
 | Rule vs e-e-e with the same pre-wake (§14) | MAIN: both cap-compliant. Beside: e-e-e best case (upper bound); both best case; rule as registered |
 | Mixed-retry bracket section | rule as registered: GPU awake; e-e-e: frozen pre-wake; edge only: GPU asleep; best fixed: frozen candidates |
+| Switching gain (§16) | rule: best cap-compliant form per cell; e-e-e: cap-compliant pre-wake; edge only: GPU asleep, waits for the link |
 | Q2 bound and fixed rules | e, e-e, e-e-e: cap-compliant pre-wake (speculative wake only where the policy can still retry) |
 
 **B(1), gain at equal abandonment** (gain before equalising in brackets, where different):
@@ -159,6 +160,41 @@ on-robot e-e-e at availability 0.5 and 0.75.**
 - **The pre-registered result is kept as the record:** the rule against the best fixed policy, about −8%: −8.7%
   (−12.2, −5.7) / −8.1% (−12.2, −4.5) / −7.6% (−12.4, −3.4) at availability 0.5 / 0.75 / 0.95. It was measured against
   a baseline using best-case pre-wake or a GG-CNN2 switch.
+
+**The rule against edge only (waiting for the link), and the switching gain** (owner, §16; B(1); best cap-compliant
+rule form per cell as above; `results/p9-part2/q1_switching.json`):
+- **Switching gain** is the rule against the better of the two never-switching plans in each cell: cap-compliant e-e-e,
+  or edge only waiting for the link.
+- **How the better one is chosen:** on the selection half, the one with more items among plans meeting the 1 s latency
+  cap.
+- **The abandonment cap is not used to choose it.** Edge only fails that cap for the same reason as the rule's own
+  fixed twin (GR-ConvNet on the edge loses more objects), and the rule is not held to it. Abandonment is handled by the
+  equal-abandonment gain, shown beside it.
+
+| Robot | Mix | Availability | Rule vs edge only, waiting for the link: (a); (b); (c) | Edge only: attempts over 1 s | Better never-switching baseline | **Switching gain**: (a); (b); (c) | Switching gain at equal abandonment, (a) |
+|---|---|---|---|---|---|---|---|
+| light | base | 0.5 | (a) +6.6% (+5.2, +8.3); (b) +8.0% (+5.9, +11.1); (c) +6.5% (+5.1, +8.0) | 40.2% | cap-compliant e-e-e | **(a) +0.9% (−0.4, +2.1); (b) +2.2% (+0.5, +4.3); (c) +0.8% (−0.7, +2.0)** | +0.9% (−0.4, +2.1) |
+| light | base | 0.75 | (a) +0.6% (+0.0, +1.3); (b) +1.5% (+0.4, +3.0); (c) +0.6% (−0.1, +1.2) | 19.7% | cap-compliant e-e-e | **(a) +1.3% (−0.6, +3.1); (b) +2.2% (+0.2, +4.2); (c) +1.3% (−0.8, +3.1)** | +1.3% (−1.2, +3.1) |
+| light | base | 0.95 | (a) +0.7% (+0.5, +0.8); (b) +0.8% (+0.6, +1.2); (c) +0.7% (+0.5, +0.8) | 3.9% | edge only, waiting for the link | **(a) +0.7% (+0.5, +0.8); (b) +0.8% (+0.6, +1.2); (c) +0.7% (+0.5, +0.8)** | +0.7% (+0.5, +0.9) |
+| light | 0.61 | 0.5 | (a) +9.0% (+5.6, +13.4); (b) +15.2% (+6.3, +27.0); (c) +8.5% (+5.3, +12.2) | 38.7% | cap-compliant e-e-e | **(a) +0.5% (−2.2, +3.0); (b) +6.2% (+0.1, +15.1); (c) +0.0% (−3.1, +2.6)** | +0.5% (−4.5, +3.0) |
+| light | 0.61 | 0.75 | (a) +1.4% (+0.1, +3.1); (b) +5.0% (+0.5, +10.8); (c) +1.1% (−0.1, +2.5) | 18.4% | cap-compliant e-e-e | **(a) +0.7% (−3.3, +4.5); (b) +4.3% (−1.1, +11.0); (c) +0.5% (−3.9, +4.2)** | +0.7% (−5.5, +4.5) |
+| light | 0.61 | 0.95 | (a) +0.8% (+0.5, +1.1); (b) +1.6% (+0.7, +2.8); (c) +0.7% (+0.5, +1.0) | 3.5% | edge only, waiting for the link | **(a) +0.8% (+0.5, +1.1); (b) +1.6% (+0.7, +2.8); (c) +0.7% (+0.5, +1.0)** | +0.8% (+0.3, +1.2) |
+| industrial | base | 0.5 | (a) +12.3% (+10.9, +14.1); (b) +13.8% (+11.5, +17.1); (c) +12.2% (+10.7, +13.9) | 40.4% | cap-compliant e-e-e | **(a) +0.9% (−0.3, +2.1); (b) +2.3% (+0.6, +4.3); (c) +0.8% (−0.6, +2.0)** | +0.9% (−0.3, +2.1) |
+| industrial | base | 0.75 | (a) +6.1% (+5.4, +6.9); (b) +6.9% (+5.8, +8.6); (c) +6.0% (+5.3, +6.8) | 19.8% | cap-compliant e-e-e | **(a) +1.4% (−0.5, +3.2); (b) +2.3% (+0.3, +4.3); (c) +1.4% (−0.6, +3.1)** | +1.4% (−0.4, +3.2) |
+| industrial | base | 0.95 | (a) +1.2% (+1.1, +1.3); (b) +1.4% (+1.1, +1.7); (c) +1.2% (+1.0, +1.3) | 3.9% | cap-compliant e-e-e | **(a) +1.8% (−0.6, +4.0); (b) +2.0% (−0.4, +4.2); (c) +1.8% (−0.6, +4.0)** | +1.8% (−0.4, +4.0) |
+| industrial | 0.61 | 0.5 | (a) +15.4% (+11.4, +19.6); (b) +21.9% (+12.0, +34.0); (c) +14.8% (+11.1, +18.3) | 38.8% | cap-compliant e-e-e | **(a) +0.6% (−2.1, +3.1); (b) +6.3% (+0.2, +16.5); (c) +0.1% (−3.2, +2.7)** | +0.6% (−1.3, +3.1) |
+| industrial | 0.61 | 0.75 | (a) +7.3% (+5.5, +9.1); (b) +11.1% (+6.0, +17.0); (c) +7.0% (+5.3, +8.5) | 18.5% | cap-compliant e-e-e | **(a) +0.9% (−3.2, +4.6); (b) +4.4% (−0.9, +12.0); (c) +0.6% (−3.8, +4.4)** | +0.9% (−1.5, +4.6) |
+| industrial | 0.61 | 0.95 | (a) +1.4% (+1.0, +1.7); (b) +2.2% (+1.2, +3.3); (c) +1.3% (+0.9, +1.6) | 3.6% | cap-compliant e-e-e | **(a) +1.1% (−4.1, +5.9); (b) +1.9% (−3.2, +7.2); (c) +1.1% (−4.2, +5.8)** | +1.1% (−1.6, +5.9) |
+
+**Only the switching-gain column measures what switching adds.** The rule-vs-e-e-e column at high availability measures
+offloading over on-robot execution.
+- **Under (a),** the switching gain's interval is above 0 only at availability 0.95 on the light robot: +0.7% (+0.5,
+  +0.8) at the base mix and +0.8% (+0.5, +1.1) at 0.61. That is far below the pre-registered 3% bar.
+- **Elsewhere under (a) and (c),** the intervals include 0.
+- **Only under (b),** the unmeasured optimistic end, does the switching gain reach 3% with an interval above 0: at 0.61,
+  availability 0.5, it is +6.2% (light) and +6.3% (industrial).
+- **At availability 0.5 and 0.75,** edge only puts 18–40% of its attempts over 1 s, so the better baseline there is
+  e-e-e.
 
 **Beside it (B(1), (a), base mix):**
 
@@ -321,13 +357,14 @@ not test that assumption two-sidedly (see above).
 - **Against edge only:** the rule gains at every availability.
 - **Sensitivity [†]:** against the best fixed plan, no clear difference under (a), (b) and (c), at both mixes.
 
-**For the thesis** (`phase2-time-check` `44bf8f8`, `thesis_numbers_B.md`; no frozen file edited):
+**For the thesis** (`phase2-time-check` `03c92be`, `thesis_numbers_B.md`; no frozen file edited):
 - **What the frozen −8% compares against:** the frozen "best fixed policy" behind the rule's loss (rows 29 and 31) is
   robot e-L [prewake] on the light robot and robot e-L [awake] on the industrial robot. Both switch to GG-CNN2, so those
   rows are labelled sensitivity [†].
 - **The file now leads with the main statement** above: B(1), case (a), both robots, base mix and 0.61, each
-  availability, with the form used in each cell and (b) and (c) beside it (rows N41–N43 and N47–N49). Its 0.61 values
-  are copied from phase 9 with their provenance.
+  availability, with the form used in each cell and (b) and (c) beside it (rows N41–N43 and N47–N49).
+  - It includes the rule against edge only and the switching-gain column.
+  - Its 0.61 values are copied from phase 9 with their provenance.
 - **Also in the file:**
   - rule form (i) at every availability (N29–N31);
   - e-e-e's upper bound (N32–N34);
