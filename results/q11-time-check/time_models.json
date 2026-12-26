@@ -1,0 +1,1575 @@
+{
+ "note": "POST HOC time-model check; frozen files untouched; see the module docstring",
+ "scale": 2.571428571428572,
+ "B": 50000,
+ "seed": 20261225,
+ "durations_by_type": [
+  "success",
+  "not_lifted",
+  "dropped_in_bin_a",
+  "lost",
+  "timeout"
+ ],
+ "models": {
+  "A": {
+   "t_type": [
+    12.0,
+    9.12857142857143,
+    13.55892857142858,
+    13.55892857142858,
+    30.10714285714286
+   ],
+   "mv_type": [
+    12.0,
+    7.0285714285714285,
+    9.342857142857143,
+    9.342857142857143,
+    7.928571428571431
+   ],
+   "station_travel_s": 8.0,
+   "values": {
+    "light:aaa:items": {
+     "estimate": 543.3244668288138,
+     "ci95_objects": [
+      496.4932515922024,
+      584.0997378613398
+     ]
+    },
+    "light:aaa:abandoned": {
+     "estimate": 0.20138888888888887,
+     "ci95_objects": [
+      0.16064814814814812,
+      0.24953703703703706
+     ]
+    },
+    "light:aaa:over_1s": {
+     "estimate": 0.0,
+     "ci95_objects": [
+      0.0,
+      0.0
+     ]
+    },
+    "light:aaa:ends_by_time": {
+     "estimate": 0.0,
+     "ci95_objects": [
+      0.0,
+      0.0
+     ]
+    },
+    "light:eee:items": {
+     "estimate": 621.296333440824,
+     "ci95_objects": [
+      564.5178229797834,
+      669.1886684028453
+     ]
+    },
+    "light:eee:abandoned": {
+     "estimate": 0.13657407407407407,
+     "ci95_objects": [
+      0.09259259259259259,
+      0.19027777777777785
+     ]
+    },
+    "light:eee:over_1s": {
+     "estimate": 0.0,
+     "ci95_objects": [
+      0.0,
+      0.0
+     ]
+    },
+    "light:eee:ends_by_time": {
+     "estimate": 0.0,
+     "ci95_objects": [
+      0.0,
+      0.0
+     ]
+    },
+    "light:eee_prewake:items": {
+     "estimate": 684.4731763505346,
+     "ci95_objects": [
+      621.3416389973856,
+      737.7414543121814
+     ]
+    },
+    "light:eee_prewake:abandoned": {
+     "estimate": 0.13657407407407407,
+     "ci95_objects": [
+      0.09259259259259259,
+      0.19027777777777785
+     ]
+    },
+    "light:eee_prewake:over_1s": {
+     "estimate": 0.0,
+     "ci95_objects": [
+      0.0,
+      0.0
+     ]
+    },
+    "light:eee_prewake:ends_by_time": {
+     "estimate": 0.0,
+     "ci95_objects": [
+      0.0,
+      0.0
+     ]
+    },
+    "light:LLL:items": {
+     "estimate": 604.1119290323408,
+     "ci95_objects": [
+      550.5274350036501,
+      651.8481664352096
+     ]
+    },
+    "light:LLL:abandoned": {
+     "estimate": 0.19490740740740747,
+     "ci95_objects": [
+      0.1541666666666667,
+      0.24353009259259337
+     ]
+    },
+    "light:LLL:over_1s": {
+     "estimate": 0.0,
+     "ci95_objects": [
+      0.0,
+      0.0
+     ]
+    },
+    "light:LLL:ends_by_time": {
+     "estimate": 0.0,
+     "ci95_objects": [
+      0.0,
+      0.0
+     ]
+    },
+    "light:O:items": {
+     "estimate": 702.1074295450793,
+     "ci95_objects": [
+      633.0266585200894,
+      761.5774708772954
+     ]
+    },
+    "light:O:abandoned": {
+     "estimate": 0.14116453598622536,
+     "ci95_objects": [
+      0.09259621880444835,
+      0.19981697454231298
+     ]
+    },
+    "light:O:over_1s": {
+     "estimate": 0.008853852129913044,
+     "ci95_objects": [
+      0.008812248832325802,
+      0.008890699743249122
+     ]
+    },
+    "light:O:ends_by_time": {
+     "estimate": 0.0,
+     "ci95_objects": [
+      0.0,
+      0.0
+     ]
+    },
+    "light:eee_prewake_nf:items": {
+     "estimate": 670.2970279028261,
+     "ci95_objects": [
+      602.0583876277657,
+      728.4592725612248
+     ]
+    },
+    "light:eee_prewake_nf:abandoned": {
+     "estimate": 0.13657407407407404,
+     "ci95_objects": [
+      0.09259259259259259,
+      0.19027777777777785
+     ]
+    },
+    "light:eee_prewake_nf:over_1s": {
+     "estimate": 0.11800734993875049,
+     "ci95_objects": [
+      0.06896551724137935,
+      0.17494270435446904
+     ]
+    },
+    "light:eee_prewake_nf:ends_by_time": {
+     "estimate": 0.0,
+     "ci95_objects": [
+      0.0,
+      0.0
+     ]
+    },
+    "light:rule:items": {
+     "estimate": 620.7635211351064,
+     "ci95_objects": [
+      559.7155183100817,
+      673.3128892329446
+     ]
+    },
+    "light:rule:abandoned": {
+     "estimate": 0.1411637079389194,
+     "ci95_objects": [
+      0.09260119414405169,
+      0.19980779369413523
+     ]
+    },
+    "light:rule:over_1s": {
+     "estimate": 0.0,
+     "ci95_objects": [
+      0.0,
+      0.0
+     ]
+    },
+    "light:rule:ends_by_time": {
+     "estimate": 0.0,
+     "ci95_objects": [
+      0.0,
+      0.0
+     ]
+    },
+    "light:e_vs_a:gain": {
+     "estimate": 0.143508844847543,
+     "ci95_objects": [
+      0.0609075192663323,
+      0.22974442607400916
+     ]
+    },
+    "light:e_vs_a:aband_diff": {
+     "estimate": -0.0648148148148148,
+     "ci95_objects": [
+      -0.10694444444444443,
+      -0.02129629629629634
+     ]
+    },
+    "light:O_vs_e:gain": {
+     "estimate": 0.13006852246610312,
+     "ci95_objects": [
+      0.09748178283838588,
+      0.16244035619658898
+     ]
+    },
+    "light:O_vs_e:aband_diff": {
+     "estimate": 0.004590461912151289,
+     "ci95_objects": [
+      -0.017419565197950893,
+      0.026633286093025295
+     ]
+    },
+    "light:O_vs_L:gain": {
+     "estimate": 0.1622141457622044,
+     "ci95_objects": [
+      0.07996900682114097,
+      0.24289706731274288
+     ]
+    },
+    "light:O_vs_L:aband_diff": {
+     "estimate": -0.053742871421182115,
+     "ci95_objects": [
+      -0.09120052913836477,
+      -0.014038217687496874
+     ]
+    },
+    "light:O_vs_e_prewake:gain": {
+     "estimate": 0.02576324946518249,
+     "ci95_objects": [
+      -0.0036563664477349362,
+      0.05498335558242647
+     ]
+    },
+    "light:O_vs_e_prewake:aband_diff": {
+     "estimate": 0.004590461912151289,
+     "ci95_objects": [
+      -0.017419565197950893,
+      0.026633286093025295
+     ]
+    },
+    "light:O_vs_e_prewake_nf:gain": {
+     "estimate": 0.04745717244454917,
+     "ci95_objects": [
+      0.017797865788469737,
+      0.07807261012992887
+     ]
+    },
+    "light:O_vs_e_prewake_nf:aband_diff": {
+     "estimate": 0.004590461912151317,
+     "ci95_objects": [
+      -0.017419565197950893,
+      0.026633286093025295
+     ]
+    },
+    "light:e_prewake_vs_e_awake:gain": {
+     "estimate": 0.1016855234921934,
+     "ci95_objects": [
+      0.100637765266664,
+      0.10251446000583603
+     ]
+    },
+    "light:e_prewake_vs_e_awake:aband_diff": {
+     "estimate": 0.0,
+     "ci95_objects": [
+      0.0,
+      0.0
+     ]
+    },
+    "light:e_prewake_nf_vs_e_awake:gain": {
+     "estimate": 0.0788684751938411,
+     "ci95_objects": [
+      0.0661378256083353,
+      0.08940206317196754
+     ]
+    },
+    "light:e_prewake_nf_vs_e_awake:aband_diff": {
+     "estimate": -2.7755575615628914e-17,
+     "ci95_objects": [
+      -5.551115123125783e-17,
+      5.551115123125783e-17
+     ]
+    },
+    "light:rule_vs_e_awake:gain": {
+     "estimate": -0.0008575816032372341,
+     "ci95_objects": [
+      -0.029661031110499572,
+      0.027748630255778384
+     ]
+    },
+    "light:rule_vs_e_awake:aband_diff": {
+     "estimate": 0.004589633864845344,
+     "ci95_objects": [
+      -0.017419360193957508,
+      0.026627508628052316
+     ]
+    },
+    "light:rule_vs_e_prewake:gain": {
+     "estimate": -0.0930783811793977,
+     "ci95_objects": [
+      -0.11907210796070843,
+      -0.06726674096953078
+     ]
+    },
+    "light:rule_vs_e_prewake:aband_diff": {
+     "estimate": 0.004589633864845344,
+     "ci95_objects": [
+      -0.017419360193957508,
+      0.026627508628052316
+     ]
+    },
+    "light:rule_vs_e_prewake_nf:gain": {
+     "estimate": -0.0738978463364165,
+     "ci95_objects": [
+      -0.10012896850101417,
+      -0.046828650018149114
+     ]
+    },
+    "light:rule_vs_e_prewake_nf:aband_diff": {
+     "estimate": 0.004589633864845372,
+     "ci95_objects": [
+      -0.01741936019395748,
+      0.02662750862805226
+     ]
+    },
+    "industrial:aaa:items": {
+     "estimate": 741.0510077014225,
+     "ci95_objects": [
+      677.7851241868874,
+      795.7292868005563
+     ]
+    },
+    "industrial:aaa:abandoned": {
+     "estimate": 0.20138888888888884,
+     "ci95_objects": [
+      0.16064814814814815,
+      0.24953703703703706
+     ]
+    },
+    "industrial:aaa:over_1s": {
+     "estimate": 0.0,
+     "ci95_objects": [
+      0.0,
+      0.0
+     ]
+    },
+    "industrial:aaa:ends_by_time": {
+     "estimate": 0.0,
+     "ci95_objects": [
+      0.0,
+      0.0
+     ]
+    },
+    "industrial:eee:items": {
+     "estimate": 847.0398850761329,
+     "ci95_objects": [
+      771.4620876885192,
+      910.2468563835857
+     ]
+    },
+    "industrial:eee:abandoned": {
+     "estimate": 0.13657407407407401,
+     "ci95_objects": [
+      0.09259259259259257,
+      0.19027777777777785
+     ]
+    },
+    "industrial:eee:over_1s": {
+     "estimate": 0.0,
+     "ci95_objects": [
+      0.0,
+      0.0
+     ]
+    },
+    "industrial:eee:ends_by_time": {
+     "estimate": 0.0,
+     "ci95_objects": [
+      0.0,
+      0.0
+     ]
+    },
+    "industrial:LLL:items": {
+     "estimate": 723.3265755774777,
+     "ci95_objects": [
+      659.5259869066351,
+      780.0287426278031
+     ]
+    },
+    "industrial:LLL:abandoned": {
+     "estimate": 0.1949074074074075,
+     "ci95_objects": [
+      0.1541666666666667,
+      0.24353009259259337
+     ]
+    },
+    "industrial:LLL:over_1s": {
+     "estimate": 0.0,
+     "ci95_objects": [
+      0.0,
+      0.0
+     ]
+    },
+    "industrial:LLL:ends_by_time": {
+     "estimate": 0.0,
+     "ci95_objects": [
+      0.0,
+      0.0
+     ]
+    },
+    "industrial:O:items": {
+     "estimate": 848.3369250910848,
+     "ci95_objects": [
+      767.9391830100263,
+      916.7934971048576
+     ]
+    },
+    "industrial:O:abandoned": {
+     "estimate": 0.14116372891493403,
+     "ci95_objects": [
+      0.09260107450290676,
+      0.19980805366035842
+     ]
+    },
+    "industrial:O:over_1s": {
+     "estimate": 0.0,
+     "ci95_objects": [
+      0.0,
+      0.0
+     ]
+    },
+    "industrial:O:ends_by_time": {
+     "estimate": 0.0,
+     "ci95_objects": [
+      0.0,
+      0.0
+     ]
+    },
+    "industrial:e_vs_a:gain": {
+     "estimate": 0.1430250769153727,
+     "ci95_objects": [
+      0.06257037346207442,
+      0.22671364357407667
+     ]
+    },
+    "industrial:e_vs_a:aband_diff": {
+     "estimate": -0.06481481481481483,
+     "ci95_objects": [
+      -0.10694444444444443,
+      -0.021296296296296313
+     ]
+    },
+    "industrial:O_vs_e:gain": {
+     "estimate": 0.0015312620312268876,
+     "ci95_objects": [
+      -0.02447156614839276,
+      0.027488721821426643
+     ]
+    },
+    "industrial:O_vs_e:aband_diff": {
+     "estimate": 0.004589654840860019,
+     "ci95_objects": [
+      -0.017419255022229383,
+      0.0266277707571863
+     ]
+    },
+    "industrial:O_vs_L:gain": {
+     "estimate": 0.17282698263063745,
+     "ci95_objects": [
+      0.09301872397436181,
+      0.2515727554004273
+     ]
+    },
+    "industrial:O_vs_L:aband_diff": {
+     "estimate": -0.05374367849247347,
+     "ci95_objects": [
+      -0.09119893210164512,
+      -0.014047299728957475
+     ]
+    }
+   }
+  },
+  "B": {
+   "t_type": [
+    12.666666666666664,
+    3.55,
+    5.272916666666669,
+    5.272916666666669,
+    11.708333333333332
+   ],
+   "mv_type": [
+    4.666666666666665,
+    2.7333333333333325,
+    3.633333333333333,
+    3.633333333333333,
+    3.0833333333333335
+   ],
+   "station_travel_s": 8.0,
+   "values": {
+    "light:aaa:items": {
+     "estimate": 612.6618014487815,
+     "ci95_objects": [
+      579.5445969963146,
+      639.8516869271826
+     ]
+    },
+    "light:aaa:abandoned": {
+     "estimate": 0.20138888888888895,
+     "ci95_objects": [
+      0.16064814814814815,
+      0.24953703703703703
+     ]
+    },
+    "light:aaa:over_1s": {
+     "estimate": 0.0,
+     "ci95_objects": [
+      0.0,
+      0.0
+     ]
+    },
+    "light:aaa:ends_by_time": {
+     "estimate": 0.0,
+     "ci95_objects": [
+      0.0,
+      0.0
+     ]
+    },
+    "light:eee:items": {
+     "estimate": 661.2747024093849,
+     "ci95_objects": [
+      624.9581373006731,
+      689.891009760462
+     ]
+    },
+    "light:eee:abandoned": {
+     "estimate": 0.13657407407407413,
+     "ci95_objects": [
+      0.09259259259259256,
+      0.19027777777777788
+     ]
+    },
+    "light:eee:over_1s": {
+     "estimate": 0.0,
+     "ci95_objects": [
+      0.0,
+      0.0
+     ]
+    },
+    "light:eee:ends_by_time": {
+     "estimate": 0.0,
+     "ci95_objects": [
+      0.0,
+      0.0
+     ]
+    },
+    "light:eee_prewake:items": {
+     "estimate": 709.8383834199194,
+     "ci95_objects": [
+      668.2845876503948,
+      742.6929069172988
+     ]
+    },
+    "light:eee_prewake:abandoned": {
+     "estimate": 0.136574074074074,
+     "ci95_objects": [
+      0.09259259259259256,
+      0.1902777777777779
+     ]
+    },
+    "light:eee_prewake:over_1s": {
+     "estimate": 0.0,
+     "ci95_objects": [
+      0.0,
+      0.0
+     ]
+    },
+    "light:eee_prewake:ends_by_time": {
+     "estimate": 0.0,
+     "ci95_objects": [
+      0.0,
+      0.0
+     ]
+    },
+    "light:LLL:items": {
+     "estimate": 690.2621855671525,
+     "ci95_objects": [
+      651.9803721651581,
+      722.038496045598
+     ]
+    },
+    "light:LLL:abandoned": {
+     "estimate": 0.19490740740740747,
+     "ci95_objects": [
+      0.1541666666666667,
+      0.2435300925925934
+     ]
+    },
+    "light:LLL:over_1s": {
+     "estimate": 0.0,
+     "ci95_objects": [
+      0.0,
+      0.0
+     ]
+    },
+    "light:LLL:ends_by_time": {
+     "estimate": 0.0,
+     "ci95_objects": [
+      0.0,
+      0.0
+     ]
+    },
+    "light:O:items": {
+     "estimate": 747.782440825656,
+     "ci95_objects": [
+      703.4214603994865,
+      783.3300925878277
+     ]
+    },
+    "light:O:abandoned": {
+     "estimate": 0.1411650395405392,
+     "ci95_objects": [
+      0.09259272554311188,
+      0.19982236739567324
+     ]
+    },
+    "light:O:over_1s": {
+     "estimate": 0.008656034818588952,
+     "ci95_objects": [
+      0.008496973342014668,
+      0.008796078356652914
+     ]
+    },
+    "light:O:ends_by_time": {
+     "estimate": 0.0,
+     "ci95_objects": [
+      0.0,
+      0.0
+     ]
+    },
+    "light:eee_prewake_nf:items": {
+     "estimate": 696.5257799893268,
+     "ci95_objects": [
+      648.9678076085561,
+      734.4937836698286
+     ]
+    },
+    "light:eee_prewake_nf:abandoned": {
+     "estimate": 0.13657407407407396,
+     "ci95_objects": [
+      0.09259259259259256,
+      0.19027777777777793
+     ]
+    },
+    "light:eee_prewake_nf:over_1s": {
+     "estimate": 0.11800734993875041,
+     "ci95_objects": [
+      0.06896551724137935,
+      0.17494270435446907
+     ]
+    },
+    "light:eee_prewake_nf:ends_by_time": {
+     "estimate": 0.0,
+     "ci95_objects": [
+      0.0,
+      0.0
+     ]
+    },
+    "light:rule:items": {
+     "estimate": 661.2000633832007,
+     "ci95_objects": [
+      622.0553318825629,
+      692.5602248514451
+     ]
+    },
+    "light:rule:abandoned": {
+     "estimate": 0.14116307834315048,
+     "ci95_objects": [
+      0.09259811239491818,
+      0.19980139233396627
+     ]
+    },
+    "light:rule:over_1s": {
+     "estimate": 0.0,
+     "ci95_objects": [
+      0.0,
+      0.0
+     ]
+    },
+    "light:rule:ends_by_time": {
+     "estimate": 0.0,
+     "ci95_objects": [
+      0.0,
+      0.0
+     ]
+    },
+    "light:e_vs_a:gain": {
+     "estimate": 0.07934704080725585,
+     "ci95_objects": [
+      0.032334503317119456,
+      0.1270044793642742
+     ]
+    },
+    "light:e_vs_a:aband_diff": {
+     "estimate": -0.06481481481481483,
+     "ci95_objects": [
+      -0.10694444444444443,
+      -0.02129629629629634
+     ]
+    },
+    "light:O_vs_e:gain": {
+     "estimate": 0.13081967010241913,
+     "ci95_objects": [
+      0.11032625312431679,
+      0.15073466055512244
+     ]
+    },
+    "light:O_vs_e:aband_diff": {
+     "estimate": 0.004590965466465063,
+     "ci95_objects": [
+      -0.01741721780215907,
+      0.02664427421189591
+     ]
+    },
+    "light:O_vs_L:gain": {
+     "estimate": 0.08333102473408993,
+     "ci95_objects": [
+      0.03829668833643601,
+      0.12654466468575795
+     ]
+    },
+    "light:O_vs_L:aband_diff": {
+     "estimate": -0.053742367866868285,
+     "ci95_objects": [
+      -0.09119796920891292,
+      -0.014031697963534978
+     ]
+    },
+    "light:O_vs_e_prewake:gain": {
+     "estimate": 0.05345450216840408,
+     "ci95_objects": [
+      0.03471584987690935,
+      0.07207218745708618
+     ]
+    },
+    "light:O_vs_e_prewake:aband_diff": {
+     "estimate": 0.004590965466465202,
+     "ci95_objects": [
+      -0.01741721780215926,
+      0.026644274211895882
+     ]
+    },
+    "light:O_vs_e_prewake_nf:gain": {
+     "estimate": 0.07358903619779089,
+     "ci95_objects": [
+      0.05302182051586209,
+      0.09680285159440502
+     ]
+    },
+    "light:O_vs_e_prewake_nf:aband_diff": {
+     "estimate": 0.00459096546646523,
+     "ci95_objects": [
+      -0.017417217802159206,
+      0.026644274211895906
+     ]
+    },
+    "light:e_prewake_vs_e_awake:gain": {
+     "estimate": 0.07343949622386958,
+     "ci95_objects": [
+      0.06920348490776615,
+      0.07664623675146216
+     ]
+    },
+    "light:e_prewake_vs_e_awake:aband_diff": {
+     "estimate": -1.3877787807814457e-16,
+     "ci95_objects": [
+      -1.8041124150158794e-16,
+      1.942890293094024e-16
+     ]
+    },
+    "light:e_prewake_nf_vs_e_awake:gain": {
+     "estimate": 0.0533077667291717,
+     "ci95_objects": [
+      0.03775392635540143,
+      0.06535866680902694
+     ]
+    },
+    "light:e_prewake_nf_vs_e_awake:aband_diff": {
+     "estimate": -1.6653345369377348e-16,
+     "ci95_objects": [
+      -1.8041124150158794e-16,
+      1.942890293094024e-16
+     ]
+    },
+    "light:rule_vs_e_awake:gain": {
+     "estimate": -0.0001128714374105666,
+     "ci95_objects": [
+      -0.0181807719345138,
+      0.017473761758398976
+     ]
+    },
+    "light:rule_vs_e_awake:aband_diff": {
+     "estimate": 0.004589004269076352,
+     "ci95_objects": [
+      -0.01742459097965486,
+      0.0266219405538102
+     ]
+    },
+    "light:rule_vs_e_prewake:gain": {
+     "estimate": -0.06852027330839017,
+     "ci95_objects": [
+      -0.08507241834492772,
+      -0.052060573235872536
+     ]
+    },
+    "light:rule_vs_e_prewake:aband_diff": {
+     "estimate": 0.004589004269076491,
+     "ci95_objects": [
+      -0.017424590979655,
+      0.026621940553810168
+     ]
+    },
+    "light:rule_vs_e_prewake_nf:gain": {
+     "estimate": -0.05071702673613521,
+     "ci95_objects": [
+      -0.06892036875071302,
+      -0.030141325532989587
+     ]
+    },
+    "light:rule_vs_e_prewake_nf:aband_diff": {
+     "estimate": 0.004589004269076519,
+     "ci95_objects": [
+      -0.017424590979654972,
+      0.026621940553810168
+     ]
+    },
+    "industrial:aaa:items": {
+     "estimate": 1115.6466370875685,
+     "ci95_objects": [
+      1046.1118976485416,
+      1173.2413943012618
+     ]
+    },
+    "industrial:aaa:abandoned": {
+     "estimate": 0.20138888888888895,
+     "ci95_objects": [
+      0.16064814814814818,
+      0.24953703703703703
+     ]
+    },
+    "industrial:aaa:over_1s": {
+     "estimate": 0.0,
+     "ci95_objects": [
+      0.0,
+      0.0
+     ]
+    },
+    "industrial:aaa:ends_by_time": {
+     "estimate": 0.0,
+     "ci95_objects": [
+      0.0,
+      0.0
+     ]
+    },
+    "industrial:eee:items": {
+     "estimate": 1221.502657480224,
+     "ci95_objects": [
+      1144.4829642312275,
+      1279.079406093762
+     ]
+    },
+    "industrial:eee:abandoned": {
+     "estimate": 0.13657407407407413,
+     "ci95_objects": [
+      0.09259259259259256,
+      0.19027777777777793
+     ]
+    },
+    "industrial:eee:over_1s": {
+     "estimate": 0.0,
+     "ci95_objects": [
+      0.0,
+      0.0
+     ]
+    },
+    "industrial:eee:ends_by_time": {
+     "estimate": 0.0,
+     "ci95_objects": [
+      0.0,
+      1.0
+     ]
+    },
+    "industrial:LLL:items": {
+     "estimate": 1102.685116185262,
+     "ci95_objects": [
+      1031.8357920905373,
+      1162.3686617800508
+     ]
+    },
+    "industrial:LLL:abandoned": {
+     "estimate": 0.19490740740740747,
+     "ci95_objects": [
+      0.1541666666666667,
+      0.24353009259259337
+     ]
+    },
+    "industrial:LLL:over_1s": {
+     "estimate": 0.0,
+     "ci95_objects": [
+      0.0,
+      0.0
+     ]
+    },
+    "industrial:LLL:ends_by_time": {
+     "estimate": 0.0,
+     "ci95_objects": [
+      0.0,
+      0.0
+     ]
+    },
+    "industrial:O:items": {
+     "estimate": 1224.1593050526562,
+     "ci95_objects": [
+      1141.8200847353912,
+      1286.573419952527
+     ]
+    },
+    "industrial:O:abandoned": {
+     "estimate": 0.1411631257691965,
+     "ci95_objects": [
+      0.09259760838955713,
+      0.19980256458773044
+     ]
+    },
+    "industrial:O:over_1s": {
+     "estimate": 0.0,
+     "ci95_objects": [
+      0.0,
+      0.0
+     ]
+    },
+    "industrial:O:ends_by_time": {
+     "estimate": 0.0,
+     "ci95_objects": [
+      0.0,
+      1.0
+     ]
+    },
+    "industrial:e_vs_a:gain": {
+     "estimate": 0.09488310803230315,
+     "ci95_objects": [
+      0.04038699781103608,
+      0.14957355345191597
+     ]
+    },
+    "industrial:e_vs_a:aband_diff": {
+     "estimate": -0.06481481481481483,
+     "ci95_objects": [
+      -0.10694444444444444,
+      -0.02129629629629634
+     ]
+    },
+    "industrial:O_vs_e:gain": {
+     "estimate": 0.002174901181068778,
+     "ci95_objects": [
+      -0.01693540144009855,
+      0.020562440985404457
+     ]
+    },
+    "industrial:O_vs_e:aband_diff": {
+     "estimate": 0.004589051695122387,
+     "ci95_objects": [
+      -0.0174245973213529,
+      0.026622333628037613
+     ]
+    },
+    "industrial:O_vs_L:gain": {
+     "estimate": 0.11016217330259637,
+     "ci95_objects": [
+      0.05749881720204759,
+      0.16050252244620508
+     ]
+    },
+    "industrial:O_vs_L:aband_diff": {
+     "estimate": -0.05374428163821096,
+     "ci95_objects": [
+      -0.09119873163151405,
+      -0.014046100230598463
+     ]
+    }
+   }
+  },
+  "C": {
+   "t_type": [
+    12.666666666666664,
+    3.55,
+    5.272916666666669,
+    5.272916666666669,
+    11.708333333333332
+   ],
+   "mv_type": [
+    4.666666666666665,
+    2.7333333333333325,
+    3.633333333333333,
+    3.633333333333333,
+    3.0833333333333335
+   ],
+   "station_travel_s": 0.0,
+   "values": {
+    "light:aaa:items": {
+     "estimate": 1014.6896503842478,
+     "ci95_objects": [
+      963.5390214672424,
+      1055.9763620166434
+     ]
+    },
+    "light:aaa:abandoned": {
+     "estimate": 0.20138888888888898,
+     "ci95_objects": [
+      0.16064814814814815,
+      0.24953703703703703
+     ]
+    },
+    "light:aaa:over_1s": {
+     "estimate": 0.0,
+     "ci95_objects": [
+      0.0,
+      0.0
+     ]
+    },
+    "light:aaa:ends_by_time": {
+     "estimate": 0.0,
+     "ci95_objects": [
+      0.0,
+      0.0
+     ]
+    },
+    "light:eee:items": {
+     "estimate": 1093.9988670464516,
+     "ci95_objects": [
+      1039.03966055953,
+      1136.4948565119814
+     ]
+    },
+    "light:eee:abandoned": {
+     "estimate": 0.13657407407407407,
+     "ci95_objects": [
+      0.09259259259259253,
+      0.19027777777777788
+     ]
+    },
+    "light:eee:over_1s": {
+     "estimate": 0.0,
+     "ci95_objects": [
+      0.0,
+      0.0
+     ]
+    },
+    "light:eee:ends_by_time": {
+     "estimate": 0.0,
+     "ci95_objects": [
+      0.0,
+      0.0
+     ]
+    },
+    "light:eee_prewake:items": {
+     "estimate": 1135.177978575317,
+     "ci95_objects": [
+      1071.0065806227794,
+      1185.159794284436
+     ]
+    },
+    "light:eee_prewake:abandoned": {
+     "estimate": 0.13657407407407401,
+     "ci95_objects": [
+      0.09259259259259255,
+      0.1902777777777779
+     ]
+    },
+    "light:eee_prewake:over_1s": {
+     "estimate": 0.0,
+     "ci95_objects": [
+      0.0,
+      0.0
+     ]
+    },
+    "light:eee_prewake:ends_by_time": {
+     "estimate": 0.0,
+     "ci95_objects": [
+      0.0,
+      0.0
+     ]
+    },
+    "light:LLL:items": {
+     "estimate": 1132.981603540805,
+     "ci95_objects": [
+      1073.1332664190197,
+      1182.8890331768803
+     ]
+    },
+    "light:LLL:abandoned": {
+     "estimate": 0.19490740740740747,
+     "ci95_objects": [
+      0.1541666666666667,
+      0.2435300925925934
+     ]
+    },
+    "light:LLL:over_1s": {
+     "estimate": 0.0,
+     "ci95_objects": [
+      0.0,
+      0.0
+     ]
+    },
+    "light:LLL:ends_by_time": {
+     "estimate": 0.0,
+     "ci95_objects": [
+      0.0,
+      0.0
+     ]
+    },
+    "light:O:items": {
+     "estimate": 1239.9556180051882,
+     "ci95_objects": [
+      1172.8923556913394,
+      1292.5625832883163
+     ]
+    },
+    "light:O:abandoned": {
+     "estimate": 0.14116697675234277,
+     "ci95_objects": [
+      0.0925928066453418,
+      0.19983398110435835
+     ]
+    },
+    "light:O:over_1s": {
+     "estimate": 0.00822482585506424,
+     "ci95_objects": [
+      0.008016704448197508,
+      0.008404540117241599
+     ]
+    },
+    "light:O:ends_by_time": {
+     "estimate": 0.0,
+     "ci95_objects": [
+      0.0,
+      0.0
+     ]
+    },
+    "light:eee_prewake_nf:items": {
+     "estimate": 1101.509873626285,
+     "ci95_objects": [
+      1021.853253426719,
+      1165.0899642448076
+     ]
+    },
+    "light:eee_prewake_nf:abandoned": {
+     "estimate": 0.13657407407407407,
+     "ci95_objects": [
+      0.09259259259259255,
+      0.19027777777777788
+     ]
+    },
+    "light:eee_prewake_nf:over_1s": {
+     "estimate": 0.11800734993875049,
+     "ci95_objects": [
+      0.06896551724137935,
+      0.17494270435446901
+     ]
+    },
+    "light:eee_prewake_nf:ends_by_time": {
+     "estimate": 0.0,
+     "ci95_objects": [
+      0.0,
+      0.0
+     ]
+    },
+    "light:rule:items": {
+     "estimate": 1097.6318515302996,
+     "ci95_objects": [
+      1038.4646353229653,
+      1144.0422338523445
+     ]
+    },
+    "light:rule:abandoned": {
+     "estimate": 0.14116312203544482,
+     "ci95_objects": [
+      0.09259810566215787,
+      0.19980190757997693
+     ]
+    },
+    "light:rule:over_1s": {
+     "estimate": 0.0,
+     "ci95_objects": [
+      0.0,
+      0.0
+     ]
+    },
+    "light:rule:ends_by_time": {
+     "estimate": 0.0,
+     "ci95_objects": [
+      0.0,
+      0.0
+     ]
+    },
+    "light:e_vs_a:gain": {
+     "estimate": 0.07816105804584739,
+     "ci95_objects": [
+      0.03535974534359196,
+      0.12157490799427262
+     ]
+    },
+    "light:e_vs_a:aband_diff": {
+     "estimate": -0.06481481481481491,
+     "ci95_objects": [
+      -0.10694444444444443,
+      -0.021296296296296313
+     ]
+    },
+    "light:O_vs_e:gain": {
+     "estimate": 0.13341581545946823,
+     "ci95_objects": [
+      0.11704984533373795,
+      0.14898075109858938
+     ]
+    },
+    "light:O_vs_e:aband_diff": {
+     "estimate": 0.004592902678268701,
+     "ci95_objects": [
+      -0.01742823692825739,
+      0.02665362609280833
+     ]
+    },
+    "light:O_vs_L:gain": {
+     "estimate": 0.09441813894423956,
+     "ci95_objects": [
+      0.05032294534005129,
+      0.1365720596248632
+     ]
+    },
+    "light:O_vs_L:aband_diff": {
+     "estimate": -0.0537404306550647,
+     "ci95_objects": [
+      -0.0911968957256205,
+      -0.014023791774786366
+     ]
+    },
+    "light:O_vs_e_prewake:gain": {
+     "estimate": 0.09230062722091414,
+     "ci95_objects": [
+      0.07674811316421763,
+      0.10871648424929017
+     ]
+    },
+    "light:O_vs_e_prewake:aband_diff": {
+     "estimate": 0.0045929026782687565,
+     "ci95_objects": [
+      -0.01742823692825728,
+      0.026653626092808354
+     ]
+    },
+    "light:O_vs_e_prewake_nf:gain": {
+     "estimate": 0.12568724774397655,
+     "ci95_objects": [
+      0.10220917651374863,
+      0.15507917289852965
+     ]
+    },
+    "light:O_vs_e_prewake_nf:aband_diff": {
+     "estimate": 0.004592902678268701,
+     "ci95_objects": [
+      -0.01742823692825728,
+      0.026653626092808327
+     ]
+    },
+    "light:e_prewake_vs_e_awake:gain": {
+     "estimate": 0.03764090875161474,
+     "ci95_objects": [
+      0.030732894916293923,
+      0.042908694577723
+     ]
+    },
+    "light:e_prewake_vs_e_awake:aband_diff": {
+     "estimate": -5.551115123125783e-17,
+     "ci95_objects": [
+      -1.6653345369377348e-16,
+      1.942890293094024e-16
+     ]
+    },
+    "light:e_prewake_nf_vs_e_awake:gain": {
+     "estimate": 0.006865643837558499,
+     "ci95_objects": [
+      -0.01694223988750206,
+      0.02549736119058338
+     ]
+    },
+    "light:e_prewake_nf_vs_e_awake:aband_diff": {
+     "estimate": 0.0,
+     "ci95_objects": [
+      -1.6653345369377348e-16,
+      1.942890293094024e-16
+     ]
+    },
+    "light:rule_vs_e_awake:gain": {
+     "estimate": 0.0033208302067591067,
+     "ci95_objects": [
+      -0.011085234901085214,
+      0.01707093521540401
+     ]
+    },
+    "light:rule_vs_e_awake:aband_diff": {
+     "estimate": 0.004589047961370746,
+     "ci95_objects": [
+      -0.017423896889760725,
+      0.026622967038382735
+     ]
+    },
+    "light:rule_vs_e_prewake:gain": {
+     "estimate": -0.033075101661273254,
+     "ci95_objects": [
+      -0.04682543940834246,
+      -0.018506328812894893
+     ]
+    },
+    "light:rule_vs_e_prewake:aband_diff": {
+     "estimate": 0.004589047961370801,
+     "ci95_objects": [
+      -0.017423896889760666,
+      0.026622967038382763
+     ]
+    },
+    "light:rule_vs_e_prewake_nf:gain": {
+     "estimate": -0.0035206421556790435,
+     "ci95_objects": [
+      -0.024390651141643547,
+      0.022636648730016383
+     ]
+    },
+    "light:rule_vs_e_prewake_nf:aband_diff": {
+     "estimate": 0.004589047961370746,
+     "ci95_objects": [
+      -0.017423896889760666,
+      0.026622967038382735
+     ]
+    },
+    "industrial:aaa:items": {
+     "estimate": 1575.013636036812,
+     "ci95_objects": [
+      1474.6979223190817,
+      1657.4468017883328
+     ]
+    },
+    "industrial:aaa:abandoned": {
+     "estimate": 0.201388888888889,
+     "ci95_objects": [
+      0.16064814814814815,
+      0.24953703703703703
+     ]
+    },
+    "industrial:aaa:over_1s": {
+     "estimate": 0.0,
+     "ci95_objects": [
+      0.0,
+      0.0
+     ]
+    },
+    "industrial:aaa:ends_by_time": {
+     "estimate": 0.0,
+     "ci95_objects": [
+      0.0,
+      0.0
+     ]
+    },
+    "industrial:eee:items": {
+     "estimate": 1733.5161151685618,
+     "ci95_objects": [
+      1623.0456161482834,
+      1820.9096533151499
+     ]
+    },
+    "industrial:eee:abandoned": {
+     "estimate": 0.1365740740740741,
+     "ci95_objects": [
+      0.09259259259259256,
+      0.19027777777777785
+     ]
+    },
+    "industrial:eee:over_1s": {
+     "estimate": 0.0,
+     "ci95_objects": [
+      0.0,
+      0.0
+     ]
+    },
+    "industrial:eee:ends_by_time": {
+     "estimate": 0.0,
+     "ci95_objects": [
+      0.0,
+      0.0
+     ]
+    },
+    "industrial:LLL:items": {
+     "estimate": 1544.268404609186,
+     "ci95_objects": [
+      1442.052505993472,
+      1631.4399266771404
+     ]
+    },
+    "industrial:LLL:abandoned": {
+     "estimate": 0.19490740740740747,
+     "ci95_objects": [
+      0.1541666666666667,
+      0.24353009259259342
+     ]
+    },
+    "industrial:LLL:over_1s": {
+     "estimate": 0.0,
+     "ci95_objects": [
+      0.0,
+      0.0
+     ]
+    },
+    "industrial:LLL:ends_by_time": {
+     "estimate": 0.0,
+     "ci95_objects": [
+      0.0,
+      0.0
+     ]
+    },
+    "industrial:O:items": {
+     "estimate": 1742.7873748674563,
+     "ci95_objects": [
+      1625.348840145983,
+      1836.8933109759462
+     ]
+    },
+    "industrial:O:abandoned": {
+     "estimate": 0.141163223717811,
+     "ci95_objects": [
+      0.09259765929825862,
+      0.19980326518698313
+     ]
+    },
+    "industrial:O:over_1s": {
+     "estimate": 0.0,
+     "ci95_objects": [
+      0.0,
+      0.0
+     ]
+    },
+    "industrial:O:ends_by_time": {
+     "estimate": 0.0,
+     "ci95_objects": [
+      0.0,
+      0.0
+     ]
+    },
+    "industrial:e_vs_a:gain": {
+     "estimate": 0.10063562340360921,
+     "ci95_objects": [
+      0.04542935998207589,
+      0.15729398689594593
+     ]
+    },
+    "industrial:e_vs_a:aband_diff": {
+     "estimate": -0.06481481481481491,
+     "ci95_objects": [
+      -0.10694444444444441,
+      -0.02129629629629634
+     ]
+    },
+    "industrial:O_vs_e:gain": {
+     "estimate": 0.005348239694900725,
+     "ci95_objects": [
+      -0.012062954235812487,
+      0.022415893234383005
+     ]
+    },
+    "industrial:O_vs_e:aband_diff": {
+     "estimate": 0.004589149643736912,
+     "ci95_objects": [
+      -0.01742409739138755,
+      0.02662380226550957
+     ]
+    },
+    "industrial:O_vs_L:gain": {
+     "estimate": 0.12855211546499912,
+     "ci95_objects": [
+      0.07273872790759965,
+      0.18292412841514877
+     ]
+    },
+    "industrial:O_vs_L:aband_diff": {
+     "estimate": -0.053744183689596464,
+     "ci95_objects": [
+      -0.09119874754841858,
+      -0.014045675173687237
+     ]
+    }
+   }
+  }
+ },
+ "model_A_reproduces_frozen": {
+  "checked": 26,
+  "all_equal": true,
+  "detail": {
+   "light:aaa:items": true,
+   "light:eee:items": true,
+   "light:eee_prewake:items": true,
+   "light:LLL:items": true,
+   "light:O:items": true,
+   "industrial:aaa:items": true,
+   "industrial:eee:items": true,
+   "industrial:LLL:items": true,
+   "industrial:O:items": true,
+   "light:aaa:items_ci95": true,
+   "light:eee:items_ci95": true,
+   "light:eee_prewake:items_ci95": true,
+   "light:LLL:items_ci95": true,
+   "light:O:items_ci95": true,
+   "industrial:aaa:items_ci95": true,
+   "industrial:eee:items_ci95": true,
+   "industrial:LLL:items_ci95": true,
+   "industrial:O:items_ci95": true,
+   "light:e_vs_a:gain_ci95": true,
+   "industrial:e_vs_a:gain_ci95": true,
+   "light:O_vs_e:gain_ci95": true,
+   "light:O_vs_L:gain_ci95": true,
+   "light:O_vs_e_prewake:gain_ci95": true,
+   "industrial:O_vs_e:gain_ci95": true,
+   "industrial:O_vs_L:gain_ci95": true,
+   "light:e_prewake_vs_e_awake:gain_ci95": true
+  }
+ },
+ "seconds": 292.2682681083679
+}
