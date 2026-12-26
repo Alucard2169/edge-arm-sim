@@ -255,6 +255,10 @@ def reading_of(est, ci):
     return ("depends on the GPU staying awake" if (est < 0.03 or ci[0] <= 0) else "gains ≥ 3%, interval above 0")
 
 
+_EF = os.path.join(OUT, "rule_gr_convnet_only.json")
+EONLY = json.load(open(_EF)) if os.path.exists(_EF) else None
+
+
 def main():
     R = {m: json.load(open(os.path.join(OUT, f"model_{m}.json"))) for m in ["A"] + ALL}
     rows = []
@@ -274,6 +278,16 @@ def main():
             else:
                 bad = [k[1:] for k in ALL if vals[k][1] != fA[1]]
                 verdict = "**holds** across k = 0.64–2.571" if not bad else f"**changes** at k = {', '.join(bad)}"
+                if rid in ("29", "31") and EONLY is not None:
+                    rn = "light" if rid == "29" else "industrial"
+                    bf = {k: EONLY["models"][k]["rows"][rn]["0.5"]["best_fixed_frozen_candidates"] for k in ["A"] + ALL}
+                    sw = [k for k, n in bf.items() if "L" in n.split("[")[0]]
+                    desc = "; ".join(f"{n} ({', '.join(('frozen and A' if k == 'A' else 'k ' + k[1:]) for k in bf if bf[k] == n)})"
+                                     for n in dict.fromkeys(bf.values()))
+                    verdict += (f"; best fixed here: {desc}"
+                                + (f"; where it switches to GG-CNN2 after a GR-ConvNet failure ({', '.join(('A' if k == 'A' else 'k ' + k[1:]) for k in sw)}), it "
+                                   "**assumes GG-CNN2 after a GR-ConvNet failure performs as after its own failures (unmeasured)**" if sw else "")
+                                + f"; against the best GR-ConvNet-only policy see {'N9' if rid == '29' else 'N10'}")
                 if rid == "7":
                     verdict += ("; the pre-registered wording rule's reading (below the 3% bar) holds, but unlike the record "
                                 "(interval including zero) every B(k) interval is above zero")
@@ -316,6 +330,24 @@ def main():
         if rule == "reading":
             verdict += f" (A: {a}; " + "; ".join(f"k {k[1:]}: {v}" for k, v in ks.items()) + ")"
         new.append(f"| {rid} | {name} | (new) | {cell(R['A'])} | " + " | ".join(cell(R[k]) for k in SHOW) + f" | {verdict} |")
+    if EONLY is not None:
+        for rid, rn, rule in (("N9", "light", below), ("N10", "industrial", incl)):
+            def celle(m, rn=rn):
+                rr = EONLY["models"][m]["rows"][rn]
+                best = sorted({rr[A]["best_fixed_gr_convnet_only"] for A in AV3})
+                return (" / ".join(gi(rr[A]["gr_convnet_only:rule_vs_best_fixed"]["estimate"], rr[A]["gr_convnet_only:rule_vs_best_fixed"]["ci95_objects_resampled"])
+                                   for A in AV3) + f"; best: {' / '.join(best)}")
+            def rde(m, rn=rn, rule=rule):
+                rr = EONLY["models"][m]["rows"][rn]
+                return tuple(rule(rr[A]["gr_convnet_only:rule_vs_best_fixed"]["ci95_objects_resampled"]) for A in AV3)
+            a = rde("A")
+            bad = [k[1:] for k in ALL if rde(k) != a]
+            verdict = (("**holds** across k" if not bad else "**changes** at k = " + ", ".join(bad))
+                       + "; post hoc; candidates restricted to GR-ConvNet only (robot e or edge O, never GG-CNN2); "
+                       + ("the rule loses (interval below 0)" if rn == "light" else "no clear difference (interval includes 0)")
+                       + " is the reading tested")
+            new.append(f"| {rid} | Rule vs best GR-ConvNet-only fixed policy, {rn}, 8 h, availability 0.5 / 0.75 / 0.95 | (new; "
+                       f"frozen comparison is row {'29' if rn == 'light' else '31'}) | {celle('A')} | " + " | ".join(celle(k) for k in SHOW) + f" | {verdict} |")
     head = open(os.path.join(os.path.dirname(__file__), "q11d_header.md")).read()
     tab = ("| # | Number | Frozen value (thesis_numbers.md) | Model A recomputed | B(k = 0.64) | B(k = 1) | B(k = 2.571) | Conclusion across k = 0.64–2.571 |\n"
            "|---|---|---|---|---|---|---|---|\n")
