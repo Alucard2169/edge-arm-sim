@@ -1,6 +1,6 @@
 # Phase 8, Part 1: inputs for "when does adaptive offloading start to pay?"
 
-**Status: Part 1 only, waiting for the owner's approval. Part 2 has not been run.** Follow-on work, outside the frozen
+**Status: Part 1 approved with changes (owner, 2026-12-26; see §12). Part 2 follows in `part2_result.md`.** Follow-on work, outside the frozen
 thesis. Calculation only: no simulator, physics trials, ML or GUI.
 
 Labels: **[M]** measured in our simulation · **[C]** calculated here · **[S-pub]** sourced, peer-reviewed or accepted ·
@@ -53,7 +53,7 @@ frozen model at the frozen inputs, and Part 2 re-runs the check above first):
    - 50 ms on the AGX Orin add-on: the paper's 20 ms on a desktop GPU × 2.5 [A].
    - 100 ms on the Xavier NX: × 5 [A].
    - 23 W increment: the 30 W nvpmodel budget − 7 W idle [A].
-   - 9.31 W on the Xavier NX: from a preprint [S-pre].
+   - 9.31 W on the Xavier NX: a preprint's Xavier NX inference power for another workload, applied to GR-ConvNet [A].
    - What is measured in simulation [M]: success rates, attempt durations, the JPEG-20 depth frame (mean
      **2,394 B = 19.2 kbit**), and CPU work. GR-ConvNet's forward pass on the laptop CPU (207 ms) is measured but
      not used.
@@ -92,7 +92,7 @@ NR = not reported. "Bound" = **[C] upper bound**: the module's datasheet maximum
 
 | Workload | Hardware | Latency per call | Power / energy | Upload per call | Response time the task needs | Status |
 |---|---|---|---|---|---|---|
-| GR-ConvNet (frozen e) | AGX Orin add-on (light) / Xavier NX (industrial) | 50 ms / 100 ms [A] | 23 W → 1.15 J / 9.31 W → 0.93 J [A / S-pre] | 2,394 B JPEG-20 depth [M] | 1 s cap, ≤5% over (owner rule) | repo |
+| GR-ConvNet (frozen e) | AGX Orin add-on (light) / Xavier NX (industrial) | 50 ms / 100 ms [A] | 23 W → 1.15 J / 9.31 W → 0.93 J [A] | 2,394 B JPEG-20 depth [M] | 1 s cap, ≤5% over (owner rule) | repo |
 | GG-CNN2 (frozen L) | robot CPU | 30 ms [A] | 20 W → 0.60 J (light), 2 W → 0.06 J (industrial) [A] | not offloaded | as above | repo |
 | E3GNet (6-DoF, RGB-D) | Jetson Xavier NX (mode NR) | **126.7 ms** (TX2: 157.9 ms) | NR. Bound ≤ 20 W × 0.1267 s = 2.5 J | NR (RGB-D, size NR) → swept | NR → no cap, and 1 s [A] | [S-pub] ISCAS 2025 |
 | GraspNet-baseline (6-DoF) | Xavier NX | **363.1 ms** | NR. Bound ≤ 7.3 J | NR → swept | NR | [S-pub] same paper, Table II |
@@ -241,3 +241,29 @@ sleep options").
 - **D6.** Edge latency **frozen at 20 ms** (main), with t ÷ 7.3 as sensitivity.
 - **D7.** Rate variation while the link is up: **not modelled** (stated as a limit), or add a three-level rate state.
 - **D8.** Robot sweep anchors: **216 Wh and 1,467 Wh, `P_mv` = 0.** xArm 6 power stays [A] until its datasheet is read.
+
+## 12. Owner answers (2026-12-26, recorded before any Part 2 calculation)
+1. **Labels:** GR-ConvNet latency and power are ASSUMED everywhere (changed above in §2 and §4; the frozen docs do
+   not call them measured).
+2. **Retry timing:**
+   - **Main cap-meeting "not foreseen" policy: speculative wake.** Waking starts before any non-final attempt ends;
+     the GPU sleeps again if the attempt succeeds, and the extra wake energy is charged.
+   - "Hold" is also reported.
+   - The fixed baseline is whichever of the two meets the cap with more items.
+   - The late-wake variant ("wait") is reported only as failing the cap.
+   - **Implementation [A]:** the failure is known only at the attempt's end, and the attempt's outcome type is not
+     known in advance. So the wake starts at (shortest retry-causing duration − wake time) after the motion starts:
+     9.1 − 3.5 = 5.6 s at the frozen values. The GPU then stays awake until the attempt ends.
+     - If a retry follows, the idle-awake time beyond the wake is charged.
+     - If the item ends, the whole wasted wake, idle-awake time and sleep entry are charged.
+3. **Heavy workloads:** proceed and report the threshold map.
+   - A real workload is placed on the map only if every input comes from its source.
+   - A per-episode energy may be converted only if the source also gives the episode length and the inference count
+     (labelled CALCULATED). Otherwise the workload is **unplaced**.
+   - The decision is likely UNCLEAR; that is acceptable.
+4. **Outside the model:** the report gets a section on placement changing task success for heavy models.
+5. **D5–D8:** not changed by the owner ("Then run Part 2"), so the defaults in §11 are used.
+6. **Later the same day:** the owner asked for AGX Orin active and idle-awake power from NVIDIA's Jetson
+   PowerEstimator (labelled "NVIDIA estimate", on a new branch, frozen parameters unchanged), with the GPU
+   sensitivity map rerun and the estimate marked on it. The tool requires an NVIDIA login (it redirects to
+   login.nvidia.com), so the values must come from the owner's session. Waiting for them.
