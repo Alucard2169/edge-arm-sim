@@ -85,8 +85,7 @@ with a fallback: at the thesis workload (GR-ConvNet, 19.2 kbit, 10 Mbps), offloa
 about 3% on the light robot (711.7 vs 690.7 items; 95% interval 0.6–6.0%) and 0.6% on the industrial robot (867.3
 vs 862.3; −1.2 to 2.9%), and with the access point at the end of the floor the fallback is worth 44–72% against
 waiting for the link. Offloading's value grows with the workload (same upload and rate), first exceeding 5% at about
-10 J per call and
-rising most where on-robot execution misses the latency cap. Where large uploads (≥ 7.4 Mbit) do open a gain for
+10 J per call and rising most where on-robot execution misses the latency cap. Where large uploads (≥ 7.4 Mbit) do open a gain for
 adaptation, one rate threshold comes within 2.9 points of the ideal at worst, so no learned controller is needed. As
 context only, for VLA policies without a 2D-grasp backup the one gain no rate rule could reach came from perfectly
 timed GPU wake-up during outages, pointing to wake timing rather than offload choice as the open question for heavy
