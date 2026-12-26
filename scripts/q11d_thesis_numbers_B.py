@@ -362,7 +362,7 @@ def main():
         BR = {"a": "(a) as modelled", "b": "(b) first-attempt rate", "c": "(c) lower retry rate"}
         for rn, rule in (("light", below), ("industrial", incl)):
             for lab, short in (("best fixed", "best fixed (re-chosen)"), ("robot e-e-e (never switches)", "robot e-e-e (never switches)"),
-                               ("edge only (O while the link is up; item given up when it is down)", "edge only (never switches)")):
+                               ("edge only (waits at the station for the link)", "edge only, waiting for the link (never switches)")):
                 for br in ("a", "b", "c"):
                     def cellm(m, rn=rn, lab=lab, br=br):
                         t = MIXB["models"][m][br]
@@ -372,7 +372,8 @@ def main():
                         if lab == "best fixed":
                             extra = "; best: " + " / ".join(sorted({t[rn]["rows"][A]["best_fixed"] for A in AV3}))
                         else:
-                            extra = "; plan abandons " + " / ".join(f"{100 * iv[f'{rn}:{A}:rule_vs_{lab}:other_abandoned']['estimate']:.1f}%" for A in AV3)
+                            extra = ("; plan abandons " + " / ".join(f"{100 * iv[f'{rn}:{A}:rule_vs_{lab}:other_abandoned']['estimate']:.1f}%" for A in AV3)
+                                     + "; plan's attempts over 1 s " + " / ".join(f"{100 * iv[f'{rn}:{A}:rule_vs_{lab}:other_over_1s']['estimate']:.1f}%" for A in AV3))
                         return " / ".join(parts) + extra
                     def rdm(m, rn=rn, lab=lab, br=br, rule=rule):
                         iv = MIXB["models"][m][br]["intervals"]
