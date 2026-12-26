@@ -13,7 +13,56 @@ Labels:
 - **NR** not reported;
 - **POST HOC** added after Part 2 output was seen; never decides.
 
-## Decision: UNCLEAR once D7 is included; NOT WORTH PURSUING at a constant rate
+## Verdict on the deciding workloads (owner decisions 2026-12-26, part1 §17)
+
+**Deciding workloads are 2D grasp networks and 3D grasp planners only.** VLA policies are context (§0b).
+
+| Deciding workloads | Constant rate (Part 2 grid, incl. Phase I rates 8.45 / 42.25 Mbps) | Rate varying along the route (D7) |
+|---|---|---|
+| **Once per attempt** | **< 5% everywhere.** Largest gain 0.69% / 0.79% (light / industrial) over every energy, payload, rate, latency line and GPU value; planners at their bounds < 1% | **< 5% everywhere.** 2D networks at their measured 19.2 kbit upload: ≤ 2.8% (every energy; both latency lines; 36 GPU awake/asleep/wake combinations). 3D planners at their sourced Xavier NX latency: ≤ 0.5% on the grid and **≤ 1.6% at any payload** (bound below) |
+| **Continuous perception** (committed cap per perception, item 1) | 2D networks at 19.2 kbit: ≤ 0.02%. Planners: ≤ 0.08%, **context only** (item 2) | 2D networks at 19.2 kbit: ≤ 0.9%. Planners: ≤ 3.7% (HGGD), **context only** (item 2) |
+
+All [C].
+
+**Verdict: UNCLEAR, by placement only.**
+- **Why UNCLEAR:** no deciding workload can be placed (owner rule: every input must come from its source).
+  - The 3D planners (E3GNet, GraspNet-baseline, HGGD; Xavier NX latencies [S-pub]) lack energy per inference and
+    upload per call.
+  - The one-hour search found neither (`sources.md`).
+  - The 2D networks' energy and latency are [A].
+- **The values that would settle it**, for each planner:
+  1. energy per inference, or power at a stated power mode, on its Jetson;
+  2. upload per call: RGB-D resolution and encoding, or point count and format. HGGD's network input is 640×360
+     RGB-D (repo); bytes NR;
+  3. the response time the task needs (NR; the 1 s cap is [A]).
+- **What the bounds imply:** every value inside the sourced bounds gives < 5% in both cases and both modes:
+  - energy up to the Xavier NX datasheet maximum × the sourced latency;
+  - any payload;
+  - the cap at 1 s.
+  - So these values would very likely settle it as **NOT WORTH PURSUING**.
+  - The exception: the task needs a response time shorter than the planner's on-robot latency (0.13–0.42 s), which
+    was not tested.
+- **Bound for any payload** (`d7_deciding_robustness.csv.gz`):
+  - A larger upload only raises offload costs, and the best never-offload fixed policy is unaffected by it.
+  - So no payload can give more than the ideal's gain at 19.2 kbit over that policy. At the full energy bound, once
+    per attempt: E3GNet 0.7% / 0.5%, GraspNet 1.4% / 1.1%, HGGD 1.6% / 1.2% (AP mid / at end) [C].
+- **Closed-loop check** (item 2):
+  - No planner source shows continuous or closed-loop operation. E3GNet and HGGD run detection once per attempt;
+    GraspNet states nothing.
+  - For the 2D networks: GG-CNN (RSS 2018, before 2021, flagged) runs closed-loop on a robot with 30 Hz depth
+    processing, so continuous mode counts for 2D networks. GR-ConvNet only claims it is suitable.
+- **Item 1 is a correction to the committed cap, not a new rule.**
+  - The earlier continuous and fast-duty results threw out any policy with a single upload slower than the
+    perception period. That was stricter than §9.
+  - Under the corrected cap, the generic grid (not a deciding workload) still reaches 19.6% (constant) and 17.8%
+    (D7). That happens only at 20 Mbit uploads, where a few slow offloaded perceptions are outnumbered by fast
+    on-robot ones under the per-perception count.
+- **Item 2** was decided after the planner points were seen (part1 §17).
+
+**No follow-on experiment is proposed.** Earlier verdicts, which included VLA workloads, follow and are superseded by
+the table above.
+
+## Earlier decision (all workloads, before §17): UNCLEAR once D7 is included; NOT WORTH PURSUING at a constant rate
 
 | Case | Outcome | Basis |
 |---|---|---|
@@ -184,6 +233,22 @@ for example at a 19.2 kbit payload. So the decision depends on values that are N
 - Position on the route is not in the state, so the ideal is an upper bound within the level chain only.
 - Tuning and test seeds differ: outage 1.6% vs 3.2% mid-floor, because of the per-seed spatial shadowing.
 - Success rates stay the frozen 2D-grasp ones for every workload.
+
+## 0b. VLA workloads: context only (owner, part1 §17)
+The model gives VLA policies 2D-grasp success rates and lets them fall back to GG-CNN2, which a VLA task cannot use.
+So these numbers do not describe the VLA task. All [C] (`d7_workload_bounds.csv.gz`, `d7_vla_noL.csv.gz`,
+`d7_corrected_workloads.csv.gz`).
+- **With the GG-CNN2 backup**, once per attempt: up to 10.7% (Cosmos-Policy), 8.5% (π0), 7.7% (OpenVLA), below 5%
+  for the rest. These need uploads ≥ 7.4 Mbit.
+  - Continuous, corrected cap: ideal 7–16%; the rule gets 6–13%, except GR00T with the AP mid-floor (0%).
+- **Without any GG-CNN2 backup**, the fallback is the VLA on the robot. Each source ran it on an AGX Orin (Pohland:
+  32 GB); the light robot carries the 64 GB module.
+  - Once per attempt: the ideal gains up to 11.7%, but the threshold rule gets 0%. That gain is the ideal's perfect
+    GPU foreknowledge during outages, which no rate rule can use.
+  - Cosmos-Policy (2.56 s on Orin) cannot meet the 1 s cap without a backup at most points.
+  - Continuous, corrected cap: ideal up to 75%, rule up to 47%. These are driven by the on-robot VLA's energy and the
+    per-perception cap count.
+- No further search for VLA payloads or energies (owner).
 
 ## 1. What computes what
 - **Shift model:** a q10b renewal-reward chain. Its pieces are `scripts/q10b_final_analysis.py` (`robot_costs`,

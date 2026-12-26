@@ -321,3 +321,26 @@ they stay [A] and are swept.
   - The wait is the time until the rate at the same station is above zero again, measured on the Phase I trace. The
     attempt then offloads at that rate. An attempt counts as over 1 s if the wait plus its upload latency is over
     1 s. The policy is reported with and without the cap.
+
+## 17. Owner decisions on workloads and the cap (2026-12-26, about 14:20 and 14:45 IST)
+- **Workloads:**
+  - VLA workloads are context only. The model gives them grasp success rates and a 2D-grasp backup, which a VLA
+    task cannot use.
+  - D7 is also run for VLAs with no GG-CNN2. The fallback is the VLA on the robot: each source ran it on an AGX
+    Orin (Pohland: 32 GB), and the light robot carries the 64 GB module.
+  - No further search for VLA payloads or energies.
+- **Deciding workloads:** 2D grasp networks and 3D grasp planners only. At most one hour was spent sourcing
+  latency, energy or power, and payload for 3D planners on Jetson-class hardware (record in `sources.md`). Any value
+  not found stays NR.
+- **Item 1, a correction to the committed rule, not a new rule:**
+  - A deciding workload's perceptions must meet its sourced response time. If none is sourced, at most 5% of
+    perceptions may be over 1 s [A].
+  - Uploads are no longer required to finish within the planner's on-robot time. Calls run at the slower of the duty
+    and their own latency. Late perceptions reuse the previous estimate. The waiting they cause is charged, and only
+    the first perception of each attempt blocks, as frozen.
+  - The strict keep-up rule used for the earlier continuous and fast-duty results was stricter than §9. It is kept
+    in those files and is superseded for deciding.
+  - Implementation: `p8_engine.PERCEPTION_CAP` (off by default, so Part 2's own numbers are unchanged).
+- **Item 2, decided after the planner points were seen:** continuous mode counts as deciding for a planner only if
+  its source, or another cited source, shows it run continuously or closed-loop. Otherwise its continuous-mode
+  result is context.

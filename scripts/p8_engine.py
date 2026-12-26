@@ -36,6 +36,11 @@ LOCAL_MODES = ("awake", "ondemand", "prewake", "spec", "hold", "nfwait")
 FIXED_EXCLUDED = ("prewake", "nfwait")   # prewake foresees failures; nfwait fails the cap (owner 2026-12-26)
 RTT = 0.010
 EDGE = 0.020
+# Committed cap applied per perception (owner 2026-12-26, part1 §17; off by default so Part 2 is unchanged): a
+# perception slower than the duty does not make the path infeasible; calls run at the slower of the duty and their
+# own latency (late perceptions reuse the previous estimate; only the first perception of an attempt blocks, as
+# frozen), and at most 5% of perceptions may exceed 1 s.
+PERCEPTION_CAP = False
 
 
 # ------------------------------------------------------------------ inputs
@@ -106,12 +111,22 @@ def gpu_base8(c, mode):
 
 def attempt_cost8(m, mode, c, t_type, mv_type, k, y, sched=True, nxt_e=False):
     """(attempt time incl. travel if the item ends, energy, first-call latency, keeps up with the duty)."""
+    return attempt_cost8n(m, mode, c, t_type, mv_type, k, y, sched, nxt_e)[:4]
+
+
+def attempt_cost8n(m, mode, c, t_type, mv_type, k, y, sched=True, nxt_e=False):
+    """As attempt_cost8, plus the number of perceptions in the attempt."""
     lat1, eps = call_terms(m, c)
     te = tau_eff(c)
     n, keep = 1, True
+    pe = te
     if te is not None:
-        keep = lat1 <= te + 1e-12
-        n = max(1, math.ceil(t_type[y] / te - 1e-12))
+        if PERCEPTION_CAP:
+            pe = max(te, lat1)
+            n = max(1, math.ceil(t_type[y] / pe - 1e-12))
+        else:
+            keep = lat1 <= te + 1e-12
+            n = max(1, math.ceil(t_type[y] / te - 1e-12))
     e_p = n * eps
     lat = lat1
     gating = c["gating"]
@@ -119,7 +134,7 @@ def attempt_cost8(m, mode, c, t_type, mv_type, k, y, sched=True, nxt_e=False):
         dG, W, SE = c["P_gi"] - c["P_gs"], c["wake"], c["sleep_entry"]
         A = W + n * c["lat_h"] + SE
         if n > 1:
-            A += (n - 1) * min(te - c["lat_h"], W + SE)
+            A += (n - 1) * min(pe - c["lat_h"], W + SE)
         e_p += dG * A
         periodic = te is not None                       # calls on a clock: every call is foreseen
         unforeseen = (not sched) or mode == "ondemand" or (mode == "nfwait" and k > 0 and not periodic)
@@ -146,7 +161,7 @@ def attempt_cost8(m, mode, c, t_type, mv_type, k, y, sched=True, nxt_e=False):
     if y in ENDS or k == 2:
         t += N.TRAVEL
         e += Pbg * N.TRAVEL
-    return t, e, lat, keep
+    return t, e, lat, keep, n
 
 
 # ------------------------------------------------------------------ chain tables (q10b.evaluate, vectorised)
@@ -166,10 +181,10 @@ def sa_row(key, k, up, c, P, t_type, mv_type, A, D):
         return R, M
     m, mode, sched, nxt_e = key
     Pk = P[m][k]
-    lat, keep = 0.0, True
+    lat, keep, nper = 0.0, True, 0.0
     for y in range(5):
         p = Pk[y]
-        t, e, lat, keep = attempt_cost8(m, mode, c, t_type, mv_type, k, y, sched, nxt_e)
+        t, e, lat, keep, n = attempt_cost8n(m, mode, c, t_type, mv_type, k, y, sched, nxt_e)
         end = y in ENDS or k == 2
         pu = N.link_up_next(A, D, bool(up), t)
         nk = 0 if end else k + 1
@@ -179,8 +194,9 @@ def sa_row(key, k, up, c, P, t_type, mv_type, A, D):
         R[1] += p * e
         R[2] += p * (y == 0)
         R[3] += p * (end and y != 0)
-    R[4] = 1.0
-    R[5] = float(lat > 1.0)
+        nper += p * n
+    R[4] = nper if PERCEPTION_CAP else 1.0          # per perception under the committed cap, else per attempt
+    R[5] = R[4] * float(lat > 1.0)
     R[6] = float(not keep)
     return R, M
 

@@ -259,10 +259,10 @@ class VTables:
             assert not (m == "O" and l == 0)
             c = self.cs[l]
             Pk = self.P[m][k]
-            lat, keep = 0.0, True
+            lat, keep, nper = 0.0, True, 0.0
             for y in range(5):
                 p = Pk[y]
-                t, e, lat, keep = G.attempt_cost8(m, mode, c, self.t_type, self.mv_type, k, y, sched, nxt_e)
+                t, e, lat, keep, n = G.attempt_cost8n(m, mode, c, self.t_type, self.mv_type, k, y, sched, nxt_e)
                 end = y in G.ENDS or k == 2
                 nk = 0 if end else k + 1
                 M[nk * NL:(nk + 1) * NL] += p * (self.Pn if end else self.Pr)[self.lag(t)][l]
@@ -270,8 +270,9 @@ class VTables:
                 R[1] += p * e
                 R[2] += p * (y == 0)
                 R[3] += p * (end and y != 0)
-            R[4] = 1.0
-            R[5] = float(lat > 1.0)
+                nper += p * n
+            R[4] = nper if G.PERCEPTION_CAP else 1.0
+            R[5] = R[4] * float(lat > 1.0)
             R[6] = float(not keep)
         self.cache[ck] = (R, M)
         return R, M
@@ -293,9 +294,9 @@ class VTables:
                     "no_keep": s[:, 6] / s[:, 4], "abandoned": s[:, 3] / (s[:, 2] + s[:, 3]),
                     "offload_share": None}
 
-    def ideal(self, cap=True):
+    def ideal(self, cap=True, no_L=False):
         from scipy.optimize import linprog
-        acts6 = G.ideal_actions(self.c["gating"])
+        acts6 = G.ideal_actions(self.c["gating"], no_L=no_L)
         n = 3 * NL
         var = [(i, a) for i in range(n) for a in acts6[2 * (i // NL) + int(i % NL > 0)]]
         Rv = np.array([self.row(i, a)[0] for i, a in var])
@@ -327,13 +328,19 @@ def to30(keys6):
     return tuple(keys6[2 * (i // NL) + int(i % NL > 0)] for i in range(3 * NL))
 
 
-def rule_family(gating):
+def no_L_name(name):
+    return "L" not in name.rsplit(" [", 1)[0]
+
+
+def rule_family(gating, no_L=False):
     """Every fixed policy that offloads, plus one rate threshold: offload only if the current goodput >= theta,
     otherwise do what the policy does when the link is down (its fallback, wake not foreseen). theta = the lowest
     level is the fixed policy itself, so the family nests the fixed offload policies."""
     fam = {}
     for name, k6 in G.fixed_family(gating).items():
         if "O" not in name.split("|")[0] or name.rsplit("[", 1)[1][:-1] in G.FIXED_EXCLUDED:
+            continue
+        if no_L and not no_L_name(name):
             continue
         for j in range(1, NL):
             keys = tuple(k6[2 * (i // NL) + int(i % NL >= j)] for i in range(3 * NL))
@@ -365,17 +372,19 @@ def pick(ev, names, allowed=None):
     return j
 
 
-def point(robot, env, E, t, S, duty):
-    kw = dict(E=E, t=t, S_bits=S, tau=duty)
+def point(robot, env, E, t, S, duty, no_L=False, **extra):
+    """no_L (context run for VLA workloads, owner 2026-12-26): no GG-CNN2 anywhere; the fallback is the heavy model
+    on the robot. extra: further G.costs arguments (awake, asleep, wake)."""
+    kw = dict(E=E, t=t, S_bits=S, tau=duty, **extra)
     tb_tu, tb_te = VTables(robot, chain(env, "tune"), **kw), VTables(robot, chain(env, "test"), **kw)
     gating = tb_te.c["gating"]
     fam = G.fixed_family(gating)
-    fn = list(fam)
+    fn = [n for n in fam if (not no_L) or no_L_name(n)]
     mode = np.array([n.rsplit("[", 1)[1][:-1] for n in fn])
     allowed = ~np.isin(mode, G.FIXED_EXCLUDED)
     fk = [to30(fam[n]) for n in fn]
     ev_te, ev_tu = tb_te.evaluate(fk), tb_tu.evaluate(fk)
-    rf = rule_family(gating)
+    rf = rule_family(gating, no_L=no_L)
     rn = list(rf)
     rv_tu, rv_te = tb_tu.evaluate([rf[n] for n in rn]), tb_te.evaluate([rf[n] for n in rn])
     row = {"robot": robot, "env": env, "E": E, "t": tb_te.c["lat_h"], "S": S, "duty": "once" if duty is None else duty}
@@ -405,7 +414,7 @@ def point(robot, env, E, t, S, duty):
         row["wait_items_cap"] = float(wv["items"][jc]) if jc is not None else float("nan")
         for n_ in (1, 3):
             row[f"wait_n{n_}_items"] = float(wv["items"][n_ - 1])
-    idl = tb_te.ideal(cap=True)
+    idl = tb_te.ideal(cap=True, no_L=no_L)
     row["ideal_items"], row["ideal_O_min_mbps"] = idl["items"], idl.get("O_min_mbps", float("nan"))
     bf = row["fixed_items"]
     row["gain_ideal"] = row["ideal_items"] / bf - 1
@@ -461,7 +470,7 @@ WORKLOADS = {   # name: (robot whose module runs it, sourced latency s, module d
 }
 
 
-def bounds_run(out_name="d7_workload_bounds.csv.gz"):
+def bounds_run(out_name="d7_workload_bounds.csv.gz", only=None, no_L=False):
     """Each deciding workload at its sourced latency; its NR energy swept over 10-100% of the module-maximum bound
     and its NR payload over the grid; perception once per attempt and continuous; both AP placements."""
     from scripts.p8_part2 import S_GRID
@@ -471,14 +480,16 @@ def bounds_run(out_name="d7_workload_bounds.csv.gz"):
         os.remove(path)
     rows = []
     for name, (robot, t, pmax, src) in WORKLOADS.items():
+        if only is not None and name not in only:
+            continue
         for env in ENVS:
             for duty in (None, "cont"):
                 for f in (0.1, 0.25, 0.5, 1.0):
                     for S in S_GRID:
                         if len(rows) % 20 == 0:
                             pace()
-                        rows.append(point(robot, env, f * pmax * t, t, S, duty) | {"workload": name, "E_frac_of_bound": f,
-                                                                                 "source": src})
+                        rows.append(point(robot, env, f * pmax * t, t, S, duty, no_L=no_L)
+                                    | {"workload": name, "E_frac_of_bound": f, "source": src, "no_L": no_L})
         print(f"{time.strftime('%H:%M:%S')} {name}: {len(rows)} points", flush=True)
     with gzip.open(path, "wt", newline="") as fh:
         w = csv.DictWriter(fh, fieldnames=list(rows[0]))
@@ -506,6 +517,110 @@ def keeptol_run():
     KEEP_TOL = False
     with gzip.open(os.path.join(OUT, "d7_keeptol.csv.gz"), "wt", newline="") as fh:
         w = csv.DictWriter(fh, fieldnames=list(rows[0]))
+        w.writeheader()
+        w.writerows(rows)
+
+
+def corrected_run():
+    """Continuous perception under the committed cap applied per perception (part1 §17): D7 grid, the deciding
+    workloads at their sourced latencies, VLA context (with and without GG-CNN2), and the constant-rate grid at the
+    Phase I rates."""
+    import scripts.p8_part2 as Q
+    from scripts.p8_part2 import E_GRID, S_GRID, E_TODAY
+    from scripts.q8_crop_wall_trials import pace
+    G.PERCEPTION_CAP = True
+    G.fixed_family.cache_clear()
+    out = {"grid": [], "workloads": [], "constant": []}
+    i = 0
+    for robot in ("light", "industrial"):
+        inc = G.costs(robot)["inc_h"]
+        for env in ENVS:
+            for E in sorted(set(E_GRID + [E_TODAY[robot]])):
+                for S in S_GRID:
+                    if i % 20 == 0:
+                        pace()
+                    i += 1
+                    out["grid"].append(point(robot, env, E, E / inc, S, "cont"))
+        print(f"{time.strftime('%H:%M:%S')} corrected grid {robot}: {len(out['grid'])}", flush=True)
+    for name, (robot, t, pmax, src) in WORKLOADS.items():
+        for no_L in ((False, True) if robot == "light" else (False,)):
+            for env in ENVS:
+                for f in (0.1, 0.25, 0.5, 1.0):
+                    for S in S_GRID:
+                        if i % 20 == 0:
+                            pace()
+                        i += 1
+                        out["workloads"].append(point(robot, env, f * pmax * t, t, S, "cont", no_L=no_L)
+                                                | {"workload": name, "E_frac_of_bound": f, "no_L": no_L})
+        print(f"{time.strftime('%H:%M:%S')} corrected {name}: {len(out['workloads'])}", flush=True)
+    for R in (8.45, 10.0, 42.25):
+        for robot in ("light", "industrial"):
+            inc = G.costs(robot)["inc_h"]
+            for E in sorted(set(E_GRID + [E_TODAY[robot]])):
+                for S in S_GRID:
+                    if i % 25 == 0:
+                        pace()
+                    i += 1
+                    out["constant"].append(Q.point(robot, E, E / inc, S, R, "cont") | {"workload": "grid"})
+        for name, (robot, t, pmax, src) in WORKLOADS.items():
+            if robot != "industrial":
+                continue
+            for f in (0.1, 0.25, 0.5, 1.0):
+                for S in S_GRID:
+                    out["constant"].append(Q.point(robot, f * pmax * t, t, S, R, "cont")
+                                           | {"workload": name, "E_frac_of_bound": f})
+        print(f"{time.strftime('%H:%M:%S')} corrected constant R={R}: {len(out['constant'])}", flush=True)
+    G.PERCEPTION_CAP = False
+    for k, rows in out.items():
+        keys = sorted({kk for r in rows for kk in r})
+        with gzip.open(os.path.join(OUT, f"d7_corrected_{k}.csv.gz"), "wt", newline="") as fh:
+            w = csv.DictWriter(fh, fieldnames=keys, restval="")
+            w.writeheader()
+            w.writerows(rows)
+
+
+def deciding_robustness():
+    """Deciding workloads, once per attempt (part1 §17):
+    (a) 3D planners at their sourced latency and the energy bound: ideal at the smallest payload vs the best fixed
+        policy that never offloads. A larger payload only raises offload costs, so this bounds their gain at any
+        payload, including above the grid's 20 Mbit.
+    (b) 2D networks at the measured 19.2 kbit payload: latency at module maximum (t = E / 53 W or 15.96 W) and, for the
+        light robot, the GPU sweep (awake 4/7/10 W x asleep 0.5/1.1/3 W x wake 1/3.5/10/30 s), both AP placements."""
+    from scripts.p8_part2 import E_GRID, E_TODAY, INC_MAX
+    from scripts.q8_crop_wall_trials import pace
+    rows = []
+    for name, (robot, t, pmax, src) in WORKLOADS.items():
+        if robot != "industrial":
+            continue
+        for env in ENVS:
+            pace()
+            tb = VTables(robot, chain(env, "test"), E=pmax * t, t=t, S_bits=19152.0, tau=None)
+            fam = G.fixed_family(tb.c["gating"])
+            loc = [n for n in fam if "O" not in n.split("|")[0] and n.rsplit("[", 1)[1][:-1] not in G.FIXED_EXCLUDED]
+            ev = tb.evaluate([to30(fam[n]) for n in loc])
+            j = pick(ev, loc)
+            idl = tb.ideal(cap=True)["items"]
+            rows.append({"part": "planner_room", "workload": name, "env": env, "E": pmax * t, "t": t,
+                         "best_local_name": loc[j], "best_local_items": float(ev["items"][j]), "ideal_19k": idl,
+                         "room_bound": idl / float(ev["items"][j]) - 1})
+    for robot in ("light", "industrial"):
+        for env in ENVS:
+            for E in sorted(set(E_GRID + [E_TODAY[robot]])):
+                rows.append(point(robot, env, E, E / INC_MAX[robot], 19152.0, None) | {"part": "2d_tmax"})
+            pace()
+    for aw in (4.0, 7.0, 10.0):
+        for sl in (0.5, 1.1, 3.0):
+            for wk in (1.0, 3.5, 10.0, 30.0):
+                for env in ENVS:
+                    pace()
+                    for E in sorted(set(E_GRID + [E_TODAY["light"]])):
+                        rows.append(point("light", env, E, E / G.costs("light")["inc_h"], 19152.0, None,
+                                          awake=aw, asleep=sl, wake=wk) | {"part": "2d_gpu", "awake": aw,
+                                                                            "asleep": sl, "wake": wk})
+        print(f"{time.strftime('%H:%M:%S')} gpu awake {aw}: {len(rows)}", flush=True)
+    keys = sorted({k for r in rows for k in r})
+    with gzip.open(os.path.join(OUT, "d7_deciding_robustness.csv.gz"), "wt", newline="") as fh:
+        w = csv.DictWriter(fh, fieldnames=keys, restval="")
         w.writeheader()
         w.writerows(rows)
 
@@ -583,6 +698,9 @@ def main():
     ap.add_argument("--check", action="store_true")
     ap.add_argument("--bounds", action="store_true")
     ap.add_argument("--keeptol", action="store_true")
+    ap.add_argument("--vla-noL", action="store_true")
+    ap.add_argument("--corrected", action="store_true")
+    ap.add_argument("--robust", action="store_true")
     ap.add_argument("--quick", action="store_true")
     a = ap.parse_args()
     os.makedirs(OUT, exist_ok=True)
@@ -596,6 +714,12 @@ def main():
         bounds_run()
     if a.keeptol:
         keeptol_run()
+    if a.vla_noL:      # context only (owner 2026-12-26): VLAs are not deciding; no GG-CNN2 backup
+        bounds_run("d7_vla_noL.csv.gz", only=[k for k, v in WORKLOADS.items() if v[0] == "light"], no_L=True)
+    if a.corrected:
+        corrected_run()
+    if a.robust:
+        deciding_robustness()
     if a.check:
         today = {"light": 1.15, "industrial": 0.931}
         pts = [(r, env, E, S, None) for r in ("light", "industrial") for env in ENVS
