@@ -344,3 +344,12 @@ they stay [A] and are swept.
 - **Item 2, decided after the planner points were seen:** continuous mode counts as deciding for a planner only if
   its source, or another cited source, shows it run continuously or closed-loop. Otherwise its continuous-mode
   result is context.
+
+## 18. Phase 8 closed (owner, 2026-12-26, after all results were seen)
+- **Headline:** NOT WORTH PURSUING within datasheet bounds for the deciding workloads, in both modes and both link
+  cases.
+  - Bound: full module power × sourced latency; all payload sizes.
+  - Untested exception: tasks needing responses faster than the planners' 0.13–0.42 s.
+- **The UNCLEAR reading** (no deciding workload placeable, item 4's wording) is kept beside it.
+- **This resolution of item 4's wording was made after the results were seen.**
+- No follow-on. Both branches pushed without PDFs.

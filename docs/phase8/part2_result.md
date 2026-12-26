@@ -24,7 +24,20 @@ Labels:
 
 All [C].
 
-**Verdict: UNCLEAR, by placement only.**
+**Headline verdict: NOT WORTH PURSUING within datasheet bounds**, for the deciding workloads, once per attempt and
+continuous, at both a constant and a varying link rate.
+- **Bound used:**
+  - energy per inference up to the module's full datasheet power × the sourced latency (Xavier NX 20 W for the
+    planners);
+  - all payload sizes: the 19.2 kbit–20 Mbit grid, plus the bound below for any larger upload;
+  - the 1 s cap [A].
+- **Untested exception:** tasks that need responses faster than the planners' on-robot 0.13–0.42 s.
+- **UNCLEAR reading, kept beside it:** by placement, the verdict is UNCLEAR, because no deciding workload has every
+  input sourced (item 4's wording). The values that would settle it are listed below.
+- **Recorded:** choosing the headline over that literal reading was decided after the results were seen (owner,
+  part1 §18).
+
+**UNCLEAR reading, in detail.**
 - **Why UNCLEAR:** no deciding workload can be placed (owner rule: every input must come from its source).
   - The 3D planners (E3GNet, GraspNet-baseline, HGGD; Xavier NX latencies [S-pub]) lack energy per inference and
     upload per call.
@@ -61,6 +74,19 @@ All [C].
 
 **No follow-on experiment is proposed.** Earlier verdicts, which included VLA workloads, follow and are superseded by
 the table above.
+
+## For the thesis discussion
+Phase 8 asked whether heavier perception models make adaptive offloading worth more than a fixed policy. Within this
+shift model the answer for grasp perception is no: across compute energies up to the module's datasheet power, any
+payload, both access-point placements and a link rate that varies along the route as in Phase I, an ideal adaptive
+policy beats the best fixed "offload, fall back on the robot when the link is down" policy by at most 2.8% for 2D
+grasp networks and 1.6% for 3D grasp planners run once per attempt. The value lies in offloading with a fallback,
+not in adapting further: offloading is worth a median of about 16% over running on the robot, and the fallback is
+worth 44–72% when the access point is at the end of the floor, against waiting for the link. Where large uploads
+(≥ 7.4 Mbit) do open a gain, one rate threshold gets within one point of the ideal, so no learned controller is
+needed. As context only: for VLA policies without a 2D-grasp backup, the one gain no rate rule could reach came from
+perfectly timed GPU wake-up during outages, which points to wake timing, not offload choice, as the open question for
+heavy on-robot models, within modelled links, bounded energies and responses no faster than 0.13–0.42 s.
 
 ## Earlier decision (all workloads, before §17): UNCLEAR once D7 is included; NOT WORTH PURSUING at a constant rate
 
