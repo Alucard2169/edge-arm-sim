@@ -1,6 +1,8 @@
 """PHASE 9, Part 2: readings, leave-one-object-out flags, tables and figures from results/p9-part2 (no new computation
 beyond reading the saved bootstrap summaries). Usage: python -m scripts.p9_report [--recheck-list]
-Output: results/p9-part2/summary.json, results/p9-part2/tables.md, results/p9-part2/fig_q1.png, fig_q2.png
+Q1 readings follow the owner's abandonment rule (docs/phase9/part1_plan.md section 11, post hoc): a comparison holds at a
+target only if its gain at equal abandonment (a side above the cap mixed down to it) meets its bar.
+Output: results/p9-part2/summary.json, tables.md, fig_q1.png, fig_q2.png
 """
 from __future__ import annotations
 
@@ -17,42 +19,41 @@ D = "results/p9-part2"
 MODELS = ("B1", "A", "B0.64", "B2.571")
 MLAB = {"B1": "B(1), main", "A": "A (frozen)", "B0.64": "B(0.64)", "B2.571": "B(2.571)"}
 AV = ("0.5", "0.75", "0.95")
-NEAR = 0.003            # interval end within 0.3 points of 0: rechecked at full B
+NEAR = 0.003            # an interval end within 0.3 points of 0: rechecked at full B
+PAIRS = {"light: offload vs always awake (O vs e)": ("bar", "light:O_vs_e"),
+         "light: offload vs GG-CNN2 (O vs L)": ("bar", "light:O_vs_L"),
+         "light: offload vs pre-wake, cap-compliant": ("bar", "light:O_vs_e_prewake_spec"),
+         "light: offload vs pre-wake, retries foreseen": ("bar", "light:O_vs_e_prewake"),
+         "light: pre-wake (cap-compliant) vs always awake": ("bar", "light:e_prewake_spec_vs_e_awake"),
+         "industrial: offload vs on-robot (O vs e)": ("null", "industrial:O_vs_e")}
 
 
 def ec(x):
     return x["estimate"], x["ci95_objects_resampled"][0], x["ci95_objects_resampled"][1]
 
 
-def comparisons(r):
-    """name -> (kind, (est, lo, hi), abandonment difference or None)."""
-    m, s = r["main"], r["spec_prewake"]
-    out = {
-        "light: offload vs always awake (O vs e)": ("bar", ec(m["light:O_vs_e:gain"]), m["light:O_vs_e:aband_diff"]["estimate"]),
-        "light: offload vs GG-CNN2 (O vs L)": ("bar", ec(m["light:O_vs_L:gain"]), m["light:O_vs_L:aband_diff"]["estimate"]),
-        "light: offload vs pre-wake, cap-compliant": ("bar", ec(s["O_vs_e_prewake_spec:gain"]),
-                                                       s["O:abandoned"]["estimate"] - s["eee_prewake_spec:abandoned"]["estimate"]),
-        "light: offload vs pre-wake, retries foreseen": ("bar", ec(m["light:O_vs_e_prewake:gain"]), m["light:O_vs_e_prewake:aband_diff"]["estimate"]),
-        "light: pre-wake (cap-compliant) vs always awake": ("bar", ec(s["e_prewake_spec_vs_e_awake:gain"]),
-                                                             s["eee_prewake_spec:abandoned"]["estimate"] - s["eee:abandoned"]["estimate"]),
-        "industrial: offload vs on-robot (O vs e)": ("null", ec(m["industrial:O_vs_e:gain"]), m["industrial:O_vs_e:aband_diff"]["estimate"]),
-    }
+def comparisons(ra):
+    """name -> dict(kind, gain, eq (equal-abandonment gain), abx, aby, cap, exx, exy, mixx, mixy) from a q1_aband file."""
+    out = {}
+    blocks = [(n, k, ra["main"], key) for n, (k, key) in PAIRS.items()]
     for rn in ("light", "industrial"):
-        iv = r["rule"][rn].get("intervals_8h_5s", {})
         for A in AV:
-            k = f"{A}:rule_vs_best_fixed"
-            if k in iv:
-                out[f"{rn}: rule vs best fixed, availability {A}"] = ("rule", ec(iv[k]), None)
+            key = f"{rn}:{A}:rule_vs_best_fixed"
+            if f"{key}:gain" in ra["rule"]:
+                blocks.append((f"{rn}: rule vs best fixed, availability {A}", "rule", ra["rule"], key))
+    for n, k, b, key in blocks:
+        out[n] = {"kind": k, "gain": ec(b[f"{key}:gain"]), "eq": ec(b[f"{key}:gain_equal_abandonment"]),
+                  "abx": ec(b[f"{key}:aband_x"]), "aby": ec(b[f"{key}:aband_y"]), "cap": ec(b[f"{key}:cap"]),
+                  "exx": ec(b[f"{key}:excess_x"]), "exy": ec(b[f"{key}:excess_y"]),
+                  "mixx": b[f"{key}:mix_share_x"]["estimate"], "mixy": b[f"{key}:mix_share_y"]["estimate"]}
     return out
 
 
-def category(kind, e, ab):
+def category(kind, e):
     est, lo, hi = e
     if kind == "bar":
-        if est >= 0.03 and lo > 0 and (ab is None or ab <= 0.01 + 1e-12):
-            return "passes the 3% bar"
         if est >= 0.03 and lo > 0:
-            return "gain of 3% or more, abandonment guard fails"
+            return "holds: 3% or more at equal abandonment"
         if lo > 0:
             return "gain below the bar"
         return "loss" if hi < 0 else "no clear difference"
@@ -65,55 +66,65 @@ def fmt(e):
     return f"{100 * e[0]:+.1f}% ({100 * e[1]:+.1f}, {100 * e[2]:+.1f})"
 
 
-def load_q1():
+def fpt(e):
+    return f"{100 * e[0]:+.2f} pt ({100 * e[1]:+.2f}, {100 * e[2]:+.2f})"
+
+
+def load(kind):
     res = {}
     for m in MODELS:
         for t in TARGETS:
-            f = os.path.join(D, "q1", f"{m}_{t}.json")
+            f = os.path.join(D, kind, f"{m}_{t}.json")
             if os.path.exists(f):
                 res[(m, t)] = json.load(open(f))
     return res
 
 
-def q1_readings(res):
+def readings(ab):
     rd = {}
-    for (m, t), r in res.items():
-        rd[(m, t)] = {n: {"kind": k, "e": e, "ab": ab, "cat": category(k, e, ab)} for n, (k, e, ab) in comparisons(r).items()}
+    for (m, t), r in ab.items():
+        c = comparisons(r)
+        for n, v in c.items():
+            v["cat"] = category(v["kind"], v["eq"])
+            v["cat_unmixed"] = category(v["kind"], v["gain"])
+            exceeds = [s for s in ("x", "y") if v[f"ex{s}"][0] > 0]
+            v["exceeds"] = exceeds
+            v["flip_robust"] = {s: ("holds with its interval" if v[f"ex{s}"][1] > 0 else "not established (interval includes 0)")
+                                for s in exceeds}
+        rd[(m, t)] = c
     changes = {}
     for m in MODELS:
         if (m, 0.8) not in rd:
             continue
-        ref = rd[(m, 0.8)]
-        for n, v in ref.items():
-            ch = []
-            for t in TARGETS:
-                if (m, t) in rd and n in rd[(m, t)]:
-                    w = rd[(m, t)][n]
-                    if w["cat"] != v["cat"] or np.sign(w["e"][0]) != np.sign(v["e"][0]):
-                        ch.append({"target": t, "category": w["cat"], "estimate": w["e"][0], "sign_change": bool(np.sign(w["e"][0]) != np.sign(v["e"][0]))})
+        for n, v in rd[(m, 0.8)].items():
+            ch = [{"target": t, "category": rd[(m, t)][n]["cat"], "eq": rd[(m, t)][n]["eq"][0],
+                   "sign_change": bool(np.sign(rd[(m, t)][n]["eq"][0]) != np.sign(v["eq"][0]))}
+                  for t in TARGETS if (m, t) in rd and n in rd[(m, t)]
+                  and (rd[(m, t)][n]["cat"] != v["cat"] or np.sign(rd[(m, t)][n]["eq"][0]) != np.sign(v["eq"][0]))]
             changes[f"{m} | {n}"] = {"at_0.80": v["cat"], "changes": ch}
     return rd, changes
 
 
-def q1_loo(rd):
-    out, recheck = {}, []
-    for f in sorted(glob.glob(os.path.join(D, "q1", "loo", "B1_*.json"))):
+def loo(rd):
+    out, recheck, n_files = {}, [], 0
+    for f in sorted(glob.glob(os.path.join(D, "q1_aband", "loo", "B1_*.json"))):
+        n_files += 1
         r = json.load(open(f))
         t, o = r["target"], r["left_out"]
-        rc = os.path.join(D, "q1", "loo_recheck", f"B1_{t}_{o}.json")
+        rc = os.path.join(D, "q1_aband", "loo_recheck", f"B1_{t}_{o}.json")
         src = json.load(open(rc)) if os.path.exists(rc) else r
-        for n, (k, e, ab) in comparisons(src).items():
+        for n, v in comparisons(src).items():
             full = rd.get(("B1", t), {}).get(n)
             if full is None:
                 continue
-            cat = category(k, e, ab)
-            near = abs(e[1]) < NEAR or abs(e[2]) < NEAR
+            cat = category(v["kind"], v["eq"])
+            near = abs(v["eq"][1]) < NEAR or abs(v["eq"][2]) < NEAR
             if (cat != full["cat"] or near) and not os.path.exists(rc):
                 recheck.append(f"{t}:{o}")
             if cat != full["cat"]:
-                out.setdefault(f"{t} | {n}", []).append({"object": o, "category": cat, "e": e,
+                out.setdefault(f"{t} | {n}", []).append({"object": o, "category": cat, "eq": v["eq"],
                                                           "B": "full" if os.path.exists(rc) else "screen 2,000"})
-    return out, sorted(set(recheck))
+    return out, sorted(set(recheck)), n_files
 
 
 def load_q2():
@@ -125,40 +136,48 @@ def fig_q1(rd, path):
     import matplotlib
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
-    names = ["light: offload vs always awake (O vs e)", "light: offload vs pre-wake, cap-compliant",
+    names = ["light: offload vs always awake (O vs e)", "light: offload vs GG-CNN2 (O vs L)", "light: offload vs pre-wake, cap-compliant",
              "light: offload vs pre-wake, retries foreseen", "light: pre-wake (cap-compliant) vs always awake",
-             "light: rule vs best fixed, availability 0.75", "industrial: offload vs on-robot (O vs e)"]
+             "light: rule vs best fixed, availability 0.75", "industrial: offload vs on-robot (O vs e)",
+             "industrial: rule vs best fixed, availability 0.75"]
     col = {"B1": "#257de0", "A": "#f47230", "B0.64": "#00b894", "B2.571": "#6a4ce2"}
-    fig, axs = plt.subplots(2, 3, figsize=(12, 6.6), sharex=True)
+    fig, axs = plt.subplots(2, 4, figsize=(15, 6.8), sharex=True)
     for ax, n in zip(axs.flat, names):
         for m in MODELS:
-            pts = [(rd[(m, t)][n]["e"], t) for t in TARGETS if (m, t) in rd and n in rd[(m, t)]]
+            pts = [(rd[(m, t)][n], t) for t in TARGETS if (m, t) in rd and n in rd[(m, t)]]
             if not pts:
                 continue
             x = [t for _, t in pts]
-            y = [100 * e[0] for e, _ in pts]
+            y = [100 * v["eq"][0] for v, _ in pts]
             if m == "B1":
-                ax.fill_between(x, [100 * e[1] for e, _ in pts], [100 * e[2] for e, _ in pts], color=col[m], alpha=0.15, lw=0)
-                ax.plot(x, y, color=col[m], lw=2, marker="o", ms=4, label=MLAB[m], zorder=3)
+                ax.fill_between(x, [100 * v["eq"][1] for v, _ in pts], [100 * v["eq"][2] for v, _ in pts], color=col[m], alpha=0.15, lw=0)
+                ax.plot(x, y, color=col[m], lw=2, marker="o", ms=4, label=MLAB[m] + ", equal abandonment", zorder=3)
+                yu = [100 * v["gain"][0] for v, _ in pts]
+                if any(abs(a - b) > 1e-9 for a, b in zip(y, yu)):
+                    ax.plot(x, yu, color=col[m], lw=1, ls="--", label="B(1), before equalising abandonment", zorder=2)
             else:
-                ax.plot(x, y, color=col[m], lw=1.2, marker="o", ms=3, label=MLAB[m], alpha=0.9)
+                ax.plot(x, y, color=col[m], lw=1.2, marker="o", ms=3, label=MLAB[m] + ", equal abandonment", alpha=0.9)
         ax.axhline(0, color="#666666", lw=0.8)
         if "rule" not in n and "industrial" not in n:
-            ax.axhline(3, color="#666666", lw=0.8, ls="--")
+            ax.axhline(3, color="#666666", lw=0.8, ls=":")
             ax.text(0.99, 3, " 3% bar", fontsize=7, color="#666666", ha="right", va="bottom", transform=ax.get_yaxis_transform())
         ax.set_title(n.replace("light: ", "Light: ").replace("industrial: ", "Industrial: "), fontsize=9, loc="left")
         ax.grid(axis="y", color="#e6e6e6", lw=0.6)
-        for s in ("top", "right"):
-            ax.spines[s].set_visible(False)
+        for s_ in ("top", "right"):
+            ax.spines[s_].set_visible(False)
         ax.tick_params(labelsize=8)
     for ax in axs[1]:
         ax.set_xlabel("Target mean first-grasp success (GR-ConvNet)", fontsize=8)
     for ax in axs[:, 0]:
         ax.set_ylabel("Gain in items per shift (%)", fontsize=8)
     axs[0, 0].invert_xaxis()
-    h, l = axs[0, 0].get_legend_handles_labels()
-    fig.legend(h, l, loc="lower center", ncol=4, fontsize=8, frameon=False)
-    fig.suptitle("Q1: phase-2 comparisons as the object mix gets harder (band: 95% interval, B(1); objects resampled)", fontsize=10, x=0.01, ha="left")
+    hl = {}
+    for ax in axs.flat:
+        for h, l_ in zip(*ax.get_legend_handles_labels()):
+            hl.setdefault(l_, h)
+    fig.legend(list(hl.values()), list(hl.keys()), loc="lower center", ncol=5, fontsize=8, frameon=False)
+    fig.suptitle("Q1: phase-2 comparisons as the object mix gets harder, at equal abandonment "
+                 "(band: 95% interval for B(1), objects resampled)", fontsize=10, x=0.01, ha="left")
     fig.tight_layout(rect=(0, 0.05, 1, 0.96))
     fig.savefig(path, dpi=130)
     plt.close(fig)
@@ -212,40 +231,84 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--recheck-list", action="store_true", help="print the Q1 leave-one-out cases to recheck at full B")
     a = ap.parse_args()
-    res = load_q1()
-    rd, changes = q1_readings(res)
-    loo, recheck = q1_loo(rd)
+    q1 = load("q1")
+    ab = load("q1_aband")
+    rd, changes = readings(ab)
+    lo_, recheck, nloo = loo(rd)
     if a.recheck_list:
         print(",".join(recheck))
         return
     q2 = load_q2()
-    summ = {"q1_changes_vs_0.80": changes, "q1_loo_flips": loo, "q1_loo_recheck_pending": recheck,
-            "q1_loo_files": len(glob.glob(os.path.join(D, "q1", "loo", "B1_*.json")))}
+    flips = {f"{m} | {t} | {n}": {"side": s, "excess": rd[(m, t)][n][f"ex{s}"], "reading": rd[(m, t)][n]["flip_robust"][s]}
+             for (m, t), c in rd.items() for n, v in c.items() for s in v["exceeds"]}
+    summ = {"q1_changes_vs_0.80": changes, "q1_cap_exceedances": flips, "q1_loo_flips": lo_,
+            "q1_loo_recheck_pending": recheck, "q1_loo_files": nloo}
     json.dump(summ, open(os.path.join(D, "summary.json"), "w"), indent=1, default=float)
-    L = ["# Phase 9 Part 2 tables (generated by scripts/p9_report.py)", ""]
+    L = ["# Phase 9 Part 2 tables (generated by scripts/p9_report.py)", "",
+         "Q1 readings use the gain at equal abandonment (owner's rule, post hoc): a side above the cap is mixed in time "
+         "shares with the policy that defines the cap just enough to meet it.", ""]
     for m in MODELS:
         if not any((m, t) in rd for t in TARGETS):
             continue
-        L += [f"## Q1, model {MLAB[m]}", "", "| Comparison | " + " | ".join(f"{t:.2f}" for t in TARGETS) + " |",
-              "|---|" + "---|" * len(TARGETS)]
-        names = list(next(v for (mm, _), v in rd.items() if mm == m).keys())
-        for n in names:
+        L += [f"## Q1, model {MLAB[m]}: gain at equal abandonment (before equalising, where different)", "",
+              "| Comparison | " + " | ".join(f"{t:.2f}" for t in TARGETS) + " |", "|---|" + "---|" * len(TARGETS)]
+        for n in rd[(m, 0.8)]:
             cells = []
             for t in TARGETS:
                 v = rd.get((m, t), {}).get(n)
-                ab = f"; abandonment {100 * v['ab']:+.1f} pt" if v and v["ab"] is not None else ""
-                cells.append(f"{fmt(v['e'])}{ab}; {v['cat']}" if v else "—")
+                if not v:
+                    cells.append("—")
+                    continue
+                extra = f" [before: {fmt(v['gain'])}]" if abs(v["gain"][0] - v["eq"][0]) > 1e-12 else ""
+                cells.append(f"{fmt(v['eq'])}; {v['cat']}{extra}")
             L.append(f"| {n} | " + " | ".join(cells) + " |")
-        r0 = [res[(m, t)] for t in TARGETS if (m, t) in res]
+        r0 = [q1[(m, t)] for t in TARGETS if (m, t) in q1]
         L.append("| θ_rule (light / industrial) | " + " | ".join(f"{r['rule']['light']['theta']} / {r['rule']['industrial']['theta']}" for r in r0) + " |")
         L.append("| best fixed, light, 0.75 | " + " | ".join(str(r["rule"]["light"]["outage 5 s, 8 h"]["0.75"]["best_fixed"]) for r in r0) + " |")
         L += [""]
-    if ("B1", 0.8) in res:
+    for m in MODELS:
+        if (m, 0.8) not in rd:
+            continue
+        L += [f"## Abandonment against the cap, model {MLAB[m]}", "",
+              "Each cell: X / Y abandonment; cap; excess of X over the cap (95% interval); share of time mixed to meet it.", "",
+              "| Comparison | " + " | ".join(f"{t:.2f}" for t in TARGETS) + " |", "|---|" + "---|" * len(TARGETS)]
+        for n in rd[(m, 0.8)]:
+            cells = []
+            for t in TARGETS:
+                v = rd.get((m, t), {}).get(n)
+                if not v:
+                    cells.append("—")
+                    continue
+                cell = (f"{100 * v['abx'][0]:.1f}% / {100 * v['aby'][0]:.1f}%; cap {100 * v['cap'][0]:.1f}%; "
+                        f"excess X {fpt(v['exx'])}")
+                if v["kind"] == "rule":
+                    cell += f"; excess Y {fpt(v['exy'])}"
+                if v["mixx"] > 0 or v["mixy"] > 0:
+                    cell += f"; mixed {100 * max(v['mixx'], v['mixy']):.0f}%"
+                cells.append(cell)
+            L.append(f"| {n} | " + " | ".join(cells) + " |")
+        L += [""]
+    if ("B1", 0.8) in ab:
+        L += ["## What drives abandonment (weighted share of items abandoned, each arm on its own rows, 3 attempts)", "",
+              "| Target | Arm | Lost at attempt 1 | Lost at attempt 2 | Lost at attempt 3 | Three failures | Total |", "|---|---|---|---|---|---|---|"]
+        for t in TARGETS:
+            dv = ab[("B1", t)]["drivers"]
+            for arm in ("e", "O", "L"):
+                x = dv[arm]
+                L.append(f"| {t:.2f} | {arm} | {100 * x['lost_attempt1']:.1f}% | {100 * x['lost_attempt2']:.1f}% | "
+                         f"{100 * x['lost_attempt3']:.1f}% | {100 * x['three_failures']:.1f}% | {100 * x['total']:.1f}% |")
+        L += ["", "| Target | Objects contributing most to O − e abandonment (points of total) | to O − L |", "|---|---|---|"]
+        for t in TARGETS:
+            dv = ab[("B1", t)]["drivers"]
+            L.append(f"| {t:.2f} | " + ", ".join(f"{o} {100 * x:+.2f}" for o, x in dv["top_contributors_O_minus_e"]) + " | "
+                     + ", ".join(f"{o} {100 * x:+.2f}" for o, x in dv["top_contributors_O_minus_L"]) + " |")
+        L += [""]
+    if ("B1", 0.8) in q1:
         L += ["## Clustering check (arm e; does not depend on the time model)", "",
               "| Target | Attempt-2 success after a first failure | Attempt-3 success after two failures |", "|---|---|---|"]
         for t in TARGETS:
-            if ("B1", t) in res:
-                m_ = res[("B1", t)]["main"]
+            if ("B1", t) in q1:
+                m_ = q1[("B1", t)]["main"]
                 pc = lambda e: f"{100 * e[0]:.1f}% ({100 * e[1]:.1f}, {100 * e[2]:.1f})"     # noqa: E731
                 L.append(f"| {t:.2f} | {pc(ec(m_['cluster:e_attempt2_success']))} | {pc(ec(m_['cluster:e_attempt3_success']))} |")
         L += [""]
@@ -284,8 +347,8 @@ def main():
         fig_q1(rd, os.path.join(D, "fig_q1.png"))
     if q2:
         fig_q2(q2, os.path.join(D, "fig_q2.png"))
-    print(json.dumps({k: (v if k != "q1_changes_vs_0.80" else {kk: vv for kk, vv in v.items() if vv["changes"]}) for k, v in summ.items()},
-                     indent=1, default=float)[:6000])
+    print(json.dumps({"changes": {k: v for k, v in changes.items() if v["changes"]}, "cap_exceedances": flips,
+                      "loo_flips": lo_, "recheck": recheck, "loo_files": nloo}, indent=1, default=float)[:8000])
 
 
 if __name__ == "__main__":
