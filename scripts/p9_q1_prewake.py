@@ -19,8 +19,36 @@ from scripts.p9_q1 import MODELS, load, p_obj, weighted
 OUT = "results/p9-part2/q1_prewake.json"
 
 
+def loo(scenes, objs, C, costs, tv):
+    """Leave-one-object-out for the MAIN same-pre-wake comparison: B(1), bracket (a), B = 2,000 (as the main run),
+    base mix (theta = 0) and 0.61 (theta re-solved on the other 47)."""
+    import numpy as np
+    d = "results/p9-part2/q1_prewake_loo"
+    os.makedirs(d, exist_ok=True)
+    tt, mt = tv["B1"]
+    uo = sorted(set(objs.tolist()))
+    for label, tg in (("base", None), ("0.61", 0.61)):
+        for o in uo:
+            f = os.path.join(d, f"{label}_{o}.json")
+            if os.path.exists(f):
+                continue
+            keep = objs != o
+            sc = [s_ for s_, k in zip(scenes, keep) if k]
+            _, pk = p_obj(C[keep], objs[keep])
+            th = 0.0 if tg is None else solve_theta(pk, tg)[0]
+            Cw, pm, ne = weighted(C[keep], objs[keep], th)
+            r = H.prewake_table(Cw, objs[keep], sc, costs, tt, mt, "a")
+            r = {k: v for k, v in r.items() if (":MAIN" in k or "upper bound" in k) and (k.endswith(":gain") or k.endswith(":gain_equal_abandonment"))}
+            json.dump({"mix": label, "left_out": o, "theta": th, "n_eff": ne, "intervals": r}, open(f, "w"))
+            print(f"prewake loo {label} {o}", flush=True)
+
+
 def main():
+    import sys
     scenes, objs, C, costs, tv = load()
+    if "--loo" in sys.argv:
+        loo(scenes, objs, C, costs, tv)
+        return
     _, p = p_obj(C, objs)
     res = json.load(open(OUT)) if os.path.exists(OUT) else {}
     for label, tg in (("base (theta = 0)", None), ("0.61", 0.61)):

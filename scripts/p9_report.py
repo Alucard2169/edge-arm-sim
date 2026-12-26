@@ -19,7 +19,6 @@ D = "results/p9-part2"
 MODELS = ("B1", "A", "B0.64", "B2.571")
 MLAB = {"B1": "B(1), main", "A": "A (frozen)", "B0.64": "B(0.64)", "B2.571": "B(2.571)"}
 AV = ("0.5", "0.75", "0.95")
-NEAR = 0.003            # an interval end within 0.3 points of 0: rechecked at full B
 PAIRS = {"light: offload vs always awake (O vs e)": ("bar", "light:O_vs_e"),
          "light: offload vs GG-CNN2 (O vs L)": ("bar", "light:O_vs_L"),
          "light: offload vs pre-wake, cap-compliant": ("bar", "light:O_vs_e_prewake_spec"),
@@ -114,6 +113,9 @@ def readings(ab):
 
 
 def loo(rd):
+    """Leave-one-object-out flips (B(1)). Rule rows use B = 2,000 in the screen and in the main run alike, so their screen
+    result is final. Rows from the main bootstrap (B = 50,000 in the main run) are rechecked at full B where the category
+    changes; near-boundary cases without a change are not rechecked (screen Monte Carlo error about +-0.2 points)."""
     out, recheck, n_files = {}, [], 0
     for f in sorted(glob.glob(os.path.join(D, "q1_aband", "loo", "B1_*.json"))):
         n_files += 1
@@ -126,12 +128,12 @@ def loo(rd):
             if full is None:
                 continue
             cat = category(v["kind"], v["eq"])
-            near = abs(v["eq"][1]) < NEAR or abs(v["eq"][2]) < NEAR
-            if (cat != full["cat"] or near) and not os.path.exists(rc):
-                recheck.append(f"{t}:{o}")
             if cat != full["cat"]:
+                if v["kind"] != "rule" and not os.path.exists(rc):
+                    recheck.append(f"{t}:{o}")
                 out.setdefault(f"{t} | {n}", []).append({"object": o, "category": cat, "eq": v["eq"],
-                                                          "B": "full" if os.path.exists(rc) else "screen 2,000"})
+                                                          "B": ("2,000 (as the main run)" if v["kind"] == "rule"
+                                                                else "50,000 (rechecked)" if os.path.exists(rc) else "screen 2,000")})
     return out, sorted(set(recheck)), n_files
 
 
